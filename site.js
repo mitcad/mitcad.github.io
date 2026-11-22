@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// Mitcad website: download links from the GitHub releases, entrance on
+// MitCad website: download links from the GitHub releases, entrance on
 // scroll. The page works without this script (links to the releases page).
 (function () {
   "use strict";
