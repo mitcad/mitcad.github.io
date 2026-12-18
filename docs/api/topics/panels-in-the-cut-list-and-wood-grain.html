@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panels in the cut list and wood grain – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="panels-in-the-cut-list-and-wood-grain">Panels in the cut list and wood grain</h1>
+<p>The cut list lists BUILD panels as they are cut (steps 4 and 5): <code>build_cut_list</code> answers <code>sheets</code>, one row per group of identical panels, and <code>sheet_totals</code>; the panels are no longer among <code>other</code> (the parts list still lists them). The woods and wood-based panels themselves (species, plywood, MDF, their densities and looks) are the material library's.</p>
+<div class="table"><table>
+<thead><tr><th>Field of a <code>sheets</code> row</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td><code>source</code>, <code>designation</code>, <code>supplier</code>, <code>part_number</code>, <code>config</code></td><td>as a cut row's</td></tr>
+<tr><td><code>width</code>, <code>height</code>, <code>thickness</code></td><td>mm: the panel's box along its design's x, y and z, so its size as cut, the parts in its joints included (a panel grown into a dado or with a tongue, <a href="../topics/panel-joints.html">Panel joints</a>)</td></tr>
+<tr><td><code>grain</code></td><td><code>width</code> or <code>height</code>: which way the grain runs; the part's own (<code>build_edit</code>'s <code>grain</code>), else along its longer side (its width on a tie)</td></tr>
+<tr><td><code>grain_set</code></td><td>whether the grain is the part's own</td></tr>
+<tr><td><code>material</code></td><td><code>{species, product}</code> of its source's material</td></tr>
+<tr><td><code>machining</code></td><td>its joinery as the cut rows' machining: <code>{kind, size, with, depth}</code> of the dados, rabbets and grooves cut into it and a tongue's shoulders (<code>tongue</code>)</td></tr>
+<tr><td><code>quantity</code>, <code>components</code></td><td>as a cut row's</td></tr>
+<tr><td><code>area</code></td><td>m², width × height over the quantity</td></tr>
+<tr><td><code>volume</code></td><td>m³, width × height × thickness over the quantity</td></tr>
+<tr><td><code>board_feet</code></td><td>the volume in board feet (144 cubic inches each, 423.776 per m³)</td></tr>
+<tr><td><code>mass</code></td><td>each, kg: the material's density × its volume; null without a density</td></tr>
+</tbody></table></div>
+<p>Panels go in one row when their source, row, size, thickness, grain, material and joinery are the same (sizes within a micrometre). <code>sheet_totals</code> is <code>{area, volume, board_feet, mass}</code> over all rows (mass over the rows with a density).</p>
+<p><strong>Grain.</strong> <code>build_edit</code> takes <code>grain</code> for a panel: <code>&quot;width&quot;</code> (along its design's x) or <code>&quot;height&quot;</code> (y), kept in its component's BUILD record; <code>null</code> (or an empty text) takes it back to along its longer side. Another direction is refused (&quot;the grain runs along the panel's width or height&quot;), and so is a part that is no panel (&quot;only a panel has a grain to set&quot;). <code>build_parts</code> gives each part <code>grain</code>: <code>{along, set}</code> for a panel, null for other parts. A timber member's grain runs along its length.</p>
+<p>The application's Cut List shows the rows in a table of their own, <strong>Panels</strong> (Quantity, Panel, Width, Height, Thickness, Grain, Material, Joinery, Area, Volume, Board Feet, Mass Each), copied and saved with the other tables.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Copper and silkscreen of a board, kept whole – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="copper-and-silkscreen-of-a-board-kept-whole">Copper and silkscreen of a board, kept whole</h1>
+<p><code>insert_board</code> and <code>set_board_options</code> with <code>copper</code> or <code>silkscreen</code> (see Circuit boards from .kicad_pcb files) build each side's thin body so that nothing of it is lost:</p>
+<ul>
+<li><strong>Corners that meet are one point.</strong> Where two tracks meet in a bend (a straight track and the arc track rounding its corner, or two straight tracks nearly in line), the corners of their bands were computed some 1e-7 mm apart, from the track's direction and from the arc's centre fitted through the file's three points: farther apart than the geometry kernel takes as one point, and its fuse of the copper then dropped whole tracks without an error (a reported board's top copper missed 15% of its area and 26 pads). Corners of different outlines closer than 1e-4 mm are now made one point: a corner moves only where both its curves can end there (a straight band's corner moves along the round end both bands share). Corners farther apart, and so every clearance, stay as the file has them.</li>
+<li><strong>Each outline swept, the sweeps united and checked.</strong> Each outline (pad, via, track, drawn shape, zone fill) is swept on its own and the kernel's union of many (groups of outlines that meet united beside each other, places where it goes wrong mended) makes the body. A point inside each outline, as deep inside as found, must lie inside the body; outlines the body misses, or that could not be swept, are said in <code>messages</code>: <code>the copper of the board's top is missing 3 of its 975 outlines (pads, tracks and drawn shapes): the geometry kernel could not build them</code>. A layer none of whose outlines can be swept, or whose outlines cannot be united, is left out as <a href="../topics/circuit-boards-zone-fills-with-holes-and-a-layer-that-cannot-be-built.html">a layer that cannot be built</a> is (<code>layers_left_out</code>); the rest of the board comes in. Each layer's body is named after it (<code>Copper top</code>, …), not <code>Body&lt;n&gt;</code>.</li>
+<li><strong>The holes in the outlines.</strong> The holes chosen (<code>holes</code>) are drilled through the board only; the thin bodies come after the drills and have the holes taken out of their outlines: a hole that lies wholly inside an outline (a via's or a pad's) is a hole of its profile, a hole that crosses an outline's edge (a track running into a via) is cut out of that outline's sweep alone, and an outline wholly inside a hole is left out. So the drills no longer cut the thin bodies, whose pieces a drill split (a silkscreen line across a via) were new bodies without the silkscreen's white look: each side's copper and silkscreen is one body with its look.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

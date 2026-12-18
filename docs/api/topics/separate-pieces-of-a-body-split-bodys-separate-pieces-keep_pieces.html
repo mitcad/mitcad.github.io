@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Separate pieces of a body, Split Body's Separate Pieces: keep_pieces – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="separate-pieces-of-a-body-split-bodys-separate-pieces-keep_pieces">Separate pieces of a body, Split Body's Separate Pieces: keep_pieces</h1>
+<p>Each entry of <code>faces</code> is a face of the body, and keeps the whole piece that face is on:</p>
+<pre><code class="language-json">{&quot;type&quot;: &quot;keep_pieces&quot;, &quot;body&quot;: &quot;F1.b0&quot;, &quot;faces&quot;: [&quot;F1:import(2)&quot;, &quot;F1:import(9)&quot;]}</code></pre>
+<ul>
+<li><strong>Pieces</strong> are the kernel's <code>connected_pieces</code> (<code>Kernel</code>): each solid (also each solid of a compound solid), and each group of shells and faces outside solids that are joined through shared edges (a sheet), in a geometric order. Edges, wires and vertices outside faces are no piece and are not kept.</li>
+<li><strong>Result.</strong> The body keeps its id, name, appearance and face appearances; its shape from this feature on is the kept pieces where they were (one piece as it is, several in one compound, all of them the body unchanged), their faces with their names, so later references to them still resolve and those to the pieces taken away do not. The import before it keeps all its geometry. One command, one undo step.</li>
+<li><strong>Picks found again.</strong> Each face is found again at every evaluation (renamed faces by the usual rules). A pick whose face is gone warns <code>a piece to keep is no longer found (pick 2: a face no longer exists after Combine1): the other pieces are kept; pick that piece again</code> and the others are kept; when no pick is found the feature fails: <code>none of the pieces to keep is found any more (pick 1: …): pick the pieces to keep again</code>. A body of one piece is kept as it is with the warning <code>the body is a single piece: there is nothing to take away</code>.</li>
+<li><strong>Refused:</strong> no <code>faces</code> (<code>no pieces to keep selected</code>), a face listed twice, a body that does not exist; a mesh body as every surface operation refuses it.</li>
+<li><strong>Preview.</strong> A preview lists every piece as <code>piece_choices</code>, as a split's (&quot;Keeping only some pieces&quot;), each also with <code>face</code> (the piece's first named face, which the panel's dot adds to <code>faces</code>) and <code>picks</code> (the indices of the entries of <code>faces</code> on it; left out when none): <code>[{&quot;body&quot;: &quot;F1.b0&quot;, &quot;point&quot;: [x, y, z], &quot;keep&quot;: {&quot;point&quot;: [x, y, z]}, &quot;kept&quot;: true, &quot;face&quot;: &quot;F1:import(0)&quot;, &quot;picks&quot;: [0]}]</code>. <code>point</code> lies inside a solid piece, at the centre of a sheet. The Split Body panel writes this feature for its Type <strong>Separate Pieces</strong> (app/COMMANDS.md, &quot;Split Body's Separate Pieces&quot;) and edits it.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

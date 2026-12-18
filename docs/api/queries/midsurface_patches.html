@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>midsurface_patches – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="midsurface_patches"><code>midsurface_patches</code></h1>
+<p>Gives a Midsurface's patches: their faces, the wall's faces on either side and the wall's thickness (mean, least and greatest).</p>
+<p>A query of <a href="../topics/midsurface.html">Midsurface</a>. Asked as <code>{&quot;query&quot;: &quot;midsurface_patches&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<p>The reference's text below describes its fields.</p>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;query&quot;: &quot;midsurface_patches&quot;,
+  &quot;uid&quot;: &quot;F3&quot;
+}</code></pre>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li><code>body</code>: the solid (a body with a solid; a surface or mesh body is refused).</li>
+<li>Empty when the feature's last build failed; a feature that is no Midsurface is refused.</li>
+<li><strong>Refused, in words:</strong> a pair naming one face twice (&quot;a face pair names the same face twice; pick the face opposite it&quot;), a pair listed twice, a face name that finds no face of the body, a body without a solid (&quot;Midsurface needs a solid body&quot;), a solid without a thin wall (&quot;No thin wall was found in the body: …&quot;) and picked pairs none of which is a wall (&quot;None of the picked face pairs are the two opposite faces of a wall&quot;, their faces painted).</li></ul>
+<h2 id="in-the-reference">In the reference</h2>
+<p>A <code>midsurface</code> feature makes the mid-surface of a thin-walled solid (<code>body</code>) as a new surface body, for analysis meshes and sheet parts: the surface halfway through each wall, the patches trimmed and joined where the walls meet. The solid is not changed. The application's command is Midsurface in the Surface tab's Create group, and in Solid › Create (app/COMMANDS.md).</p>
+<pre><code class="language-json">{&quot;type&quot;: &quot;midsurface&quot;, &quot;body&quot;: &quot;F1.b0&quot;}
+{&quot;type&quot;: &quot;midsurface&quot;, &quot;body&quot;: &quot;F1.b0&quot;,
+ &quot;pairs&quot;: [{&quot;face&quot;: &quot;F1:side1&quot;, &quot;opposite&quot;: &quot;F2:offset(F1:side1)&quot;}]}</code></pre>
+<ul>
+<li><code>body</code>: the solid (a body with a solid; a surface or mesh body is refused).</li>
+<li><code>pairs</code> (optional): the walls' face pairs, each a <code>face</code> of the body and the <code>opposite</code> face across the wall. Left out: the walls are searched for.</li></ul>
+<p><strong>The walls.</strong> Without <code>pairs</code>, from points spread over each face a line runs into the material against the face's normal; the face it first meets, facing back, is a candidate. A candidate pair is a wall when its faces are parallel planes, planes at an angle of up to 20 degrees (a tapered wall), or offsets of each other at a constant distance (coaxial cylinders and cones, concentric spheres, any surface and its offset: points of each projected onto the other's surface lie the same distance into the material, the normals facing back), the material lies between them, they face each other over some region (the footprint: the region of the mid-surface both project onto along its normal) and the wall is thinner than that region is wide (twice its area over its perimeter): a shelled box's rim and its bottom, or a block's opposite sides, are no wall. With <code>pairs</code> only the pairs given are used, without the width rule.</p>
+<p><strong>The mid-surface.</strong> A wall's mid-surface is the plane bisecting two planes (halfway between parallel ones), else the first face's surface moved half the thickness into the material (a cylinder of the mean radius). Walls on the same plane are one patch (a plate whose top a rib splits in two). Each patch is its mid-surface cut by the solid less the other walls' material (each wall's slab: the material between its faces over its footprint), so that it runs on through the material where walls meet; the patches are split where they cross, and of each the pieces that contain part of its footprint are kept: the parts past the other patches' surfaces fall away. A rib standing on a plate gives the plate's mid-surface whole, under the rib too, and the rib's from it up to the rib's top; an L bracket two patches meeting at the corner; a shelled box five patches meeting at their mid-surfaces and running up to the rim. The pieces share their edges: one shell when no edge has more than two faces, else one compound of the faces (three faces on the edge where a rib meets a plate).</p>
+<p><strong>Faces and the thickness.</strong> A patch's faces are <code>&lt;feature&gt;:mid(&lt;a face of the wall's first side&gt;)</code> (<code>#k</code> on each where a patch is several pieces); the first side is the larger face, whose outward normal the patch's normal follows. Each patch keeps its wall's thickness, measured along its normal between the two sides over the footprint: the mean, the least and the greatest (different only for a tapered wall). The <code>midsurface_patches</code> query gives them from the stored result, no geometry computed:</p>
+<pre><code class="language-json">{&quot;query&quot;: &quot;midsurface_patches&quot;, &quot;uid&quot;: &quot;F3&quot;}</code></pre>
+<p>Result: <code>uid</code>, <code>name</code> and <code>patches</code>, in a geometric order, each with <code>face</code> (its faces' name), <code>first</code> and <code>second</code> (the wall's faces on either side), <code>thickness</code>, <code>min_thickness</code>, <code>max_thickness</code> (mm) and <code>area</code> (mm²; the patch's own, its extensions included). Empty when the feature's last build failed; a feature that is no Midsurface is refused.</p>
+<p><strong>Warnings, painted.</strong> Faces the search finds no opposite face for are a warning (&quot;3 faces of the body have no opposite face across a thin wall; the mid-surface leaves them out&quot;) with the faces as its places on the solid; a face along a wall's edge or where walls meet (one touching at least two paired faces: a rim, a rib's top, a rounding between walls) is not listed. Picked pairs that are no wall are a warning too (&quot;a picked face pair is not the two opposite faces of a wall; the mid-surface leaves it out&quot;), both faces painted.</p>
+<p><strong>Refused, in words:</strong> a pair naming one face twice (&quot;a face pair names the same face twice; pick the face opposite it&quot;), a pair listed twice, a face name that finds no face of the body, a body without a solid (&quot;Midsurface needs a solid body&quot;), a solid without a thin wall (&quot;No thin wall was found in the body: …&quot;) and picked pairs none of which is a wall (&quot;None of the picked face pairs are the two opposite faces of a wall&quot;, their faces painted). The feature follows its solid: a parameter that makes the walls thicker moves the patches and their thicknesses.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drawing annotation colors – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="drawing-annotation-colors">Drawing annotation colors</h1>
+<p>A drawing's dimension (<code>linear</code>, <code>angle</code>, <code>radius</code>, <code>diameter</code>, <code>ordinate</code>), <code>hole_callout</code>, <code>center_mark</code>, <code>centerline</code> and <code>center_pattern</code> take a color of their own: <code>edit_drawing_annotation</code>'s <code>color</code>, one of <code>red</code>, <code>yellow</code>, <code>green</code>, <code>cyan</code>, <code>blue</code>, <code>magenta</code>, <code>gray</code>; <code>null</code> sets it back to Auto (the sheet's ink). It is stored as the annotation's <code>color</code> (left out for Auto, so drawings written before open as they were) and listed in the <code>drawing</code> query's annotation entries. A color on another annotation, a text note, or a line, arc or text drawn on the sheet is refused in words (&quot;only a dimension, a hole callout, a center mark or a centerline has a color of its own&quot;). A color alone (or with <code>hidden</code>) changes nothing else and is one undo step, <code>Color &lt;kind&gt; &lt;id&gt; of &lt;drawing&gt;</code>, without working the view out, so a broken annotation takes one too; several annotations are colored or reset as one step by running one edit each and <code>merge_undo</code> (the Drawing panel's multiple selection). The model's annotations a view brings in and the center marks and centerlines a view draws by itself are always in Auto.</p>
+<p>The annotation's group on the sheet carries it: the <code>drawing</code> query's group has <code>color</code> (<code>#rrggbb</code>) when it has one, the drag preview's group too, and the query (with its geometry) lists the palette as <code>annotation_colors</code>: <code>[{&quot;color&quot;: &quot;red&quot;, &quot;rgb&quot;: &quot;#ff0000&quot;, &quot;index&quot;: 1}, …]</code> in the panel's order, <code>rgb</code> the true color of the standard color <code>index</code> (1 to 6, gray 8). Every writer starts from that group: the SVG writes its lines' <code>stroke</code>, its arrows' <code>fill</code> and its texts' <code>fill</code> in the color (Auto writes black lines and texts without a <code>fill</code>, as before); the PDF sets the stroke and fill color (<code>RG</code>, <code>rg</code>) before the group and black again after it; the DXF puts its lines, arrow outlines and texts on layers of their own, <code>&lt;category&gt;_&lt;COLOR&gt;_&lt;pen's layer&gt;</code> and <code>&lt;category&gt;_&lt;COLOR&gt;_TEXT</code> with the category from the group's class (<code>DIMENSION</code>, <code>HOLE_CALLOUT</code>, <code>CENTER_MARK</code> for center marks, centerlines and center patterns), e.g. <code>DIMENSION_RED_THIN</code>, <code>CENTER_MARK_BLUE_SECTION_LINE</code>, <code>HOLE_CALLOUT_GREEN_TEXT</code>, each layer of the color's index and the pen's line type and line weight, the entities by layer; the DWG writes that drawing, its entities' colors by layer. An annotation in Auto stays on the pens' layers and <code>TEXT</code>.</p>
+<p>The panel: app/COMMANDS.md.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

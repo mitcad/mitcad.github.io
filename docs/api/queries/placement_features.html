@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>placement_features – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="placement_features"><code>placement_features</code></h1>
+<p>Lists, in timeline order, the features that insert, move or join the given occurrences and bodies: what made, links or patterns an occurrence, Move/Copy and Capture Position of it or of the body, and the joints and rigid groups that use it. Nothing changes.</p>
+<p>A query of <a href="../topics/the-features-that-insert-move-or-join-picks.html">The features that insert, move or join picks</a>. Asked as <code>{&quot;query&quot;: &quot;placement_features&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<p>The reference's text below describes its fields.</p>
+<h2 id="example">Example</h2>
+<p>The reference has no example of it.</p>
+<h2 id="in-the-reference">In the reference</h2>
+<p>Nothing changes.</p>
+<pre><code class="language-json">{&quot;query&quot;: &quot;placement_features&quot;,
+ &quot;picks&quot;: [{&quot;occurrence&quot;: &quot;O1/O4&quot;, &quot;body&quot;: &quot;F2.b0&quot;}, {&quot;occurrence&quot;: &quot;O2&quot;}]}
+→ {&quot;features&quot;: [&quot;F5&quot;, &quot;F9&quot;, &quot;F12&quot;]}</code></pre>
+<ul>
+<li><strong><code>picks</code></strong>: each an <code>occurrence</code> path from the root (<code>&quot;&quot;</code> or left out for the root) and optionally a <code>body</code> seen through it. A body picked in a placed component stands for that occurrence too.</li>
+<li><strong><code>features</code></strong>: every feature that matches one of the picks, each once, in Timeline order (suppressed and rolled-back features too). A feature matches a pick when it is:<ul>
+<li>an <strong>insertion</strong> of the picked occurrence: the feature that made its component (a new-component operation, Component from Bodies), the base feature of a linked component, or the pattern whose copy the occurrence is;</li>
+<li>a <strong>Move/Copy</strong> of the picked body (<code>move</code> with the body in <code>bodies</code>; shared by every occurrence of the body's component), or a Move/Copy (<code>move_occurrence</code>) or <strong>Capture Position</strong> of the picked occurrence;</li>
+<li>a <strong>joint</strong> or <strong>as-built joint</strong> with either side on the picked occurrence or on an occurrence inside it, a joint with a side on the picked body's own geometry (a side without an occurrence), or a <strong>rigid group</strong> with the picked occurrence among its members.</li></ul>
+</li>
+<li><strong>Paths</strong>: a feature stores its occurrence paths from its own component down. Such a path names a pick when the pick's path is an occurrence of the feature's component followed by the stored path. So a feature of a component placed several times applies to each of its occurrences, and a feature of the root names one placement by its full path, also through repeated nested subassemblies (<code>O1/O4</code> and <code>O2/O4</code> are told apart).</li>
+<li>A placement without a Timeline feature of its own (placed, copied, or inserted as a copy with its history) has no insertion to match; its other features still do. An unknown occurrence matches nothing.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

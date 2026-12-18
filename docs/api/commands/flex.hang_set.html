@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>flex.hang_set – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="flexhang_set"><code>flex.hang_set</code></h1>
+<p>Changes the hanging item's pins, length or damping (one or more of them); changes only the session (no undo step).</p>
+<p>A command of <a href="../topics/hanging-cables.html">Hanging cables</a>. Run as <code>{&quot;cmd&quot;: &quot;flex.hang_set&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>damping</code></td><td>number</td><td></td><td></td><td>no</td><td>How strongly the air holds it back, 0 to 1</td></tr>
+<tr><td><code>length</code></td><td>number</td><td>mm</td><td></td><td>no</td><td>The item's length, mm</td></tr>
+<tr><td><code>pins</code></td><td>array of string</td><td></td><td></td><td>no</td><td>The nodes pinned; the others are let go</td></tr>
+</tbody></table></div>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;flex.hang_set&quot;,
+  &quot;length&quot;: 320
+}</code></pre>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;flex.hang_set&quot;,
+  &quot;damping&quot;: 0.3,
+  &quot;pins&quot;: [
+    &quot;n1&quot;
+  ]
+}</code></pre>
+<h2 id="result">Result</h2>
+<p>the hanging item (flex, length, segment, at_rest, time, taut, grabbed, damping, polyline, normals, touching, nodes). model_reference {&quot;section&quot;: &quot;Hanging cables&quot;}.</p>
+<p>the hanging item: a new length spreads the chain evenly along where it is now, its pinned points where they are; a new damping holds it back from the next step on. Refused with none of them (<code>flex.hang_set takes pins, a length, a damping or more of them</code>) and for a damping outside 0 to 1 (<code>the damping must be from 0 to 1, got 1.5</code>)</p>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li>Refused with none of them (<code>flex.hang_set takes pins, a length, a damping or more of them</code>) and for a damping outside 0 to 1 (<code>the damping must be from 0 to 1, got 1.5</code>)</li></ul>
+<h2 id="in-the-reference">In the reference</h2>
+<ul>
+<li><strong>The chain.</strong> Its centre line as points at even steps (a segment is twice the section's resting distance, at most half its bend radius, and there are at most 400 of them), as long as the item's route when it is let hang. The length stays as it is unless <code>flex.hang_set</code> sets it.</li>
+<li><strong>Pins.</strong> Each node is a point of the chain (its ends the chain's ends). By default (<code>flex.hang</code> without <code>pins</code>) both ends are pinned, and so is every node attached to a face, an edge, a point or a port (a clip: it stays attached to what it is attached to; one whose attachment is lost stays where it was); only the nodes placed freely in space are let go. Given <code>pins</code> replace the default; any node can be pinned or let go (an end hangs free) with <code>flex.hang_set</code>. An end pinned on a port also holds the next point, so the item leaves along the port. Every other point is free.</li>
+<li><strong>Damping.</strong> It settles as a real hose does, with a slight swing: the air holds every point back, as strongly as the session's <code>damping</code> says (0 to 1, 0.5 by default; given with <code>flex.hang</code>, changed with <code>flex.hang_set</code>, for a panel to set): its velocity falls by e^-(damping × 12) each second while it swings, and by up to e^-(damping × 48) as the whole chain slows below 30 times its rest speed (below), so that its last small swings die out (the default: 6 per second, a slight overshoot; it rests within about two seconds). 0 is no air at all: it swings on. Besides, whatever the damping, the item's own material damps its short wiggles (the rate of each joint's change of bend, by e^-60 a second; nothing of the chain's swing as a whole), and a push off an obstacle gives it no speed away from it (it does not bounce). The bending's constraint is the joint's vector x0 + x2 - 2 x1 with a vector of multipliers, so that a nearly straight joint puts no energy into the chain.</li>
+<li><strong>The session.</strong> Runtime state of the document, as a preview is: the design does not change until the lock, and any change of it (an edit, an undo, another item let hang) ends the session, but <code>gravity.set</code>: with a new direction the item goes on hanging, awake, its gravity the new one and its obstacles the bodies as they are after the change, so that a panel can turn gravity while the item hangs; <code>gravity.clear</code> lets it go. No simulation ever runs in a recompute. <code>flex.hang_step</code>, <code>flex.hang_set</code> and <code>flex.hang_cancel</code> change only the session: they run without a design change's work (no policy, failures or warnings before and after, no comments' places, no <code>recomputed</code> or <code>error</code> in their answers), so that a step can run many times a second.</li></ul>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/hanging-cables.html">Hanging cables</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

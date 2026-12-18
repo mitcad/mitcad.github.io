@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shell of a body with faces side by side on one plane – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="shell-of-a-body-with-faces-side-by-side-on-one-plane">Shell of a body with faces side by side on one plane</h1>
+<p>A Shell with no face removed (a closed void) of a body whose faces include neighbours on one plane, facing the same way, was refused as &quot;the shell produced an invalid shape&quot;. Such faces come from a split along a notch's floor: the piece below the plane has the split's face and the floor side by side, the floor's edge between them. The geometry kernel's offset took that edge as one between faces meeting smoothly and moved it along the plane's normal as it is, while the plane's own edge, where it meets a ball, is drawn in by the wall: on a ball 2400 mm across split at z = -240 with a notch 230 mm across on its rim, shelled 120 mm inside, the moved floor edge reached 57 mm past the rim of the moved plane and the offset's face on the plane had a wire that does not close.</p>
+<p>The closed offset of the body (the inside of a closed shell, the outside of a shell outward, the Offset body) now makes neighbouring faces on one plane one face before the kernel's offset. Faces with a thickness of their own are merged only with faces of the same thickness. The merged face's offset carries the offset name of each face it is made of (<code>F5:offset(F4:split)</code> and <code>F5:offset(F3:bottom)</code>), so references to either still find it; the cavity has one face there instead of two.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

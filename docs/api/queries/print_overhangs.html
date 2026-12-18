@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>print_overhangs – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="print_overhangs"><code>print_overhangs</code></h1>
+<p>Finds the faces of bodies that overhang more than an angle in a print direction, with their areas and triangles.</p>
+<p>A query of <a href="../topics/print-analysis.html">Print analysis</a>. Asked as <code>{&quot;query&quot;: &quot;print_overhangs&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>bodies</code></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td><code>down</code></td><td></td><td></td><td></td><td></td><td>([x, y, z], any length) or <code>bed_face</code> (a face reference; not both; neither: the one body's print orientation when it is a direction, else [0, 0, −1])</td></tr>
+<tr><td><code>angle</code></td><td></td><td></td><td></td><td></td><td>(45)</td></tr>
+<tr><td><code>deviation</code></td><td>value</td><td>mm</td><td></td><td></td><td>(mm; the 3MF export's 0.03 when left out)</td></tr>
+</tbody></table></div>
+<p>The fields as the reference lists them; a blank Required means it does not say.</p>
+<h2 id="example">Example</h2>
+<p>The reference has no example of it.</p>
+<h2 id="result">Result</h2>
+<p><code>down</code> (unit), <code>angle</code>, <code>bodies</code>: [{<code>body</code>, <code>name</code>, <code>area</code> (mm²), <code>overhang_area</code> (mm²), <code>share</code> (0 to 1), <code>triangles</code>: [[x, y, z, x, y, z, x, y, z], …]}], <code>overhang_area</code>, <code>area</code> and <code>share</code> of all of them</p>
+<h2 id="in-the-reference">In the reference</h2>
+<ul>
+<li><strong>Cancellation:</strong> run inside a model job (the job's <code>RecomputeMonitor</code>, Progress and cancellation), <code>print_overhangs</code> and <code>print_thickness</code> check the job between bodies and the rays check it every 256 triangles; a cancelled one is rejected with <code>the computation was cancelled</code> and keeps nothing. Without a job (<code>mitcad-cli</code>) they run to the end.</li></ul>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/print-analysis.html">Print analysis</a></li>
+<li><a href="../topics/long-live-queries-as-model-jobs.html">Long live queries as model jobs</a></li>
+<li><a href="../topics/a-bodys-print-orientation.html">A body's print orientation</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

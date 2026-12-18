@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>constraint_row – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="constraint_row"><code>constraint_row</code></h1>
+<p>Tells what kinds of geometry two references are, which assembly constraint types fit them, the likeliest first, and their current offset, angle and twist.</p>
+<p>A query of <a href="../topics/assembly-constraints.html">Assembly constraints</a>. Asked as <code>{&quot;query&quot;: &quot;constraint_row&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>a</code></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td><code>b</code></td><td></td><td></td><td></td><td></td><td>(references; <code>occurrence</code> from <code>component</code>, uids or names)</td></tr>
+<tr><td><code>a2</code></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td><code>b2</code></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td><code>type</code></td><td></td><td></td><td></td><td>no</td><td>(optional)</td></tr>
+<tr><td><code>parallel</code></td><td>boolean</td><td></td><td><code>false</code></td><td>no</td><td>(a center's, default false)</td></tr>
+<tr><td><code>component</code></td><td></td><td></td><td></td><td></td><td>(the active one when left out)</td></tr>
+</tbody></table></div>
+<p>The fields as the reference lists them; a blank Required means it does not say.</p>
+<h2 id="example">Example</h2>
+<p>The reference has no example of it.</p>
+<h2 id="result">Result</h2>
+<p><code>kinds</code> {<code>a</code>, <code>b</code>: <code>point</code>, <code>plane</code>, <code>axis</code>, <code>circle</code>, <code>cylinder</code>, <code>sphere</code>}, <code>types</code> (those the references fit, the likeliest first: two circles an insert, a circle and a cylinder an axis insert, a cylinder or sphere with a plane, or spheres, a tangent, else an align), <code>type</code> (the first), <code>measures</code> (in the component at the marker: <code>offset</code> a's origin above b's plane or a points' distance, <code>angle</code> between the z axes, <code>twist</code> a's x axis about b's z); with <code>type</code>: <code>fits</code> and <code>error</code>, and <code>reference</code> (<code>a</code>, <code>a2</code>, <code>b</code> or <code>b2</code>) when a center's error is about one reference</p>
+<h2 id="in-the-reference">In the reference</h2>
+<ul>
+<li><strong>Lock rotation.</strong> An insert (either) with <code>lock_rotation</code> also holds the turn about the axis: a's x axis at <code>angle</code> about b's z axis from b's x axis. The application records the turn where the picks are (the <code>constraint_row</code> query's <code>twist</code>); without <code>angle</code> it is 0.</li></ul>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/assembly-constraints.html">Assembly constraints</a></li>
+<li><a href="../topics/center-between-two-faces-held-parallel.html">Center between two faces, held parallel</a></li>
+<li><a href="../topics/center-held-parallel-shared-turns-and-ambiguous-pairs.html">Center held parallel: shared turns and ambiguous pairs</a></li>
+<li><a href="../topics/center-between-faces-across-each-other.html">Center between faces across each other</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

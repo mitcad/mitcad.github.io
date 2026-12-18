@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sketch.fillet – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="sketchfillet"><code>sketch.fillet</code></h1>
+<p>A tangent arc with a radius dimension at a corner, or at several corners.</p>
+<p>A command of <a href="../topics/sketch-commands.html">Sketch commands</a>. Run as <code>{&quot;cmd&quot;: &quot;sketch.fillet&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>radius</code></td><td>number or string</td><td>mm or rad</td><td></td><td>yes</td><td>The radius: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (&quot;40 mm&quot;, &quot;w / 2&quot;, &quot;90 deg&quot;)</td></tr>
+<tr><td><code>sketch</code></td><td>string</td><td></td><td></td><td>yes</td><td>The sketch (a planar sketch's uid)</td></tr>
+<tr><td><code>a</code></td><td>string</td><td></td><td></td><td>no</td><td>A curve of the corner (c&lt;n&gt;)</td></tr>
+<tr><td><code>b</code></td><td>string</td><td></td><td></td><td>no</td><td>The other curve</td></tr>
+<tr><td><code>curves</code></td><td>array of string</td><td></td><td></td><td>no</td><td>Several corners: where two of these lines end together</td></tr>
+<tr><td><code>points</code></td><td>array of string</td><td></td><td></td><td>no</td><td>Several corners: these corner points (p&lt;n&gt;)</td></tr>
+</tbody></table></div>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;a&quot;: &quot;c1&quot;,
+  &quot;b&quot;: &quot;c2&quot;,
+  &quot;cmd&quot;: &quot;sketch.fillet&quot;,
+  &quot;radius&quot;: 3,
+  &quot;sketch&quot;: &quot;F1&quot;
+}</code></pre>
+<h2 id="result">Result</h2>
+<p>Notes: a tangent arc with a radius dimension; lines and arcs keep the old corner as a point on their underlying curve (Fillets at corners of arcs), and a length dimension of either line becomes a distance to it, while its Midpoint, midpoint references and Equal length move to the line's full side between the kept corners (Sketch Chamfer and Fillet keep midpoints and equal lengths); a conic is trimmed to its exact piece with Coincident and Tangent at the join; several corners: one arc each, one radius dimension and the others Equal to the first (Rounded rectangles and fillets of several corners)</p>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/feature-definitions.html#sketch">Feature definitions › sketch</a></li>
+<li><a href="../topics/sketch-fillet-at-elliptical-arcs.html">Sketch Fillet at elliptical arcs</a></li>
+<li><a href="../topics/sketch-chamfer-at-several-corners-at-once.html">Sketch Chamfer at several corners at once</a></li>
+<li><a href="../topics/sketch-chamfer-and-fillet-keep-midpoints-and-equal-lengths.html">Sketch Chamfer and Fillet keep midpoints and equal lengths</a></li>
+<li><a href="../topics/rounded-rectangles-and-fillets-of-several-corners.html">Rounded rectangles and fillets of several corners</a></li>
+<li><a href="../topics/fillets-at-corners-of-arcs.html">Fillets at corners of arcs</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

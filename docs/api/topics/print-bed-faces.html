@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Print bed faces – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="print-bed-faces">Print bed faces</h1>
+<p>A body keeps the face that lies on the print bed: a planar face, stored with the body's other attributes by its topological name as it was assigned, so that it follows the body's edits as a face appearance does (Appearances of faces) and applies to every occurrence of the body. A body has one; setting another replaces it. It is one form of the body's <a href="../topics/a-bodys-print-orientation.html">print orientation</a>; the other is a direction, which it replaces and which replaces it, and which everything below takes as it takes a face.</p>
+<div class="table"><table>
+<thead><tr><th>Command</th><th>Fields</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>set_print_bed_face</code></td><td><code>uid</code> (body), <code>face</code> (a topological name of a planar face of the body at the marker; null or left out takes it away)</td><td>undo step <code>Set Print Bed Face of Body1</code> / <code>Clear Print Bed Face of Body1</code> unless nothing changes; it recomputes nothing but print-shaped holes (hole <code>print_shape</code>), whose roofs point away from it. A body that is not there or is no solid or mesh body (a surface body is not printed), a name that is no face name or names no face of the body, and a face that is not planar are refused</td></tr>
+</tbody></table></div>
+<ul>
+<li>The <code>bodies</code> query gives a body's <code>print_bed_face</code>: <code>{&quot;face&quot;</code> (as assigned), <code>&quot;faces&quot;</code> (a name of each face it finds at the marker), <code>&quot;error&quot;}</code> (only when it cannot lie on the bed: <code>the print bed face is gone</code>, <code>the print bed face is not planar</code> when its surface is no plane, <code>a surface body is not printed</code> for a body that is no solid or mesh body (one that became a surface body, or a file that stored one; it can still be cleared), else why its plane is not found, such as a renamed face that two faces fit alike); left out without one. A face that is gone stays kept, for when it comes back (undo).</li>
+<li>The design file keeps it with the body: <code>&quot;print_bed_face&quot;: &quot;F2:end(r{c5})&quot;</code> (left out without one; files without it have none). Copies rename the feature in the name; Paste New of a component copied as bodies names the face of the copy. The comparison of versions lists it with the body.</li>
+<li><strong>Export on the bed:</strong> <code>export</code> with <code>&quot;on_bed&quot;: true</code> (3MF, STL and OBJ, in the design's coordinates; other formats and <code>coordinates: component</code> are refused) puts the bodies written on the print bed. They are one piece, as the 3MF file's one object:<ul>
+<li>with one body's bed face among them (a body printed alone, or a component in which one body has one), placed once or placed several times turned alike (normals within 1e-9: a component placed again and moved only, as the face applies to every occurrence), the piece turns so that the face's outward normal points straight down (−Z; the smallest turn, half a turn about X for a face up), its lowest point goes onto the bed (z = 0) and the middle of its box over the plate's centre: the centre of the design's printer's <code>bed_shape</code> (<a href="../topics/print-profiles.html">Print profiles</a>), else of a 256 × 256 mm plate, (128, 128);</li>
+<li>with the bed faces of several bodies, or of a body placed turned differently, the bodies stay as they are assembled (a 3MF file whose <code>occurrences</code> picks them puts each on its face instead, <a href="../topics/export-by-occurrences.html">Export by occurrences</a>; a face named in <code>bed_face</code> turns them onto it, <a href="../topics/print-bed-face-chosen.html">Print bed face chosen</a>); with none, the automatic orientation's face, else as the design has them (<a href="../topics/centered-dropped-and-oriented-on-the-bed.html">Centered, dropped and oriented on the bed</a>);</li>
+<li>a bed face that is gone or not planar is reported, and its body is written as the design has it (−Z down), or by the automatic orientation, unless another body's face turns the piece;</li>
+<li>the bed faces of bodies that are not printed (surface bodies, which 3MF leaves out) count for nothing. The design does not move: a 3MF part's placements (its components), an STL file's vertices or an OBJ file's placements are moved after the design's placements, and the meshes are the kernel's. The result adds <code>bed</code>: <code>body</code>, <code>name</code> and <code>face</code> (null when nothing turned), <code>transform</code> (three rows <code>[a, b, c, t]</code> of what moved the bodies after their placements, null when nothing moved), <code>plate</code> ([x, y]), <code>kept</code> (the bodies kept as assembled) and <code>problems</code> (<code>body</code>, <code>name</code>, <code>reason</code>); and <code>warnings</code>, one per problem (<code>Body1: the print bed face is gone; printed as in the design</code>).</li></ul>
+</li></ul>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;set_print_bed_face&quot;, &quot;uid&quot;: &quot;F2.b0&quot;, &quot;face&quot;: &quot;F2:end(r{c1[c4,c2],c2[c1,c3],c3[c2,c4],c4[c3,c1]})&quot;}
+{&quot;cmd&quot;: &quot;export&quot;, &quot;path&quot;: &quot;print.3mf&quot;, &quot;bodies&quot;: [&quot;F2.b0&quot;], &quot;on_bed&quot;: true, &quot;dialect&quot;: &quot;bambu_studio&quot;}</code></pre>
+<p>Print Analysis starts from the bed face as the export does: the application's panel fills its Bed face with it when exactly one of the analysed bodies has a usable one (<a href="../topics/print-analysis.html">Print analysis</a>); the analysis keeps its own <code>bed_face</code>.</p>
+<p>Classes: the model's.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

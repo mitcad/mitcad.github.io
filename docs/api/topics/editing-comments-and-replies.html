@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Editing comments and replies – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="editing-comments-and-replies">Editing comments and replies</h1>
+<p>A comment or one of its replies is edited after it was written, whoever wrote it (the user or an agent): its text changed, single images removed and new ones attached, in one command and one undo step. <code>edit_comment</code> (the comments' table in <code>commands-2.md</code>, &quot;Comments&quot;) takes:</p>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>id</code></td><td>The comment (<code>C1</code>).</td></tr>
+<tr><td><code>reply</code></td><td>Optional: the reply to edit, from 1 as the <code>comments</code> query lists them; left out: the comment itself. <code>C1 has no reply 3 (replies are numbered from 1)</code>.</td></tr>
+<tr><td><code>text</code></td><td>Optional: the new text, trimmed, not empty (<code>a comment needs a text</code>, <code>a reply needs a text</code>); left out, the text stays.</td></tr>
+<tr><td><code>remove_attachments</code></td><td>Optional: images of that comment or reply to remove (<code>[&quot;A2&quot;]</code>), each one it has, once (<code>C1 has no image A2</code>, <code>reply 1 of C1 has no image A1</code>, <code>image A2 is removed more than once</code>).</td></tr>
+<tr><td><code>attachments</code></td><td>Optional: images to attach after the ones it keeps, as <code>add_comment</code> takes them (a PNG or JPEG file of at most 4 MB each).</td></tr>
+</tbody></table></div>
+<p>At least one of <code>text</code>, <code>attachments</code> and <code>remove_attachments</code> is given (<code>an edit gives a new text, images to attach or images to remove</code>). Everything is checked before anything changes: a refusal leaves the comment as it was, makes no undo step and uses no image id. Replacing an image is removing it and attaching another in the same edit. The result is <code>changed</code> (false when nothing changes: the same text, nothing removed or attached; then there is no undo step and the <code>comments</code> revision stays) and, when it attached images, <code>attachments</code>, their ids, the next ones of the design's sequence. The undo step is <code>Edit Comment C1</code> for the comment and <code>Edit Reply to C1</code> for a reply.</p>
+<p>What stays: the author and the time of the comment or reply, its target and place, its other replies, the status and the resolution (an addressed comment stays addressed after its text changes; opening it again is <code>reopen_comment</code>'s), and the images kept, with their ids and bytes. A command with only <code>id</code> and <code>text</code> (<code>{&quot;cmd&quot;: &quot;edit_comment&quot;, &quot;id&quot;: &quot;C1&quot;, &quot;text&quot;: &quot;…&quot;}</code>) changes the comment's text and answers <code>changed</code> alone. MCP passes the command as given (an edit names no author), and an effective edit grows the <code>comments</code> revision, so a subscriber of <code>mitcad://comments</code> hears of it. <code>remove_comment_attachment</code> removes one image alone (the image viewer's Remove Image).</p>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;edit_comment&quot;, &quot;id&quot;: &quot;C1&quot;, &quot;reply&quot;: 1, &quot;text&quot;: &quot;Like this one&quot;,
+ &quot;remove_attachments&quot;: [&quot;A2&quot;],
+ &quot;attachments&quot;: [{&quot;data&quot;: &quot;&lt;base64&gt;&quot;, &quot;name&quot;: &quot;better.png&quot;}]}
+→ {&quot;changed&quot;: true, &quot;attachments&quot;: [&quot;A6&quot;]}</code></pre>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

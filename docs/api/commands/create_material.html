@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>create_material – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="create_material"><code>create_material</code></h1>
+<p>Adds a material to the design (or, with library, to that library).</p>
+<p>A command of <a href="../topics/materials.html">Materials</a>. Run as <code>{&quot;cmd&quot;: &quot;create_material&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>appearance</code></td><td>string or null</td><td></td><td></td><td>no</td><td>Its default appearance's id (null: none)</td></tr>
+<tr><td><code>appearances</code></td><td>array of string</td><td></td><td></td><td>no</td><td>Every appearance it offers, in order, in the place of its list</td></tr>
+<tr><td><code>based_on</code></td><td>string or object</td><td></td><td></td><td>no</td><td>create_material only: the material whose fields it starts from: an id of the design's (or a built-in one), or a library's item {&quot;library&quot;: &quot;base&quot; | &quot;user&quot; | &quot;project&quot;, &quot;id&quot;} (Duplicate)</td></tr>
+<tr><td><code>class</code></td><td>one of <code>metal</code>, <code>plastic</code>, <code>fdm_plastic</code>, <code>resin</code>, <code>wood</code>, <code>other</code></td><td></td><td></td><td>no</td><td>Its class</td></tr>
+<tr><td><code>dataset</code></td><td>string</td><td></td><td></td><td>no</td><td>create_material only: the bundled material dataset's entry it starts from (aluminum/6061/t6)</td></tr>
+<tr><td><code>density</code></td><td>number</td><td>g/cm³</td><td></td><td>no</td><td>Density, g/cm³</td></tr>
+<tr><td><code>filament</code></td><td>object</td><td></td><td></td><td>no</td><td>Print Filament values by key in the key map's JSON form (model_reference {&quot;query&quot;: &quot;print_keys&quot;}); in edit_material a key's null removes it</td></tr>
+<tr><td><code>id</code></td><td>string</td><td></td><td></td><td>no</td><td>create: its id (the next free custom&lt;n&gt; when left out); edit: the material changed (needed: the API refuses an edit without it)</td></tr>
+<tr><td><code>library</code></td><td>one of <code>user</code>, <code>project</code></td><td></td><td></td><td>no</td><td>user or project: the command works on that library's item instead of the design's material (base is read-only)</td></tr>
+<tr><td><code>name</code></td><td>string</td><td></td><td></td><td>no</td><td>Its name (Material &lt;n&gt; when left out on create)</td></tr>
+<tr><td><code>origin</code></td><td>object or null</td><td></td><td></td><td>no</td><td>The library item it was copied from, {library, id, version, declined} (null: none)</td></tr>
+<tr><td><code>project</code></td><td>string</td><td></td><td></td><td>no</td><td>The project's folder, when the design is in one (the project library's place)</td></tr>
+<tr><td><code>properties</code></td><td>object</td><td></td><td></td><td>no</td><td>Mechanical and thermal properties given (a null takes one away; model_reference {&quot;section&quot;: &quot;Material properties&quot;})</td></tr>
+<tr><td><code>reference</code></td><td>object or null</td><td></td><td></td><td>no</td><td>Where its values came from (null takes it away)</td></tr>
+<tr><td><code>sheet_process</code></td><td>one of <code>metal</code>, <code>board</code>, <code>laser_sheet</code>, <code>null</code></td><td></td><td></td><td>no</td><td>The sheet process its sheet parts default to; null: its class's</td></tr>
+<tr><td><code>slicer</code></td><td>object</td><td></td><td></td><td>no</td><td>A slicer's own keys by slicer id ({&quot;&lt;slicer&gt;&quot;: {&quot;&lt;key&gt;&quot;: value}}); a key's null removes it</td></tr>
+<tr><td><code>variant</code></td><td>object</td><td></td><td></td><td>no</td><td>One variant set (made when missing; a filament key's null removed) or removed (remove: true), after variants</td></tr>
+<tr><td><code>variants</code></td><td>array of object</td><td></td><td></td><td>no</td><td>Every variant (values for one printer and nozzle), in the place of those it has</td></tr>
+<tr><td><code>version</code></td><td>integer or null</td><td></td><td></td><td>no</td><td>The library version it was copied at (null: none)</td></tr>
+</tbody></table></div>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;class&quot;: &quot;wood&quot;,
+  &quot;cmd&quot;: &quot;create_material&quot;,
+  &quot;density&quot;: 0.65,
+  &quot;name&quot;: &quot;Walnut&quot;
+}</code></pre>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;create_material&quot;,
+  &quot;dataset&quot;: &quot;aluminum/6061/t6&quot;
+}</code></pre>
+<h2 id="result">Result</h2>
+<p>id (with library also library, version, path, warnings).</p>
+<p><code>id</code>; undo step <code>Create Material Acme PETG</code> (with a library item's appearance, one step)</p>
+<p><code>id</code>, <code>library</code>, <code>version</code> (1), <code>path</code>; the file's undo step</p>
+<p>as <code>create_material</code></p>
+<p>as there</p>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li>A <em>default</em> that is none of these (a slicer import or an older version wrote the item without it) refuses only a change that names it (<code>appearance</code>): <code>edit_material</code> and <code>create_material</code> with a <code>library</code> (a rename, a density, print settings, a Duplicate of the item) and <code>merge_materials</code> go on.</li></ul>
+<h2 id="in-the-reference">In the reference</h2>
+<ul>
+<li><strong>Made in a library.</strong> <code>create_material</code> and <code>create_print_profile</code> with <code>library</code> (<code>user</code> or <code>project</code>) write a new item file (version 1) and change nothing in the design: from <code>based_on</code> (an item of the design, a built-in material, or a library's item <code>{library, id}</code>: Duplicate) or empty (a material of 1 g/cm³; a profile needs its <code>kind</code>). The name is <code>&lt;name&gt; (copy)</code> (then <code>(copy 2)</code>, ...) after the item it is based on, else <code>Material 1</code>, <code>Printer 1</code>, <code>Process 1</code> (then <code>… 2</code>), free among the libraries' and the design's names; the id is the name's (<code>acme-petg-copy</code>) when not given, free among the libraries' items. A material's appearance that is not one of MitCad's goes with it into the file. The file is an undo step of its own (<code>Create Material Material 1</code>): undo removes it. The print managers make them in the library the user chooses with these commands, on the open design's model or, with no design open, on an empty design of their own, so that the empty window does not change.</li>
+<li><strong>A material's appearances.</strong> A <a href="../topics/materials.html">material</a> keeps its default <code>appearance</code> and <code>appearances</code>: the others it offers, in their order (PLA Basic: Bright Green, then Black, White, Translucent Blue). The <code>materials</code> query gives each material's <code>appearances</code>: every one it offers, its default first (the default alone without a list, none without an appearance). <code>create_material</code> and <code>edit_material</code> take <code>appearances</code>, every appearance it offers in order, in the place of its list: the default stays when it is among them, else the first is the default (none for an empty list); each must exist. <code>appearance</code> alone makes one of the list the default (the old default staying in the list), or replaces the default with another one as before; with <code>appearances</code> too, it is the default and the list keeps the others. <code>library_items</code> gives a material row's <code>appearances</code> too.</li>
+<li><strong>No colour of its own.</strong> A material keeps no <code>filament_colour</code>: the export writes the colour of the appearance a body prints with, and a colour the material sets is never written. One from before becomes an appearance of its list: when a design file loads, when a library's item or an import comes into the design, and when <code>create_material</code> or <code>edit_material</code> sets it. An appearance of its list of that colour is used, else a new plastic appearance of the design (<code>&lt;name&gt; color</code>, as an import's). Set by <code>create_material</code> or <code>edit_material</code> without an <code>appearance</code>, it becomes the default (the colour is what is to print; the old default stays in the list); with an <code>appearance</code> in the same command, and from a file, a library's item or an import, it is the default only when the material has none, so that a design keeps the look it showed. The key is then gone. A slicer import makes every filament's appearance itself.</li>
+<li><strong>A library's material</strong> keeps its whole list: its file carries every appearance of the list that is not the library's, the default's in <code>appearance</code> as before and the others in <code>appearances</code> (in the list's order; left out when there are none, so a material of one appearance is written as before). <code>save_to_print_library</code>, <code>create_material</code> and <code>edit_material</code> with a <code>library</code> carry them from the design (or from the item duplicated). Inserting the item into a design (<code>copy_from_print_library</code>, a <code>library</code> named by <code>set_body_material</code> or <code>set_component_material</code>, <code>update_from_print_library</code>, <code>create_material</code> based on it) brings the whole list: a carried appearance the design does not have is added; one the design has of the same id and look is used; one of the same id and another look comes under a free id (<code>translucent_blue_1</code>) in its place of the list, and counts as the same when a newer version is compared. Another of the list that is neither the library's nor carried nor the design's is left out. A <em>default</em> that is none of these (a slicer import or an older version wrote the item without it) refuses only a change that names it (<code>appearance</code>): <code>edit_material</code> and <code>create_material</code> with a <code>library</code> (a rename, a density, print settings, a Duplicate of the item) and <code>merge_materials</code> go on. When it is the material's own color, <code>&lt;id&gt;_colour</code> of its id or of the one it was copied from (<code>based_on</code>), its <code>-</code> and <code>/</code> as <code>_</code> (<code>generic-tpu-bbl-a1m</code> → <code>generic_tpu_bbl_a1m_colour</code>), it is made again as an import makes it (the library's white plastic in the material's filament color: its own <code>filament_colour</code>, else a slicer's <code>default_filament_colour</code> it keeps, else the neutral gray <code>#BFBFBF</code>; named <code>&lt;name&gt; color</code>, an FDM plastic's look) and the file carries it from then on (a design copy showing it gets it too); another id stays the default, carried by none, and the answer's <code>warnings</code> names it (<code>material generic-tpu: there is no appearance lost_look; kept as its default</code>). <code>library_items</code> gives a library material row's <code>carried_appearances</code> (<code>id</code>, <code>name</code>, <code>base_color</code>, <code>display_color</code>), so that its appearances are named and coloured before the design has them.</li></ul>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/print-profiles.html">Print profiles</a></li>
+<li><a href="../topics/a-filaments-colour-is-its-appearance.html">A filament's colour is its appearance</a></li>
+<li><a href="../topics/material-properties.html">Material properties</a></li>
+<li><a href="../topics/sheet-process-profiles.html">Sheet process profiles</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

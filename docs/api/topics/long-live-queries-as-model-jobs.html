@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Long live queries as model jobs – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="long-live-queries-as-model-jobs">Long live queries as model jobs</h1>
+<p>A live <code>model_query</code> (docs/mcp.md) reads the window's document on its UI thread. The analyses that check exact geometry across many bodies or many positions run on the model's worker as a model job instead, as the application's own analyses do: <code>interference</code>, <code>assembly_path</code>, <code>contact_check</code>, <code>print_overhangs</code>, <code>print_thickness</code>, <code>print_min_gap</code>, <code>draft_analysis</code>, <code>point_cloud_deviation</code>, <code>min_radius_analysis</code>, <code>accessibility_analysis</code> and <code>thickness_analysis</code> (the bridge's <code>mcp_query_job</code> names the job of a checked query, empty for one read inline). Their result is the same as read inline; quick reads stay inline, since a job stops the background evaluation while it runs.</p>
+<p>In a job the query stops on the job's cancel and is rejected as cancelled:</p>
+<ul>
+<li><code>assembly_path</code>: between probes as before, and inside a probe's overlap boolean; for tests the job's delay makes each probe that much longer.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

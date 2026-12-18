@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAM: LinuxCNC on a lathe – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="cam-linuxcnc-on-a-lathe">CAM: LinuxCNC on a lathe</h1>
+<p>The milling dialect <code>linuxcnc</code> still does not post a lathe setup (&quot;MitCad does not write lathe G-code for that controller.&quot;), and <code>linuxcnc_turning</code> on a mill is refused as a turning dialect (&quot;The machine Router is a milling machine; LinuxCNC (turning) writes for lathes.&quot;).</p>
+<ul>
+<li><strong><code>cam_post</code>:</strong> every operation longhand, also with <code>post.canned_cycles</code> (the program says so in a comment): <code>%</code>, no program number, <code>G21 G18 G7 G90 G91.1 G40 G80 G95</code> (diameter mode, feeds per revolution), <code>G64 P</code> with <code>post.arc_tolerance</code>, the work offset; per tool change the change position's rapid and <code>T&lt;station&gt; M6 G43</code> (<code>G43 H&lt;offset&gt;</code> for a tool with an offset number of its own; <code>T&lt;station&gt; M6</code> alone with <code>post.tool_length_offset</code> false, for an M6 remapped to apply the offset); the spindle <code>G96 D&lt;limit&gt; S&lt;m/min&gt; M3</code> (ft/min in inches) or <code>G97 S&lt;rpm&gt; M3</code>, started again after each change (M6 stops it there); coolant <code>M8</code>, mist <code>M7</code>, <code>M9</code>; G0 to G3 (X a diameter, I a radius); threads as <code>G33 Z K</code> passes, K the lead along the move in every block; <code>G97</code> (a constant speed again), <code>M2</code> and <code>%</code> at the end. Read back as LinuxCNC reads it before it is given (<code>cycles</code> empty).</li>
+<li><strong>Refused in words:</strong> live tools (&quot;LinuxCNC (turning) has no live tools on a C axis here.&quot;), the sub-spindle (&quot;Back face: LinuxCNC (turning) has no sub-spindle here.&quot;), air blast (&quot;LinuxCNC (turning) has flood and mist coolant here, no air blast.&quot;), probing the work zero.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

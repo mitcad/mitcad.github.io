@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formed sheets with closed corners, hardware and countersinks – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="formed-sheets-with-closed-corners-hardware-and-countersinks">Formed sheets with closed corners, hardware and countersinks</h1>
+<p>Each change succeeds with a warning in words whose places (points) show on hover; whatever else keeps the body from being a sheet still refuses it.</p>
+<pre><code class="language-json">{&quot;type&quot;:&quot;sheet_convert&quot;,&quot;rules&quot;:&quot;F1&quot;,&quot;body&quot;:&quot;F3.b0&quot;,&quot;face&quot;:&quot;F3:side(c1[c12,c4])&quot;,
+ &quot;corner_gap&quot;:2,&quot;miter&quot;:&quot;bisect&quot;,&quot;countersinks&quot;:&quot;largest&quot;}</code></pre>
+<ul>
+<li><strong>Walls that meet without a bend</strong> (closed corners: two flanges joined at a corner with no relief; an end wall resting on a flange; a flange running into another's bend) are found where the body's faces meet: an edge between the front or back face of one panel (a plane a thickness behind its front, facing the other way) and the front or back face of another panel no bend joins to it, or a cylinder of a bend that is not its own. Two panels that both end there are ripped as at a rip of the Bend Edges conversion: on the plane bisecting their faces through the line their front planes meet on, half the <code>corner_gap</code> (default: the thickness) off it each way, or one running past the other as <code>miter</code> says. A panel that ends on the face of another running on past it on both sides ends the gap short of that face; a bend that ends on a panel's face (its axis square to it) does too; a panel resting on another's bend is cut back the gap from where it touches it. The bends beside such a place end where their sections keep to what the panels cut there keep to: each tangent line as far as the whole section there does, the end straight between them in the development (a helix on the cylinders) where every section between does too (checked at 16 stations), else square where all the bend's material does. A panel's tangent line past the bend's end is cut back the gap (a relief), all panels before any bend is made. Each place where two panels were cut apart is a corner gap of the sheet. The warning: <code>walls of the sheet that meet without a bend between them are ripped apart by the Corner Gap at &lt;n&gt; places, …</code>. <code>rips</code> are taken: each must be an edge of such a place, else <code>a rip edge must lie where two walls of the sheet meet without a bend between them</code>. Refused in words: a gap of 0, walls that pass through each other, walls face to face, a rip that leaves no room for a bend.</li>
+<li><strong>Hardware and formed features</strong> (nuts, studs and standoffs fused into the body; embossed bosses, formed countersinks, dimples): the body's faces that are none of the sheet's (its panels' front and back faces, its bends' cylinders and the faces beside them, the faces along a panel's edges and holes: square to it, or leaning at most 5 degrees, within its thickness) make up pieces of their own. A piece that reaches out of its panel's thickness and meets only the panels' faces (no edge of the sheet, no bend) is an item, set aside; pieces of one item on a panel's two faces (a boss's recess and bump) are one item where their boxes meet. The sheet and its Flat Pattern keep the hole an item leaves through the sheet: the smaller of its loops on the panel's two faces. The warning: <code>&lt;n&gt; items on the sheet are set aside as forming operations: …</code>.</li>
+<li><strong>Countersunk holes through the sheet</strong>: a piece of cones about one axis square to its panel, within its thickness, is a countersink; the front face's circle about that axis becomes the cone's smallest (<code>countersinks</code> <code>smallest</code>, the default) or largest (<code>largest</code>) radius within the sheet. The warning: <code>&lt;n&gt; countersunk holes are developed as round holes at their smallest diameter within the sheet: …</code>.</li></ul>
+<p>The same items and countersinks are taken on a plate (no bends formed). A body that differs elsewhere is refused (<code>the body is not a sheet of even thickness across its formed bends, besides the walls ripped where they meet, the items set aside and the countersunk holes: …</code>).</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

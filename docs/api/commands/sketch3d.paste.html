@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sketch3d.paste – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="sketch3dpaste"><code>sketch3d.paste</code></h1>
+<p>Pastes copied sketch geometry (a sketch_fragment answer's fragment, of a 3D or a planar sketch).</p>
+<p>A command of <a href="../topics/copy-and-paste-of-3d-sketch-geometry.html">Copy and paste of 3D sketch geometry</a>. Run as <code>{&quot;cmd&quot;: &quot;sketch3d.paste&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>fragment</code></td><td>object</td><td></td><td></td><td>yes</td><td>The fragment</td></tr>
+<tr><td><code>sketch</code></td><td>string</td><td></td><td></td><td>yes</td><td>The 3D sketch (its uid)</td></tr>
+<tr><td><code>at</code></td><td>array of number</td><td></td><td></td><td>no</td><td>Where the copy's base point goes: [x, y, z] in the sketch's frame (numbers only)</td></tr>
+<tr><td><code>plane</code></td><td>one of <code>xy</code>, <code>yz</code>, <code>zx</code></td><td></td><td></td><td>no</td><td>The frame plane a planar copy lies on, through at</td></tr>
+</tbody></table></div>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;at&quot;: [
+    0,
+    0,
+    10
+  ],
+  &quot;cmd&quot;: &quot;sketch3d.paste&quot;,
+  &quot;fragment&quot;: {
+    &quot;base&quot;: [
+      0,
+      0
+    ],
+    &quot;entities&quot;: [],
+    &quot;version&quot;: 1
+  },
+  &quot;sketch&quot;: &quot;F1&quot;
+}</code></pre>
+<h2 id="result">Result</h2>
+<p>one undo step <code>Paste in 3DSketch2</code>; <code>made</code> (new points, curves and texts in the fragment's order), <code>kept</code>, <code>left_out</code>, <code>dropped</code> (linked references left out), <code>values</code>, <code>warnings</code> (in words), and the edit's <code>entities</code>, <code>points</code>, <code>curves</code>, <code>constraints</code>, <code>dimensions</code>, <code>parameters</code> and <code>status</code></p>
+<h2 id="in-the-reference">In the reference</h2>
+<p>The <code>sketch_fragment</code> query (&quot;Copy and paste of sketch geometry&quot;) copies a 3D sketch's points and curves too, and <code>sketch3d.paste</code> adds a copy to a 3D sketch: another 3D sketch's (its z, relations, dimensions and linked references kept) or a planar sketch's (onto a frame plane at a place). Cut is the copy and then <code>sketch3d.remove</code> of the same items.</p>
+<pre><code class="language-json">{&quot;query&quot;: &quot;sketch_fragment&quot;, &quot;sketch&quot;: &quot;F1&quot;, &quot;items&quot;: [&quot;c3&quot;, &quot;c5&quot;]}
+→ {&quot;sketch&quot;: &quot;F1&quot;, &quot;sketch_name&quot;: &quot;3DSketch1&quot;, &quot;kind&quot;: &quot;3d&quot;, &quot;base&quot;: [0, 0, 0],
+   &quot;entities&quot;: 5, &quot;texts&quot;: 0, &quot;kept&quot;: 5, &quot;left_out&quot;: 0, &quot;references&quot;: 1,
+   &quot;fragment&quot;: {&quot;version&quot;: 1, &quot;sketch&quot;: &quot;F1&quot;, &quot;base&quot;: [0, 0, 0],
+                &quot;points&quot;: [...], &quot;curves&quot;: [...], &quot;constraints&quot;: [...],
+                &quot;dimensions&quot;: [...], &quot;left_out&quot;: 0}}
+{&quot;cmd&quot;: &quot;sketch3d.paste&quot;, &quot;sketch&quot;: &quot;F2&quot;, &quot;fragment&quot;: {...}}
+{&quot;cmd&quot;: &quot;sketch3d.paste&quot;, &quot;sketch&quot;: &quot;F2&quot;, &quot;fragment&quot;: {...}, &quot;at&quot;: [100, 10, 5]}
+{&quot;cmd&quot;: &quot;sketch3d.paste&quot;, &quot;sketch&quot;: &quot;F2&quot;, &quot;fragment&quot;: {&lt;a planar sketch's&gt;},
+ &quot;plane&quot;: &quot;yz&quot;, &quot;at&quot;: [0, 5, 7]}
+→ {&quot;made&quot;: [&quot;p1&quot;, &quot;p2&quot;, &quot;p3&quot;, &quot;c4&quot;, &quot;c5&quot;], &quot;kept&quot;: 5, &quot;left_out&quot;: 0, &quot;dropped&quot;: 0,
+   &quot;entities&quot;: [...], &quot;constraints&quot;: [...], &quot;dimensions&quot;: [...], &quot;status&quot;: {...},
+   &quot;warnings&quot;: [...]}</code></pre>
+<ul>
+<li><strong><code>sketch3d.paste</code></strong> adds the copy with new ids (<code>made</code>: points, curves and texts in the fragment's order), as one undo step <code>Paste in 3DSketch2</code>. A 3D sketch's copy is moved by <code>at - base</code> (without <code>at</code> it goes where it was: the same local coordinates and z); it takes no <code>plane</code>. A Fix is fixed where the point goes; the copy's On Sketch Plane points join the sketch's own relation. A planar sketch's copy (its <code>held</code> does not apply) goes onto the frame plane <code>plane</code> (<code>xy</code>, the default, <code>yz</code> or <code>zx</code>) through <code>at</code> (the origin by default), its base point at <code>at</code>: its points on that plane, its arcs and circles bound to it (their normal its axis), its ellipses, elliptical arcs and texts on it, a coincidence of two points a 3D coincidence, its other constraints and dimensions in-plane ones of that plane (<code>in_plane</code> with <code>normal</code>), a fixed point a Fix where it goes, all its points kept in the plane by one Plane-Bound relation; a centre line becomes a construction line. Constraints and dimensions on the planar sketch's origin and axes, inactive ones and common spacings are left out and counted.</li></ul>
+<p>Classes: <code>sketch3d.paste</code> is the model's.</p>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/copy-and-paste-of-sketch-geometry.html">Copy and paste of sketch geometry</a></li>
+<li><a href="../topics/3d-sketches-spatial_sketch-and-sketch3d.html">3D sketches: <code>spatial_sketch</code> and <code>sketch3d</code></a></li>
+<li><a href="../topics/copy-and-paste-of-3d-sketch-geometry.html">Copy and paste of 3D sketch geometry</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

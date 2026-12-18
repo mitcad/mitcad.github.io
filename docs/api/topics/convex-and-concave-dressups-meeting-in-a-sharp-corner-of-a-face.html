@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Convex and concave dressups meeting in a sharp corner of a face – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="convex-and-concave-dressups-meeting-in-a-sharp-corner-of-a-face">Convex and concave dressups meeting in a sharp corner of a face</h1>
+<p>A Fillet or Chamfer of a convex edge and a concave edge that meet at a vertex where the face between them comes to a sharp corner (under 90 degrees) — the foot of material standing on a face reaching the face's edge at a small angle, as a boss standing at a plate's rim and overhanging it by a hair — was refused in the geometry kernel's corner words: <code>fillet failed; the geometry kernel cannot join the roundings at a vertex where 2 roundings and 4 sharp edges meet …: two faces met round the vertex share no edge</code>, and the same for bevels. Within such a corner the face is narrower than the dressups reach along it, and the convex edge's dressup takes away the material the concave edge's adds: no dressups of those sizes join there, though each can build alone. This is a correct refusal, not a corner to build: neither order of the two (the material added and then cut by the convex dressup, or cut and then filled) is what was asked. The refusal now names that cause:</p>
+<p><code>fillet failed; cannot join the roundings at a vertex where a convex edge and a concave edge meet at 11.3 degrees on the face between them (material standing on the face reaches its edge there): within that sharp corner the face is narrower than the roundings reach along it, and the one rounding would take away the material the other adds</code> (for a chamfer <code>chamfer failed; cannot join the bevels …</code>). The two edges, the face and the vertex are painted; the error's <code>detail</code> names them and keeps the kernel's own words. It replaces only the kernel's corner failure at such a vertex; every other failure keeps its words, and nothing that built before changes.</p>
+<p>With the boss moved in from the rim, the chamfer is refused as running into material standing on the face beside its edge and the rounding builds, as before.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

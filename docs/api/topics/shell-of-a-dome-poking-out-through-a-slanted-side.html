@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shell of a dome poking out through a slanted side – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="shell-of-a-dome-poking-out-through-a-slanted-side">Shell of a dome poking out through a slanted side</h1>
+<p>A dome standing on the face a Shell removes and poking out through a slanted side of the body (a revolved dome joined on the flat bottom of a body whose side was cut at an angle, the bottom open) failed Sharp at every thickness, inside and outside, and the whole reported design (Cloud report, Revolve1's dome and Mirror1) with it.</p>
+<ul>
+<li>The offsets of the dome and of the slanted side meet in a whole circle, which the removed face's plane cuts at two points. The arc over the dome's edge, above that plane, runs across the circle's own start, and the kernel took the other arc, below the plane: the dome's offset got no boundary. Now a vertex is made at the circle's start and the edge is cut there.</li>
+<li>The dome's foot splits the slanted side's edge on the removed face in two. The offset of the side meets the removed face in one line past both edges; the second edge got none of its own and the side's offset edge, 1 mm below the removed face, stood for it. Now each such edge gets its own section.</li>
+<li>The whole design's sides lie on a spindle torus (a torus whose tube crosses its axis; Shell puts the swept faces there), and Mirror1 splits that torus into two faces meeting smoothly at the mirror plane. The kernel's offset of such a face was a general offset surface, which is the face's offset only on the face's side of the axis: beyond it the torus's normal turns over and that surface lies twice the wall off. The offset of the smooth edge to the top, extended over the side's offset to meet the other sections, ran past the axis and got a tolerance of 9.4 mm (at a 4 mm wall), and vertices 20 mm apart were joined into one (&quot;the offset faces' vertices cannot be joined&quot;). Now the offset of a face lying all on one side of a spindle torus's axis is the torus with the minor radius offset the way of the face's normals, exact all round the tube.</li></ul>
+<p>Where the cause reaches: the third change every offset of a face on a spindle torus lying on one side of its axis, any join: Shell, Offset Face and Thicken (the same functions as below). Rounded uses the arc join, which the patch does not change.</p>
+<p>The refusals no longer say &quot;at this thickness&quot; where the kernel's failure does not show that another thickness would build: the shell's last refusal is now &quot;shell failed; the geometry kernel cannot join the offsets of the faces into the inside of the wall&quot;, and an offset whose faces do not close up says &quot;(a face narrower or more tightly curved than the wall vanishes in it, or the offsets of faces meeting along an edge do not meet)&quot;.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

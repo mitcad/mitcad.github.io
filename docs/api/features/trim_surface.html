@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>trim_surface – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="trim_surface"><code>trim_surface</code></h1>
+<p>A surface body cut by <code>tool</code> and only the pieces kept that the <code>keep</code> points (mm, the component's coordinates; at least one) pick, the piece nearest each.</p>
+<p>A feature definition of type <code>trim_surface</code> is the <code>def</code> of <a href="../commands/add_feature.html">add_feature</a> and <a href="../commands/edit_feature.html">edit_feature</a>, and what the <code>feature</code> query gives; its section: <a href="../topics/surface-modelling.html#trim_surface">Surface modelling › trim_surface</a>.</p>
+<h2 id="fields">Fields</h2>
+<p>The section below describes its fields.</p>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{&quot;type&quot;: &quot;trim_surface&quot;, &quot;body&quot;: &quot;F3.b0&quot;, &quot;tool&quot;: &quot;F4&quot;, &quot;offset&quot;: 2, &quot;extend&quot;: true,
+ &quot;keep&quot;: [[50, -1, 4]]}
+{&quot;type&quot;: &quot;trim_surface&quot;, &quot;body&quot;: &quot;F3.b0&quot;, &quot;tool&quot;: {&quot;sketch&quot;: &quot;F5&quot;, &quot;curves&quot;: [&quot;c1&quot;, &quot;c4&quot;]},
+ &quot;direction&quot;: [0, 0, 1], &quot;keep&quot;: [[10, 5, 0]]}</code></pre>
+<h2 id="in-the-reference">In the reference</h2>
+<pre><code class="language-json">{&quot;type&quot;: &quot;trim_surface&quot;, &quot;body&quot;: &quot;F3.b0&quot;, &quot;tool&quot;: &quot;F4&quot;, &quot;offset&quot;: 2, &quot;extend&quot;: true,
+ &quot;keep&quot;: [[50, -1, 4]]}
+{&quot;type&quot;: &quot;trim_surface&quot;, &quot;body&quot;: &quot;F3.b0&quot;, &quot;tool&quot;: {&quot;sketch&quot;: &quot;F5&quot;, &quot;curves&quot;: [&quot;c1&quot;, &quot;c4&quot;]},
+ &quot;direction&quot;: [0, 0, 1], &quot;keep&quot;: [[10, 5, 0]]}</code></pre>
+<p>A surface body cut by <code>tool</code> and only the pieces kept that the <code>keep</code> points (mm, the component's coordinates; at least one) pick, the piece nearest each. The tool is <code>split_face</code>'s (Face features): a plane (moved <code>offset</code> along its normal), a face of any body (continued along its surface with <code>extend</code>, the default), a body, or sketch curves, open or closed, swept both ways along <code>direction</code> (the sketch's normal when left out; with <code>extend</code>, open chains that do not reach across the body are lengthened first, as <code>split_body</code>'s). Pieces are the faces cut apart and joined again where their edges meet away from the tool. The body keeps its id and its faces their names (<code>#k</code> for the pieces of one face). Refused: a solid (<code>Split Body divides solids</code>), the body as its own tool, no keep point; the kernel fails a tool that does not cut the surface apart.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

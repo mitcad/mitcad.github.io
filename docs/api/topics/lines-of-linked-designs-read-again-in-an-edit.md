@@ -1,0 +1,14 @@
+# Lines of linked designs read again in an edit
+
+A design linked with its components and options is read again in its options not only by `update_link` and `update_links` but also by Edit Options (`set_component_parameters`) and by the refresh after a parameter edit that changes a bound value (`set_parameter` and every other command that changes this design's parameters: the tree follows them in the same undo step). Reading it again writes the lines `update_link` gives in its `messages`, for example `"slide:1: its own value of Joint1 is dropped, as slide.mitcad no longer has the joint"` when the new options leave out a joint that a flexible placement held its own value of. Those lines were dropped before; now every command's answer gives them as `link_messages` (an array of texts, left out when there are none), in the same words as Update Link's line for the same change:
+
+```json
+{"cmd": "set_component_parameters", "component": "slide", "config": "L450"}
+→ {"component": "C3", …, "refused": null,
+   "link_messages": ["slide:1: its own value of Joint1 is dropped, as slide.mitcad no longer has the joint"]}
+{"cmd": "set_parameter", "name": "Drawer", "expression": "450 mm"}
+→ {"recomputed": 6, …,
+   "link_messages": ["slide:1: its own value of Joint1 is dropped, as slide.mitcad no longer has the joint"]}
+```
+
+The undo step is unchanged: the lines are kept beside the document only once the edit's step is taken, and each command's answer takes those it wrote; an edit that is refused or cancelled, an undo or a redo gives none. A refresh that the options' rules refuse keeps the tree as it was and its options' `error` as before, with no line. This is separate from that `error`. The application shows each line in the message area as it shows Update Link's ("Lines of linked designs read again in an edit").

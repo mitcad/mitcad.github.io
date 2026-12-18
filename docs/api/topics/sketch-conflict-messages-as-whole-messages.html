@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sketch conflict messages as whole messages – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="sketch-conflict-messages-as-whole-messages">Sketch conflict messages as whole messages</h1>
+<p>The items themselves are painted, as before: the refusal's <code>[conflicts: …]</code> line, the <code>sketch</code> query's <code>conflicts</code>, a notice's <code>target</code>.</p>
+<ul>
+<li><strong>A sketch that does not solve</strong> (its <code>error</code>): <code>conflicting constraints: 3 constraints and dimensions can't all hold with projected geometry</code> (<code>… with fixed geometry</code>, or neither), <code>…: a constraint or dimension can't hold with projected geometry</code> for one, <code>conflicting constraints: the projected geometry contradicts itself</code> (or the fixed geometry) for none; the count a plural template's.</li>
+<li><strong>A refused edit</strong>: one message for each change (the fillet, the chamfer, the trim, the extension, the split, the offset, the mirror, the pattern, the new constraint, the new dimension, the new value, the driving dimension, the equal spacing, the fix, the activated constraints, the move, the scale, the blend curve, the equation curve, the tangent, Auto Constrain, the coordinates written as expressions, the change) and case: blocked by the sketch's own constraints and dimensions, counted after a colon (<code>the fillet can't hold with other constraints of the sketch (in conflict: 1)</code>), by projected or fixed geometry alone (<code>the new dimension can't hold with fixed geometry</code>, no detail then: it says it all), or by nothing but what the change adds itself (<code>the fillet can't hold</code>). The agents' detail names them: <code>the Equal between two lines can't hold with the fillet</code>; the <code>[conflicts: k14]</code> line follows the whole text.</li>
+<li><strong>A partly redundant item</strong> (information in the <code>sketch</code> query's <code>notices</code>): one message for each kind of constraint and dimension and for one or several degrees of freedom (<code>the Symmetry partly repeats the others; it still removes one degree of freedom</code>, <code>the radius partly repeats the others; it still removes 2 degrees of freedom</code>); its <code>target</code> paints it, <code>partly_redundant</code> gives its id and count.</li></ul>
+<p>The application reads the blocking item's words for its Replace notices from the detail (<code>splitConflict</code>), and the Sketch Palette shows a sketch's <code>error</code> without its detail.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shell: slit holes at 1000 mm, a split on a hole's floor, holes near a spline side – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="shell-slit-holes-at-1000-mm-a-split-on-a-holes-floor-holes-near-a-spline-side">Shell: slit holes at 1000 mm, a split on a hole's floor, holes near a spline side</h1>
+<p>The first round made the cavity fill a blind hole that breaks through a spline side by a slit. Four shells of the same kind were still refused, each &quot;the offset faces do not close up&quot;. Three causes are now fixed:</p>
+<ul>
+<li><strong>At 1000 mm scale</strong> (an outline 2400 mm across, a hole 150 mm across): the check that the filled body less the hole's cylinder gives the body back found the filled body outside the cylinder and the body as large as the whole body. The filled body's face on the spline side, rebuilt over the slit, lies on the body's side within a few millionths of the body's size. At that size this is more than the boolean's own tolerance, so the boolean took the two for different faces. Where the plain measure fails, the check now measures again with a fuzzy value of a millionth of the body's size. The volumes must still agree within the check's tolerance.</li>
+<li><strong>A split on a hole's floor</strong>: the body below the split has its top on two faces, the plane's section and the hole's floor, and the floor's rim meets the side at a knife-edge angle. The geometry kernel's inward offset failed on them, both the shell's and the cavity's. Where the cavity of the body as it is builds nothing, the cavity is built from the same body with its faces on one plane made one where they meet (both kept, or both removed), each merged face named with the names of the faces it comes from.</li>
+<li><strong>Holes nearer than twice the wall to a side</strong> (a pattern's holes): their walls are thin, and each hole was taken away as a thin part, its cut left unfilled. Of three such holes the third could not be taken away, and the inward offset was then invalid or empty. Like a cut's floors, the walls of a cut with no thin face beside them now go with their cut: the hole is filled, and its cylinder grown by the wall keeps the wall round it. The bore a modelled thread runs along stays as it was, because the teeth beside it are thin.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

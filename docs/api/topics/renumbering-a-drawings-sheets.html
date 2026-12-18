@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Renumbering a drawing's sheets – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="renumbering-a-drawings-sheets">Renumbering a drawing's sheets</h1>
+<p>After a drawing's sheets are moved (<code>move_drawing_sheet</code>), their default names no longer follow their order (<code>Sheet3</code>, <code>Sheet1</code>, <code>Sheet2</code>). <code>renumber_drawing_sheets</code> numbers them again.</p>
+<div class="table"><table>
+<thead><tr><th>Command</th><th>Fields</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>renumber_drawing_sheets</code></td><td><code>drawing</code></td><td><code>drawing</code>, <code>renamed</code> (how many names changed); undo step <code>Renumber Sheets of Drawing1</code></td></tr>
+</tbody></table></div>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;renumber_drawing_sheets&quot;, &quot;drawing&quot;: &quot;D1&quot;}</code></pre>
+<p>A default name is <code>Sheet</code> followed by digits only (<code>Sheet3</code>, <code>Sheet12</code>). Each sheet with one is renamed <code>Sheet&lt;n&gt;</code>, <code>n</code> its place in the drawing from 1; a sheet with any other name keeps it, and its place still counts (<code>Sheet4</code>, <code>Assembly</code>, <code>Sheet1</code> become <code>Sheet1</code>, <code>Assembly</code>, <code>Sheet3</code>). Only names change: the order, the views, annotations, notes, templates and title blocks stay, and the title blocks' sheet numbers, which follow the places, are the same. One undo step; when every default name already matches, <code>renamed</code> is 0 and there is no change and no undo step. A drawing that is not there is refused.</p>
+<p>In the drawing editor: app/COMMANDS.md, &quot;Renumber Sheets&quot;.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>retarget_comment – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="retarget_comment"><code>retarget_comment</code></h1>
+<p>Pins a comment to another target.</p>
+<p>A command of <a href="../topics/comments.html">Comments</a>. Run as <code>{&quot;cmd&quot;: &quot;retarget_comment&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>id</code></td><td>string</td><td></td><td></td><td>yes</td><td>The comment (C3)</td></tr>
+<tr><td><code>target</code></td><td>object</td><td>mm</td><td></td><td>yes</td><td>What the comment is pinned to: {&quot;feature&quot;}, {&quot;body&quot;} with face, edge or vertex, {&quot;sketch&quot;} with curve, point, constraint or dimension, {&quot;parameter&quot;}, {&quot;at&quot;: [x, y, z]} (mm in its component's coordinates) with component, or {&quot;design&quot;: true} (the whole design, also an empty one); occurrence places a body or a point's component</td></tr>
+</tbody></table></div>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;retarget_comment&quot;,
+  &quot;id&quot;: &quot;C1&quot;,
+  &quot;target&quot;: {
+    &quot;feature&quot;: &quot;F3&quot;
+  }
+}</code></pre>
+<h2 id="result">Result</h2>
+<p>changed.</p>
+<p><code>changed</code>; clears <code>orphaned</code> and takes the new target's place (none for a parameter or the whole design, never the old target's); undo step <code>Retarget C1</code>, none when nothing changes</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

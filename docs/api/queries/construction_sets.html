@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>construction_sets – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="construction_sets"><code>construction_sets</code></h1>
+<p>Lists the construction sets with their members and which one is active.</p>
+<p>A query of <a href="../topics/construction-sets.html">Construction sets</a>. Asked as <code>{&quot;query&quot;: &quot;construction_sets&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<p>No fields.</p>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;query&quot;: &quot;construction_sets&quot;
+}</code></pre>
+<h2 id="result">Result</h2>
+<p>every set in the order added: <code>name</code>, <code>component</code>, <code>component_name</code>, <code>active</code>, <code>members</code> in the order they joined: each with <code>kind</code> (<code>feature</code>, <code>body</code>), its uid (<code>feature</code> or <code>body</code>), <code>name</code> (its current name), <code>type</code> (a feature's: <code>sketch</code>, <code>spatial_sketch</code>, <code>construction_plane</code>, …), <code>exists</code> (its item, or the feature that made the body, is in the design) and <code>active</code> (false for a feature suppressed or after the timeline marker, and a body not at the marker)</p>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li>A name listed twice and two active sets are refused; a set of a component the file does not have and a member whose item it does not have are left out when the design is read.</li></ul>
+<h2 id="in-the-reference">In the reference</h2>
+<ul>
+<li><strong>The design file</strong> keeps the sets in <code>construction_sets</code> (<code>name</code>, <code>component</code> unless the root, <code>&quot;active&quot;: true</code> on the active one, <code>members</code>), left out when there are none, so a design saved before has none and keeps its Browser as it was. A name listed twice and two active sets are refused; a set of a component the file does not have and a member whose item it does not have are left out when the design is read.</li></ul>
+<p>In the application: the sets' rows before each component's Bodies folder in the Browser, New Construction Set on a component's row and in the Surface tab's Construct group with Deactivate Construction Set (app/COMMANDS.md &quot;Construction Sets&quot;).</p>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/construction-sets.html">Construction sets</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

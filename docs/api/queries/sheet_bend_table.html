@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sheet_bend_table – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="sheet_bend_table"><code>sheet_bend_table</code></h1>
+<p>Lists the bend tables MitCad ships, and gives the rows and CSV text of the bend table of sheet rules, of an allowance as the rules take it, or of a shipped table.</p>
+<p>A query of <a href="../topics/bend-tables-and-unfold-equations.html#sheet_bend_table-query">Bend tables and unfold equations › <code>sheet_bend_table</code> query</a>. Asked as <code>{&quot;query&quot;: &quot;sheet_bend_table&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<p>The reference's text below describes its fields.</p>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;query&quot;: &quot;sheet_bend_table&quot;
+}</code></pre>
+<pre><code class="language-json">{
+  &quot;query&quot;: &quot;sheet_bend_table&quot;,
+  &quot;rules&quot;: &quot;F1&quot;
+}</code></pre>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li>Rules of another method are refused (&quot;the allowance is a k factor, not a bend table&quot;).</li></ul>
+<h2 id="in-the-reference">In the reference</h2>
+<p><code>{&quot;query&quot;:&quot;sheet_bend_table&quot;}</code> (MCP read-only) lists the shipped tables; with one of <code>rules</code> (sheet rules whose allowance is a bend table), <code>allowance</code> (an allowance as the rules take it, with <code>rows</code>, <code>preset</code> or <code>csv</code>: what a panel has) or <code>preset</code> (a shipped table's id) it also gives that table (the export), settled as a command would settle it:</p>
+<pre><code class="language-json">{&quot;query&quot;:&quot;sheet_bend_table&quot;,&quot;rules&quot;:&quot;F1&quot;}
+{&quot;presets&quot;:[{&quot;id&quot;:&quot;steel&quot;,&quot;label&quot;:&quot;Steel&quot;,&quot;rows&quot;:264},…],
+ &quot;values&quot;:&quot;allowance&quot;,&quot;preset&quot;:&quot;steel&quot;,&quot;rows&quot;:[{&quot;thickness&quot;:0.5,&quot;radius&quot;:0.5,&quot;angle_deg&quot;:5,&quot;value&quot;:0.058},…],
+ &quot;csv&quot;:&quot;thickness_mm,radius_mm,angle_deg,allowance_mm\r\n0.5,0.5,5,0.058\r\n…&quot;}</code></pre>
+<p>Rules of another method are refused (&quot;the allowance is a k factor, not a bend table&quot;).</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

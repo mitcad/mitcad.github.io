@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blend Curve from open edges of surface bodies – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="blend-curve-from-open-edges-of-surface-bodies">Blend Curve from open edges of surface bodies</h1>
+<pre><code class="language-json">{&quot;type&quot;: &quot;blend_curve&quot;,
+ &quot;first&quot;: {&quot;curve&quot;: {&quot;body&quot;: &quot;F2.b0&quot;, &quot;free_edges&quot;: {&quot;opening&quot;: {&quot;faces&quot;: [&quot;F2:side(c1)&quot;]}, &quot;at&quot;: [[10, 0, 10]]}},
+           &quot;end&quot;: &quot;end&quot;, &quot;continuity&quot;: &quot;curvature&quot;},
+ &quot;second&quot;: {&quot;curve&quot;: {&quot;body&quot;: &quot;F4.b0&quot;, &quot;free_edges&quot;: {&quot;opening&quot;: {&quot;faces&quot;: [&quot;F4:side(c1)&quot;]}, &quot;at&quot;: [[50, 0, 10]]}},
+            &quot;end&quot;: &quot;start&quot;}}</code></pre>
+<ul>
+<li><code>curve</code> <code>{&quot;body&quot;, &quot;free_edges&quot;}</code>: <code>free_edges</code> an <code>openings</code> entry of the surface features (<code>opening</code>, optional <code>faces</code>, <code>at</code>); its point (in the coordinates of the body's component, as the view names a free edge by its middle) picks the opening's edge nearest it, which must be one edge (an entry without a point: the opening's only edge). <code>end</code> is the edge's start or end in the direction of its curve, as for a named edge; either end may be a free edge, a named edge or a sketch curve.</li>
+<li>The edge is found again on every recompute, so the blend follows the surface when it changes; its end's point, direction outward and curvature vector come from its curve as a named edge's do. Reorient Design turns the point.</li>
+<li><code>links</code>: a free edge of another component's body is linked as a named edge is; its point stays in that component's coordinates and is moved with the body.</li>
+<li>Failures, in words: an edge the surface no longer has where the end was picked (<code>the open edge of the blend's first end is no longer on its surface: pick the end again</code>, or <code>… second end …</code>), an entry that picks several edges (<code>the open edges of the blend's first end are several edges: pick one edge near the end to join</code>), a closed one (<code>a closed curve has no end to blend from: pick an open curve</code>).</li>
+<li>The <code>sketch_curve_ends</code> query takes such a <code>curve</code> too and answers where the edge starts and ends.</li>
+<li>The panel (<code>solid.blend_curve</code>, app/COMMANDS.md) takes an open edge picked in the view or selected before the command into <em>Curve 1</em> and <em>Curve 2</em>.</li></ul>
+<p>Blend Surface between two surfaces' open edges (the same report) needs no new form: its sides' <code>openings</code> entries with a point each pick single free edges; the panel's Whole Opening now starts off for Blend Surface, so that a click on an open edge takes that edge (app/COMMANDS.md).</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

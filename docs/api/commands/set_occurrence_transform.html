@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>set_occurrence_transform – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="set_occurrence_transform"><code>set_occurrence_transform</code></h1>
+<p>Places an occurrence.</p>
+<p>A command of <a href="../topics/components-and-occurrences.html#component-commands-and-queries">Components and occurrences › Component commands and queries</a>. Run as <code>{&quot;cmd&quot;: &quot;set_occurrence_transform&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>occurrence</code></td><td>string</td><td></td><td></td><td>yes</td><td>The occurrence: its uid (O3), name (Bracket:1) or path from the root (O1/O4)</td></tr>
+<tr><td><code>transform</code></td><td>array of array of number or object</td><td>mm or rad</td><td></td><td>yes</td><td>Its placement: 3 or 4 rows of 4 numbers (a rotation and a translation in mm), or {&quot;translation&quot;: [x, y, z] (mm, default 0), &quot;rotation&quot;: {&quot;axis&quot;: [x, y, z], &quot;angle&quot;: a number in radians or a text with an angle unit (&quot;90 deg&quot;), right-handed}} (the rotation about an axis through the origin, applied first)</td></tr>
+<tr><td><code>capture</code></td><td>boolean</td><td></td><td><code>false</code></td><td>no</td><td>Capture the position as a feature on the timeline</td></tr>
+</tbody></table></div>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;set_occurrence_transform&quot;,
+  &quot;occurrence&quot;: &quot;O1&quot;,
+  &quot;transform&quot;: {
+    &quot;rotation&quot;: {
+      &quot;angle&quot;: 1.5,
+      &quot;axis&quot;: [
+        0,
+        0,
+        1
+      ]
+    },
+    &quot;translation&quot;: [
+      0,
+      0,
+      20
+    ]
+  }
+}</code></pre>
+<h2 id="result">Result</h2>
+<p>feature (the position captured on the timeline, or null).</p>
+<p><code>feature</code>: the capture, or null</p>
+<h2 id="in-the-reference">In the reference</h2>
+<ul>
+<li>A <code>transform</code> is 3 or 4 rows of 4 numbers (a 4x4 matrix ends with <code>[0, 0, 0, 1]</code>), or <code>{&quot;translation&quot;: [x, y, z], &quot;rotation&quot;: {&quot;axis&quot;: [x, y, z], &quot;angle&quot;: a}}</code> (both optional; the rotation about the origin comes first). The same in <code>create_component</code>, <code>set_occurrence_transform</code>, <code>copy_occurrence</code>, <code>paste_new</code>, <code>insert_component</code>, <code>insert_board</code> and <code>pose_occurrence</code>'s <code>by</code>.</li></ul>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/components-and-occurrences.html">Components and occurrences</a></li>
+<li><a href="../topics/components-and-occurrences.html#component-commands-and-queries">Components and occurrences › Component commands and queries</a></li>
+<li><a href="../topics/joints.html#placements-kept-rigid">Joints › Placements kept rigid</a></li>
+<li><a href="../topics/import-and-export.html#design-files-of-other-formats-as-components">Import and export › Design files of other formats as components</a></li>
+<li><a href="../topics/a-whole-design-linked-with-its-components.html">A whole design linked with its components</a></li>
+<li><a href="../topics/rigid-groups-hold-where-they-were-made.html">Rigid Groups hold where they were made</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

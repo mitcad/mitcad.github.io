@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sketch splines the geometry kernel cannot build – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="sketch-splines-the-geometry-kernel-cannot-build">Sketch splines the geometry kernel cannot build</h1>
+<p>Two gaps stayed: a sketch made by Insert DXF before still held the splines as the drawing wrote them, which showed only their points, and a curve the kernel could not build vanished from the view after Finish Sketch with no message.</p>
+<p><strong>Saved designs.</strong> When a design file loads, a sketch's spline by control points whose knots the kernel does not take (an inner knot more than <code>degree</code> times, an end knot more than <code>degree + 1</code> times, knots within 1e-9 one as the view groups them) is made in the form it builds with Insert DXF's rule (<code>kernel_pieces</code>): one spline where its pieces meet (1e-6 mm), with one control point at each joint; split where they do not; the extra copies of an end knot dropped with the control points they leave without influence. The pieces keep the sketch's own point entities: the first keeps the spline's id (its constraints and references stay on it), the others get new ids, right after it in <code>entities</code>. A control point no spline uses any more is removed when nothing else in the sketch names it (no curve, constraint, dimension, offset, pattern, projection, block or step) and it is not fixed; it stays otherwise. The load's warnings (shown when the design opens) say what was changed per sketch: <code>sketch Sketch1: splines saved in a form the geometry kernel cannot build, so that they were not shown and bounded no profile, are now in the form it builds, with the same shape; joined into one spline where their pieces meet: 1</code> (and <code>split where their pieces do not meet: 1, now 2 splines</code>, <code>without the end control points that had no influence on their shape: 1</code>). A spline that cannot be a curve at all (a weight that is not positive, decreasing knots, no length) stays as it is and is named by the recompute. Saved again, the design opens without the warning.</p>
+<p><strong>The recompute names a curve the kernel refuses.</strong> After its solve, a sketch asks the kernel about every curve the view gets as a spline (splines by control points, fit point splines, conics), built as the view builds it (knots within 1e-9 one, a knot vector of the wrong length the clamped uniform one). A curve the kernel cannot build is named in the sketch's warnings at the box of its control points: <code>a spline of the sketch cannot be built by the geometry kernel, so it is not shown and bounds no profile: a knot inside it repeats more often than its degree</code> (or <code>a knot at one of its ends repeats more often than its degree plus one</code>, <code>its knots decrease</code>, <code>all its knots are the same, so it has no length</code>, else the kernel's own reason). Every other curve is shown and bounds profiles as before. The view also logs the sketch and curve it leaves out.</p>
+<p>Unchanged: Insert DXF and Insert SVG, Finish Sketch's single undo step, and every spline the kernel takes.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

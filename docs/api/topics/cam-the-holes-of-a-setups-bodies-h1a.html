@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAM: the holes of a setup's bodies (H1a) – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="cam-the-holes-of-a-setups-bodies-h1a">CAM: the holes of a setup's bodies (H1a)</h1>
+<p><strong>The query <code>cam_holes</code></strong> <code>{setup}</code> lists the holes and bosses of a milling setup's bodies whose axes lie along the setup's Z (within 0.1°), in work coordinates, the design unchanged; a lathe setup is refused.</p>
+<ul>
+<li><code>holes</code>: <code>{id, kind: hole|boss, body, occurrence, faces, center: [x, y], diameter, top, bottom, depth, end, partial, countersink, open, steps, thread}</code>; <code>occurrence</code> the placement it is in (<code>&quot;O1/O4&quot;</code>, left out for the root's bodies and a nest's copies): a component placed twice gives each hole twice, alike. <code>feature</code> and <code>feature_hole</code> (H1c): the Hole feature that made it (by its faces' names, a copy's or a thread's piece's too) and the hole's index there; <code>thread</code> (H1c) its Hole feature's thread <code>{designation (&quot;M6x1 - 6H&quot;, &quot; LH&quot; when left handed), major, minor, pitch, hand: right|left, modelled, depth (from the hole's start; null: the whole wall), tapers}</code>, else null. A tapped hole whose modelled thread took its wall's face is still found, by the bore the Hole feature measured before the thread, while that bore is still in the body (empty out to its wall, material around it): not after a later feature filled it, moved the body or cut a wider hole there, nor when the kernel cannot tell. The pieces of a split face are one wall; coaxial walls meeting end to end (or across a cone that meets both) are one hole with <code>steps</code> from the top down (<code>{diameter, top, bottom}</code>): a counterbore over its hole, a counter-drill. A hole's <code>diameter</code> is its smallest step, a boss's its largest.</li>
+<li><code>end</code> (a hole's; a boss's null): <code>drill_point</code> when a cone on its axis meets its lowest wall's bottom, <code>through</code> when there is no material just under that bottom on the axis (a floor thinner than 0.02 mm is a break-out), else <code>flat</code>.</li>
+<li><code>partial</code>: a wall's area is less than 98% of a whole turn (an open side at an edge). <code>countersink</code>: a cone meets the top.</li>
+<li><code>open</code>: no material just over the top, so a tool comes to it from the setup's side (false: drilled from the other side, under a ledge). With a kernel that cannot test points it is true only when the top is the body's highest point, else null (not known); <code>through</code> likewise only when the bottom is the body's lowest point.</li>
+<li>The order: holes before bosses, by diameter, then from the highest top, then by Y and X.</li>
+<li><code>groups</code>: alike holes (the same kind, steps, end, partial, countersink, open and thread with its depth): <code>{kind, diameter, depth, top, end, thread, steps, partial, count, holes}</code>, <code>holes</code> their ids.</li></ul>
+<p>With a drilling, <code>operation</code> (the one edited) and/or <code>changes</code> (its fields as <code>cam_operation_edit</code> takes them; a new one's with <code>kind</code> and <code>tool</code>, as <code>cam_operation_auto</code>), the answer also has <code>drilled</code>: <code>{picked, added}</code> the ids of the holes it picks and its Hole Selection adds, or <code>{error}</code> with the rule's refusal, and its <code>fix</code> where one is known (idea A1): <code>{bottom}</code> for a found blind hole too shallow, the deepest Bottom (work Z, rounded up to 0.01 mm) that keeps the tip in every found blind hole. The Drill panel offers it as a button.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

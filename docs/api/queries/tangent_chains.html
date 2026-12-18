@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tangent_chains – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="tangent_chains"><code>tangent_chains</code></h1>
+<p>Lists the tangent chains of a body's edges at the timeline marker: what a pick takes with Tangent Chain on.</p>
+<p>A query of <a href="../topics/identities-and-names.html#suggestions-for-an-edge-that-is-not-found">Identities and names › Suggestions for an edge that is not found</a>. Asked as <code>{&quot;query&quot;: &quot;tangent_chains&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<p>The reference's text below describes its fields.</p>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;body&quot;: &quot;F2.b0&quot;,
+  &quot;query&quot;: &quot;tangent_chains&quot;
+}</code></pre>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li>An edge name that finds no edge by these rules still fails.</li>
+<li>They are suggestions only: the feature fails, its stored reference is not changed and no feature takes a suggested edge.</li>
+<li>A name found again by rule 3 (one edge) is used with its warning, and a tie fails with its candidates, as above.</li></ul>
+<h2 id="in-the-reference">In the reference</h2>
+<p>An edge name that finds no edge by these rules still fails. Its error (<code>the body has no edge E{…}</code>, <code>edge E{…} no longer exists after Chamfer1</code>, <code>edge E{…} does not exist because Fillet1 failed</code>) is followed by at most five existing edges of the body that share one of the name's faces as rules 1 and 2 find them, each with the face it has in place of the name's other face, and how many more there are:</p>
+<pre><code class="language-text">edge E{F2:end(r{…})|F2:side(c1[c4,c2])} no longer exists after Chamfer1;
+existing edges of body F2.b0 that share a face with it (suggestions only,
+not applied): E{F2:end(r{…})|F3:chamfer(E{…})} (F3:chamfer(E{…}) instead
+of F2:side(c1[c4,c2])), E{F2:side(c1[c4,c2])|F3:chamfer(E{…})}
+(F3:chamfer(E{…}) instead of F2:end(r{…})), … and 3 more</code></pre>
+<ul>
+<li>They are suggestions only: the feature fails, its stored reference is not changed and no feature takes a suggested edge. Pick one and edit the feature. A name found again by rule 3 (one edge) is used with its warning, and a tie fails with its candidates, as above.</li>
+<li>Best first: edges between the same two faces (another <code>#k</code>), then, for a missing piece of a modelled thread, the edges between another piece of that thread and the name's other face (the thread's pieces renumbered, before the edges that keep the piece number), then edges whose other face was made on the name's other face (a chamfer or fillet of the edge, an offset of the face), then edges whose other face is like it by rule 2, then the rest; each group in text order.</li>
+<li>None when neither face of the name is found (a face found only as a tie counts as not found), when the faces found have no edges, or when the geometry kernel cannot list edges.</li>
+<li>The lookup reads the body's edge list once, reads only the names that hold a found face, and keeps only the best five: a large body's edges never fill the message.</li>
+<li>The <code>tangent_chains</code> query's error for an edge the body lacks lists them the same way.</li></ul>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/feature-definitions.html#shell-a-faces-own-wall-exactly-as-thick-as-the-body-is-deep">Feature definitions › Face features: shell, draft, offset_face, delete_face, replace_face, split_body, split_face › Shell: a face's own wall exactly as thick as the body is deep</a></li>
+<li><a href="../topics/feature-definitions.html#patterns">Feature definitions › Patterns</a></li>
+<li><a href="../topics/queries.html">Queries</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

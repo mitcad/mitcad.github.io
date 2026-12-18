@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Network curves of curve features – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="network-curves-of-curve-features">Network curves of curve features</h1>
+<p>GitHub mitcad/. A <code>boundary_surface</code> network's <code>u</code> and <code>v</code> take, beside sketch curves, edges and points, the curve of a feature that makes one (a Blend Curve, an Intersection Curve, a Helix Curve, an Isoparametric Curve, a Curve on Face, an Offset Curve, a Composite Curve, ...), named as a path names it, one entry per curve:</p>
+<pre><code class="language-json">{&quot;type&quot;: &quot;boundary_surface&quot;,
+ &quot;u&quot;: [{&quot;body&quot;: &quot;F2.b0&quot;, &quot;edges&quot;: [&quot;E{F2:side(c18)|F2:side(c1)}&quot;]},
+       {&quot;body&quot;: &quot;F3.b0&quot;, &quot;edges&quot;: [&quot;E{F3:side(c18)|F3:side(c1)}&quot;]}],
+ &quot;v&quot;: [{&quot;feature&quot;: &quot;F11&quot;}, {&quot;feature&quot;: &quot;F12&quot;}]}</code></pre>
+<ul>
+<li>The feature refers to each such feature (<code>references</code>): it is evaluated after it and made again when it changes. Each is read as its curve's pieces in order along it and given to the kernel as one curve; pieces that do not join end to end (within the join tolerance of their size) are refused in words (&quot;a curve of the network is not one continuous curve&quot;), the agents' detail naming the feature and its pieces. A network runs through its curves (G0), so no plane goes with such a curve.</li>
+<li>Refused: a <code>feature</code> beside sketch curves, edges or a point in one entry (<code>a boundary curve is sketch curves, a body's edges, a feature's curve or a point, one of them</code>); a feature that makes no curve (a person reads that a curve of the network is a feature that makes no curve, agents which feature).</li>
+<li>A failure of the network names a feature's curve in its agents' legend as <code>the curve of BlendCurve1</code> (A network whose curves run on past their crossings).</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

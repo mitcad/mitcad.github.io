@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A pose changes no shape – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="a-pose-changes-no-shape">A pose changes no shape</h1>
+<p>GitHub mitcad/. An Assembly Pose (&quot;Assembly Pose&quot; above) moves where a component is shown and keeps its as-built shape: a cut made in another component (Extrude, Revolve or Hole, with its <code>cut_scope</code>) lands on a posed component where it lands as built, and the pose moves the cut part rigidly, the hole with it. Reset Pose gives the same shapes; so does a design without poses.</p>
+<ul>
+<li><strong>Which placements a feature reads:</strong> a feature that places occurrences (<code>move_occurrence</code>, <code>capture_position</code>, and the joints' family: joints, as-built joints, Pocket Insert, rigid groups, constraint sets, motion links) reads the poses, so that joints and constraints still start from them. Every other feature reads each posed occurrence where it is built: cuts through it, linked geometry (sketch projections, tools, references, datums of other components), Envelope, Pattern of components and Pattern at Points, Flex, Bound Length, Join Elsewhere, mortise and tenon placements.</li>
+<li><strong>Where a posed occurrence is built</strong> while the timeline goes on: its own placement, moved by the same Moves of it as its pose. Once a feature puts it somewhere (a captured position, a pattern, a joint, a constraint), it is built where that puts it.</li>
+<li><strong>A cut made or edited while its target is posed</strong> is computed against the as-built placement; its preview shows the result on the posed part, where it will be. The kept frame of a machined occurrence is taken where it is built as well.</li>
+<li><strong>Export and print</strong> write the bodies' as-built shapes; each placed where the design shows it (<code>export_bodies</code>), a posed one at its pose.</li>
+<li>The cut results do not change with a pose: a pose change recomputes from the start, and the cuts' cached results stay valid (they read the as-built placements).</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

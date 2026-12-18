@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Flat Pattern view turned to its other side – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="a-flat-pattern-view-turned-to-its-other-side">A Flat Pattern view turned to its other side</h1>
+<p>A Flat Pattern view (commands-2.md, &quot;Flat Pattern views&quot;) turns to the other side of its blank when its Flip changes (<code>edit_drawing_view</code> <code>flipped</code>, &quot;A Flat Pattern view's Flip&quot;) and when the Seen From of the body it shows changes (<code>set_flat_pattern</code> <code>reference_side</code>). It then looks along the reversed eye with its x axis reversed, and every point of the blank lies at its mirror image in the view's coordinates (about the view's origin, which stays at the view's place). What the view keeps in its coordinates follows, so that it stays on the same features:</p>
+<ul>
+<li>each detail view of it keeps enlarging what it enlarged: its circle's centre (in the view's coordinates) is mirrored; the detail's own place on the sheet stays;</li>
+<li>its breaks (and its details') take out the mirrored band;</li>
+<li>each annotation of the view and of its details keeps its picks (model topology of the developed blank and bend lines, found again on the other side with the same names and values) and its places are mirrored: where a leader's pick was clicked (<code>at</code>); a note's, a datum label's, a feature control frame's, a surface finish symbol's, a balloon's, a weld symbol's, an edge break symbol's and a hole callout's text (or circle, or reference line) moves to the mirrored place by its arrow; a dimension's line and text go to the mirrored places on the features (its text on the same side of its line), a horizontal or vertical dimension measuring along the mirrored direction (an ordinate with <code>turn</code> 180, so that it gives the same value); a surface finish symbol's rotation is mirrored and it stands on the other side of its pick's own direction; a center mark's ends moved by hand swap left and right.</li></ul>
+<p>The mirror is worked out from the view's axes before and after, as it is drawn, so it holds for a view turned on the sheet too (a view with breaks turns by quarter turns only). A Flip edit is one undo step, as before. A Seen From change turns every Flat Pattern view of the body in every drawing, flipped or not, carrying their details and annotations, and the change and the drawings are one undo step (<code>Edit Flat Pattern</code>); a drawing the design cannot change (a linked component's) keeps its places. A <code>set_flat_pattern</code> that keeps the side and the fixed panel (Show Flat Pattern) carries nothing; another fixed panel carries what the views keep with the blank's turn and move.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

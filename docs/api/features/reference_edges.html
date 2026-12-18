@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>reference_edges – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="reference_edges"><code>reference_edges</code></h1>
+<p>Faces or an edge chain of bodies of the design, also of bodies of other components, reused as 3D geometry of the feature's component and linked to their sources.</p>
+<p>A feature definition of type <code>reference_edges</code> is the <code>def</code> of <a href="../commands/add_feature.html">add_feature</a> and <a href="../commands/edit_feature.html">edit_feature</a>, and what the <code>feature</code> query gives; its section: <a href="../topics/reference-faces-and-reference-edges.html">Reference Faces and Reference Edges</a>.</p>
+<h2 id="fields">Fields</h2>
+<p>The section below describes its fields.</p>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{&quot;type&quot;: &quot;reference_faces&quot;, &quot;sources&quot;: [
+  {&quot;body&quot;: &quot;F3.b0&quot;, &quot;link&quot;: {&quot;source&quot;: &quot;O1&quot;}, &quot;faces&quot;: [&quot;F3:end(r{...})&quot;]},
+  {&quot;body&quot;: &quot;F7.b0&quot;, &quot;link&quot;: {&quot;source&quot;: &quot;O2&quot;}, &quot;faces&quot;: [&quot;F7:end(r{...})&quot;]}]}
+{&quot;type&quot;: &quot;reference_edges&quot;, &quot;sources&quot;: [
+  {&quot;body&quot;: &quot;F3.b0&quot;, &quot;link&quot;: {&quot;source&quot;: &quot;O1&quot;}, &quot;edges&quot;: [&quot;E{F3:side(...)|F3:end(...)}&quot;, &quot;...&quot;]}]}</code></pre>
+<h2 id="in-the-reference">In the reference</h2>
+<p>Faces or an edge chain of bodies of the design, also of bodies of other components, reused as 3D geometry of the feature's component and linked to their sources. Each source is one body with its picks and, for a body of another component, its link as a Derive's (<code>{&quot;source&quot;: &lt;occurrence path&gt;, &quot;target&quot;: &lt;path&gt;}</code>):</p>
+<pre><code class="language-json">{&quot;type&quot;: &quot;reference_faces&quot;, &quot;sources&quot;: [
+  {&quot;body&quot;: &quot;F3.b0&quot;, &quot;link&quot;: {&quot;source&quot;: &quot;O1&quot;}, &quot;faces&quot;: [&quot;F3:end(r{...})&quot;]},
+  {&quot;body&quot;: &quot;F7.b0&quot;, &quot;link&quot;: {&quot;source&quot;: &quot;O2&quot;}, &quot;faces&quot;: [&quot;F7:end(r{...})&quot;]}]}
+{&quot;type&quot;: &quot;reference_edges&quot;, &quot;sources&quot;: [
+  {&quot;body&quot;: &quot;F3.b0&quot;, &quot;link&quot;: {&quot;source&quot;: &quot;O1&quot;}, &quot;edges&quot;: [&quot;E{F3:side(...)|F3:end(...)}&quot;, &quot;...&quot;]}]}</code></pre>
+<ul>
+<li><strong><code>reference_faces</code></strong> makes one new surface body <code>&lt;F&gt;.b0</code>: each source's faces copied in place (as <code>offset_surface</code> copies them at 0) and moved into the feature's coordinates by its link. Source j's faces are named <code>&lt;F&gt;:inst&lt;j+1&gt;(&lt;F&gt;:offset(&lt;face&gt;))</code>. The copies of several sources stay separate faces of one body (a compound): faces of two bodies that touch are never sewn into a solid. The body is renamed with <code>rename_body</code> and exported with that name as one body (STEP writes the body's name).</li>
+<li><strong><code>reference_edges</code></strong> makes the feature's 3D curve, as an Intersection Curve's (<code>feature_curves</code> lists it; paths, loft rails, Project and Intersect take <code>{&quot;feature&quot;: &quot;F5&quot;}</code>): the edges of every source joined end to end into one chain, its pieces <code>&lt;F&gt;:curve1</code>, <code>&lt;F&gt;:curve2</code>, ... in order.</li>
+<li><strong>Linked</strong> (the default), the reference reads its sources at its point of the timeline: it follows their edits and their occurrences' moves. It refers to the source bodies' features as any feature does.</li>
+<li>Its sources are kept for <code>link_reference</code> but not read, and it refers to nothing: the sources may change or be deleted.</li>
+<li><strong>A source that cannot be read</strong> fails the feature with what to select again: &quot;a face this reference copies can no longer be found on its source body: edit the reference and select its faces again&quot; (the same for edges), &quot;the source body of this reference is no longer in the design: edit the reference and select its geometry again&quot;, &quot;the occurrence that placed the source of this reference is gone: ...&quot;, &quot;the edges do not join end to end into one chain: ...&quot;; the detail names the source body and what the evaluation said.</li></ul>
+<p>The link is changed by two commands, each one undo step (<code>Detach &lt;name&gt;</code>, <code>Link &lt;name&gt;</code>):</p>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;detach_reference&quot;, &quot;feature&quot;: &quot;F5&quot;}
+{&quot;cmd&quot;: &quot;link_reference&quot;, &quot;feature&quot;: &quot;F5&quot;}</code></pre>
+<div class="table"><table>
+<thead><tr><th>Command</th><th>Fields</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>detach_reference</code></td><td><code>feature</code>: a linked <code>reference_faces</code> or <code>reference_edges</code> that built at the marker</td><td><code>feature</code>, <code>linked</code> (false), <code>status</code></td></tr>
+<tr><td><code>link_reference</code></td><td><code>feature</code>: a detached <code>reference_faces</code> or <code>reference_edges</code></td><td><code>feature</code>, <code>linked</code> (true), <code>status</code></td></tr>
+</tbody></table></div>
+<p><code>detach_reference</code> refuses another feature (&quot;only a reference of faces or edges is detached&quot;), a detached reference and one without a result at the marker. <code>link_reference</code> refuses a linked reference, and a link that would fail: &quot;the reference cannot be linked to its sources: &quot; with the reason the feature would give; it then stays detached (an <code>edit_feature</code> with new sources and no <code>detached</code> links it to them). The <code>timeline</code> query gives each reference's <code>source_link</code>: <code>&quot;linked&quot;</code> or <code>&quot;detached&quot;</code>.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

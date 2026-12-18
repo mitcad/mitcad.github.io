@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Narrow-face and cusp refusals of Fillet in its own words – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="narrow-face-and-cusp-refusals-of-fillet-in-its-own-words">Narrow-face and cusp refusals of Fillet in its own words</h1>
+<p>A Fillet whose rounding is wider than a face beside its edge, where the rounding cannot be built past that face, is refused as <code>the fillet is wider than the face beside its edge and would take that face away, but cannot meet the face beyond it</code>. Where the edge's corner meets other picked edges, the refusal used to go on with <code>at its corner with the bevels of 2 more edges</code>, in a Fillet.</p>
+<p>Edges that meet at a tangent, where the face ends in a cusp between them (a web's outer edge running tangentially into the foot of a boss standing on the web's top), are said to <code>meet tangentially on the face between them</code>, not <code>at 0.0 degrees</code>.</p>
+<p>Each web top strip ends at a boss in such a cusp, and one strip narrows to about 2 mm where the large boss cuts into it. Rounded with 1.5 mm, a strip picked as a face takes in both its long edges (together they take its 3 mm top away exactly) and the concave foot edges at its ends.</p>
+<p>A Fillet or Chamfer refused because <code>the fillet would leave the body open: the geometry kernel's result is not a closed solid</code> (or <code>the chamfer …</code>), where no other way builds it and no narrow face explains it, now carries places: the picked edges and faces, named in its detail (<code>the fillet of faces … would leave the body open: …</code>). The message keeps its words, and so its start.</p>
+<p>The pockets' rims, their floors and both together build as one valid closed solid. The strips, the outer edges and the rims with the outer edges, with and without Tangent Chain, either build as one valid closed solid or are refused in Fillet's words (no bevels), with places, and a cusp is never described as a narrow face. The corner words of the narrow-face refusal are checked on a tray whose 1 mm wall top is narrower than the dressup: roundings in Fillet, bevels in Chamfer.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

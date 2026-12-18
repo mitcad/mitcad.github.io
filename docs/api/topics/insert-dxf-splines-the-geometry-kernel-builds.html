@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Insert DXF: splines the geometry kernel builds – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="insert-dxf-splines-the-geometry-kernel-builds">Insert DXF: splines the geometry kernel builds</h1>
+<p>A drawing inserted into a sketch (<code>sketch.import_dxf</code>, Insert DXF in sketch mode, and Open of a <code>.dxf</code> as a new design, which inserts with it) keeps its splines' curves after Finish Sketch. The geometry kernel, which builds a sketch's profiles and through which the view draws its curves, takes a B-spline whose inner knots repeat at most <code>degree</code> times and whose end knots at most <code>degree + 1</code> times. A drawing may hold more: a chain of Bézier pieces written as one spline, each piece with end control points of its own (its inner knots <code>degree + 1</code> times), or an end knot repeated once more than a clamped end needs. The sketch's own solve takes such a spline, so it was inserted as drawn; its curves then showed in sketch mode only through the Curvature Comb and the control polygons, which the Sketch Palette draws itself, and after Finish Sketch the drawing was gone but for its points, also when the sketch was edited again.</p>
+<p>Each spline by control points now comes as the same curve in the form the kernel builds (<code>kernel_pieces</code>):</p>
+<ul>
+<li>knots closer than a billionth of the parameter range (at least of 1) are one, as the view groups them;</li>
+<li>an end knot repeated more than <code>degree + 1</code> times loses the extra copies with the control points they leave without influence;</li>
+<li>at an inner knot repeated more than <code>degree</code> times, where the control points on its two sides meet (within the insertion's 1e-6 mm) the sides are one spline with the knot there <code>degree</code> times and one control point (the later side's weights scaled so that its shape stays); where they do not meet, the spline is split there into two splines, each with ends of its own that join other curves as any spline's ends do;</li>
+<li>a piece whose control points all lie at one place is left out.</li></ul>
+<p>What cannot be a curve at all is left out with its reason in <code>warnings</code> (<code>entity 3 (layer 0): a spline with a weight that is not positive</code>, <code>… whose knots decrease</code>, <code>… without length</code>), and the rest of the drawing is inserted. Two entities the sketch refused the whole drawing for are taken too: a fit point spline with a fit point at the place of the one before (it takes it once), and an elliptical arc whose ends meet (nearly all round it is the ellipse; a sliver is left out, <code>an elliptical arc too short to keep</code>). Lines, arcs, circles, ellipses and splines the kernel takes as drawn, the joining of ends (1e-6 mm, and loose ends within 1e-4 mm), units, layers and placement are as before; Insert SVG makes each Bézier piece a spline of its own and is unchanged.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

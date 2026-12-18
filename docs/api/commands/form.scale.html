@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>form.scale – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="formscale"><code>form.scale</code></h1>
+<p>Scales cage vertices, edges and faces about a centre.</p>
+<p>A command of <a href="../topics/form-subdivision-surfaces-from-a-control-cage-form-and-form.html">Form: subdivision surfaces from a control cage: <code>form</code> and <code>form.*</code></a>. Run as <code>{&quot;cmd&quot;: &quot;form.scale&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>form</code></td><td>string</td><td></td><td></td><td>yes</td><td>The Form (its uid)</td></tr>
+<tr><td><code>center</code></td><td>array of number</td><td></td><td></td><td>no</td><td>The centre; left out: the selection's centre</td></tr>
+<tr><td><code>edges</code></td><td>array of array of integer</td><td></td><td></td><td>no</td><td>Edges</td></tr>
+<tr><td><code>faces</code></td><td>array of integer</td><td></td><td></td><td>no</td><td>Faces: ids in the whole cage (a negative id is the mirror image of a stored one on a symmetric cage; form_cage lists them)</td></tr>
+<tr><td><code>factor</code></td><td>number</td><td></td><td></td><td>no</td><td>One factor for every axis (not zero)</td></tr>
+<tr><td><code>factors</code></td><td>array of number</td><td></td><td></td><td>no</td><td>Instead of factor: factors along x, y and z (not zero)</td></tr>
+<tr><td><code>preview</code></td><td>boolean</td><td></td><td><code>false</code></td><td>no</td><td>Nothing changes: the answer has the edited cage and its limit mesh (3 steps), for an editor's drag</td></tr>
+<tr><td><code>vertices</code></td><td>array of integer</td><td></td><td></td><td>no</td><td>Vertices: ids in the whole cage (a negative id is the mirror image of a stored one on a symmetric cage; form_cage lists them)</td></tr>
+</tbody></table></div>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;form.scale&quot;,
+  &quot;faces&quot;: [
+    3
+  ],
+  &quot;factor&quot;: 1.5,
+  &quot;form&quot;: &quot;F1&quot;
+}</code></pre>
+<h2 id="result">Result</h2>
+<p>moved.</p>
+<p><code>moved</code></p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

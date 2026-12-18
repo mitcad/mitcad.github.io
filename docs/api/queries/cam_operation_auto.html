@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cam_operation_auto – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="cam_operation_auto"><code>cam_operation_auto</code></h1>
+<p>Gives the values a new or edited milling operation takes for its empty fields, such as its heights, bottom, step down, feeds and stepover, with where each comes from, without changing the design.</p>
+<p>A query of <a href="../topics/cam-the-values-of-a-milling-operations-empty-fields.html">CAM: the values of a milling operation's empty fields</a>. Asked as <code>{&quot;query&quot;: &quot;cam_operation_auto&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>setup</code></td><td></td><td></td><td></td><td></td><td>(id or name)</td></tr>
+<tr><td><code>operation</code></td><td></td><td></td><td></td><td></td><td>(the id of the operation edited; a new one when left out)</td></tr>
+<tr><td><code>changes</code></td><td></td><td></td><td></td><td></td><td>(the fields of <code>cam_operation_add</code>'s <code>operation</code>, a new one's with <code>kind</code> and <code>tool</code>; of <code>cam_operation_edit</code> for an edited one)</td></tr>
+</tbody></table></div>
+<p>The fields as the reference lists them; a blank Required means it does not say.</p>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;changes&quot;: {
+    &quot;inputs&quot;: [
+      {
+        &quot;body&quot;: &quot;F1.b0&quot;,
+        &quot;face&quot;: &quot;F2:bottom&quot;,
+        &quot;kind&quot;: &quot;face&quot;
+      }
+    ],
+    &quot;kind&quot;: {
+      &quot;type&quot;: &quot;pocket&quot;
+    },
+    &quot;tool&quot;: 1
+  },
+  &quot;query&quot;: &quot;cam_operation_auto&quot;,
+  &quot;setup&quot;: 1
+}</code></pre>
+<h2 id="result">Result</h2>
+<p><code>values</code>: <code>{field: entry}</code> for the fields that can be worked out now</p>
+<h2 id="in-the-reference">In the reference</h2>
+<p>The query <code>cam_operation_auto</code> gives the values a milling operation takes for its empty fields, before anything is generated; the operation panels show them as their Auto values. They are worked out by the code the toolpath is computed with, so Generate, the toolpath preview and the post cut with them. The design is unchanged.</p>
+<pre><code class="language-json">{&quot;query&quot;: &quot;cam_operation_auto&quot;, &quot;setup&quot;: 1,
+ &quot;changes&quot;: {&quot;kind&quot;: {&quot;type&quot;: &quot;pocket&quot;}, &quot;tool&quot;: 1,
+             &quot;inputs&quot;: [{&quot;kind&quot;: &quot;face&quot;, &quot;body&quot;: &quot;F1.b0&quot;, &quot;face&quot;: &quot;F2:bottom&quot;}]}}</code></pre>
+<p>An entry is <code>{value, source}</code> in millimetres (work Z for the heights and depths, millimetres per minute for the feeds, rpm for the spindle speed); <code>source</code> is <code>set</code> for a value the operation sets. The fields and the sources of their empty values:</p>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/auto-bottom-of-a-contour-on-picked-edges.html">Auto Bottom of a contour on picked edges</a></li>
+<li><a href="../topics/adaptive-clearings-both-ways-and-the-ramp-settings.html">Adaptive Clearing's Both Ways and the Ramp settings</a></li>
+<li><a href="../topics/cam-feed-height-lk4a.html">CAM: Feed Height (LK4a)</a></li>
+<li><a href="../topics/cam-setups-operations-and-machines.html">CAM: setups, operations and machines</a></li>
+<li><a href="../topics/cam-the-holes-of-a-setups-bodies-h1a.html">CAM: the holes of a setup's bodies (H1a)</a></li>
+<li><a href="../topics/cam-the-auto-bottom-of-an-operation-before-it-is-kept.html">CAM: the Auto Bottom of an operation before it is kept</a></li>
+<li><a href="../topics/cam-the-values-of-a-milling-operations-empty-fields.html">CAM: the values of a milling operation's empty fields</a></li>
+<li><a href="../topics/cam-machine-libraries-edited-in-place-and-tool-tables.html">CAM: machine libraries edited in place and tool tables</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

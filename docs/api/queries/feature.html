@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>feature – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="feature"><code>feature</code></h1>
+<p>Gives one feature: its name, type, status, errors, warnings and notices, its visibility and its definition.</p>
+<p>A query of <a href="../topics/queries.html">Queries</a>. Asked as <code>{&quot;query&quot;: &quot;feature&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>uid</code></td><td></td><td></td><td></td><td></td><td></td></tr>
+</tbody></table></div>
+<p>The fields as the reference lists them; a blank Required means it does not say.</p>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;query&quot;: &quot;feature&quot;,
+  &quot;uid&quot;: &quot;F4&quot;
+}</code></pre>
+<h2 id="result">Result</h2>
+<p><code>uid</code>, <code>name</code>, <code>type</code>, <code>suppressed</code>, <code>status</code>, <code>error</code> (only a failure), <code>level</code>, <code>notices</code> (when any), <code>visible</code>, <code>visible_set</code>, <code>warnings</code> (when any; also as notices), <code>import</code> (the import note, when any), <code>missing_profiles</code> (when any: the <code>profiles</code> references of its definition that no region of their sketch shares a curve with any more, <code>{&quot;sketch&quot;, &quot;region&quot;}</code>; an edit panel leaves them out), <code>def</code> (parameters by name)</p>
+<p>Answer: <code>name</code> given: that feature (of <code>type</code> when given); else the last feature before the timeline marker (of <code>type</code>): <code>uid</code>, <code>name</code>, <code>type</code>, <code>suppressed</code>, <code>status</code>, <code>error</code>, <code>rolled_back</code>, <code>operation</code> and <code>extent</code> where its definition has them, <code>def</code> (its definition with the parameters' values, mm and radians, in place of their names, cut to what a lesson checks, numbers, booleans, words of at most 64 characters without spaces or path separators, and the objects and lists of at most 64 of them, four levels deep; no field whose name has the word name, path, file, url, source, link or text)</p>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/values.html">Values</a></li>
+<li><a href="../topics/feature-definitions.html">Feature definitions</a></li>
+<li><a href="../topics/feature-definitions.html#profile-references-after-a-sketch-change">Feature definitions › Profile references after a sketch change</a></li>
+<li><a href="../topics/feature-definitions.html#box-cylinder-cone-sphere-torus">Feature definitions › box, cylinder, cone, sphere, torus</a></li>
+<li><a href="../topics/commands.html">Commands</a></li>
+<li><a href="../topics/commands.html#feature-names-are-not-unique">Commands › Timeline and parameters › Feature names are not unique</a></li>
+<li><a href="../topics/sketch-commands.html">Sketch commands</a></li>
+<li><a href="../topics/components-and-occurrences.html#component-commands-and-queries">Components and occurrences › Component commands and queries</a></li>
+<li><a href="../topics/saving-a-component-as-a-design.html">Saving a component as a design</a></li>
+<li><a href="../topics/joints.html">Joints</a></li>
+<li><a href="../topics/import-and-export.html#step-assemblies-as-components">Import and export › STEP assemblies as components</a></li>
+<li><a href="../topics/import-and-export.html#base-features-from-shapes">Import and export › Base features from shapes</a></li>
+<li><a href="../topics/import-and-export.html#freecad-import-fcstd">Import and export › FreeCAD import (.FCStd)</a></li>
+<li><a href="../topics/import-and-export.html#ipt-import">Import and export › .ipt import</a></li>
+<li><a href="../topics/import-and-export.html#rvt-import">Import and export › .rvt import</a></li>
+<li><a href="../topics/import-and-export.html#the-imports-outcomes-on-the-timeline">Import and export › The import's outcomes on the timeline</a></li>
+<li><a href="../topics/move-to-user-parameters-a-model-parameter-of-a-feature-or-a-sketch.html#move_to_user_parameters">Move to User Parameters: a model parameter of a feature or a sketch › <code>move_to_user_parameters</code></a></li>
+<li><a href="../topics/a-holes-number-of-holes.html">A hole's number of holes</a></li>
+<li><a href="../topics/punch.html">Punch</a></li>
+<li><a href="../topics/reference-faces-and-reference-edges.html">Reference Faces and Reference Edges</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

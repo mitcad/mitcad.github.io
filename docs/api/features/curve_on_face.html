@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>curve_on_face – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="curve_on_face"><code>curve_on_face</code></h1>
+<p>Each makes a 3D curve, the feature's curve (one piece <code>F5:curve1</code>): <code>makes_curve</code>, so it is a path as <code>{&quot;feature&quot;: &quot;F5&quot;}</code> (Sweep and Surface Sweep paths, Loft and Surface Loft rails, Pipe, Pattern on…</p>
+<p>A feature definition of type <code>curve_on_face</code> is the <code>def</code> of <a href="../commands/add_feature.html">add_feature</a> and <a href="../commands/edit_feature.html">edit_feature</a>, and what the <code>feature</code> query gives; its section: <a href="../topics/curves-on-faces-offset-curves-and-plane-sections.html">Curves on faces, offset curves and plane sections</a>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>points</code></td><td></td><td></td><td></td><td></td><td>2 to 200 points in order, in the coordinates of the face's body (where the view's clicks give them: the linked component's for a linked face); none twice in a row, all finite.</td></tr>
+<tr><td><code>source</code></td><td>value</td><td>mm</td><td></td><td></td><td>a path (paths: edges of a body, sketch curves, a curve feature's curve, a 3D sketch's curves), lying on the face within 0.01 mm (the import's geometric tolerance).</td></tr>
+<tr><td><code>face</code></td><td></td><td></td><td></td><td></td><td>the face the distance is measured along.</td></tr>
+<tr><td><code>distance</code></td><td></td><td></td><td></td><td></td><td>(a length, a value or a parameter): positive to the left of the source's direction seen from outside the face (the face's normal out of the body crossed with the source's tangent), negative to the right; not zero.</td></tr>
+</tbody></table></div>
+<p>Lengths are in mm and angles in radians; every length, angle, count and factor is a value (a number or an expression). A blank Required means the reference does not say; <code>type</code> is always required.</p>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;add_feature&quot;,
+  &quot;def&quot;: {
+    &quot;face&quot;: {
+      &quot;body&quot;: &quot;F1.b0&quot;,
+      &quot;face&quot;: &quot;F1:side0&quot;
+    },
+    &quot;points&quot;: [
+      [
+        7.0710678118654755,
+        -7.0710678118654755,
+        15
+      ],
+      [
+        10,
+        0,
+        15
+      ],
+      [
+        7.0710678118654755,
+        7.0710678118654755,
+        15
+      ]
+    ],
+    &quot;type&quot;: &quot;curve_on_face&quot;
+  }
+}</code></pre>
+<h2 id="in-the-reference">In the reference</h2>
+<p>Each makes a 3D curve, the feature's curve (one piece <code>F5:curve1</code>): <code>makes_curve</code>, so it is a path as <code>{&quot;feature&quot;: &quot;F5&quot;}</code> (Sweep and Surface Sweep paths, Loft and Surface Loft rails, Pipe, Pattern on Path), the <code>feature_curves</code> query lists it, Project and Intersect take it, the preview's report carries its <code>curve</code>, and the Browser files it in the Construction folder. Neither keeps a stored result: the curve is made again.</p>
+<p><strong><code>curve_on_face</code></strong>: a free curve through fit points on one face (or on several faces meeting at edges, <code>faces</code>: &quot;Curve on Face across several faces&quot;).</p>
+<pre><code class="language-json">{&quot;type&quot;: &quot;curve_on_face&quot;, &quot;face&quot;: {&quot;body&quot;: &quot;F1.b0&quot;, &quot;face&quot;: &quot;F1:side0&quot;},
+ &quot;points&quot;: [[7.0710678118654755, -7.0710678118654755, 15], [10, 0, 15], [7.0710678118654755, 7.0710678118654755, 15]]}</code></pre>
+<ul>
+<li>The body is read in its component and moved, with the points, into the feature's coordinates by the placements at its point of the timeline; only the face's body may be linked. Copy, Move to Component, Save as Component, Reparent and Replace Component carry the link as they carry an Isoparametric Curve's.</li>
+<li><code>points</code>: 2 to 200 points in order, in the coordinates of the face's body (where the view's clicks give them: the linked component's for a linked face); none twice in a row, all finite. Reorient Design turns them with the design (with the linked component for a linked face).</li>
+<li>The kernel takes each point to the face's point nearest to it and lays a spline through them in the face's own surface parameters (chord-length spaced, continuous across a periodic surface's seam), so the curve lies on the surface all along; the 3D curve is a B-spline within 1e-6 mm of it. A face of several pieces takes the piece nearest to the first point.</li>
+<li>Refusals in words: fewer than two points (<code>a curve on a face needs at least two points on the face</code>), two points at one place, a reference that is no face; at evaluation, a curve that runs outside the face between two points (<code>the curve leaves the face between its points: it would cross a hole or the face's boundary; move or add points so that it stays on the face</code>, placed on the face).</li></ul>
+<p><strong><code>offset_curve</code></strong>: a curve at a distance from a source, measured along a face.</p>
+<pre><code class="language-json">{&quot;type&quot;: &quot;offset_curve&quot;, &quot;source&quot;: {&quot;feature&quot;: &quot;F6&quot;},
+ &quot;face&quot;: {&quot;body&quot;: &quot;F1.b0&quot;, &quot;face&quot;: &quot;F1:side0&quot;}, &quot;distance&quot;: &quot;d&quot;, &quot;flip&quot;: true}</code></pre>
+<ul>
+<li><code>source</code>: a path (paths: edges of a body, sketch curves, a curve feature's curve, a 3D sketch's curves), lying on the face within 0.01 mm (the import's geometric tolerance).</li>
+<li><code>face</code>: the face the distance is measured along.</li>
+<li><code>distance</code> (a length, a value or a parameter): positive to the left of the source's direction seen from outside the face (the face's normal out of the body crossed with the source's tangent), negative to the right; not zero. <code>flip</code> (left out when false) takes the other side.</li>
+<li>The kernel offsets the source in smooth runs, split where it turns at a corner (more than half a degree where two of its curves meet; a closed source with corners starts at one). Along each run it starts from places at most 0.5 mm apart (64 to 2000 of them), goes from each across the face square to the source for the distance in steps of at most 0.05 mm, each step turned into the surface's tangent plane (a geodesic within the steps' accuracy, by the midpoint rule), and fits one spline in the face's surface parameters through the places reached. Each piece is a B-spline within 1e-6 mm of the surface, and the feature's curve is the pieces in order, <code>F5:curve1</code>, <code>F5:curve2</code>, … (one piece for a smooth source), one path.</li>
+<li>Refusals in words, at evaluation: a source off the face (<code>the offset curve's source does not lie on the face: pick a curve or an edge on it</code>), an offset that runs off the face or into a hole (<code>the offset runs off the face: the face cannot hold the curve at that distance on that side</code>), one that folds over itself where the source bends more tightly than the distance, and runs whose offsets never cross at a corner (<code>the offset's sides meet nowhere at a corner of the source: its parts there are too short for the distance</code>).</li></ul>
+<p><strong>Plane sections in <code>intersection_curve</code>.</strong> An input of faces and bodies (<code>{&quot;geometry&quot;: [...]}</code>) may instead hold one origin plane, construction plane or fixed plane by itself: <code>{&quot;geometry&quot;: [&quot;F9&quot;]}</code>, <code>{&quot;geometry&quot;: [&quot;xy&quot;]}</code>. It follows the plane and the bodies. Refused: a plane beside faces or bodies in one input, both inputs planes (<code>both inputs are planes, which meet in a straight line: …</code>), a construction feature that is no plane; at evaluation a plane that cuts nothing (<code>the plane does not cut the faces or bodies: they have no curve in common</code>). Sketch Intersect stays the way to put a section into a sketch.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

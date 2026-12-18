@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chamfer's vertex form – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="chamfers-vertex-form">Chamfer's vertex form</h1>
+<p>A <code>chamfer</code> with <code>vertices</code> cuts corners off a body: each corner by the triangle through the points at its distances along its three edges from the vertex, the rest of those edges left straight and sharp. It is a form of its own, next to the edge form (chamfer):</p>
+<pre><code class="language-json">{&quot;type&quot;: &quot;chamfer&quot;, &quot;body&quot;: &quot;F2.b0&quot;, &quot;vertices&quot;: [
+  {&quot;vertex&quot;: &quot;V{…}&quot;, &quot;distance&quot;: 2},
+  {&quot;vertex&quot;: &quot;V{…}&quot;, &quot;distances&quot;: [{&quot;edge&quot;: &quot;E{…}&quot;, &quot;distance&quot;: 2},
+                                   {&quot;edge&quot;: &quot;E{…}&quot;, &quot;distance&quot;: 4},
+                                   {&quot;edge&quot;: &quot;E{…}&quot;, &quot;distance&quot;: 6}]}]}</code></pre>
+<ul>
+<li>The form: <code>body</code> and <code>vertices</code>, a list of at least one corner, each vertex once. A corner has <code>vertex</code> and exactly one of <code>distance</code> (Equal Distance: the same distance along each of its three edges) and <code>distances</code> (Three Distances: each of the vertex's three edges by name with its <code>distance</code>, each edge once). The form has no <code>edges</code>, <code>sets</code>, <code>size</code>, <code>flip</code>, <code>reference_face</code>, <code>faces</code>, <code>all_edges</code>, <code>corner</code> or <code>setbacks</code>; a definition with any of them, with neither or both of <code>distance</code> and <code>distances</code>, with another key, or with an empty <code>vertices</code> is refused. A chamfer keeps its form: an <code>edit_feature</code> that would make an edge chamfer a vertex chamfer, or the other way round, is refused (<code>a chamfer keeps its type: …</code>). A refused command changes nothing.</li>
+<li>Slots: <code>vertices[i].distance</code> and <code>vertices[i].distances[k].distance</code> take numbers, parameter names and expressions as other slots do. A value that is not a finite length greater than zero is refused at <code>add_feature</code> and <code>edit_feature</code> (and fails the feature when a parameter later makes it so); a vertex listed twice, a Three Distances corner with other than three distances or with an edge twice, and a name of a feature that does not come before the chamfer are refused.</li>
+<li>Each corner is checked on the body as the chamfer gets it (all of them on the same body, before any is cut; one that fails fails the feature and the body stays as it was): the body is one valid closed solid whose every edge lies between two faces; at the vertex exactly three distinct straight edges of some length and three distinct planar faces meet, each edge between two of the faces and convex. Refused, each with its own message: a vertex the body does not have, another number of edges or faces, a curved edge or face, faces that meet smoothly, an inside corner (every edge concave) and a mixed one (some concave; the concave edges are among the places), an open or non-manifold body, a distance that is not inside its edge (it must leave at least 1e-6 mm, or twice the corner's tolerances where they are wider, to the edge's other end), an edge in <code>distances</code> that does not meet the vertex.</li>
+<li>The cut is the tetrahedron V P1 P2 P3 (P1, P2 and P3 on the edges at their distances), a bounded tool cut out of the body, never a plane through it. It must not reach any face or edge of the body other than the corner's three faces and edges (<code>the vertex chamfer reaches past the faces at the corner</code>, the face or edge among the places), another corner's tetrahedron (<code>two vertex chamfers meet</code>), and two corners at the ends of one edge must leave room on it (<code>the vertex chamfers at the two ends of an edge take up its whole length</code>, the edge and both vertices among the places). After the cut the result must be one valid closed solid, each corner's triangle one whole face of its area, and the volume the body's less the tetrahedra's (1e-7 relative).</li>
+<li>Errors say what is wrong in words; the vertex, and the edge, face or second vertex where one is involved, are the error's places, and its detail names them for agents.</li>
+<li>Names: the new face of a corner is <code>&lt;chamfer&gt;:vertex(&lt;vertex&gt;)</code>, the vertex as the body names it, whatever the order of <code>vertices</code>. The body's faces keep their names (the three at each corner trimmed), so each shortened edge keeps its name; the triangle's edges are named by its faces as any edge is (<code>E{F2:end(…)|F3:vertex(V{…})}</code>).</li>
+<li>A pattern's or mirror's copies take a vertex chamfer among its features at the copies' corners (<a href="../topics/vertex-chamfers-among-a-patterns-features.html">Vertex chamfers among a pattern's features</a>).</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

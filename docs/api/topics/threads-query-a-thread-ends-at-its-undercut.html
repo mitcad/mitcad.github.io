@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Threads query: a thread ends at its undercut – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="threads-query-a-thread-ends-at-its-undercut">Threads query: a thread ends at its undercut</h1>
+<p>The <code>threads</code> query (the view's cosmetic threads, the drawings' thread representation by ISO 6410) ends a thread with an <a href="../topics/thread-undercuts-from-public-tables.html">undercut</a> where its threaded part ends. Where the thread's part reaches the face's end at an end with an undercut, the groove takes the face's last <code>width</code> there, and <code>start</code> or <code>end</code> lies <code>width</code> short of the face's end: an M6x1 thread over a face 30 long down to a shoulder, with ISO 4755's undercut (3 wide), is listed 27 long. Where the part ends inside the face, the groove lies past it and the thread keeps its end. A tapped hole's recess at its deep end likewise: an M10x1.5 thread over a wall 20 long with the short recess (5.6 wide) is listed 14.4 long.</p>
+<p>The groove cuts the face, the thread modelled or cosmetic, so the thread is measured on the face as it was before the thread: a thread feature's on the body before the feature, as long as faces it made from the face are on the body (<code>&lt;feature&gt;:thread_undercut(&lt;face&gt;)</code> counts too), and a tapped hole's on the wall as the hole measured it before cutting the thread and the recess (the hole keeps every wall with a recess among its <code>threaded_walls</code>, a cosmetic thread's too). The groove's width is the one given, or the table's row for the pitch. A face measured on the body at the marker (a mirror's or a pattern's copy, a result stored before) has lost the groove's span already and is listed as it is. A tapped hole's ends are taken from the wall's low end, the hole's start, as its part is.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>property_sets – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="property_sets"><code>property_sets</code></h1>
+<p>Gives the properties of a body, an occurrence or a component at each level, the most specific first; on request also their computed values.</p>
+<p>A query of <a href="../topics/properties.html">Properties</a>. Asked as <code>{&quot;query&quot;: &quot;property_sets&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>body</code></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td><code>occurrence</code></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td><code>component</code></td><td></td><td></td><td></td><td></td><td>(at least one; the component follows from the occurrence or the body)</td></tr>
+<tr><td><code>computed</code></td><td></td><td></td><td></td><td></td><td>(also the computed values)</td></tr>
+</tbody></table></div>
+<p>The fields as the reference lists them; a blank Required means it does not say.</p>
+<h2 id="example">Example</h2>
+<p>The reference has no example of it.</p>
+<h2 id="result">Result</h2>
+<p><code>levels</code>, the given ones most specific first: <code>level</code> (<code>body</code>, <code>occurrence</code>, <code>component</code>), <code>owner</code>, <code>name</code>, an occurrence's <code>component</code>, <code>sets</code>: <code>name</code>, <code>properties</code>: <code>set</code>, <code>key</code>, <code>type</code>, <code>base</code>, <code>value</code> (as stored), <code>text</code> (in the shown unit, <code>1.2 m</code>; a value that refers to other values filled in, with <code>written</code>, the value as stored, and <code>missing</code> and <code>warning</code> where it names something that is not there), <code>unit</code>, <code>source</code>, <code>read_only</code> (computed), <code>inherited</code>, <code>overrides</code>, <code>edited</code>, <code>source_value</code> (the source's value as text, where it differs), <code>choices</code> (an own type's values as text), <code>standing</code> (true on a component's empty <code>Identity/Part number</code> and <code>Identity/Description</code> rows: listed while the component stores no property of that key in any set, never stored, not on the root, an occurrence or a body)</p>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/property-value-formats.html">Property value formats</a></li>
+<li><a href="../topics/an-assemblys-volume-area-and-mass-as-totals-of-its-components.html">An assembly's Volume, Area and Mass as totals of its components</a></li>
+<li><a href="../topics/bill-of-materials-editing.html">Bill of Materials editing</a></li>
+<li><a href="../topics/property-values-that-refer-to-other-values-and-linked-designs-properties.html">Property values that refer to other values, and linked designs' properties</a></li>
+<li><a href="../topics/build-profile-assemblies.html#sources">BUILD: profile assemblies › Sources</a></li>
+<li><a href="../topics/print-profiles.html">Print profiles</a></li>
+<li><a href="../topics/design-properties.html">Design properties</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

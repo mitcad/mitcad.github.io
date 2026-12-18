@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A network meeting faces along its outer curves – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="a-network-meeting-faces-along-its-outer-curves">A network meeting faces along its outer curves</h1>
+<p>A <code>boundary_surface</code> network (<code>u</code>, and <code>v</code> when given) may meet faces along its outer curves (GitHub mitcad/a strip of two Blend Curves bridging two solid lugs, tangent to each lug where it leaves it). The first and the last curve of <code>u</code>, and of <code>v</code> when there are crossing curves, take a <code>continuity</code>, <code>g1</code> (tangent) or <code>g2</code> (tangent, and curved as the face across the curve):</p>
+<pre><code class="language-json">{&quot;type&quot;: &quot;boundary_surface&quot;,
+ &quot;u&quot;: [{&quot;feature&quot;: &quot;F5&quot;}, {&quot;feature&quot;: &quot;F6&quot;}],
+ &quot;v&quot;: [{&quot;body&quot;: &quot;F2.b0&quot;, &quot;edges&quot;: [&quot;E{F2:top|F2:side(c3)}&quot;], &quot;face&quot;: &quot;F2:top&quot;, &quot;continuity&quot;: &quot;g1&quot;},
+       {&quot;body&quot;: &quot;F4.b0&quot;, &quot;openings&quot;: [{&quot;opening&quot;: {&quot;faces&quot;: [&quot;F4:side(c1)&quot;]}, &quot;at&quot;: [[90, 10, 10]]}], &quot;continuity&quot;: &quot;g2&quot;}]}
+{&quot;type&quot;: &quot;boundary_surface&quot;,
+ &quot;u&quot;: [{&quot;sketch&quot;: &quot;F1&quot;, &quot;curves&quot;: [&quot;c1&quot;], &quot;continuity&quot;: &quot;g1&quot;, &quot;to_face&quot;: {&quot;body&quot;: &quot;F3.b0&quot;, &quot;face&quot;: &quot;F3:side(c2)&quot;}},
+       {&quot;feature&quot;: &quot;F7&quot;}],
+ &quot;v&quot;: [{&quot;feature&quot;: &quot;F8&quot;}, {&quot;feature&quot;: &quot;F9&quot;}]}</code></pre>
+<ul>
+<li>A chain of edges meets the face beside it: its edges' one face (an open edge of a surface body), or <code>face</code> where an edge lies between two (a solid's edge).</li>
+<li>Sketch curves and a curve feature's curve meet the face <code>to_face</code> names: <code>body</code> (a solid or a surface body, of the feature's component) and <code>face</code>, a face that runs along the curve (within 0.01 mm, and within the face's bounds). The feature refers to that body.</li>
+<li>An inner curve has no continuity and no face: the surface runs through it on both sides (refused in words). A point has none either. <code>g0</code> (the default, left out) is through the curve only, as before; a network without continuity is made as before.</li>
+<li>G3 is not offered: continuity in MitCad is G0 to G2 everywhere.</li></ul>
+<p>How the surface is made (&quot;A network meeting faces along its outer curves&quot;): the surface through the curves (Coons, Gordon, or the loft without <code>v</code>) as before, made polynomial where it is rational (approximated within 1e-5 mm), then corrected side by side. At stations along each side that meets a face (about one a millimetre, 16 to 200), the slope across the side loses its part along the face's normal (G1), and with <code>g2</code> the bending across is made the face's normal curvature in that direction. The corrections, interpolated along the side, are carried across the surface by quintic Hermite bases that are 0 with their first two derivatives at the next curve of the side's way and beyond, as an exact B-spline added to the surface: the surface still runs through every curve and is as smooth across the next curve as it was. Refused in words (the place painted, the curve and the numbers in the detail): a face that does not run along its curve; a crossing curve that does not leave the face as the continuity asks where it starts on the side (a G1 side needs the crossing curves tangent to the face there, a G2 side also curved as the face across, as a Blend Curve with Curvature ends leaving a straight edge is), which the correction would move off itself by more than 0.001 mm; a side left more than 0.001 rad off its face's tangent plane, or (G2) curved across otherwise than the face by more than 2 % (as Continuity Analysis's default).</p>
+<p>In the application: Boundary Surface's Type Network has an <strong>Own Continuity</strong> list, a row for each outer curve that meets a face (&quot;Boundary Surface: a network meeting faces&quot;).</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

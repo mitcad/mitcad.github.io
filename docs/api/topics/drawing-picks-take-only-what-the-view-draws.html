@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drawing picks take only what the view draws – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="drawing-picks-take-only-what-the-view-draws">Drawing picks take only what the view draws</h1>
+<p>GitHub mitcad/: a dimension from a board's edge to a small through hole's centre could take a point next to the centre that the view does not draw: with a first pick (<code>from</code>), the hole circle's extreme point on the line from it lies within 2 mm of paper of a click by the centre, and as it lies on the drawn circle it was ranked before the centre; or the point where the hole's seam, seen end on, meets the rim. <code>drawing_pick</code> (and <code>add_drawing_annotation</code>'s picks given as sheet points, which use the same picker) now take only what the view draws, for every <code>type</code> and <code>want</code> but <code>snap</code>:</p>
+<ul>
+<li><strong>Left out of a click</strong>: a seam (an edge between a face and itself) and its ends, unless the seam lies on a visible line of the view where the click is nearest it (a revolved body's outer outline); an edge the view sees end on (a point) and its ends (a corner there is still the drawn edges' ends that meet there); a whole circle's rim point (an extreme point of a whole circle or round face seen end on, a hole's; an arc's, a silhouette's and a round face's seen from the side stay, as they stand for a drawn line, such as the top of a bend's outline); a centre (<code>&quot;point&quot;: &quot;center&quot;</code>) unless a centre mark or a centre line the view draws (its automatic ones, its centre mark, centre pattern and centreline annotations) passes within 0.05 mm of paper of it. A circle within reach is taken instead, and a dimension to it measures to its centre; <code>want: point</code> still takes a circle's centre through its circle. Where no centre lies within the click's reach, the centres stay for a click on a centre mark's line.</li>
+<li><strong><code>choices</code></strong> (a press held still, &quot;The choices of a press held still on a view&quot;) lists them all: also the circles' and round faces' rim points along the view's x and y without <code>from</code>. With <code>choices</code> the answer has <code>choices</code> also when the click itself takes nothing (<code>&quot;pick&quot;: null</code>) but something undrawn lies within reach; with nothing there, neither.</li>
+<li><strong>Words</strong>: each answer (the click's and each choice) has <code>seam: true</code> for a seam or a point of one, <code>rim: true</code> for a whole circle's rim point, and <code>feature</code>, the name of the feature that made the round face (a cylinder or a torus) the pick is of or bounds (<code>Hole1</code> for a hole's circle, centre, rim point or seam), so that the application can name a centre and a point beside it differently.</li>
+<li><strong>Unchanged</strong>: picks already stored (an annotation's <code>pick</code> objects) resolve as before, drawn or not; <code>snap</code> takes any point.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

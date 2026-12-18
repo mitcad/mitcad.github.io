@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patterns and mirrors of a Patch or a Boundary Surface – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="patterns-and-mirrors-of-a-patch-or-a-boundary-surface">Patterns and mirrors of a Patch or a Boundary Surface</h1>
+<p>A mirror, a rectangular, circular or path pattern, a Pattern at Points or a Table Pattern of <code>features</code> that lists a <code>patch</code> that sews nothing onto a body (sketch <code>profiles</code>, or a <code>boundary</code> loop without <code>stitch</code>) or a <code>boundary_surface</code> copies every body the feature made, as it made it: at each copy, each of those bodies moved (or reflected) there is a surface body of its own, in the order the feature made them (a patch of two regions: two bodies per copy, element after element), its faces named after the copy (<code>F3:inst1(F2:patch(r{…}))</code>), its material and appearance taken from the body it copies. <code>compute</code> <code>adjust</code> and <code>identical</code> give the same copies: these features leave no tool to build again at a copy's place.</p>
+<ul>
+<li>A Table Pattern's row that changes values the feature takes warns <code>… cannot be built again with a row's values: its copies keep its own sizes</code>, as for other features that cannot rebuild their tool.</li>
+<li>Pattern at Points without an <code>anchor</code> takes the middle of the boxes of the bodies the feature made; a scaled pattern scales about the centre of its first body.</li>
+<li>A <code>patch</code> whose <code>boundary</code> has <code>stitch</code> changes the body it fills and stays refused, now in words that point to Bodies: <code>Patch2 sews its patch onto the body it fills, which a copy of the feature cannot repeat: to copy that body with its patch, choose Bodies as the type and select the body</code>. Other features that make bodies but leave no tool to repeat are refused with <code>… cannot be patterned or mirrored as a feature: a … has no tool body to repeat; to copy what it made, choose Bodies as the type and select its bodies</code>; a feature that makes no body keeps its message (<code>a hole has no tool body</code>).</li></ul>
+<p>Unchanged: <code>bodies</code>, <code>faces</code> and <code>components</code> objects, the copies of solid features and of a surface loft, and the body a stitched patch sews.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Centered, dropped and oriented on the bed – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="centered-dropped-and-oriented-on-the-bed">Centered, dropped and oriented on the bed</h1>
+<p>Send to Slicer puts every piece on the plate: a body without a print bed face is no longer written where the design has it, off the plate. <code>export</code> with <code>on_bed</code> (3MF, STL and OBJ) takes, each <code>true</code> when left out and refused without <code>on_bed</code> (but <code>center</code> of a 3MF with a <code>dialect</code>, below):</p>
+<ul>
+<li><code>center</code>: the middle of each piece's box over the plate's center (the design's printer's <code>bed_shape</code>, else (128, 128)); false keeps its X and Y.</li>
+<li><code>drop</code>: each piece's lowest point onto the bed (z = 0); false keeps its Z.</li>
+<li><code>auto_orient</code>: a piece without a usable print bed face (none, or only faces that are gone or not planar, which are still reported) is turned onto the face the automatic orientation finds; false leaves it as the design has it (−Z down). A body's own print bed face, one chosen in <code>bed_face</code>, and the several faces of a piece kept as assembled (<a href="../topics/print-bed-face-chosen.html">Print bed face chosen</a>) always come first: the automatic face is computed again on every export and never stored.</li></ul>
+<p>A 3MF with a slicer's <code>dialect</code> but without <code>on_bed</code> is centred too: its whole build moved alike in X and Y so that the box of its bodies is over the plate's center, their arrangement and heights as designed. A slicer's project keeps its objects where the file puts them, in the bed's coordinates, and the design's origin is no place on the bed: a box from the origin lay at the bed's corner, its skirt or brim outside the printable area, which Bambu Studio and QIDI Studio refuse. <code>center: false</code> (allowed without <code>on_bed</code> only with a <code>dialect</code>) keeps the design's X and Y; the print plates' files keep their plates' places.</p>
+<p><code>center</code> and <code>drop</code> apply after the turn to every piece: turned onto a face, oriented automatically, kept as assembled or as designed; the bodies of a piece keep their places to each other. The 3MF objects of <a href="../topics/export-by-occurrences.html">Export by occurrences</a> are set side by side along X only while <code>center</code> is on. A piece neither turned nor moved has no <code>transform</code>; with <code>plan</code> the transform is the turn alone (null for a piece not turned).</p>
+<p><strong>The automatic orientation</strong> looks at the piece as a whole, its printed bodies' faces where its placements put them (the kernel's <code>face_meshes</code> at the <code>low</code> refinement):</p>
+<ul>
+<li>candidates are the named planar faces whose plane supports the piece's convex hull: every vertex lies on the plane or on its inner side, so the piece lies on it without going below; coplanar faces are one candidate, named by the largest; curved faces and a mesh body's triangles are none;</li>
+<li>each candidate is scored (smaller is better, each term without a unit): the overhang area after the turn (triangles facing down within 45° of straight down, those on the bed left out) over the whole area, weight 1; minus the contact area with the bed over the whole area, weight 0.5; plus the height after the turn over the box's diagonal, weight 0.1;</li>
+<li>scores within 1e-9 are alike: the face whose normal is nearest to −Z in the design wins (a piece already lying well keeps its orientation), then the face listed first;</li>
+<li>no candidate: the piece stays as the design has it.</li></ul>
+<p>The result's <code>bed</code> (and each of its <code>objects</code>) adds <code>auto</code> (true when the face is the automatic orientation's, not a print bed face; such a face does not count in <code>on_faces</code>) and <code>occurrence</code> and <code>occurrence_name</code> (the placement whose face lies on the bed, as in <code>choices</code>; null without a face), and <code>bed</code> adds <code>center</code> and <code>drop</code> as used. A problem's warning then drops <code>printed as in the design</code>.</p>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;export&quot;, &quot;path&quot;: &quot;print.3mf&quot;, &quot;bodies&quot;: [&quot;F2.b0&quot;], &quot;on_bed&quot;: true}
+→ {&quot;bed&quot;: {&quot;body&quot;: &quot;F2.b0&quot;, &quot;name&quot;: &quot;Body1&quot;, &quot;face&quot;: &quot;F2:start(…)&quot;, &quot;auto&quot;: true,
+           &quot;occurrence&quot;: &quot;&quot;, &quot;occurrence_name&quot;: &quot;&quot;, &quot;center&quot;: true, &quot;drop&quot;: true,
+           &quot;transform&quot;: [[1, 0, 0, 98], [0, 1, 0, 108], [0, 0, 1, 0]], &quot;plate&quot;: [128, 128], …}, …}
+{&quot;cmd&quot;: &quot;export&quot;, &quot;path&quot;: &quot;print.stl&quot;, &quot;bodies&quot;: [&quot;F2.b0&quot;], &quot;on_bed&quot;: true,
+ &quot;center&quot;: false, &quot;drop&quot;: false, &quot;auto_orient&quot;: false}</code></pre>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

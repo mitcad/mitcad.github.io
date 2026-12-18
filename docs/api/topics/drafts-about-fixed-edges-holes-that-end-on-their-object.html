@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drafts about fixed edges, holes that end on their object – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="drafts-about-fixed-edges-holes-that-end-on-their-object">Drafts about fixed edges, holes that end on their object</h1>
+<p>A draft takes <code>fixed_edges</code>, one straight edge per drafted face in the order of <code>faces</code>, each an edge of its face:</p>
+<pre><code class="language-json">{&quot;type&quot;: &quot;draft&quot;, &quot;body&quot;: &quot;F2.b0&quot;, &quot;faces&quot;: [&quot;F2:side(…)&quot;, &quot;F2:side(…)&quot;],
+ &quot;plane&quot;: &quot;xy&quot;, &quot;angle&quot;: 0.0524,
+ &quot;fixed_edges&quot;: [&quot;E{F2:side(…)|F2:end(…)}&quot;, &quot;E{F5:end(…)|F2:side(…)}&quot;]}</code></pre>
+<p>Each face then turns about its own fixed edge, not about the plane, until it makes <code>angle</code> with the pull direction, so the edges may lie at several heights along the pull direction or lean out of the plane square to it; the plane (and <code>flip</code>) give only the pull direction. Such a draft has one angle: not <code>symmetric</code>, no <code>angle2</code>, no <code>offset</code>. Errors: &quot;a draft about fixed edges needs one fixed edge for each drafted face&quot;, &quot;a fixed edge of the draft does not lie on its drafted face&quot;, &quot;… must be straight&quot;, &quot;… runs along the pull direction&quot;. Without <code>fixed_edges</code> the draft is as before.</p>
+<p>A hole up to an object takes <code>&quot;follow&quot;: true</code> in its extent:</p>
+<pre><code class="language-json">{&quot;type&quot;: &quot;hole&quot;, &quot;…&quot;: &quot;…&quot;, &quot;flat&quot;: true,
+ &quot;extent&quot;: {&quot;type&quot;: &quot;to_object&quot;, &quot;object&quot;: {&quot;type&quot;: &quot;face&quot;, &quot;body&quot;: &quot;F2.b0&quot;,
+            &quot;face&quot;: &quot;F7:side(…)&quot;}, &quot;follow&quot;: true}}</code></pre>
+<p>The hole then ends on the object, a plane or a planar face continued past its edges, instead of flat where its axis meets it: it runs past the object and is cut off by it, its end face (<code>hole&lt;i&gt;.tip</code>) lying on the object even where the object is not square to the hole (a drafted wall), so no wedge is left under it. There is no drill point. Only round, straight holes (simple, counterbore, countersink, counterdrill) end so: &quot;a hole that ends on its object is round and straight: no press fit, taper, print shape, nut pocket or print bridging&quot;, and &quot;a hole ends on its target only where the target is a plane or a planar face&quot;.</p>
+<p>The <code>.ipt</code> import uses both: a face draft whose fixed edges lie at several heights, and a flat hole up to a planar face.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

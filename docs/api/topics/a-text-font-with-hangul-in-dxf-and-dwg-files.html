@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A text font with Hangul in DXF and DWG files – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="a-text-font-with-hangul-in-dxf-and-dwg-files">A text font with Hangul in DXF and DWG files</h1>
+<p>The files now name a font by the text's script (Korean when a text has Hangul, else Japanese when it has kana, else Chinese when it has other full-width characters):</p>
+<div class="table"><table>
+<thead><tr><th>Text with</th><th>Style</th><th>Font file</th></tr></thead>
+<tbody>
+<tr><td>Hangul</td><td><code>Korean</code></td><td><code>malgun.ttf</code> (Malgun Gothic)</td></tr>
+<tr><td>kana, no Hangul</td><td><code>Japanese</code></td><td><code>msgothic.ttc</code> (MS Gothic)</td></tr>
+<tr><td>other full-width characters only (ideographs, CJK punctuation, full-width forms)</td><td><code>Chinese</code></td><td><code>simsun.ttc</code> (SimSun)</td></tr>
+<tr><td>none of these</td><td><code>Standard</code></td><td><code>txt</code></td></tr>
+</tbody></table></div>
+<p>The STYLE table lists <code>Standard</code> and then only the styles the drawing's texts use; a TEXT in another style than <code>Standard</code> carries its name in group 7. A drawing of Latin texts is written byte for byte as before. The DWG writer lists the same styles (handles after the layers', before the entities') and points each TEXT to its style; a text of several lines keeps its style on every line. R12 DXF names the same fonts.</p>
+<p>The user guide: &quot;Text fonts in DXF and DWG files&quot;, and its section &quot;KS drawings and Korean text&quot; names the font (in <code>user-guide.ko.md</code> too).</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

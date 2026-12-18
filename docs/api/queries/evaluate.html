@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>evaluate – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="evaluate"><code>evaluate</code></h1>
+<p>Evaluates an expression with the document's parameters and gives its value and its text in the document's unit, without changing anything.</p>
+<p>A query of <a href="../topics/queries.html">Queries</a>. Asked as <code>{&quot;query&quot;: &quot;evaluate&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>expression</code></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td><code>kind</code></td><td></td><td></td><td></td><td>no</td><td><code>length</code> (default), <code>angle</code> or <code>unitless</code></td></tr>
+<tr><td><code>parameter</code></td><td></td><td></td><td></td><td>no</td><td>(optional, Parameter limits)</td></tr>
+</tbody></table></div>
+<p>The fields as the reference lists them; a blank Required means it does not say.</p>
+<h2 id="example">Example</h2>
+<p>The reference has no example of it.</p>
+<h2 id="result">Result</h2>
+<p><code>value</code> (mm or rad), <code>text</code> (in the document's unit, <code>&quot;40 mm&quot;</code>), <code>references</code> (parameter names used), <code>expression</code> (with decimal points: <code>&quot;d1 * 1,5&quot;</code> gives <code>&quot;d1 * 1.5&quot;</code>); with <code>parameter</code> also <code>limited</code>, <code>limited_value</code>, <code>limited_text</code></p>
+<h2 id="in-the-reference">In the reference</h2>
+<ul>
+<li><code>evaluate</code> reads the expression as a value slot of that kind does: a bare number takes the document's unit of the kind (<code>&quot;90&quot;</code> as an angle is 90 degrees); a result of the wrong dimensions, a syntax error or an unknown name rejects the query with the reason.</li></ul>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/values.html">Values</a></li>
+<li><a href="../topics/queries.html">Queries</a></li>
+<li><a href="../topics/printed-fit-parameters.html">Printed fit parameters</a></li>
+<li><a href="../topics/parameter-limits.html">Parameter limits</a></li>
+<li><a href="../topics/text-parameters.html">Text parameters</a></li>
+<li><a href="../topics/tables.html">Tables</a></li>
+<li><a href="../topics/refused-expressions-in-words.html">Refused expressions in words</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

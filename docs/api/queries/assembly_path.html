@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>assembly_path – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="assembly_path"><code>assembly_path</code></h1>
+<p>Checks the way a body goes into place: it is slid along a direction or turned about an axis past other bodies, and the answer gives the first position where it runs into one of them.</p>
+<p>A query of <a href="../topics/assembly-paths.html">Assembly paths</a>. Asked as <code>{&quot;query&quot;: &quot;assembly_path&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>body</code></td><td></td><td></td><td></td><td></td><td>(the body that moves, as <code>measure</code> takes a body: a uid or name, or <code>{&quot;body&quot;, &quot;occurrence&quot;}</code> for an occurrence's body as that occurrence places it, by ids or names)</td></tr>
+<tr><td><code>against</code></td><td>value</td><td>mm or rad</td><td><code>20</code></td><td>no</td><td>(the bodies it moves past, the same way; at least one), and either <code>slide</code> {<code>direction</code> (a vector in the design's coordinates, or an axis reference whose direction is taken: <code>&quot;z&quot;</code>, a construction…</td></tr>
+<tr><td><code>tolerance</code></td><td>value</td><td>mm</td><td><code>0.001</code></td><td>no</td><td>(mm of motion of the body's farthest point, 0.000 001 to 1, default 0.001)</td></tr>
+<tr><td><code>min_volume</code></td><td>value</td><td>mm³</td><td><code>1e-6</code></td><td>no</td><td>(mm³, the smallest overlap that counts, as <code>interference</code>'s; default 1e-6)</td></tr>
+<tr><td><code>max_probes</code></td><td></td><td></td><td><code>no limit</code></td><td>no</td><td>(1 to 1 000 000 positions measured at most; default no limit) and <code>time_limit</code> (s the search may measure, more than 0 to 86 400; default 300)</td></tr>
+</tbody></table></div>
+<p>The fields as the reference lists them; a blank Required means it does not say.</p>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;against&quot;: [
+    &quot;Plate&quot;
+  ],
+  &quot;body&quot;: &quot;Peg&quot;,
+  &quot;query&quot;: &quot;assembly_path&quot;,
+  &quot;slide&quot;: {
+    &quot;direction&quot;: [
+      0,
+      0,
+      -1
+    ],
+    &quot;distance&quot;: 10
+  },
+  &quot;steps&quot;: 10
+}</code></pre>
+<pre><code class="language-json">{
+  &quot;against&quot;: [
+    {
+      &quot;body&quot;: &quot;F8.b0&quot;,
+      &quot;occurrence&quot;: &quot;Hub:1&quot;
+    }
+  ],
+  &quot;body&quot;: {
+    &quot;body&quot;: &quot;F11.b0&quot;,
+    &quot;occurrence&quot;: &quot;Shaft:1&quot;
+  },
+  &quot;query&quot;: &quot;assembly_path&quot;,
+  &quot;turn&quot;: {
+    &quot;angle&quot;: 0.1,
+    &quot;axis&quot;: {
+      &quot;direction&quot;: [
+        0,
+        0,
+        1
+      ],
+      &quot;origin&quot;: [
+        100,
+        0,
+        0
+      ]
+    }
+  }
+}</code></pre>
+<h2 id="result">Result</h2>
+<p><code>body</code> and <code>against</code> ({<code>body</code>, <code>name</code>, <code>occurrence</code>}), <code>motion</code> (<code>slide</code> or <code>turn</code>), <code>unit</code> (<code>mm</code> or <code>rad</code>: the unit of every position), <code>length</code>, <code>steps</code>, <code>tolerance</code>, <code>resolution</code> (the tolerance in the path's unit), <code>hit</code> (null: the body goes all the way; else {<code>step</code> (the first step at or past the contact deeper than the tolerance; 0 when the body overlaps another before it moves), <code>at</code> (the furthest position found clear: how far the body goes, within <code>resolution</code> of the contact; <code>at_deg</code> too for a turn), <code>contact</code> (the first position found overlapping), <code>at_start</code>, <code>bodies</code> ({<code>body</code>, <code>name</code>, <code>occurrence</code>, <code>volume_at_step</code>: mm³ of overlap at that step} the bodies it runs into), <code>faces</code> ({<code>moving_face</code>, <code>face</code> (topological names), <code>body</code>, <code>occurrence</code>, <code>distance</code>, <code>on_moving</code>, <code>on_other</code>} the pairs of faces that meet, measured at <code>at</code>), <code>point</code> (where they meet, design coordinates), <code>faces_error</code> when the kernel could not measure the faces}), <code>min_clearance</code> ({<code>clearance</code> (mm), <code>at</code>, <code>closest</code> (the body nearest there)}: the smallest clearance before the hit, 0 with a hit; null when the body overlaps at the start), <code>path</code> ({<code>at</code>, <code>clearance</code>} at each step from the start up to the hit), <code>touches_at_end</code> (the body meets another within the tolerance of the path's end: its seat, no hit), <code>certified</code>, <code>probes</code> (positions measured), <code>stopped</code> (null: the search ran to its end; else {<code>limit</code> (<code>probes</code> or <code>time</code>), <code>checked_to</code> (the path is checked from the start up to this position), <code>message</code> (for an agent)}: a partial answer)</p>
+<h2 id="in-the-reference">In the reference</h2>
+<p>The <code>assembly_path</code> query checks the way a body goes into place, where <code>interference</code> checks bodies only where they are: the body is slid along a direction or turned about an axis, and the answer gives the first position where it runs into one of the other bodies (a contact deeper than the tolerance), the bodies and faces that meet there, and the clearance along the path. A push-fit peg slid into its hole, a part with a lug tried past a rim, a keyed part turned from its key angle. It runs on the exact shapes and changes nothing.</p>
+<pre><code class="language-json">{&quot;query&quot;: &quot;assembly_path&quot;, &quot;body&quot;: &quot;Peg&quot;, &quot;against&quot;: [&quot;Plate&quot;], &quot;slide&quot;: {&quot;direction&quot;: [0, 0, -1], &quot;distance&quot;: 10}, &quot;steps&quot;: 10}
+{&quot;query&quot;: &quot;assembly_path&quot;, &quot;body&quot;: {&quot;body&quot;: &quot;F11.b0&quot;, &quot;occurrence&quot;: &quot;Shaft:1&quot;}, &quot;against&quot;: [{&quot;body&quot;: &quot;F8.b0&quot;, &quot;occurrence&quot;: &quot;Hub:1&quot;}], &quot;turn&quot;: {&quot;axis&quot;: {&quot;origin&quot;: [100, 0, 0], &quot;direction&quot;: [0, 0, 1]}, &quot;angle&quot;: 0.1}}</code></pre>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/assembly-paths.html">Assembly paths</a></li>
+<li><a href="../topics/long-live-queries-as-model-jobs.html">Long live queries as model jobs</a></li>
+<li><a href="../topics/interference-where-the-design-places-the-bodies.html">Interference where the design places the bodies</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

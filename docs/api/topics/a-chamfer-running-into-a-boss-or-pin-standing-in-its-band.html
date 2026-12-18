@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A chamfer running into a boss or pin standing in its band – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="a-chamfer-running-into-a-boss-or-pin-standing-in-its-band">A chamfer running into a boss or pin standing in its band</h1>
+<p>A chamfer of a convex edge whose band on a flat face beside the edge reaches material standing on that face (a boss or a pin rising from the face inside its outline, nearer the edge than the bevel reaches along that face: its distance on that face) is refused before the geometry kernel. The bevel takes away the material under its band, the foot of what stands there with it, so no bevel of that size ends on the face there. The error says so in words, with how far the material stands from the edge and how far the bevel reaches along the face (the edge and the material's face are its places); agents read: <code>chamfer failed; the bevel of edge E{…} reaches 160.000 mm along face F1:top, where face F2:side0 rises from it 65.000 mm from the edge; the bevel would cut that material away</code>. A smaller distance on that face, or the chamfer before the boss is added, builds.</p>
+<p>What counts: a planar face beside a selected convex edge, an inner loop of that face (not its outer loop, not holding the edge) with an edge concave to the face (a hole's rim is convex and is not counted), nearer the edge than the bevel's leg on that face, its nearest point on the selected edge within the edge or at a vertex where the chain goes on.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

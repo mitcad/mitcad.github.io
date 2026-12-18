@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>assembly_positions – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="assembly_positions"><code>assembly_positions</code></h1>
+<p>Lists the assembly's saved Positions in their order: each one's id, name, the joint values and parameter values it keeps, and the sketches whose projections see their sources in it. Nothing changes.</p>
+<p>A query of <a href="../topics/positions-of-an-assembly.html">Positions of an assembly</a>. Asked as <code>{&quot;query&quot;: &quot;assembly_positions&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<p>The reference's text below describes its fields.</p>
+<h2 id="example">Example</h2>
+<p>The reference has no example of it.</p>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li>A design with nothing to keep is refused.</li>
+<li>Refused for another sketch's curves, construction planes, axes and points, intersection curves, geometry of the sketch's own component and together with <code>assembly_link</code>.</li>
+<li>The warning says in words: the Position is gone (<code>the saved position it uses is no longer in the design</code>), a joint it sets is gone or does not hold at its value (<code>a joint cannot hold at the value the saved position gives it</code>), a parameter it sets is gone or refuses its value, the occurrence the source is in is gone (<code>the occurrence it is projected from, or the one of this sketch, is no longer in the design</code>), the body or the edge is gone (as for any linked projection).</li></ul>
+<h2 id="in-the-reference">In the reference</h2>
+<p>A <strong>Position</strong> is a named, saved state of an assembly: the values of its joints' free motions and of chosen parameters. A sketch of one component can project another component's edges, faces and vertices as a Position has them, so that features of a chassis are placed by a carriage at several points of its travel, or by a five-axis mechanism in several states, from one assembly definition: no copy of a component is made. The design itself stays as it is; each projection stays where its own Position puts its source.</p>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;drive_joint&quot;, &quot;joint&quot;: &quot;Slide&quot;, &quot;values&quot;: {&quot;tz&quot;: 40}}
+{&quot;cmd&quot;: &quot;capture_assembly_position&quot;, &quot;name&quot;: &quot;Low&quot;}
+{&quot;cmd&quot;: &quot;drive_joint&quot;, &quot;joint&quot;: &quot;Slide&quot;, &quot;values&quot;: {&quot;tz&quot;: 120}}
+{&quot;cmd&quot;: &quot;capture_assembly_position&quot;, &quot;name&quot;: &quot;High&quot;}
+{&quot;cmd&quot;: &quot;sketch.project&quot;, &quot;sketch&quot;: &quot;F9&quot;, &quot;source&quot;: &quot;F4:side(c1)&quot;, &quot;body&quot;: &quot;F4.b0&quot;,
+ &quot;occurrence&quot;: &quot;O2&quot;, &quot;position&quot;: &quot;Low&quot;}
+{&quot;cmd&quot;: &quot;sketch.project&quot;, &quot;sketch&quot;: &quot;F9&quot;, &quot;source&quot;: &quot;F4:side(c1)&quot;, &quot;body&quot;: &quot;F4.b0&quot;,
+ &quot;occurrence&quot;: &quot;O2&quot;, &quot;position&quot;: &quot;High&quot;}</code></pre>
+<ul>
+<li><code>capture_assembly_position</code> <code>{name?, parameters?}</code> (Capture Position, in the Assemble group): a new Position, <code>Position1</code>, <code>Position2</code>, … when no name is given. It keeps the value of every free motion of the joints before the marker (mm, radians; <code>joint_value</code>), but a motion that a motion link couples to one it keeps already, and a motion driven by an expression of other parameters: that one follows its parameters (parameter-driven kinematics), and the Position keeps those it is told to. <code>parameters</code> names the parameters it keeps (a number in mm or radians, a text as its text); left out, the configuration's options. A design with nothing to keep is refused. One undo step.</li>
+<li><code>recapture_assembly_position</code> <code>{position, parameters?}</code>: the Position captured again where the design is now, its id and name kept, so the projections made in it follow; the same parameters unless others are named.</li>
+<li><code>rename_assembly_position</code> <code>{position, new_name}</code>: the projections keep it (they name its id). <code>delete_assembly_position</code> <code>{position}</code>: answer <code>deleted</code> (the id) and <code>users</code>, the sketches that still name it; their projections keep their last geometry and warn that the saved position is no longer in the design. Ids are never reused.</li>
+<li><code>show_assembly_position</code> <code>{position}</code> (Show Position): the design's joints driven to the Position's values (within their limits, the motions linked to them following, as Play Study keeps a step) and its parameters set, one undo step. Projections made in Positions do not move.</li>
+<li><code>position</code> names a Position by its name, else by its id. Each command's answer is the Position: <code>id</code>, <code>name</code>, <code>joints</code> (<code>joint</code>, its <code>name</code>, <code>motion</code>, <code>value</code>), <code>parameters</code> (<code>name</code>, <code>value</code> or <code>text</code>) and <code>users</code>. The <code>assembly_positions</code> query lists them all as <code>{&quot;positions&quot;: […]}</code>.</li>
+<li><code>sketch.project</code> with <code>position</code> (Project, with the Position picked beside the source): an edge, a face or a vertex of another component's body, picked with <code>occurrence</code> (and <code>context</code>), or with <code>section</code> its section, seen where the Position places both occurrences and as it makes the body. Always linked; the projection's <code>link</code> keeps the Position's id (<code>{&quot;source&quot;, &quot;target&quot;, &quot;position&quot;}</code>), so another projection of the same edge in another Position is a curve of its own. Refused for another sketch's curves, construction planes, axes and points, intersection curves, geometry of the sketch's own component and together with <code>assembly_link</code>.</li>
+<li><code>set_projection_position</code> <code>{sketch, projection, position?}</code>: the Position a linked projection of another component's body sees its source in, picked again (the index in the <code>sketch</code> query's <code>projections</code>); <code>position</code> null or left out: the design as it is. One undo step; the projected curves follow.</li>
+<li><strong>Evaluation.</strong> Before a recompute goes through the timeline, each Position a feature before the marker uses is evaluated as the design's own definition with the Position's parameters set and its joints driven to its values, through the whole timeline, with the features that use Positions left out (none sees itself), in the document's cache: what the Position does not change comes from the cache. A projection in a Position reads the placements of both occurrences (inside flexible ones too) and the source component's bodies at the end of that evaluation, recorded as reads in the Position, so it is evaluated again when the Position gives something else. A Position that gives the same keeps the projection's cached result.</li>
+<li><strong>Editing the source.</strong> A dimension of the source that the Position does not keep (the carriage's hole diameter) changes in every Position: each projection follows. A parameter the Position keeps takes the Position's value there.</li>
+<li><strong>Problems</strong> keep the projection's geometry as the sketch's definition keeps it, as for any linked projection that cannot follow. Deleting a Position, capturing it again and <code>set_projection_position</code> first have the sketches that use it keep their projections where they are shown (in the same undo step), so a deleted Position's projections stay where they were. The warning says in words: the Position is gone (<code>the saved position it uses is no longer in the design</code>), a joint it sets is gone or does not hold at its value (<code>a joint cannot hold at the value the saved position gives it</code>), a parameter it sets is gone or refuses its value, the occurrence the source is in is gone (<code>the occurrence it is projected from, or the one of this sketch, is no longer in the design</code>), the body or the edge is gone (as for any linked projection). The agents' detail names the Position, joint or parameter.</li>
+<li><strong>Unchanged:</strong> a projection without a Position, the configuration chosen, joint drags, Drive Joint and motion study playback work as before; a design without Positions evaluates nothing more.</li>
+<li>File: <code>assembly_positions</code> (<code>id</code>, <code>name</code>, <code>joints</code>: <code>{&quot;joint&quot;, &quot;motion&quot;, &quot;value&quot;}</code>, <code>parameters</code>: <code>{&quot;name&quot;, &quot;value&quot;}</code> or <code>{&quot;name&quot;, &quot;text&quot;}</code>), left out without Positions.</li></ul>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/positions-with-flexible-occurrences.html">Positions with flexible occurrences</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

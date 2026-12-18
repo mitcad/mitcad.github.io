@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auto Bottom of a contour on picked edges – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="auto-bottom-of-a-contour-on-picked-edges">Auto Bottom of a contour on picked edges</h1>
+<ul>
+<li>The outlines are looked at in several places along each piece (one per 5 mm, 3 to 12 a piece; the middle of each piece only when the outlines have more than 64 pieces). At each place a vertical line 0.05 mm to either side of the outline, from 0.05 mm above the edge down to below the stock, is crossed with every picked body, each placed by its occurrence in the setup's work coordinates (a placement that is not a rigid motion or a mirror is refused). A side is the part when it starts in material or meets it within 0.05 mm of the edge's height; else it is open, with the first material it meets as its floor, or none (through).</li>
+<li>One side open: its floor, which must be met at the same height 0.15 mm from the edge too (level; a fillet or slope at the wall's foot is refused), gives <code>picked_floor</code>; an opening through gives the stock's bottom, <code>stock_cutout</code>. The open side must be the one the contour cuts (inside the outline for <code>inside</code>, outside for <code>outside</code>), else &quot;The opening beside the picked edges is on the other side of the contour. Choose the other side, or set Bottom explicitly for this selection.&quot;</li>
+<li>The part on both sides (the lower edge of a wall, on a floor): the edge's own height, <code>picked_floor</code>.</li>
+<li>Every place must give the same depth (within 1e-6 mm), below the cut's top and not below the stock's bottom; the source is <code>stock_cutout</code> when all places cut through, else <code>picked_floor</code>. Otherwise, and when both sides are open: &quot;Auto Bottom finds no single depth under the picked edges. Set Bottom explicitly for this selection.&quot;</li>
+<li>Each outline is checked on the side it is cut on, a flipped one (<code>flipped_outlines</code>) on its flipped side.</li></ul>
+<p>On the Line, faces, sketch picks and mixed picks keep the earlier rules; the general refusal now reads &quot;Auto Bottom needs level floor faces, edges beside an opening, or an outside contour on a top face. Set Bottom explicitly for this selection.&quot; An explicit Bottom, the Drill's rule and saved operations without <code>auto_bottom_from_selection</code> are unchanged.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

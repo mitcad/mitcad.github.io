@@ -1,0 +1,24 @@
+# Print bed faces
+
+A body keeps the face that lies on the print bed: a planar face, stored with the body's other attributes by its topological name as it was assigned, so that it follows the body's edits as a face appearance does (Appearances of faces) and applies to every occurrence of the body. A body has one; setting another replaces it. It is one form of the body's [print orientation](../topics/a-bodys-print-orientation.md); the other is a direction, which it replaces and which replaces it, and which everything below takes as it takes a face.
+
+| Command | Fields | Result |
+|---|---|---|
+| `set_print_bed_face` | `uid` (body), `face` (a topological name of a planar face of the body at the marker; null or left out takes it away) | undo step `Set Print Bed Face of Body1` / `Clear Print Bed Face of Body1` unless nothing changes; it recomputes nothing but print-shaped holes (hole `print_shape`), whose roofs point away from it. A body that is not there or is no solid or mesh body (a surface body is not printed), a name that is no face name or names no face of the body, and a face that is not planar are refused |
+
+- The `bodies` query gives a body's `print_bed_face`: `{"face"` (as assigned), `"faces"` (a name of each face it finds at the marker), `"error"}` (only when it cannot lie on the bed: `the print bed face is gone`, `the print bed face is not planar` when its surface is no plane, `a surface body is not printed` for a body that is no solid or mesh body (one that became a surface body, or a file that stored one; it can still be cleared), else why its plane is not found, such as a renamed face that two faces fit alike); left out without one. A face that is gone stays kept, for when it comes back (undo).
+- The design file keeps it with the body: `"print_bed_face": "F2:end(r{c5})"` (left out without one; files without it have none). Copies rename the feature in the name; Paste New of a component copied as bodies names the face of the copy. The comparison of versions lists it with the body.
+- **Export on the bed:** `export` with `"on_bed": true` (3MF, STL and OBJ, in the design's coordinates; other formats and `coordinates: component` are refused) puts the bodies written on the print bed. They are one piece, as the 3MF file's one object:
+  - with one body's bed face among them (a body printed alone, or a component in which one body has one), placed once or placed several times turned alike (normals within 1e-9: a component placed again and moved only, as the face applies to every occurrence), the piece turns so that the face's outward normal points straight down (−Z; the smallest turn, half a turn about X for a face up), its lowest point goes onto the bed (z = 0) and the middle of its box over the plate's centre: the centre of the design's printer's `bed_shape` ([Print profiles](../topics/print-profiles.md)), else of a 256 × 256 mm plate, (128, 128);
+  - with the bed faces of several bodies, or of a body placed turned differently, the bodies stay as they are assembled (a 3MF file whose `occurrences` picks them puts each on its face instead, [Export by occurrences](../topics/export-by-occurrences.md); a face named in `bed_face` turns them onto it, [Print bed face chosen](../topics/print-bed-face-chosen.md)); with none, the automatic orientation's face, else as the design has them ([Centered, dropped and oriented on the bed](../topics/centered-dropped-and-oriented-on-the-bed.md));
+  - a bed face that is gone or not planar is reported, and its body is written as the design has it (−Z down), or by the automatic orientation, unless another body's face turns the piece;
+  - the bed faces of bodies that are not printed (surface bodies, which 3MF leaves out) count for nothing. The design does not move: a 3MF part's placements (its components), an STL file's vertices or an OBJ file's placements are moved after the design's placements, and the meshes are the kernel's. The result adds `bed`: `body`, `name` and `face` (null when nothing turned), `transform` (three rows `[a, b, c, t]` of what moved the bodies after their placements, null when nothing moved), `plate` ([x, y]), `kept` (the bodies kept as assembled) and `problems` (`body`, `name`, `reason`); and `warnings`, one per problem (`Body1: the print bed face is gone; printed as in the design`).
+
+```json
+{"cmd": "set_print_bed_face", "uid": "F2.b0", "face": "F2:end(r{c1[c4,c2],c2[c1,c3],c3[c2,c4],c4[c3,c1]})"}
+{"cmd": "export", "path": "print.3mf", "bodies": ["F2.b0"], "on_bed": true, "dialect": "bambu_studio"}
+```
+
+Print Analysis starts from the bed face as the export does: the application's panel fills its Bed face with it when exactly one of the analysed bodies has a usable one ([Print analysis](../topics/print-analysis.md)); the analysis keeps its own `bed_face`.
+
+Classes: the model's.

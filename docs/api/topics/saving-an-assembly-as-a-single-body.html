@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saving an assembly as a single body – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="saving-an-assembly-as-a-single-body">Saving an assembly as a single body</h1>
+<p>Save as Single Body writes the solids that the design or one of its occurrences shows as a design file of its own whose root holds one body. This design does not change.</p>
+<div class="table"><table>
+<thead><tr><th>Command</th><th>Fields</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>save_as_single_body</code></td><td><code>occurrence</code> (the occurrence path from the root, uids <code>O1/O4</code> or names <code>Arm:1/Pin:2</code>; empty or left out: the root), <code>path</code> (the design file to write), <code>name</code> (the body's name; left out: the design's root name, or the occurrence's component's name)</td><td><code>path</code> (absolute), <code>occurrence</code>, <code>name</code>, <code>solids</code>, <code>surfaces</code>, <code>meshes</code>, <code>left_out</code> (below)</td></tr>
+</tbody></table></div>
+<div class="table"><table>
+<thead><tr><th>Query</th><th>Fields</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>save_as_single_body</code></td><td><code>occurrence</code> (as the command's)</td><td><code>name</code>, <code>solids</code>, <code>surfaces</code>, <code>meshes</code>, <code>left_out</code>, <code>blocked</code> (why nothing can be saved, or null)</td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>What goes in.</strong> Every visible solid body of the occurrence and of the components inside it (its light bulb, its occurrences' and its component's Bodies folder shown), placed as it is now: the evaluated placements at the timeline marker, which hold the joints' pose (a step of a motion study kept by <code>play_study</code>, a <code>drive_joint</code>) and flexible occurrences as they flex. A component placed more than once gives one solid for each placement. <code>solids</code> counts the bodies taken, a body placed twice twice.</li>
+<li><strong>One body, not joined.</strong> The placed solids are put together as they are, not united: holes, clearances and solids that do not touch keep their exact geometry, and the body holds several solids where they are apart. The body is the single body of one base feature (<code>source</code>: the source design's root name and the occurrence's path name, a label only), named <code>name</code>.</li>
+<li><strong>Its coordinates.</strong> The occurrence's origin and axes as it is placed now; the design's for the root.</li>
+<li><strong>Left out.</strong> Surface and mesh bodies (<code>surfaces</code>, <code>meshes</code>; <code>left_out</code> says so in words: <code>one surface or mesh body is left out: only solid bodies go into the single body</code>, null when nothing is). Nothing else of the source goes with the body: no components or occurrences, joints, motion studies, contact sets, features, sketches, parameters or links back to the source, so that the new design is a snapshot that changes of the source do not reach. The units are the source's.</li>
+<li><strong>Refused.</strong> An occurrence path that is not in the design (<code>no occurrence path …</code>, or <code>the chosen occurrence is not in the design any more</code> for a path whose occurrences do not hold one another); an occurrence or design that shows no solid body: <code>the chosen occurrence shows no solid body to save as a single body: show the bodies to keep first</code> (<code>the design …</code> for the root), or <code>… shows only surface or mesh bodies: only solid bodies go into a single body</code>. No file is written. The query answers with <code>blocked</code> instead of an error, for the application's menu.</li>
+<li><strong>The file.</strong> A single-file design (version 2), written atomically; it opens, and inserts with <code>insert_component</code>, as a design with one component (the root) and one body, which drawings draw as any body.</li></ul>
+<p>The menu: app/COMMANDS.md.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

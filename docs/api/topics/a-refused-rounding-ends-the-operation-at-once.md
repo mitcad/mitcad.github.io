@@ -1,0 +1,5 @@
+# A refused rounding ends the operation at once
+
+The refusal of a fillet or chamfer whose result has an edge far off its faces ([above](../topics/a-rounding-with-an-edge-far-off-its-faces-refused.md)) ends the whole operation where it is found. The ways the dressup goes round a failure catch the error of an attempt and try the next one: the 0.1 % smaller retry, the rings, the body split at the corners or the vanishing points of its edges (and the input as it is after such a split fails), the edges in groups or passes, the faces beyond continued. None of them runs after this refusal, so it comes as soon as the malformed result is built and no stand-in result appears; its words name the faces of the input, also when the refused attempt ran on a split body. A chamfer that tries the other corner types for its words counts a corner type refused so as one that does not build it.
+
+Code: `Refused` and `refusals_in_words` (the refusal is thrown as a kind of `Cancelled`, which every one of those ways passes on, and the outermost `fillet` or `chamfer` of the thread gives it to its caller as the error in words).

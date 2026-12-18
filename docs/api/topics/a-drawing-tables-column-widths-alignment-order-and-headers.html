@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A drawing table's column widths, alignment, order and headers – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="a-drawing-tables-column-widths-alignment-order-and-headers">A drawing table's column widths, alignment, order and headers</h1>
+<p>A hole table's, a parts list's and a bend table's settings (<code>table</code> of <code>add_drawing_annotation</code> and <code>edit_drawing_annotation</code>) take each column's own formatting and the rows' least height, kept in the annotation's <code>table</code> and saved with the drawing:</p>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;edit_drawing_annotation&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;annotation&quot;: 7,
+ &quot;table&quot;: {&quot;column_formats&quot;: {
+             &quot;item&quot;: {&quot;align&quot;: &quot;center&quot;},
+             &quot;quantity&quot;: {&quot;align&quot;: &quot;right&quot;, &quot;header&quot;: &quot;QTD&quot;},
+             &quot;description&quot;: {&quot;width&quot;: 60, &quot;header&quot;: &quot;DESCRIÇÃO&quot;}},
+           &quot;row_height&quot;: 8}}</code></pre>
+<ul>
+<li><strong><code>column_formats</code></strong>: by the column's key (<code>item</code>, <code>size</code>, <code>order</code>, a property's <code>Key</code> or <code>Set/Key</code>), so that the formatting follows the column when <code>columns</code> shows it in another order, when it is hidden and shown again, when the rows change or sort, and when its header is renamed; sorting stays by the key. Each takes <code>width</code> (mm on the sheet, <code>null</code>: Auto, as wide as its widest text), <code>align</code> (<code>left</code>, the default, <code>center</code>, <code>right</code>: the header and the cells) and <code>header</code> (the text shown, its case and accents as typed, trimmed; <code>null</code> or an empty text: the column's own). What is given changes; <code>null</code> for a column sets all of its formatting back. A column's formatting that is all default is left out; a hole table and a bend table refuse a key that is not one of their columns (<code>a column's formatting names a column the table cannot show</code>).</li>
+<li><strong><code>row_height</code></strong>: the least height of the body rows, mm on the sheet (<code>null</code>: Auto, one line's 5 mm at the default text height). A row whose texts wrap to more lines is taller; the header row stays as high as its lines.</li>
+<li><strong>Fit.</strong> A column with a width wraps its header's and cells' texts between words, an unbroken word (a long part number) between its letters, and its row grows to show every line; a text that fits stays as it is. A width narrower than the cell's padding and one wide letter at the table's text height (3 mm and a <code>W</code>, scaled by the text height over 3.5 mm) or a row height lower than one line (<code>min_row_height</code>, 5 mm scaled) is refused when it is typed, in words (<code>a column is too narrow for its text and padding: it takes 6.29 mm at least</code>); a text height set larger later widens such a column on the sheet without changing what is kept. Widths and the row height are sheet lengths: Text Height (mm) does not scale them. Not lengths (zero, negative, over 1500 mm), and a header of spaces only, are refused by the table's check.</li>
+<li><strong>Default formatting</strong> draws the table exactly as before: columns as wide as their texts, rows of 5 mm (scaled), every text at the left.</li>
+<li><strong>The <code>drawing</code> query</strong> gives each table's entry <code>grid</code> (<code>x</code>: its columns' borders from left to right, <code>top</code>, <code>bottom</code>, sheet mm), what a drag of a column's border takes, and <code>available</code> lists each column's shown <code>header</code> with its own <code>default_header</code>.</li></ul>
+<p>The sheet, the print and the PDF, SVG, DXF and DWG exports write the same laid-out group (the texts' <code>anchor</code> is <code>start</code>, <code>middle</code> or <code>end</code>).</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

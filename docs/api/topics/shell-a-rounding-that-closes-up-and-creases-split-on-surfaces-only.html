@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shell: a rounding that closes up, and creases split on surfaces only – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="shell-a-rounding-that-closes-up-and-creases-split-on-surfaces-only">Shell: a rounding that closes up, and creases split on surfaces only</h1>
+<ul>
+<li><strong>The warning for a rounding that closes up.</strong> A face without an inside of the wall that curves away from the outside, at every point of a 7 by 7 grid over it, with a radius no larger than the wall (within a hundredth of the wall, as the thinner-wall check: a rounding approximated on a lofted side is a little off its radius) is a rounding that closes up as a whole: its inside shrinks to the line of its centres. The shell's warning names such faces in a note of their own, &quot;a rounding closes up at this wall thickness, which is not less than its radius; the inside of the wall meets in an edge there&quot; (&quot;a rounding over N faces …&quot; for several), instead of &quot;the inside of the wall runs past …, which are too small or too tightly curved for it to follow&quot;, which misled there. Other faces without an inside keep their notes. The cup at 2 mm, the rim's own radius, warns so; so do a box's 2 mm corner roundings under a 2 or 3 mm wall and a disc's 3 mm rims under 5 mm.</li>
+<li>The split also cut every edge where its own curves were only C0 continuous, which the offset does not need (it refuses only C0 surfaces). On the cup, the edge between the rim's rounding and a side's rounding, whose walk crowds its knots towards the crease the rim's rounding is split at, came out in nine pieces each half the last, down to a few micrometres, on each side of the crease; the offset's sections met there in a cluster of tiny edges, and every wall thinner than the rim's rounding (1 and 1.5 mm) was invalid (two faces of the inside whose loops did not close).</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

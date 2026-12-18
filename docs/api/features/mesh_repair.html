@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mesh_repair – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="mesh_repair"><code>mesh_repair</code></h1>
+<p>A new mesh body repaired, in this order:</p>
+<p>A feature definition of type <code>mesh_repair</code> is the <code>def</code> of <a href="../commands/add_feature.html">add_feature</a> and <a href="../commands/edit_feature.html">edit_feature</a>, and what the <code>feature</code> query gives; its section: <a href="../topics/mesh-tools-for-reverse-engineering.html#repair">Mesh tools for reverse engineering › Repair</a>.</p>
+<h2 id="fields">Fields</h2>
+<p>The section below describes its fields.</p>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;add_feature&quot;,
+  &quot;def&quot;: {
+    &quot;body&quot;: &quot;F2.b0&quot;,
+    &quot;max_hole&quot;: 10,
+    &quot;tolerance&quot;: 0.01,
+    &quot;type&quot;: &quot;mesh_repair&quot;
+  }
+}</code></pre>
+<h2 id="in-the-reference">In the reference</h2>
+<pre><code class="language-json">{&quot;type&quot;: &quot;mesh_repair&quot;, &quot;body&quot;: &quot;F2.b0&quot;, &quot;tolerance&quot;: 0.01, &quot;max_hole&quot;: 10}</code></pre>
+<p>A new mesh body repaired, in this order:</p>
+<ol>
+<li><strong>Weld:</strong> vertices within <code>tolerance</code> (mm, 0 to 1; 0 welds none) of a vertex kept before them are that vertex (the nearest).</li>
+<li>Triangles left with two corners the same go (without area), and of triangles on the same three vertices all but the first (lying on another).</li>
+<li><strong>Manifold:</strong> at an edge of more than two triangles the two largest stay; a vertex where separate fans of triangles touch becomes one vertex per fan.</li>
+<li><strong>Orient:</strong> the triangles are turned to agree with their neighbours across every edge, a closed shell outwards, an open surface the way most of its area already faced. A piece that cannot be oriented (a one-sided surface) is oriented from its largest triangle, and across each edge where it then turns over onto its other side the smaller of the two triangles is removed; the rest is oriented again, the holes left are filled in step 5, and every closed shell is then turned outwards. A piece still left one-sided is left as it was, with a warning.</li>
+<li><strong>Holes</strong> up to <code>max_hole</code> across (mm; the diagonal of the box of the hole's rim) are filled: ears clipped in the rim's plane, or a fan to its centre where no ear is free (at most 4096 edges round). A rim that passes a corner twice is filled as the loops it makes there. No new triangle lies on an edge the mesh has, also not between corners at the same points as that edge's (copies of a corner that step 3 separated, which a later weld joins again; otherwise the mesh became non-manifold after a second Repair or in Convert Mesh). Without <code>max_hole</code> no hole is filled.</li></ol>
+<p>Information, in words, a line for each kind of repair (each a whole message for one and for several): <code>Welded 478 vertices to others</code>, <code>Removed 1 triangle lying on another</code>, <code>Turned 1 triangle to face the same way as its neighbors</code>, <code>Removed 3 triangles where the surface turned over onto its other side</code>, <code>Filled 1 hole in the mesh</code>, <code>1 hole larger than the size to fill was left open</code>, or <code>the mesh needed no repair</code>; the pieces that cannot be oriented are the warning's (<code>2 pieces of the mesh could not be oriented …</code>). Default name <code>Repair&lt;n&gt;</code>.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

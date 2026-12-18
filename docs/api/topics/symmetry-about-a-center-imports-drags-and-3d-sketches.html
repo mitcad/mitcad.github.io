@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Symmetry about a center: imports, drags and 3D sketches – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="symmetry-about-a-center-imports-drags-and-3d-sketches">Symmetry about a center: imports, drags and 3D sketches</h1>
+<p>Follow-up of <a href="../topics/symmetry-about-a-center-point.html">Symmetry about a center point</a>; the commands are as there.</p>
+<ul>
+<li>The <code>.FCStd</code> import turns a Symmetric of two points about a point into a <code>symmetric</code> constraint with that point as its <code>axis</code>, with no helper geometry (before: a construction line between the two points held at its middle by a Midpoint). The old mapping stays only where the center is joined to one of the two points, which a Symmetry about a center refuses.</li>
+<li>Two arcs a half turn apart: an arc's end (without <code>radii</code> also its start) is held by its direction from the center, now as the wrapped oriented angle to the turned direction. It has no solution at the opposite direction, so a drag that turns one arc's end by more than a quarter turn at once no longer flips the other arc's end to the far side of its circle.</li>
+<li><code>sketch3d.convert</code> keeps a Symmetry about a point as an in-plane relation of the sketch plane (listed in <code>kept</code> and <code>in_plane</code>): the pairs stay a half turn apart about the center when the 3D sketch's points are dragged, and <code>sketch3d.convert_to_2d</code> gives the same <code>symmetric</code> constraints back. A Symmetry about a line's or an arc's midpoint (<code>c4:mid</code>) is refused as every relation on a midpoint is: &quot;hold a point there with Midpoint before the conversion&quot;.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

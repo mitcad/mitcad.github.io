@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Extend Splitting Tool lengthens open sketch curves – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="extend-splitting-tool-lengthens-open-sketch-curves">Extend Splitting Tool lengthens open sketch curves</h1>
+<p>GitHub mitcad/: a short sketch line beside a body splits it where the line carried on would cut it. With <code>extend</code> (the default) on <code>split_body</code>, <code>split_face</code> and <code>trim_surface</code>, open sketch curves as the tool (curves that bound no region, swept both ways along <code>direction</code>) are first lengthened chain by chain (a chain: curves joined end to end):</p>
+<ul>
+<li>a <strong>free end</strong> of a chain (one no other chain's end meets) that lies inside the bodies' outline seen along the sweep direction (the line through it along the direction meets a body) is carried on;</li>
+<li>when both free ends lie outside that outline, both are carried on if the chain's sweep misses the bodies; a chain whose sweep meets them already crosses and cuts as drawn (the open chain of two lines that cuts a corner off a plate stays a corner cut);</li>
+<li>a line goes on along its direction, an arc of a circle or an ellipse along its curve (at most to the whole curve: a lone arc that never leaves the outline becomes its full circle, an arc in a longer chain stops a degree short of it), a spline by a straight piece along its end tangent; each end goes on until it has left the bodies' box (grown by 5 % of its diagonal, at least 1 mm) seen along the direction;</li>
+<li>closed chains, helices, ends where chains meet, and a chain the geometry kernel cannot measure stay as drawn; the bodies' box and distances are the kernel's (<code>bounding_box</code>, <code>free_curves</code>, <code>extrude_sheet</code>, <code>measure_between</code>).</li></ul>
+<p>The lengthened curves keep their names: the cut faces are still <code>&lt;split&gt;:split(&lt;split&gt;:side(&lt;curve&gt;))</code>, a spline's straight piece's <code>#k</code> beside its own. With <code>extend</code> false the curves cut as drawn; curves that bound regions, planes, faces and bodies are unchanged. A line that, carried on, still passes beside the body fails the split as before (<code>the splitting tool does not divide the body</code>).</p>
+<p>The preview of an extended tool shows sketch curves too: the swept curves (open ones lengthened) clipped to the bodies' box, as for a face; the app logs its box (<code>Preview extended tool:</code>).</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

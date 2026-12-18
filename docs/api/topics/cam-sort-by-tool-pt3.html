@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAM: Sort by Tool (PT3) – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="cam-sort-by-tool-pt3">CAM: Sort by Tool (PT3)</h1>
+<p><code>cam_setup_sort_by_tool</code> <code>{&quot;setup&quot;}</code> sorts a mill setup's operations by tool, as one undo step, so the program changes tools fewer times. It never moves an operation ahead of one it depends on: an earlier operation that cuts where it cuts with another tool (each operation's footprint: the cells of a grid its cutting moves pass over, widened by the tool's radius; rapids left out), the operation a rest machining follows, and an earlier operation of its own tool (their order is kept). Nothing moves past an operation with manual G-code after it, a suppressed operation (its toolpath is not known) or a rest machining of the previous operations (which those are would change). A pattern's operations move together, every copy's cuts in their footprint. Each next operation is the earliest free to go that starts with the tool in the spindle, else the earliest free one, so an order already by tool stays as it is (no undo step). Needs the setup's toolpaths: refused when one fails, and on a lathe setup. Result: <code>changed</code>, <code>seconds_before</code> and <code>seconds_after</code> (when it changed: the program's run time as <code>cam_timeline</code> gives it, before and after, idea A4), <code>tool_changes</code> and <code>tool_changes_before</code> (each time the tool is not the one before, the first counted), <code>kept</code>: each operation left apart from the others of its tool, with <code>after</code> (the operation it stays after) and <code>why</code> (<code>cuts_there</code>, <code>rest</code>, <code>manual_code</code>, <code>suppressed</code>, <code>rest_previous</code>).</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

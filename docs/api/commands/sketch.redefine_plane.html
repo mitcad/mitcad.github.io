@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sketch.redefine_plane – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="sketchredefine_plane"><code>sketch.redefine_plane</code></h1>
+<p>Moves the sketch to another plane or face and places it there.</p>
+<p>A command of <a href="../topics/sketch-commands.html">Sketch commands</a>. Run as <code>{&quot;cmd&quot;: &quot;sketch.redefine_plane&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>sketch</code></td><td>string</td><td></td><td></td><td>yes</td><td>The sketch (a planar sketch's uid)</td></tr>
+<tr><td><code>angle</code></td><td>number or string</td><td>mm or rad</td><td></td><td>no</td><td>The turn on the plane; left out: kept: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (&quot;40 mm&quot;, &quot;w / 2&quot;, &quot;90 deg&quot;)</td></tr>
+<tr><td><code>context</code></td><td>string</td><td></td><td></td><td>no</td><td>As in sketch.create</td></tr>
+<tr><td><code>flip</code></td><td>boolean</td><td></td><td></td><td>no</td><td>Flipped</td></tr>
+<tr><td><code>occurrence</code></td><td>string</td><td></td><td></td><td>no</td><td>As in sketch.create</td></tr>
+<tr><td><code>offset</code></td><td>number or string</td><td>mm or rad</td><td></td><td>no</td><td>The offset from the plane; left out: kept, a plain zero: none: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (&quot;40 mm&quot;, &quot;w / 2&quot;, &quot;90 deg&quot;)</td></tr>
+<tr><td><code>origin</code></td><td>string or object</td><td></td><td></td><td>no</td><td>Its origin on the plane, as sketch.create takes it, or &quot;plane&quot; for the plane's own; left out: kept on the same plane, dropped on another</td></tr>
+<tr><td><code>plane</code></td><td>string or object</td><td></td><td></td><td>no</td><td>The new plane, as sketch.create takes it; the sketch's own when left out</td></tr>
+<tr><td><code>upright</code></td><td>boolean</td><td></td><td><code>false</code></td><td>no</td><td>On a new plane: the frame that shows the design upright</td></tr>
+<tr><td><code>x</code></td><td>number or string</td><td>mm or rad</td><td></td><td>no</td><td>The place along x; left out: kept: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (&quot;40 mm&quot;, &quot;w / 2&quot;, &quot;90 deg&quot;)</td></tr>
+<tr><td><code>y</code></td><td>number or string</td><td>mm or rad</td><td></td><td>no</td><td>The place along y; left out: kept: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (&quot;40 mm&quot;, &quot;w / 2&quot;, &quot;90 deg&quot;)</td></tr>
+</tbody></table></div>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;sketch.redefine_plane&quot;,
+  &quot;offset&quot;: 5,
+  &quot;plane&quot;: &quot;xz&quot;,
+  &quot;sketch&quot;: &quot;F1&quot;
+}</code></pre>
+<h2 id="result">Result</h2>
+<p>Notes: the sketch moved to another plane or face and placed there; a plane after the sketch is refused; undo step <code>Redefine Plane of Sketch1</code> (see Redefine Sketch Plane)</p>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li>the sketch moved to another plane or face and placed there; a plane after the sketch is refused; undo step <code>Redefine Plane of Sketch1</code> (see Redefine Sketch Plane)</li></ul>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/sketch-commands.html#the-faces-outline-in-a-sketch-on-a-face">Sketch commands › The face's outline in a sketch on a face</a></li>
+<li><a href="../topics/sketch-commands.html#an-upright-sketch-frame">Sketch commands › An upright sketch frame</a></li>
+<li><a href="../topics/sketch-commands.html#sketches-on-cylindrical-and-conical-faces">Sketch commands › Sketches on cylindrical and conical faces</a></li>
+<li><a href="../topics/a-sketchs-origin-on-its-plane.html">A sketch's origin on its plane</a></li>
+<li><a href="../topics/redefine-sketch-plane.html">Redefine Sketch Plane</a></li>
+<li><a href="../topics/paste-a-sketch-as-a-new-sketch.html">Paste a sketch as a new sketch</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

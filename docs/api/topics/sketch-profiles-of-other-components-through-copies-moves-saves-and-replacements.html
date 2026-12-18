@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sketch profiles of other components through copies, moves, saves and replacements – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="sketch-profiles-of-other-components-through-copies-moves-saves-and-replacements">Sketch profiles of other components through copies, moves, saves and replacements</h1>
+<p>Follows <em>Sketch profiles of another component</em>. A profile reference's <code>link</code> (the occurrence a region of another component's sketch was picked at, and the one the feature's component is seen at) is kept, or rewritten as the other occurrence links are, by every edit that moves occurrences, features or components, in every feature that takes profiles (Extrude, Revolve, Sweep, Patch, Emboss, Helix, Cell Grid, Sheet Face with its panel slots, Sheet Cut, Perforate's outline, a Flex item's profile and a Loft's profile sections). The body stays where the design shows the regions:</p>
+<ul>
+<li><strong>A copy of a component</strong> (<code>paste_new</code>, a copy inserted from the design): a feature of the copy whose sketch is outside the copied component keeps that sketch and the occurrence it was picked at, and is seen from the copy's occurrence; a sketch copied with it (a component holding both copied) is replaced by its copy, seen at the copy's occurrence.</li>
+<li><strong>An occurrence moved into another component</strong> (<code>reparent_occurrence</code>, where it stays in the design): the links through it take its new path, on either side.</li>
+<li><strong>Move Features into a Component</strong> (<code>move_to_component</code>, into a new component or an existing one with <code>destination</code>): a moved sketch is read through its new occurrence; a moved feature sees the regions from its new component. An Extrude with a distance extent moves into an existing component placed elsewhere and keeps its body where it was.</li>
+<li><strong>Save Component as Design</strong> (<code>save_component_as_design</code>), and a design edited in place: a sketch outside the saved component whose profiles a feature of it takes is copied into the new design as a sketch of the feature's component, right before it, on a fixed frame where the link shows the sketch now (its linked projections as fixed curves, its own dimensions copied); the feature takes the copy, without a link, and the references list it as <code>{&quot;kind&quot;: &quot;profile&quot;, &quot;frozen&quot;: true, …}</code> (&quot;Extrude1: its profiles of Support:1, frozen at its current geometry&quot;). A sketch on a curved face, or one without a result, cannot be copied so: it is listed with <code>&quot;frozen&quot;: false</code> and the save is refused, as other references it cannot carry are. Regions bounded by the face the sketch lies on are not carried by the copy. A sketch inside the saved component keeps its link, by the new design's paths.</li>
+<li><strong>Replace Component</strong> (<code>replace_component</code>): a profile reference picked at a replaced occurrence names the matching sketch of the replacement (by name and type, then by order, as the other picks), with the same link. Without a matching sketch it keeps the old one and fails with <code>… no longer shows their sketch</code>.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

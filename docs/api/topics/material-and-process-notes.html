@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Material and process notes – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="material-and-process-notes">Material and process notes</h1>
+<p>: two kinds of <a href="../topics/annotations.html">annotation</a> whose text is written from the body they point at, for the application's Make tab.</p>
+<p>An annotation of the <code>kind</code> <code>material</code> (a <strong>material note</strong>, <code>name</code> <code>Material1</code>, …) or <code>process_note</code> (a <strong>process note</strong>, <code>ProcessNote1</code>, …) points at a body: its <code>a</code> is a body with an optional face, edge or vertex (with <code>at</code> where it was clicked, as a note's). It is a leader as a note is (no value, format, tolerance or text of its own), stored and listed as the other annotations, edited and deleted by the same commands; no feature control frame stands under it. <code>add_annotation</code> needs its <code>kind</code>; a pick that is no body's (a datum) is refused (<code>a material note points at a body</code>, <code>a process note points at a body</code>), and so is a <code>text</code> (<code>a material has no text of its own</code>).</p>
+<p>Its <code>label</code> is <code>{&quot;text&quot;: …, &quot;lines&quot;: […]}</code>, worked out whenever the annotations are asked for, so that it follows the design:</p>
+<ul>
+<li>A material note: the name of the material the body is made of, as <code>body_material</code> gives it (its own, else its component's default along the pick's <code>occurrence</code>, else the root's): <code>[&quot;PLA&quot;]</code>.</li>
+<li>A process note: <code>Printer: &lt;profile&gt;</code> and <code>Process: &lt;profile&gt;</code>, the printer and process profiles the body prints with (the nearest level's choice, <code>Slicer default</code> when none chose one), then each printer or process value set on the body, its occurrences or its components rather than taken from a profile, as <code>print_settings</code> gives it, in the key map's order: <code>[&quot;Printer: Bench&quot;, &quot;Process: Standard&quot;, &quot;Walls: 5&quot;]</code>.</li></ul>
+<p>A pick whose body is gone makes it broken (<code>a pick is not there: …</code>), as any annotation. Its <code>drawing</code> is a note's; on a face its leader ends in a dot.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

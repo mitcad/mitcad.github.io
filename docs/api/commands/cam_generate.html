@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cam_generate – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="cam_generate"><code>cam_generate</code></h1>
+<p>Computes the toolpaths of a setup (every setup when left out) and records each operation's fingerprint.</p>
+<p>A command of <a href="../topics/cam-setups-operations-and-machines.html">CAM: setups, operations and machines</a>. Run as <code>{&quot;cmd&quot;: &quot;cam_generate&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>operations</code></td><td>array of integer</td><td></td><td></td><td>no</td><td>Only these operations of one milling setup (their ids), each with every earlier operation of it; the later ones are not computed. Refused on a lathe setup or with an unknown operation</td></tr>
+<tr><td><code>setup</code></td><td>integer or string</td><td></td><td></td><td>no</td><td>The setup; every setup when left out, the one the operations are in when they are given: its id (a number) or its name</td></tr>
+</tbody></table></div>
+<ul>
+<li>Toolpaths are not saved; the cam_toolpaths and cam_post queries compute them again.</li></ul>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;cam_generate&quot;
+}</code></pre>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;cam_generate&quot;,
+  &quot;setup&quot;: 1
+}</code></pre>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;cam_generate&quot;,
+  &quot;operations&quot;: [
+    4
+  ]
+}</code></pre>
+<h2 id="result">Result</h2>
+<p>setups (each with its operations' state, cut_length, duration, moves and error, resolved_bottom and bottom_source for milling contours and drilling, optional warnings, and the machine check's findings).</p>
+<p><code>{&quot;setups&quot;: [{id, name, operations: [{id, name, state (up_to_date, failed, suppressed), cut_length (mm), duration (minutes), moves, error}], findings, spatial_checks_skipped, checks_partial (with </code>operations<code>: the checks saw that part of the program only), error}]}</code>; undo <code>Generate Toolpaths</code> when a fingerprint changed</p>
+<p><code>{&quot;setups&quot;: [{id, name, operations: [{id, name, state (up_to_date, failed, suppressed), cut_length (mm), duration (minutes), moves, error}], findings (the machine check's; then per operation whose rapids cut the uncut stock when it runs on its own, LK0: </code>{kind: alone, message, operation (index in the program), move, at}<code>), error (the setup's own: its work frame, or no machine)}]}</code>; undo <code>Generate Toolpaths</code> when a fingerprint changed; an operation's failure stays in <code>cam_setups</code> until its inputs change</p>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li><code>setup</code> (every setup when left out), <code>operations</code> (idea C3: only these operations of one milling setup, each with every earlier operation of it, which it may follow; the later ones are not computed; the setup is the one they are in when left out; refused on a lathe setup, with none named or an unknown one)</li></ul>
+<h2 id="in-the-reference">In the reference</h2>
+<ul>
+<li><strong>Out of date:</strong> <code>cam_generate</code> records in each operation that computes the fingerprint of its inputs (<code>generated</code>: its definition and its setup's but the setup's eye and the values as typed, its tool, the work frame and stock, its values as evaluated now, the versions of the bodies and sketches it reads and where their occurrences place them). The queries give each operation's <code>state</code>: <code>up_to_date</code>, <code>out_of_date</code> (the fingerprint differs: the model or the operation changed), <code>not_generated</code>, <code>suppressed</code>, or <code>failed</code> with its <code>error</code> while the last Generate's failure holds for its inputs (its own section). Toolpaths are not saved.</li>
+<li><strong>Milling machine check:</strong> An assigned machine's spindle and feed limits are checked for computed programs. With the optional <code>placement</code> (<code>[x, y, z]</code>, the machine position of work zero in mm), the check also covers travel and keep-out zones. Both <code>cam_generate</code> and <code>cam_toolpaths</code> report <code>spatial_checks_skipped</code> for milling setups; it is true when an assigned milling machine has no setup placement. <code>wcs</code> places the work frame in the design.</li></ul>
+<p>Successful milling Contour and Drill entries in <code>cam_generate</code> and <code>cam_toolpaths</code> include <code>resolved_bottom</code> (work Z in mm) and <code>bottom_source</code> (<code>explicit</code>, <code>picked_floor</code>, <code>blind_hole</code>, <code>stock_cutout</code> or <code>legacy_stock_bottom</code>). A legacy fallback also returns <code>warnings</code> on that operation. Preview and posting use the same depth calculation.</p>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/cam-a-setup-without-a-machine-gives-its-error.html">CAM: a setup without a machine gives its error</a></li>
+<li><a href="../topics/cam-duplicate-an-operation.html">CAM: Duplicate an operation</a></li>
+<li><a href="../topics/auto-bottom-of-a-contour-on-picked-edges.html">Auto Bottom of a contour on picked edges</a></li>
+<li><a href="../topics/2d-chamfer-along-a-sloped-edge-chain.html">2D Chamfer along a sloped edge chain</a></li>
+<li><a href="../topics/cam-setups-operations-and-machines.html">CAM: setups, operations and machines</a></li>
+<li><a href="../topics/cam-turning-on-a-lathe.html">CAM: turning on a lathe</a></li>
+<li><a href="../topics/cam-live-tools-on-a-lathes-c-axis.html">CAM: live tools on a lathe's C axis</a></li>
+<li><a href="../topics/cam-live-tools-on-the-sub-spindle.html">CAM: live tools on the sub-spindle</a></li>
+<li><a href="../topics/cam-the-sub-spindles-body-its-moving-zones-and-a-z-only-control.html">CAM: the sub-spindle's body, its moving zones and a Z-only control</a></li>
+<li><a href="../topics/cam-a-turning-tools-insert-and-holder.html">CAM: a turning tool's insert and holder</a></li>
+<li><a href="../topics/cam-rest-machining-from-earlier-operations.html">CAM: Rest Machining from earlier operations</a></li>
+<li><a href="../topics/cam-a-lathe-job-without-a-model-end-to-end.html">CAM: A lathe job without a model end to end</a></li>
+<li><a href="../topics/cam-adaptive-clearings-maximum-engagement-no-stepover.html">CAM: Adaptive Clearing's maximum engagement, no stepover</a></li>
+<li><a href="../topics/cam-machine-libraries-edited-in-place-and-tool-tables.html">CAM: machine libraries edited in place and tool tables</a></li>
+<li><a href="../topics/cam-each-failed-operation-of-a-generate-marked.html">CAM: each failed operation of a Generate marked</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

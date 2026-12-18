@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>thread_sizes – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="thread_sizes"><code>thread_sizes</code></h1>
+<p>Lists the thread sizes of every thread standard, or of one, with their diameters and pitches.</p>
+<p>A query of <a href="../topics/queries.html">Queries</a>. Asked as <code>{&quot;query&quot;: &quot;thread_sizes&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>standard</code></td><td></td><td></td><td></td><td></td><td>(<code>iso_metric</code>, <code>unified</code>, <code>whitworth</code>, <code>npt</code>, <code>tyre_valve</code>, <code>forming_screw</code>, <code>trapezoidal</code>, <code>iso_taper</code> or <code>custom</code>; all when left out)</td></tr>
+</tbody></table></div>
+<p>The fields as the reference lists them; a blank Required means it does not say.</p>
+<h2 id="example">Example</h2>
+<p>The reference has no example of it.</p>
+<h2 id="result">Result</h2>
+<p><code>standards</code>, ISO metric first, then Unified, Whitworth (bolt sizes, then the pipe sizes <code>G 1/4</code>), NPT, tyre valve, forming screw and trapezoidal threads (<code>Tr8x1.5</code>, the preferred pitch first), ISO 7-1, and last <code>custom</code> (<code>&quot;custom&quot;: true</code>, no sizes and no classes; its size is given): <code>standard</code>, <code>title</code> (the thread type's name), <code>default</code> (true for ISO metric), <code>sizes</code> (smallest first: <code>size</code> as the table names it, <code>10</code>, <code>1/4</code>, <code>#10</code>; <code>major_diameter</code> mm; <code>designations</code>, the coarse pitch or UNC first, each one <code>thread</code> and <code>hole</code> accept), <code>classes_external</code>, <code>classes_internal</code>, <code>default_class_external</code> (6g, 2A, Medium, Standard, 7e), <code>default_class_internal</code> (6H, 2B, Medium, Standard, 7H); a taper pipe thread's size also <code>tap_drill</code> (mm: the minor diameter of the internal thread its effective length into it, NPT's L2 and ISO 7-1's gauge length)</p>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/feature-definitions.html#hole">Feature definitions › hole</a></li>
+<li><a href="../topics/feature-definitions.html#thread">Feature definitions › thread</a></li>
+<li><a href="../topics/inch-clearance-holes-over-1-in.html">Inch clearance holes over 1 in</a></li>
+<li><a href="../topics/custom-threads-with-a-basis-a-designation-and-a-class.html">Custom threads with a basis, a designation and a class</a></li>
+<li><a href="../topics/thread-libraries-of-ones-own.html">Thread libraries of one's own</a></li>
+<li><a href="../topics/clearance-holes-and-recesses-by-screw-size.html">Clearance holes and recesses by screw size</a></li>
+<li><a href="../topics/turn-threading-from-the-thread-table-and-the-picked-face.html">Turn Threading from the thread table and the picked face</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

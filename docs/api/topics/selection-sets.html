@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Selection sets – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="selection-sets">Selection sets</h1>
+<p>A selection set is a name and a list of links to items of the design: bodies, occurrences and features (sketches, construction geometry and joints are features). It changes no geometry, timeline, bill of materials or export: every command below is one undo step that recomputes nothing, none when nothing changes. Members are kept by reference, the way the selection names items, never by name, so a renamed item stays a member and the query lists its new name.</p>
+<p>A member, in commands, in the query and in the design file:</p>
+<div class="table"><table>
+<thead><tr><th>Member</th><th>Fields</th></tr></thead>
+<tbody>
+<tr><td>a body</td><td><code>body</code> (uid <code>F2.b0</code>; in commands also its name at the marker), <code>occurrence</code> (the path from the root that places it, <code>O1/O4</code>; left out in the root)</td></tr>
+<tr><td>a feature</td><td><code>feature</code> (uid <code>F5</code>; in commands also its name, refused when several features have it), <code>occurrence</code> as for a body</td></tr>
+<tr><td>a component placed in the design</td><td><code>occurrence</code> alone (its path from the root; the root itself is refused)</td></tr>
+</tbody></table></div>
+<p>In commands an <code>occurrence</code> path may name the occurrences (<code>Arm:1/Pin:2</code>) instead of their uids. A member must be in the design: a body at the timeline marker, a feature in the timeline, placed where its path says (a feature or body of another component than the path's end is refused, <code>… is not in Rail:1</code>). Each member is kept once, in the order first given.</p>
+<div class="table"><table>
+<thead><tr><th>Command</th><th>Fields</th><th>Effect</th></tr></thead>
+<tbody>
+<tr><td><code>add_selection_set</code></td><td><code>name</code> (the next free <code>SelectionSet&lt;n&gt;</code> when left out or empty), <code>members</code> (default none)</td><td>undo step <code>Add Selection Set Favourites</code>; refused when another set has the name; result <code>name</code>, <code>members</code> (the count)</td></tr>
+<tr><td><code>set_selection_set_members</code></td><td><code>name</code>, <code>members</code> (all of them; left out: those it has), <code>add</code>, <code>remove</code></td><td><code>members</code> replaces them, then <code>add</code> adds those not in it yet and <code>remove</code> takes those out (a member removed need not be in the design any more); undo step <code>Change Selection Set Favourites</code>; result <code>name</code>, <code>members</code> (the count)</td></tr>
+<tr><td><code>rename_selection_set</code></td><td><code>name</code>, <code>new_name</code></td><td>undo step <code>Rename Selection Set SelectionSet1</code>; refused: an empty name, a name another set has</td></tr>
+<tr><td><code>delete_selection_set</code></td><td><code>name</code></td><td>the set alone, never its items; undo step <code>Delete Selection Set Favourites</code></td></tr>
+</tbody></table></div>
+<div class="table"><table>
+<thead><tr><th>Query</th><th>Fields</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>selection_sets</code></td><td></td><td>every set in the order added: <code>name</code>, <code>members</code>: each with <code>kind</code> (<code>body</code>, <code>component</code>, <code>feature</code>), its reference (<code>body</code> or <code>feature</code>), <code>occurrence</code> (the path, <code>&quot;&quot;</code> in the root), <code>path_name</code> (<code>Arm:1/Pin:2</code>, when placed by an occurrence), <code>component</code> (the component it is in), <code>name</code> (its current name: the body's, the feature's, the occurrence's), <code>type</code> (a feature's type: <code>sketch</code>, <code>extrude</code>, <code>joint</code>, …), <code>exists</code> (its item is in the design) and <code>active</code> (false for a feature suppressed or after the timeline marker, and a body that is not at the marker)</td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>A deleted item leaves every set</strong> in the undo step that deletes it: a feature deleted takes its members and those of the bodies it made out of every set; an occurrence deleted takes itself and what it places. Undo brings them back with the item. A body that a later feature consumes, removes or that the marker rolls back stays a member, inactive.</li>
+<li><strong>A moved item takes its members along</strong>, in the undo step that moves it: the features (and the bodies they made) that <code>move_to_component</code> (into new components or a <code>destination</code>) or <code>move_history_into_component</code> puts into another component are placed by the occurrence path that leads there now, and so are the bodies a <code>transfer_bodies</code> moves (seen at its source's path: at its destination's); an occurrence reparented (<code>reparent_occurrence</code>) takes the paths through it along (the occurrence's own member and what it places); Save Component as Design with Replace renames the members' references as it renames the comments'. A member that becomes one the set has already is kept once. Undo puts them back with the move. Deleting or rolling back a body transfer later does not take its bodies' members back to the source.</li>
+<li><strong>The design file</strong> keeps the sets in <code>selection_sets</code> (<code>name</code>, <code>members</code> as above, with uids), left out when there are none; a member whose item the file does not have is left out when the design is read, a name listed twice is refused.</li></ul>
+<p>In the application: the Browser's Selection Sets folder, Create Selection Set in the row and view menus (app/COMMANDS.md &quot;Selection Sets&quot;).</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

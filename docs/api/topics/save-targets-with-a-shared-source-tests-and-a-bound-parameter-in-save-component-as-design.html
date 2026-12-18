@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Save targets with a shared source: tests and a bound parameter in Save Component as Design – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="save-targets-with-a-shared-source-tests-and-a-bound-parameter-in-save-component-as-design">Save targets with a shared source: tests and a bound parameter in Save Component as Design</h1>
+<ul>
+<li><strong>Holder operations.</strong> An Assembly preset places a linked slide twice, moves one placement to another row (<code>set_component_parameters</code> with <code>occurrence</code>) and drives the other's slider (<code>drive_joint</code> with <code>occurrence</code>). Saving it leaves the slide's file byte for byte as it was; reopened, both placements, the root's policy and a second assembly that links the slide read back as they were made.</li>
+<li><strong>Machining one placement.</strong> The Assembly preset's root refuses a sketch until <code>set_policy</code> allows sketches and features; the assembly cut then machines one placement only, the permission is saved with the assembly, and the part's file and another assembly that links it have no cut.</li>
+<li><strong>Edit in Place on a configured link</strong> is refused for a configured flat component and for the root of a configured linked subassembly: &quot;&lt;name&gt; is linked with options; change the placement options, or open the shared source design&quot;. Neither representation reaches a source save.</li>
+<li><strong>Write access revoked while editing in place.</strong> The source's save is refused (&quot;cannot write …&quot;) and its file stays as it was; Finish is refused while edits are pending; <code>keep_pending</code> ends the mode with the edits still in the source's document; the holder's Save writes the holder only.</li></ul>
+<p>The new design is empty before the copy, so the parameters keep their names and the bindings stay as they were written.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

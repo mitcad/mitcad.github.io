@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>body_timeline – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="body_timeline"><code>body_timeline</code></h1>
+<p>Lists the timeline steps of one body's history in order: the step that made it, the later steps that may change it, the step that moved it into a component, and what those steps use, across components; and the component it ends in. Nothing changes.</p>
+<p>A query of <a href="../topics/clone-body.html">Clone Body</a>. Asked as <code>{&quot;query&quot;: &quot;body_timeline&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>body</code></td><td></td><td></td><td></td><td></td><td></td></tr>
+</tbody></table></div>
+<p>The fields as the reference lists them; a blank Required means it does not say.</p>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;body&quot;: &quot;F4.b0&quot;,
+  &quot;query&quot;: &quot;body_timeline&quot;
+}</code></pre>
+<h2 id="result">Result</h2>
+<p><code>body</code>, <code>name</code>, <code>features</code> (feature uids in timeline order), <code>component</code> (the component the body is in after the last of them)</p>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li>A body that no step made is refused.</li></ul>
+<h2 id="in-the-reference">In the reference</h2>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;clone_body&quot;, &quot;body&quot;: &quot;F2.b0&quot;}
+{&quot;query&quot;: &quot;body_timeline&quot;, &quot;body&quot;: &quot;F4.b0&quot;}</code></pre>
+<ul>
+<li><code>body_timeline</code> lists, over the whole timeline (also after the marker): the step that made the body; every later step that may change it, classified by definition as a recompute's final bodies classify them (the bodies a step names, any body of its component, any body at all), following the body into the component a <code>component_from_bodies</code> on it makes; and, step by step backwards, what each of those uses (its referenced features: a sketch, construction geometry, the creator of a body it reads with that body's own steps before it), in any component. The source's list so holds the copy step (it names the source); the clone's holds the source's steps through the copy, the copy and the component step. A body that no step made is refused. The application's timeline filter on a body (Show in Timeline Only on a body's row) shows these steps and the joints that place the body's component.</li></ul>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/clone-body.html">Clone Body</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

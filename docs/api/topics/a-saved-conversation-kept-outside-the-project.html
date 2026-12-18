@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A saved conversation kept outside the project – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="a-saved-conversation-kept-outside-the-project">A saved conversation kept outside the project</h1>
+<p>A folder of single-file designs made a project, or a design file that holds a saved conversation (<a href="../topics/a-conversation-saved-with-a-design.html">A conversation saved with a design</a>) recorded or saved in place in a project, would lose the conversation when the project's file is written without it. Before that, the conversation is kept in a single-file copy of the design outside the project, as Save Conversation to Model writes one for a design in a project: the design as a single file (its B-rep data read from the project's store, its relative links rebased), with the conversation. It goes into the folder that holds the project (the one that holds the outer project, when projects are nested), named <code>&lt;name&gt; with conversation.mitcad</code>, numbered (<code>&lt;name&gt; with conversation 2.mitcad</code>, …) when another file has that name; a copy there of the same design and conversation is used again. Nothing is sent, and the chat history kept on the computer stays as it is.</p>
+<ul>
+<li><strong>Recording a version</strong> (New Project with the folder's designs (<code>create_project</code>'s <code>include_designs</code>), Save, Record): the warning is <code>&lt;path&gt; had a chat conversation saved in it: the version and the project's file leave it out, and it is kept in a copy of the design outside the project, &lt;copy&gt;</code>. When no copy can be written, the version still leaves the conversation out, but the project's file keeps it: <code>&lt;path&gt; has a chat conversation saved in it: the version leaves it out, and the project's file keeps it, since it could not be kept in a copy outside the project (&lt;why&gt;)</code>.</li>
+<li>When no copy can be written the save fails, the file as it was: <code>&lt;path&gt; holds a chat conversation saved in it that could not be kept in a copy outside the project, so the design was not saved: &lt;why&gt;</code>.</li></ul>
+<p>The application names the copy in the status after the save, and New Project shows the first version's warnings after the project is made.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

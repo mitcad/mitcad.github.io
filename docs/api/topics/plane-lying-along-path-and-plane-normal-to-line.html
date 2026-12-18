@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plane Lying Along Path and Plane Normal to Line – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="plane-lying-along-path-and-plane-normal-to-line">Plane Lying Along Path and Plane Normal to Line</h1>
+<p>Two <code>construction_plane</code> definitions of MitCad's own, and sketch paths along any curve:</p>
+<ul>
+<li><strong>Plane Lying Along Path</strong>: <code>{&quot;type&quot;: &quot;lying_along_path&quot;, &quot;path&quot;: &lt;path&gt;, &quot;distance&quot;: &lt;fraction&gt;}</code> (with <code>&quot;physical&quot;: true</code> the distance is a length in mm), the slots as <code>along_path</code>'s. The plane goes through the path's point there, its <code>x_axis</code> the path's tangent, and stands square to the plane the path turns in, facing out of the way the path turns in all: the path's directions are read at 16 even steps along it (a step that turns a right angle or more is halved), the turns between neighbouring ones, each counted the same way round as the widest, give the path's plane, and their sum which way it turns (on a loop out of the loop; an open path that turns as much each way faces out of its first bend). On a path of a body's edges, a face beside the edge at the point whose outward normal lies within 60 degrees of that normal decides the side instead: the plane faces out of the material, on a hole's rim too. It is worked out again on every recompute, so it follows the path. A straight path is refused (&quot;a straight path turns in no plane for the plane to lie in&quot;), and so is a point where the path runs square to its plane. The path is any path <code>along_path</code> takes.</li>
+<li><strong>Plane Normal to Line</strong>: <code>{&quot;type&quot;: &quot;normal_to_line&quot;, &quot;line&quot;: &lt;line&gt;, &quot;point&quot;: &lt;point&gt;}</code>: through the point, its normal along the line's direction, with the default x axis. The line is an axis reference: a construction or origin axis, a straight edge or sketch line, a circular edge or a face of revolution (its axis), a fixed axis.</li>
+<li><strong>Sketch paths along any curve</strong>: a path of a sketch's curve or curves (<code>{&quot;sketch&quot;, &quot;curve&quot;}</code>, <code>{&quot;sketch&quot;, &quot;curves&quot;}</code>) may hold ellipses, elliptical arcs and splines (control-point and fit-point ones), measured along them as a 3D sketch's path is; lines, arcs and circles alone are measured exactly as before. Plane and Point Along Path, Normal at Point and Plane Lying Along Path take them.</li></ul>
+<pre><code class="language-json">{&quot;type&quot;: &quot;construction_plane&quot;, &quot;definition&quot;: {&quot;type&quot;: &quot;lying_along_path&quot;,
+ &quot;path&quot;: {&quot;body&quot;: &quot;F2.b0&quot;, &quot;edges&quot;: [&quot;E{F2:end(r{c1})|F2:side(c1)}&quot;]},
+ &quot;distance&quot;: 0.25}}
+{&quot;type&quot;: &quot;construction_plane&quot;, &quot;definition&quot;: {&quot;type&quot;: &quot;normal_to_line&quot;,
+ &quot;line&quot;: &quot;F4&quot;, &quot;point&quot;: {&quot;point&quot;: [3, 4, 6]}}}</code></pre>
+<p>The <code>.solidcraft</code> import maps SolidCraft's plane lying along its path and its plane square to a construction axis, a round face's or a round edge's axis (formats 80 and 64) onto them; the Construct menu has no tool for them yet.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

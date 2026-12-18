@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parameters in drawings' texts – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="parameters-in-drawings-texts">Parameters in drawings' texts</h1>
+<p>A drawing's texts may show the design's parameters, so that a sheet, its title block and its exports follow Edit Parameters.</p>
+<ul>
+<li><strong>The reference.</strong> <code>{param:Name}</code> in a text stands for the value of the parameter <code>Name</code> (the <code>parameters</code> query's names: user parameters and the features' own alike). The prefix may be in any case and spaces around the name are left out (<code>{ PARAM: Length }</code>); Insert Parameter writes <code>{param:Length}</code>. It may stand anywhere among other words: <code>L={param:Length} BY {param:Maker}</code>.</li>
+<li><strong>Where.</strong> A text note on the sheet (<code>add_drawing_annotation</code> <code>type</code> <code>text</code> without a view), a text drawn in a view (<code>text</code> with a view), a leader note (<code>note</code>) and a title block field's <code>text</code> (as <code>edit_drawing_title_block</code> and a template give it). In a note or a text the references are filled in, and its other names in braces only where they name a property (&quot;Properties in drawings' notes and texts&quot; in commands.md): its other braces are its own words (<code>{title}</code> stays <code>{title}</code> while nothing is called Title). In a title block field the reference is one more of the names in braces beside <code>{title}</code>, <code>{material}</code> and the properties, whose meaning does not change.</li>
+<li><strong>The value</strong>, whenever the sheet is drawn (the <code>drawing</code> query, PDF, SVG, DXF and DWG exports, Print): a number in its unit as Edit Parameters shows it (<code>120 mm</code>, an angle's degrees as <code>15°</code>, a unitless number alone), a text parameter's text (<code>ACME</code>). Nothing is stored but the reference, so each drawing shows the parameters its own texts name, and a change of a parameter changes every sheet that shows it.</li>
+<li><strong>Kept as written.</strong> The design file, <code>save_drawing_template</code> and a template's file keep the references; the <code>drawing</code> query's entry of a note or a text has its <code>text</code> as written (what its editor edits) and its <code>label</code> with the values.</li>
+<li><strong>A parameter the design lacks</strong> (a template from another design, a parameter deleted): the reference stands on the sheet as written, <code>{param:Finish}</code>, nothing is refused, and the sheet's <code>warnings</code> say so: <code>text 3: the design has no parameter Finish: its reference is shown as written</code> (a note's: <code>annotation 2 on view 1: …</code>; several: <code>the design has no parameters Finish, Coat: their references are shown as written</code>), and for the title block <code>title block: the design has no parameter Finish: …</code>. The note's or text's entry has the same <code>warning</code>, a warning notice and <code>missing_parameters</code> (the names).</li>
+<li><strong>Renamed</strong> (<code>rename_parameter</code>, a value slot's <code>name = expression</code>, Remove Name): the references in every drawing's notes, texts and title block fields follow in the same undo step, written <code>{param:NewName}</code>.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

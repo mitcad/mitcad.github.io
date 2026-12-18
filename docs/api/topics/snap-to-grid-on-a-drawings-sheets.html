@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snap to Grid on a drawing's sheets – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="snap-to-grid-on-a-drawings-sheets">Snap to Grid on a drawing's sheets</h1>
+<p>A drawing keeps a grid and a switch with its Drawing settings (<code>DrawingDefaults</code>, saved with it):</p>
+<ul>
+<li><code>edit_drawing</code> takes <code>grid</code> (the step, paper mm, 0.1 to 100; <code>null</code>: 5 mm) and <code>snap_grid</code> (true or false). Refused in words: <code>a drawing's grid step is 0.1 to 100 mm</code>. The <code>drawing</code> query answers both, <code>grid</code> as the step in use (5 when the drawing has none of its own).</li>
+<li>The grid of the sheet runs through the sheet's origin (its lower left corner); the grid of a view has the same step and runs through the view's <code>place</code> (the component's origin as the view sees it, a detail's centre), so that what is placed on it keeps its place on it when the view moves. A view whose place lies on the sheet's grid has its grid on the sheet's.</li></ul>
+<p>The commands place exactly where they are told; the <code>drawing_snap</code> query (commands-2.md &quot;Dimension spacing&quot;) says where a placing click or a drag snaps. While the drawing's <code>snap_grid</code> is on and the query is not <code>free</code>:</p>
+<ul>
+<li><code>add_drawing_annotation</code> with its <code>at</code>: an annotation with a place of its own on a view (every type but center marks, centerlines, center patterns and edge extensions) to the nearest point of its view's grid, an angle's arc to a radius of whole steps on the line from its corner through the click; a table (<code>hole_table</code>, <code>parts_list</code>, <code>bend_table</code>) and a <code>text</code> on the sheet (or a <code>text</code> drawn in a view: its view's) to the sheet's grid. The answer: <code>{&quot;at&quot;, &quot;snapped&quot;: true, &quot;grid&quot;: step}</code>, a dimension's with what it says of the dimension placed (<code>type</code>, <code>line_offset</code>, <code>label</code>, …) but no <code>spacing</code>: the grid takes the place of the spacing of the dimension before.</li>
+<li><code>edit_drawing_annotation</code> with its <code>move</code>: the annotation's placing point (a dimension's line under its text, an ordinate's end, a leader's text, a table's place) to the grid point nearest where the drag takes it, a text note's or a text's place likewise. A note's, a datum label's, a frame's, a hole callout's or an edge break symbol's leader snaps to 45 degrees as before where it would, its text then moved along the leader to the grid's line across it (<code>angle</code> and <code>grid</code> in the answer; only <code>angle</code> where the leader would not keep its angle so). The answer's <code>move</code> is the drag that puts it there, with <code>snapped</code> and <code>grid</code>.</li>
+<li><code>edit_drawing_view</code> with its <code>move</code> (new): the view's place to the nearest point of the sheet's grid; a view aligned with its parent only along its parent (its other coordinate as dragged: the command keeps it in line); a linked drawing view's place too. Answer: <code>{&quot;move&quot;, &quot;snapped&quot;, &quot;grid&quot;}</code>; while Snap to Grid is off or <code>free</code>, the move as given with <code>&quot;snapped&quot;: false</code>. A view that is not there is refused.</li></ul>
+<p><code>add_drawing_view</code> takes <code>on_grid</code> (true): the place it works out for the new view snaps to the drawing's grid while its Snap to Grid is on, an aligned view's along its parent only (its other coordinate in line with the parent); a revolved cross-section stays on its line. Left out or false: as before. <code>add_linked_drawing_view</code> takes <code>on_grid</code> the same way: the linked view's place on the sheet's grid.</p>
+<p>Several selected items dragged together are moved by one snap, the one of the item the drag starts on: the application asks <code>drawing_snap</code> for that view's or annotation's <code>move</code> and gives the answer's <code>move</code> to every <code>edit_drawing_view</code> and <code>edit_drawing_annotation</code> of the selection (an annotation whose view moves with the selection keeps its place on its view's grid and is not asked).</p>
+<p>The grid's points are drawn by the application on the screen only: the sheets the model draws, prints and exports (PDF, SVG, DXF, DWG) have no grid. Unchanged while Snap to Grid is off: the spacing snap of dimensions, the leader's 45 degree snap, views placed where asked.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

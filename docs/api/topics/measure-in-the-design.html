@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Measure in the design – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="measure-in-the-design">Measure in the design</h1>
+<p>The <code>measure</code> query (<em>Analysis queries</em>) measures every selection where the design shows it, as Section Analysis cuts each occurrence (<code>world</code>):</p>
+<ul>
+<li><strong>Occurrence.</strong> A selection given as fields takes an optional <code>occurrence</code>: the path of occurrences from the root that places its body or datum (<code>&quot;O1/O4&quot;</code>; <code>&quot;&quot;</code> or none for the root). The body is placed by that path's transform (the body is not changed): a selection alone, and two of one placement, are measured on the body as it is and their points, circles and closest points moved by the transform when it is a rigid motion (a moved copy of a body with modelled threads took seconds, each time the selection card measured a face of it); otherwise, and for two placed apart, on a moved copy. A datum is placed likewise (a construction feature's datum is in its component's coordinates; an origin datum with an occurrence is that occurrence's origin). The path can also name the occurrences (<code>&quot;Arm:1/Pin:2&quot;</code>, <em>Selections by names and as entities</em>). Without <code>occurrence</code>, a body or construction feature of a component placed exactly once is placed there; one placed more than once is refused with the paths that place it (<code>body F4.b0 is in a component placed 2 times: O1/O2 (Assembly:1/Block:1), O3/O2 (Assembly:2/Block:1); give one as occurrence</code>), and an occurrence that does not place it as well (<code>occurrence O1 does not place body F4.b0; body F4.b0 is placed at O1/O2 (Assembly:1/Block:1), …</code>). Text selections (<code>&quot;Body1/…&quot;</code>, <code>&quot;F5&quot;</code>) take the only placement the same way. The root's bodies and datums are measured as before, without a copy.</li>
+<li><strong>Design coordinates.</strong> <code>point</code>, <code>circle.center</code> and <code>circle.axis</code> of each selection and <code>between</code>'s <code>on_a</code>, <code>on_b</code>, <code>main_points</code>, <code>distance</code> and <code>angle</code> are in the design's coordinates; lengths, areas and volumes do not change with the placement.</li>
+<li><strong>Offset.</strong> When both selections are planes — planar faces (the face's plane as the kernel gives it) or datum planes — and their normals are parallel or opposite within 1e-6 rad (the assembly constraints' tolerance), <code>between</code> also has <code>offset</code>: the distance between the two planes along the normal, in mm and never negative. The closest <code>distance</code> stays: it is longer than the offset when the faces do not overlap across the normal. Planes that are not parallel, and bodies, edges and vertices, have no <code>offset</code>.</li>
+<li><strong>Main result.</strong> <code>between.main</code> is <code>&quot;offset&quot;</code> for these parallel planar pairs, otherwise <code>&quot;distance&quot;</code>. The original <code>distance</code> and <code>on_a</code>/<code>on_b</code> remain the finite shapes' closest-point measurement; existing callers do not lose the minimum. <code>main_points: [[x,y,z], [x,y,z]]</code> gives the main dimension's endpoints in design coordinates. For a plane gap they are perpendicular to the planes: the closest common projection when minimum and gap agree within 1e-6 mm, otherwise the first face's middle (or datum origin) and its foot on the second plane. <code>mitcad-cli measure</code> and text analysis label the selected value <code>Distance: … mm (main: offset|distance)</code> and add <code>Minimum distance</code> only when it differs by more than 1e-6 mm; the raw Offset remains in the text output for callers that read that field.</li>
+<li><strong>The app.</strong> Measure sends each pick's occurrence, labels the main value <strong>Distance</strong>, adds <strong>Minimum distance</strong> immediately below only when distinct, and draws the line between <code>main_points</code>. The selection card sends the occurrence too.</li></ul>
+<p>A side placement's Offset is measured this way: a profile placed on the side of an upright one from end A or end B with Offset 100 (a typed <code>100</code> is 100 mm) has its face nearer that end 100 from the end's plane, and from the middle its middle 100 past the target's middle, at every turn (<em>Side placements</em>; a tilted part's Offset is to its foot's long point, <em>Tilt</em>).</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

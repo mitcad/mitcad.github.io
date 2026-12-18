@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pocket finishing, finishing stepdowns, floor stock and Stock Contours – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="pocket-finishing-finishing-stepdowns-floor-stock-and-stock-contours">Pocket finishing, finishing stepdowns, floor stock and Stock Contours</h1>
+<p><code>cam_operation_add</code> and <code>cam_operation_edit</code> (<code>changes</code>) take these operation fields; each is left out of the file when unset, so an older design saves, generates and posts as before:</p>
+<ul>
+<li><strong>Finishing passes on a Pocket:</strong> <code>finishing_passes</code> <code>{count, stepover}</code> (Multiple Finishing Passes: <code>count</code>, 1 to 100, loops round the walls after the roughing, <code>stepover</code> apart, the last at the wall; the roughing stops <code>count × stepover</code> short of it), <code>finish_feedrate</code> (the wall loop's feed), <code>repeat_finishing_pass</code> (the wall loop twice round) and <code>finishing_overlap</code> (on past its start), as a Contour's. Refused on the other operations (<code>Finishing passes, the finish feedrate, the repeated finishing pass and the finishing overlap are for contours and pockets.</code>).</li>
+<li><strong>Depths:</strong> <code>finishing_stepdowns</code> <code>{count, stepdown}</code> (Finishing Stepdowns, 0 to 100, and Finishing Stepdown, more than zero) on a Contour or a Pocket: the last <code>count</code> depths <code>stepdown</code> apart, those above them even at the step down; refused when they go deeper than the cut. A Contour's <code>finish_only_at_final_depth</code> (two or more finishing passes; the wall pass once, at the bottom) and <code>order_by_depth</code> (every pass at one depth before the next). A Pocket's <code>order_by_step</code> (the roughing at every depth, then each finishing pass down through them) and <code>order_by_depth</code> (several picked pockets cut level by level, every pocket at a depth before any goes deeper). With the ramp down the contour the Contour's three are refused. Refused off their operations (<code>Finish Only at Final Depth is for contours.</code>, <code>Order by Step is for pockets.</code>, <code>Finishing stepdowns and Order by Depth are for contours and pockets.</code>).</li>
+<li><strong><code>axial_stock_to_leave</code></strong> (Axial (floor) Stock to Leave) on Contour, Pocket, Adaptive Clearing and Rest Machining: the bottom is cut that much higher; zero or more, refused when it reaches the top. The existing <code>stock_to_leave</code> is the walls' (the panel's Radial (wall) Stock to Leave); its name is unchanged.</li>
+<li>Every way down is a plunge in the air outside the stock; the tool never comes down onto uncut stock. A part of the area that cannot be reached at its depth from outside the stock through what is already cut there is refused: <code>Stock Contours cannot reach part of the area from outside the stock: the tool would have to come down onto uncut material there. Widen the narrow way in to that part, or clear it with a Pocket of its own.</code>, with the place shown. The part standing above the bottom inside an open area and an open side's extension that cannot be made are refused in words with their place shown too (the coordinates only in the detail for agents). <code>stock_contours</code>, <code>extension_method</code> or <code>stock_offset</code> off a Pocket or an Adaptive Clearing is refused (<code>Stock Contours is for pockets and Adaptive Clearing.</code>; Adaptive Clearing's own: the next section).</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

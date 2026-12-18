@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shell: sharp walls where four planar faces meet at a corner – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="shell-sharp-walls-where-four-planar-faces-meet-at-a-corner">Shell: sharp walls where four planar faces meet at a corner</h1>
+<p>: a plate 3 mm thick with an octagon 12 mm high on it leaning in by 30 degrees, the plate's sides running on up into the octagon's tapered sides along the middle of each side and a step round each corner; the octagon's top and the plate's bottom removed, Inside 3 mm, Sharp. At each end of the edge where a plate side meets a tapered side four faces meet: the plate's side, the tapered side, the tapered corner face and the step. Moved 3 mm into the material, their planes have no point in common: the inside of the wall has two corners there, joined by an edge where the offset of the plate's side meets that of the tapered corner face, two faces the body joins only at that vertex. The geometry kernel's thick solid joins each face's offset to those of the faces beside it along an edge and failed; and the step's offset lies on the open bottom (the plate is as thick as the wall), so the steps are left out of the inside of the wall in the cavity the shell builds then (the part under a face no further from a removed face than the wall). The cavity's inward offset failed in the same way, and the shell said &quot;the faces that meet at a corner have inside walls that do not meet there at this thickness, so the wall cannot keep that corner sharp&quot;.</p>
+<ul>
+<li>Where every way of building the cavity above fails (its offsets, the thin parts split off at their roots, the roundings taken away) on a body all of whose faces are planar, with the Sharp shell type, it is built again with the geometry kernel's complete intersection: every face's offset intersected with every other, which finds the edges between offsets of faces that meet only at a vertex (made for bodies of planar faces). Bodies whose cavity builds in one of the earlier ways are built as before (first tried on every failed offset, it gave a block with a thin fin split side faces where splitting the fin off gives one).</li>
+<li>The corner refusal above is for corners with a curved face only: planes moved into the material always meet, three in a point and four or more in points joined by new edges, so a corner of planar faces never makes the shell say the corner cannot be kept sharp.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

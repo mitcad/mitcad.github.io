@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bend tables and unfold equations – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="bend-tables-and-unfold-equations">Bend tables and unfold equations</h1>
+<p>Two more allowance methods of <code>sheet_rules</code> (and of a fold's own <code>allowance</code> on <code>sheet_flange</code>, <code>sheet_bend</code> and <code>sheet_fold</code>), beside those of Sheet process profiles. Each gives a fold its flat length <code>A</code> at the fold's own angle; the fold engine takes the effective K-factor <code>(A / |angle| - r) / t</code> from it, as for every method, so the Flat Pattern, its DXF, <code>export_bend_table</code> (its <code>k_factor</code> and <code>allowance_mm</code> columns) and a drawing's flat pattern view follow the chosen method. The <code>sheet_bodies</code> query names it in <code>allowance</code> (<code>bend_table</code>, <code>equation</code>; <code>k_factor</code> is null), and the browser's rules row says &quot;bend table&quot; or &quot;unfold equation&quot;.</p>
+<pre><code class="language-json">{&quot;type&quot;:&quot;bend_table&quot;,&quot;values&quot;:&quot;allowance&quot;,&quot;rows&quot;:[
+  {&quot;thickness&quot;:2,&quot;radius&quot;:0.5,&quot;angle_deg&quot;:90,&quot;value&quot;:2.5},
+  {&quot;thickness&quot;:2,&quot;radius&quot;:0.5,&quot;angle_deg&quot;:135,&quot;value&quot;:3.6}]}
+{&quot;type&quot;:&quot;bend_table&quot;,&quot;preset&quot;:&quot;steel&quot;}
+{&quot;type&quot;:&quot;bend_table&quot;,&quot;csv&quot;:&quot;thickness_mm,radius_mm,angle_deg,allowance_mm\n2,0.5,90,2.5\n&quot;}
+{&quot;type&quot;:&quot;equation&quot;,&quot;expression&quot;:&quot;angle * (radius + 0.44 * thickness)&quot;}</code></pre>
+<p><strong>Bend table.</strong> <code>rows</code> hold plain numbers, not parameters: <code>thickness</code> and <code>radius</code> (the inside radius) in mm, <code>angle_deg</code> the bend angle in degrees (90 for a right angle, without a sign), and <code>value</code>. <code>values</code> is <code>allowance</code> (the default, left out when written: the flat length of the fold) or <code>deduction</code> (the allowance is <code>2 (r + t) tan(angle / 2) - value</code>, for folds below 180°). A fold takes the rows' value as follows, the thickness first, then the radius, then the angle: rows whose key is the fold's (within 1e-6) narrow the table to them; else the rows of the nearest key below and above are both taken and the value is linear between them. So a fold that is a row gets that row's value exactly. A fold outside the rows is refused in words, naming the range it misses (&quot;the bend table does not reach a fold of 2 mm sheet with an inside radius of 0.5 mm bent 90°: its inside radii for 2 mm sheet run from 1 to 4 mm&quot;). The rules check their own thickness and bend radius at 90° (within the rows' angles) and warn with that message; the features whose folds miss the table fail with it.</p>
+<p>A command may give, in place of <code>rows</code>:</p>
+<ul>
+<li><code>preset</code>: a table MitCad ships, <code>steel</code>, <code>stainless_steel</code> or <code>aluminium</code>. Its rows are copied into the rules when the command runs, so a later version's tables do not change a saved design; <code>preset</code> stays as the table's name while the rows are the shipped ones, and is dropped when other rows are given. The shipped tables are allowances at 5°, 90° and 180° by the correction factor of DIN 6935 (neutral surface at <code>k t / 2</code> from the inside, <code>k = 0.65 + 0.5 lg(r / t)</code>, 1 from <code>r / t = 5</code>), to three decimals, over usual thicknesses (0.5 to 6 mm) and inside radii (0.5 to 8 mm): starting values to replace with measured ones.</li>
+<li><code>csv</code>: a table's CSV text (the import). The header names the columns <code>thickness</code>, <code>radius</code>, <code>angle</code> and one of <code>allowance</code> and <code>deduction</code> (any order and case, <code>_mm</code>, <code>_deg</code>, <code> (mm)</code> or <code> (deg)</code> after the name allowed); a line per row; commas, semicolons or tabs between cells (with semicolons or tabs a decimal comma is read); empty lines and lines starting with <code>#</code> skipped. The text is read into <code>rows</code> and <code>values</code> and not kept. A cell that is not a number is refused with its line (&quot;line 3 of the bend table's CSV text has no radius&quot;).</li></ul>
+<p>The rows are checked when the command runs and when the rules evaluate: at least one; finite numbers; thickness above 0, radius 0 or more, angle above 0° and below 360° (below 180° in a table of deductions); allowances above 0; no two rows of one fold with different values.</p>
+<p><strong>Unfold equation.</strong> <code>expression</code> is an expression of the parameter language (the expression rules) with three names: <code>thickness</code> and <code>radius</code> (lengths) and <code>angle</code> (the fold's angle, without its sign). Its result is the fold's flat length: a length, an angle times a length (an arc, so <code>angle * (radius + 0.44 * thickness)</code> is the K-factor 0.44 exactly), or a plain number in mm. It is checked when the command runs, by evaluating it for a sample fold (2 mm sheet, 2 mm radius, 90°): an expression that does not read, uses another name (&quot;the unfold equation uses “thicknes”: it may use thickness, radius and angle only&quot;) or gives no length is refused. A fold for which it gives 0 or less is refused in words. Rolled (curved) faces need a K-factor with either method.</p>
+<h2 id="sheet_bend_table-query"><code>sheet_bend_table</code> query</h2>
+<p><code>{&quot;query&quot;:&quot;sheet_bend_table&quot;}</code> (MCP read-only) lists the shipped tables; with one of <code>rules</code> (sheet rules whose allowance is a bend table), <code>allowance</code> (an allowance as the rules take it, with <code>rows</code>, <code>preset</code> or <code>csv</code>: what a panel has) or <code>preset</code> (a shipped table's id) it also gives that table (the export), settled as a command would settle it:</p>
+<pre><code class="language-json">{&quot;query&quot;:&quot;sheet_bend_table&quot;,&quot;rules&quot;:&quot;F1&quot;}
+{&quot;presets&quot;:[{&quot;id&quot;:&quot;steel&quot;,&quot;label&quot;:&quot;Steel&quot;,&quot;rows&quot;:264},…],
+ &quot;values&quot;:&quot;allowance&quot;,&quot;preset&quot;:&quot;steel&quot;,&quot;rows&quot;:[{&quot;thickness&quot;:0.5,&quot;radius&quot;:0.5,&quot;angle_deg&quot;:5,&quot;value&quot;:0.058},…],
+ &quot;csv&quot;:&quot;thickness_mm,radius_mm,angle_deg,allowance_mm\r\n0.5,0.5,5,0.058\r\n…&quot;}</code></pre>
+<p>Rules of another method are refused (&quot;the allowance is a k factor, not a bend table&quot;).</p>
+<h2 id="in-the-application">In the application</h2>
+<p>Sheet Rules (and a Face's or Contour's own rules) offer <strong>Bend Table</strong> and <strong>Equation</strong> under <strong>Allowance</strong> (app/COMMANDS.md).</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

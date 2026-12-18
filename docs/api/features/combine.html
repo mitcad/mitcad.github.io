@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>combine – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="combine"><code>combine</code></h1>
+<p><code>join</code> gives the target the union, one body per disconnected piece of it (bodies that do not touch stay separate bodies: the piece holding the target keeps its id, the others are bodies of the…</p>
+<p>A feature definition of type <code>combine</code> is the <code>def</code> of <a href="../commands/add_feature.html">add_feature</a> and <a href="../commands/edit_feature.html">edit_feature</a>, and what the <code>feature</code> query gives; its section: <a href="../topics/feature-definitions.html#combine">Feature definitions › combine</a>.</p>
+<h2 id="fields">Fields</h2>
+<p>The section below describes its fields.</p>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;add_feature&quot;,
+  &quot;def&quot;: {
+    &quot;keep_tools&quot;: false,
+    &quot;new_component&quot;: false,
+    &quot;operation&quot;: &quot;join&quot;,
+    &quot;target&quot;: &quot;F2.b0&quot;,
+    &quot;tools&quot;: [
+      &quot;F4.b0&quot;
+    ],
+    &quot;type&quot;: &quot;combine&quot;
+  }
+}</code></pre>
+<h2 id="in-the-reference">In the reference</h2>
+<pre><code class="language-json">{&quot;type&quot;: &quot;combine&quot;, &quot;target&quot;: &quot;F2.b0&quot;, &quot;tools&quot;: [&quot;F4.b0&quot;], &quot;operation&quot;: &quot;join&quot;,
+ &quot;keep_tools&quot;: false, &quot;new_component&quot;: false}</code></pre>
+<p><code>join</code> gives the target the union, one body per disconnected piece of it (bodies that do not touch stay separate bodies: the piece holding the target keeps its id, the others are bodies of the combine; with <code>&quot;one_body&quot;: true</code>, as the importers write it, the union stays the target's one body; A Join of bodies that do not touch); <code>cut</code> removes the tools' union, the first piece in geometric order keeping the target's id and the others becoming bodies of the combine (a piece with less than a millionth of the volume of the largest stays in that piece's body as a lump, as with an extrusion's cut; after an upstream edit the pieces keep their ids: <a href="../topics/feature-definitions.html#body-ids-of-a-splits-pieces">Body ids of a split's pieces</a>); <code>intersect</code> keeps the common volume as the target (fails when empty: &quot;the target and the tool bodies do not intersect&quot;, also for bodies that only touch; a target lying wholly inside the tools is the intersection as it is, with its face names). A join, cut or intersection of bodies with material whose result (or the union of its tools) holds no solid fails (<code>the join of 257 bodies gave an empty result</code>), keeping the target and the tools (Unions of many bodies). Tools are removed unless kept; faces keep their names through the boolean. A combine that leaves the solid geometry as it was (a join of bodies that do not touch, a cut that removes no material, an intersection whose target lies inside the tools) says so with a remark (A Combine that leaves the solid geometry unchanged). With <code>new_component</code> the target goes into a new component. A <code>join</code> whose target and tools (of its own component) are all valid sheet metal bodies merges them into one sheet where they meet as a sheet and its mirror image or copy (Mirrors and patterns of sheet metal bodies).</p>
+<p>The target is a body of the combine's component; a tool may be a body of another component where an occurrence shows it: a tool entry <code>{&quot;body&quot;: …, &quot;occurrence&quot;: …}</code> instead of an id:</p>
+<pre><code class="language-json">{&quot;type&quot;: &quot;combine&quot;, &quot;target&quot;: &quot;F7.b0&quot;, &quot;operation&quot;: &quot;cut&quot;, &quot;keep_tools&quot;: true,
+ &quot;tools&quot;: [{&quot;body&quot;: &quot;F2.b0&quot;, &quot;occurrence&quot;: &quot;O1&quot;, &quot;context&quot;: &quot;O2&quot;},
+           {&quot;body&quot;: &quot;F2.b0&quot;, &quot;occurrence&quot;: &quot;O3&quot;, &quot;context&quot;: &quot;O2&quot;}]}</code></pre>
+<p><code>occurrence</code> is the occurrence path to the tool's component, <code>context</code> the one to the combine's (default: its first path); the model keeps them as an <code>OccurrenceLink</code> (Geometry of other components), <code>source</code> and <code>target</code>. The tool is read there and moved into the combine's coordinates by the occurrences' placements at the combine's point of the timeline, so the combine follows when either occurrence moves. A body is a tool once per occurrence: two occurrences of one component (two screws of one part) are two tools, each cutting (joining, intersecting) where it is and each following its own occurrence; the occurrences not listed do nothing. The same body in the same occurrence twice is refused (<code>body F2.b0 in O1 is listed more than once</code>). A consumed tool (without <code>keep_tools</code>) leaves its own component, once however many occurrences it was a tool in. The target stays a body of the combine's component: a cut changes that component's definition, so every occurrence of it shows the cut.</p>
+<p>A plain id is a body of the combine's own component, or, as files of earlier versions and imports write it, a body of another component whose link <code>tool_links</code> holds (saved and read as it was written):</p>
+<pre><code class="language-json">{&quot;type&quot;: &quot;combine&quot;, &quot;target&quot;: &quot;F7.b0&quot;, &quot;tools&quot;: [&quot;F2.b0&quot;], &quot;operation&quot;: &quot;cut&quot;,
+ &quot;keep_tools&quot;: true, &quot;tool_links&quot;: {&quot;F2.b0&quot;: {&quot;source&quot;: &quot;O1&quot;, &quot;target&quot;: &quot;O2&quot;}}}</code></pre>
+<p>A <code>tool_links</code> entry for a body that is not a plain-id tool is refused (<code>linked but not a tool</code>); a tool of another component without an occurrence or a link fails the combine (<code>body F2.b0 (from Extrude1) belongs to A; …</code>). Paste New, moves into components and occurrences moved into others carry both forms' links.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

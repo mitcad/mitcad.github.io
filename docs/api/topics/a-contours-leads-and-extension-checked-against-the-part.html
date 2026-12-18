@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Contour's leads and extension checked against the part – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="a-contours-leads-and-extension-checked-against-the-part">A Contour's leads and extension checked against the part</h1>
+<p>A milling Contour that cuts an open outline outside (beside it, away from the part: the operation's Side, or an outline flipped to it) with a lead (<code>lead</code>) or a <code>tangential_extension</code> checks them against the part itself, not only against the operation's outlines (<a href="../topics/a-contour-beside-an-open-outline.html">A Contour beside an open outline</a>):</p>
+<ul>
+<li><strong>The part:</strong> the setup's bodies (its <code>bodies</code>, else every body but the stock's) cut level with the work plane just above the top of the cut and just above each of its depths (0.01 mm above, the geometric tolerance, so that a floor at a depth is not taken for a wall), their section curves chained into outlines in the work plane.</li>
+<li><strong>The extension:</strong> the tool center's straight runs past both ends of each such outline (the cut's offset run on along the outline's direction at each end) run at every depth: at no point may the tool come nearer the part's outlines at any depth than its radius plus the stock to leave (0.01 mm allowed), nor stand in the part's material. Else Generate fails: &quot;The tangential extension runs into the part; make it shorter.&quot;</li>
+<li><strong>The leads:</strong> the lead in and the lead out, each at the depths it runs at and every section above them (a lead runs at every depth; with a ramp down the contour the lead in at the top, the lead out at the bottom), the same way. Else: &quot;A lead in or out runs into the part; make its radius or length smaller.&quot; A lead that comes too near the operation's outlines or crosses to the part's side of the outline is refused in the same words as before.</li>
+<li><strong>The place:</strong> these refusals (and an open outline's lead refused against the operation's outlines) give the place where the tool would first cut into the part as a point of the design (<code>{&quot;kind&quot;: &quot;point&quot;}</code>) in the operation's raw <code>error</code>, its placed tail, for a frontend to paint; the detail for agents says where it is in work coordinates. The message names nothing and gives no coordinates.</li>
+<li>An outline cut inside runs on the part's side, through the bodies' material by its choice: its leads and extension are checked against the operation's outlines only, as before. Closed outlines and outlines cut on the line are unchanged; a Contour beside an open outline with room for its leads and extension gives the toolpath it gave before.</li>
+<li>Such a Contour (beside the line, with a lead or an extension) follows the setup's bodies in its out-of-date mark: editing or moving any of them marks it out of date.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

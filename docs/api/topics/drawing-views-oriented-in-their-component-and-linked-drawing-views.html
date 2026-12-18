@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drawing views oriented in their component, and linked drawing views – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="drawing-views-oriented-in-their-component-and-linked-drawing-views">Drawing views oriented in their component, and linked drawing views</h1>
+<h2 id="orient-in-a-base-views-frame">Orient In: a base view's frame</h2>
+<p><code>add_drawing_view</code> and <code>edit_drawing_view</code> take <code>frame</code>: <code>&quot;component&quot;</code> or <code>&quot;assembly&quot;</code>, a base view's only (another view's is its base view's; &quot;only a base view is oriented in a frame of its own&quot;).</p>
+<ul>
+<li><code>component</code>: the view shows its occurrence (<code>subject</code> <code>{&quot;type&quot;: &quot;occurrence&quot;}</code>, a component or a subassembly) in the occurrence's own origin and axes, its children where it places them. The view, its projected, section and detail views, its local sections, its annotations' picks (the original occurrence and topology ids), the model's items it brings in, its hidden edges, shading and explode trails then keep their place on the sheet when the occurrence is moved, turned or joined elsewhere in the assembly.</li>
+<li><code>assembly</code>: the drawing's component's origin and axes (what every view was before): the view follows the occurrence as it moves.</li></ul>
+<p>Left out on <code>add_drawing_view</code>: <code>component</code> for a single occurrence, <code>assembly</code> for the whole design or chosen bodies. <code>component</code> with another subject is refused: &quot;a view is oriented in its component only when it shows one occurrence: choose the occurrence to show, or orient it in the assembly&quot;. <code>edit_drawing_view</code> that changes <code>subject</code> away from a single occurrence sets the frame back to <code>assembly</code>. A view saved without the field (every view of a drawing before this change) opens as <code>assembly</code>, as it was, and can be switched; the file keeps the field only when it is <code>component</code>. Switching the frame of a base view maps its section views' planes and its detail views' circle centres with it, so that they still cut and enlarge the same place of the model.</p>
+<p>A base view's <code>direction</code> (a standard view or <code>{&quot;toward_eye&quot;, &quot;x_axis&quot;}</code> or <code>{&quot;toward_eye&quot;, &quot;up&quot;}</code>) is read in its frame: <code>right</code> of a view in <code>component</code> is the occurrence's own right side, however it is turned.</p>
+<p><code>camera</code> (<code>{&quot;toward_eye&quot;: [x, y, z], &quot;up&quot;: [x, y, z]}</code>, the design's coordinates, as the 3D view's camera has them) is Current View: the direction the camera looks, turned into the view's frame. Not with <code>direction</code>; a base view's only.</p>
+<p>The <code>drawing</code> query gives each view's effective <code>frame</code> (<code>&quot;component&quot;</code> or <code>&quot;assembly&quot;</code>; a projected, section or detail view its base view's).</p>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;add_drawing_view&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;type&quot;: &quot;base&quot;, &quot;subject&quot;: {&quot;type&quot;: &quot;occurrence&quot;, &quot;occurrence&quot;: &quot;O2&quot;}, &quot;direction&quot;: &quot;right&quot;}
+{&quot;cmd&quot;: &quot;edit_drawing_view&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;view&quot;: 1, &quot;frame&quot;: &quot;assembly&quot;}
+{&quot;cmd&quot;: &quot;edit_drawing_view&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;view&quot;: 1, &quot;camera&quot;: {&quot;toward_eye&quot;: [1, -1, 1], &quot;up&quot;: [0, 0, 1]}}</code></pre>
+<h2 id="linked-drawing-views">Linked drawing views</h2>
+<p>A sheet can show a view of a linked design's own drawing: the view, its dimensions and annotations stay defined in the linked design (its geometry, its picks, its coordinates), drawn from its file as it is now, and placed on this sheet with a place and a scale of their own. What is saved to the linked design shows on the next draw, print and export; no command here changes the linked design.</p>
+<p><code>add_linked_drawing_view</code> (file IO: reads the linked design's file):</p>
+<ul>
+<li><code>drawing</code>, <code>sheet</code> (default 0): this design's drawing and sheet.</li>
+<li><code>source</code>: the linked design, by its link's path as the <code>linked_drawing_views</code> query lists it (or its file's path).</li>
+<li><code>source_drawing</code> (<code>&quot;D2&quot;</code>), <code>source_view</code> (its id there).</li>
+<li><code>at</code>: where the view's middle goes; in the sheet's middle, clear of its views, when left out.</li>
+<li><code>scale</code>: <code>&quot;1:2&quot;</code>, <code>&quot;2:1&quot;</code> or a number; its own drawing's when left out or <code>&quot;parent&quot;</code>.</li>
+<li><code>base</code>: this design's folder, when it was not read from a file.</li></ul>
+<p>Refused when the design is not linked here (&quot;… is not a design linked in this design: insert it as a linked component first&quot;), on a cut sheet, or when its drawing or view is not there. One undo step. Result: <code>drawing</code>, <code>sheet</code>, <code>view</code> (its id among the sheet's views).</p>
+<p>The sheet keeps it under <code>linked</code> (<code>{id, component, source, drawing, view, place, scale, name, hidden}</code>): found by the linked component first (so a relinked or renamed file is followed), else by the link's path; then by the drawing's id and the view's id in that design, so that equal names, renamed drawings and repeated placements of the same view (each with its own id here) stay apart.</p>
+<p><code>edit_drawing_view</code> of a linked view takes <code>place</code>, <code>move</code>, <code>scale</code> (<code>&quot;parent&quot;</code>: its own drawing's) and <code>hidden</code>; any other field is refused (&quot;view N is a view of a linked design's drawing: it is moved, scaled, hidden or deleted here, and edited in its own drawing&quot;). <code>delete_drawing_view</code> deletes it alone. Neither touches the linked design.</p>
+<p>The <code>drawing</code> query lists it among its sheet's views with <code>type</code> <code>&quot;linked&quot;</code>, <code>component</code>, <code>source</code>, <code>file</code> (the file it is followed to), <code>source_drawing</code>, <code>source_view</code>, <code>label</code>, <code>place</code>, <code>own_scale</code>, <code>hidden</code>, and on the drawn sheet <code>scale</code>, <code>scale_text</code>, <code>source_name</code> (its drawing's name now), <code>source_kind</code>, <code>source_label</code>, <code>source_sheet</code> (the sheet of its drawing that holds it), <code>box</code> and <code>group</code> (<code>L&lt;id&gt;</code>: the id of every group it draws on the sheet), its design's <code>warnings</code> about it. One that cannot be drawn (its design is no longer linked or its file is not there, its drawing or view is gone, it cannot be worked out) keeps its place with <code>error</code>, <code>broken</code> and a box there to pick and delete it; the sheet's <code>warnings</code> say why. The <code>drawings</code> query lists it in its sheet's <code>contents</code> as <code>type</code> <code>&quot;linked&quot;</code>. With <code>cached</code> it is drawn from the projection cache only (kept by the file's text, the drawing, the view and the scale).</p>
+<p><code>linked_drawing_views</code> (file IO) lists the linked designs (<code>base</code> as above), each once, read from their files as they are now: <code>{sources: [{source, design, file, components, problem?, drawings: [{drawing, name, component_name, sheets, views: [{view, type, sheet, sheet_name, label}]}]}]}</code>.</p>
+<pre><code class="language-json">{&quot;query&quot;: &quot;linked_drawing_views&quot;}
+{&quot;cmd&quot;: &quot;add_linked_drawing_view&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;source&quot;: &quot;brace.mitcad&quot;, &quot;source_drawing&quot;: &quot;D1&quot;, &quot;source_view&quot;: 2, &quot;at&quot;: [150, 120], &quot;scale&quot;: &quot;1:2&quot;}
+{&quot;cmd&quot;: &quot;edit_drawing_view&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;view&quot;: 4, &quot;move&quot;: [20, 0]}</code></pre>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

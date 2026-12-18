@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAM: stock simulation – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="cam-stock-simulation">CAM: stock simulation</h1>
+<p>The stock as a setup's program cuts it (phase 3; docs/cam.md &quot;Stock simulation&quot;): a height map of the stock in work coordinates (a Z per node of a grid over the stock's box), each move swept by its tool's cutting end (flat, ball, bull nose, drill point, V-bit), rapids as the posts write them. The grid is an eighth of the smallest tool's diameter apart (at least 0.01 mm), coarser until it has at most <code>max_nodes</code> nodes (1 000 000 by default); what lies between nodes is not seen. Heights are written to the micrometre as <strong>runs</strong>: pairs of a height (µm) and a count of nodes, row by row from the grid's <code>origin</code> (X first); in a snapshot a pair <code>0, -n</code> is <code>n</code> nodes unchanged since the one before. The setup's bodies, meshed and seen from above on the same grid, are the <strong>part</strong>: the material left over it (<code>remaining</code>) is the stock's height less the part's at each node where the part is, a <strong>gouge</strong> the part's lowest height round a node less the stock's, and the material <strong>beside</strong> it the stock left where the part is not.</p>
+<div class="table"><table>
+<thead><tr><th>Query</th><th>Fields</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>cam_simulate</code></td><td><code>setup</code>, <code>until</code> (<code>{operation (id), move (index in its toolpath)}</code>; the end when left out), <code>frames</code> (moves to take snapshots after, at most 1000), <code>resolution</code> (mm), <code>max_nodes</code>, <code>tolerance</code> (thicknesses up to it count as none; 0.01 mm), <code>result</code> (<code>heights</code>, the default, or <code>remaining</code>), <code>alone</code> (LK0: also each operation run on its own from the uncut stock; false)</td><td><code>{setup, work, grid: {origin, step, nx, ny, bottom, top}, until (the last move cut), rapid_cuts: [{message, operation, move, leg, depth, at}], removed (mm³), lowest}</code>; with <code>alone</code>: <code>rapid_cuts_alone</code> (the same fields: each rapid that cuts the stock when its operation is the program's only one, from the uncut stock); with <code>heights</code>: <code>initial</code> and <code>heights</code> (runs before and after), <code>frames: [{operation, move, runs}]</code> (each the changes since the snapshot before, the first since <code>initial</code>) and <code>part</code> (runs; with bodies); with bodies: <code>remaining: {tolerance, max, mean, volume, area, thickest: [{at, model, thickness}], gouge, gouges, beside, beside_volume, part_nodes, beside_nodes}</code> (the places in work coordinates and in the model, the thickest first, apart by the smallest tool's diameter). Refused while an operation fails</td></tr>
+</tbody></table></div>
+<p>The collision check of the spindle assembly takes the stock as cut by the same simulation unless its options ask for the stock before the cut (<code>&quot;stock&quot;: &quot;before_cut&quot;</code>).</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

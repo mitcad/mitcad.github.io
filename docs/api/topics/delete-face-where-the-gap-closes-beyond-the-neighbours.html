@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delete face where the gap closes beyond the neighbours – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="delete-face-where-the-gap-closes-beyond-the-neighbours">Delete face where the gap closes beyond the neighbours</h1>
+<p>Delete face (the geometry kernel's defeaturing) closes the gap of the deleted faces with their neighbours, extended and trimmed by each other. Where a neighbour has to grow until it meets a face that is not next to the deleted ones, as when the underside of an overhang is deleted and the wall below it rises to the top above, the delete failed with &quot;the neighbouring faces do not close the gap&quot;. A neighbour that grows all the way round its surface (a rounding beside the wall) no longer has its seam through its own region, and two faces of one surface that the body keeps apart (two pieces of a hole's wall meeting across its seam) are no longer joined into an invalid face after the delete. A reported design's delete of the undersides of two overhangs at the ends of a rail now builds the file's result (the <code>.f3d</code> import reads it instead of falling back to the stored bodies). A gap that the faces next to the neighbours do not close either still fails as before.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

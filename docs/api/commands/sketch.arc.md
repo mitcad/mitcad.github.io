@@ -1,0 +1,54 @@
+# `sketch.arc`
+
+An arc, counter-clockwise unless clockwise.
+
+A command of [Sketch commands](../topics/sketch-commands.md). Run as `{"cmd": "sketch.arc", …}`.
+
+## Fields
+
+| Field | Type | Unit | Default | Required | Description |
+|---|---|---|---|---|---|
+| `mode` | one of `three_point`, `center`, `tangent`, `normal` |  |  | yes | three_point (start, through, end), center (center, start, end, clockwise), tangent (from, end) or normal (from, end, toward) |
+| `sketch` | string |  |  | yes | The sketch (a planar sketch's uid) |
+| `center` | string or array of number or string | mm |  | no | center: its centre: an existing point "p<n>", or [x, y] for a new point; a coordinate is a number (mm) or a text, an expression of parameters ("w", "w/2", "h + 3"), kept as a dimension from the sketch's origin so that the point follows the parameters (model_reference {"section": "Point coordinates as expressions"}) |
+| `clockwise` | boolean |  | `false` | no | center: clockwise |
+| `construction` | boolean |  | `false` | no | A construction arc |
+| `end` | string or array of number or string | mm |  | no | Its end; center mode: the direction of the end, a position [x, y] of numbers: an existing point "p<n>", or [x, y] for a new point; a coordinate is a number (mm) or a text, an expression of parameters ("w", "w/2", "h + 3"), kept as a dimension from the sketch's origin so that the point follows the parameters (model_reference {"section": "Point coordinates as expressions"}) |
+| `from` | string |  |  | no | tangent, normal: the end point of a curve it continues (p<n>) |
+| `start` | string or array of number or string | mm |  | no | Its start: an existing point "p<n>", or [x, y] for a new point; a coordinate is a number (mm) or a text, an expression of parameters ("w", "w/2", "h + 3"), kept as a dimension from the sketch's origin so that the point follows the parameters (model_reference {"section": "Point coordinates as expressions"}) |
+| `through` | string or array of number or string | mm |  | no | three_point: a point it passes; a position makes no point (numbers only), an existing point is held on it: an existing point "p<n>", or [x, y] for a new point; a coordinate is a number (mm) or a text, an expression of parameters ("w", "w/2", "h + 3"), kept as a dimension from the sketch's origin so that the point follows the parameters (model_reference {"section": "Point coordinates as expressions"}) |
+| `toward` | array of number | mm |  | no | normal: the side the arc leaves to: [x, y] in mm, sketch coordinates (numbers only) |
+
+## Example
+
+```json
+{
+  "cmd": "sketch.arc",
+  "end": [
+    10,
+    0
+  ],
+  "mode": "three_point",
+  "sketch": "F1",
+  "start": [
+    0,
+    0
+  ],
+  "through": [
+    5,
+    5
+  ]
+}
+```
+
+## Result
+
+made (the arc), inputs (the point at each point input as written; center mode: end is the arc's end point).
+
+Notes: `tangent` adds a tangent constraint; `normal` holds the arc's centre on the line with a `coincident`, or adds a construction line from the circular arc's centre to `from` that the new arc is tangent to
+
+## Also described in
+
+- [Midpoint lines and normal arcs](../topics/midpoint-lines-and-normal-arcs.md)
+- [References between the entries of a command array](../topics/references-between-the-entries-of-a-command-array.md)
+- [Point coordinates as expressions](../topics/point-coordinates-as-expressions.md)

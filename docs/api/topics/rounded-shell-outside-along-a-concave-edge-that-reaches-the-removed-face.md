@@ -1,0 +1,11 @@
+# Rounded Shell outside along a concave edge that reaches the removed face
+
+A Rounded Shell outside a body in which two faces meet along a concave edge reaching the face the Shell removes was not done by the geometry kernel, at any thickness. Sharp built there, and so did Rounded inside. The Shell refused it with the kernel's words ("the offset faces do not close up").
+
+- Outside, the offsets of two faces that meet along a concave edge cross each other. Their section ends on the removed face, where the removed face's sections with the two offsets cross. Those sections run past that point, to where the faces' moved edges end. So the point is cut into them twice: once on the removed face and once on the offset face. Each cut keeps its own side of the point.
+- The kernel's loops sorted both cuts to the same place on the edge. Where the cut that starts a piece came first, the two made a piece of no length, and the whole edge was lost. The offsets of the two faces then got no boundary and the wall did not close.
+- Now the cut that ends a piece comes first. The pieces on both sides of the point are made, and the loops drop the one that hangs past the corner.
+
+Where the cause reaches: every offset of the kernel that rebuilds faces from their cut edges, wherever one point ends one piece and starts another of the same edge. Without the patch such an edge was always lost there. That covers Shell (`thick_wall` and `offset_body`), Offset Face (`move_faces`, same file) and Thicken. Rounded inside, Sharp inside and Sharp outside are unchanged.
+
+The whole reported design (mirrored) still fails there, for a second cause. The wall is built, but one of its edges has a range that runs past the end of its curve (`BRepCheck_InvalidRange`). Where the mirrored cut side's offset meets the offset of the sweep's tight end, their section ends 4 sin 15 = 1.035 mm above the open bottom. A Shell result with such an edge is refused in words: "the shell produced an invalid shape: where the geometry kernel carried the offsets of the faces down to the removed face, it made an edge of the wall reach past the end of the curve it lies on". The edge's end past its curve is painted on hover (`shell_invalid_cause` in `check_result`). A Shell result the checker refuses for another reason keeps its words as before.

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A hole's placement sketch – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="a-holes-placement-sketch">A hole's placement sketch</h1>
+<p>GitHub mitcad/: several holes clicked on one face in one Hole, kept as a sketch that moves them later.</p>
+<p><strong>Holes on every point of a sketch.</strong> A <a href="../topics/feature-definitions.html#hole">hole</a>'s <code>sketch_points</code> placement takes <code>&quot;all&quot;: true</code>: <code>{&quot;type&quot;: &quot;sketch_points&quot;, &quot;sketch&quot;: &quot;F3&quot;, &quot;all&quot;: true}</code>, without <code>points</code> (<code>points</code> listed with <code>all</code> are refused: <code>a hole on every point of its sketch lists no points of its own</code>). Its holes are at every point of the sketch that no curve uses, neither construction nor projected points, an axis's end or the sketch's origin point, in the order of their ids, as the sketch's definition has them at each evaluation: a point added to the sketch adds a hole, one deleted takes its hole away, a dimension changed moves its hole. The lines and points drawn to place the points (projected edges, construction lines and their ends) add none. A sketch without such points fails the hole: <code>the hole's sketch has no points for the holes</code>. Designs saved before have no <code>all</code> and read, rebuild and save as before; <code>points</code> is written only when it lists any. A thread's walls and the hole callout count the sketch's points.</p>
+<p><strong><code>add_feature</code> with <code>placement_sketch</code>.</strong> A hole's <code>add_feature</code> takes the places of its holes, each as a hole's <code>at</code> placement takes one on a face, all on the same planar face of a body:</p>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;add_feature&quot;,
+ &quot;def&quot;: {&quot;type&quot;: &quot;hole&quot;, &quot;diameter&quot;: 5, &quot;extent&quot;: {&quot;type&quot;: &quot;through_all&quot;},
+         &quot;placement&quot;: {&quot;type&quot;: &quot;face&quot;, &quot;body&quot;: &quot;F2.b0&quot;, &quot;face&quot;: &quot;F2:end(r{…})&quot;,
+                       &quot;points&quot;: [[12, 10, 20], [40, 25, 20]]}},
+ &quot;placement_sketch&quot;: [
+   {&quot;face&quot;: {&quot;body&quot;: &quot;F2.b0&quot;, &quot;face&quot;: &quot;F2:end(r{…})&quot;},
+    &quot;edge1&quot;: {&quot;body&quot;: &quot;F2.b0&quot;, &quot;edge&quot;: &quot;E{…}&quot;}, &quot;offset1&quot;: 10,
+    &quot;edge2&quot;: {&quot;body&quot;: &quot;F2.b0&quot;, &quot;edge&quot;: &quot;E{…}&quot;}, &quot;offset2&quot;: 12},
+   {&quot;face&quot;: {&quot;body&quot;: &quot;F2.b0&quot;, &quot;face&quot;: &quot;F2:end(r{…})&quot;},
+    &quot;edge1&quot;: {&quot;body&quot;: &quot;F2.b0&quot;, &quot;edge&quot;: &quot;E{…}&quot;}, &quot;offset1&quot;: &quot;25 mm&quot;,
+    &quot;edge2&quot;: {&quot;body&quot;: &quot;F2.b0&quot;, &quot;edge&quot;: &quot;E{…}&quot;}, &quot;offset2&quot;: 40}]}</code></pre>
+<p>In one undo step, named as the hole's add, the model adds a sketch on that face (<code>plane: {&quot;face&quot;, &quot;body&quot;}</code>, in the command's <code>component</code>) with a point where each place puts its hole (the <code>place_frame</code> origin), each place's lines projected into it once, linked (a body's edge by its name, a sketch line as it is, an origin or construction axis as a datum), and each point's two distances as driving <code>point_line_distance</code> dimensions to them (a number's size, an expression as it is); then the hole with its placement replaced by <code>{&quot;type&quot;: &quot;sketch_points&quot;, &quot;sketch&quot;: &lt;the sketch&gt;, &quot;all&quot;: true}</code>. The reply is <code>add_feature</code>'s with <code>sketch</code>, the sketch's uid. All or nothing: a place that does not resolve, a projection or dimension refused, or the hole refused leaves the design and its undo history as they were. Refused before anything is added: an empty list (<code>placement_sketch lists the places of the holes: one at least</code>), a place off a face of a body (<code>the holes of a placement sketch are placed on a face of a body</code>), places on two faces (<code>... are placed on one face</code>), another feature than a hole (<code>a placement sketch is a hole's: placement_sketch goes with a hole only</code>), and <code>uid</code>, <code>after</code>, <code>index</code> or <code>fit_faces</code> with it (both are added at the marker). The preview takes the field too and shows the definition as it is: the application gives the holes at the clicked points as a <code>face</code> placement, so the preview makes no sketch and Cancel leaves none.</p>
+<p>The application's side: app/COMMANDS.md &quot;Several holes by clicks on one face&quot;.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

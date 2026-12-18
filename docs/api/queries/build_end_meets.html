@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>build_end_meets – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="build_end_meets"><code>build_end_meets</code></h1>
+<p>Lists the ends of the BUILD profiles cut to length and what each end meets.</p>
+<p>A query of <a href="../topics/build-profile-assemblies.html#queries">BUILD: profile assemblies › Queries</a>. Asked as <code>{&quot;query&quot;: &quot;build_end_meets&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>component</code></td><td></td><td></td><td></td><td>no</td><td>(optional: the ends it meets of this part only)</td></tr>
+<tr><td><code>meets</code></td><td>boolean</td><td></td><td><code>true</code></td><td>no</td><td>(false: where the ends are only, none met; default true)</td></tr>
+</tbody></table></div>
+<p>The fields as the reference lists them; a blank Required means it does not say.</p>
+<h2 id="example">Example</h2>
+<p>The reference has no example of it.</p>
+<h2 id="result">Result</h2>
+<p><code>ends</code>: each end of a profile cut to length: <code>component</code>, <code>occurrence</code>, <code>end</code> (<code>a</code>, <code>b</code>), <code>point</code> (where its axis ends), <code>out</code> (its axis out of the part), <code>leans</code> (<code>x</code>, <code>-x</code>, <code>y</code>, <code>-y</code>: where each tilt leans the cut's outward normal), <code>meets</code> (null, or the end it meets in a corner: <code>component</code>, <code>occurrence</code>, <code>end</code>, <code>angle</code> (each end's cut, half the corner), <code>lengthen</code> and <code>other_lengthen</code> (how far each end moves out for the outer corners to meet, negative in), <code>tilt</code> and <code>other_tilt</code> (the shared miter's, each leaning towards the other part), <code>away</code>, <code>across</code> (this end's other tilts: away from the other part, across the corner one way and the other), <code>problem</code> (why <code>shared_mitre</code> would be refused, in words, else null)), <code>why</code> (why it meets none, in words), <code>joint</code> (null, or the joint it is in, <code>kind</code> (<code>L</code> or <code>T</code>), <code>component</code> (the other profile), <code>end</code> (an L's other end, a T's null), <code>condition</code> (<code>mitre</code>, <code>butt</code>, <code>square</code>, <code>near_side</code>, <code>far_side</code>), <code>through</code> (a butt's profile that runs through, else null), <code>problem</code> (why the condition cannot be kept and changed, in words, else null), <code>warning</code> (stored member sections that are out of date, in words, else null); <em>Joint conditions</em>); <code>near</code> (the gap still taken, mm). <em>Ends that meet</em></p>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li><code>ends</code>: each end of a profile cut to length: <code>component</code>, <code>occurrence</code>, <code>end</code> (<code>a</code>, <code>b</code>), <code>point</code> (where its axis ends), <code>out</code> (its axis out of the part), <code>leans</code> (<code>x</code>, <code>-x</code>, <code>y</code>, <code>-y</code>: where each tilt leans the cut's outward normal), <code>meets</code> (null, or the end it meets in a corner: <code>component</code>, <code>occurrence</code>, <code>end</code>, <code>angle</code> (each end's cut, half the corner), <code>lengthen</code> and <code>other_lengthen</code> (how far each end moves out for the outer corners to meet, negative in), <code>tilt</code> and <code>other_tilt</code> (the shared miter's, each leaning towards the other part), <code>away</code>, <code>across</code> (this end's other tilts: away from the other part, across the corner one way and the other), <code>problem</code> (why <code>shared_mitre</code> would be refused, in words, else null)), <code>why</code> (why it meets none, in words), <code>joint</code> (null, or the joint it is in, <code>kind</code> (<code>L</code> or <code>T</code>), <code>component</code> (the other profile), <code>end</code> (an L's other end, a T's null), <code>condition</code> (<code>mitre</code>, <code>butt</code>, <code>square</code>, <code>near_side</code>, <code>far_side</code>), <code>through</code> (a butt's profile that runs through, else null), <code>problem</code> (why the condition cannot be kept and changed, in words, else null), <code>warning</code> (stored member sections that are out of date, in words, else null); <em>Joint conditions</em>); <code>near</code> (the gap still taken, mm).</li></ul>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/build-profile-assemblies.html#commands">BUILD: profile assemblies › Commands</a></li>
+<li><a href="../topics/build-profile-assemblies.html#joint-conditions">BUILD: profile assemblies › Joint conditions</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

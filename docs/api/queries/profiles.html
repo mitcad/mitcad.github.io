@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>profiles – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="profiles"><code>profiles</code></h1>
+<p>Lists the closed regions of the sketches that features such as Extrude take as profiles, or those of one sketch.</p>
+<p>A query of <a href="../topics/queries.html">Queries</a>. Asked as <code>{&quot;query&quot;: &quot;profiles&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>hashes</code></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td><code>sketch</code></td><td></td><td></td><td></td><td>no</td><td>(optional, a sketch's uid or name, as <a href="../topics/commands.html#feature-names-are-not-unique">Feature names are not unique</a> reads it; only that sketch's regions; a name or uid no sketch has is refused)</td></tr>
+<tr><td><code>measures</code></td><td></td><td></td><td></td><td>no</td><td>(optional, each region's <code>area</code> and <code>center</code>; MCP asks for them)</td></tr>
+<tr><td><code>point</code></td><td></td><td></td><td></td><td>no</td><td>(optional, <code>[u, v]</code> in sketch coordinates, only the region that holds it)</td></tr>
+</tbody></table></div>
+<p>The fields as the reference lists them; a blank Required means it does not say.</p>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;measures&quot;: true,
+  &quot;query&quot;: &quot;profiles&quot;,
+  &quot;sketch&quot;: &quot;F1&quot;
+}</code></pre>
+<h2 id="result">Result</h2>
+<p><code>sketch</code>, <code>sketch_name</code>, <code>component</code> (the sketch's component, <code>C0</code> for the root's; the profile commands take a region by themselves only of the active component), <code>region</code>, <code>consumed</code> (an extrude uses it), <code>face_bounded</code>: true when an implicit supporting-face boundary participates; <code>outline</code> (whether the region is in its sketch's outline set, false for a hole's disc; left out for a face-bounded region and for a sketch whose closed curves cross) and <code>curves_cross</code> (true on every region of a sketch whose closed curves cross, see The outline set); with <code>&quot;hashes&quot;: true</code> also <code>hash</code> (16 hex digits of the region's geometry and sketch frame: the same while the profile's face would be the same); with <code>&quot;measures&quot;: true</code> also <code>area</code> (mm², the outer loop less the holes, exact on its curves: lines, arcs, circles, ellipses, elliptical arcs and splines) and <code>center</code> (its centre of area, <code>[u, v]</code>, exact too); <code>point</code> decides on the curves themselves (a point 1e-6 mm inside a curved edge is found), see Exact profile measures</p>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li><code>hashes</code>, <code>sketch</code> (optional, a sketch's uid or name, as <a href="../topics/commands.html#feature-names-are-not-unique">Feature names are not unique</a> reads it; only that sketch's regions; a name or uid no sketch has is refused), <code>measures</code> (optional, each region's <code>area</code> and <code>center</code>; MCP asks for them), <code>point</code> (optional, <code>[u, v]</code> in sketch coordinates, only the region that holds it)</li></ul>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/feature-definitions.html#extrude">Feature definitions › extrude</a></li>
+<li><a href="../topics/feature-definitions.html#profile-selections">Feature definitions › Profile selections</a></li>
+<li><a href="../topics/feature-definitions.html#revolve">Feature definitions › revolve</a></li>
+<li><a href="../topics/feature-definitions.html#sweep">Feature definitions › sweep</a></li>
+<li><a href="../topics/feature-definitions.html#a-body-face-as-the-profile">Feature definitions › sweep › A body face as the profile</a></li>
+<li><a href="../topics/feature-definitions.html#fixed-curves-of-a-surface-sweep">Feature definitions › sweep › Fixed curves of a surface sweep</a></li>
+<li><a href="../topics/commands.html#feature-names-are-not-unique">Commands › Timeline and parameters › Feature names are not unique</a></li>
+<li><a href="../topics/sketch-commands.html">Sketch commands</a></li>
+<li><a href="../topics/sketch-commands.html#the-faces-outline-in-a-sketch-on-a-face">Sketch commands › The face's outline in a sketch on a face</a></li>
+<li><a href="../topics/sketch-commands.html#sketches-on-cylindrical-and-conical-faces">Sketch commands › Sketches on cylindrical and conical faces</a></li>
+<li><a href="../topics/import-and-export.html#from-the-dump-ir">Import and export › .f3d import with the timeline › From the dump IR</a></li>
+<li><a href="../topics/body-edges-as-the-profile-of-extrude-and-revolve.html">Body edges as the profile of Extrude and Revolve</a></li>
+<li><a href="../topics/portions-of-sketch-curves-and-profiles-assembled-across-sketches.html">Portions of sketch curves and profiles assembled across sketches</a></li>
+<li><a href="../topics/sketch-profiles-of-another-component.html">Sketch profiles of another component</a></li>
+<li><a href="../topics/a-querys-answer-from-mitcad-cli-run.html">A query's answer from mitcad-cli run</a></li>
+<li><a href="../topics/the-sketchs-component-in-the-profiles-query.html">The sketch's component in the profiles query</a></li>
+<li><a href="../topics/exact-profile-measures.html">Exact profile measures</a></li>
+<li><a href="../topics/extrudes-taper-edges.html">Extrude's Taper Edges</a></li>
+<li><a href="../topics/the-sc-imports-offset-outlines.html">The <code>.sc</code> import's offset outlines</a></li>
+<li><a href="../topics/points-as-a-sweeps-profiles.html">Points as a sweep's profiles</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

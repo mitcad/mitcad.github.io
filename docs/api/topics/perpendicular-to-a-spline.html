@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Perpendicular to a spline – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="perpendicular-to-a-spline">Perpendicular to a spline</h1>
+<p>Where they meet:</p>
+<ul>
+<li>at a place the line meets already: an end of the spline (clamped knots) or a fit point where an end of the line, or a point held on the line, is; or a point of the line held on the spline by a <code>coincident</code>, also between fit points. The relation shares that place (the point's parameter on the spline), so the line turns about it and keeps it through edits of the spline;</li>
+<li>else at a contact of its own: a spline parameter, starting where the spline is nearest to crossing the line at right angles, which the solve keeps on the line too; it follows that crossing as the geometry changes. A relation picked at a place starts at the crossing nearest that place instead (see <a href="../topics/perpendicular-to-a-spline-at-the-picked-place.html">Perpendicular to a spline at the picked place</a>).</li></ul>
+<p>A spline with a circle, an arc or another spline is refused in words (&quot;Perpendicular takes a spline only with a line&quot;); an ellipse, an elliptical arc, a conic and a point are refused as before, their messages now naming splines among what Perpendicular takes. Two lines, a line and a circle or arc, and two circles or arcs are unchanged. Removing the relation removes only it (a <code>coincident</code> that holds the contact stays); one undo step adds or removes it whole.</p>
+<p>A line of the sketch at right angles to a curve that a derived offset computes (an offset of a chain with a spline or an ellipse, whose curves are not solver unknowns, for instance an offset of a projected spline) runs along the source curve's normal where it meets the exact offset: the offset's tangent there is the source's. A <code>coincident</code> of a point of the line on the same result curve gives the place (the solver's <code>PointOnOffset</code> parameter); without one the place is free along the part of the source the result comes from, starting where the offset is nearest to crossing the line at right angles, and kept on the line. A round corner arc of such an offset, and a curve other than a line with a result curve, are refused in words. The relation follows the offset's distance and its source.</p>
+<p>The sketch overlay draws the symbol at the contact (<code>perpendicularAt</code>), and the Perpendicular tool takes a spline with a line (<code>refusal</code>).</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How volumes and areas are computed – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="how-volumes-and-areas-are-computed">How volumes and areas are computed</h1>
+<p>Every volume, area, centre of mass, mass and inertia a query gives comes from one integration of the body's faces in the geometry facade (the analysis library's <code>volume_properties</code> and <code>surface_properties</code>): the <code>bodies</code> and <code>instances</code> queries' <code>volume</code>, <code>area</code> and <code>center</code>, <code>properties</code> (Physical Properties: <code>volume</code>, <code>area</code>, <code>mass</code>, <code>center_of_mass</code>, <code>inertia</code>), <code>measure</code>'s <code>volume</code> and <code>area</code>, <code>section</code>'s <code>area</code>, <code>interference</code>'s <code>volume</code>, the BOM's and the reports' masses and volumes, the print estimates (<a href="../topics/print-analysis.html">Print analysis</a> and the Make tab's), the design checks (<code>&quot;volume&quot;</code>, <code>&quot;area&quot;</code>) and the imports' reports. So the same body gives the same value everywhere.</p>
+<ul>
+<li>Each face is integrated span by span by the divergence theorem (a volume) or over its surface (an area): along its boundary curves and across the surface, split at the knots of the surface and the curves, where the curves cross the surface's knot lines and at every eighth of a turn of an angle parameter, with Gauss rules exact for the polynomial pieces' second moments and more points for rational and offset faces. Faces without a surface (mesh bodies) are integrated over their triangles; faces reaching to infinity keep the geometry kernel's fixed rule.</li>
+<li>Accuracy: within 1e-9 (relative) of the exact value for planes, cylinders, cones, spheres, tori, extrusions, revolutions and B-spline faces of the tests, and within 1e-8 of a reference integration for lofts and their shells and offsets (an adaptive Gauss-Kronrod rule for curved faces, a dense polygon through the boundary curves for plane ones).</li>
+<li>Cost: the number of points is fixed by the geometry, not by a tolerance, so a body measures the same every time: a piece per span (a rational span in four), at most 1024 steps of an angle parameter per stretch, at most 30 points per piece. Faces are integrated on all cores, and a body's measures are kept with its shape, so it is measured once. There is no time limit with a coarser fallback.</li>
+<li>The FreeCAD import's reference check alone measures with the kernel's default rule too, to compare with programs that measure so.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

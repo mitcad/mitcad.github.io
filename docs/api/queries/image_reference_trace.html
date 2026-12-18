@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>image_reference_trace – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="image_reference_trace"><code>image_reference_trace</code></h1>
+<p>Tells which lines, arcs, circles and splines tracing an image reference into a sketch would make, and the traced paths, without changing anything.</p>
+<p>A query of <a href="../topics/trace-image.html">Trace Image</a>. Asked as <code>{&quot;query&quot;: &quot;image_reference_trace&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<p>the same</p>
+<h2 id="example">Example</h2>
+<p>The reference has no example of it.</p>
+<h2 id="result">Result</h2>
+<p><code>curves</code>: per traced path <code>{closed, curves}</code>, each curve <code>{type: line, start, end}</code>, <code>{type: arc, center, start, end, ccw}</code>, <code>{type: circle, center, radius}</code> or <code>{type: spline, control, knots, closed}</code> in the sketch's coordinates; <code>paths</code>: the traced paths before fitting, <code>{points, closed}</code>; and the counts and settings as the command's. Changes nothing (a tool's live preview)</p>
+<h2 id="in-the-reference">In the reference</h2>
+<p>The sketch's <strong>Trace Image</strong> command (<code>sketch.trace_image</code>, app/COMMANDS.md &quot;Trace Image&quot;) previews the command with its panel's settings and keeps it on OK; the live piece of its magnetic path, from the last point to the pointer, is <code>image_reference_trace</code> with two <code>points</code>, <code>least_size</code> 0 and <code>constraints</code> false, read at each move of the pointer. The image decoded last is kept by its format and its file's SHA-256, so that tracing the same image again does not decode it again.</p>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/trace-image.html">Trace Image</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

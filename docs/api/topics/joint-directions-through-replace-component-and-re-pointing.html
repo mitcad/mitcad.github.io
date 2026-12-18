@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Joint directions through Replace Component and re-pointing – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="joint-directions-through-replace-component-and-re-pointing">Joint directions through Replace Component and re-pointing</h1>
+<p>A joint origin's <code>direction</code> (<a href="../topics/a-joint-origin-on-a-point-aimed-along-a-direction.html">A joint origin on a point aimed along a direction</a>) is geometry of the component the origin's path ends in. What re-points the origin re-points its direction with it:</p>
+<ul>
+<li><strong><code>replace_component</code></strong> matches the direction as it matches the origin's geometry (by name, else by place, faces, edges and vertices shared with the other references; construction geometry, sketch curves and mount frames by the feature map; an origin axis or a fixed axis of the occurrence stays) and reports it as a row of <code>references</code> of its own, <code>slot</code> <code>a: direction</code> (<code>b: direction</code>, <code>origin: direction</code>), with <code>matched</code> and a <code>message</code> in words: <code>its direction is along the replacement's edge of the same name</code>, or, unmatched, <code>the replacement has no edge that matches its direction by name or by place; the direction is lost, and the joint fails until it is given a new one</code>. An unmatched direction is marked as the origin's geometry is (on a face of the replacement no face is), so the joint stays and keeps its direction field; it then fails with <code>the geometry its direction was along is gone: its component was replaced or its file changed, and nothing there matches it; pick a new direction in Edit Joint</code> (also for a face a linked design read again no longer has). An origin marked on such a face while it has a direction is not refused by the check (&quot;a direction is only for an origin on a point&quot;): it fails on evaluation like any marked origin.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

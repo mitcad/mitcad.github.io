@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Circuit boards: 3D model folders for variables – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="circuit-boards-3d-model-folders-for-variables">Circuit boards: 3D model folders for variables</h1>
+<p>A footprint's 3D model path in a <code>.kicad_pcb</code> file names its folder by a variable (<code>${KICAD9_3DMODEL_DIR}/…</code>, <code>${KIPRJMOD}/…</code>, or a name of the user's own such as a third-party library's). Besides the environment, the variables now take the values the board editor keeps in its common settings (<code>kicad_common.json</code>), and MitCad's own folders for variables, which the application's Preferences › Assembly sets (&quot;Circuit boards: 3D model folders for variables&quot;). Circuit boards from .kicad_pcb files says how a model is read once its path is found.</p>
+<p>A variable's values are tried in this order:</p>
+<ol>
+<li><code>${KIPRJMOD}</code>: the board's folder.</li>
+<li>The environment's value when it is set and not blank: that value alone, as before.</li>
+<li>MitCad's folder for the name.</li>
+<li>The board editor's common settings' value: of the newest version's settings on the computer that gives the name (the settings folders: <code>KICAD_CONFIG_HOME</code>, the Linux, Flatpak, macOS and Windows ones).</li>
+<li>For a 3D library variable (<code>KISYS3DMOD</code>, <code>KICAD_3DMODEL_DIR</code>, <code>KICAD&lt;n&gt;_3DMODEL_DIR</code>) the folders the library is installed in, as before; for a third-party variable (<code>KICAD&lt;n&gt;_3RD_PARTY</code>, <code>KICAD_3RD_PARTY</code>) the folders the program's add-on manager installs into by default, the version the name gives first, then the newest.</li></ol>
+<p>Each value of 3 to 5 is tried in turn: MitCad's folder for <code>KICAD9_3DMODEL_DIR</code> points the 3D library at another folder, and a model it does not have is still found in the installed library. A value naming other variables (<code>${KIPRJMOD}/lib/3d</code>) takes theirs. A relative path, a STEP file beside a VRML one and the folders an agent's connection may read (<code>model_folders</code>) are as before. Settings that are missing, cannot be read or are damaged are passed over; a name with no value at all is a variable that is not set (<code>R1: its 3D model's path uses a variable that is not set on this computer, so a box of its courtyard stands for it</code>).</p>
+<p>The same values find the models on Insert Board, <code>set_board_options</code>, Update Link, <code>update_links</code> when a design opens, and in the link's digest, which the <code>links</code> query compares: a model found elsewhere after a setting changed shows the board as changed, and reading it again takes the model from there.</p>
+<p>MitCad's folders are the process's, not the document's: the bridge's <code>set_board_model_folders</code> (a JSON object of a name and its folder each), set by the application at start and when the preference changes. MCP's <code>model_insert_board</code> runs in the application and uses its folders (a model is still read only inside the connection's folders); <code>mitcad-cli</code> sets none, and takes the environment and the board editor's settings as the application does.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

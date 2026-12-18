@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modeling hints in MCP command results – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="modeling-hints-in-mcp-command-results">Modeling hints in MCP command results</h1>
+<p>The MCP <code>model_command</code> tool returns <code>hints</code> by default: up to three short findings about features the call added or edited. Each has <code>rule</code>, <code>target</code> (the feature uid), <code>message</code> (the finding and advice), and <code>guide</code> (<code>topic</code> and <code>anchor</code>, read with <code>model_reference {&quot;guide&quot;: &quot;&lt;topic&gt;&quot;}</code>).</p>
+<p>The rules are <code>sketch-underconstrained</code>, <code>fixed-placement</code>, and <code>volatile-parent</code>, shared with the <code>design_review</code> query. Untouched features, merely recomputed dependants and old failures are not included. An empty <code>hints</code> array means no finding for the edited features. A stopped command array reviews only the entries that actually ran; a refused and rolled-back array returns its refusal without hints. Undo and redo produce no hints.</p>
+<p>Set <code>&quot;hints&quot;: false</code> beside <code>command</code> to omit feedback and avoid the review query. It is a boolean. This works with <code>timeline: &quot;changed&quot;</code>, <code>&quot;full&quot;</code>, or <code>&quot;none&quot;</code> in both headless and live MCP; it is not a field of an individual model command. These are modeling suggestions, not errors or extra edits.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

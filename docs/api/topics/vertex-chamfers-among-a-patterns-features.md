@@ -1,0 +1,8 @@
+# Vertex chamfers among a pattern's features
+
+A `chamfer` of the vertex form ([Chamfer's vertex form](../topics/chamfers-vertex-form.md)) among the `features` of a pattern or mirror is repeated at each element as the edge form is (Fillets and chamfers among the features): not copied, but applied again on the copies of its corners, with its own distances (parameters), all elements of one body in one operation.
+
+- **By name.** A corner's vertex is named by its faces' copies at the element (`V{F6:inst1(F2:end(…))|F6:inst1(F2:side(…))|…}`), as an edge's name is, where a body the pattern changed or made has that vertex: a box patterned with its corner, a boss with its corner. A Three Distances corner's edges are renamed alike, each keeping its distance.
+- **By place.** Where no face of the corner is copied (a vertex chamfer patterned or mirrored without the features its corners are of), the copy's corner is the body's vertex at the original vertex's point (on the body before the chamfer) moved by the element's transform, within 1e-4 mm. A mirror with `edges_by_name` takes corners by name only, as it takes edges.
+- **Not found.** A corner found neither way (a copy off the body, an edge at it running as two others do) is left out with the warning `<chamfer> is not repeated where the copies lack the corners it cuts off (element k)` (`elements k, …` for several); a vertex chamfer no copy finds a corner for fails the pattern with `no copy of the corners <chamfer> cuts off is on a body`. A corner is never dropped without one of these.
+- **Names.** The copies' new faces are the pattern's: `<pattern>:vertex(<the copy's vertex>)`, e.g. `F4:vertex(V{F2:end(…)|F2:side(c3[…])|F2:side(c4[…])})` for a mirror's image found by place.

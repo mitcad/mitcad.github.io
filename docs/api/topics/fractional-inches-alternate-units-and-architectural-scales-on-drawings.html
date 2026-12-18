@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fractional inches, alternate units and architectural scales on drawings – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="fractional-inches-alternate-units-and-architectural-scales-on-drawings">Fractional inches, alternate units and architectural scales on drawings</h1>
+<p>Every drawing text that writes a length uses it: dimension values (linear, radius, diameter, ordinate, arc length), Limits sizes, hole callouts and hole tables, and through them the sheet, print and the PDF, SVG, DXF and DWG files.</p>
+<p><strong>The drawing's settings.</strong> <code>edit_drawing</code> takes</p>
+<ul>
+<li><code>length_display</code>: <code>decimal</code> (the default, left out of the file, so drawings made before keep their look), <code>fractional_inches</code> or <code>feet_inches</code>. It applies to every sheet whose Units are <code>in</code> or <code>ft</code>; a metric sheet stays decimal.</li>
+<li><code>fraction_precision</code>: 2, 4, 8, 16, 32 or 64; <code>null</code> (and left out) is 64, as the design's display. Another number is refused: <code>a fraction precision is 1/2, 1/4, 1/8, 1/16, 1/32 or 1/64 inch</code>.</li></ul>
+<p>The <code>drawing</code> query answers both (<code>fraction_precision</code> always a number). One undo step <code>Edit &lt;drawing&gt;</code> as the other settings.</p>
+<p><strong>A dimension's own.</strong> A drawing dimension's <code>format</code> (<code>add_drawing_annotation</code>, <code>edit_drawing_annotation</code>; the model's annotations take them too) has</p>
+<ul>
+<li><code>length_display</code>: <code>decimal</code> (of its sheet's unit), <code>fractional_inches</code>, <code>feet_inches</code>, or <code>mm</code>, <code>cm</code>, <code>m</code>, <code>in</code>, <code>ft</code> (decimals in that unit, with the format's <code>decimals</code>); <code>null</code> or left out: its sheet's.</li>
+<li><code>fraction_precision</code>: as the drawing's; <code>null</code>: the drawing's.</li>
+<li><code>alternate_units</code>: the length written again after its own, in a unit (<code>mm</code>, <code>cm</code>, <code>m</code>, <code>in</code>, <code>ft</code>: up to two decimals and the unit, the drawing's decimal separator, no leading zero for inches under ASME) or a fractional display (at its Fraction Precision): <code>12 mm / .47 in</code>, <code>12 mm / 1/2&quot;</code>. Both values then name their unit. <code>decimal</code> is refused (<code>alternate units are a unit (mm, cm, m, in, ft) or a fractional display</code>). Not written after a Replace Value text, a thread's designation or an angle, nor beside Limits sizes.</li></ul>
+<p>A length written as fractions has no unit after it; tolerance deviations and symmetric tolerances stay decimals of the unit (<code>1 5/8&quot; ±0.005</code>); angles stay in degrees; ASME's inch rules and the Decimal Separator apply to decimal values as before.</p>
+<p>A view's scale given so keeps its notation (<code>scale_notation</code> in the file, written <code>5/8&quot; = 1'-0&quot;</code>, the inches in lowest terms): the view's <code>scale_text</code> and <code>automatic_scale</code> (a projected view or section after it), a detail's label and the title block's SCALE (the simple one and a template's field) and the sheet's <code>scale</code> write it, not <code>1:19.2</code>. Any other scale given after it (a ratio, <code>parent</code>, <code>fit</code>) clears it; a notation that no longer reads as the view's scale is not written. Linked views write their ratio.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

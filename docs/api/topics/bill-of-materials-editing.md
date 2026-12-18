@@ -1,0 +1,5 @@
+# Bill of Materials editing
+
+Each `parts_list` row (every view) of one owner has `owner`: its component's id (`C3`, shared by its occurrences) or, for a body listed on its own, the body's (`F7.b0`); and `edit`: `part_number`, `supplier` and, in `properties`, each column's key, each the `{set, key}` to `set_property` with that owner (the set the owner stores it in, its own sets first; else the set `Set/Key` names; else the set the design keeps that key in; else `Identity`), or null for a value worked out or a library's alone (`Computed`, `Library`, `Mass`, `Designation`, `Version`…), which stays read-only. A row combining several owners (Group identical parts) has `owners`, their count, and no `edit`.
+
+A component's own `Supplier` comes before its library's, which `Library/Supplier` and `supplier_parts` keep. A body listed on its own has its own `part_number`, `supplier` and property columns, a standing `Identity/Part number` in `property_sets`, and a drawing's parts list's body row reads them. The project's part numbering (`part_numbering` of the shared settings, `part_numbers`, `reserve_part_numbers`) is in commands-2.md.

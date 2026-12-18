@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A revision table in Edit Title Block – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="a-revision-table-in-edit-title-block">A revision table in Edit Title Block</h1>
+<p>GitHub mitcad/.</p>
+<ul>
+<li><strong><code>revision_table</code></strong>: <code>{&quot;rows&quot;: 4, &quot;columns&quot;: [{&quot;heading&quot;: &quot;REV&quot;, &quot;width&quot;: 12}, {&quot;heading&quot;: &quot;DESCRIPTION&quot;}, {&quot;heading&quot;: &quot;DATE&quot;, &quot;width&quot;: 24}, {&quot;heading&quot;: &quot;BY&quot;, &quot;width&quot;: 28}]}</code>. <code>rows</code> 1 to 50 as before. <code>columns</code> is left out, or four entries for the revision's letter, its description, its date and who made it, in that order: each <code>heading</code> (written in the header row; empty writes none) and <code>width</code> (mm, more than 0 and at most 2000; left out, MitCad's: 12, the rest, 24, 28). While the description has no width it takes what the others leave of the title block's width and the table spans the block, as before; with a width the table is as wide as its columns, its right edge on the block's, and a table wider than the frame is refused by <code>fits</code> (<code>its revision table (… mm wide) does not fit in its frame</code>). A table without <code>columns</code> draws exactly as every table before (REV 12 mm, DESCRIPTION the rest, DATE 24 mm, BY 28 mm), and the file leaves the key out. Long texts are made smaller, then cut, as before. Refused by the template's check: other than four columns, a width out of range.</li>
+<li><strong><code>edit_drawing_title_block</code></strong> takes <code>revision_table</code>: a table as above replaces the template's (or adds one to a template without), <code>null</code> removes it, left out it stays as it is. The block with the table's room (its rows and header, 5 mm each) must still fit in the frame (<code>fits</code>); a refusal changes nothing. One undo step with the rest of the edit (<code>Edit title block of Sheet1 of Drawing1</code>).</li>
+<li><strong>The <code>drawing</code> query</strong>: a sheet's <code>template</code> gives its <code>revision_table</code> (null for none), and the drawn sheet gives <code>revision_table_layout</code> beside <code>title_block_layout</code>: the table the title block editor starts from (the ISO copy's for the simple block, which <code>edit_drawing_title_block</code> makes a template of its own).</li>
+<li><strong>Import Template…</strong> (<code>import_drawing_template</code>) keeps a drawing's own headings and column widths when upright lines cut its header row into four cells (the commands-3.md section, &quot;The revision table.&quot;).</li>
+<li><code>save_drawing_template</code> writes the sheet's copy with its <code>revision_table</code> and <code>columns</code>, so a drawing made from it draws them.</li></ul>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;edit_drawing_title_block&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;title_block&quot;: {&quot;width&quot;: 180, &quot;height&quot;: 40},
+ &quot;revision_table&quot;: {&quot;rows&quot;: 3, &quot;columns&quot;: [{&quot;heading&quot;: &quot;REV.&quot;, &quot;width&quot;: 15}, {&quot;heading&quot;: &quot;CHANGE&quot;},
+   {&quot;heading&quot;: &quot;DATE&quot;, &quot;width&quot;: 30}, {&quot;heading&quot;: &quot;APPROVED&quot;, &quot;width&quot;: 35}]}}
+{&quot;cmd&quot;: &quot;edit_drawing_title_block&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;title_block&quot;: {&quot;width&quot;: 180, &quot;height&quot;: 40},
+ &quot;revision_table&quot;: null}</code></pre>
+<p>The app: Edit Title Block's <strong>Revision table</strong> check box with <strong>Revision Rows</strong> and <strong>Columns…</strong> (app/COMMANDS.md, &quot;Revision table in Edit Title Block&quot;); Add Revision… on a sheet whose template draws no table says so.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

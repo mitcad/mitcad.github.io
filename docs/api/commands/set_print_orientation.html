@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>set_print_orientation – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="set_print_orientation"><code>set_print_orientation</code></h1>
+<p>Sets how a body lies on the print bed: a planar face of it that goes down, or a direction in the body's own coordinates that points down onto the bed (it needs no face, so it stays where an option of the design changes the body's faces). It replaces the body's print bed face or direction; neither takes it away. The 3MF, STL and OBJ exports on the bed, the print plates and Print Analysis lay the body so.</p>
+<p>A command of <a href="../topics/a-bodys-print-orientation.html">A body's print orientation</a>. Run as <code>{&quot;cmd&quot;: &quot;set_print_orientation&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>uid</code></td><td>string</td><td></td><td></td><td>yes</td><td>The body (a solid or mesh body) (its uid, F2.b0)</td></tr>
+<tr><td><code>down</code></td><td>array of number</td><td></td><td></td><td>no</td><td>A direction (any length) in the body's own coordinates pointing down onto the bed, e.g. [0, 0, 1] to print the body upside down</td></tr>
+<tr><td><code>face</code></td><td>string</td><td></td><td></td><td>no</td><td>A planar face of the body at the marker by its topological name</td></tr>
+</tbody></table></div>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;set_print_orientation&quot;,
+  &quot;down&quot;: [
+    0,
+    0,
+    1
+  ],
+  &quot;uid&quot;: &quot;F2.b0&quot;
+}</code></pre>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;set_print_orientation&quot;,
+  &quot;face&quot;: &quot;F2:end(r{c1})&quot;,
+  &quot;uid&quot;: &quot;F2.b0&quot;
+}</code></pre>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;set_print_orientation&quot;,
+  &quot;uid&quot;: &quot;F2.b0&quot;
+}</code></pre>
+<h2 id="result">Result</h2>
+<p>print_orientation (face and faces, or down; error when it cannot be used), null when taken away.</p>
+<p><code>print_orientation</code> as the <code>bodies</code> query gives it (null when taken away); undo step <code>Set Print Orientation of Body1</code> / <code>Clear Print Orientation of Body1</code> unless nothing changes; it recomputes nothing but print-shaped and print-bridged holes, as <code>set_print_bed_face</code></p>
+<h2 id="in-the-reference">In the reference</h2>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;set_print_orientation&quot;, &quot;uid&quot;: &quot;F2.b0&quot;, &quot;down&quot;: [0, 0, 1]}
+→ {&quot;print_orientation&quot;: {&quot;down&quot;: [0.0, 0.0, 1.0]}}
+{&quot;cmd&quot;: &quot;set_print_orientation&quot;, &quot;uid&quot;: &quot;F2.b0&quot;, &quot;face&quot;: &quot;F2:end(r{c1})&quot;}
+{&quot;cmd&quot;: &quot;set_print_orientation&quot;, &quot;uid&quot;: &quot;F2.b0&quot;}</code></pre>
+<p>The application: the Make tab's body card shows and sets it (<strong>On the bed</strong>, <strong>Lay Flat</strong>, app/COMMANDS.md); the Browser's tooltip of a body with a direction says <em>Printed with a chosen side down</em>. MCP: <code>set_print_orientation</code> and the 3D printing guide.</p>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/a-bodys-print-orientation.html">A body's print orientation</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

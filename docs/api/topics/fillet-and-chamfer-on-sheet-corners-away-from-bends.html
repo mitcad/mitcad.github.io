@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fillet and Chamfer on sheet corners away from bends – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="fillet-and-chamfer-on-sheet-corners-away-from-bends">Fillet and Chamfer on sheet corners away from bends</h1>
+<p>An ordinary <code>fillet</code> of constant radii, or <code>chamfer</code> of equal distances, on a valid sheet whose edges are all thickness edges at panel corners (<code>sheet_reference</code> names each as a <code>corner</code>, with <code>straight: true</code>) and none beside a bend now also rounds or bevels them in the developed outline as <code>sheet_corner_round</code> and <code>sheet_corner_chamfer</code> do, when each corner lies between two straight boundaries of its panel that no seam or bend tangent line joins: for example the inside corners at the back of a flange's rectangular relief. The body stays a sheet: <code>sheet_state</code> is <code>valid</code>, <code>sheet_unfold</code>, <code>sheet_refold</code>, <code>sheet_bend</code>, <code>sheet_fold</code>, <code>sheet_perforate</code>, <code>flat_pattern</code>, <code>export_flat_pattern_dxf</code>, the <code>bend_table</code>, a drawing's Flat Pattern view and a nested cut sheet have the rounded or bevelled corners. The result is the ordinary feature's own shape, so the feature does not warn. A round or bevel larger than the corner's sides fails with the limit in words (<code>Fillet1 cannot round a corner of the sheet through its thickness: the round is larger than the sides of the corner allow; make it smaller.</code>, <code>… cannot bevel … the chamfer is longer than …</code>). Corners on a seam or a bend's tangent line, or on an arc, and selections with an edge of a face's surface go on as before: the ordinary feature, re-derived by the sheet-domain adapter or kept as an overlay.</p>
+<p>When such a Fillet or Chamfer, every edge of it between two walls of one panel, is still kept as an overlay, the developed-form refusal (Unfold, Refold, Bend, Fold, Perforate, the Flat Pattern and its exports) reads <code>… needs the sheet's developed form, but Fillet1 rounds corners through the thickness that the sheet's flat outline could not take, so they cannot be flattened; Corner Round on the same corners says why</code> (<code>bevels …; Corner Chamfer on the same corners says why</code>); a selection with a surface edge keeps <code>rounds edges of the sheet's faces</code>.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Constraints a drawing tool adds automatically – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="constraints-a-drawing-tool-adds-automatically">Constraints a drawing tool adds automatically</h1>
+<p>The sketch tools add the constraints the geometry they have just drawn already satisfies: an end at a circle's quadrant is held on the circle and level or plumb with its centre, a line drawn level gets <code>horizontal</code>, a line ending where it touches a circle gets <code>tangent</code>. They add them with <code>sketch.add_constraint</code> and <code>&quot;auto&quot;: true</code>, which adds the constraint only when that is safe:</p>
+<ul>
+<li>the others do not imply it, in full or in part: the redundant count does not rise. Unlike a plain <code>sketch.add_constraint</code>, no older constraint is removed in its favour (A constraint that replaces one it makes redundant), no Symmetry is fitted, and a <code>coincident</code> of two curve ends is refused instead of joining them into one point;</li>
+<li>the sketch still solves with it (no conflict);</li>
+<li>the solve moves no point and changes no radius by more than 1e-9 mm (<code>AUTO_CONSTRAINT_TOLERANCE</code>): the geometry stays as drawn.</li></ul>
+<p>Otherwise the command is refused and nothing changes; the message says why after <code>auto constraint k&lt;n&gt;: </code>: <code>redundant</code>, <code>conflict: &lt;the solver's reason&gt;</code> or <code>moves p3 by 1.000e-2 mm</code> (the point or curve that moved most). The tools skip such a constraint without a hint and log the reason. Accepted, the result is that of any <code>sketch.add_constraint</code> (<code>constraints</code>: the new id). Order matters for a tangent: a line end first held on a circle (<code>coincident</code>) is then tangent there, at the shared point; the tools add the end holds first.</p>
+<p>Example: a circle of radius 10 about the origin and a line from (-20, 10) to (0, 10). <code>coincident</code> of the line's end with the circle, <code>vertical_points</code> of that end and the centre, and <code>tangent</code> of the circle and the line are added; a <code>horizontal</code> of the line is then refused as <code>redundant</code> (the end above the centre on the circle and the tangent make the line level), and so is the same tangent again. A <code>horizontal</code> of a line 0.01 mm off level is refused as <code>moves p… by 5.000e-3 mm</code>, where a plain <code>sketch.add_constraint</code> would level it.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reference Geometry curves kept through Detach – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="reference-geometry-curves-kept-through-detach">Reference Geometry curves kept through Detach</h1>
+<p>The rest of <a href="../topics/reference-geometry-curves-picked-a-lone-bodys-step-part.html">Reference Geometry: curves picked, a lone body's STEP part</a>: a detached <code>reference_faces</code> keeps its curves' own names beside its faces' names, so a sweep or pipe path, a loft rail, a projection or an Intersect on a curve of the body still finds it after <code>detach_reference</code>, while the sources change or are deleted, through undo and redo, and after saving and reopening.</p>
+<pre><code class="language-json">&quot;detached&quot;: {&quot;brep&quot;: {...}, &quot;faces&quot;: [],
+             &quot;curves&quot;: [&quot;F2:inst1(F2:curve(E{F1:bottom|F1:side0}))&quot;]}</code></pre>
+<ul>
+<li><strong><code>curves</code></strong>: the own name of each free curve of the body (the <code>&lt;curve&gt;</code> of its edge name <code>E{&lt;curve&gt;|&lt;curve&gt;}</code>) in the kernel's order of its free curves, the order its B-rep data keeps; <code>null</code> for a curve without one. Left out when no curve has a name (a body without curves), and in files written before: their detached curves come back without names, as they did (link the reference again, or pick the curve again).</li>
+<li>Names that are not one per free curve, or a name given twice, are refused in words; the reference then fails with &quot;the kept shape of this detached reference does not match its curve names&quot;.</li>
+<li><code>link_reference</code> drops the kept shape as before; the linked curves are named as they were.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

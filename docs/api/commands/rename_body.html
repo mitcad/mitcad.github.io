@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rename_body – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="rename_body"><code>rename_body</code></h1>
+<p>Renames a body, by a name or by a text formula (one of the two). A name takes off the body's formula; a formula's value becomes the name and follows its parameters.</p>
+<p>A command of <a href="../topics/commands.html#timeline-and-parameters">Commands › Timeline and parameters</a>. Run as <code>{&quot;cmd&quot;: &quot;rename_body&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>uid</code></td><td>string</td><td></td><td></td><td>yes</td><td>The body (its uid, F2.b0)</td></tr>
+<tr><td><code>formula</code></td><td>string</td><td></td><td></td><td>no</td><td>A text formula giving the name, e.g. concat(Wood; ' top'): refused when it cannot be evaluated, gives an empty name or one another body of the component has; leave out with name</td></tr>
+<tr><td><code>name</code></td><td>string</td><td></td><td></td><td>no</td><td>Its new name (unique in its component); leave out with formula</td></tr>
+</tbody></table></div>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;rename_body&quot;,
+  &quot;name&quot;: &quot;Lid&quot;,
+  &quot;uid&quot;: &quot;F2.b0&quot;
+}</code></pre>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;rename_body&quot;,
+  &quot;formula&quot;: &quot;'Lid ' &amp; Width&quot;,
+  &quot;uid&quot;: &quot;F2.b0&quot;
+}</code></pre>
+<h2 id="result">Result</h2>
+<p>name.</p>
+<p>with <code>formula</code>: <code>name</code>, the name it gives</p>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/reference-faces-and-reference-edges.html">Reference Faces and Reference Edges</a></li>
+<li><a href="../topics/reference-geometry-collections.html">Reference Geometry collections</a></li>
+<li><a href="../topics/copies-looks-and-body-names-of-a-linked-design.html">Copies' looks and body names of a linked design</a></li>
+<li><a href="../topics/names-by-formulas.html">Names by formulas</a></li>
+<li><a href="../topics/folders-of-the-bodies-folder.html">Folders of the Bodies folder</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

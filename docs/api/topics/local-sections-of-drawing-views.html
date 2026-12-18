@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Local sections of drawing views – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="local-sections-of-drawing-views">Local sections of drawing views</h1>
+<p>What lies inside the boundary, seen along the view, and less than <code>depth</code> behind the front of what the view shows (the nearest point of all its bodies to the eye) goes; the faces where the plane <code>depth</code> behind the front cuts the bodies within the boundary are the view's cut faces, hatched as a section's (one pattern per body for the sheet, the bodies a section leaves whole left whole too). Outside the boundary the view stays as it was, its outline and hidden edges as its style says. A view keeps any number of them; their boundaries do not overlap.</p>
+<p><code>edit_drawing_view</code> takes:</p>
+<ul>
+<li><code>add_local_section: {&quot;boundary&quot;: [[x, y], …], &quot;depth&quot;: d}</code>: the boundary's corners as sheet points (at least three, the last not repeated, its sides not crossing, enclosing an area), <code>depth</code> model mm above 0. Kept in the view's own coordinates, so it moves, scales and turns with the view (a turn on the sheet turns it), and follows the model.</li>
+<li><code>local_sections: [ … ]</code>: all of them, in the same form (an empty list removes them).</li>
+<li><code>local_section_depth: {&quot;index&quot;: k, &quot;depth&quot;: d}</code>: the <code>k</code>-th one's depth.</li>
+<li><code>remove_local_section: k</code>: the <code>k</code>-th one taken out.</li></ul>
+<p>Refused in words: a section, detail or cut sheet view (&quot;a local section is cut in a base or projected view&quot;), fewer than three corners, a boundary that crosses itself or encloses no area, a depth not above 0, one overlapping another of the view, an index the view does not have. The undo step is <code>Edit view &lt;id&gt; of &lt;drawing&gt;</code>.</p>
+<p>The view's details show its local sections (cut by their circles as the rest); the views projected from it, its section views and the views of an export's own sections do not. A depth deeper than the bodies cuts through them: nothing is left inside the boundary and no face is hatched. A body of mesh faces alone is not cut. Shaded views leave out what the cut takes away. Picks, the <code>drawing_hatch</code> query, print and every export (PDF, SVG, DXF, DWG) use the same projection, so they agree with the view.</p>
+<p>The <code>drawing</code> query lists each view's <code>local_sections</code> (<code>boundary</code> in the view's coordinates, <code>depth</code>). In files a view stores them as <code>local_sections</code> (left out when it has none).</p>
+<p>The panel: app/COMMANDS.md.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

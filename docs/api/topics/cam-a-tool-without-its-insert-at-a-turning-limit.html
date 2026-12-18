@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAM: A tool without its insert at a turning limit – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="cam-a-tool-without-its-insert-at-a-turning-limit">CAM: A tool without its insert at a turning limit</h1>
+<p>GitHub mitcad/: at a <code>turn_rough</code>'s or <code>turn_finish</code>'s <code>limit_from</code> inside the part (<a href="../topics/cam-turning-limits-and-the-spun-target.html">Turning limits</a>) the tool goes down into the stock no steeper than its entry angle. With <code>plunge</code> <code>&quot;none&quot;</code> that angle comes from the tool's insert and holder (their back angle less 2 degrees). A turning tool or boring bar kept without them (every one made before the insert geometry) has no known room behind its nose: sent straight down, the edge behind the nose of a usual turning insert would cut the stock in front of the limit, which the limit leaves. Its entry angle is therefore 0, and the operation is refused before any path or G-code with the limit's own words: &quot;The tool cannot go down into the stock at the limit towards the face: choose Plunge Free, or a tool whose insert leaves room behind its nose.&quot;</p>
+<ul>
+<li><strong>With the insert and holder</strong> the tool ramps in no steeper than its back angle less 2 degrees, as before.</li>
+<li><strong><code>plunge</code> <code>&quot;free&quot;</code></strong> goes straight down at the limit (the user makes sure the tool can); <strong><code>&quot;tool&quot;</code></strong> goes in at the insert's angle and, without the insert, is refused as before (&quot;Plunge by Tool geometry needs the insert and holder of tool …&quot;).</li>
+<li><strong>No entry, no change</strong>: an operation without <code>limit_from</code>, with only <code>limit_to</code>, or with <code>limit_from</code> in front of the part's face never goes down into the stock at a limit and works with any tool.</li>
+<li>The roughing, the finish and the finish's check of what the roughings before it leave all take the angle from one place, so a refused roughing counts as one that leaves nothing known.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

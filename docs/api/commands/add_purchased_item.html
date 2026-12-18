@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>add_purchased_item – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="add_purchased_item"><code>add_purchased_item</code></h1>
+<p>Adds a purchased item to the design: something bought or cut beside its bodies (magnets, a pin cut from filament, screws), listed by the bill of materials as a purchased row of the design, and of every component the design is inserted into with options, as many times as it is placed. Its quantity and length are expressions of the design's parameters, worked out when the items are listed, so they follow parameters, rows and options; a quantity of 0 leaves the row out. One undo step that recomputes nothing.</p>
+<p>A command of <a href="../topics/purchased-items-of-a-design.html">Purchased items of a design</a>. Run as <code>{&quot;cmd&quot;: &quot;add_purchased_item&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>designation</code></td><td>string</td><td></td><td></td><td>yes</td><td>What the bill of materials calls it; one item of the design each</td></tr>
+<tr><td><code>quantity</code></td><td>string or number</td><td>mm</td><td></td><td>yes</td><td>How many per placement of the design: a count, a number without a unit; a fraction is rounded up: an expression of the design's parameters (&quot;Cells * 4&quot;, &quot;if(Magnets; 8; 0)&quot;, &quot;Width - 2 mm&quot;) or a number</td></tr>
+<tr><td><code>length</code></td><td>string or number</td><td>mm</td><td></td><td>no</td><td>How long each is, when it is cut to a length: a length (a bare number is in the design's length unit): an expression of the design's parameters (&quot;Cells * 4&quot;, &quot;if(Magnets; 8; 0)&quot;, &quot;Width - 2 mm&quot;) or a number</td></tr>
+<tr><td><code>part_number</code></td><td>string</td><td></td><td></td><td>no</td><td>The supplier's article number</td></tr>
+<tr><td><code>supplier</code></td><td>string</td><td></td><td></td><td>no</td><td>Who sells it</td></tr>
+<tr><td><code>supplier_url</code></td><td>string</td><td></td><td></td><td>no</td><td>Its product page</td></tr>
+</tbody></table></div>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;add_purchased_item&quot;,
+  &quot;designation&quot;: &quot;Magnet 6x2&quot;,
+  &quot;quantity&quot;: &quot;4&quot;
+}</code></pre>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;add_purchased_item&quot;,
+  &quot;designation&quot;: &quot;Hinge pin&quot;,
+  &quot;length&quot;: &quot;100 mm&quot;,
+  &quot;quantity&quot;: 2
+}</code></pre>
+<h2 id="result">Result</h2>
+<p>the item with value (quantity, length in mm) and error.</p>
+<p>Effect: adds the item; undo step <code>Add Purchased Item Magnet 6x2</code>, nothing recomputes; refused in words: no designation (<code>a purchased item needs a designation</code>), a designation the design has (<code>the design has a purchased item Magnet 6x2 already</code>), a quantity that cannot be worked out, has a unit (<code>the quantity has a unit; it must be a count, a number without a unit</code>), gives a text or is below 0, a length that is not a length or not more than 0 (while the quantity is more than 0); result the item as the query lists it</p>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li>adds the item; undo step <code>Add Purchased Item Magnet 6x2</code>, nothing recomputes; refused in words: no designation (<code>a purchased item needs a designation</code>), a designation the design has (<code>the design has a purchased item Magnet 6x2 already</code>), a quantity that cannot be worked out, has a unit (<code>the quantity has a unit; it must be a count, a number without a unit</code>), gives a text or is below 0, a length that is not a length or not more than 0 (while the quantity is more than 0); result the item as the query lists it</li></ul>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/purchased-items-of-a-design.html">Purchased items of a design</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

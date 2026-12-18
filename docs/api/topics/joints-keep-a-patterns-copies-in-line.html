@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Joints keep a pattern's copies in line – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="joints-keep-a-patterns-copies-in-line">Joints keep a pattern's copies in line</h1>
+<p>What a joint made in the component that holds its picks moves (<code>add_joint</code>'s <code>component</code>), and what stays:</p>
+<ul>
+<li>A joint moves units of its own component (<em>Joints</em>, the solver): a pick below a top-level occurrence only locates its geometry, and the joint moves that top-level occurrence whole, with every occurrence inside it at its own placement there. A Rigid Joint made in the root between a half of a shell (<code>Shell:1/Upper:1</code>) and a part beside it moves the part when the part is the free first side (<code>a</code>), and the whole shell, both halves with it, when the half is (or when the part cannot move). Nothing else moves: other occurrences, the root's own bodies (a Circular Pattern of bodies included) and the joint's own component's origin stay. The preview's <code>placements</code> list exactly what the commit moves; undo, the joint's deletion and a reopen leave every placement as it was before.</li>
+<li>Ground keeps an occurrence where it is from then on (<code>set_occurrence_grounded</code>): grounded before a joint, the shell stays and the joint moves its other side, also when the shell's half is the first pick. Grounding after a joint moved it keeps it where the joint put it while the joint is there; it does not put it back. Deleting the joint, undo or a Move with the shell's own placement do.</li>
+<li>New: a copy that a Rectangular, Circular or Path Pattern, a Mirror of components or Pattern at Points places stays in the joint solves of the component it is placed in as a grounded occurrence does, as a pattern of bodies' copies (the component's own geometry) always did. A joint on a copy moves its other side; the occurrences a rigid group joins to a copy stay with it; a copy inside a flexible occurrence stays with that occurrence. The pattern's source is an occurrence like any other, and a Move of occurrences still moves a copy.</li>
+<li>When neither side can move the joint fails saying so: <code>neither side can move (Seed:3 is a copy that its pattern places, and Shell:1 is grounded) and the joint does not hold</code>; one in a rigid group with copies: <code>Pin:1 is in a rigid group with Seed:3, a copy that its pattern places</code>. A drag of a copy is refused: <code>Seed:3 is placed by its pattern; edit the pattern to move it</code>.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Surface Loft rails along open sections – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="surface-loft-rails-along-open-sections">Surface Loft rails along open sections</h1>
+<p>GitHub mitcad/: two lugs, the second a mirror image stood a quarter turn up, with a tangent Blend Curve from each corner of the first lug's flat end to the matching corner of the second's. A surface <code>loft</code> through the two facing edges (<code>edges</code> sections, one edge each) with the two blend curves as <code>rails</code> (<code>{&quot;feature&quot;: &quot;F6&quot;}</code>) was refused (<code>unsupported: loft rails with open sections</code>). It now builds.</p>
+<p>The kernel's skinned loft (<code>skinned_loft</code>) takes rails along open sections (chains of curves or edges that do not close):</p>
+<ul>
+<li><strong>Vertices at the ends.</strong> A rail meets an open section at one of its vertices, where one of its curves starts or where its last curve ends; the sections are split where a rail meets them inside a curve, as before. Rail and section ends meet within the loft's tolerance (1e-4 mm or 1e-6 of the sections' size).</li>
+<li>On the reported lugs the two ways round differed by 0.03 mm in all and the nearer one crossed the rails, a twisted surface. Each section whose rails meet it at the first section's vertices only when it runs the other way is now turned round. When no way round makes every rail meet every section at the same vertex, the loft is refused: <code>the open sections could not be matched along their rails: each rail must meet every section at the same corner or end of it</code>.</li>
+<li><strong>Stretched between the rails.</strong> Each face is bent towards the rails on either side of it, as for a closed section, nothing going round. Beyond the outermost rails, the two nearest rails' stretch carries on. With one rail, the whole section moves with it. End conditions along rails (Perpendicular to Face, Tangent) work as for closed sections.</li>
+<li><strong>Words.</strong> A rail that misses a section names the sections as the panel lists them: a surface's <code>rail 2 misses the second section by 0.5 mm</code>, a solid's <code>... the second profile ...</code> as before.</li></ul>
+<p>The model's <code>loft</code> passed rails with open curve sections already; only the kernel refused them. <code>closed</code> and <code>ruled</code> stay refused with rails, and rails with a point section stay unsupported.</p>
+<p>See app/COMMANDS.md &quot;Surface Loft and Blend Surface between two lugs&quot;.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

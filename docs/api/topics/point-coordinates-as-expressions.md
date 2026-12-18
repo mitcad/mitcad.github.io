@@ -1,0 +1,17 @@
+# Point coordinates as expressions
+
+A coordinate of a new point of a drawing command is a number or a text: `sketch.add_point`'s `at`, and the point inputs of `sketch.add_line`, `sketch.rectangle`, `sketch.circle`, `sketch.arc`, `sketch.polygon`, `sketch.slot`, `sketch.ellipse` and `sketch.spline`.
+
+- **A number** is millimetres in sketch coordinates, a position as before: nothing holds the point there.
+- **A text** is an expression of the document's parameters (`"w"`, `"w/2"`, `"h + 3"`, `"2 * pitch"`, also `"20"` or `"0.5 in"`), read as a dimension's value is: bare numbers in the document's length unit (Values). It is evaluated when the command runs and the point is drawn there. Then a driving signed `horizontal_distance` (x) or `vertical_distance` (y) from the sketch's origin point to the new point holds it there, with the text as its value ([Signed point dimensions](../topics/signed-point-dimensions.md)): a parameter's name makes the dimension use that parameter, another expression becomes a parameter of the dimension's own (`Sketch1 p5 x`). Changing a parameter it uses moves the point at the next recompute, to either side of the origin.
+- **Frame:** x and y along the sketch's axes from its origin. The origin point, a fixed point at [0, 0], is made in the same edit when the sketch has none ([The sketch's axes and origin as entities](../topics/the-sketchs-axes-and-origin-as-entities.md)).
+- **Mixed and shared points:** `["w", 5]` holds x and leaves y free; nothing else is fixed or dimensioned, so the sketch's other degrees of freedom are the caller's to constrain. A point given by its id (`"p3"`, or a reference) is that existing point, with whatever holds it: only new points take expressions. To make an existing point follow a parameter, add the signed dimension (`sketch.add_dimension`).
+- **Result:** as other edits (the new dimensions in `dimensions`, new parameters in `parameters`, the origin point among `entities` when it was made), and `coordinates`, each coordinate's dimension and the parameter it uses: `[{"point": "p5", "axis": "x", "dimension": "k7", "expression": "w", "parameter": "w"}]`.
+- **Refused**, with the sketch and the parameters as they were: an expression that does not evaluate (`end.x: parameter nope does not exist`), one at an input where the command makes no point of its own (an arc's `through`, a circumscribed polygon's `vertex`: `through: the command makes no point of its own there, …`), a text in a field that is only a position or a direction (an arc's centre mode `end`; a move's and a scale's fields say so in words, see [Point coordinates as expressions in 3D sketches](../topics/point-coordinates-as-expressions-in-3d-sketches.md)), and coordinates that over-constrain or contradict the sketch (on a fixed point: `the coordinates written as expressions would over-constrain the sketch: …`). A later constraint that the coordinates' dimensions already imply, or that contradicts them, is refused as any such constraint is.
+- Number coordinates and point ids are as before and add no dimension.
+
+```json
+{"cmd": "sketch.add_line", "sketch": "F1", "start": [0, 0], "end": ["w", 5]}
+```
+
+in an empty sketch gives `"made": ["c1"]`, `"inputs": {"start": "p2", "end": "p3"}` and `"coordinates": [{"point": "p3", "axis": "x", "dimension": "k1", "expression": "w", "parameter": "w"}]` (the origin point made for the dimension is `p4`); after `set_parameter w` 80 the end is at (80, 5).

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>print_settings – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="print_settings"><code>print_settings</code></h1>
+<p>Gives the print settings that apply to a body, an occurrence or a component, level by level, the nearest first, and the printer, process and filament that result.</p>
+<p>A query of <a href="../topics/print-profiles.html">Print profiles</a>. Asked as <code>{&quot;query&quot;: &quot;print_settings&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>body</code></td><td></td><td></td><td></td><td></td><td>(uid or name) with <code>occurrence</code> (the path that places it), or <code>occurrence</code> (a path), or <code>component</code>, the root's when none is given</td></tr>
+</tbody></table></div>
+<p>The fields as the reference lists them; a blank Required means it does not say.</p>
+<h2 id="example">Example</h2>
+<p>The reference has no example of it.</p>
+<h2 id="result">Result</h2>
+<p><code>levels</code> (<code>owner</code>, <code>level</code>, <code>name</code>: nearest first), <code>printer</code> and <code>process</code>: <code>profile</code> (<code>id</code>, <code>name</code>, <code>owner</code>, <code>level</code>, <code>owner_name</code>: the nearest chosen) and <code>values</code>, <code>filament</code>: <code>material</code> (<code>id</code>, <code>name</code>) and <code>values</code>; each value <code>key</code>, <code>name</code>, <code>value</code>, <code>text</code>, <code>unit</code>, <code>from</code> (<code>property</code>: <code>owner</code>, <code>level</code>, <code>owner_name</code>; <code>profile</code>: <code>profile</code>, <code>profile_name</code>, <code>owner</code>, <code>level</code>, <code>owner_name</code>; <code>material</code>: <code>material</code>, <code>material_name</code>); <code>slicer</code>: each slicer key's <code>slicer</code>, <code>key</code>, <code>value</code> and where it comes from</p>
+<p><code>filament</code> also gives <code>variant</code> (<code>{&quot;printer&quot;, &quot;nozzle&quot;, &quot;label&quot;, &quot;match&quot;}</code>, <code>label</code> &quot;Bench X, 0.4 mm nozzle&quot;, <code>match</code> <code>exact</code> or <code>printer</code>; null: the base) and <code>variants</code> (how many the material has); a value the variant gives is marked with its <code>variant</code> (its label)</p>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li>A value out of the range a dialect takes (Bambu Studio's -1 for &quot;automatic&quot; in <code>raft_first_layer_expansion</code>, <code>tree_support_wall_count</code>, which OrcaSlicer refuses; the key map's <code>range</code> of the dialect key) is left out of that dialect's file, and the slicer keeps its default, with a warning.</li></ul>
+<h2 id="in-the-reference">In the reference</h2>
+<p><strong>Export.</strong> <code>export</code> of a 3MF with <code>dialect</code> (<code>bambu_studio</code>, <code>orcaslicer</code>, <code>qidi_studio</code>, <code>prusaslicer</code>, <code>cura</code>; 3MF) writes each body's effective settings (<code>print_settings</code> of its placements written, a part per group that prints alike: below): the printer and process values every part shares as the project's, the others per part, a filament slot per distinct material in the order of first use (more materials than the printer's filament slots is a warning). The result adds <code>dialect</code>, <code>filaments</code> (each part's slot from 1) and <code>warnings</code> (values a slicer does not take). A value out of the range a dialect takes (Bambu Studio's -1 for &quot;automatic&quot; in <code>raft_first_layer_expansion</code>, <code>tree_support_wall_count</code>, which OrcaSlicer refuses; the key map's <code>range</code> of the dialect key) is left out of that dialect's file, and the slicer keeps its default, with a warning.</p>
+<ul>
+<li><strong>Resolution.</strong> What a body prints with (<a href="../topics/print-profiles.html">Print profiles</a>, <code>print_settings</code>, the export) takes the material's values with the variant its printer picks over them: the variant of the printer and its nozzle (<code>match</code> <code>exact</code>), else one of the printer for any nozzle, else the printer's of the nearest nozzle (<code>printer</code>), else none (the base). The printer profile's names (its printer model, its name and its slicers' preset names, each also without the nozzle) and its <code>nozzle_diameter</code> (else the nozzle its name says) are what is matched, in any case and spacing.</li></ul>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/print-profiles.html">Print profiles</a></li>
+<li><a href="../topics/a-filaments-variants-per-printer-and-nozzle.html">A filament's variants per printer and nozzle</a></li>
+<li><a href="../topics/material-and-process-notes.html">Material and process notes</a></li>
+<li><a href="../topics/a-filaments-colour-is-its-appearance.html">A filament's colour is its appearance</a></li>
+<li><a href="../topics/a-bodys-own-print-values-from-the-make-tab.html">A body's own print values from the Make tab</a></li>
+<li><a href="../topics/print-plates.html">Print plates</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

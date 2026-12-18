@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>base – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="base"><code>base</code></h1>
+<p>Bodies without history: imported files, the bodies of .f3d files and the .f3d importer's fallback.</p>
+<p>A feature definition of type <code>base</code> is the <code>def</code> of <a href="../commands/add_feature.html">add_feature</a> and <a href="../commands/edit_feature.html">edit_feature</a>, and what the <code>feature</code> query gives; its section: <a href="../topics/feature-definitions.html#base">Feature definitions › base</a>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>operation</code></td><td></td><td></td><td></td><td>no</td><td><code>new_body</code> (default; body i is <code>&lt;feature&gt;.b&lt;i&gt;</code>, named after its <code>name</code>, made unique with <code> (2)</code>, …), or <code>join</code>, <code>cut</code>, <code>intersect</code> with <code>participants</code> (all bodies when empty), with the same results as an extrusion's.</td></tr>
+<tr><td><code>replaces</code></td><td></td><td></td><td></td><td></td><td><code>[&quot;F2.b0&quot;, …]</code> (new bodies only): body i takes the id and display name of the i-th listed body, so later features that use that body continue on the new one; listed bodies beyond the new ones are removed.</td></tr>
+<tr><td><code>cage</code></td><td></td><td></td><td></td><td>no</td><td>(optional, per body): the control cage an imported Form body was made from, kept as data (<em>Control cages of imported Form bodies</em>).</td></tr>
+</tbody></table></div>
+<p>Lengths are in mm and angles in radians; every length, angle, count and factor is a value (a number or an expression). A blank Required means the reference does not say; <code>type</code> is always required.</p>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{&quot;type&quot;: &quot;base&quot;, &quot;source&quot;: &quot;bracket.step&quot;,
+ &quot;bodies&quot;: [{&quot;name&quot;: &quot;Bracket&quot;, &quot;color&quot;: [0.8, 0.8, 0.8],
+             &quot;brep&quot;: {&quot;format&quot;: &quot;occt&quot;, &quot;compression&quot;: &quot;zlib&quot;, &quot;size&quot;: 6146, &quot;data&quot;: &quot;eJy1V...&quot;}},
+            {&quot;name&quot;: &quot;Scan&quot;, &quot;mesh&quot;: true, &quot;brep&quot;: {…}}],
+ &quot;operation&quot;: &quot;new_body&quot;, &quot;participants&quot;: []}</code></pre>
+<h2 id="in-the-reference">In the reference</h2>
+<pre><code class="language-json">{&quot;type&quot;: &quot;base&quot;, &quot;source&quot;: &quot;bracket.step&quot;,
+ &quot;bodies&quot;: [{&quot;name&quot;: &quot;Bracket&quot;, &quot;color&quot;: [0.8, 0.8, 0.8],
+             &quot;brep&quot;: {&quot;format&quot;: &quot;occt&quot;, &quot;compression&quot;: &quot;zlib&quot;, &quot;size&quot;: 6146, &quot;data&quot;: &quot;eJy1V...&quot;}},
+            {&quot;name&quot;: &quot;Scan&quot;, &quot;mesh&quot;: true, &quot;brep&quot;: {…}}],
+ &quot;operation&quot;: &quot;new_body&quot;, &quot;participants&quot;: []}</code></pre>
+<p>Bodies without history: imported files, the bodies of .f3d files and the .f3d importer's fallback. Normally created with <code>import_file</code> or the <a href="../topics/import-and-export.html#base-features-from-shapes">shape API</a>, not written by hand.</p>
+<ul>
+<li>In a project the data is a reference into the project's store (<code>sha256</code> instead of <code>data</code>, see Design files). A linked design's body records the <code>material</code> and <code>appearance</code> (ids in this design) its source design gives it (Materials of inserted components); they do not change the body.</li>
+<li><code>operation</code>: <code>new_body</code> (default; body i is <code>&lt;feature&gt;.b&lt;i&gt;</code>, named after its <code>name</code>, made unique with <code> (2)</code>, …), or <code>join</code>, <code>cut</code>, <code>intersect</code> with <code>participants</code> (all bodies when empty), with the same results as an extrusion's. Mesh bodies can only be new bodies; placed by a moved or turned occurrence they are measured and reported where the design shows them, like other bodies.</li>
+<li><code>replaces</code>: <code>[&quot;F2.b0&quot;, …]</code> (new bodies only): body i takes the id and display name of the i-th listed body, so later features that use that body continue on the new one; listed bodies beyond the new ones are removed. The importers' fallbacks use it.</li>
+<li>Faces are <code>&lt;feature&gt;:import(&lt;j&gt;)</code>, j counting the faces of all bodies in order (body 0's first) in the kernel's face order, so the names stay as long as the data does. Edges and vertices follow: <code>E{F4:import(0)|F4:import(3)}</code>.</li>
+<li><code>cage</code> (optional, per body): the control cage an imported Form body was made from, kept as data (<em>Control cages of imported Form bodies</em>).</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

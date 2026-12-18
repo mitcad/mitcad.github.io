@@ -1,0 +1,3 @@
+# Draft of an extruded side stored as a B-spline surface
+
+The `draft` feature's fields are as before. A side that a file stores as a B-spline surface but that is an extrusion (along one of its parameters each row of poles lies on one line within the face's tolerance, all the lines parallel: an extruded spline's side read from a STEP or `.f3d` file, the common case of imported models) is drafted as the extrusion it is: each ruling turns about its point on the fixed plane, as for a side stored as a surface of linear extrusion, and within the same 45 degree rule when it runs off the pull direction. A free-form face that is no such extrusion (a lofted side between different sections) is still refused.

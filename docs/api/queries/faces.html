@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>faces – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="faces"><code>faces</code></h1>
+<p>Lists the faces of a body with their topological names; on request also their geometry (surface type, area, normal and more), filtered and in pages.</p>
+<p>A query of <a href="../topics/queries.html">Queries</a>. Asked as <code>{&quot;query&quot;: &quot;faces&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>body</code></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td><code>geometry</code></td><td></td><td></td><td></td><td></td><td>filters <code>surface</code></td></tr>
+<tr><td><code>min_area</code></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td><code>max_area</code></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td><code>normal</code></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td><code>normal_tolerance</code></td><td></td><td></td><td></td><td></td><td>and <code>offset</code></td></tr>
+<tr><td><code>limit</code></td><td></td><td></td><td></td><td></td><td>(<a href="../topics/queries.html#faces-and-edges-with-geometry">Faces and edges with geometry</a>)</td></tr>
+</tbody></table></div>
+<p>The fields as the reference lists them; a blank Required means it does not say.</p>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;body&quot;: &quot;F2.b0&quot;,
+  &quot;normal&quot;: [
+    0,
+    0,
+    1
+  ],
+  &quot;normal_tolerance&quot;: 0.001,
+  &quot;query&quot;: &quot;faces&quot;
+}</code></pre>
+<h2 id="result">Result</h2>
+<p>per face: <code>names</code>, <code>surface</code> (<code>plane</code>, <code>cylinder</code>, …), <code>area</code>; with <code>&quot;geometry&quot;: true</code> also its surface's geometry and <code>bbox</code>; with a filter, <code>offset</code> or <code>limit</code> an object: <code>total</code>, <code>offset</code>, <code>faces</code> (each also with <code>index</code>)</p>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/feature-definitions.html#thread">Feature definitions › thread</a></li>
+<li><a href="../topics/feature-definitions.html#fillet">Feature definitions › fillet</a></li>
+<li><a href="../topics/feature-definitions.html#chamfer">Feature definitions › chamfer</a></li>
+<li><a href="../topics/feature-definitions.html#face-features-shell-draft-offset_face-delete_face-replace_face-split_body-split_face">Feature definitions › Face features: shell, draft, offset_face, delete_face, replace_face, split_body, split_face</a></li>
+<li><a href="../topics/feature-definitions.html#shell-faces-with-their-own-thickness">Feature definitions › Face features: shell, draft, offset_face, delete_face, replace_face, split_body, split_face › Shell: faces with their own thickness</a></li>
+<li><a href="../topics/feature-definitions.html#patterns">Feature definitions › Patterns</a></li>
+<li><a href="../topics/feature-definitions.html#fillets-and-chamfers-among-the-features">Feature definitions › Patterns › Fillets and chamfers among the features</a></li>
+<li><a href="../topics/feature-definitions.html#construction_plane-construction_axis-construction_point">Feature definitions › construction_plane, construction_axis, construction_point</a></li>
+<li><a href="../topics/commands.html#appearances">Commands › Appearances</a></li>
+<li><a href="../topics/commands.html#appearances-of-faces">Commands › Appearances of faces</a></li>
+<li><a href="../topics/queries.html#faces-and-edges-with-geometry">Queries › Faces and edges with geometry</a></li>
+<li><a href="../topics/queries.html#analysis-queries">Queries › Analysis queries</a></li>
+<li><a href="../topics/queries.html#physical-properties-extent">Queries › Physical Properties' extent</a></li>
+<li><a href="../topics/import-and-export.html#appearances-and-materials-of-the-file">Import and export › .f3d import with the timeline › Appearances and materials of the file</a></li>
+<li><a href="../topics/import-and-export.html#deviating-results-kept-at-import">Import and export › .f3d import with the timeline › Deviating results kept at import</a></li>
+<li><a href="../topics/import-and-export.html#from-the-dump-ir">Import and export › .f3d import with the timeline › From the dump IR</a></li>
+<li><a href="../topics/import-and-export.html#ipt-import">Import and export › .ipt import</a></li>
+<li><a href="../topics/import-and-export.html#solidcraft-import">Import and export › .solidcraft import</a></li>
+<li><a href="../topics/import-and-export.html#3dm-import">Import and export › .3dm import</a></li>
+<li><a href="../topics/import-and-export.html#faces-coloured-on-their-own-in-3mf-files">Import and export › Faces coloured on their own in 3MF files</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

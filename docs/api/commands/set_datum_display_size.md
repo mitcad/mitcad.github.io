@@ -1,0 +1,26 @@
+# `set_datum_display_size`
+
+How large a construction plane (its square's side) or axis (its line) is drawn; only the drawing changes.
+
+A command of [Commands › Visibility and display › Display size of construction planes and axes](../topics/commands.md#display-size-of-construction-planes-and-axes). Run as `{"cmd": "set_datum_display_size", …}`.
+
+## Fields
+
+| Field | Type | Unit | Default | Required | Description |
+|---|---|---|---|---|---|
+| `uid` | string |  |  | yes | The construction plane or axis |
+| `size` | number or null | mm |  | no | mm; null or left out: the default size |
+
+## Example
+
+```json
+{
+  "cmd": "set_datum_display_size",
+  "size": 80,
+  "uid": "F3"
+}
+```
+
+## Result
+
+undo step `Resize Plane1` / `Resize Axis1` unless nothing changes; nothing recomputed

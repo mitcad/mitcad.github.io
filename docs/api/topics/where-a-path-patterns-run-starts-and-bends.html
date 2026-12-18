@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where a path pattern's run starts and bends – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="where-a-path-patterns-run-starts-and-bends">Where a path pattern's run starts and bends</h1>
+<p>The <code>preview</code> of a Path Pattern (<code>path_pattern</code>) reports <code>path_run</code>: where its copies run along the path. The original keeps its place; each copy is the original moved, and with <code>along_path</code> turned, as the path's point at Start Point moves along the path to the element's place. A run that ends before the path's first bend therefore moves its copies in a straight row, as far beside the path as the original is; the panel marks the run so that this shows (app/COMMANDS.md <em>Pattern on Path's run in the preview</em>).</p>
+<ul>
+<li><strong><code>start</code></strong>: the path's point at Start Point (<code>start_point</code>'s nearest point, else <code>start</code> times the path's length); <code>start_length</code> the same as a length along the path from its start (mm). A path of edges starts at the start of its first listed edge and runs that edge's way; with <code>tangent_chain</code> the edges it brings follow.</li>
+<li><strong><code>direction</code></strong>: the unit tangent there the way the copies go (against the path with <code>flip</code> or a negative distance).</li>
+<li><strong><code>points</code></strong>: the path's point of each element, by number as <code>elements</code> (element 0 at <code>start</code>): element <em>i</em>'s transform takes <code>start</code> there. <strong><code>end</code></strong>: the point of the element farthest the run's way (<code>start</code> with one element); <strong><code>back</code></strong>: a symmetric run's other end, left out when no element goes back.</li>
+<li><strong><code>length</code></strong> and <strong><code>closed</code></strong>: the path's length (mm) and whether it closes on itself (the run then goes round it again).</li>
+<li><strong><code>bend</code></strong>: <code>{&quot;distance&quot;: mm, &quot;point&quot;: [x, y, z]}</code>, where the path, going the run's way from <code>start</code>, has first turned by more than a tenth of a degree (within one round of a closed path, up to the end of an open one); left out when it goes on straight.</li>
+<li>Reported also when the pattern's copies failed, and kept with the result in the result store.</li></ul>
+<p><strong>Copies turned half round.</strong> With <code>along_path</code> along an Intersection Curve, a 3D sketch's curves or a body's edges, a copy turns by the shortest rotation between the path's tangent at Start Point and at its place. Where the two are opposite (within a micro-radian: the copies coming back along the other straight run of a rounded outline) the rotation is the half turn about the axis the path turns about between them (the normal of an outline lying in a plane).</p>
+<pre><code class="language-json">{&quot;path_run&quot;: {&quot;start&quot;: [10, 0, 20], &quot;direction&quot;: [-1, 0, 0], &quot;start_length&quot;: 10,
+  &quot;length&quot;: 142.832, &quot;closed&quot;: true, &quot;points&quot;: [[10, 0, 20], [6, 0, 20], &quot;…&quot;],
+  &quot;end&quot;: [36.832, 0, 20], &quot;bend&quot;: {&quot;distance&quot;: 10.017, &quot;point&quot;: [-0.017, 0, 20]}}}</code></pre>
+<p>The design's 20 mm fillet is half the block's height, a full round built at its exact size (before, 0.1 % smaller), so the outline the copies follow lies 25 mm from the middle and the path is 300 + 50 pi = 457.080 mm long.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

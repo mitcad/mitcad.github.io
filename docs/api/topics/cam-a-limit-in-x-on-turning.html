@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAM: A limit in X on turning – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="cam-a-limit-in-x-on-turning">CAM: A limit in X on turning</h1>
+<p><strong><code>limit_x</code></strong> (in an operation's <code>turning</code>, a diameter in the work's X; left out: no limit, and nothing changes) is taken by <code>turn_rough</code>, <code>turn_finish</code> and <code>turn_face</code>, together with the limits along Z and the plunge modes (<a href="../topics/cam-turning-limits-and-the-spun-target.html">Turning limits and the spun target</a>). It only decides where the tool cuts; the design is not changed.</p>
+<ul>
+<li><strong>Roughing and finishing</strong> do not cut past it into the part: on the outside not below it, in a bore not above it. Where the part goes past it the contour runs <strong>along</strong> it, continuous, so the material there is left as a clean diameter; the diameters on the other side of it are cut as before. The side's profile within the Z limits is clipped to the limit (an arc or a slope crossing it is split where it crosses) before the contour is made from it, so the bridged contour, the plunge contour, the nose compensation and the G71 or G70 profile all keep to it. A roughing without a plunge stays a G71.</li>
+<li><strong>Facing</strong> stops at it, short of the centre: each pass is fed to the limit, then out along the face it has just cut by the nose's width (at least the clearance), clear of the ridge the nose leaves at the limit, before it comes away from the face; no rapid comes inside that. A limit at or inside where facing ends anyway (0, the centre, or the stock's bore) changes nothing.</li>
+<li><strong>A finish into an undercut after roughings</strong> checks what each roughing really leaves (<a href="../topics/cam-turn-roughing-into-undercuts.html">Turn Roughing into undercuts</a>): a roughing with an X limit leaves the material past it, so the check only gets stricter.</li>
+<li><strong>0</strong> on the outside is no limit (nothing is below it); in a bore a limit at or inside the stock's own bore leaves nothing to open.</li></ul>
+<p><strong>Refused, in words:</strong> &quot;The X limit must not be negative.&quot;, &quot;The operation's limits must be numbers.&quot;, &quot;Nothing to rough within the X limit: it leaves no stock to cut there.&quot;, &quot;Nothing to finish within the X limit: it leaves no stock to cut there.&quot; (the side's profile within the limits, clipped to the X limit, nowhere inside the stock) and, for facing, &quot;The X limit is at or outside the stock's diameter: facing has nothing to cut.&quot;</p>
+<p>In the application: <strong>Limit X</strong> under Turn Roughing's and Turn Finishing's <strong>Limits</strong>, and under Turn Facing's own <strong>Limits</strong> (empty: &quot;No limit&quot;; app/COMMANDS.md).</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

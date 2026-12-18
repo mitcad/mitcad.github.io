@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>print_job – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="print_job"><code>print_job</code></h1>
+<p>Tells what a print job would send for bodies and a slicer (their materials, plates and settings), before it is sent.</p>
+<p>A query of <a href="../topics/print-jobs-geometry-only-or-a-print-project.html">Print jobs: geometry only or a print project</a>. Asked as <code>{&quot;query&quot;: &quot;print_job&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>bodies</code></td><td></td><td></td><td></td><td></td><td>(uid or name, in the list's order)</td></tr>
+<tr><td><code>dialect</code></td><td></td><td></td><td></td><td>no</td><td>(the slicer), optional <code>materials</code> (the job's choices so far per body: a material id or <code>null</code>; bodies not listed take the design's material, their own or their component's, else <code>null</code>; unless every…</td></tr>
+</tbody></table></div>
+<p>The fields as the reference lists them; a blank Required means it does not say.</p>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">[
+  {
+    &quot;bodies&quot;: [
+      &quot;Body1&quot;,
+      &quot;Body2&quot;
+    ],
+    &quot;dialect&quot;: &quot;bambu_studio&quot;,
+    &quot;query&quot;: &quot;print_job&quot;
+  },
+  {
+    &quot;bodies&quot;: [
+      &quot;Body1&quot;,
+      &quot;Body2&quot;
+    ],
+    &quot;choose&quot;: {
+      &quot;body&quot;: &quot;Body1&quot;,
+      &quot;material&quot;: &quot;pla&quot;
+    },
+    &quot;dialect&quot;: &quot;bambu_studio&quot;,
+    &quot;query&quot;: &quot;print_job&quot;
+  }
+]</code></pre>
+<h2 id="result">Result</h2>
+<p>answer: <code>delivery</code>, <code>status</code>, <code>bodies</code>, <code>common</code>, <code>printer</code>, <code>process</code>, <code>notes</code>, <code>left_out</code>, <code>capabilities</code>, and <code>refused</code> for a refused choice (below)</p>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li><code>delivery</code>, <code>status</code>, <code>bodies</code>, <code>common</code>, <code>printer</code>, <code>process</code>, <code>notes</code>, <code>left_out</code>, <code>capabilities</code>, and <code>refused</code> for a refused choice (below)</li></ul>
+<h2 id="in-the-reference">In the reference</h2>
+<p>The <strong><code>print_job</code></strong> query answers what a job sends, before Send:</p>
+<pre><code class="language-json">[{&quot;query&quot;: &quot;print_job&quot;, &quot;bodies&quot;: [&quot;Body1&quot;, &quot;Body2&quot;], &quot;dialect&quot;: &quot;bambu_studio&quot;},
+ {&quot;query&quot;: &quot;print_job&quot;, &quot;bodies&quot;: [&quot;Body1&quot;, &quot;Body2&quot;], &quot;dialect&quot;: &quot;bambu_studio&quot;,
+  &quot;choose&quot;: {&quot;body&quot;: &quot;Body1&quot;, &quot;material&quot;: &quot;pla&quot;}}]</code></pre>
+<p>The export then takes the list as <code>&quot;print_materials&quot;: {&quot;Body1&quot;: &quot;pla&quot;, &quot;Body2&quot;: &quot;pla&quot;}</code>.</p>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/print-jobs-geometry-only-or-a-print-project.html">Print jobs: geometry only or a print project</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

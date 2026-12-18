@@ -1,0 +1,60 @@
+# `sketch.add_line`
+
+A line.
+
+A command of [Sketch commands](../topics/sketch-commands.md). Run as `{"cmd": "sketch.add_line", …}`.
+
+## Fields
+
+| Field | Type | Unit | Default | Required | Description |
+|---|---|---|---|---|---|
+| `end` | string or array of number or string | mm |  | yes | Its end: an existing point "p<n>", or [x, y] for a new point; a coordinate is a number (mm) or a text, an expression of parameters ("w", "w/2", "h + 3"), kept as a dimension from the sketch's origin so that the point follows the parameters (model_reference {"section": "Point coordinates as expressions"}) |
+| `sketch` | string |  |  | yes | The sketch (a planar sketch's uid) |
+| `center` | string or array of number or string | mm |  | no | Its middle (midpoint): an existing point "p<n>", or [x, y] for a new point; a coordinate is a number (mm) or a text, an expression of parameters ("w", "w/2", "h + 3"), kept as a dimension from the sketch's origin so that the point follows the parameters (model_reference {"section": "Point coordinates as expressions"}) |
+| `centerline` | boolean |  | `false` | no | A centre line |
+| `construction` | boolean |  | `false` | no | A construction line |
+| `mode` | one of `two_point`, `midpoint` |  |  | no | two_point (the default: start, end) or midpoint (center, end: through center to end and as far on the other side) |
+| `start` | string or array of number or string | mm |  | no | Its start (two_point): an existing point "p<n>", or [x, y] for a new point; a coordinate is a number (mm) or a text, an expression of parameters ("w", "w/2", "h + 3"), kept as a dimension from the sketch's origin so that the point follows the parameters (model_reference {"section": "Point coordinates as expressions"}) |
+
+## Example
+
+```json
+{
+  "cmd": "sketch.add_line",
+  "end": [
+    "w",
+    0
+  ],
+  "sketch": "F1",
+  "start": [
+    0,
+    0
+  ]
+}
+```
+
+```json
+{
+  "cmd": "sketch.add_line",
+  "construction": true,
+  "end": [
+    10,
+    20
+  ],
+  "sketch": "F1",
+  "start": "p3"
+}
+```
+
+## Result
+
+made (the line), inputs (the point at each point input).
+
+Notes: `midpoint` makes a point at `center` (or takes the existing point given) and holds it at the line's middle with a `midpoint` constraint; `made`: the line
+
+## Also described in
+
+- [Feature definitions › sketch](../topics/feature-definitions.md#sketch)
+- [Midpoint lines and normal arcs](../topics/midpoint-lines-and-normal-arcs.md)
+- [References between the entries of a command array](../topics/references-between-the-entries-of-a-command-array.md)
+- [Point coordinates as expressions](../topics/point-coordinates-as-expressions.md)

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>auto_fix – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="auto_fix"><code>auto_fix</code></h1>
+<p>Picks again the references the features' warnings found again, and fits threads' faces.</p>
+<p>A command of <a href="../topics/auto-fix.html">Auto Fix</a>. Run as <code>{&quot;cmd&quot;: &quot;auto_fix&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>features</code></td><td>array of string</td><td></td><td></td><td>no</td><td>The features; every feature when left out or empty</td></tr>
+<tr><td><code>shared</code></td><td>one of <code>parameter</code>, <code>own</code></td><td></td><td></td><td>no</td><td>What a thread's fit does with a named parameter other places use too: change it (parameter) or give the dimension its own value (own); left out, such a fit is left and choices names it</td></tr>
+</tbody></table></div>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;auto_fix&quot;
+}</code></pre>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;auto_fix&quot;,
+  &quot;features&quot;: [
+    &quot;F3&quot;
+  ],
+  &quot;shared&quot;: &quot;own&quot;
+}</code></pre>
+<h2 id="result">Result</h2>
+<p>warnings, fixed, changed, followed, left, fitted, choices, label, message.</p>
+<p><code>warnings</code> (the reference problems and the thread fit warnings of those features before), <code>fixed</code> (those gone after), <code>changed</code> and <code>followed</code> (the features whose definitions changed; <code>followed</code> those not asked for), <code>left</code> (each problem left: <code>feature</code>, <code>name</code>, <code>message</code>, <code>advice</code>), <code>fitted</code> (each face fitted to its thread: <code>thread</code>, <code>name</code>, <code>face</code>, <code>diameter</code>, <code>needed</code>, <code>internal</code>, <code>source</code>, <code>source_name</code>, <code>parameter</code>, <code>named</code>, <code>old</code> and <code>new</code> expression, <code>others</code>, <code>message</code>), <code>choices</code> (the named parameters a fit left for a choice: <code>feature</code>, <code>parameter</code>, <code>others</code>), <code>filament_faces</code> (with every feature: the <a href="../topics/filament-changes-at-print-heights.html#filament-changes-at-planes-and-faces">filament changes at faces</a> an edit renamed, written with the names found), <code>label</code> (the undo step's name, null when nothing changed) and <code>message</code>: <code>Auto Fix: 2 of 3 warnings fixed; Hole1: the body has no edge E{…}, pick it again</code></p>
+<h2 id="in-the-reference">In the reference</h2>
+<p>A feature whose stored reference is no longer found exactly is computed with what the model found instead and keeps a warning naming both: a region <code>found as</code> another region or the sum of several (Profile references after a sketch change), a face, edge or vertex a sketch change renamed (Faces, edges and vertices a sketch change renamed). The definition keeps the old reference, so the warning stays. Auto Fix writes into the definitions what the model found and used, so that the bodies stay as they are and the warnings go:</p>
+<ul>
+<li>The <code>timeline</code> query gives a feature whose warnings Auto Fix can write <code>auto_fix</code>: how many (left out when none); the application offers Auto Fix then. A thread whose fit would change a named parameter other places use also has <code>auto_fix_choices</code> (<code>parameter</code>, <code>others</code>): the application asks which way first.</li></ul>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/feature-definitions.html#fitting-the-face-to-the-thread">Feature definitions › thread › Fitting the face to the thread</a></li>
+<li><a href="../topics/mirror-holds-each-point-once.html">Mirror holds each point once</a></li>
+<li><a href="../topics/auto-fix.html">Auto Fix</a></li>
+<li><a href="../topics/design-review.html">Design review</a></li>
+<li><a href="../topics/filament-changes-at-print-heights.html#filament-changes-at-planes-and-faces">Filament changes at print heights › Filament changes at planes and faces</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

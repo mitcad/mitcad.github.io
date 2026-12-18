@@ -1,0 +1,9 @@
+# Patterns and mirrors of a Patch or a Boundary Surface
+
+A mirror, a rectangular, circular or path pattern, a Pattern at Points or a Table Pattern of `features` that lists a `patch` that sews nothing onto a body (sketch `profiles`, or a `boundary` loop without `stitch`) or a `boundary_surface` copies every body the feature made, as it made it: at each copy, each of those bodies moved (or reflected) there is a surface body of its own, in the order the feature made them (a patch of two regions: two bodies per copy, element after element), its faces named after the copy (`F3:inst1(F2:patch(r{…}))`), its material and appearance taken from the body it copies. `compute` `adjust` and `identical` give the same copies: these features leave no tool to build again at a copy's place.
+
+- A Table Pattern's row that changes values the feature takes warns `… cannot be built again with a row's values: its copies keep its own sizes`, as for other features that cannot rebuild their tool.
+- Pattern at Points without an `anchor` takes the middle of the boxes of the bodies the feature made; a scaled pattern scales about the centre of its first body.
+- A `patch` whose `boundary` has `stitch` changes the body it fills and stays refused, now in words that point to Bodies: `Patch2 sews its patch onto the body it fills, which a copy of the feature cannot repeat: to copy that body with its patch, choose Bodies as the type and select the body`. Other features that make bodies but leave no tool to repeat are refused with `… cannot be patterned or mirrored as a feature: a … has no tool body to repeat; to copy what it made, choose Bodies as the type and select its bodies`; a feature that makes no body keeps its message (`a hole has no tool body`).
+
+Unchanged: `bodies`, `faces` and `components` objects, the copies of solid features and of a surface loft, and the body a stitched patch sews.

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tangent distance from a line that cuts the circle – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="tangent-distance-from-a-line-that-cuts-the-circle">Tangent distance from a line that cuts the circle</h1>
+<p>A <code>tangent_distance</code> from a line that cuts the circle (or an arc's whole circle) takes <code>&quot;side&quot;: &quot;inside&quot;</code>: the depth the circle reaches across the line, its radius minus the centre's distance from the line. An arc over a chord, its ends held on a line, gets its radius from that depth and the span: 10 deep over 50 is a radius of 36.25, and nothing is left free once the ends are held symmetric about a centerline.</p>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;sketch.add_dimension&quot;, &quot;sketch&quot;: &quot;F1&quot;,
+ &quot;dimension&quot;: {&quot;type&quot;: &quot;tangent_distance&quot;, &quot;circle&quot;: &quot;c3&quot;, &quot;line&quot;: &quot;c1&quot;, &quot;side&quot;: &quot;inside&quot;},
+ &quot;value&quot;: 10}</code></pre>
+<ul>
+<li><strong>Which side of the line.</strong> An arc's depth is measured on the side of the line its middle is on; a circle's on the side away from its centre when it is placed, kept in <code>cap</code> (see <a href="../topics/a-full-circle-keeps-its-cap-past-the-radius.html">A full circle keeps its cap past the radius</a>).</li>
+<li><strong>Measured.</strong> The same depth in the sketch query's <code>measured</code>, in the solver and in the Sketch Dimension preview. The value must not be negative; 0 is a line touching the circle.</li>
+<li><strong>The Sketch Dimension tool</strong> writes <code>inside</code> for a newly placed <strong>Tangent Near</strong> from a circle or arc to a line (a sketch line or a body edge it projects, linked) when the line cuts the circle; the preview logs <code>Sketch Dimension preview: tangent_distance inside 3.00</code>. A line clear of the circle keeps the gap, without a side, as before.</li>
+<li><strong>Stored sketches</strong> keep what they have: a <code>tangent_distance</code> without a side measures the centre's distance minus the radius, also across a line that cuts the circle (a negative value, driven).</li>
+<li><strong>Made driving.</strong> <code>sketch.set_driven</code> with <code>driven: false</code>, or <code>sketch.set_dimension</code> with a value, on such a driven dimension whose value is negative makes it <code>inside</code> first: it then drives the depth, starting from the depth it measures. Its reference parameter becomes its parameter as before, now reading the positive depth; when other parameters use it, the result's <code>notes</code> say so (&quot;the dimension now measures how far the circle reaches across the line, a positive value: what uses its value reads that from now on&quot;), with the parameters in the note's detail.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

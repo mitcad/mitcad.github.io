@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Move/Copy frames in other components, offset and angle – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="movecopy-frames-in-other-components-offset-and-angle">Move/Copy frames in other components, offset and angle</h1>
+<p>A frame of <code>frame_to_frame</code> (&quot;Coordinate System to Coordinate System; moved feature curves&quot;) may be picked through an occurrence of another component, and takes an offset and an angle:</p>
+<ul>
+<li><strong>Occurrence paths.</strong> Each reference of a frame may have its path beside it, as Point to Point's points have (<code>from_occurrence</code>, &quot;move, align, scale&quot;): <code>coordinate_system_occurrence</code>, <code>origin_occurrence</code>, <code>z_axis_occurrence</code>, <code>x_axis_occurrence</code>, an absolute occurrence path (<code>&quot;O1/O4&quot;</code>, <code>&quot;&quot;</code> the root), left out for geometry of the feature's own component. A reference with a path is read in the component the path ends in, where that occurrence places it now, and taken into the feature's component's coordinates through its occurrence on the move's picked paths, as a point of Point to Point is; a straight edge still points away from the frame's origin. So a body moved onto a frame on a body of another component follows when that body's size changes or its occurrence moves. Construction geometry, sketches and coordinate systems a reference names must be in the component its path ends in, else the move is refused (<code>CoordinateSystem1 is in Base, not in …</code>). The paths are kept as the move's other picked paths are: Copy and Paste of a component, Make Component and the replacement of a component follow them, and a design they reference (<code>referenced_occurrences</code>). Save as Component fixes a frame with a reference outside the saved component where the frame is at the timeline marker: its <code>coordinate_system</code> becomes a fixed plane with its X (<code>{&quot;origin&quot;, &quot;normal&quot;, &quot;x_axis&quot;}</code>, accepted as a frame for this), its flips folded in, its offset and angle kept. A frame of a point and axes with references inside the saved component too keeps those, and only the ones outside are fixed (&quot;Save as Component: a Move/Copy frame's own references stay parametric&quot;).</li>
+<li><strong><code>offset</code> and <code>angle</code></strong> (values or expressions, mm and radians; left out: 0), as a <code>coordinate_system</code> feature's: after the flips, <code>offset</code> moves the frame's origin along its Z and <code>angle</code> turns its X and Y about Z, right-handed; on a frame picked whole and on one defined from a point and axes alike. Their slots are <code>transform.from_offset</code>, <code>transform.from_angle</code>, <code>transform.to_offset</code> and <code>transform.to_angle</code> (an angle of more than one turn is warned about, as a Rotate's).</li></ul>
+<pre><code class="language-json">{&quot;type&quot;: &quot;move&quot;, &quot;bodies&quot;: [&quot;F4.b0&quot;],
+ &quot;transform&quot;: {&quot;type&quot;: &quot;frame_to_frame&quot;,
+   &quot;from&quot;: {&quot;origin&quot;: {&quot;body&quot;: &quot;F4.b0&quot;, &quot;vertex&quot;: &quot;V{…}&quot;}, &quot;offset&quot;: 5},
+   &quot;to&quot;: {&quot;origin&quot;: {&quot;body&quot;: &quot;F2.b0&quot;, &quot;vertex&quot;: &quot;V{…}&quot;}, &quot;origin_occurrence&quot;: &quot;O1&quot;,
+          &quot;z_axis&quot;: {&quot;body&quot;: &quot;F2.b0&quot;, &quot;face&quot;: &quot;F2:end(…)&quot;}, &quot;z_axis_occurrence&quot;: &quot;O1&quot;,
+          &quot;angle&quot;: &quot;90 deg&quot;}}}</code></pre>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

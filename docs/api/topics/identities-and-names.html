@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Identities and names – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="identities-and-names">Identities and names</h1>
+<div class="table"><table>
+<thead><tr><th>What</th><th>Form</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td>feature</td><td><code>&quot;F7&quot;</code></td><td>assigned when created and saved in the design file; its timeline position is separate</td></tr>
+<tr><td>body</td><td><code>&quot;F7.b0&quot;</code></td><td>the creating feature and a number; its display name (<code>Body1</code>) is separate and can be renamed</td></tr>
+<tr><td>component, occurrence</td><td><code>&quot;C2&quot;</code>, <code>&quot;O3&quot;</code></td><td><code>C0</code> is the root component; names <code>Plate</code> and <code>Plate:2</code> are separate (see <a href="../topics/components-and-occurrences.html">Components and occurrences</a>)</td></tr>
+<tr><td>sketch point, curve</td><td><code>&quot;p4&quot;</code>, <code>&quot;c3&quot;</code></td><td>one id space per sketch; <code>sketch.add_rectangle</code> makes lines <code>c&lt;k&gt;</code>..<code>c&lt;k+3&gt;</code> (line i from corner i to i + 1, corners counter-clockwise from the anchor) and then their corner points, a circle a curve and its centre</td></tr>
+<tr><td>sketch constraint, dimension</td><td><code>&quot;k2&quot;</code></td><td>one id space per sketch</td></tr>
+<tr><td>sketch text</td><td><code>&quot;t5&quot;</code></td><td>numbered with the points and curves</td></tr>
+<tr><td>glyph contour of a text</td><td><code>&quot;t5.g2.c1&quot;</code></td><td>contour 1 of character 2 (spaces and line breaks counted) of text t5; usable wherever a curve id can stand in a name (<code>r{t5.g2.c0}</code>, <code>F3:side(t5.g2.c0)#1</code>, <code>#k</code> numbering the contour's pieces)</td></tr>
+<tr><td>profile region</td><td><code>&quot;r{c1[c4,c2],c2[c1,c3],c3[c2,c4],c4[c3,c1]}&quot;</code></td><td>the sorted segments of its outer boundary; a circle alone is <code>&quot;r{c5}&quot;</code>; an end where several curves meet is <code>c2+c5</code>, a free end <code>-</code></td></tr>
+<tr><td>face</td><td><code>&quot;F3:side(c1[c4,c2])&quot;</code>, <code>&quot;F3:end(r{…})#1&quot;</code></td><td>named by the feature that made it; each feature type lists its face names below; <code>#k</code> numbers the pieces of a split face</td></tr>
+<tr><td>edge</td><td><code>&quot;E{&lt;face&gt;|&lt;face&gt;}&quot;</code></td><td>the two faces that meet there, sorted by text; <code>#k</code> when several edges lie between the same faces</td></tr>
+<tr><td>vertex</td><td><code>&quot;V{&lt;face&gt;|&lt;face&gt;|…}&quot;</code></td><td>the faces that meet there, sorted</td></tr>
+</tbody></table></div>
+<p>A reference without <code>#k</code> means every piece: <code>&quot;E{F2:end(…)|F2:side(c1[c4,c2])}&quot;</code> rounds both halves of an edge a cut divided. A segment <code>c3[c2,c4]</code> is the piece of curve c3 between the curves c2 and c4, in the curve's own direction.</p>
+<h2 id="faces-edges-and-vertices-a-sketch-change-renamed">Faces, edges and vertices a sketch change renamed</h2>
+<p>A side face is named by its segment, so a sketch edit that gives the segment another neighbour renames the face although it is the same face: deleting the arc <code>c72</code> at a corner and adding the circle <code>c103</code> there turns <code>F31:side(c71[c104,c72])</code> into <code>F31:side(c71[c104,c103])</code>. Features find such faces, edges and vertices again, wherever they resolve a name on a body: fillet and chamfer edges, faces and reference faces, the faces of shell, draft, offset, delete, replace and split face, tools and targets on faces, extents to faces, sketch planes and projections, hole placements, threads, loft sections, sweep guide surfaces and paths of edges, patterns of faces, construction geometry, alignments, joints and assembly constraints:</p>
+<ol>
+<li>A name that finds what it names is used as it is.</li>
+<li>A face name that finds no face finds the faces of the same feature and role whose key has the most curves in common with it: a side face's segment must have the same own curve (then the most end curves, those at the same end first), a region key the most shared curves; names in keys (a fillet's edge, a shell's face) compare the same way. A reference takes the best match only when it is the only one (the pieces <code>#k</code> of one face count once); a tie fails with the candidates: <code>F31:side(c71[c104,c72]) is ambiguous after a sketch change: F31:side(c71[c103,c72]), F31:side(c71[c104,c103])</code>.</li>
+<li>An edge name <code>E{A|B}</code> that finds no edge finds A and B each by rule 2 and takes the edges between the faces found: one with <code>#k</code>, all without. Of tied faces only those that meet the other face count; several edges so found fail as a tie does, except where geometry settles the tie: a joint origin reads only a circular edge's centre and axis, so several arcs of one and the same circle (a ring's circle that a shortened face's end now cuts where its long edge cut it before) give it one frame, and the first is taken, without a warning (the joint still means the circle it meant). Arcs of different circles and straight pieces still fail with the candidates. A feature's edge (a fillet's, a chamfer's, a path's) whose name found its edge before is settled by where that edge was: the candidate whose middle is nearest to it is taken, with the warning of a renamed edge (Tied edges and where they were); candidates equally near fail with the candidates.</li>
+<li>A vertex finds each of its faces by rule 2.</li>
+<li>A name with nothing like it fails as before (<code>the body has no face …</code>).</li></ol>
+<p>A modelled thread's pieces are renumbered when the thread gets more or fewer turns (<a href="../topics/feature-definitions.html#a-modelled-threads-end-pieces">A modelled thread's end pieces</a>). For their names:</p>
+<ul>
+<li>An edge name between a piece of a thread (<code>&lt;f&gt;:thread(&lt;face&gt;)#n</code>, <code>&lt;f&gt;:low_thread(&lt;face&gt;)#k</code>, <code>&lt;f&gt;:high_thread(&lt;face&gt;)#k</code>) and another face that finds no edge, also where the piece still exists elsewhere on the thread, finds the edge with the same <code>#k</code> between a piece of the same thread and that face (the other face by rules 1 and 2). Of several pieces at that end, the one nearest the end. A name counted from one end never finds the other end; when nothing tells the end, or the edges found are several, the name is not found (with suggestions, below).</li>
+<li>A face name in a key (a chamfer's or a fillet's face of such an edge, <code>F4:chamfer(E{…|F3:thread(…)#22}#0)</code>) takes another piece of the same thread as like it (rule 2), least alike, and a key's edge <code>#0</code> as like the same edge without a number (one edge where there were two), less alike than the same number.</li>
+<li>A face name of a piece that is gone finds the thread's piece only when the thread has one: a face alone says nothing of its neighbours.</li></ul>
+<p>The feature warns as for a sketch change (<code>edge E{…#22…} found as E{…high_thread(…)#0…} after a change in Thread1</code>), and Auto Fix writes the new name into the definition.</p>
+<p>The feature keeps the name it was given (undo and the comparison of versions see no change) and succeeds with a warning (<code>timeline</code> status <code>warning</code>, the feature's <code>warnings</code>), shown in the timeline and the browser as other warnings: <code>edge E{…c72…} found as E{…c103…} after a change in Sketch10</code> (the sketch of the profiles of the feature that made the face). Its notice says it in plain words, &quot;an edge found again after a change in Sketch10&quot; (one notice for several edges: &quot;2 edges found again …&quot;), the names its places (Notices). Profile regions and face appearances follow the same rule (<a href="../topics/feature-definitions.html#profile-references-after-a-sketch-change">Profile references after a sketch change</a>, <a href="../topics/commands.html#appearances-of-faces">Appearances of faces</a>).</p>
+<h2 id="a-sketchs-face-split-or-joined-by-an-earlier-edit">A sketch's face split or joined by an earlier edit</h2>
+<p>Where an edit splits the face into pieces that no longer lie in one plane (a draft made symmetric about a plane across the face: its two pieces lean away from the plane), the name means several planes; the sketch then lies on the largest planar piece, the piece most of the face is on, and warns <code>face F2:side(…) is split into 2 pieces that do not lie in one plane; the sketch lies on the largest, F2:side(…)#1 (Redefine Sketch Plane puts it on another)</code>. Where a sketch on a piece (<code>…#k</code>) finds its face no longer split (the draft one-sided again), the sketch lies on the whole face and warns <code>face F2:side(…)#0 is no longer split; the sketch lies on the whole face F2:side(…)</code>. Pieces that lie in one plane (a face a cut divided) are one plane: the sketch lies on it as before, with no warning. The stored name stays as it is; Redefine Sketch Plane stores another. 3D sketches on a face take their plane the same way.</p>
+<h2 id="a-face-sketch-keeps-its-place-when-the-face-tilts">A face sketch keeps its place when the face tilts</h2>
+<p>Every planar face's default frame takes its x axis from the model X axis projected onto the face (+Y for a face facing ±X) and its origin from the design origin's foot on the face, so a face facing nearly ±X whose tilt changes side (a Draft's pull direction flipped, its angle's sign changed) would turn the frame half a turn, and a sketch's curves would land elsewhere, even off the face.</p>
+<p>So when an edit places a sketch on a planar face (<code>sketch.create</code>, Redefine Sketch Plane onto another face, a sketch added or pasted with a face plane), the edit's recompute finds the frame by the default rule and the plane stores it in the same undo step: <code>&quot;plane&quot;: {&quot;face&quot;: …, &quot;body&quot;: …, &quot;placed&quot;: {&quot;origin&quot;: [..], &quot;x_axis&quot;: [..], &quot;y_axis&quot;: [..]}}</code>, in the sketch's component's coordinates (for another component's face, after the move into them). At every later evaluation the placed frame is carried onto the face as it is then, the way the face moved:</p>
+<ul>
+<li>tilted (the planes meet in a line, a draft's hinge): turned about that line by the angle between the two normals, so the sketch's curves go where the tilt takes the face, on the same side of it for a tilt of either sign;</li>
+<li>moved along its normal (parallel planes, an extrusion made longer): moved along the normal, the same frame the default rule gives;</li>
+<li>as it was placed: the placed frame itself.</li></ul>
+<p>Nothing moves when the sketch is placed (the placed frame is the frame it has). A face turned over (its normal opposite to the placed one's), which no tilt does, gets the default frame. A move of the face within its own plane is not seen (the plane is the same) and moves the sketch no more than the default rule does.</p>
+<ul>
+<li>Redefine Sketch Plane onto another face stores one.</li>
+<li>Redefine Sketch Plane with the same face (<code>placed</code> given or not) is the same plane: the own frame and the placed frame stay. An edit whose definition leaves <code>placed</code> out on the same face keeps the stored one.</li>
+<li>Reorient Design turns the placed frame with the design, also of a sketch on another component's face: seen in the sketch's coordinates, that face turns with the design too.</li>
+<li>A 3D sketch on a planar face keeps its frame the same way: the edit that places it on the face (<code>sketch3d.create</code> with a face <code>support</code>, an edit of its definition whose <code>support</code> is another face, a 3D sketch added or pasted on a face) stores the frame in the support, <code>&quot;support&quot;: {&quot;face&quot;: …, &quot;body&quot;: …, &quot;placed&quot;: {…}}</code>, in the same undo step, and later evaluations carry it onto the face, so its points and curves stay on the same side of a face whose tilt changes side. The frame stored is the support's, before the 3D sketch's own frame and its placement on the support, which apply on the carried frame as before. A planar face sketch converted to 3D keeps its plane as the support, with its placed frame or without one, and converted back keeps it the same way.</li>
+<li>A client may give <code>placed</code> itself (<code>sketch.create</code>, Redefine Sketch Plane): the frame is then carried from it from the start. A developed plane takes none, and a frame whose axes lie along each other is refused.</li></ul>
+<h2 id="suggestions-for-an-edge-that-is-not-found">Suggestions for an edge that is not found</h2>
+<p>An edge name that finds no edge by these rules still fails. Its error (<code>the body has no edge E{…}</code>, <code>edge E{…} no longer exists after Chamfer1</code>, <code>edge E{…} does not exist because Fillet1 failed</code>) is followed by at most five existing edges of the body that share one of the name's faces as rules 1 and 2 find them, each with the face it has in place of the name's other face, and how many more there are:</p>
+<pre><code class="language-text">edge E{F2:end(r{…})|F2:side(c1[c4,c2])} no longer exists after Chamfer1;
+existing edges of body F2.b0 that share a face with it (suggestions only,
+not applied): E{F2:end(r{…})|F3:chamfer(E{…})} (F3:chamfer(E{…}) instead
+of F2:side(c1[c4,c2])), E{F2:side(c1[c4,c2])|F3:chamfer(E{…})}
+(F3:chamfer(E{…}) instead of F2:end(r{…})), … and 3 more</code></pre>
+<ul>
+<li>They are suggestions only: the feature fails, its stored reference is not changed and no feature takes a suggested edge. Pick one and edit the feature. A name found again by rule 3 (one edge) is used with its warning, and a tie fails with its candidates, as above.</li>
+<li>Best first: edges between the same two faces (another <code>#k</code>), then, for a missing piece of a modelled thread, the edges between another piece of that thread and the name's other face (the thread's pieces renumbered, before the edges that keep the piece number), then edges whose other face was made on the name's other face (a chamfer or fillet of the edge, an offset of the face), then edges whose other face is like it by rule 2, then the rest; each group in text order.</li>
+<li>None when neither face of the name is found (a face found only as a tie counts as not found), when the faces found have no edges, or when the geometry kernel cannot list edges.</li>
+<li>The lookup reads the body's edge list once, reads only the names that hold a found face, and keeps only the best five: a large body's edges never fill the message.</li>
+<li>The <code>tangent_chains</code> query's error for an edge the body lacks lists them the same way.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

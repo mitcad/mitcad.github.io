@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Offset Face lowering a face between walls – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="offset-face-lowering-a-face-between-walls">Offset Face lowering a face between walls</h1>
+<p>Offset Face (and Press Pull with Continue set to Offset, the same <code>offset_face</code>) of planar faces in one plane moved into the material, landing on no other face's level, whose every neighbour across an edge is a wall along their normal (a plane the normal lies in, a cylinder or an extruded surface whose axis or direction is the normal) and none of those walls lies wholly within the distance: the faces leave each wall on its own surface, shorter, and change nothing else, so the result is the body with the region the faces sweep removed. That region (closed by the walls continued along their surfaces) is removed first, where it lies wholly inside the body, measured to a relative 1e-9 of its volume, and faces behind it do not divide it (<code>move_planar_faces</code> with its whole region); the geometry kernel's offset of the whole body is not run, which rebuilt every face of the body, also those far from the moved ones. The shelled cylinder's rim lowered 2 mm above hundreds of patterned faces on its side ran into the 300 s time limit in the preview; now only the ring under the rim is built. Elsewhere, and where that region is not whole, the order is as before (the offset of the body, then the region swept across the other faces, then the regions the faces enclose) with the offset's reason. The moved faces keep their names, the walls theirs, every other face stays as it was. Tangent Chain, the geometry checks, cancelling and the time limit are unchanged; Replace Face and Move Face are unchanged.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

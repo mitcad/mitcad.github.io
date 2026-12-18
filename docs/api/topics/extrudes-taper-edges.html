@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Extrude's Taper Edges – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="extrudes-taper-edges">Extrude's Taper Edges</h1>
+<p>GitHub mitcad/. An <code>extrude</code> may lean only the walls of picked profile edges, each set of them by the side's <code>taper</code> or by an angle of its own, every other wall straight:</p>
+<pre><code class="language-json">&quot;taper_edges&quot;: {
+  &quot;side1&quot;: [{&quot;curves&quot;: [&quot;c1&quot;]}, {&quot;curves&quot;: [&quot;c3&quot;], &quot;taper&quot;: &quot;-2 deg&quot;}],
+  &quot;side2&quot;: [{&quot;edges&quot;: [&quot;E{F2:end(r{…})|F2:side(c1[c4,c2])}&quot;], &quot;taper&quot;: &quot;5 deg&quot;}]
+}</code></pre>
+<ul>
+<li><code>side1</code>: side one's sets; a <code>symmetric</code> extent, and <code>through_all</code> with <code>both_sides</code>, lean side two's walls by the same sets (mirrored). <code>side2</code>: side two's own sets, only with <code>two_sides</code>. A side without its key leans all its walls by its <code>taper</code>, as before; no <code>taper_edges</code> is the extrusion as before.</li>
+<li>A set holds <code>curves</code> (names of curves of the profiles' sketch, <code>c3</code>: each wall swept from a piece of the curve; a thin extrusion's walls on both sides of it) or <code>edges</code> (edges of the <code>profile_face</code>'s body, found again after upstream changes as other edge picks are, which must bound the face), and an optional <code>taper</code> (an expression, radians as the side's). Without one the set leans by the side's <code>taper</code> (0 when the side has none). The angle is signed as <code>taper</code>: positive moves the wall away from the material as it runs away from the start.</li>
+<li>Refused by the check: an extrusion that is a surface, a wrap, a profile of <code>curves</code> or <code>profile_curves</code>; <code>curves</code> with a <code>profile_face</code> or <code>edges</code> with sketch <code>profiles</code>; a side whose sets hold no edge; a curve in two sets; <code>side2</code> without <code>two_sides</code>. Its angle in Where Used is &quot;edge taper&quot; (&quot;edge taper of side 2&quot;).</li>
+<li>On evaluation a picked curve that bounds none of the profiles, an edge that is gone (with the edges it may have meant) or does not bound the face fails the feature in words; the stored picks stay as they are.</li>
+<li>A leaned wall of an ellipse or a spline, a draft that fails and leaned walls that cross the walls beside them are refused in words.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

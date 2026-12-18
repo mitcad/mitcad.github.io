@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>add_annotation – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="add_annotation"><code>add_annotation</code></h1>
+<p>Adds an annotation: a dimension of one or two picks or a leader note (a note, datum label, feature control frame, hole callout, material or process note) on one, ISO 129 style in mm.</p>
+<p>A command of <a href="../topics/annotations.html">Annotations</a>. Run as <code>{&quot;cmd&quot;: &quot;add_annotation&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>a</code></td><td>object</td><td></td><td></td><td>yes</td><td>The first pick: a body (&quot;F2.b0&quot;) with an optional face, edge or vertex by its name, or a datum (&quot;F5&quot;, &quot;xy&quot;), with the occurrence that places it (&quot;O1/O4&quot;; left out in the root)</td></tr>
+<tr><td><code>at</code></td><td>array of number</td><td></td><td></td><td>no</td><td>A note's, datum's or frame's point as picked, in the pick's own coordinates</td></tr>
+<tr><td><code>b</code></td><td>object</td><td></td><td></td><td>no</td><td>The second pick: a body (&quot;F2.b0&quot;) with an optional face, edge or vertex by its name, or a datum (&quot;F5&quot;, &quot;xy&quot;), with the occurrence that places it (&quot;O1/O4&quot;; left out in the root)</td></tr>
+<tr><td><code>color</code></td><td>string</td><td></td><td></td><td>no</td><td>#rrggbb, or auto (the automatic colour)</td></tr>
+<tr><td><code>format</code></td><td>object</td><td></td><td></td><td>no</td><td>A dimension's format</td></tr>
+<tr><td><code>frame</code></td><td>object</td><td></td><td></td><td>no</td><td>A feature control frame's geometric tolerance (ISO 1101)</td></tr>
+<tr><td><code>group</code></td><td>string</td><td></td><td></td><td>no</td><td>A group's name (Manufacturing)</td></tr>
+<tr><td><code>kind</code></td><td>one of <code>distance</code>, <code>angle</code>, <code>offset</code>, <code>axis_distance</code>, <code>center_distance</code>, <code>radius</code>, <code>diameter</code>, <code>note</code>, <code>datum</code>, <code>frame</code>, <code>hole_callout</code>, <code>material</code>, <code>process_note</code></td><td></td><td></td><td>no</td><td>What it is; left out: what the picks give first, note when a text is given</td></tr>
+<tr><td><code>letter</code></td><td>string</td><td></td><td></td><td>no</td><td>A datum label's letter; default the next free one</td></tr>
+<tr><td><code>line_offset</code></td><td>number</td><td>mm</td><td></td><td>no</td><td>A length's dimension line from its ends, mm, signed; an angle's arc radius; left out: placed automatically</td></tr>
+<tr><td><code>name</code></td><td>string</td><td></td><td></td><td>no</td><td>Its name; default the next free &lt;Kind&gt;&lt;n&gt;</td></tr>
+<tr><td><code>on</code></td><td>string</td><td></td><td></td><td>no</td><td>A frame: the dimension (its name) it stands under instead of a leader</td></tr>
+<tr><td><code>plane</code></td><td>object</td><td></td><td></td><td>no</td><td>The plane it lies in: {&quot;normal&quot;: [x, y, z]} (with &quot;x&quot;, the direction a note's or a diameter's text runs along), directions in the first pick's own coordinates; or {&quot;pick&quot;: &lt;pick&gt;}, a planar face or datum plane it lies parallel to. Left out: chosen from the picks</td></tr>
+<tr><td><code>preview</code></td><td>boolean</td><td></td><td><code>false</code></td><td>no</td><td>Only what it would add, nothing stored</td></tr>
+<tr><td><code>text</code></td><td>string</td><td></td><td></td><td>no</td><td>A note's text, lines split at \n</td></tr>
+<tr><td><code>text_offset</code></td><td>array of number</td><td>mm</td><td></td><td>no</td><td>[along, across], mm in its plane: the text from its default place (a note's from its arrow's point)</td></tr>
+<tr><td><code>tolerance</code></td><td>object</td><td>mm</td><td></td><td>no</td><td>A dimension's tolerance, mm for lengths and degrees for angles: {&quot;type&quot;: &quot;symmetric&quot;, &quot;value&quot;}, {&quot;type&quot;: &quot;deviations&quot; or &quot;limits&quot;, &quot;upper&quot;, &quot;lower&quot;}, or {&quot;type&quot;: &quot;fit&quot;, &quot;code&quot; (ISO 286, H7, g6), &quot;deviations&quot;}</td></tr>
+<tr><td><code>view</code></td><td>object</td><td></td><td></td><td>no</td><td>The view it is added in, which suggests its plane and side: direction (the way the view looks), up, pixel (taken, not used)</td></tr>
+<tr><td><code>visible</code></td><td>boolean</td><td></td><td><code>true</code></td><td>no</td><td>Shown</td></tr>
+</tbody></table></div>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;a&quot;: {
+    &quot;datum&quot;: &quot;xy&quot;
+  },
+  &quot;at&quot;: [
+    0,
+    0,
+    0
+  ],
+  &quot;cmd&quot;: &quot;add_annotation&quot;,
+  &quot;kind&quot;: &quot;note&quot;,
+  &quot;text&quot;: &quot;Bead blast&quot;
+}</code></pre>
+<pre><code class="language-json">{
+  &quot;a&quot;: {
+    &quot;body&quot;: &quot;F2.b0&quot;,
+    &quot;face&quot;: &quot;F2:top&quot;
+  },
+  &quot;b&quot;: {
+    &quot;body&quot;: &quot;F2.b0&quot;,
+    &quot;face&quot;: &quot;F2:bottom&quot;
+  },
+  &quot;cmd&quot;: &quot;add_annotation&quot;,
+  &quot;format&quot;: {
+    &quot;decimals&quot;: 1
+  },
+  &quot;kind&quot;: &quot;offset&quot;,
+  &quot;tolerance&quot;: {
+    &quot;type&quot;: &quot;symmetric&quot;,
+    &quot;value&quot;: 0.1
+  }
+}</code></pre>
+<h2 id="result">Result</h2>
+<p>name, kind; with preview the annotation it would add, nothing stored.</p>
+<p><code>name</code>, <code>kind</code>; undo step <code>Add Distance1</code>; with <code>preview</code>, the annotation it would add (below), nothing stored</p>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li><code>add_annotation</code> with <code>&quot;preview&quot;: true</code> checks and places the annotation as it would be added (the same checks, the same refusals, the same view's suggestion) and returns it as the <code>annotations</code> query will list it once added — its <code>name</code> (the next free one), <code>kind</code>, <code>label</code>, <code>drawing</code> laid out after the annotations there, its texts' height with it among them — with <code>&quot;preview&quot;: true</code>, without storing anything: the document and the undo stack stay as they were (one that would be broken at once is refused with why).</li></ul>
+<h2 id="in-the-reference">In the reference</h2>
+<p>Dimensions and leader notes kept in the design, grown from the <a href="../topics/measurement-objects.html">measurement objects</a>: every measurement object is an annotation and the measurement commands are short forms of these. ISO 129 style and millimetres. An annotation is a dimension (<code>kind</code> one of the measurement kinds) or a leader note (<code>kind</code> <code>note</code>); it has the measurement's <code>name</code>, <code>color</code>, <code>visible</code> and picks, and:</p>
+<ul>
+<li>The other places are left to the defaults, in text heights, which follow the design's text height (none in the view's pixels frozen when an annotation is added).</li>
+<li><strong>A preview</strong>. <code>add_annotation</code> with <code>&quot;preview&quot;: true</code> checks and places the annotation as it would be added (the same checks, the same refusals, the same view's suggestion) and returns it as the <code>annotations</code> query will list it once added — its <code>name</code> (the next free one), <code>kind</code>, <code>label</code>, <code>drawing</code> laid out after the annotations there, its texts' height with it among them — with <code>&quot;preview&quot;: true</code>, without storing anything: the document and the undo stack stay as they were (one that would be broken at once is refused with why). The Make tab's Annotate panels draw it, dimmed, before Add, so the preview and the annotation added come from the same code (<code>a_preview_is_what_add_annotation_adds_and_changes_nothing</code>).</li></ul>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/annotations.html">Annotations</a></li>
+<li><a href="../topics/annotations.html#datums-and-feature-control-frames">Annotations › Datums and feature control frames</a></li>
+<li><a href="../topics/annotations-look-text-height-auto-colour-and-placement.html">Annotations' look: text height, Auto colour and placement</a></li>
+<li><a href="../topics/hole-callouts-and-the-reference-look.html">Hole callouts and the reference look</a></li>
+<li><a href="../topics/material-and-process-notes.html">Material and process notes</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

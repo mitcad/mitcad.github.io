@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>build_panel_joint – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="build_panel_joint"><code>build_panel_joint</code></h1>
+<p>Joins a BUILD panel's edge that lies on another BUILD part's face: the other part loses a dado, a rabbet or a groove (kept in its cuts), and the panel's width or height grows by the depth so that the part in the joint is part of its size (a tongue: the panel also loses the shoulders beside it); the panel's other edges stay where they are. One undo step.</p>
+<p>A command of <a href="../topics/panel-joints.html">Panel joints</a>. Run as <code>{&quot;cmd&quot;: &quot;build_panel_joint&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>depth</code></td><td>number or string</td><td>mm or rad</td><td></td><td>yes</td><td>How far the joint goes into the other part, greater than 0: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (&quot;40 mm&quot;, &quot;w / 2&quot;, &quot;90 deg&quot;)</td></tr>
+<tr><td><code>into</code></td><td>string</td><td></td><td></td><td>yes</td><td>The part it goes into (uid or name)</td></tr>
+<tr><td><code>kind</code></td><td>one of <code>dado</code>, <code>rabbet</code>, <code>tongue_and_groove</code></td><td></td><td></td><td>yes</td><td>dado: the whole edge in a housing; rabbet: the same at the other part's edge, open there; tongue_and_groove: a tongue along the edge in a groove</td></tr>
+<tr><td><code>panel</code></td><td>string</td><td></td><td></td><td>yes</td><td>The panel whose edge goes into the joint (uid or name)</td></tr>
+<tr><td><code>clearance</code></td><td>number or string</td><td>mm or rad</td><td></td><td>no</td><td>The gap on each side of what goes into the cut (default 0.1 mm): a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (&quot;40 mm&quot;, &quot;w / 2&quot;, &quot;90 deg&quot;)</td></tr>
+<tr><td><code>offset_thickness</code></td><td>number or string</td><td>mm or rad</td><td></td><td>no</td><td>tongue_and_groove: the tongue's middle from the panel's middle, across it (default 0): a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (&quot;40 mm&quot;, &quot;w / 2&quot;, &quot;90 deg&quot;)</td></tr>
+<tr><td><code>thickness</code></td><td>number or string</td><td>mm or rad</td><td></td><td>no</td><td>tongue_and_groove: the tongue's thickness, less than the panel's: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (&quot;40 mm&quot;, &quot;w / 2&quot;, &quot;90 deg&quot;)</td></tr>
+</tbody></table></div>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;build_panel_joint&quot;,
+  &quot;depth&quot;: 6,
+  &quot;into&quot;: &quot;C3&quot;,
+  &quot;kind&quot;: &quot;dado&quot;,
+  &quot;panel&quot;: &quot;C4&quot;
+}</code></pre>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;build_panel_joint&quot;,
+  &quot;depth&quot;: 8,
+  &quot;into&quot;: &quot;C3&quot;,
+  &quot;kind&quot;: &quot;tongue_and_groove&quot;,
+  &quot;panel&quot;: &quot;C5&quot;,
+  &quot;thickness&quot;: 6
+}</code></pre>
+<h2 id="result">Result</h2>
+<p>kind, panel, into, parameter, size (the new value), depth, cut (kind, size, depth), shoulders, features. Refusals in words (an edge that does not meet the other part, a fixed size, a joint through the other part, a tongue as thick as the panel). model_reference {&quot;section&quot;: &quot;Panel joints&quot;}.</p>
+<p><code>kind</code>, <code>panel</code>, <code>into</code>, <code>parameter</code> (the panel's size that grew: its width or height parameter), <code>size</code> (its new value), <code>depth</code>, <code>cut</code> (<code>{kind, size, depth}</code>: the other part's cut, <code>size</code> along the edge, across the panel and into the part), <code>shoulders</code> (a tongue's cuts in the panel, likewise), <code>features</code> (the two derived parts changed); undo step <code>Wood Joint Dado</code> (<code>Rabbet</code>, <code>Tongue and Groove</code>)</p>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li>Refusals in words (an edge that does not meet the other part, a fixed size, a joint through the other part, a tongue as thick as the panel). model_reference {&quot;section&quot;: &quot;Panel joints&quot;}.</li></ul>
+<h2 id="in-the-reference">In the reference</h2>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;build_panel_joint&quot;, &quot;panel&quot;: &quot;C4&quot;, &quot;into&quot;: &quot;C3&quot;, &quot;kind&quot;: &quot;dado&quot;, &quot;depth&quot;: 6}
+{&quot;cmd&quot;: &quot;build_panel_joint&quot;, &quot;panel&quot;: &quot;C5&quot;, &quot;into&quot;: &quot;C3&quot;, &quot;kind&quot;: &quot;tongue_and_groove&quot;, &quot;depth&quot;: 8,
+ &quot;thickness&quot;: 6, &quot;clearance&quot;: 0.2}</code></pre>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/panel-joints-volumes-on-the-geometry-kernel.html">Panel joints' volumes on the geometry kernel</a></li>
+<li><a href="../topics/panel-joints.html">Panel joints</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

@@ -1,0 +1,32 @@
+# `delete_drawing_sheet`
+
+Deletes a sheet with its views; a drawing keeps one sheet at least.
+
+A command of [Drawings in the design](../topics/drawings-in-the-design.md). Run as `{"cmd": "delete_drawing_sheet", …}`.
+
+## Fields
+
+| Field | Type | Unit | Default | Required | Description |
+|---|---|---|---|---|---|
+| `drawing` | string |  |  | yes | The drawing: its id (D1) or name |
+| `sheet` | integer |  |  | yes | The sheet, from 0 |
+
+## Example
+
+```json
+{
+  "cmd": "delete_drawing_sheet",
+  "drawing": "D1",
+  "sheet": 1
+}
+```
+
+## Result
+
+drawing.
+
+undo step `Delete Sheet2 of Drawing1`
+
+## Refusals and errors
+
+- `drawing`, `sheet`; refused for the last one

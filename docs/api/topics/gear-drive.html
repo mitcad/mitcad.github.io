@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gear Drive – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="gear-drive">Gear Drive</h1>
+<p>A gear drive is a planetary set, a gear train, a rack and pinion or a bevel pair made as one placed assembly in one undo step from one definition, of the model's own content: a component of its own (the frame the shafts sit in, placed in the active component by <code>transform</code>), and in it each moving member a component of its own whose body a <a href="../topics/gears.html"><code>gear</code></a> feature makes (the carrier's a <code>cylinder</code>), each on a joint of the drive's component, and motion links between the joints that keep the teeth in mesh. Driving one joint (<code>drive_joint</code>, Animate Joint, a motion study) turns the whole drive. The application's Build › Gear Drive makes and edits them (app/COMMANDS.md).</p>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;add_gear_drive&quot;, &quot;drive&quot;: {&quot;type&quot;: &quot;planetary&quot;, &quot;module&quot;: 1, &quot;face_width&quot;: 8,
+ &quot;sun_teeth&quot;: 18, &quot;planet_teeth&quot;: 30, &quot;planets&quot;: 3, &quot;fixed&quot;: &quot;ring&quot;, &quot;planet_bore&quot;: 6}}
+{&quot;cmd&quot;: &quot;add_gear_drive&quot;, &quot;drive&quot;: {&quot;type&quot;: &quot;gear_train&quot;, &quot;module&quot;: 2, &quot;face_width&quot;: 10,
+ &quot;teeth&quot;: [20, 40, 15, 45], &quot;compound&quot;: true, &quot;bore&quot;: 8}, &quot;name&quot;: &quot;Reducer&quot;}
+{&quot;cmd&quot;: &quot;add_gear_drive&quot;, &quot;drive&quot;: {&quot;type&quot;: &quot;rack_pinion&quot;, &quot;module&quot;: 2, &quot;face_width&quot;: 10,
+ &quot;pinion_teeth&quot;: 20, &quot;rack_teeth&quot;: 30}}
+{&quot;cmd&quot;: &quot;add_gear_drive&quot;, &quot;drive&quot;: {&quot;type&quot;: &quot;bevel_pair&quot;, &quot;module&quot;: 2, &quot;face_width&quot;: 8, &quot;teeth&quot;: [20, 30]}}</code></pre>
+<p>The definition (<code>drive</code>): lengths in mm, angles in radians, tooth counts whole numbers.</p>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td><code>type</code></td><td><code>planetary</code>, <code>gear_train</code>, <code>rack_pinion</code>, <code>bevel_pair</code>, <code>worm_drive</code> (below: its fields, <code>housing</code>, <code>housing_wall</code> and <code>housing_clearance</code> for every type)</td></tr>
+<tr><td><code>module</code>, <code>face_width</code></td><td>the gears' normal module and face width (needed)</td></tr>
+<tr><td><code>pressure_angle</code></td><td>20 degrees without it (10 to 35)</td></tr>
+<tr><td><code>helix_angle</code></td><td>helical teeth (up to 45 degrees; not a bevel pair's), the hands set so that every mesh works: a planetary set's sun right-handed, its planets and ring left-handed; a train's gears alternating, a compound stage's driving gear right-handed and its driven gear left-handed; a rack and its pinion right-handed. Spur teeth without it</td></tr>
+<tr><td><code>backlash</code></td><td>as a gear's, on every gear</td></tr>
+<tr><td><code>contact_set</code></td><td>true: a contact set of the drive's members (<a href="../topics/motion-studies-and-contact-sets.html">Motion studies and contact sets</a>), so that a motion stops where teeth would pass through each other</td></tr>
+<tr><td><code>sun_teeth</code>, <code>planet_teeth</code>, <code>planets</code></td><td>a planetary set's (needed); the ring's teeth are <code>sun_teeth + 2 planet_teeth</code></td></tr>
+<tr><td><code>fixed</code></td><td>the member a planetary set holds still: <code>ring</code> (default), <code>sun</code> or <code>carrier</code></td></tr>
+<tr><td><code>sun_bore</code>, <code>planet_bore</code></td><td>plain bores; a planet bore also puts pins of its diameter on the carrier, through the planets</td></tr>
+<tr><td><code>rim</code></td><td>the ring's rim outside its roots, 3 modules without it</td></tr>
+<tr><td><code>carrier_thickness</code></td><td>twice the module, at least 3 mm, without it</td></tr>
+<tr><td><code>teeth</code></td><td>a gear train's gears in order (2 to 24), a bevel pair's two</td></tr>
+<tr><td><code>compound</code></td><td>a gear train's teeth in pairs, one stage each: the driven gear of a stage and the driving gear of the next on one shaft</td></tr>
+<tr><td><code>stage_gap</code></td><td>between a compound train's stages along the shafts, the module without it</td></tr>
+<tr><td><code>bore</code></td><td>a plain bore through a train's gears, or the pinion</td></tr>
+<tr><td><code>pinion_teeth</code>, <code>rack_teeth</code>, <code>rack_height</code></td><td>a rack and pinion's: the rack's teeth the pinion's without them, its height from its back to its tips 4 modules</td></tr>
+<tr><td><code>shaft_angle</code></td><td>a bevel pair's, 90 degrees without it</td></tr>
+</tbody></table></div>
+<p>A field another type takes is refused (<code>the drive's type takes no sun_teeth</code>).</p>
+<p><strong>What it makes.</strong> In the drive's component, in its coordinates:</p>
+<ul>
+<li><strong>Planetary:</strong> the sun on its xy plane about the z axis; the planets evenly round it meshing with it (planet k at k turns / n from the x axis), their phases those of their meshes; the carrier, a disc below the gears (a quarter module, at least 0.5 mm, below; reaching a quarter of a planet's root diameter past their axes); the ring meshing with the first planet, its teeth then in mesh with every planet. Each member turns on a revolute joint about its axis: the sun, the carrier and the ring on the drive's own geometry, each planet on the carrier; the fixed member's joint is rigid. The links follow the carrier: ring fixed, the sun at <code>1 + zr/zs</code> times the carrier (<code>ratio</code>) and each planet at <code>-(zr/zp)</code> on the carrier (<code>gear</code>, <code>internal</code>, <code>reverse</code>: the ring turns back against the carrier); sun fixed, the ring at <code>1 + zs/zr</code> times the carrier and each planet at <code>zs/zp</code> (<code>gear</code>, <code>reverse</code>); carrier fixed, each planet at <code>-(zs/zp)</code> times the sun and the ring at <code>zp/zr</code> times the first planet (<code>gear</code>, <code>internal</code>).</li>
+<li><strong>Gear train:</strong> the gears along the x axis, each meshing with the one before, each on a revolute joint of its own shaft; a compound train's stage s stands <code>s (face_width + stage_gap)</code> along z, its driving gear on the shaft of the stage before's driven gear, held to it by a rigid joint. A <code>gear</code> link per mesh.</li>
+<li><strong>Bevel pair:</strong> one <code>gear</code> feature with <code>pair</code> (its back on the xy plane, its apex along z), its two gears each moved into a component of its own (<code>components_from_bodies</code>); each turns on a revolute joint whose axis points towards the apex, the second at <code>-(z1/z2)</code> times the first (<code>gear</code>).</li></ul>
+<p>The joints' origins are fixed planes on the members' axes as built (<code>{&quot;origin&quot;, &quot;normal&quot;, &quot;x_axis&quot;}</code>), the same on both sides, so every joint and link is at 0 where the drive is made, the teeth in mesh. Members are named <code>Sun</code>, <code>Planet 1</code>, …, <code>Carrier</code>, <code>Ring</code>, <code>Gear 1</code>, …, <code>Pinion</code>, <code>Rack</code>, <code>Bevel Gear 1</code>, <code>Bevel Gear 2</code> (with <code> (2)</code> when the name is taken), their joints <code>Sun Joint</code>, <code>Shaft 1 Joint</code>, …, their links <code>Planet 1 Mesh</code>, <code>Stage 1 Mesh</code>, <code>Rack Mesh</code>, ….</p>
+<p><strong>Refused in words</strong> (the command, and <code>error</code> of <code>gear_drive_values</code>): a planetary set whose planets cannot be spaced evenly (<code>the planets cannot be spaced evenly: the sun's and the ring's teeth together must divide by the number of planets</code>), whose planets touch each other (the distance of neighbouring planets' axes not more than a planet's tip diameter), a bore reaching its gear's tooth roots, tooth counts that are not whole numbers of at least 5 (a rack's 1), a compound train of an odd number of gears, a bevel pair's face width of half its cone distance or more. A gear, joint or link that fails refuses the drive with its failure; nothing of the drive stays then, and the undo and redo steps are as they were.</p>
+<p><strong>Kept with the drive.</strong> The drive's first gear (the sun, the first gear of a train, the pinion, the bevel pair) keeps the definition, the features made and the contact set's name as its <code>drive</code>. <code>gear_drive</code> gives them back for a component of the drive or of one of its members; <code>edit_gear_drive</code> changes the drive in place from the new definition, one undo step, keeping the ids of what it still makes (<a href="../topics/gear-drive-housing-lists-edit-in-place-and-the-worm-drive.html">Gear Drive: housing, lists, edit in place and the worm drive</a>). A copy of a drive keeps the original's record and is refused by <code>edit_gear_drive</code>.</p>
+<div class="table"><table>
+<thead><tr><th>Command</th><th>Fields</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>add_gear_drive</code></td><td><code>drive</code> (above), <code>name</code> (the drive's component; after its type without it, <code>Planetary Drive</code>, <code>Gear Train</code>, <code>Rack and Pinion</code>, <code>Bevel Pair</code>, <code>Worm Drive</code>, <code>Crown Drive</code>), <code>transform</code> (its placement in the active component, as <code>create_component</code>'s)</td><td><code>component</code>, <code>occurrence</code>, <code>name</code>, <code>feature</code> (the first gear), <code>members</code> (<code>name</code>, <code>component</code>, <code>occurrence</code>, <code>feature</code>), <code>joints</code> and <code>links</code> (<code>name</code>, <code>uid</code>), <code>input</code> (the joint to drive: the sun's with the ring fixed or the carrier fixed, the ring's with the sun fixed, the first shaft's, the pinion's, the first bevel gear's, the worm's, a crown drive's pinion's), <code>contact_set</code>, <code>made</code>, <code>values</code> (as <code>gear_drive_values</code>); one undo step <code>Add Gear Drive</code></td></tr>
+<tr><td><code>edit_gear_drive</code></td><td><code>component</code> (the drive's component or one of its members, uid or name), <code>drive</code></td><td>as <code>add_gear_drive</code>; one undo step <code>Edit Gear Drive</code></td></tr>
+</tbody></table></div>
+<div class="table"><table>
+<thead><tr><th>Query</th><th>Fields</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>gear_drive_values</code></td><td><code>drive</code></td><td><code>type</code>; a planetary set's <code>ring_teeth</code>, <code>centre_distance</code>, <code>ratios</code> (<code>ring_fixed</code>: sun turns per carrier turn <code>1 + zr/zs</code>; <code>sun_fixed</code>: ring turns per carrier turn <code>1 + zs/zr</code>; <code>carrier_fixed</code>: sun turns per ring turn <code>-zr/zs</code>, negative as they turn opposite ways), <code>fixed</code>, <code>input</code>, <code>output</code>, <code>ratio</code> (the fixed member's), <code>pitch_diameters</code> (<code>sun</code>, <code>planet</code>, <code>ring</code>), <code>outside_diameter</code> (the ring's); a gear train's <code>ratio</code> (input turns per output turn, negative when the output turns the other way), <code>centre_distances</code>, <code>shafts</code>, <code>pitch_diameters</code>; a rack and pinion's <code>pitch_diameter</code>, <code>travel_per_turn</code>, <code>rack_teeth</code>, <code>rack_length</code>; a bevel pair's <code>ratio</code>, <code>pitch_angles</code>, <code>shaft_angle</code>, <code>cone_distance</code>, <code>pitch_diameters</code>; or <code>error</code> with the refusal in words</td></tr>
+<tr><td><code>gear_drive</code></td><td><code>component</code> (the drive's or a member's, uid or name)</td><td><code>component</code>, <code>name</code>, <code>occurrence</code> (the drive's), <code>feature</code> (the first gear), <code>drive</code> (the definition), <code>made</code>, <code>contact_set</code>, <code>values</code>; refused for a component in no drive</td></tr>
+</tbody></table></div>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

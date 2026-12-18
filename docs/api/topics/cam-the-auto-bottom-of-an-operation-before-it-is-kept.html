@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAM: the Auto Bottom of an operation before it is kept – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="cam-the-auto-bottom-of-an-operation-before-it-is-kept">CAM: the Auto Bottom of an operation before it is kept</h1>
+<p>The <code>cam_auto_bottom</code> query gives the depth a milling Contour or Drill cuts to with its Bottom left empty, as Generate, the toolpath preview and the post resolve it (see &quot;Automatic bottom for milling Contour and Drill&quot; in the CAM section), for an operation that is not added or changed yet: the operation panels show the same depth in the empty Bottom field, read with <code>cam_operation_auto</code> (below). Nothing is changed.</p>
+<div class="table"><table>
+<thead><tr><th>Query</th><th>Fields</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>cam_auto_bottom</code></td><td><code>setup</code> (id or name), <code>operation</code> (its fields as <code>cam_operation_add</code> takes them, <code>kind</code> needed; with <code>edited</code>, the changes as <code>cam_operation_edit</code> takes them), <code>edited</code> (the id of the saved operation the fields change; a new operation when left out)</td><td><code>{resolved_bottom, bottom_source}</code> (work Z in mm; <code>explicit</code>, <code>picked_floor</code>, <code>blind_hole</code>, <code>stock_cutout</code> or <code>legacy_stock_bottom</code>, the last with the saved operation's <code>warnings</code>); <code>{error}</code> when the picks do not establish a depth (the same words as Generate's); <code>{}</code> for other operations and on a lathe. Refused: an unknown setup or operation, a new operation without <code>kind</code></td></tr>
+</tbody></table></div>
+<p>A new milling Contour or Drill resolves from its picks; a saved one without <code>auto_bottom_from_selection</code> keeps the stock bottom until the fields set it to <code>true</code>.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

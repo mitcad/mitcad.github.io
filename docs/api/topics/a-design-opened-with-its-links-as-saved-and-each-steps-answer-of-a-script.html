@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A design opened with its links as saved, and each step's answer of a script – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="a-design-opened-with-its-links-as-saved-and-each-steps-answer-of-a-script">A design opened with its links as saved, and each step's answer of a script</h1>
+<p><code>mitcad-cli info</code> and <code>mitcad-cli run --open</code> open a design as the application does: the linked components read their files again (<code>update_links</code> with the design's folder as <code>base</code>), so a component whose file changed takes it, with a warning &quot;… is updated from …&quot;, before <code>run</code>'s script and its <code>--query</code>. That stays the default. With <code>--keep-links</code> the opening leaves the links as the design saved them; the rest of the opening (recompute, BUILD connectors, the result store) is the same. The design then answers what is pending:</p>
+<ul>
+<li>the <code>links</code> query says <code>&quot;changed&quot;: true</code> for a linked file that changed since the design was saved;</li>
+<li><code>link_update_preview</code> lists the components it would update in <code>updated</code>, with the items it would leave broken in <code>broken</code>;</li>
+<li><code>update_link</code> with <code>&quot;hold_if_breaking&quot;: true</code> holds an update that would leave items broken (<code>&quot;held&quot;: true</code>, the design unchanged);</li>
+<li><code>--save</code> writes the design as saved plus what the script changed.</li></ul>
+<p><code>mitcad-cli run --answers &lt;answers.json&gt;</code> writes each script step's answer to the file, in the order of the steps, as a JSON array: a command's result (as <code>run_command</code> gives it), a preview step's report, <code>null</code> for a comment or an expectation. A script that fails at a step writes no file. <code>run</code>'s report (text or <code>--json</code>) is the same with or without it.</p>
+<pre><code class="language-sh">mitcad-cli run empty.json --open asm.mitcad --keep-links --query preview.json answer.json
+# answer.json: {&quot;updated&quot;: [&quot;C1&quot;], &quot;broken&quot;: [], &quot;messages&quot;: [...], &quot;layers_left_out&quot;: []}
+mitcad-cli run hold.json --open asm.mitcad --keep-links --answers answers.json
+# hold.json: [{&quot;cmd&quot;: &quot;update_link&quot;, &quot;component&quot;: &quot;Part&quot;, &quot;hold_if_breaking&quot;: true}]
+# answers.json: [{&quot;updated&quot;: [&quot;C1&quot;], &quot;held&quot;: true, &quot;broken&quot;: [{&quot;kind&quot;: &quot;joint&quot;, ...}], ...}]</code></pre>
+<p>MCP and the application are unchanged: the application's opening follows the links, and MCP does not run these file reads.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>helix_curve – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="helix_curve"><code>helix_curve</code></h1>
+<p><strong>Helix Curve.</strong> <code>helix_curve</code> makes a helical 3D curve about an axis:</p>
+<p>A feature definition of type <code>helix_curve</code> is the <code>def</code> of <a href="../commands/add_feature.html">add_feature</a> and <a href="../commands/edit_feature.html">edit_feature</a>, and what the <code>feature</code> query gives; its section: <a href="../topics/curve-tools-helix-curve-intersection-curve-of-faces-and-bodies-surface-helix.html">Curve tools: Helix Curve, Intersection Curve of faces and bodies, Surface Helix</a>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>axis</code></td><td></td><td></td><td></td><td></td><td>an origin or construction axis, a straight or circular edge, a sketch line (a circle's or an arc's axis), a cylindrical or conical face (its axis) or a fixed axis.</td></tr>
+<tr><td><code>radius</code></td><td></td><td></td><td></td><td>no</td><td>(optional): the distance from the axis where it starts.</td></tr>
+<tr><td><code>pitch</code>, <code>revolutions</code></td><td></td><td></td><td></td><td></td><td>the rise per turn and the turns (need not be whole); both greater than zero.</td></tr>
+<tr><td><code>left_handed</code>, <code>flip</code></td><td></td><td></td><td></td><td>no</td><td>(optional): turning left-handed about the way it rises; rising against the axis direction.</td></tr>
+<tr><td><code>start_angle</code></td><td></td><td></td><td></td><td>no</td><td>(optional, an angle): where it starts round the axis, right-handed about the way it rises, from the model X axis seen along the axis (Y where the axis lies along X).</td></tr>
+<tr><td><code>growth</code></td><td></td><td></td><td></td><td>no</td><td>(optional, a length): how far it moves out per turn (negative: in), a conical helix; it replaces a cone's own growth.</td></tr>
+</tbody></table></div>
+<p>Lengths are in mm and angles in radians; every length, angle, count and factor is a value (a number or an expression). A blank Required means the reference does not say; <code>type</code> is always required.</p>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;add_feature&quot;,
+  &quot;def&quot;: {
+    &quot;axis&quot;: {
+      &quot;body&quot;: &quot;F1.b0&quot;,
+      &quot;face&quot;: &quot;F1:side0&quot;
+    },
+    &quot;pitch&quot;: 5,
+    &quot;revolutions&quot;: 4,
+    &quot;type&quot;: &quot;helix_curve&quot;
+  }
+}</code></pre>
+<h2 id="in-the-reference">In the reference</h2>
+<p><strong>Helix Curve.</strong> <code>helix_curve</code> makes a helical 3D curve about an axis:</p>
+<pre><code class="language-json">{&quot;type&quot;: &quot;helix_curve&quot;, &quot;axis&quot;: {&quot;body&quot;: &quot;F1.b0&quot;, &quot;face&quot;: &quot;F1:side0&quot;},
+ &quot;pitch&quot;: 5, &quot;revolutions&quot;: 4}</code></pre>
+<ul>
+<li><code>axis</code>: an origin or construction axis, a straight or circular edge, a sketch line (a circle's or an arc's axis), a cylindrical or conical face (its axis) or a fixed axis. On a cylindrical or conical face the curve starts where the face starts along the way it rises (its boundary's lowest point that way); about another axis it starts at the axis' origin (a construction axis's origin, an edge's start).</li>
+<li><code>radius</code> (optional): the distance from the axis where it starts. Left out, the picked face's: a cylinder's radius, so that the curve lies on the face; a cone's radius where the curve starts, and the curve then widens or narrows with the cone (its growth per turn the pitch times the tangent of the cone's half angle), lying on it too. Without a face it is needed.</li>
+<li><code>pitch</code>, <code>revolutions</code>: the rise per turn and the turns (need not be whole); both greater than zero. A height goes in as their ratio, as Helix's does (&quot;Helix&quot;).</li>
+<li><code>left_handed</code>, <code>flip</code> (optional): turning left-handed about the way it rises; rising against the axis direction.</li>
+<li><code>start_angle</code> (optional, an angle): where it starts round the axis, right-handed about the way it rises, from the model X axis seen along the axis (Y where the axis lies along X).</li>
+<li><code>growth</code> (optional, a length): how far it moves out per turn (negative: in), a conical helix; it replaces a cone's own growth. A curve that would reach the axis before its last turn is refused (<code>the helix curve narrows to its axis before its last turn</code>).</li></ul>
+<p>Everything the curve of an <a href="../topics/intersection-curve.html">Intersection Curve</a> does, the helix curve does: it is a path as <code>{&quot;feature&quot;: &quot;F5&quot;}</code> (Sweep, Pipe, Loft's rails and centre line, Pattern on Path, construction along a path), Project and Intersect take it, the <code>feature_curves</code> query lists it and the view draws it in the Construction folder with a light bulb, and the preview's report carries its <code>curve</code>. A rib or a web refuses it, as it lies in no one plane. Refusals: a face neither cylindrical nor conical without a <code>radius</code>, an axis without a face and without a <code>radius</code>.</p>
+<p><strong>Intersection Curve of faces and bodies.</strong> <code>first</code> and <code>second</code> of an <code>intersection_curve</code> may each be faces, surface bodies or solid bodies instead of sketch curves, <code>{&quot;geometry&quot;: [...]}</code>, a list of <code>{&quot;body&quot;, &quot;face&quot;}</code> and <code>{&quot;body&quot;}</code> references:</p>
+<pre><code class="language-json">{&quot;type&quot;: &quot;intersection_curve&quot;, &quot;first&quot;: {&quot;geometry&quot;: [{&quot;body&quot;: &quot;F5.b0&quot;}]},
+ &quot;second&quot;: {&quot;geometry&quot;: [{&quot;body&quot;: &quot;F6.b0&quot;, &quot;face&quot;: &quot;F6:side0&quot;}]}}</code></pre>
+<p>A whole body picked takes all its faces. Both sides are sketch curves or both faces and bodies (<code>one input is sketch curves and the other faces or bodies</code>); faces and bodies that do not meet are refused (<code>the faces or bodies do not meet</code>), as is a result that branches or comes in stretches apart. Rib and Web grow from such a curve when it lies in one plane, without a sketch normal to orient the plane by.</p>
+<p><strong>Surface Helix.</strong> A <code>helix</code> with <code>surface</code> set makes surface bodies, as a surface revolution does (<a href="../topics/surface-modelling.html">surface sweeps</a>): the profiles' walls without their caps, and <code>curves</code> (sketch curves of one sketch, open chains or closed loops, <code>{&quot;sketch&quot;, &quot;curves&quot;, &quot;chain&quot;}</code>) moved by the helix's screw motion, each a new surface body:</p>
+<pre><code class="language-json">{&quot;type&quot;: &quot;helix&quot;, &quot;curves&quot;: {&quot;sketch&quot;: &quot;F4&quot;, &quot;curves&quot;: [&quot;c1&quot;]}, &quot;surface&quot;: true,
+ &quot;axis&quot;: &quot;z&quot;, &quot;pitch&quot;: 5, &quot;revolutions&quot;: 4, &quot;operation&quot;: &quot;new_body&quot;}</code></pre>
+<p>A line from the axis gives a helicoid. Its faces are <code>F5:side(c1)</code> (a pipe shell of each chain along a helix with the axis as its fixed binormal, within 1e-6 mm). A surface helix is always a new body, built by MitCad's construction (<code>&quot;construction&quot;: &quot;freecad&quot;</code> or <code>&quot;freecad_0_21&quot;</code> or a <code>piece_shift</code> is refused: <code>a surface helix is built by MitCad's construction</code>). A solid helix takes no <code>curves</code>.</p>
+<p>A surface helix takes what a solid one takes besides: a height as a ratio (<code>&quot;revolutions&quot;: &quot;20 mm / 5 mm&quot;</code> or <code>&quot;pitch&quot;: &quot;20 mm / 4&quot;</code>), a <code>growth</code> (a conical helicoid: the curves move out by the growth per turn along the direction from the axis towards their middle) and flat ends (<code>start</code>, <code>end</code>, as above: the curves turn without rising over the flat parts, so a line's helicoid ends in planar pieces).</p>
+<pre><code class="language-json">{&quot;type&quot;: &quot;helix&quot;, &quot;curves&quot;: {&quot;sketch&quot;: &quot;F4&quot;, &quot;curves&quot;: [&quot;c1&quot;]}, &quot;surface&quot;: true,
+ &quot;axis&quot;: &quot;z&quot;, &quot;pitch&quot;: 5, &quot;revolutions&quot;: 4, &quot;growth&quot;: &quot;1 mm&quot;,
+ &quot;start&quot;: {&quot;transition_angle&quot;: &quot;90 deg&quot;, &quot;flat_angle&quot;: &quot;90 deg&quot;},
+ &quot;operation&quot;: &quot;new_body&quot;}</code></pre>
+<p>A narrowing that would take the curves to the axis fails, as a solid helix's does; a curve that starts on the axis has no room to narrow.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

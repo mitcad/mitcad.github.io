@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A drawing's View Label Height – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="a-drawings-view-label-height">A drawing's View Label Height</h1>
+<p><code>edit_drawing</code> takes <code>label_height</code>: the letters' height of every view's label (a section's <code>SECTION A-A</code>, a detail's <code>DETAIL B (2:1)</code>, any other view's) and of the letters its section lines and detail circles write, paper mm, 1.8 to 20; <code>null</code> takes the default, 5 mm. It is stored in the drawing's defaults as <code>label_height</code>, left out while unset, so drawings made before draw as they did. A value out of range is refused: <code>a view label's letters are 1.8 to 20 mm high</code>. The change is one undo step (<code>Edit Drawing1</code>), and the <code>drawing</code> query gives <code>label_height</code> (<code>null</code> while unset).</p>
+<ul>
+<li>A label's baseline stands <code>4 + label_height</code> mm under its view's box (9 mm at 5 mm, as before): the tops of its letters stay 4 mm under the view at any height. A label dragged (<code>label_move</code>, <code>label_offset</code>) keeps its offset, measured from there.</li>
+<li>A section line's two letters are as high as the label. Each stands behind its arrow by the drawing's <code>letter_gap</code> plus half of what its height differs from 5 mm, its baseline under that point by 0.35 times its height (1.75 mm at 5 mm, as before); a letter dragged (<code>letter_move</code>) keeps its offset from there. A detail circle's letter is as high too.</li>
+<li>The <code>drawing</code> query's <code>label_box</code> and <code>letter_boxes</code>, which a drag moves, are as high as the letters; prints and every export (PDF, SVG, DXF, DWG) draw the sheet's groups, so they show the same heights.</li>
+<li>The drawing's <code>text_height</code> (dimensions, notes, tables) and the title block's texts are not affected.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

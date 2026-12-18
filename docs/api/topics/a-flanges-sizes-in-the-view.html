@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A flange's sizes in the view – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="a-flanges-sizes-in-the-view">A flange's sizes in the view</h1>
+<p>The <code>preview</code> (and <code>edit_feature</code>'s) of a <code>sheet_flange</code> on one edge (on several edges its <code>angle</code> and <code>length</code>, below) lists <code>flange_sizes</code>: where the Flange panel draws each of its sizes as a dimension in the view, named by the panel's input. Points and directions are <code>[x, y, z]</code> (mm, unit vectors; the flange's component's coordinates), each size drawn by the value the panel shows, so that the dimensions follow the panel without a new query.</p>
+<ul>
+<li><code>angle</code>: <code>{origin, axis, reference}</code>, a ring on the bend's axis at the middle of the bend; the definition's <code>angle</code> turns <code>reference</code> (the panel's flat continuation across the edge, or the Angle From plane's) right-handed about <code>axis</code> (the edge's canonical direction) onto the wall's direction.</li>
+<li><code>length</code>: <code>{origin, direction}</code> along the wall's side at the bend's start end: from where <code>length.mode</code> measures (the tangent line, the inner or outer virtual sharp, the plane touching the bend's outer surface; along the inner surface for <code>tangent</code> and <code>inner</code>, the outer one for <code>outer</code> and <code>outer_tangent</code>) to the wall's end. Only for one bend with its wall (no hem, profile or cross-section).</li>
+<li><code>start</code>, <code>end</code> (with <code>offsets</code>): along the edge, from its start and its end towards the flange.</li>
+<li><code>relief_width</code>, <code>relief_depth</code>: the bend relief beside the flange's start (else its end), the definition's own or the rules': its width across it on the bend's start line, away from the bend's end; its depth along its middle from the bend's start line on the face (the stationary tangent, where <code>position</code> puts it) into the panel to the relief's tip. A Round relief's half circle lies inside the depth: its center is half the width short of the tip.</li>
+<li>A Tear relief (<code>slit</code>) has no <code>relief_width</code> or <code>relief_depth</code>. A Contour Flange on one edge (one line or several) lists <code>start</code>, <code>end</code>, <code>relief_width</code> and <code>relief_depth</code> of its first bend, no <code>angle</code> or <code>length</code> (the section sketch's dimensions).</li>
+<li>A flange on several edges (and one on one edge that keeps a corner gap short of a wall beside its end, built the same way) lists <code>angle</code> and <code>length</code> only, at the first edge of its Edge list (<code>boundary</code>), as one Angle and one Length apply to every edge: placed as for a flange on that edge alone, its bend from where the wall's root starts to where it ends there. A Contour Flange on several edges lists none.</li>
+<li>Not listed for a hem or a flange on a Lofted Flange's sheet. Listed also when the flange failed after its bend was placed, and kept in the result store with the result.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

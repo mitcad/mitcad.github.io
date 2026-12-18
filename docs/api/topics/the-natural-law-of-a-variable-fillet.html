@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The natural law of a variable fillet – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="the-natural-law-of-a-variable-fillet">The natural law of a variable fillet</h1>
+<p>A <code>variable</code> fillet size takes a <code>law</code>: <code>level</code> (the default, left out when written) or <code>natural</code>.</p>
+<pre><code class="language-json">{&quot;type&quot;: &quot;variable&quot;, &quot;start&quot;: 5, &quot;end&quot;: 10, &quot;start_vertex&quot;: &quot;V{…}&quot;,
+ &quot;mid&quot;: [{&quot;position&quot;: 0.25, &quot;radius&quot;: 6}], &quot;law&quot;: &quot;natural&quot;}</code></pre>
+<ul>
+<li><code>level</code>: MitCad's smooth law through the start, mid and end radii, level at both ends of the chain (as before; designs saved before keep their shape).</li>
+<li><code>natural</code>: the natural cubic spline of the radii by arc length along the chain: C2, with no bend at the first and the last radius, straight from the start to the end radius where there are no mid radii. The geometry kernel gets it as one law of the whole chain.</li>
+<li>Around a closed chain the law is the periodic one whichever is chosen.</li></ul>
+<p>The <code>.f3d</code> import gives every variable set <code>&quot;law&quot;: &quot;natural&quot;</code>: the variable roundings stored in the files run through their radii that way (a test design, a block's edge rounded 5 mm, 6 mm a quarter along and 10 mm: the stored rounding's edges lie within 2 µm of the natural spline, while the level law's rounding was up to 0.195 mm off, its volume 47239.9 mm³ against the stored 47287.7, so the fillet fell back to the stored bodies; its sibling without the mid radius, 5 mm to 10 mm, is straight in the file, where the level law of two radii along one edge removed 757.7 mm³ against the stored 749.4). Sets with mid radii are matched against the history within the plain 0.1 % now, no longer as MitCad's own convention. Where a set is one edge without a tangent chain, the import also gives its <code>start_vertex</code>: the vertex at the start point of the file's edge, where the file's start radius is; the set's inputs then count as read. The Fillet panel has no input for the law; editing a fillet keeps the law it was loaded with.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

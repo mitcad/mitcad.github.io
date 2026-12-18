@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Selectable of a whole occurrence – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="selectable-of-a-whole-occurrence">Selectable of a whole occurrence</h1>
+<p>Undo step <code>Make Part:1 Unselectable</code> / <code>Make Part:1 Selectable</code> (the occurrence's name) unless nothing changes; nothing recomputed; an empty path or one that is not placed is refused.</p>
+<ul>
+<li>The application's view picks nothing that occurrence places: its component's bodies and sketches and those of the occurrences inside it, whatever their own entries say. The other occurrences of the component keep theirs.</li>
+<li>Turned selectable again, the occurrence's own entry and every entry inside it go in the same undo step: a body's or a sketch's entry in that occurrence and any entry of an occurrence inside it, so that the view picks all it places again. Nothing changes, and no undo step is made, while none of them is there. Turned off, only its own entry is added; those inside it stay.</li>
+<li>Kept as the other entries are: <code>&quot;display&quot;: {&quot;unselectable&quot;: [{&quot;occurrence&quot;: &quot;O1&quot;}]}</code> in the design file, the <code>document</code> query's <code>display.unselectable</code> while the path is placed. The sketch tools' body geometry (<code>plane_geometry</code>) leaves the occurrence's bodies out (<code>body_unselectable</code>).</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

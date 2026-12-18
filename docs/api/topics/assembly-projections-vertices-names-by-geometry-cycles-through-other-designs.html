@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assembly projections: vertices, names by geometry, cycles through other designs – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="assembly-projections-vertices-names-by-geometry-cycles-through-other-designs">Assembly projections: vertices, names by geometry, cycles through other designs</h1>
+<p>The follow-up of &quot;Assembly projections and Freeze Projection&quot; above; the commands and queries are the same.</p>
+<ul>
+<li><strong>Vertices:</strong> <code>sketch.project</code> with <code>assembly_link</code> takes a vertex of the assembly's bodies as it takes an edge or a face: its record's <code>source</code> is the vertex by the assembly's name, its entity a fixed reference point, and <code>update_assembly_projections</code> moves the point to where the vertex is now. Sections (Intersect) and chains stay refused: <code>only edges, faces and vertices of the assembly's bodies can be linked to the assembly …</code>.</li>
+<li><strong>The assembly's names are found by geometry:</strong> the body shown around the design is a moved copy of the assembly's, read again with names of its own. The picked face, edge or vertex is recorded by the name of the assembly's item with the same kind of surface or curve, the same area or length, and the same curves (a face's boundary, an edge's curve, a vertex's point) moved into the design within 0.000001 mm; a vertex by the faces that meet there, each found so, its point checked. The item the kernel lists in the same place is taken only among several alike; geometry the assembly has nowhere is refused (<code>the picked geometry has no lasting name in the assembly …</code>).</li>
+<li><strong>Circular references through other designs</strong> are refused at Link to Assembly (<code>linking this geometry would make a circular reference: it is made from this design through another design of the assembly …</code>) and not given by <code>assembly_projection_sources</code> (<code>problem</code>: <code>the projected geometry is made from this design through another design of the assembly: a circular reference cannot be updated</code>): a placement of the design inside a design the assembly links with its components (that design's file read for which of its components the body is), a design linked as one set of bodies that links the design, and a design whose own assembly projections have, in the same sense, a source made from the design (A projects from B, whose geometry follows a projection of A). An assembly's own bodies are not taken as made from the designs it links, so a design projecting the assembly's own geometry is no cycle. The designs met are read from their files without their B-rep data, each once per check.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

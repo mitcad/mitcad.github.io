@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>changes_since_saved – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="changes_since_saved"><code>changes_since_saved</code></h1>
+<p>Lists the changes made since the document was last saved, as the labels of their undo steps, or tells that they are not known.</p>
+<p>A query of <a href="../topics/queries.html">Queries</a>. Asked as <code>{&quot;query&quot;: &quot;changes_since_saved&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<p>No fields.</p>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;query&quot;: &quot;changes_since_saved&quot;
+}</code></pre>
+<h2 id="result">Result</h2>
+<p><code>known</code> (the state last marked saved is on the undo or redo stack, or is this one), <code>steps</code>: oldest first, the labels of the undo steps made since (<code>Change d3</code>), or <code>Undo &lt;label&gt;</code> for those undone since, leaving out those that changed only the display state; empty when nothing else changed or not known (never saved, a step dropped by a new command after undo)</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

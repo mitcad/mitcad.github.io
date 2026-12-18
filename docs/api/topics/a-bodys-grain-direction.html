@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A body's grain direction – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="a-bodys-grain-direction">A body's grain direction</h1>
+<p>: the way a body's wood grain runs is a body property, a <strong>direction</strong> in the body's own coordinates (the component's coordinates its shape is modelled in), kept as a unit vector (as a print orientation's direction: no negative zeros). Without one, textures laid along the grain run along each face's longest side, or along a Build panel's own Grain (Wood grain in the view and edge banding).</p>
+<div class="table"><table>
+<thead><tr><th>Command</th><th>Fields</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>set_body_grain</code></td><td><code>uid</code> (body), <code>along</code> ([x, y, z], any length, in the body's own coordinates); without <code>along</code> it is cleared</td><td><code>grain</code>: the body's own direction after it (null when cleared); undo step <code>Set Grain Direction of Body1</code> / <code>Clear Grain Direction of Body1</code> unless nothing changes; it recomputes nothing</td></tr>
+</tbody></table></div>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;set_body_grain&quot;, &quot;uid&quot;: &quot;F2.b0&quot;, &quot;along&quot;: [0, 300, 0]}
+→ {&quot;grain&quot;: [0.0, 1.0, 0.0]}
+{&quot;cmd&quot;: &quot;set_body_grain&quot;, &quot;uid&quot;: &quot;F2.b0&quot;}
+→ {&quot;grain&quot;: null}</code></pre>
+<ul>
+<li><strong>Refused</strong>: a body that is not there at the marker (<code>body F9.b0 does not exist at the timeline marker</code>) and a direction without a length (<code>the grain direction must have a length</code>); nothing changes.</li>
+<li><strong>A copy, not a link</strong>: the direction is a number kept with the body. The application turns a picked edge or axis into it when the tool's OK is pressed; a later change or delete of that edge or axis does not move it.</li>
+<li>The <code>bodies</code> query gives it as <code>grain</code> as before, with <code>&quot;grain_own&quot;: true</code> when it is the body's own; a Build panel's body has <code>&quot;build_panel&quot;: true</code> (its Grain is set in its own panel, which also drives the cut list and Nest Parts: those keep the panel's Grain). The views, the renders and the exports lay textures along the grain by it with no change of their own (the seventh rule of the faces within 60° of it take it, the faces across it keep their own rule as end grain); the USDZ export reads <code>body_grain</code> itself.</li>
+<li><strong>The design file</strong> keeps it with the body as <code>&quot;grain&quot;: [x, y, z]</code> (left out without one); a file with a direction without a length is not read. A design with it does not open in versions before it. The comparison of versions lists it with the body. A body with one is not made a repeated component's copy, as a body with a print orientation is not.</li>
+<li>Not carried: a linked design's bodies do not bring their source bodies' grain directions.</li></ul>
+<p>The application: the Appearance tool's <strong>Grain</strong> and <strong>Grain Direction</strong> rows (app/COMMANDS.md, <em>Appearance tool: grain direction</em>) send it in the tool's one undo step; the Browser's tooltip of a body with one says <em>Grain along a chosen direction</em>. MCP: <code>set_body_grain</code>.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Combine that leaves the solid geometry unchanged – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="a-combine-that-leaves-the-solid-geometry-unchanged">A Combine that leaves the solid geometry unchanged</h1>
+<p>A <code>combine</code> that succeeds but leaves the solid geometry as it was says so with a remark (information; see <a href="../topics/notices.html">Notices</a>): in a preview's <code>remarks</code> and its <code>info</code> notices, and in the result of the <code>add_feature</code> or <code>edit_feature</code> that adds or edits it (<code>remarks</code>, and an <code>info</code> notice with the combine's uid as its <code>target</code>). It is no warning: the feature's <code>status</code> stays <code>ok</code>, its <code>level</code> null, and neither <code>recompute</code> nor the timeline repeats it. The result and <code>keep_tools</code> work as before.</p>
+<div class="table"><table>
+<thead><tr><th>Operation</th><th>When</th><th>Remark</th></tr></thead>
+<tbody>
+<tr><td><code>join</code></td><td>every body holds solids and the union holds as many as they do together (no two fused; the union fuses bodies within the document's join tolerance too), and, where the kernel measures, its volume is theirs together within the tolerance below</td><td>&quot;The bodies do not touch, so the join changes no geometry: they stay separate bodies.&quot; (each a body of its own); with <code>one_body</code> (an import's join): &quot;…: the separate solids are now in one body.&quot;</td></tr>
+<tr><td><code>cut</code></td><td>the kernel's cut left the target untouched (no piece changed its volume: tools beside the target, or touching its face only)</td><td>&quot;The tools remove no material, so the target body is unchanged.&quot; With <code>keep_tools</code> false: &quot;…; the tool bodies are removed as Keep Tools is off.&quot;</td></tr>
+<tr><td><code>intersect</code></td><td>the common volume has the target's box and solid count and its volume within the tolerance (a target lying wholly inside the tools)</td><td>&quot;The target body lies wholly inside the tools, so it is unchanged.&quot; With <code>keep_tools</code> false, the same ending as a cut's</td></tr>
+</tbody></table></div>
+<ul>
+<li>An overlapping join, a join that fuses some of its bodies and not others, and a cut or an intersection that changes the target say nothing. An intersection the tools miss fails as before (&quot;the target and the tool bodies do not intersect&quot;).</li>
+<li>An equal volume alone is no proof of an unchanged join (a tool inside the target unites to the target's volume, but to one solid): the solids' count decides, and a kernel that cannot count solids says nothing.</li>
+<li>The tolerance: a volume difference under 1e-6 mm (or the document's join tolerance where larger, <code>join_tolerance</code>) times the surface area counts as none.</li>
+<li>A cut's and an intersection's remark has the target's box as its place (<code>{&quot;kind&quot;: &quot;box&quot;}</code>), painted while the pointer is over the message.</li>
+<li>The application shows the remarks of an <code>add_feature</code> or <code>edit_feature</code> result in the message area as information when the command applies (from a command panel again when it closes, in place of &quot;Done.&quot;), and logs <code>Feature remark: …</code>. This holds for every feature's remarks (a Fillet's short tangent chain, a Cell Grid's summary).</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

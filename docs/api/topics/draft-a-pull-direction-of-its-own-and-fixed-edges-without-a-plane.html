@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Draft: a pull direction of its own, and fixed edges without a plane – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="draft-a-pull-direction-of-its-own-and-fixed-edges-without-a-plane">Draft: a pull direction of its own, and fixed edges without a plane</h1>
+<p>GitHub mitcad/: the drafted face's other edge was an arc, and no plane on the body was square to the direction the reporter wanted to pull in.</p>
+<pre><code class="language-json">{&quot;type&quot;: &quot;draft&quot;, &quot;body&quot;: &quot;F2.b0&quot;, &quot;faces&quot;: [&quot;F2:side(c1[c4,c2])&quot;],
+ &quot;plane&quot;: {&quot;body&quot;: &quot;F2.b0&quot;, &quot;face&quot;: &quot;F2:start(…)&quot;}, &quot;angle&quot;: 0.0873,
+ &quot;pull&quot;: {&quot;body&quot;: &quot;F2.b0&quot;, &quot;edge&quot;: &quot;E{F2:side(c4[c3,c1])|F2:side(c1[c4,c2])}&quot;}}
+{&quot;type&quot;: &quot;draft&quot;, &quot;body&quot;: &quot;F2.b0&quot;, &quot;faces&quot;: [&quot;F3:end(…)&quot;], &quot;angle&quot;: 0.0873,
+ &quot;fixed_edges&quot;: [&quot;E{F3:end(…)|F4:side(…)}&quot;], &quot;pull&quot;: &quot;z&quot;}</code></pre>
+<p><code>pull</code> (optional) is the pull direction apart from the fixed plane: a plane or a planar face gives its normal (a face's into its material, as a face picked as the plane does), an origin or construction axis, a straight edge, a sketch line or a fixed axis its direction, a cylinder's, cone's or torus' face or a circular edge its axis. The faces still turn about the plane (or their fixed edges); <code>flip</code> reverses the pull direction either way. Without <code>pull</code> the pull direction is the plane's normal as before, so stored drafts read, write and rebuild unchanged.</p>
+<p><code>plane</code> may be left out only with <code>fixed_edges</code> and <code>pull</code>: the pull direction then gives the direction, and the kernel gets the plane through the origin square to it. The refusals, before anything is built: <code>a draft needs the fixed plane its faces turn about</code> (neither plane nor fixed edges), <code>a draft about fixed edges needs a fixed plane or a pull direction</code>, <code>the pull direction: … is not …</code> (a body, a point), and from the kernel <code>a draft on both sides of the fixed plane needs a pull direction that crosses the plane, not one that lies in it</code> (Symmetric or Two Sides with the pull direction in the plane). The fixed edges' own refusals stay (&quot;… must be straight&quot;, &quot;… runs along the pull direction&quot;, one edge per face, one side only).</p>
+<p>A pattern's or mirror's copies of such a draft pull along the image of its pull direction, measured where the original is.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

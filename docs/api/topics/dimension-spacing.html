@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dimension spacing – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="dimension-spacing">Dimension spacing</h1>
+<p>A dimension placed on a drawing's view, or dragged, snaps to the spacing of the dimension placed before it in the drawing and to multiples of it, so that dimensions stacked beside a view lie evenly apart; no grid and no setting. The <code>drawing_snap</code> query works it out; the commands still place exactly where they are told, so the application asks it with the command its click or drag would run and runs that command with the answer's place.</p>
+<p>What is spaced, in paper mm, by the kind of dimension (<code>family</code>):</p>
+<ul>
+<li><code>line</code>: a linear or ordinate dimension's line, and a diameter's or a radius' line across a round face seen from the side: its distance beyond its view's box on the side it lies. The multiples are counted from the box: one, two, three spacings out.</li>
+<li><code>arc</code>: an angle's arc radius from the corner.</li>
+<li><code>leader</code>: a radius' or diameter's text on a leader: its reach beyond the circle.</li></ul>
+<p>The spacing comes from the dimension of the same family with the highest id in the drawing that was placed by hand (its <code>line_offset</code>, or a leader's <code>text_offset</code>, set; a drag leaves out the one dragged). It is that dimension's distance from the one stacked inside it on the same side of its view (a parallel line nearer the box, an arc or a leader about the same point), else its whole distance: three dimensions placed evenly give their step, not the outermost one's distance. A place snaps when it lies within 4 mm of paper (and half a spacing) of a multiple, else it stays where it is. The first dimension of a drawing has nothing to snap to.</p>
+<div class="table"><table>
+<thead><tr><th>Query</th><th>Fields</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>drawing_snap</code></td><td><code>command</code>: an <code>add_drawing_annotation</code> with its <code>at</code>, or an <code>edit_drawing_annotation</code> with its <code>move</code>; <code>free</code> (false): placed as given, only the result's description</td><td><code>at</code> (a new one) or <code>move</code> (a drag): the snapped place, or the one given; <code>snapped</code>; <code>line_offset</code> and <code>text_offset</code> that place gives; <code>family</code> and <code>beyond</code> (its distance as its family measures it, when it has one); when snapped <code>spacing</code>, <code>multiple</code> and <code>from</code> (the dimension the spacing came from). A note's, a datum label's or a frame's drag (<em>Leader angles</em>, below): <code>move</code>, <code>snapped</code>, <code>text_offset</code>, and when snapped <code>angle</code>. What else is no dimension (a table, a line drawn outside the model; a note's placing click) gets the place given and <code>&quot;snapped&quot;: false</code>. Another command is refused</td></tr>
+</tbody></table></div>
+<p>Class: the model's.</p>
+<p><strong>Leader angles</strong>. A drag of a note's text, a datum label's square or a feature control frame (<code>edit_drawing_annotation</code> with <code>move</code>) snaps in <code>drawing_snap</code> so that its leader runs at a multiple of 45 degrees (0, 45, 90, … 315, counter-clockwise from the sheet's x) when it would run within 4 degrees of one, its length kept: a note's leader from its arrow to its shoulder, a frame's from its arrow to the side of the frame it leaves, a datum's from its triangle's apex to the side of its square it meets (<em>Annotations on drawing views</em>). <code>free</code>: as dragged. The answer's <code>angle</code> is the snapped one. A hole callout's drag also returns <code>preview</code> when the callout can be drawn. Its <code>group</code> has the same items as in the drawing's <code>groups</code> and its <code>box</code> gives the bounds in sheet millimetres. The group is laid out after applying the answer's <code>move</code>, with or without a snap.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

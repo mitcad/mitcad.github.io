@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>set_thousands_separator – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="set_thousands_separator"><code>set_thousands_separator</code></h1>
+<p>Turns the design's thousands separator of property values on or off: numbers and quantities of 1000 and more are shown with their digits grouped by three (1,234.500 kg; 1.234,500 kg on a drawing with a decimal comma) in Property Sets, title blocks, references and bills of materials. Values being edited and CSV exports stay ungrouped. Saved with the design; one undo step that recomputes nothing, none when nothing changes.</p>
+<p>A command of <a href="../topics/property-value-formats.html">Property value formats</a>. Run as <code>{&quot;cmd&quot;: &quot;set_thousands_separator&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>on</code></td><td>boolean</td><td></td><td></td><td>yes</td><td>true: grouped; false: as before</td></tr>
+</tbody></table></div>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;set_thousands_separator&quot;,
+  &quot;on&quot;: true
+}</code></pre>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;set_thousands_separator&quot;,
+  &quot;on&quot;: false
+}</code></pre>
+<h2 id="result">Result</h2>
+<p>decimals, thousands_separator.</p>
+<p>Answer: <code>{&quot;decimals&quot;, &quot;thousands_separator&quot;}</code> as the query; undo step <code>Thousands Separator</code> (nothing to recompute), none when nothing changes</p>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/property-value-formats.html">Property value formats</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

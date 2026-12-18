@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A comparison cut short measures both sides and every face – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="a-comparison-cut-short-measures-both-sides-and-every-face">A comparison cut short measures both sides and every face</h1>
+<p>The comparison of two bodies by their surfaces (<code>compare_step</code>, and the <code>.f3d</code> import's comparison of its final bodies with the bodies stored in the file, ten seconds a body) measured one side's points first, face by face, then the other side's, against one deadline. On a body of 31 faces the replay's 561 points took the whole time and the file's got none; four small corner faces 0.067 mm off the file's were among the points not measured, and the body read as within 0.00001 mm.</p>
+<p>Now both sides' points are measured in turns, the side with the smaller share of its points measured going next, and each side's points come in an order that reaches every face first: one point on each face (the middle of its grid, or of a finer grid for a narrow face whose grid has no point inside), then the edges' midpoints, then the faces' other points a round over the faces at a time, then the vertices. The stored body's slivers still give no points. A point found within 0.00001 mm of a face of the other body is measured: no other face or edge is tried for a nearer one, which leaves out most of the work for nearly equal bodies (each face and edge whose box held the point, and the searches on free-form faces). Of the minima a face's projection gives, the nearest is classified first, and the others not once one lies in the face.</p>
+<p>What was measured is reported: <code>compare_step</code> gives <code>complete</code> (every point of both sides measured) and each side's <code>points</code> (sampled) beside <code>samples</code> (measured) and <code>every_face</code>. The import's report gives a body compared in part a <code>deviation_in_part</code> {<code>measured</code>, <code>points</code>, <code>every_face</code>}, its text &quot;(measured in part: n of m points, every face)&quot;, and its trace each side's points measured, of those sampled, and their time. The designs test (<code>f3d_design_body_checks</code>) takes a body measured in part as measured where its row gives a <code>surface deviation:</code> only when every face of both bodies had a point measured.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

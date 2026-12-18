@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where Used of a parameter – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="where-used-of-a-parameter">Where Used of a parameter</h1>
+<p>GitHub mitcad/: to see what a parameter controls before changing it. The <code>parameter_uses</code> query lists every use of one parameter in the design, read-only: a user parameter, a feature's or a dimension's model parameter (automatic as <code>d4</code> or named), or a driven dimension's reference parameter. It changes nothing: no undo step, no recompute.</p>
+<div class="table"><table>
+<thead><tr><th>Query</th><th>Fields</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>parameter_uses</code></td><td><code>name</code> (the parameter), or without it <code>expression</code> (a field's value) and <code>own</code> (the field's own parameter), both optional</td><td>for <code>name</code>: <code>{name, kind, expression, uses}</code>; without it: <code>{parameters}</code>, the parameters the value refers to that the design has, each once in order of first appearance, <code>own</code> last when the design has it (none for neither, or for a value that does not parse)</td></tr>
+</tbody></table></div>
+<p>Each use is an object with <code>kind</code>, <code>direct</code> and <code>via</code>:</p>
+<ul>
+<li><code>dimension</code>: a sketch dimension's value; <code>field</code> is the dimension's kind in words (<code>length</code>, <code>horizontal distance</code>, <code>radius</code>);</li>
+<li><code>field</code>: a feature's field (a sketch's pattern, offset, text or conic value too); <code>field</code> in words, its last part of the definition without ids (<code>distance</code>, <code>taper angle</code>, <code>pattern spacing</code>);</li>
+<li><code>formula</code>: the formula of another parameter that reaches it (a user parameter, also one a field holds directly); a field's own parameter has none, its formula is that field's value;</li>
+<li><code>other</code>: another stored use, in <code>text</code> as the model names it when it refuses a delete (<code>the CAM setup Setup 1</code>, <code>the suppression of Extrude2</code>, <code>the condition of the field Hole_size</code>, <code>the rule Rule1</code>, <code>the configurations</code>).</li></ul>
+<p>A <code>dimension</code> or <code>field</code> use has <code>owner</code> (the feature's name), <code>owner_type</code>, <code>slot</code> (its place in the definition, for agents and logs: <code>extent.distance</code>, <code>dimensions[k3].length</code>), <code>parameter</code> (the parameter the field holds), <code>own</code> (true when that is the feature's own parameter) and <code>expression</code>: the field's value, its own parameter's formula, or the name of the parameter it holds directly. A <code>formula</code> use has <code>parameter</code> and <code>expression</code>, and <code>owner</code> and <code>owner_type</code> when a feature owns the parameter. <code>suppressed</code> is true for a suppressed feature's use. <code>component</code> is the name of the owner's component when that is not the design's root (<code>&quot;component&quot;: &quot;Bracket&quot;</code>); a use in the root has none. <code>field</code> is the field in English words for agents and logs (<code>distance</code>, <code>taper angle</code>, <code>pattern spacing</code>); a second side's field says so (<code>distance of side 2</code> for an Extrude's <code>extent.side2.distance</code>, <code>thickness of side 2</code> for <code>thin.side2.thickness</code>), apart from the first side's. The application words the field from <code>slot</code> in the interface language.</p>
+<p><code>direct</code> is true when the use refers to the inspected parameter itself; otherwise <code>via</code> names the parameters between them, from the inspected one outwards: with <code>depth = width / 2</code> and an Extrude whose distance is <code>depth</code>, the extrusion's distance is a use of <code>width</code> with <code>via</code> <code>[&quot;depth&quot;]</code>, and <code>depth</code>'s formula is a direct use. Each parameter is reached once, by its shortest chain of formulas. A driven dimension's own reference parameter is no use of it. The order: the dimensions and fields in timeline order, then the formulas, then the other uses.</p>
+<pre><code class="language-json">{&quot;query&quot;: &quot;parameter_uses&quot;, &quot;name&quot;: &quot;width&quot;}
+{&quot;query&quot;: &quot;parameter_uses&quot;, &quot;expression&quot;: &quot;width + gap&quot;, &quot;own&quot;: &quot;d4&quot;}</code></pre>
+<p>An unknown name is refused (<code>unknown parameter w</code>); an unused parameter has an empty <code>uses</code>. The application's <strong>Where Used…</strong> shows the answer (app/COMMANDS.md, &quot;Where Used of a parameter&quot;).</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

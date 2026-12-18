@@ -1,0 +1,57 @@
+# `create_appearance`
+
+Adds an appearance to the document; the fields given set its parameters, the others are those of based_on or the defaults.
+
+A command of [Commands › Appearances](../topics/commands.md#appearances). Run as `{"cmd": "create_appearance", …}`.
+
+## Fields
+
+| Field | Type | Unit | Default | Required | Description |
+|---|---|---|---|---|---|
+| `base_color` | array of number |  |  | no | The base colour: sRGB [r, g, b], each in [0, 1] |
+| `based_on` | string |  |  | no | create_appearance only: the library or document appearance whose parameters it starts from (the defaults without it) |
+| `class` | one of `metal`, `plastic`, `fdm_plastic`, `resin`, `wood`, `other`, `null` |  |  | no | Its class; null or other: none |
+| `coat` | number |  |  | no | Clear coat, 0 to 1 |
+| `coat_roughness` | number |  |  | no | The clear coat's roughness, 0 to 1 |
+| `emission` | number |  |  | no | Emitted light, 0 to 1000 |
+| `emission_color` | array of number |  |  | no | The emitted light's colour: sRGB [r, g, b], each in [0, 1] |
+| `id` | string |  |  | no | create: its id (letters, digits, _ and -; the next free custom<n> when left out); edit: the appearance changed (needed: the API refuses an edit without it) |
+| `ior` | number |  |  | no | The index of refraction, 1 to 5 |
+| `metalness` | number |  |  | no | Metalness, 0 to 1 |
+| `name` | string |  |  | no | Its name (Appearance<n> when left out) |
+| `opacity` | number |  |  | no | Opacity, 0 to 1 |
+| `roughness` | number |  |  | no | Roughness, 0 to 1 |
+| `specular` | number |  |  | no | Specular, 0 to 1 |
+| `texture` | object or null | mm or rad |  | no | The texture, or null for none: an image repeated over the body (path, or data: the image's bytes as base64 with path the file's name), size [width, height] in mm (default [100, 100]), rotation (radians), projection, and the set's other maps (normal, roughness, metalness, occlusion, displacement: each {path or data, channel, factor}; the displacement map's amount in mm, default 0.5), source, and tint (a colour multiplying the image's); path may be left out when another map has an image |
+| `transmission` | number |  |  | no | Transmission (see-through like glass), 0 to 1 |
+
+- MCP refuses a texture (or texture map) read from a file (path without data): give the image as data (base64).
+
+## Example
+
+```json
+{
+  "base_color": [
+    0.8,
+    0.05,
+    0.05
+  ],
+  "cmd": "create_appearance",
+  "id": "red_gloss",
+  "name": "Red gloss",
+  "roughness": 0.2
+}
+```
+
+## Result
+
+id.
+
+`id`; undo step `Create Appearance Red`
+
+## Also described in
+
+- [Commands › Textures](../topics/commands.md#textures)
+- [Commands › Texture map sets](../topics/commands.md#texture-map-sets)
+- [Commands › Built-in wood and panel textures](../topics/commands.md#built-in-wood-and-panel-textures)
+- [Library textures: CC0 texture sets fetched for library looks](../topics/library-textures-cc0-texture-sets-fetched-for-library-looks.md)

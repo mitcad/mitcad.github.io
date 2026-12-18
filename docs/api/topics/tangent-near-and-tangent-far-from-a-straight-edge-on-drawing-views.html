@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tangent Near and Tangent Far from a straight edge on drawing views – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="tangent-near-and-tangent-far-from-a-straight-edge-on-drawing-views">Tangent Near and Tangent Far from a straight edge on drawing views</h1>
+<p>A dimension on a drawing's view goes from a straight edge to the near or the far side of a circle, an arc or a round face, measured square to the edge: the overall size of a slot or a part with rounded ends, to the tangent of its radius rather than its centre.</p>
+<p><strong>From an edge.</strong> <code>drawing_pick</code> takes <code>from_edge</code>, the first pick's straight edge on the sheet (its two ends, sheet mm; the Dimension tool sends it with <code>from</code> when its first pick is a straight edge). Its second pick (<code>want</code> <code>any</code>, <code>point</code>, <code>snap</code> or neither) then also finds the extreme points along the edge's normal, both ways, of circles and arcs seen end on, round faces seen from the side and silhouettes: centre ± radius square to the edge. An arc that does not reach that point gives its end nearest it; one where a pick's point already is (an edge's end) is that pick. As every rim point of a whole circle seen end on, a whole circle's are not taken by a plain click (it takes the circle) but listed by a press held still (<code>choices</code>) and taken by the right-click menu (<code>tangent</code>, below); an arc's, a round face's and a silhouette's are taken by a click. They are picks with <code>extreme</code> (a direction in the body's coordinates), so the dimension follows the model (its radius, its place). Without <code>from_edge</code> nothing changes: the extreme points along the view's x and y and along the line from <code>from</code> are as before.</p>
+<p><strong>Named near and far.</strong> A <code>drawing_pick</code> answer whose pick is an extreme point of a circle, an arc or a round face along the far direction from the first pick, one way or the other, carries <code>&quot;tangent&quot;: &quot;far&quot;</code> or <code>&quot;near&quot;</code>: from a straight edge (<code>from_edge</code>) along its normal, the far way toward the round's centre; from a point (<code>from</code>) along the line from it through the centre (square to a round face's axis seen from the side). The application names it so (&quot;Tangent far point of Fillet1&quot;) in the hover and the pick list.</p>
+<p><strong>The right-click menu's choice.</strong> <code>drawing_pick</code> with <code>tangent</code> (<code>center</code>, <code>near</code> or <code>far</code>) answers for the circle, the arc or the round face a click at <code>at</code> finds (as <code>want</code> <code>circle</code>): <code>center</code> its centre (a pick with <code>point</code> <code>center</code>, as <code>want</code> <code>point</code> takes it); <code>near</code> and <code>far</code> its tangent point nearest or furthest from the other pick, <code>from_edge</code> else <code>from</code> as above. Refused: <code>Tangent Near and Tangent Far are taken against another pick: pick a straight edge or a point first</code> (neither given), <code>the other pick lies at the centre: the circle has no near or far side from it</code>, and <code>tangent</code> with <code>choices</code> (<code>a pick's tangent side is asked of one pick, not of a list</code>). No round there: <code>&quot;pick&quot;: null</code>.</p>
+<p><strong>Square to the edge.</strong> A dimension whose picks choose its type (the Dimension tool's Auto, <code>&quot;type&quot;: &quot;dimension&quot;</code>) between a straight edge and an extreme point along its normal measures square to the edge wherever it is placed. For a horizontal edge the dimension is vertical, for a vertical edge horizontal, and for a slanted edge aligned. An aligned linear dimension with a straight edge measures square to it (<code>linear_axes</code>), so Aligned gives the same.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

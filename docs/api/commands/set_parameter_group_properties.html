@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>set_parameter_group_properties – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="set_parameter_group_properties"><code>set_parameter_group_properties</code></h1>
+<p>Changes a parameter group's properties as a section of the design's form, in one undo step that recomputes nothing.</p>
+<p>A command of <a href="../topics/commands.html#timeline-and-parameters">Commands › Timeline and parameters</a>. Run as <code>{&quot;cmd&quot;: &quot;set_parameter_group_properties&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>group</code></td><td>string</td><td></td><td></td><td>yes</td><td>The group's path</td></tr>
+<tr><td><code>collapsed</code></td><td>boolean</td><td></td><td></td><td>no</td><td>The section starts collapsed</td></tr>
+<tr><td><code>help</code></td><td>string or null</td><td></td><td></td><td>no</td><td>A sentence shown under the title; null or &quot;&quot; clears it</td></tr>
+<tr><td><code>icon</code></td><td>string or null</td><td></td><td></td><td>no</td><td>An icon name of the app's icon set; null or &quot;&quot; clears it</td></tr>
+<tr><td><code>label</code></td><td>string or null</td><td></td><td></td><td>no</td><td>The section's title; null or &quot;&quot;: the group's own name</td></tr>
+<tr><td><code>order</code></td><td>array of string</td><td></td><td></td><td>no</td><td>The group's own parameters in form order; those not listed follow in the order they were made</td></tr>
+<tr><td><code>published</code></td><td>boolean or null</td><td></td><td></td><td>no</td><td>Its parameters are on the form (true) or not (false); null: as its parent group. A parameter's own flag goes first</td></tr>
+<tr><td><code>visible_when</code></td><td>string or null</td><td></td><td></td><td>no</td><td>A condition: the section and everything in it is shown only while it holds; null or &quot;&quot; removes it</td></tr>
+</tbody></table></div>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;set_parameter_group_properties&quot;,
+  &quot;group&quot;: &quot;Size&quot;,
+  &quot;label&quot;: &quot;Overall size&quot;,
+  &quot;published&quot;: true
+}</code></pre>
+<h2 id="result">Result</h2>
+<p>group.</p>
+<p><code>group</code></p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

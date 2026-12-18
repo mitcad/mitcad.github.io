@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>blend_surface – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="blend_surface"><code>blend_surface</code></h1>
+<p>A new surface body of one face <code>&lt;feature&gt;:blend</code> bridging the chains <code>from</code> and <code>to</code> (both open or both closed; a closed pair starts the second where it is nearest the first's start).</p>
+<p>A feature definition of type <code>blend_surface</code> is the <code>def</code> of <a href="../commands/add_feature.html">add_feature</a> and <a href="../commands/edit_feature.html">edit_feature</a>, and what the <code>feature</code> query gives; its section: <a href="../topics/surface-modelling.html#blend_surface">Surface modelling › blend_surface</a>.</p>
+<h2 id="fields">Fields</h2>
+<p>The section below describes its fields.</p>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;add_feature&quot;,
+  &quot;def&quot;: {
+    &quot;from&quot;: {
+      &quot;body&quot;: &quot;F2.b0&quot;,
+      &quot;bulge&quot;: 0,
+      &quot;continuity&quot;: &quot;g1&quot;,
+      &quot;openings&quot;: [
+        {
+          &quot;at&quot;: [
+            [
+              10,
+              0,
+              5
+            ]
+          ],
+          &quot;opening&quot;: {
+            &quot;faces&quot;: [
+              &quot;F2:side(c1)&quot;
+            ]
+          }
+        }
+      ]
+    },
+    &quot;reverse_pairing&quot;: false,
+    &quot;stitch&quot;: false,
+    &quot;to&quot;: {
+      &quot;body&quot;: &quot;F4.b0&quot;,
+      &quot;continuity&quot;: &quot;g2&quot;,
+      &quot;edges&quot;: [
+        &quot;E{F4:bottom|F4:side0}&quot;
+      ],
+      &quot;face&quot;: &quot;F4:side0&quot;
+    },
+    &quot;type&quot;: &quot;blend_surface&quot;
+  }
+}</code></pre>
+<h2 id="in-the-reference">In the reference</h2>
+<pre><code class="language-json">{&quot;type&quot;: &quot;blend_surface&quot;,
+ &quot;from&quot;: {&quot;body&quot;: &quot;F2.b0&quot;, &quot;openings&quot;: [{&quot;opening&quot;: {&quot;faces&quot;: [&quot;F2:side(c1)&quot;]}, &quot;at&quot;: [[10, 0, 5]]}],
+          &quot;continuity&quot;: &quot;g1&quot;, &quot;bulge&quot;: 0},
+ &quot;to&quot;: {&quot;body&quot;: &quot;F4.b0&quot;, &quot;edges&quot;: [&quot;E{F4:bottom|F4:side0}&quot;], &quot;face&quot;: &quot;F4:side0&quot;, &quot;continuity&quot;: &quot;g2&quot;},
+ &quot;stitch&quot;: false, &quot;reverse_pairing&quot;: false}</code></pre>
+<p>A new surface body of one face <code>&lt;feature&gt;:blend</code> bridging the chains <code>from</code> and <code>to</code> (both open or both closed; a closed pair starts the second where it is nearest the first's start). Each end leaves its chain through the edges (<code>g0</code>: straight towards the other end), tangent to the face beside it (<code>g1</code>, the default) or also curved as it (<code>g2</code>), with a speed of the chord between the chains times <code>1 + bulge</code> (<code>bulge</code> 0 the plain bridge, more fuller, down to -0.9 flatter). The chains are sampled by length (about a station a millimetre, 16 to 200) and the surface, cubic across (quintic with a <code>g2</code> end), is fitted through the stations: its edges lie within a few micrometres of the chains. With <code>stitch</code> the blend is sewn onto both bodies within 0.01 mm, into <code>from</code>'s body, which keeps its id; <code>to</code>'s body (when another) is consumed and no new body is made. With <code>reverse_pairing</code> (default false) two open chains meet at the other corners than the automatic pairing gives (the pair of ends whose distances add up to less); each end keeps its own face and continuity. Closed chains keep their seam matching.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

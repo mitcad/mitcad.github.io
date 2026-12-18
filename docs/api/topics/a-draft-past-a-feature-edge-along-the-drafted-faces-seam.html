@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A draft past a feature edge along the drafted face's seam – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="a-draft-past-a-feature-edge-along-the-drafted-faces-seam">A draft past a feature edge along the drafted face's seam</h1>
+<p>A hole drilled beside a closed outline's closing point, its wall reaching just past the outline there, breaks out through the extruded side in a slit whose edge lies on the side's seam (the line where the side closes on itself). Drafted, the side moves into the hole and the slit widens to both sides of the seam: the corner where the seam, the slit's edge and the hole's floor meet would have to become two corners, and a draft keeps the body's edges and corners. The geometry kernel's draft gave an invalid body there (<code>the draft produced an invalid shape</code>), and the draft's ways past features (above, &quot;Features standing on or cut into the body near the drafted faces&quot;) failed too.</p>
+<ul>
+<li><strong>Draft</strong>: where the draft gives an invalid or empty body, or fails without a cause, and its ways past cut-outs and features fail as well, an edge between a drafted face (or a face its tangent chain moves) and a face of another feature that runs along the drafted face's seam (within 0.001 mm at its ends and between) is named in the refusal: <code>draft failed; a feature's edge runs along the line where a drafted face closes on itself, so the draft would have to split the corner there in two, and a draft keeps the body's edges and corners; move the feature off that line, or start the face's outline elsewhere</code>. The person reads it with the edge painted; the error's <code>detail</code> names the edge, its feature and the drafted face. Drafts that build are not affected, and a refusal in words of its own stays as it is.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

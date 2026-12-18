@@ -1,0 +1,60 @@
+# `sketch.auto_constrain`
+
+Auto Constrain: adds the relations the geometry has within the tolerances (joined ends, points on curves, tangents, horizontal and vertical, parallel, perpendicular, equal, concentric, symmetric, the origin and axes), then driving dimensions with the current values for what is left free.
+
+A command of [Auto Constrain of a sketch](../topics/auto-constrain-of-a-sketch.md). Run as `{"cmd": "sketch.auto_constrain", …}`.
+
+## Fields
+
+| Field | Type | Unit | Default | Required | Description |
+|---|---|---|---|---|---|
+| `sketch` | string |  |  | yes | The sketch (a planar sketch's uid) |
+| `angle_tolerance` | number | ° |  | no | How far from level, square or parallel a direction may be (degrees, less than 45; 0.5 when left out) |
+| `dimensions` | boolean | ° | `true` | no | Phase 2: dimensions for the degrees of freedom left |
+| `entities` | array of string |  |  | no | The curves and points to constrain (c3, p4); the whole sketch when left out |
+| `length_tolerance` | number | mm |  | no | How far apart two places may be and still count as one, and how far a point may move (mm; 0.01 when left out) |
+| `relations` | boolean |  | `true` | no | Phase 1: the relations the geometry has |
+
+## Example
+
+```json
+{
+  "cmd": "sketch.auto_constrain",
+  "sketch": "F1"
+}
+```
+
+```json
+{
+  "cmd": "sketch.auto_constrain",
+  "dimensions": false,
+  "entities": [
+    "c3",
+    "c4"
+  ],
+  "length_tolerance": 0.05,
+  "sketch": "F1"
+}
+```
+
+## Result
+
+the editing commands' fields, added (by type), relations, joined, dof, summary.
+
+Notes: the editing commands' fields, and `added` (how many of each constraint and dimension type, `{"coincident": 4, "horizontal": 2, "length": 2}`), `relations` (constraints added plus ends joined), `joined` (curve ends that became one point), `dof` (the sketch's degrees of freedom afterwards) and `summary` (`"8 constraints, 4 dimensions; the sketch is fully constrained"`, or `"…; 4 degrees of freedom left"`)
+
+## In the reference
+
+`sketch.auto_constrain` makes a sketch that exists (an imported DXF, a sketch drawn without inference, one whose constraints were deleted) fully constrained in one edit: first the relations its geometry already has, then driving dimensions for the degrees of freedom still free. One undo step, `Auto Constrain <sketch>`.
+
+```json
+{"cmd": "sketch.auto_constrain", "sketch": "F1"}
+{"cmd": "sketch.auto_constrain", "sketch": "F1", "entities": ["c3", "c4", "c5"], "dimensions": false, "length_tolerance": 0.05}
+```
+
+**Phase 1, relations** (`relations`), in this order, the stronger first:
+
+## Also described in
+
+- [Auto Constrain and the tangent handles of fit point splines](../topics/auto-constrain-and-the-tangent-handles-of-fit-point-splines.md)
+- [Auto Constrain of a sketch](../topics/auto-constrain-of-a-sketch.md)

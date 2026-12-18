@@ -1,0 +1,5 @@
+# A side-on radius's or diameter's value dragged along its line
+
+A radius or a diameter of a circle seen edge on or a round face seen from the side is drawn as a linear dimension across it. Its drag (`edit_drawing_annotation`'s `move`, and the `drawing_snap` query's answer for it) now moves it as a linear dimension's drag does: the drag's part across the line moves the line (`line_offset`), its part along the line moves the value along it (`text_offset`'s along part), also past either extension line, the line run on to it, under ISO and ASME.
+
+The drag starts from where the dimension is drawn: a line placed by itself (no `line_offset`; beyond the face's end) from that place, and under ASME a value that does not fit between the feet, drawn beyond the line's end, from there (as linear dimensions, the api passes the dimension's words for radii and diameters too). A circle seen end on drags as before (its text from the centre), and so do linear, angle and ordinate dimensions and the dimension spacing snap (which measures the line only).

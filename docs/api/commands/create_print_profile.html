@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>create_print_profile – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="create_print_profile"><code>create_print_profile</code></h1>
+<p>Adds a printer or process profile to the design (or, with library, to that library).</p>
+<p>A command of <a href="../topics/print-profiles.html">Print profiles</a>. Run as <code>{&quot;cmd&quot;: &quot;create_print_profile&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>based_on</code></td><td>string or object</td><td></td><td></td><td>no</td><td>create_print_profile only: the profile whose fields it starts from: a design profile's id, or a library's item {&quot;library&quot;: &quot;base&quot; | &quot;user&quot; | &quot;project&quot;, &quot;id&quot;} (Duplicate)</td></tr>
+<tr><td><code>choose</code></td><td>boolean</td><td></td><td></td><td>no</td><td>create_print_profile in the design: the design (the root) chooses it in the same undo step</td></tr>
+<tr><td><code>id</code></td><td>string</td><td></td><td></td><td>no</td><td>create: its id (from its name, else printer&lt;n&gt; or process&lt;n&gt;, when left out); edit: the profile changed (needed: the API refuses an edit without it)</td></tr>
+<tr><td><code>kind</code></td><td>one of <code>printer</code>, <code>process</code></td><td></td><td></td><td>no</td><td>create_print_profile: what it sets (when not based on one); with library: which of the library's two items of the id</td></tr>
+<tr><td><code>library</code></td><td>one of <code>user</code>, <code>project</code></td><td></td><td></td><td>no</td><td>user or project: the command works on that library's item instead of the design's profile</td></tr>
+<tr><td><code>name</code></td><td>string</td><td></td><td></td><td>no</td><td>Its name (Printer &lt;n&gt; or Process &lt;n&gt; when left out on create)</td></tr>
+<tr><td><code>origin</code></td><td>object or null</td><td></td><td></td><td>no</td><td>The library item it was copied from, {library, id, version, declined} (null: none)</td></tr>
+<tr><td><code>project</code></td><td>string</td><td></td><td></td><td>no</td><td>The project's folder, when the design is in one (the project library's place)</td></tr>
+<tr><td><code>slicer</code></td><td>object</td><td></td><td></td><td>no</td><td>A slicer's own keys by slicer id ({&quot;&lt;slicer&gt;&quot;: {&quot;&lt;key&gt;&quot;: value}}); a key's null removes it</td></tr>
+<tr><td><code>values</code></td><td>object</td><td></td><td></td><td>no</td><td>Print Printer or Print Process values by key in the key map's JSON form (layer_height; model_reference {&quot;query&quot;: &quot;print_keys&quot;}); in edit_print_profile a key's null removes it</td></tr>
+<tr><td><code>version</code></td><td>integer or null</td><td></td><td></td><td>no</td><td>The library version it was copied at (null: none)</td></tr>
+</tbody></table></div>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;create_print_profile&quot;,
+  &quot;kind&quot;: &quot;process&quot;,
+  &quot;name&quot;: &quot;Fine&quot;,
+  &quot;values&quot;: {
+    &quot;layer_height&quot;: 0.12
+  }
+}</code></pre>
+<h2 id="result">Result</h2>
+<p>id (with library also library, version, path).</p>
+<p><code>id</code>; undo step <code>Create Profile Bench printer</code>. Refused: keys of another set, values not of their key, a name another profile of the kind has</p>
+<p><code>id</code>, <code>library</code>, <code>version</code> (1), <code>path</code>; the file's undo step</p>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li>Refused: keys of another set, values not of their key, a name another profile of the kind has</li></ul>
+<h2 id="in-the-reference">In the reference</h2>
+<ul>
+<li><strong>Made in a library.</strong> <code>create_material</code> and <code>create_print_profile</code> with <code>library</code> (<code>user</code> or <code>project</code>) write a new item file (version 1) and change nothing in the design: from <code>based_on</code> (an item of the design, a built-in material, or a library's item <code>{library, id}</code>: Duplicate) or empty (a material of 1 g/cm³; a profile needs its <code>kind</code>). The name is <code>&lt;name&gt; (copy)</code> (then <code>(copy 2)</code>, ...) after the item it is based on, else <code>Material 1</code>, <code>Printer 1</code>, <code>Process 1</code> (then <code>… 2</code>), free among the libraries' and the design's names; the id is the name's (<code>acme-petg-copy</code>) when not given, free among the libraries' items. A material's appearance that is not one of MitCad's goes with it into the file. The file is an undo step of its own (<code>Create Material Material 1</code>): undo removes it. The print managers make them in the library the user chooses with these commands, on the open design's model or, with no design open, on an empty design of their own, so that the empty window does not change.</li></ul>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/print-profiles.html">Print profiles</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

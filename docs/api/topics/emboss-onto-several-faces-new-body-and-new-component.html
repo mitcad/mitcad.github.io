@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emboss onto several faces, New Body and New Component – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="emboss-onto-several-faces-new-body-and-new-component">Emboss onto several faces, New Body and New Component</h1>
+<p>An emboss takes <code>more_faces</code>: further faces of the body of its <code>face</code>, by name, which the profiles are projected onto together with <code>face</code>. The faces of one body share their edges, so a projected profile may cross the edges between them (the faces of a body revolved from a spline of several pieces): its piece of the faces runs on across them, and it is raised from them or sunk into them along each face's normals into one solid. A profile is refused, named, only when it falls partly or wholly off all of the faces (<code>the profile r{…} falls partly off faces F2:side(c1), F2:side(c2) along the projection …</code>; the person reads <code>… falls partly off the faces …</code>, every face painted). <code>more_faces</code> implies the projection, as <code>direction</code> does: a wrap and a planar face take one face. Each face is listed once and comes from a feature before the emboss; a list without <code>face</code> is refused as a projection without a face. Left out when empty (one face, as before). Each further face is followed as <code>face</code> is when the body changes.</p>
+<p><code>mode</code> takes <code>new_body</code> and <code>new_component</code> besides <code>raise</code> and <code>sink</code>: the profiles are raised as for <code>raise</code>, and the raised shape is made a body of its own, in a new component for <code>new_component</code> (<code>new_component()</code>); the face's body is left as it is. Participants are refused with them, as for any new body.</p>
+<pre><code class="language-json">{&quot;type&quot;: &quot;emboss&quot;, &quot;profiles&quot;: [{&quot;sketch&quot;: &quot;F4&quot;, &quot;region&quot;: &quot;r{c1[c4,c2],c2[c1,c3],c3[c2,c4],c4[c3,c1]}&quot;}],
+ &quot;face&quot;: {&quot;body&quot;: &quot;F2.b0&quot;, &quot;face&quot;: &quot;F2:side(c1)&quot;}, &quot;more_faces&quot;: [&quot;F2:side(c2)&quot;],
+ &quot;depth&quot;: 1, &quot;mode&quot;: &quot;new_component&quot;}</code></pre>
+<p>Extrude's <code>wrap</code> wraps onto a cylinder or a cone only and has no projection, so it takes one face as before.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

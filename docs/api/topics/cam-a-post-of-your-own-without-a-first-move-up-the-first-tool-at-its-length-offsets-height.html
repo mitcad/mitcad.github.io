@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAM: a post of your own without a first move up, the first tool at its length offset's height – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="cam-a-post-of-your-own-without-a-first-move-up-the-first-tool-at-its-length-offsets-height">CAM: a post of your own without a first move up, the first tool at its length offset's height</h1>
+<ul>
+<li><code>first_retract_disabled</code> (<code>true</code>): no move at all before the first tool change, not even to the safe height. Empty or missing <code>first_retract</code> lines still go up to the safe height in the work offset, as in copies saved before. A post with both is refused: &quot;The post's first move up is disabled but has lines: clear its lines or turn Disabled off.&quot;</li>
+<li><code>offset_clearance</code> (a number, mm in the work offset): the height the tool length offset takes the tool to, filled into its lines as <code>{clearance}</code> in the program's units. After the first tool's length offset the program writes no move to the safe height: the first operation's first rapid goes across at that height, then down to its entry height. Later tool changes go up to the safe height as before. Refused: <code>{clearance}</code> in the length offset without the key (&quot;A line of the post's tool length offset names a value in braces that this part does not have.&quot;), the key with no code line of the length offset naming <code>{clearance}</code> (&quot;The post's length offset height is where its tool length offset takes the tool: name {clearance} in a code line of the tool length offset.&quot;), and <code>{clearance}</code> in any other part.</li></ul>
+<p>Example (metric, the controller's changer, both keys, <code>length_offset</code> <code>[&quot;G43 H{tool} Z{clearance}&quot;]</code>, <code>offset_clearance</code> 50.8):</p>
+<pre><code>G54
+(Contour 1)
+T1 M06
+G43 H1 Z50.8
+S18000 M3
+G4 P2.5
+G0 X10 Y0
+G0 Z5</code></pre>
+<p>The post editor (<em>Save as My Post</em>, a mill): <em>Disabled</em> beside <em>First move up</em> (<code>camMyPostFirstRetractDisabled</code>; its lines unavailable and not saved while it is ticked), <em>Tool length offset</em> (<code>camMyPostLengthOffset</code>, the <code>length_offset</code> lines) and <em>Length offset height</em> (<code>camMyPostOffsetHeight</code>, mm; empty: none; anything but a number is refused in words before saving). How the settings combine: docs/cam.md &quot;The start of a milling post of your own&quot;.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

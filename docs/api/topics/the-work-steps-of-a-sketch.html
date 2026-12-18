@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The work steps of a sketch – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="the-work-steps-of-a-sketch">The work steps of a sketch</h1>
+<p>A sketch records which use of a tool made which of its points, curves, constraints, dimensions and texts: sketch mode lists these work steps in the timeline's place, one cell per step (app/COMMANDS.md, &quot;The sketch's work steps in the timeline's place&quot;).</p>
+<ul>
+<li><strong>Recording.</strong> Every <code>sketch.*</code> command whose edit makes items records them as one step: its <code>id</code> (<code>s&lt;n&gt;</code>, one more than the largest in the sketch), its <code>kind</code> (the command's name without <code>sketch.</code>: <code>rectangle</code>, <code>add_line</code>, <code>project</code>, <code>fillet</code>, <code>add_constraint</code>, <code>add_dimension</code>, <code>add_text</code>, <code>paste</code>, <code>import_svg</code>, …; <code>intersect</code> for a <code>sketch.project</code> with <code>section</code>) and the ids of the items, texts (<code>t&lt;n&gt;</code>) among them. The command's answer names it: <code>&quot;step&quot;: &quot;s3&quot;</code>. A command that makes nothing (a drag, a new value) records none. <code>sketch.explode_text</code>'s new curves and points are a step <code>explode_text</code>.</li>
+<li><strong>Changed items.</strong> Items a later command changes stay with the step that made them. A <code>sketch.trim</code> or <code>sketch.extend</code> is a step of its own all the same, also when it only shortens or lengthens its <code>curve</code>: the step names that curve as <code>changed</code> (and holds what it made, a piece or a constraint, as its own). A changed curve deleted later leaves the step that changed it too.</li>
+<li><strong>One go.</strong> <code>merge_undo</code> makes the steps recorded after its <code>depth</code> one step per sketch, as it makes their undo steps one: what sketch mode's tools and command panels run as several commands (a projected edge chain, a line and the constraints its snaps add, an axis or a body edge made for a pick, a trim dragged across several curves) is one step. It keeps the first one's id; its kind is the first that is not <code>project</code>, <code>axis</code> or <code>add_point</code> (what a tool makes for its inputs), else the first one's. That is for one tool's commands: a whole sketch edit of several tools, which Finish Sketch and Cancel Sketch make one undo step, is merged with <code>sketch_steps: false</code> and keeps each tool's step as recorded (a Rectangle, an Offset and a Rectangular Pattern stay three steps when the sketch is edited again). Steps already merged in a saved design stay merged.</li>
+<li><strong>Deletes, undo and redo.</strong> Deleted items leave their step, and a step left with none goes. The steps are part of the sketch's definition, so undo and redo bring them back with the items.</li>
+<li><strong>Not geometry.</strong> Two definitions that differ only in their steps are equal, and the steps are no part of the definition's fingerprint: a merge of steps evaluates nothing again.</li>
+<li><strong>Without steps.</strong> A design saved before the steps were recorded, an import (<code>.f3d</code>, FreeCAD, <code>.ipt</code>, …), and a sketch added whole with <code>add_feature</code>, have none; an <code>.svg</code> or <code>.dxf</code> inserted with <code>sketch.import_svg</code> or <code>sketch.import_dxf</code> is one step. The <code>sketch</code> query lists each point, curve, constraint and dimension no step holds as a step of its own, without <code>id</code> and <code>kind</code> (a text no step holds is not listed). Nothing is migrated: such a sketch's later edits record their own steps beside its items.</li>
+<li><strong>Stored.</strong> The sketch's definition has them as <code>steps</code>: <code>[{&quot;id&quot;: 2, &quot;kind&quot;: &quot;rectangle&quot;, &quot;entities&quot;: [&quot;c1&quot;, &quot;p5&quot;, …], &quot;constraints&quot;: [&quot;k1&quot;, …]}]</code> (<code>constraints</code> holds its constraints and dimensions; <code>texts</code> its texts; <code>changed</code> the points and curves it changed that are another step's); left out when there are none.</li></ul>
+<p>The <code>sketch</code> query's <code>steps</code> lists them in the order they were made: each recorded step where its first item comes in <a href="../topics/the-order-of-a-sketchs-items.html">the order</a>, after every recorded step made before it (a step that made no point, curve, constraint or dimension, a text's or a trim that only shortened a curve, comes before the next recorded step, or last), each item no step holds where it comes. Each has its <code>items</code> (made or changed) in that order, then its texts; a step that changed curves also <code>changed</code>:</p>
+<pre><code class="language-json">&quot;steps&quot;: [
+  {&quot;id&quot;: &quot;s1&quot;, &quot;kind&quot;: &quot;project&quot;, &quot;items&quot;: [&quot;p1&quot;, &quot;p2&quot;, &quot;c3&quot;, &quot;p4&quot;, &quot;c5&quot;]},
+  {&quot;id&quot;: &quot;s2&quot;, &quot;kind&quot;: &quot;rectangle&quot;, &quot;items&quot;: [&quot;c6&quot;, &quot;p10&quot;, &quot;p11&quot;, &quot;k1&quot;, &quot;…&quot;]},
+  {&quot;id&quot;: &quot;s3&quot;, &quot;kind&quot;: &quot;trim&quot;, &quot;items&quot;: [&quot;c3&quot;], &quot;changed&quot;: [&quot;c3&quot;]},
+  {&quot;id&quot;: &quot;s4&quot;, &quot;kind&quot;: &quot;add_text&quot;, &quot;items&quot;: [&quot;t20&quot;]},
+  {&quot;items&quot;: [&quot;p21&quot;]}
+]</code></pre>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

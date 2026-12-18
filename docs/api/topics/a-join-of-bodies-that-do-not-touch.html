@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Join of bodies that do not touch – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="a-join-of-bodies-that-do-not-touch">A Join of bodies that do not touch</h1>
+<p>A <code>combine</code> with <code>join</code> gives one body per disconnected piece of the union, right after the join, instead of one body holding several separate solids (which a later boolean split into bodies only one step later):</p>
+<ul>
+<li>Bodies that overlap or touch at a face fuse into one solid as before (within the document's join tolerance, <code>join_tolerance</code>). Solids that touch only along an edge or at a point stay pieces of their own, as a feature's join leaves them.</li>
+<li>A join of bodies that all stay apart gives each a body; a join that fuses some and not others gives one body per connected group; an overlapping join gives one body as before.</li>
+<li>The piece holding the target keeps the target's id and name: of the pieces whose box holds the target's, the one with the most faces named as the target's (the first such piece when none are left, a target inside a tool). The other pieces are bodies of the combine (<code>&lt;combine&gt;.b0</code>, …), named and kept after upstream edits as a cut's pieces are (Body ids of a split's pieces); the target's id stays with the piece holding it even when an edit moves that piece away from where it was remembered.</li>
+<li>Tools: consumed with <code>keep_tools</code> false, kept with <code>keep_tools</code> true as before. A tool that stayed apart is a piece body of the result (a new body of the combine), not the kept tool itself: with <code>keep_tools</code> true the tool stays beside its piece.</li>
+<li>The pieces are the union's solids where the kernel counts several and they hold all of its faces; a union with surface faces beside its solids, and a kernel that cannot count solids, keep one body. A join of sheet metal bodies stays one body. Tools of another component (<code>tool_links</code>) follow the same rule: the pieces are bodies of the combine's component.</li>
+<li>The remark of a join whose bodies all stay apart says so: &quot;The bodies do not touch, so the join changes no geometry: they stay separate bodies.&quot; (A Combine that leaves the solid geometry unchanged); a join that fuses any of its bodies says nothing, and the Cut and Intersect remarks are unchanged.</li>
+<li>Imports keep the file's one body: <code>&quot;one_body&quot;: true</code> (a join only; left out, false) keeps the union the target's one body, its pieces that do not touch separate solids in it, as before. The files the importers read store a join of bodies that do not touch as one body: a <code>.f3d</code> design's Combine joining 18 pieces that do not touch keeps them as one stored body, and splitting them made the replay differ from the file's state there, so the item fell back to the stored bodies. Its remark is the earlier one: &quot;The bodies do not touch, so the join changes no geometry: the separate solids are now in one body.&quot; The Combine panel writes no <code>one_body</code>: editing such a combine there makes its join give a body per piece.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

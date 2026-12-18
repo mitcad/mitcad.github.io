@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Contour beside an open outline – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="a-contour-beside-an-open-outline">A Contour beside an open outline</h1>
+<p>A milling Contour with <code>side</code> <code>outside</code> or <code>inside</code> cuts an open outline (an open chain of edges or sketch curves) beside it, the tool center the tool's radius (plus the stock to leave) off the line.</p>
+<ul>
+<li><strong>Which side:</strong> <code>outside</code> is the side away from the part, <code>inside</code> the part's side, whichever way the edges or curves run. The part's side is found beside the middle of the outline's longest piece: just above it, straight down on one side meets the setup's bodies at the outline's height at once (the part), on the other it does not (the opening, the waste, or material only lower down). The outline goes to the engine with the part on its left, so reversing the picked edges gives the same toolpath. When neither side or both meet the part (a sketch line out in the air, an edge between two faces at the same height, a body placed with a scale) the operation is refused: &quot;Which side of an open outline the part is on cannot be told: pick edges of the part, or cut it on the line.&quot; Side On the Line is unchanged.</li>
+<li><strong>Every depth the same way:</strong> beside the line the outline is cut in the operation's Direction (climb: the part on the tool's right) at every depth, the tool going up to the retract height and back to the start through the air between depths. On the line an open outline is still cut back and forth.</li>
+<li><strong><code>tangential_extension</code></strong> (mm, a parameter expression, empty or left out: none): the tool runs on that far past both ends of the open outline, straight along its direction at each end, so it starts and ends clear of the part. Negative values are refused (&quot;The tangential extension must be zero or more.&quot;); on any other operation than a Contour or a 2D Chamfer: &quot;Only a Contour or a 2D Chamfer runs on past the ends of an open outline.&quot; Closed outlines ignore it.</li>
+<li><strong>Lead In and Out</strong> (<code>lead</code>) on an open outline cut beside it: a quarter circle into the start of the (extended) cut and one out of its end, on the side the tool cuts, tangent to the cut, at every depth.</li>
+<li><strong>Entry:</strong> a ramp or a plunge as usual. A helix entry is refused beside an open outline, as the part's extent there is not known: &quot;A helix entry needs a closed outline: beside an open outline, go down by a ramp or a plunge.&quot;</li>
+<li>When the offset leaves nothing of an outline: &quot;The tool does not fit beside an open outline.&quot;</li>
+<li><code>cam_contour_outlines</code> gives an open outline's <code>at</code> and <code>toward</code> too, halfway along it toward the side it is cut on, when its part side can be told (none when it cannot), so that the panel's arrows flip open outlines as well.</li>
+<li>A helix entry set aside under the ramp is not refused (the ramp takes no entry).</li></ul>
+<p>Closed outlines, and open outlines cut on the line, give the toolpaths they gave before.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

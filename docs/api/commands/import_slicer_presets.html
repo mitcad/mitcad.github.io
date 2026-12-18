@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>import_slicer_presets – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="import_slicer_presets"><code>import_slicer_presets</code></h1>
+<p>The import of an installed slicer's presets (<code>import_slicer_presets</code>) keeps a process's or filament's <code>compatible_printers</code> as the slicer has it, and an empty list of a preset's own does not hide the list of the preset it inherits from.</p>
+<p>A command of <a href="../topics/print-profiles.html">Print profiles</a>. Run as <code>{&quot;cmd&quot;: &quot;import_slicer_presets&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>dialect</code></td><td></td><td></td><td></td><td></td><td>(<code>bambu_studio</code>, <code>orcaslicer</code>, <code>qidi_studio</code>)</td></tr>
+<tr><td><code>folder</code></td><td></td><td></td><td></td><td></td><td>(the slicer's data folder, <code>slicer_presets</code>' <code>folder</code>)</td></tr>
+<tr><td><code>presets</code></td><td></td><td></td><td></td><td></td><td>(<code>[{path, same_name}]</code>, <code>same_name</code> <code>copy</code> or <code>override</code>)</td></tr>
+<tr><td><code>into</code></td><td></td><td></td><td></td><td>no</td><td>(<code>design</code> the default, <code>user</code>, <code>project</code>)</td></tr>
+<tr><td><code>project</code></td><td></td><td></td><td></td><td></td><td></td></tr>
+</tbody></table></div>
+<p>The fields as the reference lists them; a blank Required means it does not say.</p>
+<h2 id="example">Example</h2>
+<p>The reference has no example of it.</p>
+<h2 id="result">Result</h2>
+<p>as <code>import_print_profile</code>'s (into the design <code>printers</code>, <code>processes</code>, <code>materials</code>, each <code>id</code> and <code>name</code>; into a library <code>items</code>), the overridden items among them, with <code>overridden</code> (<code>kind</code>, <code>id</code>, <code>name</code>; in a library <code>version</code>, <code>path</code>), <code>copied</code> (<code>kind</code>, <code>name</code>, <code>from</code>: the preset's name), <code>dialect</code>, <code>into</code>, <code>report</code></p>
+<p>as there, <code>merged</code> (<code>[{&quot;id&quot;, &quot;name&quot;, &quot;from&quot;}]</code>, <code>from</code> the ids merged) with <code>merge_separate</code></p>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li><code>project</code> paths and library targets are refused.</li>
+<li>The live connection takes them by the same rules from the folders for designs (&quot;Folders for designs&quot;), its counterpart of the workspace: every source must lie in one of them with its links resolved, <code>..</code> is refused, and a relative path starts in the first folder; with no folder allowed, or a source outside them, the import is refused in words and reads nothing.</li>
+<li>A standalone inherited JSON file or a missing base is refused.</li></ul>
+<h2 id="in-the-reference">In the reference</h2>
+<p><strong>The printers of a process</strong> (the Processes manager's groups by printer and the process pickers' order). A process row of <code>library_items</code> also gives <code>printers</code> (<code>[{&quot;printer&quot;, &quot;nozzle&quot;}]</code>, empty: any printer), by the rule of the filament presets (<a href="../topics/a-filaments-variants-per-printer-and-nozzle.html">A filament's variants per printer and nozzle</a>, Import): the printers of the process's <code>compatible_printers</code> (any slicer's kept text, a JSON list or <code>&quot;a&quot;;&quot;b&quot;</code>), else the printer its name's <code>@</code> part names (&quot;0.20mm Standard @Bench X 0.6 nozzle&quot; is Bench X with a 0.6 mm nozzle), else none; each printer named without its nozzle. A printer row also gives <code>printer_names</code>, the names it goes by (its printer model, its name and its slicers' preset names, each also without the nozzle), which a process's printers are matched against in any case and spacing. The import of an installed slicer's presets (<code>import_slicer_presets</code>) keeps a process's or filament's <code>compatible_printers</code> as the slicer has it, and an empty list of a preset's own does not hide the list of the preset it inherits from.</p>
+<p><strong>Headless MCP import.</strong> <code>model_command</code> permits <code>import_print_profile</code> and <code>import_slicer_presets</code> into the design only (<code>into</code> omitted or <code>design</code>). <code>project</code> paths and library targets are refused. Source paths, including <code>folder</code>, selected presets and every inherited preset, must stay inside the configured workspace; relative paths start there. The live connection takes them by the same rules from the folders for designs (&quot;Folders for designs&quot;), its counterpart of the workspace: every source must lie in one of them with its links resolved, <code>..</code> is refused, and a relative path starts in the first folder; with no folder allowed, or a source outside them, the import is refused in words and reads nothing. There it is one undo step labelled <code>(agent)</code>, and the root chooses the printer and process read as Import from Slicer does. MCP reads neither installed slicer folders nor print libraries. For inherited JSON use <code>import_slicer_presets</code> with a copied data folder containing <code>user/&lt;account&gt;/</code> and/or <code>system/</code>; <code>import_print_profile</code> can infer this folder when its preset lies in the same layout. A standalone inherited JSON file or a missing base is refused. All array sources are checked before any entry runs, under the command memory guard. A whole call shares a limit of 4,096 file reads, 4,096 directory entries and 64 MiB of input bytes plus expanded preset snapshots, including repeated sources in an array. The existing package reader also bounds unpacked entries and reads archives in memory without extracting files.</p>
+<ul>
+<li><strong>Import.</strong> <code>import_print_profile</code> and <code>import_slicer_presets</code> merge the presets of one filament into one material: the same name before its <code>@</code> (any case: &quot;Shop PLA @Bench X&quot;, &quot;Shop PLA @Bench Y 0.6 nozzle&quot;) and the same colour. A preset is for the printers it is compatible with (its slicer's <code>compatible_printers</code>), else for the printer its name's <code>@</code> part names (&quot;@Bench X 0.6 nozzle&quot;, &quot;@MK4 0.6&quot;; a bare last number is a nozzle only when it has a decimal point and is 0.1 to 2 mm, so &quot;@Ender 3&quot; is the printer Ender 3), else for any. A preset for any printer is the base and the others its variants with the values that differ from it; without one the base is the values all of them share and each preset's other values its variants. A preset for several printers gives each a variant. Two presets for any printer, and a filament of one preset, stay as they were. The merged material is named as the filament; each variant keeps its preset's own <code>filament_settings_id</code>, so that a slicer finds its preset. A project's purge volumes follow its merged materials.</li>
+<li><strong>The printers in use.</strong> <code>import_slicer_presets</code>' <code>printers</code> (<code>[{&quot;printer&quot;, &quot;nozzle&quot;}]</code>, a nozzle null or left out for any) keeps only the presets and variants of those printers and nozzles; a preset for any printer always comes in. All when left out.</li>
+<li><strong>Materials kept apart.</strong> Designs and libraries from before have one material per preset (&quot;Shop PLA @Bench X&quot; and &quot;Shop PLA @Bench Y&quot;); they load unchanged, without variants. <code>slicer_presets</code>' <code>merge</code> lists the target's groups of them (two or more plastics of one filament and colour, one of them for a printer, that can be merged: <code>[{&quot;name&quot;, &quot;items&quot;: [{&quot;id&quot;, &quot;name&quot;}]}]</code>), <code>import_slicer_presets</code> with <code>merge_separate</code> merges them first in the same undo step (<code>merged</code> in its answer; <code>presets</code> may then be empty), and <code>merge_materials</code> merges some by id.</li></ul>
+<p>For <code>slicer_presets</code> with <code>into: &quot;user&quot;</code> and <code>review_updates: true</code>, each matching filament preset includes <code>update</code>. It names the destination material and lists its variants with current and incoming settings in My library and any active design copies. Pass that object as the preset's <code>review</code> with <code>same_name: &quot;update_print_settings&quot;</code> in <code>import_slicer_presets</code>. Use the existing <code>printers</code> filter to choose the variants. The command rejects an outdated review and returns changed materials in <code>updated</code>. It preserves appearances, physical properties, other variants and settings absent from the incoming preset. The library and active design share one undo step. An update with no differences leaves both untouched.</p>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/print-profiles.html">Print profiles</a></li>
+<li><a href="../topics/a-filaments-variants-per-printer-and-nozzle.html">A filament's variants per printer and nozzle</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

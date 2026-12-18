@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modelled threads' whole faces switched for comparisons – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="modelled-threads-whole-faces-switched-for-comparisons">Modelled threads' whole faces switched for comparisons</h1>
+<p>A modelled thread with <code>whole_faces</code> leaves a rounded profile's crests' and roots' arcs a face a turn (<a href="../topics/a-modelled-threads-faces-whole.html">A modelled thread's faces whole</a>): joined, they made a design's two rounded threads fall back, and where that time goes is not yet known. <code>MITCAD_THREAD_JOIN_ARCS=1</code> joins them as the flanks are, rational B-spline pieces of one surface (<code>same_surface</code> and <code>join_surface_pieces</code> with <code>rational</code>), so that one build compares the import with and without the join (the thread's <code>thread-trace:</code> line then names <code>whole=arcs</code>). Nothing else sets it. <code>MITCAD_THREAD_WHOLE=0</code> leaves every modelled thread a face a turn, <code>whole_faces</code> or not: the import with and without whole faces, for the operations after the threads (a design's patterns of tapped holes took about twice as long since its threads came in with whole faces). Both change the geometry a definition gives without changing the definition: compare with the result store off (<code>MITCAD_RESULT_STORE=off</code>).</p>
+<p>Under <code>MITCAD_IMPORT_TRACE</code> every join of a face's pieces (<code>join_surface_pieces</code>: the threads' whole faces and the roundings along a thread) gives <code>geometry: whole faces:</code> lines: each joined face's surface (rational or not, its degrees, poles and knots, and how many of its inner knots keep the degree's multiplicity, joints where it is not smooth), the runs of edges joined and kept (a curve rational, past its tolerance, on a seam) and the seconds of the faces, the edges and the check; a group that does not join and a result that is not valid are named.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

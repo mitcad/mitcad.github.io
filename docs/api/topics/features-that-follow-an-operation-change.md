@@ -1,0 +1,11 @@
+# Features that follow an operation change
+
+An `edit_feature` that changes a feature's operation between modifying bodies (Join, Cut, Intersect) and making them (New Body, New Component), or between New Body and New Component, takes along the later features that work only on the geometry the feature makes: a fillet on the extrude's edges, a fillet on that fillet's faces, a sketch on one of its faces.
+
+- **Join (Cut, Intersect) to New Body or New Component**: their references to the body the feature changed before (`"body": "F4.b0"`) become the body that now carries its geometry (`F8.b0`; with several, the one on which their names of the feature's faces and edges resolve), and for New Component they move into the component the feature makes. Their topological names stay as they are and resolve on that body.
+- **New Body or New Component back to Join (Cut, Intersect)**: back onto the body the feature now merges into (or cuts), in the feature's own component, so that the component it made can go.
+- **New Body and New Component edited into each other**: they move between the components, their body the same.
+
+A later feature follows when it refers to the edited feature or to a feature that already followed, and to nothing else once its references to the old bodies are set aside. A feature that also names the old body's own faces or edges (a fillet of an edge of the extrude and one of the block it joined) stays where it is and reports the reference that went, with its places, as before; so does one that names only the old body (a Scale of it) and one whose names of the feature's geometry resolve on none of the bodies the feature now makes (an edge that existed only by the join). A feature of the made component that does not follow keeps the component: the edit back to Join is then refused as before ("has features or occurrences of its own"). The edit and the moves are one undo step.
+
+The body each feature follows to is found by evaluating the edited feature with the features before it (from the cache; the features after it are not evaluated for that). The `timeline` query gives a feature that makes a component its `made_component`, and the timeline marks it in that component's colour (the features that followed are in the component, `component`), at once after the edit.

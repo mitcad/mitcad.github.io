@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAM: each failed operation of a Generate marked – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="cam-each-failed-operation-of-a-generate-marked">CAM: each failed operation of a Generate marked</h1>
+<p><code>cam_generate</code> keeps what it could not compute: an operation that fails for its own reason (its tool not in the machine's tool library, nothing to cut, a value it cannot use) is given by <code>cam_setups</code> and <code>cam_operations</code> with <code>state</code> <code>failed</code> and its <code>error</code> in words, as long as its inputs are what they were at that Generate (its fingerprint, see <strong>Out of date</strong> in the CAM section). An edit or an undo that changes its inputs leaves the failure behind (<code>out_of_date</code> or <code>not_generated</code> again); one that brings them back brings it back, as Generate would fail the same way. A later successful Generate clears it; Generate of one setup changes only that setup's operations. Up to date and suppressed operations keep their states. The failures are runtime state of the open document (a side cache): not saved, not undone, not in the file.</p>
+<p>A setup that cannot be computed at all, its work frame not found or no machine while it has operations to compute, is the setup's <code>error</code> in Generate's answer; its operations are listed failed with that reason there but are not marked failed in <code>cam_setups</code> (the setup's <code>work</code> gives a work frame's error, and the setup's own <code>error</code> either reason, see &quot;CAM: a setup without a machine gives its error&quot;).</p>
+<p>The app's Browser shows a failed operation's row in the error's color with &quot;Generate could not compute it: …&quot; in its tooltip, and Generate's message band says how many operations failed and, apart, how many setups could not be computed, each with the first one's reason.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

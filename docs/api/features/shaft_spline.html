@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>shaft_spline – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="shaft_spline"><code>shaft_spline</code></h1>
+<p>A <code>shaft_spline</code> feature cuts spline teeth into a cylindrical face: on a shaft an external spline, in a bore an internal one; involute by ISO 4156 or DIN 5480, straight-sided by ISO 14.</p>
+<p>A feature definition of type <code>shaft_spline</code> is the <code>def</code> of <a href="../commands/add_feature.html">add_feature</a> and <a href="../commands/edit_feature.html">edit_feature</a>, and what the <code>feature</code> query gives; its section: <a href="../topics/shaft-splines.html">Shaft splines</a>.</p>
+<h2 id="fields">Fields</h2>
+<p>The section below describes its fields.</p>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{&quot;type&quot;: &quot;shaft_spline&quot;, &quot;body&quot;: &quot;F1.b0&quot;, &quot;face&quot;: &quot;F1:side0&quot;, &quot;standard&quot;: &quot;iso_4156&quot;,
+ &quot;module&quot;: 2.5, &quot;teeth&quot;: 24, &quot;fit&quot;: &quot;f&quot;, &quot;length&quot;: 30, &quot;run_out&quot;: 4, &quot;near&quot;: [31, 0, 39]}
+{&quot;type&quot;: &quot;shaft_spline&quot;, &quot;body&quot;: &quot;F3.b0&quot;, &quot;face&quot;: &quot;F4:side0&quot;, &quot;mate&quot;: &quot;F2&quot;}
+{&quot;type&quot;: &quot;shaft_spline&quot;, &quot;body&quot;: &quot;F3.b0&quot;, &quot;face&quot;: &quot;F4:side0&quot;, &quot;mate&quot;: &quot;F2&quot;,
+ &quot;mate_link&quot;: {&quot;source&quot;: &quot;O1&quot;, &quot;target&quot;: &quot;O2&quot;}}
+{&quot;type&quot;: &quot;shaft_spline&quot;, &quot;body&quot;: &quot;F9.b0&quot;, &quot;face&quot;: &quot;F9:side0&quot;, &quot;standard&quot;: &quot;din_5480&quot;,
+ &quot;reference_diameter&quot;: 25, &quot;module&quot;: 1.25, &quot;teeth&quot;: 18}
+{&quot;type&quot;: &quot;shaft_spline&quot;, &quot;body&quot;: &quot;F14.b0&quot;, &quot;face&quot;: &quot;F14:side0&quot;, &quot;standard&quot;: &quot;iso_14&quot;, &quot;size&quot;: &quot;6x23x26&quot;}</code></pre>
+<h2 id="in-the-reference">In the reference</h2>
+<p>A <code>shaft_spline</code> feature cuts spline teeth into a cylindrical face: on a shaft an external spline, in a bore an internal one; involute by ISO 4156 or DIN 5480, straight-sided by ISO 14. A bore's spline can take an external spline's sizes (<code>mate</code>), of its own component or of another one (<code>mate_link</code>). The command is Shaft Spline in Solid › Create › Machine Elements.</p>
+<pre><code class="language-json">{&quot;type&quot;: &quot;shaft_spline&quot;, &quot;body&quot;: &quot;F1.b0&quot;, &quot;face&quot;: &quot;F1:side0&quot;, &quot;standard&quot;: &quot;iso_4156&quot;,
+ &quot;module&quot;: 2.5, &quot;teeth&quot;: 24, &quot;fit&quot;: &quot;f&quot;, &quot;length&quot;: 30, &quot;run_out&quot;: 4, &quot;near&quot;: [31, 0, 39]}
+{&quot;type&quot;: &quot;shaft_spline&quot;, &quot;body&quot;: &quot;F3.b0&quot;, &quot;face&quot;: &quot;F4:side0&quot;, &quot;mate&quot;: &quot;F2&quot;}
+{&quot;type&quot;: &quot;shaft_spline&quot;, &quot;body&quot;: &quot;F3.b0&quot;, &quot;face&quot;: &quot;F4:side0&quot;, &quot;mate&quot;: &quot;F2&quot;,
+ &quot;mate_link&quot;: {&quot;source&quot;: &quot;O1&quot;, &quot;target&quot;: &quot;O2&quot;}}
+{&quot;type&quot;: &quot;shaft_spline&quot;, &quot;body&quot;: &quot;F9.b0&quot;, &quot;face&quot;: &quot;F9:side0&quot;, &quot;standard&quot;: &quot;din_5480&quot;,
+ &quot;reference_diameter&quot;: 25, &quot;module&quot;: 1.25, &quot;teeth&quot;: 18}
+{&quot;type&quot;: &quot;shaft_spline&quot;, &quot;body&quot;: &quot;F14.b0&quot;, &quot;face&quot;: &quot;F14:side0&quot;, &quot;standard&quot;: &quot;iso_14&quot;, &quot;size&quot;: &quot;6x23x26&quot;}</code></pre>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td><code>body</code>, <code>face</code></td><td>the body and its cylindrical face, a shaft's side or a bore's wall</td></tr>
+<tr><td><code>near</code></td><td>the pick (mm): the spline starts at the face's end nearer it (else its low end)</td></tr>
+<tr><td><code>flip</code></td><td>start from the face's other end</td></tr>
+<tr><td><code>standard</code></td><td><code>iso_4156</code>, <code>din_5480</code> or <code>iso_14</code>; not with <code>mate</code></td></tr>
+<tr><td><code>module</code></td><td>ISO 4156 and DIN 5480 (mm)</td></tr>
+<tr><td><code>teeth</code></td><td>ISO 4156 and DIN 5480: a whole number from 6 to 100</td></tr>
+<tr><td><code>reference_diameter</code></td><td>DIN 5480: d_B (mm)</td></tr>
+<tr><td><code>pressure_angle</code></td><td>ISO 4156: 30 (default), 37.5 or 45 degrees</td></tr>
+<tr><td><code>root</code></td><td>ISO 4156: <code>flat</code> (the default at 30 degrees, which alone has it) or <code>fillet</code></td></tr>
+<tr><td><code>size</code></td><td>ISO 14: keys x minor x major diameter, <code>6x23x26</code>, light or medium series</td></tr>
+<tr><td><code>fit</code></td><td>the external spline's: <code>h</code> (default), <code>f</code>, <code>e</code> or <code>d</code>; a bore's is H</td></tr>
+<tr><td><code>length</code></td><td>along the axis (mm); default the rest of the face</td></tr>
+<tr><td><code>offset</code></td><td>from the end started from (mm); default 0</td></tr>
+<tr><td><code>run_out</code></td><td>past <code>length</code> (mm): the spaces' depth falls on a cone to nothing; default 0</td></tr>
+<tr><td><code>angle</code></td><td>tooth 1's angle about the axis; default 0; not with <code>mate</code></td></tr>
+<tr><td><code>mate</code></td><td>an external spline feature: its standard, sizes and angle</td></tr>
+<tr><td><code>mate_link</code></td><td>the mate is another component's: the occurrence paths from the root to its component (<code>source</code>) and to this feature's (<code>target</code>, left out in the root), as a seat's <code>link</code></td></tr>
+</tbody></table></div>
+<p><strong>Sizes.</strong> All diameters are of the basic profile; z teeth, module m.</p>
+<ul>
+<li><strong>ISO 4156:</strong> pitch diameter m z, base diameter m z cos α; the teeth and the spaces π m / 2 wide at the pitch circle. External major and minor diameter m (z + 1) and m (z - 1.5) at 30 degrees with a flat root, m (z - 1.8) with a fillet root, m (z + 0.9) and m (z - 1.4) at 37.5, m (z + 0.8) and m (z - 1.2) at 45 degrees; internal m (z + 1.5), m (z + 1.8), m (z + 1.4), m (z + 1.2) and m (z - 1), m (z - 0.9), m (z - 0.8). Root fillets 0.2 m (flat root) and 0.4 m, 0.3 m, 0.25 m (fillet root).</li>
+<li><strong>DIN 5480:</strong> pitch diameter m z, 30 degrees, profile shift x m = (d_B - m z - 1.1 m) / 2, which must lie from -0.05 to 0.45 (one or two tooth counts for a size; others are refused with the counts that fit); teeth and hub spaces π m / 2 + 2 x m tan 30° wide at the pitch circle; shaft d_B - 0.2 m and d_B - 2.2 m, hub d_B and d_B - 2 m; root fillets 0.16 m.</li>
+<li><strong>ISO 14:</strong> N keys of width B parallel to their middle from the minor diameter d to the major diameter D, sharp corners; the light series 6x23x26 to 10x112x120 and the medium series 6x11x14 to 10x112x125 with their B (each row checked against the standard's table).</li>
+<li><strong>Fit:</strong> the deviation of <code>f</code>, <code>e</code> or <code>d</code> is ISO 286's fundamental deviation of a shaft (tabulated up to 500 mm; checked against ISO 286-1's table): an involute spline's teeth are that much thinner at the pitch circle (each flank half of it), its major and minor diameters smaller by it over tan α; a straight-sided spline's width, minor and major diameters each smaller by the deviation of their own size.</li></ul>
+<p><strong>Geometry.</strong> Involute flanks are B-splines within 1e-7 mm of the base circle's involute, radial below the base circle; each root corner is a fillet of the standard's radius tangent to flank and root circle, or one full round where two do not fit. Tooth 1 (a bore's space 1) lies <code>angle</code> from the x axis a plane square to the axis has without one, the axis taken the way whose first non-zero coordinate is positive, so a mate's spaces lie on its shaft's teeth whichever end each starts from.</p>
+<p><strong>Mating another component's spline</strong>. A hub and its shaft are usually two components. With <code>mate_link</code> the bore's spline takes the sizes of the shaft component's spline and its angle from where the two are assembled: every spline keeps the frame <code>spline</code> in its result (its <code>mounts</code>: on the axis where it starts, x through tooth 1, z along the axis); the mate's frame is moved into the hub's component by the placements at this point of the timeline (<code>placement(target)⁻¹ · placement(source)</code>, as linked geometry) and tooth 1's direction there is measured about the bore's axis, so the spaces lie on the shaft's teeth in the assembly. The hub's spline follows a change of the shaft's spline (its sizes, its tooth count, its angle) and a move of either occurrence. Deleting the shaft's spline takes the mating spline with it as any reference does (alone it is refused, naming it); a mate that is suppressed or failed, an occurrence that no longer leads to the mate's component, a mate of another component without <code>mate_link</code>, and a shaft whose axis lies across the bore where they are assembled fail the hub's spline on the timeline, in words. The link follows the occurrences when features move into a new component or a component is reparented, as other links do.</p>
+<ul>
+<li>A shaft wider than the major diameter is turned down to it, a thinner one refused; a bore narrower than the internal minor diameter is turned out to it, a wider one refused.</li>
+<li>The run-out's roots rise on a cone from the root circle to the shaft's surface (in a bore, fall from the major circle to the bore's).</li>
+<li>The body keeps its id. Faces: <code>tip(k)</code>, <code>root(k)</code> (inside, tips on the minor circle), <code>flank_a(k)</code>, <code>flank_b(k)</code> (clockwise side first, seen along the axis), <code>form_a/b(k)</code> below the base circle, <code>fillet_a/b(k)</code>, the ends <code>start</code>, <code>end</code>, a run-out's cone <code>side0</code>.</li>
+<li>A <a href="../topics/hole-callouts-and-the-reference-look.html">hole callout</a> on a spline's face writes <code>EXT 24z x 2.5m x 30P x f ISO 4156</code> (<code>INT</code>, <code>H</code> in a bore, <code>R</code> a fillet root), <code>DIN 5480 W 25x1.25x18 e</code> (hub <code>N</code>), <code>ISO 14 6x23x26 f</code>.</li></ul>
+<p><strong>Refused, in words:</strong> fields a standard needs or does not take, sizes with <code>mate</code>, values outside the standards (angle, root, teeth, DIN 5480 counts, ISO 14 sizes), a fit in a bore, a mate that is no external spline or a mating spline on a shaft, <code>mate_link</code> without <code>mate</code>, a face not round, lengths not greater than zero, negative offsets or run-outs, pointed teeth.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

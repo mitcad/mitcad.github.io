@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>gear_drive_values – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="gear_drive_values"><code>gear_drive_values</code></h1>
+<p>Gives the derived values of a gear drive, such as a planetary set's ring teeth, center distance and ratios.</p>
+<p>A query of <a href="../topics/gear-drive.html">Gear Drive</a>. Asked as <code>{&quot;query&quot;: &quot;gear_drive_values&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>drive</code></td><td></td><td></td><td></td><td></td><td></td></tr>
+</tbody></table></div>
+<p>The fields as the reference lists them; a blank Required means it does not say.</p>
+<h2 id="example">Example</h2>
+<p>The reference has no example of it.</p>
+<h2 id="result">Result</h2>
+<p><code>type</code>; a planetary set's <code>ring_teeth</code>, <code>centre_distance</code>, <code>ratios</code> (<code>ring_fixed</code>: sun turns per carrier turn <code>1 + zr/zs</code>; <code>sun_fixed</code>: ring turns per carrier turn <code>1 + zs/zr</code>; <code>carrier_fixed</code>: sun turns per ring turn <code>-zr/zs</code>, negative as they turn opposite ways), <code>fixed</code>, <code>input</code>, <code>output</code>, <code>ratio</code> (the fixed member's), <code>pitch_diameters</code> (<code>sun</code>, <code>planet</code>, <code>ring</code>), <code>outside_diameter</code> (the ring's); a gear train's <code>ratio</code> (input turns per output turn, negative when the output turns the other way), <code>centre_distances</code>, <code>shafts</code>, <code>pitch_diameters</code>; a rack and pinion's <code>pitch_diameter</code>, <code>travel_per_turn</code>, <code>rack_teeth</code>, <code>rack_length</code>; a bevel pair's <code>ratio</code>, <code>pitch_angles</code>, <code>shaft_angle</code>, <code>cone_distance</code>, <code>pitch_diameters</code>; or <code>error</code> with the refusal in words</p>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li><strong>Refused in words</strong> (the command, and <code>error</code> of <code>gear_drive_values</code>): a planetary set whose planets cannot be spaced evenly (<code>the planets cannot be spaced evenly: the sun's and the ring's teeth together must divide by the number of planets</code>), whose planets touch each other (the distance of neighbouring planets' axes not more than a planet's tip diameter), a bore reaching its gear's tooth roots, tooth counts that are not whole numbers of at least 5 (a rack's 1), a compound train of an odd number of gears, a bevel pair's face width of half its cone distance or more.</li>
+<li>A gear, joint or link that fails refuses the drive with its failure; nothing of the drive stays then, and the undo and redo steps are as they were.</li>
+<li><code>type</code>; a planetary set's <code>ring_teeth</code>, <code>centre_distance</code>, <code>ratios</code> (<code>ring_fixed</code>: sun turns per carrier turn <code>1 + zr/zs</code>; <code>sun_fixed</code>: ring turns per carrier turn <code>1 + zs/zr</code>; <code>carrier_fixed</code>: sun turns per ring turn <code>-zr/zs</code>, negative as they turn opposite ways), <code>fixed</code>, <code>input</code>, <code>output</code>, <code>ratio</code> (the fixed member's), <code>pitch_diameters</code> (<code>sun</code>, <code>planet</code>, <code>ring</code>), <code>outside_diameter</code> (the ring's); a gear train's <code>ratio</code> (input turns per output turn, negative when the output turns the other way), <code>centre_distances</code>, <code>shafts</code>, <code>pitch_diameters</code>; a rack and pinion's <code>pitch_diameter</code>, <code>travel_per_turn</code>, <code>rack_teeth</code>, <code>rack_length</code>; a bevel pair's <code>ratio</code>, <code>pitch_angles</code>, <code>shaft_angle</code>, <code>cone_distance</code>, <code>pitch_diameters</code>; or <code>error</code> with the refusal in words</li></ul>
+<h2 id="in-the-reference">In the reference</h2>
+<p><strong>Refused in words</strong> (the command, and <code>error</code> of <code>gear_drive_values</code>): a planetary set whose planets cannot be spaced evenly (<code>the planets cannot be spaced evenly: the sun's and the ring's teeth together must divide by the number of planets</code>), whose planets touch each other (the distance of neighbouring planets' axes not more than a planet's tip diameter), a bore reaching its gear's tooth roots, tooth counts that are not whole numbers of at least 5 (a rack's 1), a compound train of an odd number of gears, a bevel pair's face width of half its cone distance or more. A gear, joint or link that fails refuses the drive with its failure; nothing of the drive stays then, and the undo and redo steps are as they were.</p>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/gear-drive.html">Gear Drive</a></li>
+<li><a href="../topics/gear-drive-housing-lists-edit-in-place-and-the-worm-drive.html">Gear Drive: housing, lists, edit in place and the worm drive</a></li>
+<li><a href="../topics/gear-drive-the-crown-drive-and-driven-values-kept-by-an-edit.html">Gear Drive: the crown drive and driven values kept by an edit</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

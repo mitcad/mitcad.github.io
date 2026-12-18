@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sheet_face – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="sheet_face"><code>sheet_face</code></h1>
+<p>A <code>sheet_face</code> (Sheet rules and base Face) takes two more optional fields:</p>
+<p>A feature definition of type <code>sheet_face</code> is the <code>def</code> of <a href="../commands/add_feature.html">add_feature</a> and <a href="../commands/edit_feature.html">edit_feature</a>, and what the <code>feature</code> query gives; its section: <a href="../topics/face-options-thickness-side-and-bend-edges.html">Face options: thickness side and Bend Edges</a>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>thickness_side</code></td><td></td><td></td><td></td><td>no</td><td><code>&quot;default&quot;</code> (left out when saved), <code>&quot;flipped&quot;</code> or <code>&quot;symmetric&quot;</code>: which side of the sketch plane the material lies on.</td></tr>
+<tr><td><code>bend_edges</code></td><td></td><td></td><td></td><td></td><td><code>true</code> with <code>body</code>: a face whose sketch is in no panel's plane is joined to the sheet by a bend of the rules' radius (Bend Edges).</td></tr>
+</tbody></table></div>
+<p>Lengths are in mm and angles in radians; every length, angle, count and factor is a value (a number or an expression). A blank Required means the reference does not say; <code>type</code> is always required.</p>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;add_feature&quot;,
+  &quot;def&quot;: {
+    &quot;cmd&quot;: &quot;add_feature&quot;,
+    &quot;def&quot;: {
+      &quot;bend_edges&quot;: true,
+      &quot;body&quot;: &quot;F3.b0&quot;,
+      &quot;profiles&quot;: [
+        {
+          &quot;region&quot;: &quot;r{c1[c4,c2],c2[c1,c3],c3[c2,c4],c4[c3,c1]}&quot;,
+          &quot;sketch&quot;: &quot;F6&quot;
+        }
+      ],
+      &quot;rules&quot;: &quot;F1&quot;,
+      &quot;type&quot;: &quot;sheet_face&quot;
+    }
+  }
+}</code></pre>
+<h2 id="in-the-reference">In the reference</h2>
+<p>A <code>sheet_face</code> (Sheet rules and base Face) takes two more optional fields:</p>
+<ul>
+<li><code>thickness_side</code>: <code>&quot;default&quot;</code> (left out when saved), <code>&quot;flipped&quot;</code> or <code>&quot;symmetric&quot;</code>: which side of the sketch plane the material lies on. The default is the rules' <code>reference_side</code> (front: offsets 0 to <code>+t</code> along the sketch normal; back: <code>-t</code> to 0); flipped is the other side; symmetric is <code>-t/2</code> to <code>+t/2</code>. A flipped panel keeps its front surface on the sketch plane with its material running the other way (a chart whose <code>front_to_back_sign</code> is negative), so the panel's reference surface stays the sketch plane; a symmetric one has its front surface <code>t/2</code> below it. A face joined in a panel's plane (<code>body</code>, below) takes the panel's thickness and refuses any side but the default: <code>a face joined in the plane of a panel takes the panel's thickness; leave its thickness side at the default</code>.</li>
+<li><code>bend_edges</code>: <code>true</code> with <code>body</code>: a face whose sketch is in no panel's plane is joined to the sheet by a bend of the rules' radius (Bend Edges). Without <code>body</code> it is refused (<code>Bend Edges join a face to a sheet: choose the sheet the face joins</code>). A face in a panel's plane is joined there as before, whatever <code>bend_edges</code> says.</li></ul>
+<pre><code class="language-json">{&quot;cmd&quot;:&quot;add_feature&quot;,&quot;def&quot;:{&quot;type&quot;:&quot;sheet_face&quot;,&quot;rules&quot;:&quot;F1&quot;,&quot;body&quot;:&quot;F3.b0&quot;,
+ &quot;bend_edges&quot;:true,&quot;profiles&quot;:[{&quot;sketch&quot;:&quot;F6&quot;,&quot;region&quot;:&quot;r{c1[c4,c2],c2[c1,c3],c3[c2,c4],c4[c3,c1]}&quot;}]}}</code></pre>
+<p>Bend Edges (<code>bend_face</code>): one straight edge of the face's regions runs along a free straight edge of a planar panel of the body (parallel to it, overlapping it, and on the edge's end face or within the sheet's thickness of it). The face's regions become panels of the sheet, as a new body's would (slots from the settled <code>panel_slots</code>), on the side of the sketch plane <code>thickness_side</code> says, and a bend joins them to that edge as Bend joins two placed sheets: the bend's angle is the angle between the panel and the face (towards the face's side of the edge), its radius and allowance the rules'; both keep their planes, the panel is cut back to the bend's tangent line on it (the Face's generated curve 13, unless the face already starts there) and the face to the bend's tangent line on the face (generated curve 53). The bend is slot 0 of the Face, its strip curves 40 to 43; the face's panels take the bend's front and back surfaces. So a 90-degree face drawn upright on a panel's edge with its material over the panel (<code>y = 0..2</code> at the edge <code>y = 0</code> of a <code>t = 2</code>, <code>r = 3</code> sheet) cuts the panel back by <code>r + t</code> and starts <code>r + t</code> above it; with its material outside the edge, by <code>r</code>. Refused in words: no such edge (<code>the face has no straight edge on or near a free straight edge of the sheet, where Bend Edges would join it</code>), several, a face across the edge's line, a face farther out than the bend reaches, and a panel or face shorter than the bend's setback. Unfold, Refold, the Flat Pattern and later flanges treat the bend as any other. A face edge shorter or longer than the sheet's edge, and one bend per separate part of the face: &quot;Face Bend Edges: partial-width bends and several bends in one feature&quot; below.</p>
+<p>The desktop Face panel (<code>sheetFaceCommand</code>; app/COMMANDS.md, &quot;Face: Join, Thickness Side and Bend Edges&quot;) sends <code>body</code> with the target's rules, <code>bend_edges</code> and <code>thickness_side</code>.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

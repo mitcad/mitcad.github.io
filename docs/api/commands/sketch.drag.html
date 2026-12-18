@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sketch.drag – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="sketchdrag"><code>sketch.drag</code></h1>
+<p>Pulls geometry as far as the constraints allow.</p>
+<p>A command of <a href="../topics/sketch-commands.html">Sketch commands</a>. Run as <code>{&quot;cmd&quot;: &quot;sketch.drag&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>sketch</code></td><td>string</td><td></td><td></td><td>yes</td><td>The sketch (a planar sketch's uid)</td></tr>
+<tr><td><code>by</code></td><td>array of number</td><td>mm</td><td></td><td>no</td><td>An offset [dx, dy]: [x, y] in mm, sketch coordinates (numbers only)</td></tr>
+<tr><td><code>entities</code></td><td>array of string</td><td></td><td></td><td>no</td><td>Instead of entity: a selection dragged together by by</td></tr>
+<tr><td><code>entity</code></td><td>string</td><td></td><td></td><td>no</td><td>A point (with to) or a curve (with by, radius, or from and to)</td></tr>
+<tr><td><code>from</code></td><td>array of number</td><td>mm</td><td></td><td>no</td><td>The grabbed point of a curve, with to: an ellipse's rim changes the radii its held points leave free: [x, y] in mm, sketch coordinates (numbers only)</td></tr>
+<tr><td><code>radius</code></td><td>number</td><td>mm</td><td></td><td>no</td><td>A circle's or arc's target radius, mm</td></tr>
+<tr><td><code>to</code></td><td>array of number</td><td>mm</td><td></td><td>no</td><td>A point's target, or where a curve's grabbed point (from) goes: [x, y] in mm, sketch coordinates (numbers only)</td></tr>
+</tbody></table></div>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;sketch.drag&quot;,
+  &quot;entity&quot;: &quot;p3&quot;,
+  &quot;sketch&quot;: &quot;F1&quot;,
+  &quot;to&quot;: [
+    12,
+    4
+  ]
+}</code></pre>
+<h2 id="result">Result</h2>
+<p>Notes: pulls as far as the constraints allow; a derived offset's curve or point pulls its source chain by as much; <code>entities</code> drags a selection together (see <a href="../topics/sketch-commands.html#dragging-a-selection">Dragging a selection</a>); an ellipse's rim by <code>from</code> and <code>to</code> changes the radii its held points leave free (see Dragging an ellipse's rim)</p>
+<h2 id="in-the-reference">In the reference</h2>
+<p>The positions, curves and status come from the sketch's last evaluation while it succeeded and was made from the definition and the parameter values the document has now (the definition the result cache keeps with the evaluation, and the values it read). A sketch with projections, one that failed, is rolled back or suppressed, or whose definition or values changed since is solved by the query, with the same result. The document also keeps the last answers, each with the sketch's definition, its evaluation, warnings and the parameters it was made from: asked again while none of them changed, the query answers at once. A drag's edit stores the drag's own solve instead of solving its result again, so one <code>sketch.drag</code> solves twice: the drag and the recompute.</p>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/feature-definitions.html#sketch">Feature definitions › sketch</a></li>
+<li><a href="../topics/commands.html#undo-revisions-and-the-saved-state">Commands › Undo, revisions and the saved state</a></li>
+<li><a href="../topics/sketch-commands.html">Sketch commands</a></li>
+<li><a href="../topics/sketch-commands.html#dragging-a-selection">Sketch commands › Dragging a selection</a></li>
+<li><a href="../topics/sketch-commands.html#placed-dimension-values-follow-translated-geometry">Sketch commands › Placed dimension values follow translated geometry</a></li>
+<li><a href="../topics/dragging-an-ellipses-rim.html">Dragging an ellipse's rim</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

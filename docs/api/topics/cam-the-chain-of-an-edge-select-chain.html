@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAM: the chain of an edge, Select Chain – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="cam-the-chain-of-an-edge-select-chain">CAM: the chain of an edge, Select Chain</h1>
+<p>GitHub mitcad/: a contour round a slot, a hole or a part's outside took every edge clicked one by one. The <code>cam_edge_chain</code> query gives the whole outline one picked edge stands for: the face beside the edge that is level with the setup's work plane (its plane, placed by the occurrence the edge was picked in, across the work Z), and the edges of that face's boundary loop that holds the edge, starting at the edge and going round the loop counterclockwise seen from above the work plane, however the geometry kernel lists or turns them. The face's other loops (the outside of a slot's face, its holes) stay out; the loop is followed corner to corner, not along tangency only, so a rectangular slot gives its four edges. The application's <strong>Select Chain</strong> (app/COMMANDS.md, the Contour panel's Outlines) adds them.</p>
+<div class="table"><table>
+<thead><tr><th>Query</th><th>Fields</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>cam_edge_chain</code></td><td><code>setup</code> (id or name), <code>body</code>, <code>edge</code> (its name), <code>occurrence</code> (the path it was picked in, as an operation's input; left out: the body's only placement)</td><td><code>{face, edges}</code>: the level face's name and the loop's edge names in order</td></tr>
+</tbody></table></div>
+<p>Refused in words, nothing else changed: an unknown setup, a body not at the timeline marker, a placement that cannot be told (a component placed more than once without <code>occurrence</code>), and a boundary that does not say which loop is meant:</p>
+<ul>
+<li>an edge beside no level face (a vertical edge): &quot;The edge borders no face level with the work plane: pick its edges one by one.&quot;;</li>
+<li>an edge between two level faces: &quot;The edge lies between two faces level with the work plane: pick its edges one by one.&quot;;</li>
+<li>an edge not found in the level face's boundary: &quot;The edge is not found round the level face beside it: pick its edges one by one.&quot;;</li>
+<li>a loop that meets another loop at a corner (more than one way on): &quot;The outline round the edge meets another outline at a corner: pick its edges one by one.&quot;;</li>
+<li>a loop that does not close: &quot;The outline round the edge does not close: pick its edges one by one.&quot;;</li>
+<li>a loop with an open edge without a lasting name: &quot;The outline round the edge has an edge that cannot be picked: pick its edges one by one.&quot;</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sheet_process – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="sheet_process"><code>sheet_process</code></h1>
+<p>Gives the sheet-metal process profile of a component and the commands that profile offers.</p>
+<p>A query of <a href="../topics/sheet-process-profiles.html">Sheet process profiles</a>. Asked as <code>{&quot;query&quot;: &quot;sheet_process&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<p>The reference's text below describes its fields.</p>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;query&quot;: &quot;sheet_process&quot;
+}</code></pre>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li>A board box of a standard style from its options: board rules (<code>process</code> <code>board</code>, a measured <code>bend_deduction</code>), the blank's outline as a sketch, its creases as another, a Face of the blank and a Fold at every crease, and the Flat Pattern item; one undo step &quot;Standard Box&quot; (refused, it leaves nothing).</li></ul>
+<h2 id="in-the-reference">In the reference</h2>
+<p><code>process</code> is <code>metal</code>, <code>board</code> or <code>laser_sheet</code>; left out, the rules' component's material gives it: the material's own <code>sheet_process</code> (<code>create_material</code> and <code>edit_material</code> take it, null takes it away), else its class's (metal for Metal, laser sheet for Wood and General Plastic), else metal. Board is never guessed from a class: a board material says so by its <code>sheet_process</code>. <code>kerf</code> (mm, at least 0, default 0) is the width the cutting beam takes away: Cut sheets compensate for it, and a kerf bend's slits take it as their width. <code>flute</code> names the board's flute for the crease table.</p>
+<h3 id="sheet-process-profiles--standard-boxes">Sheet process profiles &gt; Standard boxes</h3>
+<p>A board box of a standard style from its options: board rules (<code>process</code> <code>board</code>, a measured <code>bend_deduction</code>), the blank's outline as a sketch, its creases as another, a Face of the blank and a Fold at every crease, and the Flat Pattern item; one undo step &quot;Standard Box&quot; (refused, it leaves nothing). The answer names the <code>rules</code>, <code>outline</code>, <code>creases</code>, <code>face</code>, <code>body</code> and <code>folds</code>. <code>length</code>, <code>width</code> and <code>height</code> are inside sizes, mm. The board is <code>board</code>, one of <code>sheet_process</code>'s <code>boards</code> (folding carton 0.5 mm, E, B, C flute and BC double wall corrugated board, corrugated polypropylene 3, 4 and 5 mm), whose thickness, flute and crease deduction are taken unless <code>thickness</code>, <code>flute</code> or <code>deduction</code> are given (the deductions are starting values: calibrate them from a folded sample); without a board, <code>thickness</code> is needed and the deduction defaults to the thickness. <code>radius</code> (the creases' inside radius) defaults to an eighth of the thickness, <code>glue_flap</code> to 30 mm, <code>tuck</code> to a third of the height, at most 20 mm (a folder's: below), <code>tabs</code> (a folder's locking tabs on each turned over wall) to the style's. <code>&quot;folded&quot;: false</code> leaves the blank flat with its creases.</p>
+<h3 id="sheet-process-profiles--marks-profile-layers-and-flat-pack-editing">Sheet process profiles &gt; Marks, profile layers and Flat Pack editing</h3>
+<p>A cut sheet's part takes <code>marks</code> (<code>add_cut_sheet_parts</code> with the parts, <code>edit_cut_sheet_part</code> in place of the part's): <code>[{&quot;sketch&quot;:&quot;F9&quot;,&quot;kind&quot;:&quot;engrave&quot;}]</code>, <code>kind</code> <code>engrave</code> or <code>score</code>. Each sketch's curves and text outlines (construction curves left out) are laid on the part along the face it is seen along (on a Flat Pattern part, in its fixed panel's plane, mirrored for a back view) and placed with it; <code>export_cut_sheet</code> writes them on the part's profile's engrave and score layers (<code>ENGRAVE</code>, <code>SCORE</code> for laser sheet and metal; <code>PRINT</code>, <code>SCORE</code> for board) and as SVG layers. A Flat Pattern part's bend lines take its profile's bend layers (<code>BEND_UP</code> and <code>BEND_DOWN</code> for metal, <code>CREASE</code> and <code>CREASE_REVERSE</code> for board, <code>SCORE</code> for laser sheet), and a kerf bend's slits are cut on <code>CUT_INNER</code> in place of its line. A part's profile is its body's sheet rules', else its component's material's, else metal. The Materials window's <strong>Sheet Process</strong> (By Class, naming the class's, or Metal, Board, Laser Sheet) sets a material's <code>sheet_process</code> (<code>edit_material</code>). <code>export_die_line</code> takes <code>marks</code> too, laid on the Flat Pattern's fixed panel.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

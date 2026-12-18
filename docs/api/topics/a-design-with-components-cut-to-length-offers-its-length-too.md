@@ -1,0 +1,5 @@
+# A design with components cut to length offers its length too
+
+A library design whose components are joined by joints (a piano hinge, a rail with its carriage) and that the manifest cuts to length (`build.length`) is linked with its components and options when it is inserted with options. This holds for `insert_component` with `library` and `parameters`, `set_component_parameters` (Edit Options), `update_library_parts` (another version or row), an edit of a parameter the options are bound to, `set_occurrence_parameters`, the component's options (`component_options`) and the `configure` query, and Show as Envelope in its options. So a hinge inserted with `L` = 360 mm is named and designated by its length (`Piano hinge L=360`), its options offer `L` from the shortest to the longest, and another option changed keeps the length. A design with the option, a design not cut to length and a design file linked with options (which has no manifest) are read as before.
+
+The parts library has no design with components up to 2.13.0; a library of one's own may have one.

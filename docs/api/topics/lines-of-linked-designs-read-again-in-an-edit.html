@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lines of linked designs read again in an edit – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="lines-of-linked-designs-read-again-in-an-edit">Lines of linked designs read again in an edit</h1>
+<p>A design linked with its components and options is read again in its options not only by <code>update_link</code> and <code>update_links</code> but also by Edit Options (<code>set_component_parameters</code>) and by the refresh after a parameter edit that changes a bound value (<code>set_parameter</code> and every other command that changes this design's parameters: the tree follows them in the same undo step). Reading it again writes the lines <code>update_link</code> gives in its <code>messages</code>, for example <code>&quot;slide:1: its own value of Joint1 is dropped, as slide.mitcad no longer has the joint&quot;</code> when the new options leave out a joint that a flexible placement held its own value of. Those lines were dropped before; now every command's answer gives them as <code>link_messages</code> (an array of texts, left out when there are none), in the same words as Update Link's line for the same change:</p>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;set_component_parameters&quot;, &quot;component&quot;: &quot;slide&quot;, &quot;config&quot;: &quot;L450&quot;}
+→ {&quot;component&quot;: &quot;C3&quot;, …, &quot;refused&quot;: null,
+   &quot;link_messages&quot;: [&quot;slide:1: its own value of Joint1 is dropped, as slide.mitcad no longer has the joint&quot;]}
+{&quot;cmd&quot;: &quot;set_parameter&quot;, &quot;name&quot;: &quot;Drawer&quot;, &quot;expression&quot;: &quot;450 mm&quot;}
+→ {&quot;recomputed&quot;: 6, …,
+   &quot;link_messages&quot;: [&quot;slide:1: its own value of Joint1 is dropped, as slide.mitcad no longer has the joint&quot;]}</code></pre>
+<p>The undo step is unchanged: the lines are kept beside the document only once the edit's step is taken, and each command's answer takes those it wrote; an edit that is refused or cancelled, an undo or a redo gives none. A refresh that the options' rules refuse keeps the tree as it was and its options' <code>error</code> as before, with no line. This is separate from that <code>error</code>. The application shows each line in the message area as it shows Update Link's (&quot;Lines of linked designs read again in an edit&quot;).</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

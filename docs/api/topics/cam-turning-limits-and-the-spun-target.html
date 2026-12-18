@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAM: Turning limits and the spun target – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="cam-turning-limits-and-the-spun-target">CAM: Turning limits and the spun target</h1>
+<p><strong>Limits along Z.</strong> A <code>turn_rough</code> or <code>turn_finish</code> operation's <code>turning</code> takes <code>limit_from</code> (towards the face) and <code>limit_to</code> (towards the chuck), lengths in the work's Z; each left out, from the face or to where the part ends, and with neither (designs written before) the operation covers its whole side as before. Between them:</p>
+<ul>
+<li><strong>The stretch</strong>: the side's profile is cut at the limits, the last point at <code>limit_from</code> and the first at <code>limit_to</code> (a shoulder at a limit belongs to the neighbour beyond it). The contour is made of that stretch as before (bridged, or at the plunge angle), so an undercut starting in front of the limit does not hide the stretch.</li>
+<li><strong>The stock beyond the limits is left as it is</strong>, whatever an operation before did there: the tool's nose never goes past a limit below the stock's surface.</li>
+<li><strong>At <code>limit_to</code></strong> the contour stops as at a shoulder and goes straight out; it does not go on by the nose radius as it does at the part's end.</li>
+<li><strong>At <code>limit_from</code></strong> inside the part the tool goes down into the stock, from clear of it (in along Z at a rapid above the stock), no steeper than the entry angle: the plunge angle when <code>plunge</code> is <code>&quot;tool&quot;</code> or <code>&quot;free&quot;</code>; with <code>&quot;none&quot;</code> the tool's back angle less 2 degrees (its insert and holder), and 0 for a tool without them (never straight down, see <a href="../topics/cam-a-tool-without-its-insert-at-a-turning-limit.html">its section</a>). What lies under that line is left. An entry angle of 0 cannot go in and is refused: &quot;The tool cannot go down into the stock at the limit towards the face: choose Plunge Free, or a tool whose insert leaves room behind its nose.&quot;</li>
+<li><strong>Roughing</strong>: with only <code>limit_to</code>, a roughing without a plunge stays a G71 (its profile ends at the limit and goes straight out); with <code>limit_from</code> inside the part it is written as moves, as a plunging roughing (<a href="../topics/cam-turn-roughing-into-undercuts.html">Turn Roughing into undercuts</a>), leaving the larger stock to leave all round.</li>
+<li><strong>Finishing</strong> stays a G70 over its blocks.</li>
+<li><strong>A plunging finish after roughings</strong>: each roughing's limits count; a roughing leaves the stock as it is beyond its own limits.</li>
+<li><strong>Refusals in words</strong>: &quot;The limit towards the face must be in front of the limit towards the chuck.&quot; and &quot;The operation's limits leave none of the part's profile between them.&quot;</li></ul>
+<p><strong>The spun target.</strong> A lathe setup's <code>lathe</code> takes <code>spun_target</code> (true; left out when off). The turned profile is then the bodies spun about the spindle axis: the outside at every Z as far from the axis as any body reaches there at any spindle angle, the bore as near as any reaches into it (within the bore's Z), so turning leaves every feature off the section's plane (a boss, a flat, a lug) for the live tools. The stock <code>around_bodies</code> is sized round the spun outside. The live tools' operations read the bodies as they are; only the turning profile (<code>work.turning.part</code> in <code>cam_setups</code>, the turning operations, the simulation's target) changes.</p>
+<ul>
+<li><strong>How</strong>: the bodies' meshes (0.005 mm deviation, in work coordinates) are read triangle by triangle at their corners' Z, at the section's corners' Z (just above and below each) and every 0.25 mm between: the farthest each reaches from the axis there (the ends of its slice) and the nearest (the slice's point nearest the axis). Where any of them lies more than twice the deviation beyond the section, its readings, moved out by the deviation (in for the bore), join the section's lines; the outside is their upper envelope over Z, the bore their lower one, straight across where they jump.</li>
+<li><strong>Exact where nothing is off the plane</strong>: a turned part with nothing beyond its section keeps the section's profile as it is, arcs and all. Where the mesh widens it, the section's arcs become short lines within a tenth of the deviation and the mesh's parts stand up to the deviation proud of the bodies.</li>
+<li><strong>On the sub-spindle</strong> the part's back is spun the same way.</li></ul>
+<p>In the application: Turn Roughing's and Turn Finishing's <strong>Limits</strong> (<strong>Limit Z+</strong> for <code>limit_from</code>, <strong>Limit Z-</strong> for <code>limit_to</code>), the setup's <strong>Spun Target</strong> under <strong>Lathe</strong> (app/COMMANDS.md; the user guide's lathe steps).</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

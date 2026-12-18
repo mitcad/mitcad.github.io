@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>thickness_analysis – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="thickness_analysis"><code>thickness_analysis</code></h1>
+<p>Gives the wall thickness behind every face of bodies, as colored pieces for the view, the thinnest and the thickest wall, and the walls under a minimum and over a maximum.</p>
+<p>A query of <a href="../topics/thickness-analysis.html">Thickness analysis</a>. Asked as <code>{&quot;query&quot;: &quot;thickness_analysis&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>bodies</code></td><td></td><td></td><td></td><td></td><td>(every body at the marker when empty or left out)</td></tr>
+<tr><td><code>minimum</code></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td><code>maximum</code></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td><code>rules</code></td><td></td><td></td><td></td><td></td><td><code>scale</code> as above</td></tr>
+<tr><td><code>deviation</code></td><td>value</td><td>mm</td><td></td><td></td><td>(mm, the mesh; the 3MF export's 0.03 when left out)</td></tr>
+<tr><td><code>triangles</code></td><td></td><td></td><td></td><td></td><td>(true; false: the numbers only)</td></tr>
+</tbody></table></div>
+<p>The fields as the reference lists them; a blank Required means it does not say.</p>
+<h2 id="example">Example</h2>
+<p>The reference has no example of it.</p>
+<h2 id="result">Result</h2>
+<p><code>minimum</code>, <code>minimum_from</code>, <code>maximum</code> (null for none), <code>maximum_from</code>, <code>scale</code>, <code>low</code> and <code>high</code> (the colour scale's ends, mm), <code>thinnest</code> (mm) with <code>thinnest_at</code> (the sample point), <code>thinnest_to</code> (the other side), <code>thinnest_body</code> and <code>thinnest_body_name</code>, <code>thickest</code> likewise, <code>area</code> (mm²), <code>thin_area</code> and <code>thin_regions</code> (the walls under the minimum: their area and connected groups), <code>thick_area</code> and <code>thick_regions</code> (over the maximum; 0 without one), <code>bodies</code>: [{<code>body</code>, <code>name</code>, <code>area</code>, <code>thinnest</code>, <code>thinnest_at</code>, <code>thinnest_to</code>, <code>thickest</code>, <code>thickest_at</code>, <code>thickest_to</code>, <code>thin_area</code>, <code>thin_regions</code>, <code>thin_pieces</code>, <code>thick_area</code>, <code>thick_regions</code>, <code>thick_pieces</code>, <code>pieces</code> (their count), <code>mesh</code>: {<code>positions</code>: 9 numbers per piece, <code>values</code>: each piece's wall in mm, null where its ray met no other side}, <code>thin</code>: the walls under the minimum [[x, y, z, x, y, z, x, y, z], …]}]</p>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li>A body that is gone or a mesh the kernel cannot make answers <code>{&quot;error&quot;: ...}</code>; limits out of range or an unknown field are refused.</li></ul>
+<h2 id="in-the-reference">In the reference</h2>
+<p>The walls under the minimum are Print Analysis' thin walls for that minimum (<code>print_thickness</code>' pieces and regions: pieces that touch, and the two sides of one wall); the walls over the maximum are the pieces whose wall is above it, their regions the triangles holding them that share a corner, and the two sides of one wall. A wall equal to a limit is within it. A body is analysed where Print Analysis analyses it (its first shown occurrence, else its first), so places and pieces are in design coordinates. A body that is gone or a mesh the kernel cannot make answers <code>{&quot;error&quot;: ...}</code>; limits out of range or an unknown field are refused. Run inside a model job, the rays stop when the job is cancelled. The walls are kept by the body's shape, its placement, the mesh tolerance and the minimum, and the answer also by the maximum (the print cache), so a new maximum or scale casts no ray and showing an analysis again computes nothing. <code>model_render</code>'s <code>thickness_analysis</code> overlay (docs/mcp.md, Overlays) draws the same walls.</p>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/long-live-queries-as-model-jobs.html">Long live queries as model jobs</a></li>
+<li><a href="../topics/thickness-analysis.html">Thickness analysis</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>curve_through_points – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="curve_through_points"><code>curve_through_points</code></h1>
+<p>Its points are anything a point reference resolves to: construction points (Point Offset from Plane or Face, Points from Coordinates and the others), sketch points of planar and 3D sketches…</p>
+<p>A feature definition of type <code>curve_through_points</code> is the <code>def</code> of <a href="../commands/add_feature.html">add_feature</a> and <a href="../commands/edit_feature.html">edit_feature</a>, and what the <code>feature</code> query gives; its section: <a href="../topics/curve-through-points.html">Curve Through Points</a>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>form</code></td><td></td><td></td><td></td><td>no</td><td><code>spline</code> (the default, left out of the definition) or <code>straight</code>.</td></tr>
+<tr><td><code>points</code></td><td></td><td></td><td></td><td></td><td>two or more, in the order the curve runs through them; each <code>{&quot;at&quot;: &lt;point reference&gt;}</code>.</td></tr>
+</tbody></table></div>
+<p>Lengths are in mm and angles in radians; every length, angle, count and factor is a value (a number or an expression). A blank Required means the reference does not say; <code>type</code> is always required.</p>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{&quot;type&quot;: &quot;curve_through_points&quot;,
+ &quot;points&quot;: [{&quot;at&quot;: &quot;F1&quot;}, {&quot;at&quot;: &quot;F2&quot;}, {&quot;at&quot;: &quot;F3&quot;}, {&quot;at&quot;: &quot;F4&quot;}],
+ &quot;start&quot;: {&quot;condition&quot;: &quot;perpendicular&quot;, &quot;support&quot;: &quot;xy&quot;},
+ &quot;end&quot;: {&quot;condition&quot;: &quot;tangent&quot;, &quot;support&quot;: {&quot;body&quot;: &quot;F5.b0&quot;, &quot;face&quot;: &quot;F5:top&quot;}}}
+
+{&quot;type&quot;: &quot;curve_through_points&quot;, &quot;form&quot;: &quot;straight&quot;,
+ &quot;points&quot;: [{&quot;at&quot;: &quot;F1&quot;}, {&quot;at&quot;: &quot;F2&quot;, &quot;radius&quot;: 5}, {&quot;at&quot;: &quot;F3&quot;}, {&quot;at&quot;: &quot;F4&quot;}]}</code></pre>
+<h2 id="in-the-reference">In the reference</h2>
+<p>Its points are anything a point reference resolves to: construction points (Point Offset from Plane or Face, Points from Coordinates and the others), sketch points of planar and 3D sketches (<code>{&quot;sketch&quot;, &quot;point&quot;}</code>), vertices of bodies (<code>{&quot;body&quot;, &quot;vertex&quot;}</code>) and fixed points (<code>{&quot;point&quot;: [x, y, z]}</code>). The curve is made again from them on every recompute, so it follows them; later features take it as a path with <code>{&quot;feature&quot;: &quot;F7&quot;}</code>, as every curve feature (Sweep, Pipe, a Loft's rails and center line, Surface Sweep, Surface Loft, Pattern on Path, Project and Intersect).</p>
+<pre><code class="language-json">{&quot;type&quot;: &quot;curve_through_points&quot;,
+ &quot;points&quot;: [{&quot;at&quot;: &quot;F1&quot;}, {&quot;at&quot;: &quot;F2&quot;}, {&quot;at&quot;: &quot;F3&quot;}, {&quot;at&quot;: &quot;F4&quot;}],
+ &quot;start&quot;: {&quot;condition&quot;: &quot;perpendicular&quot;, &quot;support&quot;: &quot;xy&quot;},
+ &quot;end&quot;: {&quot;condition&quot;: &quot;tangent&quot;, &quot;support&quot;: {&quot;body&quot;: &quot;F5.b0&quot;, &quot;face&quot;: &quot;F5:top&quot;}}}
+
+{&quot;type&quot;: &quot;curve_through_points&quot;, &quot;form&quot;: &quot;straight&quot;,
+ &quot;points&quot;: [{&quot;at&quot;: &quot;F1&quot;}, {&quot;at&quot;: &quot;F2&quot;, &quot;radius&quot;: 5}, {&quot;at&quot;: &quot;F3&quot;}, {&quot;at&quot;: &quot;F4&quot;}]}</code></pre>
+<ul>
+<li><code>form</code>: <code>spline</code> (the default, left out of the definition) or <code>straight</code>.</li>
+<li><code>points</code>: two or more, in the order the curve runs through them; each <code>{&quot;at&quot;: &lt;point reference&gt;}</code>. Fewer than two: <code>pick two points or more for the curve to run through</code>. Two following each other at one place fail the evaluation: <code>two points one after the other are at the same place: …</code>, the place marked. A point that is gone fails it with the point's own message.</li>
+<li><strong>Spline</strong>: one cubic B-spline through every point (one piece), with chord length parameters and a knot at each inner point, C2 throughout: the interpolation of a sketch's fit point spline. <code>start</code> and <code>end</code> are each left out for a free end (a natural end: no bending there) or <code>{&quot;condition&quot;, &quot;support&quot;}</code> with <code>condition</code> <code>perpendicular</code> or <code>tangent</code> and <code>support</code> a plane (an origin or construction plane, a fixed plane) or a face of a body:<ul>
+<li><code>perpendicular</code>: the curve leaves the first point (reaches the last) along the support's normal at its point nearest to the end, the normal turned the way the curve goes on (towards the next point, from the point before). The end need not lie on the support.</li>
+<li><code>tangent</code>: the end point must lie on the support (within 0.001 mm): <code>a tangent end's point must lie on its support: the marked end point is off the face or plane; …</code>. The curve leaves along the support in the direction of the next point (the one before at the end) laid into the tangent plane there; a next point straight off the support along its normal gives no direction: <code>the point next to the marked tangent end lies straight off its support along the normal: …</code>. A radius on a spline's point is refused (<code>a spline has no corners: corner radii belong to a straight curve</code>).</li></ul>
+</li>
+<li><strong>Straight</strong>: a line between each point and the next. An inner point may have <code>radius</code> (a length, a parameter like every value; none or 0: a sharp corner): the arc of that radius tangent to both segments rounds the corner, the segments shortened by <code>radius · tan(turn / 2)</code> on that side. A radius at a point where the path runs straight on leaves it straight. Refused in words with the corner marked (<code>places</code>, points): an arc that would run past a whole segment beside it (<code>the radius at the marked corner does not fit: …</code>), two corners whose arcs together need more than the segment between them (<code>the radii at the two marked corners overlap: …</code>, both marked; arcs that use it exactly meet with no line between), a corner where the path turns straight back (<code>the path turns straight back at the marked point: …</code>). A radius at the first or last point (<code>the first and the last point have no corner: …</code>), a negative radius (<code>a corner radius cannot be negative: give 0 for a sharp corner</code>) and <code>start</code> or <code>end</code> with the straight form (<code>a straight curve's ends follow their segments: end conditions belong to a spline</code>) are refused.</li>
+<li>The curve is the feature's curve, its pieces <code>F7:curve1</code>, <code>F7:curve2</code>, ... in order along it (a spline one; the straight form a line per segment and an arc per rounded corner): the <code>feature_curves</code> query lists it, the view draws it in the Construction folder with a light bulb, and the design file keeps the definition as above (the curve is made again, never stored). The radii are parameters of the feature (slots <code>points.1.radius</code>, ...).</li>
+<li>A preview of a <code>curve_through_points</code> reports its curve under <code>curve_through_points</code>: <code>length</code> (mm), <code>closed</code>, <code>start</code>, <code>direction</code> (the unit tangent at the start), <code>end</code> and <code>pieces</code>; none when it failed. The panel's result line and Start, Direction and End markers read it.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

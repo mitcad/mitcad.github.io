@@ -1,0 +1,32 @@
+# `set_marker`
+
+Moves the timeline marker: the features from position on are rolled back.
+
+A command of [Commands › Timeline and parameters](../topics/commands.md#timeline-and-parameters). Run as `{"cmd": "set_marker", …}`.
+
+## Fields
+
+| Field | Type | Unit | Default | Required | Description |
+|---|---|---|---|---|---|
+| `position` | integer |  |  | yes | The number of features before the marker |
+| `hold_results` | boolean |  | `false` | no | For a sketch edit: the results of the features rolled back stay in memory until the marker is back where it was, so moving it back evaluates none of them again |
+| `temporary` | boolean |  | `false` | no | For a command's preview only: no undo step, no new revision; the marker must be put back before anything is committed or saved |
+
+## Example
+
+```json
+{
+  "cmd": "set_marker",
+  "position": 2
+}
+```
+
+## In the reference
+
+- `set_marker` with `"temporary": true` evaluates a command editor's rollback without adding an undo step, dropping redo or changing the revision. The editor must restore the original marker with the same flag before committing an edit or saving. Cancellation leaves the marker, history, revision and displayed results unchanged. Ordinary marker moves keep their existing undo behavior.
+
+## Also described in
+
+- [Commands](../topics/commands.md)
+- [Commands › Timeline and parameters](../topics/commands.md#timeline-and-parameters)
+- [A sketch edit's rolled-back results held](../topics/a-sketch-edits-rolled-back-results-held.md)

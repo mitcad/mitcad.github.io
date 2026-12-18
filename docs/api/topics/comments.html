@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comments – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="comments">Comments</h1>
+<p>Notes pinned to the model that point an AI agent at the right place: the user marks a face, edge, feature or point with &quot;make this hole an M6 thread&quot;, the agent (MCP or the chat panel) reads the open comments, does the work and marks each addressed with what it did, and the user resolves them. They are not <a href="../topics/annotations.html">annotations</a>, which are dimensions and notes of the design itself. Each change is an undo step of its own that recomputes nothing.</p>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>id</code></td><td><code>C1</code>, <code>C2</code>, …: the next one is one past the largest ever used, so an id is not given again within the design (a design whose comments were all deleted starts again at <code>C1</code> when it is opened again).</td></tr>
+<tr><td><code>text</code></td><td>what is asked, trimmed; not empty.</td></tr>
+<tr><td><code>target</code></td><td>what it is pinned to (below), stored as given: names trimmed, the root's <code>component</code> and an empty <code>occurrence</code> left out.</td></tr>
+<tr><td><code>status</code></td><td><code>open</code>, <code>addressed</code> (the work is done, with a <code>resolution</code>) or <code>resolved</code> (the user accepted it).</td></tr>
+<tr><td><code>orphaned</code></td><td>the target is not found at the timeline marker (a feature removed the face, the feature was deleted or rolled back): the comment stays, at its last known <code>place</code>, until the target is found again or it is retargeted. A flag, not a status.</td></tr>
+<tr><td><code>author</code></td><td><code>user</code>, or an MCP client's name (<code>claude-code</code>): the MCP layer writes its client's name on every comment command, so a client cannot pose as the user. Left out in a command: <code>user</code>.</td></tr>
+<tr><td><code>resolution</code>, <code>addressed_by</code></td><td>what was done and who wrote it, set by <code>address_comment</code>; kept when the comment is reopened, until the next address replaces them.</td></tr>
+<tr><td><code>replies</code></td><td><code>{&quot;author&quot;, &quot;text&quot;, &quot;created&quot;}</code> each, in order, with <code>attachments</code> where it has images.</td></tr>
+<tr><td><code>created</code></td><td>when it was written, UTC <code>YYYY-MM-DDTHH:MM:SSZ</code>.</td></tr>
+<tr><td><code>attachments</code></td><td>the comment's images, listed where it has any; see <em>Images</em> below.</td></tr>
+</tbody></table></div>
+<p><strong>Targets</strong> take the field names of the <code>measure</code> query's picks:</p>
+<div class="table"><table>
+<thead><tr><th><code>target</code></th><th>Pinned to</th><th><code>label</code></th><th><code>place</code></th></tr></thead>
+<tbody>
+<tr><td><code>{&quot;feature&quot;: &quot;F7&quot;}</code></td><td>a timeline feature, while it is in the timeline (also rolled back or suppressed)</td><td>its name, <code>Hole1</code></td><td>its first body's (<code>F7.b0</code>) box centre; null without one</td></tr>
+<tr><td><code>{&quot;body&quot;: &quot;F2.b0&quot;, &quot;occurrence&quot;: &quot;O1/O4&quot;}</code></td><td>a body</td><td>its name, <code>Body1</code></td><td>its box centre</td></tr>
+<tr><td><code>{&quot;body&quot;: …, &quot;face&quot;: &quot;F2:side(…)&quot;, &quot;occurrence&quot;: …}</code></td><td>a face by topological name, or its pieces after splits</td><td><code>Body1 › Extrude1 side face</code> (the feature that made the face and its role)</td><td>a planar face's middle on its plane (as <code>measure</code> gives it), else its box's middle</td></tr>
+<tr><td><code>{&quot;body&quot;: …, &quot;edge&quot;: &quot;E{…}&quot;, &quot;occurrence&quot;: …}</code></td><td>an edge</td><td><code>Body1 › edge</code></td><td>its middle, else a straight edge's ends' middle or a circle's centre</td></tr>
+<tr><td><code>{&quot;body&quot;: …, &quot;vertex&quot;: &quot;V{…}&quot;, &quot;occurrence&quot;: …}</code></td><td>a vertex</td><td><code>Body1 › vertex</code></td><td>its point</td></tr>
+<tr><td><code>{&quot;sketch&quot;: &quot;F1&quot;, &quot;curve&quot;: &quot;c4&quot;}</code>, <code>&quot;point&quot;: &quot;p3&quot;</code>, <code>&quot;constraint&quot;: &quot;k2&quot;</code>, <code>&quot;dimension&quot;: &quot;k5&quot;</code></td><td>a sketch's curve, point, constraint or dimension (constraints and dimensions share the <code>k</code> numbers)</td><td><code>Sketch1 › line c4</code>, <code>Sketch1 › point p3</code>, <code>Sketch1 › horizontal k2</code>, <code>Sketch1 › dimension k5</code></td><td>the middle of the points it uses as the sketch last solved</td></tr>
+<tr><td><code>{&quot;parameter&quot;: &quot;width&quot;}</code></td><td>a parameter, by its name: a rename (<code>rename_parameter</code>, or a value slot's <code>name = expression</code>) rewrites the target in its own undo step, so the comment follows it and is not orphaned</td><td>its name</td><td>null</td></tr>
+<tr><td><code>{&quot;at&quot;: [x, y, z], &quot;component&quot;: &quot;C3&quot;, &quot;occurrence&quot;: &quot;O1/O4&quot;}</code></td><td>a free point in its component's coordinates (<code>component</code> empty or left out: the root), following the occurrence as an annotation's <code>at</code> does</td><td><code>Point</code></td><td>the point placed</td></tr>
+<tr><td><code>{&quot;design&quot;: true}</code></td><td>the whole design: a request about the design as a whole, also in an empty design before any geometry; alone (no other field, no <code>occurrence</code>); always found, so never orphaned; <code>false</code> is no target</td><td><code>Design</code></td><td>null</td></tr>
+</tbody></table></div>
+<p><code>occurrence</code> is optional as in <code>measure</code>: left out, the root's, or the owner's only placement (a component placed more than once needs one). <code>place</code> is mm in the design's (root's) coordinates at the marker, where a pin goes. A target is refused when it is added or retargeted unless it is found at the marker (<code>the comment's target: the face F2:end(…) is gone from Body1</code>, <code>the feature F9 is gone</code>, <code>c99 is gone from Sketch1</code>, <code>Extrude1 is no sketch</code>, <code>the parameter depth is gone</code>, <code>the component C5 is gone</code>), or when its fields are no target (<code>a target is {&quot;feature&quot;}, …, or {&quot;design&quot;: true}</code>).</p>
+<div class="table"><table>
+<thead><tr><th>Command</th><th>Fields</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>add_comment</code></td><td><code>text</code>, <code>target</code>, <code>author</code> (default <code>user</code>), optional <code>attachments</code> (images, below)</td><td><code>id</code>, and <code>attachments</code> (the images' ids) when it has images; undo step <code>Add Comment C1</code></td></tr>
+<tr><td><code>edit_comment</code></td><td><code>id</code>, and at least one of <code>text</code>, <code>attachments</code> (images to add) and <code>remove_attachments</code> (<code>[&quot;A2&quot;]</code>); optional <code>reply</code> (from 1) for one of its replies</td><td><code>changed</code>, and <code>attachments</code> (the new images' ids) when it added any; undo step <code>Edit Comment C1</code> or <code>Edit Reply to C1</code>, none when nothing changes</td></tr>
+<tr><td><code>reply_comment</code></td><td><code>id</code>, <code>text</code>, <code>author</code>, optional <code>attachments</code></td><td><code>reply</code> (its number from 1), and <code>attachments</code> when it has images; undo step <code>Reply to C1</code>; the status stays</td></tr>
+<tr><td><code>retarget_comment</code></td><td><code>id</code>, <code>target</code></td><td><code>changed</code>; clears <code>orphaned</code> and takes the new target's place (none for a parameter or the whole design, never the old target's); undo step <code>Retarget C1</code>, none when nothing changes</td></tr>
+<tr><td><code>address_comment</code></td><td><code>id</code>, <code>resolution</code> (not empty), <code>author</code></td><td>status <code>addressed</code> with its <code>resolution</code> and <code>addressed_by</code>; undo step <code>Address C1</code>, none when it is addressed so already. A resolved comment is refused (<code>C1 is resolved: reopen it first</code>)</td></tr>
+<tr><td><code>resolve_comment</code></td><td><code>id</code></td><td>status <code>resolved</code> (from open or addressed); undo step <code>Resolve C1</code>, none when resolved already. An MCP client's is refused unless <em>Preferences › AI Assistants › Agents may resolve comments</em> is on (the MCP layer's check; the model does not know who calls)</td></tr>
+<tr><td><code>reopen_comment</code></td><td><code>id</code>, optional <code>text</code> (a reply saying why) and <code>author</code></td><td>status <code>open</code>; undo step <code>Reopen C1</code>. An open comment without a <code>text</code> changes nothing; with one it gets the reply</td></tr>
+<tr><td><code>delete_comment</code></td><td><code>id</code></td><td>undo step <code>Delete Comment C1</code>; its id is not given again</td></tr>
+<tr><td><code>remove_comment_attachment</code></td><td><code>comment</code>, <code>id</code> (<code>A2</code>)</td><td>the image goes from the comment or the reply it is on; undo step <code>Remove Image</code>; its id is not given again</td></tr>
+</tbody></table></div>
+<p>Several commands in one array are each their own step, as any array's; MCP's <code>model_command</code> merges an array's steps into one (<code>merge_undo</code>), so an agent's model change and its <code>address_comment</code> in one array undo and redo together.</p>
+<p><strong>Orphans.</strong> After every command (also undo and redo) the API finds every comment's target at the marker and keeps what it found in the design without an undo step or a new revision: a target found keeps its <code>place</code> as the last known one and is no orphan; one gone is <code>orphaned</code> and keeps its place. Undo takes back a state as it was then (a face the undone feature removed is found again). The edits that change occurrence paths or body ids carry the targets along in their own undo step: Reparent Occurrence (a path through the occurrence goes its new way), Move Features into a Component and Move History into Component (a body that went, where a path placed it, goes on through the new occurrence; with an explicit <code>destination</code> it takes the destination's path) and Save Component as Design with <code>replace</code> (the component's bodies, faces, edges and vertices by their new names).</p>
+<div class="table"><table>
+<thead><tr><th>Query</th><th>Fields</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>comments</code></td><td><code>status</code> (optional: <code>&quot;open&quot;</code>, or a list <code>[&quot;open&quot;, &quot;addressed&quot;]</code>), <code>target</code> (optional: only comments on that target, compared as stored)</td><td><code>comments</code>: each as above with <code>label</code> and <code>place</code> as its target is found now (for an orphan its last known place, <code>label</code> from what is left of the target, and <code>error</code>, why it is gone), <code>orphaned</code>, <code>resolution</code> (null until addressed) and <code>addressed_by</code> once addressed, and the images' fields (<code>attachments</code>, no bytes); <code>open</code>: the number of open comments in the design, whatever the filters; <code>revision</code>: a number that grows whenever the comments as listed change (a command, an image attached or removed, undo, redo, a target found elsewhere or gone) and stays while they do not, for a client to tell whether to read them again</td></tr>
+<tr><td><code>comment_attachment</code></td><td><code>comment</code>, <code>id</code></td><td>an image's fields (below) with <code>comment</code> and <code>data</code>, the file's bytes in base64, as they were attached. Through MCP's <code>model_query</code> the bytes come as an image block with its <code>mimeType</code> instead of <code>data</code></td></tr>
+</tbody></table></div>
+<p>A comment and each reply may carry images: a picture of the place, marked up, or of the result (an agent's too). <code>add_comment</code> and <code>reply_comment</code> take <code>attachments</code>, <code>[{&quot;data&quot;: &quot;&lt;base64&gt;&quot;, &quot;name&quot;: &quot;capture.png&quot;}]</code>: each a PNG or JPEG file of at most 4 MB (<code>the image is 5.2 MB, more than the 4 MB a comment's image may be</code>; <code>only PNG and JPEG images can be attached, and this one is BMP</code>; <code>image 2: …</code> for the second of several), its <code>name</code> cut to the file's name (<code>image.png</code> when none). The images come with their comment or reply in its one undo step. Each is listed as:</p>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>id</code></td><td><code>A1</code>, <code>A2</code>, …: one sequence for the design's images, one past the largest ever used, so an id is not given again within the design and stays the image's while it is there.</td></tr>
+<tr><td><code>media_type</code></td><td><code>image/png</code> or <code>image/jpeg</code>.</td></tr>
+<tr><td><code>width</code>, <code>height</code></td><td>in pixels, from the file's header.</td></tr>
+<tr><td><code>bytes</code></td><td>the file's size.</td></tr>
+<tr><td><code>sha256</code></td><td>the file's SHA-256, hex.</td></tr>
+<tr><td><code>name</code></td><td>the file's name, no folders.</td></tr>
+</tbody></table></div>
+<p>A refused image refuses its command: nothing of it is added.</p>
+<p><strong>The file.</strong> <code>comments</code> (each with its stored fields and <code>place</code>, the last known one; <code>&quot;orphaned&quot;: true</code> only for an orphan) and <code>next_comment</code> where it is not one past the largest id listed; a design without comments leaves both out, so older versions read it. An id twice, an empty text, author, resolution or reply, or fields that are no target are refused on load, in words as the application shows it (<code>a comment is damaged: its text is empty</code>), with the field and the ids as the error's detail for agents and the log (<code>comments[1] (C2): the text is empty</code>); a target that is not found loads as an orphan.</p>
+<p>The images are kept apart from the comments, in <code>comment_attachments</code>, in the comments' order: <code>{&quot;comment&quot;: &quot;C1&quot;, &quot;reply&quot;: 2, &quot;id&quot;: &quot;A3&quot;, &quot;name&quot;: &quot;capture.png&quot;, &quot;image&quot;: {&quot;format&quot;: &quot;png&quot;, &quot;width&quot;, &quot;height&quot;, &quot;data&quot;}}</code> (<code>reply</code> the reply's number from 1, left out for the comment's own image; <code>data</code> the file in base64), and <code>next_comment_attachment</code> where it is not one past the largest id listed. On load each must be on a comment and a reply of the file, its bytes a PNG or JPEG of the format and size its fields say and within the limit, each id once; the refusal says it in words (<code>an image of a comment is damaged: the image is a 2 × 2 png file, not the 3 × 2 png it says</code>), its detail names the field and the ids (<code>comment_attachments[0]: image A1: …</code>). A build without images handles both as fields of a newer MitCad: it opens the design with the comments and their text, and saving over it drops the images.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

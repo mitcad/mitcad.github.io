@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sheet_extend – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="sheet_extend"><code>sheet_extend</code></h1>
+<p><strong>Extend</strong> (<code>sheet_extend</code>) moves a straight free edge of a flat panel of a sheet outward in the panel's plane by <code>distance</code>, square to the edge.</p>
+<p>A feature definition of type <code>sheet_extend</code> is the <code>def</code> of <a href="../commands/add_feature.html">add_feature</a> and <a href="../commands/edit_feature.html">edit_feature</a>, and what the <code>feature</code> query gives; its section: <a href="../topics/extend-and-joins-that-stay-sheet.html">Extend and Joins that stay sheet</a>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>boundary</code></td><td></td><td></td><td></td><td></td><td>names the edge as a flange's does (the <code>sheet_reference</code> answer of a picked wall or edge: <code>panel</code>, <code>curve</code>, and <code>piece</code> where the curve has several); <code>distance</code> is a value above zero (an expression…</td></tr>
+</tbody></table></div>
+<p>Lengths are in mm and angles in radians; every length, angle, count and factor is a value (a number or an expression). A blank Required means the reference does not say; <code>type</code> is always required.</p>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;add_feature&quot;,
+  &quot;def&quot;: {
+    &quot;body&quot;: &quot;F3.b0&quot;,
+    &quot;boundary&quot;: {
+      &quot;curve&quot;: {
+        &quot;segment&quot;: &quot;c3[c2,c4]&quot;,
+        &quot;sketch&quot;: &quot;F2&quot;,
+        &quot;type&quot;: &quot;sketch&quot;
+      },
+      &quot;panel&quot;: {
+        &quot;feature&quot;: &quot;F3&quot;,
+        &quot;slot&quot;: 0
+      }
+    },
+    &quot;distance&quot;: 5,
+    &quot;type&quot;: &quot;sheet_extend&quot;
+  }
+}</code></pre>
+<h2 id="in-the-reference">In the reference</h2>
+<p><strong>Extend</strong> (<code>sheet_extend</code>) moves a straight free edge of a flat panel of a sheet outward in the panel's plane by <code>distance</code>, square to the edge. The strip between the edge and its new place is the panel's own material through the sheet's thickness: the body stays one sheet, and a panel of the same plane the strip now meets becomes one material with it (as material a Join adds between walls side by side).</p>
+<pre><code class="language-json">{&quot;type&quot;: &quot;sheet_extend&quot;, &quot;body&quot;: &quot;F3.b0&quot;,
+ &quot;boundary&quot;: {&quot;panel&quot;: {&quot;feature&quot;: &quot;F3&quot;, &quot;slot&quot;: 0},
+              &quot;curve&quot;: {&quot;type&quot;: &quot;sketch&quot;, &quot;sketch&quot;: &quot;F2&quot;, &quot;segment&quot;: &quot;c3[c2,c4]&quot;}},
+ &quot;distance&quot;: 5}</code></pre>
+<ul>
+<li><code>boundary</code> names the edge as a flange's does (the <code>sheet_reference</code> answer of a picked wall or edge: <code>panel</code>, <code>curve</code>, and <code>piece</code> where the curve has several); <code>distance</code> is a value above zero (an expression or a parameter, editable).</li>
+<li>The strip's curves are generated curves of the Extend: <code>/0</code> along the old edge (inside the united panel), <code>/1</code> the side at the edge's start, <code>/2</code> the new edge, <code>/3</code> the side at its end. A Flange, Hem or another Extend on the new edge names <code>{&quot;type&quot;: &quot;generated&quot;, &quot;feature&quot;: &quot;&lt;Extend&gt;&quot;, &quot;slot&quot;: 2}</code>; the Flat Pattern develops the strip with the panel.</li>
+<li>A pattern or mirror of an Extend repeats its material change as for other sheet features.</li></ul>
+<p><strong>Extrude Joins on a sheet.</strong> The sheet-domain adapter (Sheet rules and base Face) keeps a body a sheet when an Extrude's added material is sheet material: in the plane of a flat panel, through the sheet's thickness with sides square to it, and touching that panel's material. The reported case is one: a sketch on the sheet's top face, a profile sharing part of an edge, extruded by the thickness into the sheet (Flip), or drawn on the sheet's other surface and extruded the default way into it. The added material's edges that lie on the Extrude's profile curves keep those sketch curves' identities, as a joined Face's do: a Flange on the far edge of the added material names <code>{&quot;type&quot;: &quot;sketch&quot;, &quot;sketch&quot;: &quot;&lt;the Extrude's sketch&gt;&quot;, &quot;segment&quot;: &quot;c3[c2,c4]&quot;}</code>, which a recompute or an edit of the sketch keeps.</p>
+<p>An Extrude Join the adapter cannot take makes the body an ordinary solid, as before; the Extrude then has a remark (an <code>info</code> notice, listed in its <code>remarks</code>; Notices) that the command panel shows while its preview is open, so the user can change it before accepting it:</p>
+<div class="table"><table>
+<thead><tr><th>The added material</th><th>Remark (after <code>This body stops being sheet metal: </code>)</th></tr></thead>
+<tbody>
+<tr><td>outside the sheet's thickness (extruded away from the sheet)</td><td><code>the added material lies outside the sheet's thickness. Extrude it the other way, into the sheet, or add it with Face or Extend.</code></td></tr>
+<tr><td>between its surfaces but thinner</td><td><code>the added material does not go through the sheet's whole thickness. Extrude it by the sheet's thickness, or add it with Face or Extend.</code></td></tr>
+<tr><td>thicker than the sheet</td><td><code>the added material is thicker than the sheet. Extrude it by the sheet's thickness, or add it with Face or Extend.</code></td></tr>
+<tr><td>tapered</td><td><code>the added material's sides are not square to the sheet. …</code></td></tr>
+<tr><td>in no flat face's plane</td><td><code>the added material does not lie in the plane of a flat face of the sheet. …</code></td></tr>
+<tr><td>in a panel's plane, touching no panel</td><td><code>the added material touches no flat face of the sheet in its plane. …</code></td></tr>
+<tr><td>anything else</td><td><code>the extrusion's result cannot be read as the sheet's material. …</code></td></tr>
+</tbody></table></div>
+<p>The sheet's invalid state keeps the added material's reason (the Flat Pattern's <code>this body is no longer sheet metal: Extrude3 changed it … (the added material lies outside the sheet's thickness)</code>), except where the adapter's own reason is more precise (material added across a bend).</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

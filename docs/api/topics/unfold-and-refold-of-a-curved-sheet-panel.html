@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unfold and Refold of a curved sheet panel – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="unfold-and-refold-of-a-curved-sheet-panel">Unfold and Refold of a curved sheet panel</h1>
+<p><code>sheet_unfold</code> (Sheet Unfold, Refold and Flat Pattern) also takes an empty <code>bends</code>: then <code>stationary</code> is a curved panel (a cylindrical or conical face converted to sheet metal) that is laid flat.</p>
+<pre><code class="language-json">{&quot;type&quot;:&quot;sheet_unfold&quot;,&quot;body&quot;:&quot;F3.b0&quot;,&quot;stationary&quot;:{&quot;feature&quot;:&quot;F4&quot;,&quot;slot&quot;:0},&quot;bends&quot;:[]}
+{&quot;type&quot;:&quot;sheet_refold&quot;,&quot;body&quot;:&quot;F3.b0&quot;,&quot;unfold&quot;:&quot;F5&quot;}</code></pre>
+<ul>
+<li><strong>Laid flat.</strong> The panel's chart is already its development (<code>u</code> round the axis at the neutral radius, <code>v</code> along it); it keeps its material coordinates, curve identities and lineage, and its embedding becomes the plane the Flat Pattern lays it in (touching the face's front where its outline starts). <code>sheet_state.opened_panels</code> lists <code>{&quot;panel&quot;, &quot;by&quot;, &quot;folded&quot;}</code>: the panel, the Unfold and the embedding it had, moved with the body (a Move, a copy).</li>
+<li><strong>On the flat.</strong> The body is an ordinary planar sheet: a sketch on its front, an Extrude cut, a Hole, <code>sheet_cut</code>, <code>sheet_perforate</code> and the other features that cut a flat panel re-derive or trim its chart in those coordinates.</li>
+<li><strong>Refold.</strong> <code>sheet_refold</code> of that Unfold, with <code>bends</code> empty, gives the chart its <code>folded</code> embedding back: what was cut while it lay flat is wrapped onto the face at the same <code>u</code> and <code>v</code>, the same places round and along it, and the Flat Pattern shows it. It never restores an old shape, so editing the cuts earlier in the timeline, undo, redo and reopening give the same correspondence.</li>
+<li><strong>Refused in words</strong> (no ids): an empty <code>bends</code> with a flat fixed face (<code>the fixed face is flat: select the bends to open; …</code>), a panel laid flat already, a curved panel that is not the sheet's one face or has bends, an eccentric cone, a lofted transition, a rolled profile or a sheet laid out by triangulation (the Flat Pattern lays those flat); a Refold with <code>bends</code> of such an Unfold (<code>leave the bends empty</code>), of a face no longer the sheet's one face (a flange, bend or face added), of a bead or punch pressed into it, of material reaching past the cylinder's development, and of an Unfold whose face is not flat any more.</li>
+<li><strong>Unchanged</strong>: Unfold and Refold of bends, Flat Patterns and their DXF, the rules' allowances.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

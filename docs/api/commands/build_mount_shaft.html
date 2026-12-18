@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>build_mount_shaft – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="build_mount_shaft"><code>build_mount_shaft</code></h1>
+<p>Mounts a component as a shaft into a hole of any body of the design: its round face (or its shaft mount frame) goes coaxially into the hole's round wall or rim, its tip into the hole from the side the hole opens on, flush with the mouth at depth 0. One joint in the Build host (revolute by default, rigid with an angle about the axis); nothing is cut. A component mounted as a shaft already is mounted again (its edit), its shaft and hole kept when left out. One undo step.</p>
+<p>A command of <a href="../topics/mount-component-a-shaft-into-a-hole.html#build_mount_shaft">Mount Component: a shaft into a hole › <code>build_mount_shaft</code></a>. Run as <code>{&quot;cmd&quot;: &quot;build_mount_shaft&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>component</code></td><td>string</td><td></td><td></td><td>yes</td><td>The component to mount (uid or name)</td></tr>
+<tr><td><code>angle</code></td><td>number or string</td><td>mm or rad</td><td></td><td>no</td><td>A rigid joint's turn about the axis (a number in radians or a text with its unit): a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (&quot;40 mm&quot;, &quot;w / 2&quot;, &quot;90 deg&quot;)</td></tr>
+<tr><td><code>clearance</code></td><td>number or string</td><td>mm or rad</td><td></td><td>no</td><td>How much smaller than the hole the shaft may be without a warning, mm (0.5 when left out): a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (&quot;40 mm&quot;, &quot;w / 2&quot;, &quot;90 deg&quot;)</td></tr>
+<tr><td><code>depth</code></td><td>number or string</td><td>mm or rad</td><td></td><td>no</td><td>How far the tip goes into the hole past its mouth, mm; negative: out of it; 0 (flush) when left out: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (&quot;40 mm&quot;, &quot;w / 2&quot;, &quot;90 deg&quot;)</td></tr>
+<tr><td><code>flip</code></td><td>boolean</td><td></td><td><code>false</code></td><td>no</td><td>The round face's other end into the hole</td></tr>
+<tr><td><code>hole</code></td><td>object</td><td></td><td></td><td>no</td><td>The hole: {&quot;occurrence&quot; (the path from the Build host to the hole's component, &quot;&quot; for the host's own bodies), &quot;geometry&quot; (the hole's round face or its rim), &quot;point&quot; (the click in the Build host, which picks the end of a hole open at both ends)}; an edit keeps its record's when left out</td></tr>
+<tr><td><code>joint</code></td><td>one of <code>revolute</code>, <code>rigid</code></td><td></td><td></td><td>no</td><td>revolute (the shaft turns freely about its axis, the default) or rigid</td></tr>
+<tr><td><code>point</code></td><td>array of number</td><td></td><td></td><td>no</td><td>The preview's only; the command refuses it</td></tr>
+<tr><td><code>shaft</code></td><td>object</td><td></td><td></td><td>no</td><td>The shaft's round face on the component ({&quot;body&quot;, &quot;face&quot;}); left out: its shaft mount frame, or in an edit the face its record keeps</td></tr>
+</tbody></table></div>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;build_mount_shaft&quot;,
+  &quot;component&quot;: &quot;Rod&quot;,
+  &quot;depth&quot;: 5,
+  &quot;hole&quot;: {
+    &quot;geometry&quot;: {
+      &quot;body&quot;: &quot;F2.b0&quot;,
+      &quot;face&quot;: &quot;F3:wall&quot;
+    },
+    &quot;occurrence&quot;: &quot;Block:1&quot;
+  },
+  &quot;shaft&quot;: {
+    &quot;body&quot;: &quot;F4.b0&quot;,
+    &quot;face&quot;: &quot;F4:side0&quot;
+  }
+}</code></pre>
+<h2 id="result">Result</h2>
+<p>component, occurrence, joint, warnings (a shaft larger than the hole, or smaller by more than the clearance; deeper than a blind hole). The build_mount_shaft_preview query previews it. model_reference {&quot;section&quot;: &quot;Mount Component: a shaft into a hole&quot;}.</p>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li>A Build part or a component mounted on a profile is refused in words.</li>
+<li><code>shaft</code>: the shaft's round face on the component (a cylinder face with the material inside; a hole's wall is refused in words).</li>
+<li>Left out: the component's <code>shaft</code> mount frame (<em>Mount frames</em>: on its axis where it bears on the hole's rim, z towards its tip), refused in words when it has none.</li>
+<li>A hole in the component mounted itself is refused in words.</li>
+<li><code>point</code> (top level): the preview's only, refused by the command.</li>
+<li><code>build_mount_edit</code> (and Build's edit of a mounted component) mounts it again with the fields given over its record's (<code>hole</code>, <code>flip</code>; a profile mount's field is refused in words: <code>a shaft mount is changed by its shaft, hole, depth, joint, angle, flip and clearance</code>).</li>
+<li>A repeat or a pattern of a shaft mount is refused in words.</li>
+<li>The setup's refusal of a round face (<code>build_mount_setup</code>, Mount Face): <code>the face picked is round: a component picked by a round face is mounted as a shaft into a hole, without a mount setup; click the hole to put it in</code> instead of <code>the mount face is flat</code>.</li></ul>
+<h2 id="in-the-reference">In the reference</h2>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;build_mount_shaft&quot;, &quot;component&quot;: &quot;Rod&quot;,
+ &quot;shaft&quot;: {&quot;body&quot;: &quot;F4.b0&quot;, &quot;face&quot;: &quot;F4:side0&quot;},
+ &quot;hole&quot;: {&quot;occurrence&quot;: &quot;Block:1&quot;, &quot;geometry&quot;: {&quot;body&quot;: &quot;F2.b0&quot;, &quot;face&quot;: &quot;F3:wall&quot;},
+          &quot;point&quot;: [20, 203, 1]},
+ &quot;depth&quot;: 10, &quot;joint&quot;: &quot;revolute&quot;}</code></pre>
+<ul>
+<li><code>component</code>: the component to mount (uid or name). A component mounted as a shaft already is mounted again: the edit (one undo step <code>Edit &lt;name&gt;</code>, the same joint edited), its <code>shaft</code> and <code>hole</code> kept from its record when left out, the other fields as given (their defaults when left out). A Build part or a component mounted on a profile is refused in words.</li>
+<li><code>shaft</code>: the shaft's round face on the component (a cylinder face with the material inside; a hole's wall is refused in words). Its tip, the end that goes in, is the end its axis points to; <code>flip</code> takes the other end. Left out: the component's <code>shaft</code> mount frame (<em>Mount frames</em>: on its axis where it bears on the hole's rim, z towards its tip), refused in words when it has none.</li>
+<li><code>hole</code>: <code>occurrence</code>, the path from the Build host to the hole's component (<code>&quot;&quot;</code> for the host's own bodies); <code>geometry</code>, the hole's round wall (a cylinder face with the material outside) or its rim (a round edge); <code>point</code>, the click in the Build host's coordinates. A wall opens at the end past which its body has no material (probed one radius past each end of the wall on its axis, so that a drill point counts as closed): a blind hole from its open end; a hole open at both ends at the end nearer <code>point</code> (without it, the end its axis points to). A rim opens where it is, into the round wall of its diameter it bounds, else away from the flat face it lies on. A hole in the component mounted itself is refused in words.</li>
+<li><code>depth</code> (mm or a text with its unit): how far the tip goes into the hole past its mouth; 0, the default, puts the tip's end flush with the mouth; negative leaves it out by that much.</li>
+<li><code>joint</code>: <code>revolute</code> (the default: the shaft turns freely about its axis) or <code>rigid</code>; <code>angle</code>, a rigid joint's turn about the axis (a number in radians, or a text with its unit).</li>
+<li><code>clearance</code> (mm, 0.5 when left out): how much smaller than the hole the shaft may be without a warning.</li>
+<li><code>point</code> (top level): the preview's only, refused by the command.</li></ul>
+<p>The joint: side <code>a</code> on the shaft (the round edge at its tip, else a fixed frame there; with the shaft frame, that frame), side <code>b</code> on the hole (the round edge at its mouth, else a fixed frame there, in the hole component's coordinates), so that both follow their geometry's edits; <code>offset</code> the depth and <code>flip</code> set so that the tip's way points into the hole along its axis.</p>
+<p>Warnings (answer <code>warnings</code>, in words; the mount is made): the shaft larger than the hole (<code>The shaft (Ø8 mm) is larger than the hole (Ø7.8 mm): it does not fit.</code>), smaller by more than the clearance (<code>The shaft (Ø8 mm) is 2 mm smaller than the hole (Ø10 mm), more than the clearance of 0.5 mm.</code>), deeper than a blind hole (<code>The shaft goes 5 mm deeper than the hole, which is 15 mm deep.</code>). With the shaft frame, its <code>diameter</code> (when it gives one) is the shaft's.</p>
+<p>Answer: as <code>build_mount</code>'s (<code>component</code>, <code>occurrence</code>, <code>joint</code>, empty <code>points</code>, <code>holes</code> and <code>hardware</code>, <code>warnings</code>).</p>
+<p>The record: the component's Build record (role <code>mounted</code>) keeps the joint and no <code>adds</code>, its <code>mount</code> the fields with <code>kind</code> <code>shaft</code> (<code>build_mounts</code>' <code>mount.kind</code>). <code>build_mounts</code> lists it, the timeline's mount cell holds its joint, <code>build_mount_dissolve</code> and <code>build_mount_remove</code> take it as any mount. <code>build_mount_edit</code> (and Build's edit of a mounted component) mounts it again with the fields given over its record's (<code>hole</code>, <code>flip</code>; a profile mount's field is refused in words: <code>a shaft mount is changed by its shaft, hole, depth, joint, angle, flip and clearance</code>). A repeat or a pattern of a shaft mount is refused in words. Replace Component of a shaft-mounted component needs no mount setup: the record goes to the replacement with its joint as Replace kept it, without the old component's round face (its edit then uses the replacement's shaft frame, or a face picked anew).</p>
+<p>The setup's refusal of a round face (<code>build_mount_setup</code>, Mount Face): <code>the face picked is round: a component picked by a round face is mounted as a shaft into a hole, without a mount setup; click the hole to put it in</code> instead of <code>the mount face is flat</code>.</p>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/mount-component-a-shaft-into-a-hole.html#build_mount_shaft_preview-query">Mount Component: a shaft into a hole › <code>build_mount_shaft_preview</code> (query)</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

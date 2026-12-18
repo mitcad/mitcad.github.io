@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Surface quality analyses – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="surface-quality-analyses">Surface quality analyses</h1>
+<p>Zebra, Curvature Map, Isocurve Analysis and Environment Map: how smoothly faces join and how their surfaces bend. They are analyses only: no body, feature or export changes. Each is kept in the document as an analysis and works on <code>bodies</code> (all their faces) and on <code>faces</code> of other bodies (face references, <code>{&quot;body&quot;: &quot;F2.b0&quot;, &quot;face&quot;: &quot;F2:top&quot;}</code>, which follow the model by their topological names); one of the two is needed, and a body picked whole takes in its faces.</p>
+<pre><code class="language-json">{&quot;type&quot;: &quot;zebra&quot;, &quot;bodies&quot;: [&quot;F2.b0&quot;], &quot;direction&quot;: &quot;z&quot;, &quot;stripes&quot;: 12, &quot;width&quot;: 0.5}
+{&quot;type&quot;: &quot;curvature&quot;, &quot;faces&quot;: [{&quot;body&quot;: &quot;F2.b0&quot;, &quot;face&quot;: &quot;F2:top&quot;}], &quot;kind&quot;: &quot;mean&quot;, &quot;limit&quot;: 0.1}
+{&quot;type&quot;: &quot;isocurve&quot;, &quot;bodies&quot;: [&quot;F2.b0&quot;], &quot;count&quot;: 10, &quot;curvature&quot;: true}
+{&quot;type&quot;: &quot;environment&quot;, &quot;bodies&quot;: [&quot;F2.b0&quot;], &quot;image&quot;: &quot;/pictures/studio.png&quot;}</code></pre>
+<div class="table"><table>
+<thead><tr><th>Type (default names)</th><th>Field</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>all</td><td><code>bodies</code></td><td>body uids analysed whole (default none; always written)</td></tr>
+<tr><td>all</td><td><code>faces</code></td><td>face references of other bodies (default none; written when there are any)</td></tr>
+<tr><td><code>zebra</code> (<code>Zebra1</code>, …)</td><td><code>direction</code></td><td>where the stripes come from: a plane's normal or a line's direction as Draft Analysis' <code>pull</code>; <code>null</code> (the default): the design's +Z</td></tr>
+<tr><td><code>curvature</code> (<code>Curvature1</code>, …)</td><td><code>kind</code></td><td><code>gaussian</code> (the default; 1/mm²), <code>mean</code>, <code>maximum</code> or <code>minimum</code> (the larger or smaller principal curvature; 1/mm)</td></tr>
+<tr><td><code>isocurve</code> (<code>Isocurves1</code>, …)</td><td><code>count</code></td><td>u and v curves per face each, 1 to 100 (default 10): their density</td></tr>
+<tr><td><code>environment</code> (<code>Environment1</code>, …)</td><td><code>image</code></td><td>a picture file reflected in the faces; left out: the application's studio picture; an empty name is refused</td></tr>
+</tbody></table></div>
+<p>Other fields are refused, in commands and in design files. <code>add_analysis</code> and <code>edit_analysis</code> refuse settings out of range, neither a body nor a face, a reference in <code>faces</code> that is no face, a body that is not there at the marker and a Zebra direction that is neither a plane nor a line. The <code>analyses</code> query gives each its file form, a Zebra's with <code>stripe_direction</code> (the unit direction at the marker), or <code>error</code> (why a body or the direction is not there, in words). A design turned by Reorient turns a Zebra's direction as Draft Analysis' pull.</p>
+<p>Curvatures are signed by the body's outside: positive where a face bulges outwards (a ball's outside, a shaft), negative where it is hollow (a bore), zero on a plane; a sphere of radius R has 1/R both ways, a cylinder 1/R round it and 0 along it. The kernel works them out exactly at each vertex of the faces' mesh from the surface's first and second fundamental forms (at a pole or an apex, where the surface has no normal, a point beside it); a mesh body's faces have none (null), and a vertex without one takes the mean of its triangles' other vertices that have one.</p>
+<ul>
+<li><strong>Zebra</strong>: a point is in stripe <code>k</code> where the angle between its face's normal and the direction is between <code>k</code> and <code>k + 1</code> times 180° / <code>stripes</code>, dark in the first <code>width</code> of each (the stripes are the lines of equal light from the direction, isophotes). They jump where faces meet at an angle (G0 only), meet with a kink where faces are only tangent (G1), and run on smoothly across curvature continuous faces (G2). Each triangle is cut along the stripes' borders (the angle taken linear over it), so the stripes are sharp on a coarse mesh too; a coordinate within 1e-9 of a stripe's start is that start, so a plane facing the direction, against it or square to it is in one stripe.</li>
+<li><strong>Curvature Map:</strong> the value of <code>kind</code> at each vertex.</li>
+<li><strong>Isocurve Analysis</strong>: per face <code>count</code> curves along u and <code>count</code> along v, the held parameter at (i + 1) / (count + 1) of the face's parameter range, trimmed to the face (a curve crossing a hole is two pieces; their ends found on the boundary), as polylines within the mesh deviation of the curve, each point with the outward normal and the surface's normal curvature along the curve.</li>
+<li><strong>Environment Map:</strong> the faces' mesh with each vertex's outward normal; the application reflects the picture in it by the camera's direction.</li></ul>
+<div class="table"><table>
+<thead><tr><th>Query</th><th>Fields</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>surface_analysis</code></td><td><code>analysis</code> (a definition as above with its <code>type</code>; a kept one as the <code>analyses</code> query lists it, its <code>name</code>, <code>visible</code>, <code>error</code> and <code>stripe_direction</code> left), <code>deviation</code> (mm; the 3MF export's 0.03 when left out), <code>geometry</code> (true; false: the numbers only)</td><td><code>type</code>, and per type: <strong>zebra</strong> <code>direction</code> (unit), <code>stripes</code>, <code>width</code>, <code>bodies</code>: [{<code>body</code>, <code>name</code>, <code>faces</code> (count), <code>triangles</code>: {<code>dark</code>, <code>light</code>: [[x, y, z × 3], …]}, <code>dark_area</code>, <code>light_area</code> (mm²), <code>dark_triangles</code>, <code>light_triangles</code>}], and the four totals; <strong>curvature</strong> <code>kind</code>, <code>unit</code> (<code>1/mm^2</code> or <code>1/mm</code>), <code>limit</code> (given, else the largest magnitude), <code>automatic</code>, <code>bodies</code>: [{<code>body</code>, <code>name</code>, <code>faces</code>, <code>triangles</code>, <code>mesh</code>: {<code>positions</code> (x, y, z after each other), <code>indices</code> (three per triangle), <code>values</code> (per vertex, null for none)}, <code>min</code>, <code>min_at</code>, <code>max</code>, <code>max_at</code>}], <code>triangles</code>, <code>min</code>, <code>min_at</code>, <code>max</code>, <code>max_at</code>; <strong>isocurve</strong> <code>count</code>, <code>curvature</code>, <code>bodies</code>: [{<code>body</code>, <code>name</code>, <code>count</code> (curves), <code>points</code>, <code>curves</code>: [{<code>face</code> (its index among those analysed), <code>along</code> (<code>u</code> or <code>v</code>), <code>at</code> (0 to 1), <code>points</code>, <code>normals</code> (flat), <code>curvatures</code> (1/mm, null for none)}], <code>min</code>, <code>min_at</code>, <code>max</code>, <code>max_at</code>}], <code>curves</code>, <code>points</code>, the extremes, and with <code>curvature</code> <code>limit</code> and <code>automatic</code>; <strong>environment</strong> <code>image</code>, <code>bodies</code>: [{<code>body</code>, <code>name</code>, <code>faces</code>, <code>triangles</code>, <code>mesh</code>: {<code>positions</code>, <code>normals</code>, <code>indices</code>}}], <code>triangles</code></td></tr>
+</tbody></table></div>
+<p>As Draft Analysis' query: a body is analysed where Print Analysis analyses it (its first shown occurrence, else its first), so everything is in design coordinates; a body, a face or the direction that is gone, or faces the kernel cannot mesh, answer <code>{&quot;error&quot;: ...}</code>; settings out of range, a definition of another type or an unknown field are refused; run inside a model job, the query stops when the job is cancelled; results are kept by the body's shape, its placement, the mesh tolerance, the faces and the settings (the print cache).</p>
+<p>In the application: Inspect › Zebra, Curvature Map, Isocurve Analysis and Environment Map (app/COMMANDS.md &quot;Zebra, Curvature Map, Isocurve Analysis and Environment Map&quot;).</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

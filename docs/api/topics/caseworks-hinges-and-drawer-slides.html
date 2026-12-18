@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Casework's hinges and drawer slides – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="caseworks-hinges-and-drawer-slides">Casework's hinges and drawer slides</h1>
+<p><code>add_casework</code> takes two more fields, each a library part as <code>insert_component</code>'s <code>library</code> (<code>{id, url, rev, component, config}</code>, Library parts):</p>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Where the parts go</th></tr></thead>
+<tbody>
+<tr><td><code>hinges</code></td><td>a cabinet with <code>doors</code></td><td>each door's back (y = 0), the cup's centre 22.5 mm in from its hinged edge (a single door and the left one on the left, the right one on the right), the first and the last hinge 100 mm from its bottom and top, the others evenly between; two hinges up to 900 mm of door, three up to 1500 mm, four above (counted from the door's height when the casework is made)</td></tr>
+<tr><td><code>slides</code></td><td>a cabinet with <code>drawers</code>, a drawer</td><td>a pair for each drawer at its front (y = 0) and halfway up its box: a cabinet's on its sides' inside faces, a drawer's on its slides' planes (<code>slide_clearance</code> out from its sides)</td></tr>
+</tbody></table></div>
+<p>Each place is a joint origin of the casework (named after it: <code>Left Door Hinge 1</code>, <code>Drawer 2 Right Slide</code>) on a construction point where three planes meet: the origin planes, or hidden planes offset from them by the casework's parameters, so that the places follow its sizes. Its axes are fixed: a hinge's z out of the door's back (+y), its x towards the side the door hinges on; a slide's z towards the side it mounts on (+x on the left, -x on the right), its x along the slide to the back (+y). The part is inserted with <code>mount</code> onto each place by its first mount frame (Mount frames), in the active component, joined to the casework's occurrence: its joint keeps it on its place when a parameter of the casework moves it. Mated frames face each other, so a hinge's frame has its z into the door (the cup's centre on the door's back, x along the arm) and a slide's its z towards the cabinet's side (the cabinet member's outer face at its front end, x along the slide), as the generic parts of MitCad's component library have them (the concealed hinge's frame <code>door</code>, the ball-bearing slide's <code>side</code>, 22.5 mm up, halfway up its 45 mm; a left slide is the right one turned about its length, upside down). The result adds <code>hardware</code>: <code>[{kind (hinge, slide), place, frame (the joint origin), component, occurrence, name, joint}]</code>. Everything is one undo step with the casework.</p>
+<p>Refused in words, and then nothing stays: <code>hinges</code> on a cabinet without doors (&quot;a cabinet without doors does not use the field hinges&quot;), <code>slides</code> on a cabinet without drawers, either on a type that does not use it (&quot;a box does not use the field hinges&quot;), a value that is no library part (&quot;the field slides names a library's part: its library id, url and component&quot;), doors too low for two hinges 100 mm from their ends (&quot;the doors are too low for their hinges&quot;), and a part that cannot be placed: not in the libraries here, or without a frame that fits (&quot;the casework's hinges could not be placed: ...&quot; with the insert's words).</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

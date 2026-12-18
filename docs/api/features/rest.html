@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rest – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="rest"><code>rest</code></h1>
+<p>A pad centred on the point: round (<code>width</code> the diameter) or, with <code>length</code>, a rectangle <code>length</code> along <code>along</code> (default the direction × X, as a boss's first rib) and <code>width</code> across; <code>height</code> high,…</p>
+<p>A feature definition of type <code>rest</code> is the <code>def</code> of <a href="../commands/add_feature.html">add_feature</a> and <a href="../commands/edit_feature.html">edit_feature</a>, and what the <code>feature</code> query gives; its section: <a href="../topics/plastic-part-features.html#rest">Plastic part features › rest</a>.</p>
+<h2 id="fields">Fields</h2>
+<p>The section below describes its fields.</p>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;add_feature&quot;,
+  &quot;def&quot;: {
+    &quot;along&quot;: [
+      1,
+      0,
+      0
+    ],
+    &quot;body&quot;: &quot;F10.b0&quot;,
+    &quot;draft_angle&quot;: &quot;2 deg&quot;,
+    &quot;face&quot;: &quot;F10:top&quot;,
+    &quot;height&quot;: 4,
+    &quot;length&quot;: 20,
+    &quot;point&quot;: [
+      430,
+      30,
+      3
+    ],
+    &quot;rule&quot;: &quot;F2&quot;,
+    &quot;thickness&quot;: 1,
+    &quot;type&quot;: &quot;rest&quot;,
+    &quot;width&quot;: 10
+  }
+}</code></pre>
+<h2 id="in-the-reference">In the reference</h2>
+<pre><code class="language-json">{&quot;type&quot;: &quot;rest&quot;, &quot;body&quot;: &quot;F10.b0&quot;, &quot;face&quot;: &quot;F10:top&quot;, &quot;point&quot;: [430, 30, 3],
+ &quot;along&quot;: [1, 0, 0], &quot;width&quot;: 10, &quot;length&quot;: 20, &quot;height&quot;: 4,
+ &quot;draft_angle&quot;: &quot;2 deg&quot;, &quot;thickness&quot;: 1, &quot;rule&quot;: &quot;F2&quot;}</code></pre>
+<p>A pad centred on the point: round (<code>width</code> the diameter) or, with <code>length</code>, a rectangle <code>length</code> along <code>along</code> (default the direction × X, as a boss's first rib) and <code>width</code> across; <code>height</code> high, narrowing by its draft (default the rule's, else none), solid or with <code>thickness</code> a wall (thinner than half its width). Faces: its walls <code>side(c1)</code> … <code>side(c4)</code> (round: <code>side(c1)</code>), its hollow's <code>side(c5)</code> … (<code>side(c2)</code>), its top <code>end(…)</code>. Refused: a draft that closes it (or its wall) before its top. It can be patterned and mirrored.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

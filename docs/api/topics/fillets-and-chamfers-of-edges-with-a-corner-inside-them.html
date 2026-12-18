@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fillets and chamfers of edges with a corner inside them – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="fillets-and-chamfers-of-edges-with-a-corner-inside-them">Fillets and chamfers of edges with a corner inside them</h1>
+<p>An edge can turn at a point inside it, its face beside it creased along a line through that point: a B-spline curve with a knot repeated as often as its degree where its direction turns. Sketch Offset makes such curves from a spline whose offset folds over in places: the stretch that folds is cut away and the parts meet at a corner, one curve with a triple knot there. Extruded, that curve is one side face creased at its corners, and its rim one edge that turns there. The geometry kernel's walk along an edge stops where a face's normal jumps, so every <code>chamfer</code> and <code>fillet</code> of such a rim failed at any size (&quot;the distance may be too large for the edges&quot;, &quot;the walk between the two faces fails&quot;).</p>
+<p>Now, when a selected edge has such a corner (its direction turning by more than 1e-3 rad, more than 1e-3 mm from its ends), the body's faces that are only C0 continuous are split at their creases into C1 pieces that keep the face's names, on a copy (the kernel's shape healing, as Shell splits creased faces before its offset). The corner becomes a vertex with an edge along the crease, every piece of the selected edge is in its edge's set, and the chamfer or fillet is built on that body as on any edges meeting at a vertex. Knots that are repeated but smooth within 1e-7 mm are smoothed, not split. The result keeps the split: the side face is its pieces, each named as the face was, with the edges along the creases between them. The bevel or rounding of each piece is <code>&lt;feature&gt;:chamfer(&lt;edge&gt;)#k</code> or <code>&lt;feature&gt;:fillet(&lt;edge&gt;)#k</code>, k the piece's place along the edge (from 0, along its curve), so the edge's name finds all of them. Where the split body fails, the input as it is is tried, so that what was built before is built still; else the split body's error stands, naming the input's edges. Fillets whose size varies along a chain (<code>variable</code>, <code>spline</code>) are not split: their positions are along the whole edge.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

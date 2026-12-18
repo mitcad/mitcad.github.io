@@ -1,0 +1,7 @@
+# A mount frame of a one-component link that comes back whole
+
+Follow-up of [Joint directions through Replace Component and re-pointing](../topics/joint-directions-through-replace-component-and-re-pointing.md). A link that stood for its design's one component keeps the design's mount frames as joint origins of the linked component on fixed planes; when the link comes back whole they stay the linked component's, moved into the coordinates of the design's root, and the one component gets a component of its own with no frames.
+
+- A joint on such a frame keeps its path through the link's occurrence and holds where it did.
+- A joint origin on a fixed point or the origin point of the link goes on into the new occurrence with its direction when that is a fixed or origin axis.
+- A mount frame is a frame, not an axis, so a direction along one is refused when the joint is made (`… is a construction plane, not an axis, …`) and when a file is read: a point cannot go on into the new occurrence while its direction stays on the frame. Should a direction that stays with the linked component be there all the same, `deepen_fixed_origins` marks it as Replace Component marks a direction it finds no match for (on a face of the one component's bodies no face is): the joint keeps its direction field and fails with `the geometry its direction was along is gone: …`, and the update's line lists it (`<joint>: its point goes on into <component>, but the geometry its direction is along stays with <link>; the direction is lost, and the joint fails until it is given a new one`).

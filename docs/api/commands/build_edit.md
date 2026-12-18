@@ -1,0 +1,116 @@
+# `build_edit`
+
+Edits a placed part.
+
+A command of [BUILD: profile assemblies › Commands](../topics/build-profile-assemblies.md#commands). Run as `{"cmd": "build_edit", …}`.
+
+## Fields
+
+| Field | Type | Unit | Default | Required | Description |
+|---|---|---|---|---|---|
+| `component` | string |  |  | yes | The part's component (uid or name) |
+| `along` | object |  |  | no | A member along an edge: its edge, face and offsets; along a sketch line also its align |
+| `at` | object |  |  | no | Its place again: offset, from (a, b, middle, gap), point (a member by two points: its start), across (in parallel: middle, slot) |
+| `config` | string |  |  | no | Its configuration row |
+| `cuts` | one of `refit` |  |  | no | refit: its joinery cut anew from where the members are |
+| `edge_banding` | object or null | mm |  | no | A panel's edge banding: its banded edges (width_1, width_2 along its width; height_1, height_2 along its height) and the band's thickness in mm (default 1, at most 10); null or no edges: none |
+| `ends` | object |  |  | no | Its end cuts: {"a": {"angle", "tilt"}, "b": ...}; null squares an end, left out keeps it |
+| `flip` | boolean |  |  | no | Which end meets; a slot connector: its legs swapped between the two profiles from where the default puts them (its side wall on the other edge) |
+| `frame` | object |  |  | no | The timber frame it is in, laid out again with these fields |
+| `grade` | string or null |  |  | no | Its own grade; null clears it |
+| `grain` | one of `width`, `height`, `null` |  |  | no | A panel's grain: along its width or height; null: along its longer side |
+| `joint` | object |  |  | no | On its own: the condition of the joint an end of a profile along a sketch line is in, kept with the joint (the build_end_meets query reports it); the reference's Joint conditions |
+| `length` | number or string or object |  |  | no | Its length: a value detaches, a bind binds: a value, or {"bind": {"occurrence", "geometry"}, "mode": "face"/"centre"/"through", "add"}, or to a picked face {"mode": "to_face", "face": {"occurrence", "geometry"}, "offset"}, or in parallel the target's {"match": "target"} |
+| `lie` | object |  |  | no | A member by two points: its lie again |
+| `limits` | object |  |  | no | A part that slides on another (a carriage on its rail): its travel limits again, both sent (each null for its default) |
+| `machining` | array of object |  |  | no | The part's own end machining, replacing the whole list ([] takes it away): [{"end": "a"/"b", "hole": {"diameter", "depth", "thread"}}] |
+| `parameters` | object |  |  | no | Other source parameters by name: values or expressions |
+| `rotate` | number or string | mm or rad |  | no | Its turn about its axis: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters ("40 mm", "w / 2", "90 deg") |
+| `shared_mitre` | one of `a`, `b` |  |  | no | On its own: the shared miter at this end with the profile end it meets, as a corner placement makes; of two profiles along sketch lines kept as the joint's condition mitre |
+| `slot` | integer |  |  | no | A slot connector on a side with two or more slots: the slot it goes on, counted from 1 by the slot frames' numbers |
+| `spacing` | object |  |  | no | The spacing set it is in: its fields changed |
+| `tilt` | number or string | mm or rad |  | no | A part on a side: its tilt again; 0 squares it: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters ("40 mm", "w / 2", "90 deg") |
+| `to` | object |  |  | no | A member by two points: its end again |
+
+- MCP refuses the forms that read a library: with frame (a timber frame laid out again) or with spacing.fastener.
+
+## Example
+
+```json
+{
+  "at": {
+    "from": "a",
+    "offset": 100
+  },
+  "cmd": "build_edit",
+  "component": "C2"
+}
+```
+
+```json
+{
+  "cmd": "build_edit",
+  "component": "C2",
+  "ends": {
+    "a": null
+  },
+  "length": 600
+}
+```
+
+## Result
+
+changed (offset, from, rotate, flip, slot, detached, length, bound, tilt, ends, config, parameters, machining, limits, joint, along). model_reference {"section": "BUILD: profile assemblies"} (its Commands and Placement).
+
+`changed` (`offset`, `from`, `rotate`, `flip`, `detached`, `length`, `bound`, `tilt`, `ends`, `config`, `parameters`, `machining`, `limits`, `grain`; a shared miter: `ends`, `length`, `moved`; a joint's condition: `joint`, `along`, `ends`); undo step `Edit <name>`, a shared miter's `Shared miter of <name> and <name>`, a joint's `Joint of <name> and <name>: <condition>`; a part's automatic name follows its new designation in the same step (*BUILD: a part's automatic name*)
+
+## Refusals and errors
+
+- A wall's `from` (*timber frames*) is never `gap` (refused).
+- It is from -80° up to 80°; more is refused (`the tilt is 85 degrees; it is from -80 up to 80`).
+- `component`, and any of `at.offset`, `at.from` (on a side or a rail, `a`, `b` or `middle`, on a side `gap`, an offset alone is from the part's reference, a `from` alone keeps the part where it is and recomputes its offset; on a plane or a face, `at.offset` is off it along its normal as `build_place` takes it, a bound length's ray moving with it, and a `from` is refused), `rotate` (quarter turns on a side or an end, any angle on a plane or a face), `flip` (true or false: which end meets), `length` (a value detaches, a `bind` binds), `ends` (`{"a": {"angle", "tilt"}, "b": ...}`; null squares an end; the length stays the long point), `tilt` (a part on a side, its tilt again, its ends recut; 0 squares it), `config`, `parameters`, `machining` (`[{"end": "a"/"b", "hole": {"diameter", "depth", "thread"}}]`: the part's own end machining, not a connector's; it replaces the whole list, an empty list takes it away), `shared_mitre` (`a` or `b`, on its own: the shared miter with the end this end meets, *Ends that meet*), `limits` (a part that slides on another, its travel limits again, as `build_place` takes them, each left out or null for its default; an offset outside the limits is refused), `joint` (`{"end", "condition", "through"}`, on its own: the condition of the joint an end of a profile along a sketch line is in, *Joint conditions*), `grain` (a panel's: `width`, `height` or null, commands.md *Panels in the cut list and wood grain*)
+
+## In the reference
+
+- `build_edit`'s `at.offset` and `at.from` are measured the same way: an offset alone is from the part's reference; a `from` alone keeps the part where it is and recomputes the offset from the new reference (its `changed` has `offset` and `from`).
+
+**Middle of Gap.** The profiles standing on a side's slot (BUILD profiles whose slider joint is on that slot frame of that target) split it into free stretches, each from the far face of the profile towards end A (or end A) to the near face of the one towards end B (or end B). A part on the side can be centred in one and stay centred there:
+
+- `build_edit`'s `at.from` `gap` keeps the part in place, centred in the free stretch it stands in between the other profiles on its slot (its offset the distance from that stretch's middle); a profile whose slide uses the part's (one centred against it) is left out, so no cycle is made. An offset alone on a part from `gap` is from the middle of the stretch it stands in. A wall's `from` (*timber frames*) is never `gap` (refused).
+- `tilt` and `build_edit`'s `at.offset`, `at.from` and `tilt` work on it as on a slot.
+
+**Tilt.** A profile on a side can lean along its host: a brace. `tilt` (an angle, `build_place`, `build_preview`, `build_edit`; 0 or left out: square) leans it in the plane of the host's axis and the side's normal, positive towards the host's end B, negative towards end A, never across the slot. It is from -80° up to 80°; more is refused (`the tilt is 85 degrees; it is from -80 up to 80`). Only a part on a side tilts (a profile standing on the slot with an end); on an end its direction turns it, and a tilted part takes no `mitre`.
+
+- The cuts are ordinary end cuts (`ends`): the cut list shows them and `build_edit`'s `ends` changes them. `build_edit`'s `tilt` sets the tilt again and cuts both ends anew (0: square, square ends); a turn, a flip or a new length of a tilted part keeps its tilt and recuts its ends.
+- The cut's `tilt` comes from the two axes at the moment of placing and is stored in each part's `ends`: the target's end leans towards the new part's axis, the new part's end towards the target's. On a side the new part's end leans along the slot. Later rotations do not change it; `build_edit` does.
+- Every cut (`new`, `existing`, `shared`, the Ends command's and `build_edit`'s `ends`) keeps the part's length as its long point (*Ends* of the derived part): a mitred part never reaches past its length, and `build_cut_list`'s `length` is the length the body has on its long side. Designs made before simply rebuild with this rule.
+
+**Ends that meet**. Two profiles placed apart (one on the other's side near its end, a square corner on an end face, two parts placed on planes) meet in a corner when an end of each touches, overlaps or comes within 5 mm (`near`) of the other's section, their axes at an angle and less than 0.5 mm apart across the corner's plane (`build_end_meets`). `build_edit`'s `shared_mitre` (`a` or `b`) makes there the shared miter a corner placement makes: both ends cut on the bisector, each by half the angle between the axes and leaning towards the other part, and each end moved to the outer corner, its length the long point:
+
+- a part's free end moves by its length;
+- the end it is placed by moves by its joint's frame on the other side (`frame_override.shift`, along that frame's axes) and its length, so that its other end stays: a part on a side runs through to the other part's outer side;
+- a grounded part's end A moves its occurrence and its length;
+- a member along an edge or a sketch line (*Members along an edge*, *Along sketch lines*) moves its end by its edge frame's `start` (end A) or `end` (end B) offset, so that it still follows the edge or the line (`changed` lists `along`); two members along sketch lines of one component get the condition `mitre` kept with their joint instead (*Joint conditions*), their ends following the lines.
+
+## Also described in
+
+- [A connector's side and slot: Flip and Slot](../topics/a-connectors-side-and-slot-flip-and-slot.md)
+- [Wood grain in the view and edge banding](../topics/wood-grain-in-the-view-and-edge-banding.md)
+- [Mount Component](../topics/mount-component.md)
+- [Options of inserted components](../topics/options-of-inserted-components.md)
+- [BUILD: profile assemblies › Sources](../topics/build-profile-assemblies.md#sources)
+- [BUILD: profile assemblies › bound_length](../topics/build-profile-assemblies.md#bound_length)
+- [BUILD: profile assemblies › Placement](../topics/build-profile-assemblies.md#placement)
+- [BUILD: profile assemblies › Commands](../topics/build-profile-assemblies.md#commands)
+- [BUILD: profile assemblies › Queries](../topics/build-profile-assemblies.md#queries)
+- [BUILD: profile assemblies › Classes](../topics/build-profile-assemblies.md#classes)
+- [BUILD: profile assemblies › Length to a face](../topics/build-profile-assemblies.md#length-to-a-face)
+- [BUILD: profile assemblies › Along sketch lines](../topics/build-profile-assemblies.md#along-sketch-lines)
+- [BUILD: profile assemblies › Joint conditions](../topics/build-profile-assemblies.md#joint-conditions)
+- [BUILD: profile assemblies › End caps](../topics/build-profile-assemblies.md#end-caps)
+- [BUILD: timber construction › Face sides](../topics/build-timber-construction.md#face-sides)
+- [BUILD: timber construction › Members by two points](../topics/build-timber-construction.md#members-by-two-points)
+- [BUILD: timber construction › Members along an edge](../topics/build-timber-construction.md#members-along-an-edge)
+- [BUILD: timber construction › Spacing sets](../topics/build-timber-construction.md#spacing-sets)
+- [BUILD: timber construction › Joinery](../topics/build-timber-construction.md#joinery)
+- [BUILD: timber construction › Lists](../topics/build-timber-construction.md#lists)

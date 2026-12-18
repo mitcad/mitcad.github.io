@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gravity – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="gravity">Gravity</h1>
+<p>The design's direction of gravity. It is for flexible items only: a Flex item's fixed length hangs its slack toward it (<em>Hanging slack</em> in <a href="../topics/flex.html">Flex</a>), and a Flex item can be let hang (<a href="../topics/hanging-cables.html">Hanging cables</a>).</p>
+<h2 id="the-direction-of-gravity">The direction of gravity</h2>
+<p>Stored in the design file (<code>gravity</code>, left out without one) and undone as any change: a unit vector in the design's coordinates and what it was taken from.</p>
+<pre><code class="language-json">{&quot;gravity&quot;: {&quot;direction&quot;: [0, 0, -1],
+             &quot;source&quot;: {&quot;geometry&quot;: {&quot;body&quot;: &quot;F1.b0&quot;, &quot;face&quot;: &quot;F1:top&quot;}, &quot;occurrence&quot;: &quot;O1&quot;,
+                        &quot;reverse&quot;: false}}}</code></pre>
+<ul>
+<li>From a planar face or a plane (an origin plane, a construction plane, a fixed plane) gravity pulls against its normal; from an axis (an origin axis, a construction axis, a straight edge, a sketch line, a fixed axis) along it; <code>reverse</code> the other way. A face of another component is picked where an occurrence shows it (<code>occurrence</code>, its path from the root), as a joint origin is.</li>
+<li>Recompute reads the vector only: what it was taken from may change later without the design changing; the <code>gravity</code> query says what that gives now (<code>source_direction</code>), and <code>gravity.set</code> with it again takes it.</li></ul>
+<h2 id="commands">Commands</h2>
+<div class="table"><table>
+<thead><tr><th>Command</th><th>Fields</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>gravity.set</code></td><td><code>direction</code> [x, y, z] (any length), or <code>geometry</code> (a reference) with <code>occurrence</code> (optional, the path it was picked at) and <code>reverse</code> (default false)</td><td>the <code>gravity</code> query's answer; undo step <code>Set Gravity</code></td></tr>
+<tr><td><code>gravity.clear</code></td><td></td><td>the same; undo step <code>Clear Gravity</code></td></tr>
+</tbody></table></div>
+<div class="table"><table>
+<thead><tr><th>Query</th><th>Fields</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>gravity</code></td><td></td><td><code>direction</code> (null without one), <code>source</code>, <code>source_direction</code> (what the source gives at the marker now), <code>hanging</code> (the uid of the Flex item that hangs, null when none does)</td></tr>
+</tbody></table></div>
+<p>The app sets and clears the direction in the Let It Hang panel (&quot;Hanging cables&quot;); there is no tool of its own.</p>
+<p>A Flex item that hangs while the direction changes (the Let It Hang panel's Direction From) goes on hanging and settles again toward the new direction, among the bodies as they are after the change; <code>gravity.clear</code> leaves no direction, so it is let go (put back as it was). The change is an undo step of its own all the same; undoing it, as any other change of the design, ends the hanging (<em>The session</em> in <a href="../topics/hanging-cables.html">Hanging cables</a>).</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

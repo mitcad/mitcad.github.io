@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sketch.edit_offset – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="sketchedit_offset"><code>sketch.edit_offset</code></h1>
+<p>Changes an offset's distance, side or corners; of an offset to both sides, both sides; its direction turns an offset to one side into a pair and back.</p>
+<p>A command of <a href="../topics/sketch-commands.html">Sketch commands</a>. Run as <code>{&quot;cmd&quot;: &quot;sketch.edit_offset&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>offset</code></td><td>string</td><td></td><td></td><td>yes</td><td>The offset (k&lt;n&gt;)</td></tr>
+<tr><td><code>sketch</code></td><td>string</td><td></td><td></td><td>yes</td><td>The sketch (a planar sketch's uid)</td></tr>
+<tr><td><code>corners</code></td><td>one of <code>sharp</code>, <code>round</code></td><td></td><td></td><td>no</td><td>Its corners; left out: as they are</td></tr>
+<tr><td><code>direction</code></td><td>one of <code>one_side</code>, <code>two_sides</code>, <code>symmetric</code></td><td></td><td></td><td>no</td><td>one_side: keeps this side and removes the other; two_sides or symmetric: of an offset to one side, makes its other side; left out: as it is</td></tr>
+<tr><td><code>distance</code></td><td>number or string</td><td>mm or rad</td><td></td><td>no</td><td>Its distance: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (&quot;40 mm&quot;, &quot;w / 2&quot;, &quot;90 deg&quot;)</td></tr>
+<tr><td><code>distance2</code></td><td>number or string</td><td>mm or rad</td><td></td><td>no</td><td>The other side's distance (two_sides); required to make an offset to one side two_sides: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (&quot;40 mm&quot;, &quot;w / 2&quot;, &quot;90 deg&quot;)</td></tr>
+<tr><td><code>flip</code></td><td>boolean</td><td></td><td><code>false</code></td><td>no</td><td>To the other side</td></tr>
+</tbody></table></div>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;sketch.edit_offset&quot;,
+  &quot;distance&quot;: 3,
+  &quot;offset&quot;: &quot;k8&quot;,
+  &quot;sketch&quot;: &quot;F1&quot;
+}</code></pre>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;sketch.edit_offset&quot;,
+  &quot;direction&quot;: &quot;two_sides&quot;,
+  &quot;distance2&quot;: 5,
+  &quot;offset&quot;: &quot;k8&quot;,
+  &quot;sketch&quot;: &quot;F1&quot;
+}</code></pre>
+<h2 id="result">Result</h2>
+<p>Notes: the distance changes, <code>flip</code> moves it to the other side, other <code>corners</code> make it again with them; the curves keep their ids; when other curves vanish at the new distance the offset is made again, kept curves keeping their ids and a curve that comes back getting a new one</p>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/feature-definitions.html#sketch">Feature definitions › sketch</a></li>
+<li><a href="../topics/sketch-commands.html#rounded-corners-of-offsets-and-partly-implied-constraints">Sketch commands › Rounded corners of offsets and partly implied constraints</a></li>
+<li><a href="../topics/an-outward-offset-of-the-automatic-face-outline-bounds-a-band.html">An outward offset of the automatic face outline bounds a band</a></li>
+<li><a href="../topics/sketch-offsets-to-both-sides-two-sides-and-symmetric.html">Sketch offsets to both sides: Two Sides and Symmetric</a></li>
+<li><a href="../topics/edit-offset-between-one-side-and-a-pair.html">Edit Offset between One Side and a pair</a></li>
+<li><a href="../topics/one-sketch-dimension-label-per-offset-distance.html">One sketch dimension label per offset distance</a></li>
+<li><a href="../topics/offset-across-a-coincident-at-a-projected-end.html">Offset across a Coincident at a projected end</a></li>
+<li><a href="../topics/circles-tangent-to-derived-offsets.html">Circles tangent to derived offsets</a></li>
+<li><a href="../topics/offsets-maintain-source-construction-mode.html">Offset's Maintain Source Construction Mode</a></li>
+<li><a href="../topics/offsets-constrain-to-source-and-geometry-type.html">Offset's Constrain to Source and Geometry Type</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

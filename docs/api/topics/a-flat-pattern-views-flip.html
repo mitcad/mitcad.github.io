@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Flat Pattern view's Flip – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="a-flat-pattern-views-flip">A Flat Pattern view's Flip</h1>
+<p>A Flat Pattern view (commands-2.md, &quot;Flat Pattern views&quot;) may show its blank seen from the other side of the body's Seen From: <code>&quot;flipped&quot;: true</code> in its subject, given when it is placed or set with <code>edit_drawing_view</code>.</p>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;add_drawing_view&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;type&quot;: &quot;base&quot;,
+ &quot;subject&quot;: {&quot;type&quot;: &quot;flat_pattern&quot;, &quot;body&quot;: &quot;F3.b0&quot;, &quot;flipped&quot;: true},
+ &quot;at&quot;: [300, 150], &quot;scale&quot;: &quot;1:1&quot;}
+{&quot;cmd&quot;: &quot;edit_drawing_view&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;view&quot;: 2, &quot;flipped&quot;: false}</code></pre>
+<ul>
+<li>Off unless set; the design file writes it only when it is on, so a drawing written before it opens following the body's Seen From. <code>flipped</code> false follows it again. <code>edit_drawing_view</code> with <code>flipped</code> on any other view is refused in words (&quot;only a Flat Pattern view can be flipped&quot;). (The section's <code>flip</code>, which turns a section round, is another field.)</li>
+<li>The view looks along that frame (its stored direction is set with the edit and is the frame's whenever the sheet is drawn), its bend lines take the other pen, their notes and a Bend Table on the view say UP and DOWN the other way; each bend keeps its id, number in the bend order, angle and radius. A pick of a bend line keeps its bend. The <code>drawing</code> query, the sheet and an exported drawing take the same evaluation.</li>
+<li>The <code>drawing</code> query's <code>flat_pattern</code> entry has <code>flipped</code> and <code>seen_from</code> (<code>front</code> or <code>back</code>: the side the view shows).</li>
+<li>Nothing else changes: the body's Flat Pattern item (its Seen From, fixed face, x axis and bend order), the <code>bend_table</code> query, <code>export_flat_pattern_dxf</code>, Export Bend Table, cut sheets and other views. Each side's evaluation is kept apart in the model's Flat Pattern cache (keyed by body and side), so a flipped view does not evaluate the blank again each time it is drawn and does not push the body's own side out.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

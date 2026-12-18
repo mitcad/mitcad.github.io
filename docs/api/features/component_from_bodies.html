@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>component_from_bodies – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="component_from_bodies"><code>component_from_bodies</code></h1>
+<p><code>move_occurrence</code> takes the motions of <code>move</code> (rigid ones only) and is named <code>Move&lt;n&gt;</code> like moves of bodies; its points and axes may be on other components with the occurrence they were picked in…</p>
+<p>A feature definition of type <code>component_from_bodies</code> is the <code>def</code> of <a href="../commands/add_feature.html">add_feature</a> and <a href="../commands/edit_feature.html">edit_feature</a>, and what the <code>feature</code> query gives; its section: <a href="../topics/feature-definitions.html#component-features">Feature definitions › Component features</a>.</p>
+<h2 id="fields">Fields</h2>
+<p>The section below describes its fields.</p>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{&quot;type&quot;: &quot;component_from_bodies&quot;, &quot;bodies&quot;: [&quot;F2.b0&quot;]}
+{&quot;type&quot;: &quot;move_occurrence&quot;, &quot;occurrences&quot;: [&quot;O2&quot;],
+ &quot;transform&quot;: {&quot;type&quot;: &quot;translate_xyz&quot;, &quot;x&quot;: 0, &quot;y&quot;: 0, &quot;z&quot;: 30}}
+{&quot;type&quot;: &quot;capture_position&quot;, &quot;positions&quot;: [{&quot;occurrence&quot;: &quot;O2&quot;,
+ &quot;transform&quot;: [[1, 0, 0, 0], [0, 1, 0, -50], [0, 0, 1, 0]]}]}</code></pre>
+<h2 id="in-the-reference">In the reference</h2>
+<pre><code class="language-json">{&quot;type&quot;: &quot;component_from_bodies&quot;, &quot;bodies&quot;: [&quot;F2.b0&quot;]}
+{&quot;type&quot;: &quot;move_occurrence&quot;, &quot;occurrences&quot;: [&quot;O2&quot;],
+ &quot;transform&quot;: {&quot;type&quot;: &quot;translate_xyz&quot;, &quot;x&quot;: 0, &quot;y&quot;: 0, &quot;z&quot;: 30}}
+{&quot;type&quot;: &quot;capture_position&quot;, &quot;positions&quot;: [{&quot;occurrence&quot;: &quot;O2&quot;,
+ &quot;transform&quot;: [[1, 0, 0, 0], [0, 1, 0, -50], [0, 0, 1, 0]]}]}</code></pre>
+<p><code>move_occurrence</code> takes the motions of <code>move</code> (rigid ones only) and is named <code>Move&lt;n&gt;</code> like moves of bodies; its points and axes may be on other components with the occurrence they were picked in (<code>from_occurrence</code> …, <a href="../topics/feature-definitions.html#move-align-scale">move, align, scale</a>), a point on a moved occurrence where it was before the move; its optional <code>parent_occurrence</code> is the occurrence of its component (the moved occurrences' parent) they were picked through, which root-level points are taken through; <code>capture_position</code> is <code>Position&lt;n&gt;</code>. See <a href="../topics/components-and-occurrences.html">Components and occurrences</a>.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

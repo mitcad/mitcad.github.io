@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sheet_corner_edges – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="sheet_corner_edges"><code>sheet_corner_edges</code></h1>
+<p>Gives the thickness edge that each stored corner of a sheet-metal corner round or chamfer lies on in the body at the timeline marker.</p>
+<p>A query of <a href="../topics/sheet-metal-command-ui-and-flat-pattern-dxf.html#the-edges-of-stored-corners">Sheet-metal command UI and Flat Pattern DXF › The edges of stored corners</a>. Asked as <code>{&quot;query&quot;: &quot;sheet_corner_edges&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<p>The reference's text below describes its fields.</p>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;body&quot;: &quot;F3.b0&quot;,
+  &quot;corners&quot;: [
+    {
+      &quot;incoming&quot;: {
+        &quot;feature&quot;: &quot;F6&quot;,
+        &quot;slot&quot;: 53,
+        &quot;type&quot;: &quot;generated&quot;
+      },
+      &quot;outgoing&quot;: {
+        &quot;segment&quot;: &quot;c2[c1,c3]&quot;,
+        &quot;sketch&quot;: &quot;F5&quot;,
+        &quot;type&quot;: &quot;sketch&quot;
+      },
+      &quot;panel&quot;: {
+        &quot;feature&quot;: &quot;F6&quot;,
+        &quot;slot&quot;: 0
+      }
+    }
+  ],
+  &quot;query&quot;: &quot;sheet_corner_edges&quot;
+}</code></pre>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li>A body that is no sheet at the marker fails, as for <code>sheet_reference</code>.</li></ul>
+<h2 id="in-the-reference">In the reference</h2>
+<pre><code class="language-json">{&quot;query&quot;:&quot;sheet_corner_edges&quot;,&quot;body&quot;:&quot;F3.b0&quot;,&quot;corners&quot;:[{&quot;panel&quot;:{&quot;feature&quot;:&quot;F6&quot;,&quot;slot&quot;:0},
+ &quot;incoming&quot;:{&quot;type&quot;:&quot;generated&quot;,&quot;feature&quot;:&quot;F6&quot;,&quot;slot&quot;:53},
+ &quot;outgoing&quot;:{&quot;type&quot;:&quot;sketch&quot;,&quot;sketch&quot;:&quot;F5&quot;,&quot;segment&quot;:&quot;c2[c1,c3]&quot;}}]}</code></pre>
+<p><code>sheet_corner_edges</code> gives the thickness edge each corner of a <code>sheet_corner_round</code> or <code>sheet_corner_chamfer</code> (the form <code>sheet_reference</code> answers, pieces included) lies on in the body at the marker, in the corners' order: <code>{&quot;body&quot;: &quot;F3.b0&quot;, &quot;edges&quot;: [&quot;E{F6:sheet_bend_side0(F6:sheet_curve(40))|F6:sheet_side0(F5:sheet_curve(c2[c1,c3]))}&quot;]}</code>. It is the body's edge between a wall along one of the corner's curves and another wall, of the same panel for a corner between two walls or the side of a bend for a corner beside a bend (whose tangent line to the bend has no wall), that <code>sheet_reference</code> names as that corner (the edge's middle choosing among pieces). A corner the body has no edge for is <code>null</code>: one the feature's own round or bevel took away (asked after it), or curves that no longer meet. Where the kernel lists no edge between two walls of the body, a corner between two walls is the edge named after the walls of its curves. A body that is no sheet at the marker fails, as for <code>sheet_reference</code>. The command UI asks it when it edits a Corner Round or Corner Chamfer, once the timeline is rolled back to the feature, so the view highlights the corners where the feature finds them (app/COMMANDS.md). It is an MCP read-only query.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shell: a face's own wall through an opening – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="shell-a-faces-own-wall-through-an-opening">Shell: a face's own wall through an opening</h1>
+<p>Follow-up of &quot;Shell: a face's own wall exactly as thick as the body is deep&quot;. A face's own inside wall (<code>face_thicknesses</code>) thicker than the body is deep under it, where the body ends on a removed face (a flange 8 high, its bottom removed, its top at 8.01), has its inside past the opening, and the geometry kernel's offset cannot build it. When the shell builds without the faces' own thicknesses and that face alone fails (the faces are tried one by one, as for &quot;the walls of the faces around it do not meet it&quot;), the body under the face is measured along its normal into the material (a grid of points inside the face, the first face of the body each ray meets): where a ray ends on a removed face nearer than the face's own wall, the shell is refused with</p>
+<p>&gt; shell failed; the wall of a face cannot be built at its own thickness: &gt; it reaches through the opening of a removed face, 0.01 mm deeper than &gt; the body beside the opening; make it no thicker than the body is deep &gt; there</p>
+<p>The amount is the face's own thickness less the least depth found, in millimetres to the micrometre. The error's places are the face with its own thickness and the removed face it reaches through, both painted while the pointer is over the message; the detail for agents names them, the own thickness, the depth and the point of the opening where it is least, and the kernel's message. Where the body under the face ends on a kept face first (a closed shell, or a bottom thicker than a box with its top kept is high), the message stays &quot;the walls of the faces around it do not meet it&quot;. As for every failed feature, the definition keeps the thickness entered (8.01), and 8 mm or less builds as before.</p>
+<p>A chain of faces whose insides vanish between the opening and the face with its own wall builds too: the flange with its outer top corner chamfered 1, the chamfer's inside turned inside out at the 2 mm wall and the side's with no height at exactly 8. Not covered: the same edge rounded instead of chamfered, which the offset does not build even at 7.99 (third_party/vcpkg-ports/docs/offset-kept-offset-on-the-cap-2698.md).</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

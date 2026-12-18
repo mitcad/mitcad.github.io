@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A hole's rim chamfer repeated on a copy across a rib – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="a-holes-rim-chamfer-repeated-on-a-copy-across-a-rib">A hole's rim chamfer repeated on a copy across a rib</h1>
+<p>A hole cut through a plate and the chamfer of its rim on the plate's underside, repeated by a Circular Pattern of features (Adjust): two of the six copies land where a rib under the plate runs across the hole. There the rib's foot is the hole's ceiling between the rib's two walls, and the copy's rim on the underside is two short arcs, one beyond each wall, each ending at both its ends against its wall. The rib also cuts the underside into pieces: the original's edge names the piece it lies on (<code>E{F144:end(…)#0#0|F158:side(c47)}</code>), and the copy's two arcs lie on two pieces of it (<code>#0#0</code> and <code>#0#2</code>). The bodies stored in the file bevel both arcs, each bevel ending on the planes of the rib's walls, which grow down over the bevels' ends.</p>
+<ul>
+<li><strong>The copy's edges</strong> (<a href="../topics/feature-definitions.html#fillets-and-chamfers-among-the-features">Fillets and chamfers among the features</a>): where a face of the edge is one the pattern keeps (no copied feature made it) and is a piece of a split face, the copy is also looked for on the other pieces of that face: the copy's edges between the copied face and any piece of the kept face that run along the original moved by the element's transform (the same test as for a rim's piece, within 0.01 mm, running the same way). Where the copy's name finds an edge, the arcs found on other pieces join it; where it finds none, they stand for it.</li>
+<li><strong>Ending on the walls</strong>: the geometry kernel's chamfer of the two arcs finds no face to end the bevels on (the walls stand on the other side of the underside, the bevels cut into the plate), on the replay's body and on the file's own state alike. The fillet's and chamfer's route that ends a dressup on the plane of a wall at a chain's end (the material past the wall near the end taken off, the dressup built, the material put back) refused these ends: the region past one wall held the arc's other end, on the same wall, and the other arc, past the other wall. Such a wall end (a planar wall) is now kept where its region, cut back to the side past each wall facing it on which other chain ends lie, touches the chamfered edges only at chain ends on its own wall or on those facing walls: the band between the rib's walls. Taken off, it leaves each arc ending on a wall's plane at both ends; the bevels end there, and the walls grow over their ends when the band is put back. The result is checked as before (one valid closed solid, every face named, the material put back within 1e-6 of what was taken off).</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

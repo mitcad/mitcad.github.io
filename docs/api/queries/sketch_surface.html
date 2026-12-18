@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sketch_surface – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="sketch_surface"><code>sketch_surface</code></h1>
+<p>Gives a sketch's points on the face it lies on, front and back, for the view and the pointer.</p>
+<p>A query of <a href="../topics/sketch-commands.html#sketches-on-cylindrical-and-conical-faces">Sketch commands › Sketches on cylindrical and conical faces</a>. Asked as <code>{&quot;query&quot;: &quot;sketch_surface&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<p>The reference's text below describes its fields.</p>
+<h2 id="example">Example</h2>
+<p>The reference has no example of it.</p>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li><code>upright</code> is ignored (the sketch is upright on the face); a <code>frame</code>, a <code>placement</code> (<code>offset</code>, <code>x</code>, <code>y</code>, <code>angle</code>, <code>flip</code>) and a plane of another component (<code>occurrence</code>) are refused.</li>
+<li>A face that is neither cylindrical nor conical fails the sketch, its place the face.</li>
+<li>Thin walls (<code>an extrusion of a sketch on a curved face has no thin walls</code>), <code>wrap</code>, <code>direction</code> and another start are refused, each in its own words.</li>
+<li><strong>Emboss</strong> without a <code>face</code> raises or sinks them on the sketch's face (<code>depth</code>, <code>mode</code>, <code>taper_angle</code>, and <code>along_axis</code>, <code>around_angle</code>, <code>rotation_angle</code> moving them on the face, as on a wrap); a <code>face</code>, <code>projection</code> or <code>direction</code> of its own is refused.</li>
+<li>A <code>direction</code> is refused.</li>
+<li>Other features that take a sketch's profiles (Revolve, Sweep's profile, Loft, Patch, Hole, ...) and those that grow from its curves in their plane (ribs, webs, thin walls, surface extrusions) refuse a developed sketch: its profiles and curves lie in no plane.</li></ul>
+<h2 id="in-the-reference">In the reference</h2>
+<p>It is a normal 2D sketch for the solver, its tools, constraints and dimensions; its coordinates are the face's <em>developed</em> coordinates:</p>
+<ul>
+<li><strong>A cylinder:</strong> x is the length around the face at its radius (the arc length), y the distance along its axis. A line along y is a line along the face, a line along x a circle (an arc) around it, a slanted line a helix; lengths and angles on the face are the sketch's.</li>
+<li><strong>A cone:</strong> its development, the cone unrolled flat about its apex (lengths and angles on the face are the sketch's): y runs along the generator under the sketch's origin, the apex lies on the sketch's y axis, a line through the apex is a generator and an arc about it a circle around the cone.</li></ul>
+<p><code>plane</code> in <code>sketch.create</code> (and <code>sketch.redefine_plane</code>) takes <code>{&quot;face&quot;: &quot;F2:side(c1)&quot;, &quot;body&quot;: &quot;F2.b0&quot;, &quot;developed&quot;: {&quot;angle&quot;: 0.5}}</code> (<code>body</code> optional, <code>angle</code> radians, default 0) for a cylindrical or conical face of the bodies before the sketch:</p>
+<ul>
+<li><strong>Where the sketch lies</strong> is found again from the face at every evaluation, so it follows the face's radius, length, place and angle as a sketch on a planar face follows its face. The sketch's y axis runs along the face's axis, counted towards the design's +Z (else +Y, else +X, as Emboss's Along Axis counts); its origin is at the face's low end along that direction (a cone's at its other end when the low end is the apex), at <code>angle</code> about the axis from the reference direction across it (the design's X axis across the axis, else its Y axis), turned right-handed about the sketch's y axis. Its x axis runs to the right as the face is seen from outside the material (from the axis for a bore's wall), so a text reads the right way on the face.</li>
+<li><code>upright</code> is ignored (the sketch is upright on the face); a <code>frame</code>, a <code>placement</code> (<code>offset</code>, <code>x</code>, <code>y</code>, <code>angle</code>, <code>flip</code>) and a plane of another component (<code>occurrence</code>) are refused. A face that is neither cylindrical nor conical fails the sketch, its place the face.</li>
+<li>The <code>sketch</code> query has <code>surface</code> (null on a plane): <code>kind</code> (<code>cylinder</code>, <code>cone</code>), <code>axis</code> (<code>origin</code>, <code>direction</code>: a cylinder's at the sketch's y = 0 and along its y axis, a cone's at its apex where its radius grows), <code>radius</code> (a cone's at the sketch's origin), <code>half_angle</code> and <code>apex</code> (a cone), <code>internal</code> (the material outside: a bore's wall) and <code>frame</code>, the <em>carrier plane</em>: the sketch's frame (the query's <code>frame</code> too) is a plane parallel to the axis through the sketch's origin, the face's outward normal its normal; a sketch point is wrapped from it onto the face as Emboss wraps a sketch (the <code>emboss</code> section). The <code>profiles</code> query's regions and the sketch's own geometry are in these flat coordinates.</li>
+<li><strong>Projections</strong> (<code>sketch.project</code>, linked or not) of edges and faces are their developments in the sketch: each point of the curve goes to the sketch point of the face's point nearest to it (the angle followed along the curve). A circle around a cylinder's axis, a helix on it and a line along it are lines; other curves are B-splines through their points (within 1e-7 of the radius); a point a point.</li>
+<li><strong>Body geometry</strong> (<code>plane_geometry</code>): the face is the sketch's plane. The edges and vertices on it (within 1e-5 of the body's size: its end circles, straight edges along it) are listed as in the plane, as the developments <code>sketch.project</code> makes of them; with <code>out_of_plane</code> the others are listed developed too, with their heights above the face (Out of the plane). An edge or vertex with a point on a cylinder's axis has no development and is left out. <code>sketch.project</code> adds the developments themselves, as the evaluation then follows them; it used to add the projections along the carrier plane's normal, so that a curve whose development is another kind of curve (a cone's end circle, a spline) kept that projection with a warning.</li></ul>
+<p><strong><code>sketch_surface</code> query</strong> (<code>{&quot;query&quot;: &quot;sketch_surface&quot;, &quot;sketch&quot;: &quot;F3&quot;, …}</code>): a sketch's points on its face and back, for the view and the pointer. A sketch on a plane answers the same way on its plane (<code>kind</code> <code>plane</code>).</p>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>points</code></td><td>sketch points <code>[[u, v], …]</code>: answered <code>points</code>, each <code>{&quot;at&quot;: [x, y, z], &quot;normal&quot;: […]}</code> (the face's outward normal there)</td></tr>
+<tr><td><code>rays</code></td><td><code>[{&quot;origin&quot;: […], &quot;direction&quot;: […]}, …]</code>: answered <code>rays</code>, each <code>{&quot;hit&quot;: true, &quot;point&quot;: [u, v], &quot;at&quot;: […], &quot;normal&quot;: […], &quot;distance&quot;: d}</code> for the nearest place ahead where the ray meets the (unbounded) cylinder or cone (a cone's other nappe left out), else <code>{&quot;hit&quot;: false}</code>: the pointer's place in the sketch</td></tr>
+<tr><td><code>near</code></td><td>model points <code>[[x, y, z], …]</code>: answered <code>near</code>, each the sketch point of the face's point nearest to it, null on the axis: snaps to body vertices and edges</td></tr>
+<tr><td><code>around</code></td><td>a sketch point <code>[u, v]</code> (default the origin): rays and model points are taken on the turn of the face nearest to it, so that a pointer going on past the far side keeps going on in the sketch</td></tr>
+<tr><td><code>curves</code></td><td>true: answered <code>curves</code>, each of the sketch's curves <code>{&quot;id&quot;: &quot;c3&quot;, &quot;polyline&quot;: [[x, y, z], …], &quot;length&quot;: L}</code> on the face (pieces at most <code>segment</code> mm, default 0.5) with its length on the face; <code>only</code> (<code>[&quot;c3&quot;, …]</code>) limits them</td></tr>
+</tbody></table></div>
+<p>Always answered: <code>surface</code> (as in the <code>sketch</code> query; on a plane <code>{&quot;kind&quot;: &quot;plane&quot;, &quot;frame&quot;: …}</code>).</p>
+<p><strong>Features of the sketch:</strong></p>
+<ul>
+<li><strong>Extrude</strong> raises a developed sketch's profiles out of the material by its distance along the face's normals, or sinks them into it with <code>flip</code> or a negative distance, as Emboss wraps them (faces named as an emboss's: <code>side(&lt;segment&gt;)</code>, <code>start(&lt;region&gt;)</code> on the face, <code>end(&lt;region&gt;)</code>): a distance extent from the face (its <code>taper</code> tilting the walls from the normals as an emboss's <code>taper_angle</code> does), with its operation (<code>join</code>, <code>cut</code>, <code>new_body</code>, ...). Join and Cut work on their bodies as a planar sketch's do: <code>participants</code> (the bodies of its own component; all of them when empty), and a Cut's <code>cut_scope</code> (the targets it cuts, in other components too, <a href="../topics/feature-definitions.html#assembly-scope-for-extrude-cut">Assembly scope for Extrude Cut</a>) when it has one; a Join's or a New Body's dormant <code>cut_scope</code> does nothing. Thin walls (<code>an extrusion of a sketch on a curved face has no thin walls</code>), <code>wrap</code>, <code>direction</code> and another start are refused, each in its own words.</li>
+<li><strong>Emboss</strong> without a <code>face</code> raises or sinks them on the sketch's face (<code>depth</code>, <code>mode</code>, <code>taper_angle</code>, and <code>along_axis</code>, <code>around_angle</code>, <code>rotation_angle</code> moving them on the face, as on a wrap); a <code>face</code>, <code>projection</code> or <code>direction</code> of its own is refused.</li>
+<li><strong>Split Face</strong> with the sketch's curves (<code>&quot;tool&quot;: {&quot;sketch&quot;: &quot;F3&quot;, &quot;curves&quot;: [&quot;c5&quot;]}</code>; every curve but construction curves when the list is empty) splits the face along them: each curve is laid onto the face and ruled a little along its normals both ways (a surface body of bands <code>&lt;feature&gt;:band(&lt;curve&gt;)</code>), which cuts the face. A line once around a cylinder is a closed ring; open curves must cross the face. A <code>direction</code> is refused. A closed region across the face's seam (where its surface closes) is one face: the split's pieces on either side of the seam are joined again (for every tool), unless a cut runs along the seam.</li>
+<li><strong>Paths</strong> (Sweep, Pipe, a sweep's guide rail, Helix, ...) and curves of the sketch taken into other sketches (<code>sketch.project</code> of a sketch's curve or point) are the curves on the face: lines along a cylinder's axis or a cone's generator, circles and arcs around the axis, helices, and B-splines through the points of other curves (within 1e-7 of the radius).</li>
+<li>Other features that take a sketch's profiles (Revolve, Sweep's profile, Loft, Patch, Hole, ...) and those that grow from its curves in their plane (ribs, webs, thin walls, surface extrusions) refuse a developed sketch: its profiles and curves lie in no plane.</li></ul>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/surface-loft-to-a-point-from-curves-or-edges-sketches-on-general-cones-and-cylinders.html">Surface Loft to a point from curves or edges; sketches on general cones and cylinders</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

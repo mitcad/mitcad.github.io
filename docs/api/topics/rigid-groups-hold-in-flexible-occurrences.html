@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rigid Groups hold in Flexible occurrences – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="rigid-groups-hold-in-flexible-occurrences">Rigid Groups hold in Flexible occurrences</h1>
+<p>A rigid group that records its members' placements (Rigid Groups hold where they were made) held them only in its component's own solve. A Flexible occurrence of that component (Flexible subassemblies) moves the component's joints for itself alone (its own values of them, <code>drive_joint</code> with <code>occurrence</code>), so a joint before the group moved its member there and left the group's other members behind. Now the group holds them in each Flexible occurrence of its component too:</p>
+<ul>
+<li><strong>Held there.</strong> At the group's point of the timeline, in each Flexible occurrence of its component (and on through the Flexible occurrences nested above it) where its members are not where the record puts them, each member after the first is held to the first as in the component's own solve, solved in the occurrence's parent with the joints brought in for that occurrence and the occurrence held where it is: what is free moves onto what the occurrence's own values hold (a member no joint of the component places follows the one a driven joint moved). Only that occurrence's parts move; the component's design and its other occurrences stay as they are. Where the members are together, nothing moves. From the group on, the members move as one there, as in the component.</li>
+<li><strong>Cannot hold there.</strong> When the members cannot be put back in an occurrence, the group warns, naming the occurrence, as a joint does: <code>In Hinge:1, which is flexible, this does not hold: …</code>.</li></ul>
+<p>The copy kept with the reported designs (<code>github-929/</code> under <code>MITCAD_MITCAD_REPORTED</code>) is made by them.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

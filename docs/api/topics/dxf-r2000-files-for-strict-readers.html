@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DXF R2000 files for strict readers – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="dxf-r2000-files-for-strict-readers">DXF R2000 files for strict readers</h1>
+<p>A Flat Pattern's R2000 file opened in MitCad and in lenient readers, but a strict reader refused it with a bad group sequence: the writer left out groups that the DXF reference lists and that such a reader expects at their place. An R2000 file now has:</p>
+<ul>
+<li>the dimension style table's own subclass with its group 71 (<code>0</code>: no handles follow), and the standard dimension style's text style (DIMTXSTY, group 340, the <code>Standard</code> text style);</li>
+<li>a plot style on each layer (group 390 after the line weight): the <code>Normal</code> entry of the <code>ACAD_PLOTSTYLENAME</code> dictionary, a dictionary with a default (<code>ACDBDICTIONARYWDFLT</code>, handle E) whose entry is a placeholder (<code>ACDBPLACEHOLDER</code>, handle F), both declared in the CLASSES section; the root dictionary names it beside <code>ACAD_GROUP</code>, and the dictionaries' entries carry their reactor group;</li>
+<li>arc angles in [0, 360) degrees (an end angle of 450 is the same arc, but not a value the reference program writes).</li></ul>
+<p>Not written, as the reference's minimal R2000 content does not need them: layouts (LAYOUT objects, <code>ACAD_LAYOUT</code>, the block records' group 340) and an <code>*Active</code> viewport; readers make their own. R12 files are as they were.</p>
+<p>It returns the problems, each with its line.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

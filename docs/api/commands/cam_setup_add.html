@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cam_setup_add – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="cam_setup_add"><code>cam_setup_add</code></h1>
+<p>Adds a CAM setup: one clamping of the stock.</p>
+<p>A command of <a href="../topics/cam-setups-operations-and-machines.html">CAM: setups, operations and machines</a>. Run as <code>{&quot;cmd&quot;: &quot;cam_setup_add&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>setup</code></td><td>object</td><td></td><td></td><td>no</td><td>The setup's fields; left out: every default; each field optional, those given are set (model_reference {&quot;section&quot;: &quot;CAM: setups, operations and machines&quot;})</td></tr>
+</tbody></table></div>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;cam_setup_add&quot;,
+  &quot;setup&quot;: {
+    &quot;name&quot;: &quot;Top&quot;,
+    &quot;safe_height&quot;: 10
+  }
+}</code></pre>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;cam_setup_add&quot;
+}</code></pre>
+<h2 id="result">Result</h2>
+<p>setup (its id).</p>
+<p><code>{&quot;setup&quot;: id}</code>; undo <code>Add CAM Setup</code>. Refused: an unknown machine, a body not at the marker, a reference or value that does not resolve, an occurrence that is gone or missing (a component placed twice)</p>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li>Refused: an unknown machine, a body not at the marker, a reference or value that does not resolve, an occurrence that is gone or missing (a component placed twice)</li></ul>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/a-setups-chosen-program-units.html">A setup's chosen program units</a></li>
+<li><a href="../topics/cam-the-next-tool-selected-ahead-of-its-change.html">CAM: the next tool selected ahead of its change</a></li>
+<li><a href="../topics/cam-setups-operations-and-machines.html">CAM: setups, operations and machines</a></li>
+<li><a href="../topics/cam-manual-g-code-in-a-lathe-setup.html">CAM: manual G-code in a lathe setup</a></li>
+<li><a href="../topics/cam-points-profiles-for-turning.html">CAM: Points profiles for turning</a></li>
+<li><a href="../topics/cam-a-lathe-job-without-a-model-end-to-end.html">CAM: A lathe job without a model end to end</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

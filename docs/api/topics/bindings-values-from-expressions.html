@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bindings: values from expressions – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="bindings-values-from-expressions">Bindings: values from expressions</h1>
+<p>A body's appearance and material, a face's appearance, a feature's suppression and the visibility of a body or an occurrence can follow an expression of parameters instead of a value set by hand (docs/configurations.md, &quot;Bindings&quot;). A configuration only sets parameters, and these follow; they work as well in a design without configurations.</p>
+<div class="table"><table>
+<thead><tr><th>Command</th><th><code>expression</code></th><th>Undo step</th></tr></thead>
+<tbody>
+<tr><td><code>set_body_appearance</code></td><td>a text: an appearance id, else the name of one appearance (<code>switch(Color; 'Black'; 'paint_black'; 'White'; 'Paint - White'; 'plastic_white')</code>)</td><td><code>Set Appearance of Body1</code></td></tr>
+<tr><td><code>set_face_appearance</code></td><td>as above, for the faces given</td><td><code>Set Appearance of Face of Body1</code></td></tr>
+<tr><td><code>set_body_material</code></td><td>a text: a material id, else the name of one material</td><td><code>Set Material of Body1</code></td></tr>
+<tr><td><code>suppress_feature</code></td><td>a condition: suppressed while it holds (<code>Holes = 'No'</code>)</td><td><code>Suppress Extrude2 When</code></td></tr>
+<tr><td><code>set_body_visible</code></td><td>a condition: shown while it holds</td><td><code>Show Body1 When</code></td></tr>
+<tr><td><code>set_occurrence_visible</code></td><td>a condition: shown while it holds</td><td><code>Show Board:1 When</code></td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>The value and the expression are alternatives.</strong> A command gives one of them; both are refused. Setting the value by hand removes the expression in the same undo step (<code>Hide Body1</code>, <code>Unsuppress Extrude2</code>). An empty <code>expression</code> removes the expression and keeps the value it gave (<code>Clear Appearance Expression of Body1</code>, <code>Clear Show When of Board:1</code>, <code>Clear Suppress When of Extrude2</code>). The same expression again is no undo step.</li>
+<li><strong>Checked when set.</strong> The expression must evaluate with the design's parameters: an appearance's or a material's must give a text, a condition a number (true when it is not 0: <code>Color = 'Black'</code>, <code>Length &gt; 1 m</code>, <code>and(Tables = 1; Power = 1)</code>). A text that names no appearance or material is accepted and gives the warning below.</li>
+<li><strong>Values follow.</strong> Every command settles the bound values after its edit, in the same undo step: changing <code>Color</code> in Change Parameters, a configuration row, a CSV import or undo all switch the look. The value is stored next to the expression, so readers that ignore bindings (the exports, older versions) see the value as if it were set by hand.<ul>
+<li>A changed suppression recomputes from that feature on, as <code>suppress_feature</code> does; the features before it keep their results.</li>
+<li>Appearance, material and visibility recompute nothing.</li>
+<li>A material that follows an expression gives the body the new material's appearance by the rule of <a href="../topics/materials.html">Materials</a>: unless the body's appearance was set by hand or follows an expression of its own.</li></ul>
+</li>
+<li><strong>Warnings.</strong> A text that names no appearance or material, or names two, gives the body a warning, and the body has the default look: no appearance of its own (its material's) or no material of its own (its component's). A face shows the body's look. A condition that cannot be evaluated (a text, a parameter that is gone) leaves the value as it was, with a warning.</li>
+<li><strong>Parameters.</strong> Renames rewrite the expressions (in the rename's undo step). A parameter that a binding uses cannot be deleted: <code>parameter Color is used by the appearance of Body1</code>. A feature's own parameter that a binding uses stays as a user parameter when the feature is deleted.</li>
+<li><strong>Queries.</strong><ul>
+<li><code>bodies</code>: <code>appearance_expr</code>, <code>material_expr</code>, <code>visible_when</code> and <code>face_appearance_exprs</code> (<code>{face name: expression}</code>) when bound, with <code>dependencies</code> (the parameters the body's bindings use) and <code>warnings</code> (one line each, <code>appearance: there is no appearance Gloss Purple; the body has the default look</code>).</li>
+<li><code>timeline</code> and <code>feature</code>: <code>suppressed_when</code>, <code>dependencies</code> and, when the condition cannot be evaluated, <code>binding_warning</code>.</li>
+<li><code>components</code>: each occurrence of the tree has <code>visible_when</code>, <code>dependencies</code> and <code>warnings</code>.</li></ul>
+</li>
+<li><strong>Design file.</strong> A body keeps <code>appearance_expr</code>, <code>material_expr</code>, <code>visible_when</code> and <code>face_appearance_exprs</code> beside its values, a feature <code>suppressed_when</code> beside <code>suppressed</code>, an occurrence <code>visible_when</code> beside <code>visible</code>. Opening the file settles the values with the file's parameters.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

@@ -1,0 +1,18 @@
+# Constraints and dimensions on Fit Point Spline handles
+
+A `fitted_spline`'s tangent handles (*Tangent handles of fit point splines*) take constraints and dimensions of their own, so that a spline can be fully constrained without construction lines. A handle is written `"<curve>:<point>:<side>"`, e.g. `"c4:p3:after"`: the tip after (or `before`) fit point `p3` of `c4`, as a line from the fit point to the tip. An open spline has no handle before its start or after its end; an equation curve has none.
+
+- Constraints: `handle_horizontal`, `handle_vertical` (`handle`), `handle_parallel`, `handle_perpendicular` (`handle`, `to`: a line, a sketch axis, or another handle), `handle_equal` (`a`, `b`: two handles, their lengths equal).
+- Dimensions: `handle_length` (`handle`: fit point to tip, in sketch millimetres; slot `dimensions[k3].handle_length`, a length) and `handle_angle` (`handle`, `to` as above, `reverse`: the line's direction reversed, written only when true; the angle from the handle to the line's direction, start to end, or to the other handle, 0 to 180 degrees; slot `dimensions[k3].handle_angle`, an angle). Both may be driven, as other dimensions.
+- `sketch.add_constraint` and `sketch.add_dimension` take them as any other (`"dimension": {"type": "handle_length", "handle": "c4:p1:after"}, "value": 5`); the `dof`, `conflicts`, `set_dimension`, Undo and Redo work as for any other constraint or dimension.
+- In the solve a fit point a handle constraint or a driving handle dimension names (active and not left out) has a free tangent: two degrees of freedom, started from its own tangent or the automatic one it had, which the handle relations take away. Without such a relation nothing changes: existing designs, control point splines, equation curves and 3D sketches keep their solve. The solved tangent is stored as the fit point's own tangent (its `tangents` entry), so that the curve keeps its shape when the relations go; the curve still passes through every fit point, and a handle's length holds when the neighbouring fit point moves.
+- The two sides of a fit point share one tangent: they stay opposite (also at a closed spline's seam), and a relation between them is refused ("the two sides of a fit point share one tangent"). At an end a `tangent` constraint holds, the direction is the constraint's and only the handle's length is free, so a handle direction there is redundant or in conflict; at an end a `smooth` constraint holds, the handle follows the join.
+- Refused, in words: a curve that is no fit point spline, a point that is no fit point of it, a side an open spline has not there, an equation curve ("an equation curve follows its formulas and has no tangent handles"), a `to` that is neither a line nor a handle. Converting the sketch to a 3D sketch is refused while a constraint or dimension holds a handle ("delete it before the conversion"). The conflict texts name them "the ... on a spline handle", "between two spline handles" or "between a spline handle and a line".
+- A copy, a pattern copy, a Move and a mirror carry them with the spline (a quarter turn swaps `handle_horizontal` and `handle_vertical`).
+
+```json
+{"cmd": "sketch.add_constraint", "sketch": "F1", "constraint": {"type": "handle_horizontal", "handle": "c4:p1:after"}}
+{"cmd": "sketch.add_dimension", "sketch": "F1", "dimension": {"type": "handle_angle", "handle": "c4:p2:after", "to": "c4:p1:after"}, "value": "60 deg"}
+```
+
+In the application the Dimension tool and the constraint tools (Horizontal, Vertical, Parallel, Perpendicular, Equal) show and pick the handles of every editable Fit Point Spline as they pick lines: one handle gives a length, a handle and a line or another handle an angle; the labels and glyphs sit on the handle.

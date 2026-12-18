@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A failed taper's explanation and a glued join's overlap check side by side – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="a-failed-tapers-explanation-and-a-glued-joins-overlap-check-side-by-side">A failed taper's explanation and a glued join's overlap check side by side</h1>
+<ul>
+<li>Each of the case's two runs (the preview and the added Extrude) spent about 90 to 170 s explaining the failure and 90 to 130 s in the resolved taper (two fuses of the prism with the walls' bands and mitres, exact and with the tolerance, neither a valid solid). The explanation finds the height where the profile first changes shape by offsetting the profile at 64 heights up to the far end (<code>taper_closure</code>), about two seconds an offset for this profile. Those offsets are now made side by side, a batch of as many heights as the computer has cores (at most 16) at a time, each worker on a copy of the profile's face of its own; the first height whose offset changed shape, in the order of the heights, is taken, so the explanation, its walls and its heights are as before. The far end's offset, made first to see that anything changes, is not made again as the last sample.</li>
+<li><strong>The glued join of a pattern's copies</strong> (<code>cli.script_round_trip. circular_pattern_emboss_across_seam</code>: three copies of an emboss and its rounding glued onto a vase of a revolved spline face). Of each glued join's 25 to 50 s, all but about a second was the check that the copies hold no material in common with the vase (<code>overlaps</code>): up to 256 points of each shape's faces classified against the other. The points are still taken in the same order and the same ones; they are now classified side by side, a chunk at a time, by up to 8 workers each with a classifier of its own and the caller's contact distance, and read in their order, so the probes, the result and any error are those of the points taken one after another.</li>
+<li><strong>The board insert</strong>: the top and the bottom copper took about 150 and 175 s of the test's 300 to 420 s, the layers' union already on several cores (about 1600 s of processor time).</li></ul>
+<p>Results and the tests' expectations are unchanged; the tests above are the measure (their times in the bundle checks' history).</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

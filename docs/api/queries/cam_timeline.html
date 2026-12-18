@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cam_timeline – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="cam_timeline"><code>cam_timeline</code></h1>
+<p>Gives a milling setup's program as a timeline: every move's start time and duration in seconds, kind, feed and end point, the tool changes, retracts and spindle spin-up between operations, and the time per operation and per tool, without changing the design.</p>
+<p>A query of <a href="../topics/cam-machine-libraries-edited-in-place-and-tool-tables.html">CAM: machine libraries edited in place and tool tables</a>. Asked as <code>{&quot;query&quot;: &quot;cam_timeline&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>setup</code></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td><code>operations</code></td><td></td><td></td><td></td><td></td><td>(ids; the whole setup when left out, as <code>cam_post</code>)</td></tr>
+</tbody></table></div>
+<p>The fields as the reference lists them; a blank Required means it does not say.</p>
+<h2 id="example">Example</h2>
+<p>The reference has no example of it.</p>
+<h2 id="result">Result</h2>
+<p><code>{setup, work_offset (&quot;G54&quot;…), machine_origin ([x, y, z] or null: machine = work + it), rapid_feed, total (s), tool_changes, operator_stops, operations: [{id, name, tool: {number, name}, spindle_rpm, start, link, duration, moves: [[start, duration, kind, feed, x, y, z]]}], events: [{kind: retract (z) / tool_change (tool, name, previous, change: manual/controller/program) / spin_up (rpm) / park, start, duration}], tools: [{number, name, duration, operations}]}</code>, with <code>earlier_left_out</code> for a selection. Seconds to the µs; kinds <code>rapid</code>, <code>line</code>, <code>plunge</code>, <code>arc</code>; work coordinates. An operation's <code>duration</code> (its moves after the first) is <code>cam_generate</code>'s, its <code>link</code> the first rapid from where the tool was (after a tool change: from above its first point at the safe height); no acceleration, tool changes 0 s (docs/cam.md &quot;Simulation timeline&quot;). A lathe setup (two axes; live tools and the sub-spindle refused in words): <code>turning: true</code>, <code>machine_origin</code> null, moves at <code>[x radius, 0, z]</code> with kinds <code>rapid</code>, <code>line</code>, <code>arc</code>, <code>thread</code> and two more columns <code>rpm</code>, <code>per_rev</code> (null for a rapid), feeds per revolution timed at the spindle's speed of the move, events <code>reposition</code> (<code>to</code>, the tool change position) before each tool change and at the end, the turret's change <code>controller</code>. Refused without a machine or while an operation fails</p>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li>A lathe setup (two axes; live tools and the sub-spindle refused in words): <code>turning: true</code>, <code>machine_origin</code> null, moves at <code>[x radius, 0, z]</code> with kinds <code>rapid</code>, <code>line</code>, <code>arc</code>, <code>thread</code> and two more columns <code>rpm</code>, <code>per_rev</code> (null for a rapid), feeds per revolution timed at the spindle's speed of the move, events <code>reposition</code> (<code>to</code>, the tool change position) before each tool change and at the end, the turret's change <code>controller</code>.</li>
+<li>Refused without a machine or while an operation fails</li></ul>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/cam-sort-by-tool-pt3.html">CAM: Sort by Tool (PT3)</a></li>
+<li><a href="../topics/cam-toolpath-patterns-pt1.html">CAM: toolpath patterns (PT1)</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

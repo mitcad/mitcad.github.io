@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>configure – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="configure"><code>configure</code></h1>
+<p>Tells what choosing configuration options would give (each option's value and allowed values, the matching row, the problems and the rules' warnings), without changing anything: of the design, of an inserted component, or of a library's component before it is inserted.</p>
+<p>A query of <a href="../topics/configurations-options-rows-and-rules.html#commands-and-queries">Configurations: options, rows and rules › Commands and queries</a>. Asked as <code>{&quot;query&quot;: &quot;configure&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>values</code></td><td></td><td></td><td></td><td>no</td><td>(optional: values to try, as <code>configure</code>'s; nothing changes)</td></tr>
+</tbody></table></div>
+<p>The fields as the reference lists them; a blank Required means it does not say.</p>
+<h2 id="example">Example</h2>
+<p>The reference has no example of it.</p>
+<h2 id="result">Result</h2>
+<p><code>options</code> (each option in order, after the cascade of <code>values</code>: <code>name</code>, <code>kind</code> (<code>number</code> or <code>text</code>), <code>unit</code>, <code>value</code> (mm or rad, or the text), <code>text</code>, <code>expression</code>, <code>driven</code>, <code>domain</code>, <code>allowed</code>, <code>restricted_by</code> (the rules that narrow it now)), <code>row</code> (the combination's row, or null), <code>rows_by_options</code> (true when the options' values choose the row, a closed table whose rows each give its options, but for open ones, a combination of their own; the Configuration bar then shows the row instead of a chooser), <code>designation_values</code> ({option: text} as a designation pattern takes them), <code>moves</code>, <code>refused</code> (as <code>configure</code>'s), <code>problems</code></p>
+<p>the <code>configure</code> answer (<code>options</code>, <code>row</code>, <code>designation_values</code>, <code>moves</code>, <code>refused</code>, <code>problems</code>) for that component's source with its values, <code>designation</code>, <code>parameters</code> (its values as written) and <code>error</code> (as <code>library_parts</code> gives them); its bound options are <code>driven</code> and have <code>bound</code> true and <code>parameter</code> (the expression). The tried constants may move; nothing changes</p>
+<p><code>library_configure</code>'s answer, read from the library on this computer; nothing changes</p>
+<p>also <code>warnings</code>, as the design's own</p>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li>An expression with parameter references, a driven option and a parameter that is no option are refused.</li>
+<li><code>options</code> (each option in order, after the cascade of <code>values</code>: <code>name</code>, <code>kind</code> (<code>number</code> or <code>text</code>), <code>unit</code>, <code>value</code> (mm or rad, or the text), <code>text</code>, <code>expression</code>, <code>driven</code>, <code>domain</code>, <code>allowed</code>, <code>restricted_by</code> (the rules that narrow it now)), <code>row</code> (the combination's row, or null), <code>rows_by_options</code> (true when the options' values choose the row, a closed table whose rows each give its options, but for open ones, a combination of their own; the Configuration bar then shows the row instead of a chooser), <code>designation_values</code> ({option: text} as a designation pattern takes them), <code>moves</code>, <code>refused</code> (as <code>configure</code>'s), <code>problems</code></li>
+<li><code>component</code> (an inserted component, a BUILD part or a design linked with its components and options) and optional <code>parameters</code> (values to try, by option, as <code>set_component_parameters</code> takes them) and <code>config</code> (a row to try instead of its own, an unknown row is refused with the rows)</li>
+<li>the <code>configure</code> answer (<code>options</code>, <code>row</code>, <code>designation_values</code>, <code>moves</code>, <code>refused</code>, <code>problems</code>) for that component's source with its values, <code>designation</code>, <code>parameters</code> (its values as written) and <code>error</code> (as <code>library_parts</code> gives them); its bound options are <code>driven</code> and have <code>bound</code> true and <code>parameter</code> (the expression).</li></ul>
+<h2 id="in-the-reference">In the reference</h2>
+<p>A <strong>value</strong> in <code>configure</code> and in the <code>configure</code> query is a text option's text (<code>&quot;Black&quot;</code>), or for a number option a number in mm or rad (as <code>set_parameter</code>'s <code>value</code>) or a constant expression (<code>&quot;800 mm&quot;</code>); <code>configure</code> writes the constant (<code>'Black'</code>, <code>800 mm</code>). An expression with parameter references, a driven option and a parameter that is no option are refused.</p>
+<p><strong>A part's rows.</strong> The <code>configure</code> query with <code>component</code> also gives the rows a derived part may take, for its edit panel: <code>rows</code> (the source's configuration rows' names, in the table's order; empty for a source without rows), <code>config</code> (the part's own row, null when it takes the source's default) and <code>default_row</code> (that default, null without rows). A BUILD part changes its row with <code>build_edit</code>'s <code>config</code>, another component with <code>set_component_parameters</code>' <code>config</code>. It also gives <code>closed</code>: whether the source's table is closed, so that the edit panel offers an open table's options beside its rows (a part cut to length's L beside its stock rows) and a closed table's by its rows only, but for its <code>open</code> options, which the answer lists and the panel offers beside the rows. <code>rows_by_options</code> tells that the options' values choose the row, as the design's <code>configure</code> answer does: Edit Options then offers no row chooser beside the options.</p>
+<p>Library commands (Library commands):</p>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/which-components-have-options.html">Which components have options</a></li>
+<li><a href="../topics/a-part-cut-to-length-offers-its-length-at-every-library-version.html">A part cut to length offers its length at every library version</a></li>
+<li><a href="../topics/a-design-with-components-cut-to-length-offers-its-length-too.html">A design with components cut to length offers its length too</a></li>
+<li><a href="../topics/component-libraries.html#configuration-tables">Component libraries › Configuration tables</a></li>
+<li><a href="../topics/configurations-options-rows-and-rules.html#the-table">Configurations: options, rows and rules › The table</a></li>
+<li><a href="../topics/configurations-options-rows-and-rules.html#open-options-of-a-closed-table">Configurations: options, rows and rules › Open options of a closed table</a></li>
+<li><a href="../topics/configurations-options-rows-and-rules.html#rules">Configurations: options, rows and rules › Rules</a></li>
+<li><a href="../topics/configurations-options-rows-and-rules.html#the-cascade">Configurations: options, rows and rules › The cascade</a></li>
+<li><a href="../topics/configurations-options-rows-and-rules.html#commands-and-queries">Configurations: options, rows and rules › Commands and queries</a></li>
+<li><a href="../topics/options-of-inserted-components.html">Options of inserted components</a></li>
+<li><a href="../topics/configurations-and-tables.html">Configurations and tables</a></li>
+<li><a href="../topics/a-whole-design-linked-with-its-components.html">A whole design linked with its components</a></li>
+<li><a href="../topics/joints-of-library-parts-with-options-and-between-parts.html">Joints of library parts with options and between parts</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

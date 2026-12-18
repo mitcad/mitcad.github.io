@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>flex – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="flex"><code>flex</code></h1>
+<p>Gives a Flex item's route: its item, nodes, length, smallest bend, polyline and on request its frames, and the problems found.</p>
+<p>A query of <a href="../topics/flex.html#queries">Flex › Queries</a>. Asked as <code>{&quot;query&quot;: &quot;flex&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>uid</code></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td><code>preview</code></td><td>boolean</td><td></td><td><code>false</code></td><td>no</td><td>(default false: true reads the previewed definition's evaluation instead, the uid left out for a previewed <code>add_feature</code>)</td></tr>
+<tr><td><code>frames</code></td><td>boolean</td><td></td><td><code>false</code></td><td>no</td><td>(default false)</td></tr>
+</tbody></table></div>
+<p>The fields as the reference lists them; a blank Required means it does not say.</p>
+<h2 id="example">Example</h2>
+<p>The reference has no example of it.</p>
+<h2 id="result">Result</h2>
+<p>below</p>
+<h2 id="in-the-reference">In the reference</h2>
+<p>The <code>flex</code> query's answer, lengths in millimetres, points in the feature's component:</p>
+<pre><code class="language-json">{&quot;uid&quot;: &quot;F7&quot;, &quot;name&quot;: &quot;Flex1&quot;, &quot;status&quot;: &quot;ok&quot;,
+ &quot;item&quot;: {&quot;name&quot;: &quot;Hose 10&quot;, &quot;section&quot;: {&quot;type&quot;: &quot;round&quot;, &quot;diameter&quot;: 10}, &quot;wall&quot;: 1.5, &quot;bend_radius&quot;: 30},
+ &quot;bend_radius&quot;: 30, &quot;bend_radius_edge&quot;: null,
+ &quot;length&quot;: 143.2, &quot;length_parameter&quot;: &quot;d7&quot;, &quot;fixed_length&quot;: null, &quot;slack&quot;: null,
+ &quot;nodes&quot;: [{&quot;id&quot;: &quot;n1&quot;, &quot;point&quot;: [0, 0, 40], &quot;normal&quot;: null, &quot;along&quot;: 0,
+            &quot;support&quot;: &quot;port&quot;, &quot;ref&quot;: {&quot;body&quot;: &quot;F2.b0&quot;, &quot;face&quot;: &quot;F2:end&quot;},
+            &quot;lost&quot;: false, &quot;twist&quot;: 0}, …],
+ &quot;smallest_bend&quot;: {&quot;radius&quot;: 31.4, &quot;along&quot;: 62.0, &quot;point&quot;: [58, 10, 9]}, &quot;smallest_bend_edge&quot;: null,
+ &quot;polyline&quot;: [[0, 0, 40], …],
+ &quot;frames&quot;: [{&quot;along&quot;: 0, &quot;point&quot;: […], &quot;tangent&quot;: […], &quot;normal&quot;: […]}, …],
+ &quot;runs&quot;: [{&quot;from&quot;: 21.5, &quot;to&quot;: 58.0, &quot;body&quot;: &quot;F3.b0&quot;, &quot;face&quot;: &quot;F3:top&quot;}, …],
+ &quot;problems&quot;: [{&quot;kind&quot;: &quot;bend_too_tight&quot;, &quot;message&quot;: &quot;the item bends more tightly than its bend radius allows&quot;,
+               &quot;from&quot;: 60.1, &quot;to&quot;: 66.4, &quot;places&quot;: [{&quot;kind&quot;: &quot;point&quot;, &quot;at&quot;: […]}]}]}</code></pre>
+<ul>
+<li><code>status</code>: as a feature has it (<code>ok</code>, <code>error</code> with the <code>error</code> when no item was made, <code>suppressed</code>, <code>rolled_back</code>), or <code>preview</code> for the previewed definition; the fields below are given whenever the nodes were placed, the route's when a route was found. The previewed one has no <code>uid</code>, <code>name</code> or <code>item</code>, and its nodes no <code>ref</code> or <code>twist</code>: the caller holds that definition.</li>
+<li><code>nodes</code>: each node where it is now (<code>point</code>), the surface's outward normal there for a node on a face (<code>normal</code>), its length along the route (<code>along</code>), its <code>support</code> (<code>free</code>, <code>face</code>, <code>edge</code>, <code>point</code> or <code>port</code>), its reference as stored (<code>ref</code>), whether what it was attached to is gone (<code>lost</code>) and its <code>twist</code>. The in-view handles are drawn at <code>point</code>.</li>
+<li><code>polyline</code>: the route's centre line as points, close enough to draw; <code>frames</code> (only when asked for) the samples behind it: the unit <code>tangent</code> and the section's <code>y</code> direction (<code>normal</code>) at each.</li>
+<li><code>runs</code>: the stretches that lie on a face, for agents.</li>
+<li><code>bend_radius</code>, <code>bend_radius_edge</code>: the radii the route was held to (the item's own or its type's); <code>slack</code>: with a <code>fixed_length</code>, that length less the routed one (negative: too short).</li>
+<li><code>smallest_bend</code>: the route's tightest bend, to show beside the radius it may not go below (<code>bend_radius</code>): the <code>radius</code> of the circle through three neighbouring samples that is the smallest, where it is (<code>along</code>, <code>point</code>); <code>null</code> for a straight route. Of a section that is not round its bends over the flat side alone (about the section's <code>x</code>: the circle's radius over its share along the sample's <code>normal</code>), and <code>smallest_bend_edge</code> its bends over the edge (about <code>y</code>), beside <code>bend_radius_edge</code> (<code>null</code> for a round section or a route that does not bend that way). Estimates as close as the samples are; whether the route is too tight is the <code>bend_too_tight</code> and <code>edge_bend_too_tight</code> problems' to say.</li></ul>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/flex.html">Flex</a></li>
+<li><a href="../topics/flex.html#the-flex-feature">Flex › The <code>flex</code> feature</a></li>
+<li><a href="../topics/flex.html#warnings-not-failures">Flex › Warnings, not failures</a></li>
+<li><a href="../topics/flex.html#commands">Flex › Commands</a></li>
+<li><a href="../topics/flex.html#queries">Flex › Queries</a></li>
+<li><a href="../topics/flex.html#end-ports">Flex › End ports</a></li>
+<li><a href="../topics/hanging-cables.html">Hanging cables</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

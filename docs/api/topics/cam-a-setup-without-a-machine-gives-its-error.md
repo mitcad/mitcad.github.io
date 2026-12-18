@@ -1,0 +1,3 @@
+# CAM: a setup without a machine gives its error
+
+`cam_setups` gives a setup that cannot be computed at all its own `error`, the one `cam_generate` gives it: its `work`'s error (the work frame or the stock not found, a lathe's bar too short), or, on a setup with no machine while it has an operation that is not suppressed, "Choose a machine for the setup: the tools are in its tool library.". Its operations keep their own states (they are not marked failed: the failure is the setup's). The error goes when a machine is chosen, when every operation is suppressed or deleted, and with the undo of the change that took the machine away; a setup with no operations has none. The app's Browser marks the setup's row with it in the error's color.

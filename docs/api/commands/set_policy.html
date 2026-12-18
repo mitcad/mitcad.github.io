@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>set_policy – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="set_policy"><code>set_policy</code></h1>
+<p>Sets a component's design policy: a preset first, then settings changed (the others stay).</p>
+<p>A command of <a href="../topics/design-policy.html">Design policy</a>. Run as <code>{&quot;cmd&quot;: &quot;set_policy&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>component</code></td><td>string</td><td></td><td></td><td>no</td><td>The component: its uid (C2; C0 the root) or name</td></tr>
+<tr><td><code>policy</code></td><td>object</td><td></td><td></td><td>no</td><td>Settings to change, each true or false: sketches, features, components, attach_to_others, attachments_from_others, first_sketch_attaches, first_sketch_attachments_from_others, reference_others, references_from_others</td></tr>
+<tr><td><code>preset</code></td><td>one of <code>hybrid</code>, <code>defaults</code>, <code>part</code>, <code>assembly</code></td><td></td><td></td><td>no</td><td>A preset applied first (defaults is hybrid)</td></tr>
+</tbody></table></div>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;set_policy&quot;,
+  &quot;preset&quot;: &quot;part&quot;
+}</code></pre>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;set_policy&quot;,
+  &quot;component&quot;: &quot;C0&quot;,
+  &quot;policy&quot;: {
+    &quot;components&quot;: true,
+    &quot;reference_others&quot;: false
+  }
+}</code></pre>
+<h2 id="result">Result</h2>
+<p>component, policy.</p>
+<p><code>component</code>, <code>policy</code></p>
+<h2 id="in-the-reference">In the reference</h2>
+<p><code>set_policy</code> is one undo step named <code>Policy of &lt;name&gt;</code> that recomputes nothing.</p>
+<p>Violations list each object once per setting: for containment the objects directly in the owner (not the whole subtree), for attachments and references the consumer sketch or feature (not each projected edge), with the owners on the other side. The application leaves denied geometry out of sketch-plane picking and its hover highlight (app/COMMANDS.md, &quot;Design policy&quot;). <code>set_policy</code> is an MCP model command and the three queries are MCP read-only queries.</p>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/a-projects-design-policy-and-own-presets.html">A project's design policy and own presets</a></li>
+<li><a href="../topics/design-presets-of-new-and-closed-designs.html">Design presets of new and closed designs</a></li>
+<li><a href="../topics/save-targets-with-a-shared-source-tests-and-a-bound-parameter-in-save-component-as-design.html">Save targets with a shared source: tests and a bound parameter in Save Component as Design</a></li>
+<li><a href="../topics/design-policy.html">Design policy</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

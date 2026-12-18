@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>boundary_surface – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="boundary_surface"><code>boundary_surface</code></h1>
+<p>A new surface body of one face <code>&lt;feature&gt;:boundary</code>.</p>
+<p>A feature definition of type <code>boundary_surface</code> is the <code>def</code> of <a href="../commands/add_feature.html">add_feature</a> and <a href="../commands/edit_feature.html">edit_feature</a>, and what the <code>feature</code> query gives; its section: <a href="../topics/surface-modelling.html#boundary_surface">Surface modelling › boundary_surface</a>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>boundary</code></td><td>value</td><td>mm</td><td></td><td>no</td><td>a closed loop of curves in order (one closed chain, or chains end to end), filled (<code>BRepOffsetAPI_MakeFilling</code>).</td></tr>
+<tr><td><code>guides</code></td><td></td><td></td><td></td><td></td><td>(with <code>boundary</code> only): sketch curves, or curve features' curves, inside the loop that the face runs through without being bounded or split by them; see <a href="../topics/guide-curves-of-a-loop.html">Guide curves of a loop</a>.</td></tr>
+<tr><td><code>u</code></td><td></td><td></td><td></td><td></td><td>(two or more) and <code>v</code> (none, or two or more): a network.</td></tr>
+</tbody></table></div>
+<p>Lengths are in mm and angles in radians; every length, angle, count and factor is a value (a number or an expression). A blank Required means the reference does not say; <code>type</code> is always required.</p>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{&quot;type&quot;: &quot;boundary_surface&quot;, &quot;boundary&quot;: [
+   {&quot;sketch&quot;: &quot;F1&quot;, &quot;curves&quot;: [&quot;c1&quot;, &quot;c2&quot;], &quot;continuity&quot;: &quot;g1&quot;},
+   {&quot;body&quot;: &quot;F3.b0&quot;, &quot;openings&quot;: [{&quot;opening&quot;: {&quot;faces&quot;: [&quot;F3:side(c1)&quot;]}}], &quot;continuity&quot;: &quot;g1&quot;}]}
+{&quot;type&quot;: &quot;boundary_surface&quot;, &quot;u&quot;: [{&quot;sketch&quot;: &quot;F1&quot;, &quot;curves&quot;: [&quot;c1&quot;]}, {&quot;point&quot;: [5, 5, 10]}]}
+{&quot;type&quot;: &quot;boundary_surface&quot;, &quot;u&quot;: [{&quot;sketch&quot;: &quot;F1&quot;, &quot;curves&quot;: [&quot;c1&quot;]}, {&quot;sketch&quot;: &quot;F1&quot;, &quot;curves&quot;: [&quot;c3&quot;]}],
+ &quot;v&quot;: [{&quot;sketch&quot;: &quot;F1&quot;, &quot;curves&quot;: [&quot;c2&quot;]}, {&quot;sketch&quot;: &quot;F1&quot;, &quot;curves&quot;: [&quot;c4&quot;]}]}</code></pre>
+<h2 id="in-the-reference">In the reference</h2>
+<pre><code class="language-json">{&quot;type&quot;: &quot;boundary_surface&quot;, &quot;boundary&quot;: [
+   {&quot;sketch&quot;: &quot;F1&quot;, &quot;curves&quot;: [&quot;c1&quot;, &quot;c2&quot;], &quot;continuity&quot;: &quot;g1&quot;},
+   {&quot;body&quot;: &quot;F3.b0&quot;, &quot;openings&quot;: [{&quot;opening&quot;: {&quot;faces&quot;: [&quot;F3:side(c1)&quot;]}}], &quot;continuity&quot;: &quot;g1&quot;}]}
+{&quot;type&quot;: &quot;boundary_surface&quot;, &quot;u&quot;: [{&quot;sketch&quot;: &quot;F1&quot;, &quot;curves&quot;: [&quot;c1&quot;]}, {&quot;point&quot;: [5, 5, 10]}]}
+{&quot;type&quot;: &quot;boundary_surface&quot;, &quot;u&quot;: [{&quot;sketch&quot;: &quot;F1&quot;, &quot;curves&quot;: [&quot;c1&quot;]}, {&quot;sketch&quot;: &quot;F1&quot;, &quot;curves&quot;: [&quot;c3&quot;]}],
+ &quot;v&quot;: [{&quot;sketch&quot;: &quot;F1&quot;, &quot;curves&quot;: [&quot;c2&quot;]}, {&quot;sketch&quot;: &quot;F1&quot;, &quot;curves&quot;: [&quot;c4&quot;]}]}</code></pre>
+<p>A new surface body of one face <code>&lt;feature&gt;:boundary</code>. Each curve is a chain of sketch curves (<code>sketch</code>, <code>curves</code>, <code>chain</code>), a chain of edges (<a href="../topics/surface-modelling.html#chains-of-edges">Chains of edges</a>), the curve of a curve feature (<code>feature</code>: in <code>u</code> and <code>v</code>, Network curves of curve features; in a loop and among its guides too, whole at G0: Fill a Loop through curve features) or a <code>point</code>, one of them.</p>
+<ul>
+<li><code>boundary</code>: a closed loop of curves in order (one closed chain, or chains end to end), filled (<code>BRepOffsetAPI_MakeFilling</code>). Each meets the face beside its edges, or along sketch curves the sketch's plane, with its <code>continuity</code> (<code>g0</code>, the default, <code>g1</code>, <code>g2</code>). No points. See <a href="../topics/a-loop-through-several-sketches.html">A loop through several sketches</a>; chains of edges of several bodies, each with its own continuity, close the loop where their ends lie within 0.01 mm: see A loop over the edges of several bodies.</li>
+<li><code>guides</code> (with <code>boundary</code> only): sketch curves, or curve features' curves, inside the loop that the face runs through without being bounded or split by them; see <a href="../topics/guide-curves-of-a-loop.html">Guide curves of a loop</a>.</li>
+<li><code>u</code> (two or more) and <code>v</code> (none, or two or more): a network. Without <code>v</code> the surface is lofted through <code>u</code> in order, the first or the last of which may be a point (a cone-like patch); with <code>v</code> it runs through every curve each way (<code>GeomFill_Gordon</code>: a Coons patch of two each way), every <code>u</code> crossing every <code>v</code>; curves that run on past the outer crossing curves are cut back to their crossings first, and a pair that does not meet is named in the failure's detail (see <a href="../topics/a-network-whose-curves-run-on-past-their-crossings.html">A network whose curves run on past their crossings</a>). No points with <code>v</code>. The outer curves (the first and the last of <code>u</code>, and of <code>v</code> when given) may meet a face with their <code>continuity</code> (<code>g1</code>, <code>g2</code>): edges the face beside them (<code>face</code> where an edge lies between two), sketch curves and a feature's curve the face <code>to_face</code> names (<code>{&quot;body&quot;, &quot;face&quot;}</code>, a face of a solid or a surface body along the curve); see A network meeting faces along its outer curves. An inner curve has no continuity.</li>
+<li>Refused: both forms, a curve of none or several kinds, a point in a loop or among crossing curves, one crossing curve, a feature that makes no curve, a continuity on an inner curve of a network, a network's sketch curve or feature's curve with <code>g1</code> or <code>g2</code> but no <code>to_face</code>, a <code>to_face</code> with <code>g0</code>, on edges, in a loop or on a guide; in a loop, a feature's curve with a continuity, listed twice, or both a boundary curve and a guide.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

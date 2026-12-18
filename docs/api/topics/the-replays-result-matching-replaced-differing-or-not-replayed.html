@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The replay's result: matching, replaced, differing or not replayed – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="the-replays-result-matching-replaced-differing-or-not-replayed">The replay's result: matching, replaced, differing or not replayed</h1>
+<p>The final comparison of a history replay (<code>.f3d</code>, <code>.ipt</code> with its history, an <code>.iam</code>'s parts) runs after its last fallback, which brings the file's stored bodies in where the replayed ones differ; the bodies compared then match because they are the file's own. Each replayed design's report (<code>import_f3d</code>'s <code>report.designs[]</code>, <code>import_ipt</code>'s <code>report.design</code>) now says what its replay came to:</p>
+<ul>
+<li><code>replay_result</code>: <code>matching</code> (replayed, the replay's own bodies match the stored ones: the only full replay), <code>replaced</code> (replayed, but the file's stored bodies replace results that differed: at the end, for items that fell back, or after a stop), <code>differs</code> (replayed without fallbacks, its bodies differ from the stored ones), <code>not_replayed</code>;</li>
+<li><code>replay_message</code>: the same in words, by places, with no names, ids or coordinates (&quot;Replayed, but the file's stored bodies replace results that differed: at the end, stored body 2 of 2 came in. The replay first deviates from the file at timeline item 7.&quot;);</li>
+<li><code>replaced</code> (when the result is <code>replaced</code>): <code>bodies</code> (the places, from 1 in the order of <code>bodies</code>, of the stored bodies the last step brought in), <code>taken_out</code>, <code>sheets</code>, <code>fallbacks</code> (timeline indices), <code>first_deviation</code> (the timeline index of the first item whose result deviates from the file's) and <code>cut_short_at</code>;</li>
+<li>each row of <code>bodies</code> the last step brought in has <code>stored: true</code>, and its <code>row_status</code> is <code>warning</code> (&quot;came in as the file's stored body: the replayed body differed&quot;);</li>
+<li>the verdict of a design whose replay is <code>replaced</code> starts &quot;The replay differed from the file: its stored bodies replace what differed.&quot; (of several, &quot;2 replays differed from the file: their stored bodies replace what differed.&quot;);</li>
+<li><code>import_ipt</code>'s result has <code>replay_result</code> too (<code>not_replayed</code> when it brought the stored bodies in without its timeline; <code>replayed</code> keeps its meaning, &quot;with its timeline&quot;);</li>
+<li><code>import_iam</code>'s parts: a part replayed with its history keeps <code>outcome</code> <code>replayed</code> and has the part's <code>replay_result</code> and <code>replay_message</code>; <code>parts.replayed</code> counts those that are not <code>replaced</code>, <code>parts.replaced</code> the others, whose file row is a warning (&quot;found and replayed, but its stored bodies replace what the replay could not match&quot;) and whose notice says &quot;1 part was replayed, but its stored bodies replace what the replay could not match&quot;.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

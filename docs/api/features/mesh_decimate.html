@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mesh_decimate – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="mesh_decimate"><code>mesh_decimate</code></h1>
+<p>Fewer triangles, to <code>triangles</code> (a whole number, at least 4) or within <code>tolerance</code> (mm, more than 0 and at most 100), whichever comes first; one of them is needed.</p>
+<p>A feature definition of type <code>mesh_decimate</code> is the <code>def</code> of <a href="../commands/add_feature.html">add_feature</a> and <a href="../commands/edit_feature.html">edit_feature</a>, and what the <code>feature</code> query gives; its section: <a href="../topics/mesh-tools-for-reverse-engineering.html#decimate">Mesh tools for reverse engineering › Decimate</a>.</p>
+<h2 id="fields">Fields</h2>
+<p>The section below describes its fields.</p>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;add_feature&quot;,
+  &quot;def&quot;: {
+    &quot;body&quot;: &quot;F2.b0&quot;,
+    &quot;sharp_angle&quot;: &quot;30 deg&quot;,
+    &quot;tolerance&quot;: 0.05,
+    &quot;triangles&quot;: 5000,
+    &quot;type&quot;: &quot;mesh_decimate&quot;
+  }
+}</code></pre>
+<h2 id="in-the-reference">In the reference</h2>
+<pre><code class="language-json">{&quot;type&quot;: &quot;mesh_decimate&quot;, &quot;body&quot;: &quot;F2.b0&quot;, &quot;triangles&quot;: 5000, &quot;tolerance&quot;: 0.05, &quot;sharp_angle&quot;: &quot;30 deg&quot;}</code></pre>
+<pre><code class="language-json">{&quot;type&quot;: &quot;mesh_decimate&quot;, &quot;body&quot;: &quot;F2.b0&quot;, &quot;keep&quot;: 25}</code></pre>
+<p>Fewer triangles, to <code>triangles</code> (a whole number, at least 4) or within <code>tolerance</code> (mm, more than 0 and at most 100), whichever comes first; one of them is needed. Instead of <code>triangles</code>, <code>keep</code> gives the share of the mesh's triangles to keep, in percent (unitless, more than 0 and at most 100): the count is worked out of the mesh as the feature finds it (its triangles with shared corners joined, as <code>mesh_stats</code> counts them), rounded, at least 4, so the feature keeps the share as it was entered (Decimate Mesh's Keep (%)). <code>keep</code> and <code>triangles</code> together are refused (&quot;Decimate takes a triangle count or a share of the triangles to keep, not both&quot;). Edges are collapsed one at a time, the cheapest first: a vertex moves onto a neighbour (every vertex left is one of the mesh's), the triangles on the edge go. The cost is the squared distance of the new place from the planes of the triangles the vertex has carried (the quadric error), so a collapse within the tolerance leaves every merged triangle's plane within it.</p>
+<ul>
+<li><strong>Outline and sharp edges kept:</strong> edges of one triangle (the outline, the rims of holes), of more than two, and edges whose triangles meet at more than <code>sharp_angle</code> (radians; 30 degrees when left out, at most 180) are feature edges. A vertex on none moves freely, one on two only along them (an edge keeps its line with fewer points), one on one or on three or more (a corner) stays.</li>
+<li>No collapse joins two sheets (the two vertices share a neighbour that is not across the edge), turns a triangle over or leaves one without area.</li>
+<li>Information: <code>Decimated to 600 triangles (from 1200); the surface moved up to 0.012 mm</code>. Default name <code>Decimate&lt;n&gt;</code>.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

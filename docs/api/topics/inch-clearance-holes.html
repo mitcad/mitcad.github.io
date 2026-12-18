@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inch clearance holes – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="inch-clearance-holes">Inch clearance holes</h1>
+<p>The clearance hole table has inch screws beside the metric ones: the Unified screw sizes <code>#0</code>, <code>#1</code>, <code>#2</code>, <code>#3</code>, <code>#4</code>, <code>#5</code>, <code>#6</code>, <code>#8</code>, <code>#10</code>, <code>1/4</code>, <code>5/16</code>, <code>3/8</code>, <code>7/16</code>, <code>1/2</code>, <code>5/8</code>, <code>3/4</code>, <code>7/8</code> and <code>1</code>, in the data file's section <code>inch</code> in inches, given in millimetres (times 25.4, to a nanometre):</p>
+<ul>
+<li>ASME B18.2.8: the clearance hole of the close, normal and loose fit (the minimum diameter, the nominal drill's). They are stored and answered as <code>fine</code>, <code>normal</code> and <code>coarse</code>, the same three series as ISO 273's; <code>close</code> and <code>loose</code> are read as <code>fine</code> and <code>coarse</code>.</li>
+<li>ASME B18.3, drill and counterbore sizes for socket head cap screws: the counterbore's diameter; its depth is the head's height H (max), so that the tallest head is flush with the face. A counterdrill takes the counterbore's diameter and depth, its cone 90° as a metric one's.</li>
+<li>ASME B18.3, hexagon socket flat countersunk head cap screws: the head's diameter A (max, theoretical sharp), the countersink at 82° in which the largest head is flush with the face.</li></ul>
+<p><code>hole_sizes</code> takes <code>family</code>: <code>metric</code> (when left out: the answer as before), <code>inch</code> (the inch sizes, their fits and first size) or <code>all</code> (the metric sizes, then the inch ones, with the metric fits and first size). A <code>size</code> names its own standard and may be written with its pitch or unit (<code>1/4-20</code>, <code>1/4-28 UNF</code>, <code>1/4&quot;</code>, <code>#10-24</code>: the size <code>1/4</code>, <code>#10</code>); <code>family</code> is then ignored. Each entry of <code>sizes</code> has <code>family</code> (<code>metric</code>, <code>inch</code>); an inch entry has <code>size</code>, <code>diameter</code> (the basic major diameter), <code>clearance</code> (<code>fine</code>, <code>normal</code>, <code>coarse</code>), <code>counterbore</code> (<code>diameter</code>, <code>depth</code>), <code>counterdrill</code> (<code>diameter</code>, <code>depth</code>, <code>angle</code> 90) and <code>countersink</code> (<code>diameter</code>, <code>angle</code> 82), no nut or insert. The answer adds <code>family</code> (the standard of its <code>fits</code> and <code>default_size</code>: the size's, else <code>inch</code> for <code>family</code> <code>inch</code>, else <code>metric</code>), <code>families</code> (<code>family</code>, <code>title</code> Metric or Inch, <code>fits</code> with their titles: Fine, Normal, Coarse or Close, Normal, Loose, and <code>default_size</code>: <code>M6</code>, <code>1/4</code>) and <code>standards.inch</code> (<code>clearance</code>, <code>counterbore</code>, <code>countersink_head</code>: the three sections' titles). A size neither standard has is refused with both lists: <code>no clearance hole for the screw size M7: the metric sizes are M1.6, …; the inch sizes are #0, …</code>.</p>
+<p>A clearance hole's <code>clearance</code> names an inch size as a metric one: <code>{&quot;size&quot;: &quot;1/4&quot;, &quot;fit&quot;: &quot;normal&quot;}</code>; the hole is cut at its own plain values, as every hole, so its saved values never change with the table. A metric hole's definition and values are as before.</p>
+<p>Licences: the inch numbers are MitCad's own data under the MIT licence, dimensions tabulated from the standards named; no text, table layout or drawing of a source is copied. The counterbore's depth rule (the head's height) and the counterdrill's 90° cone are MitCad's own choices.</p>
+<p>The Hole panel's Screw Standard: app/COMMANDS.md, Hole: Inch clearance holes.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

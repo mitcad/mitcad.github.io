@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAM: Points profiles for turning – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="cam-points-profiles-for-turning">CAM: Points profiles for turning</h1>
+<p>A setup without bodies turns its bar alone, so that a job typed from a drawing needs no model.</p>
+<p><strong>The profiles</strong> are <code>lathe.profiles</code> of <code>cam_setup_add</code> and <code>cam_setup_edit</code> (the whole list, as <code>lathe</code> is set):</p>
+<pre><code class="language-json">{&quot;lathe&quot;: {&quot;stock_diameter&quot;: 44, &quot;stock_length&quot;: 30, &quot;profiles&quot;: [
+  {&quot;id&quot;: 1, &quot;name&quot;: &quot;Step&quot;, &quot;points&quot;: [
+    {&quot;x&quot;: 36, &quot;z&quot;: 0},
+    {&quot;x&quot;: 36, &quot;z&quot;: -6},
+    {&quot;x&quot;: 40, &quot;angle&quot;: &quot;90 deg&quot;, &quot;corner&quot;: 1, &quot;chamfer&quot;: true},
+    {&quot;z&quot;: -10, &quot;angle&quot;: 180}]}]}}</code></pre>
+<ul>
+<li><code>id</code>: unique in the setup, the number operations name; <code>name</code>: shown in the Geometry choice. Both are kept as given through a save.</li>
+<li>Each row is a point the contour runs through in order, with straight lines: <code>x</code> a diameter, <code>z</code> from the work zero (minus towards the chuck). A row may leave out <code>x</code> or <code>z</code> and give <code>angle</code>, the angle of the line from the row before (degrees from +Z, counterclockwise with X up: 180 along the axis towards the chuck, 90 straight out, 270 straight in): the missing coordinate is where that line meets the one given. The first row gives both. An angle given with both coordinates must be the line's own (within 0.01 degrees).</li>
+<li><code>corner</code>: a radius at that row's point, tangent to both lines; with <code>chamfer</code> true a chamfer, that far back along both lines. The first and last rows have none.</li>
+<li>Every value is the design's: a number (millimetres, degrees) or an expression with units and parameters (<code>&quot;d&quot;</code>, <code>&quot;-6 mm&quot;</code>, <code>&quot;90 deg&quot;</code>), kept as typed; a parameter a profile uses is not deleted and follows its new name.</li>
+<li>At most 64 profiles a setup, 500 rows a profile, a name each, their ids apart. Two profiles of one id are refused in words: &quot;Two points profiles of a setup have one id.&quot;; a file that has them opens without its CAM, saying so (as for two operations of one id).</li></ul>
+<p><strong>Rows that cannot be made</strong> are refused in words with the row, where the profile is used (Generate, <code>cam_points_path</code>), prefixed &quot;Points profile Step: &quot; at Generate: &quot;The first point needs both X and Z.&quot;, &quot;Point 3 needs X and Z, or one of them and the angle of the line to it.&quot;, &quot;Point 2: a line at 180 degrees never reaches the coordinate given.&quot;, &quot;Point 2: a line at 180 degrees runs away from the coordinate given.&quot;, &quot;Point 2: the angle given is not the angle of the line from the point before: leave X, Z or the angle empty.&quot;, &quot;Point 2: the corner's radius (3) does not fit on its lines.&quot;, &quot;Point 4: the first and last points have no corner to round or cut off.&quot;, &quot;Point 2 is the same as the point before it.&quot;, &quot;A points profile needs two points at least.&quot;. A missing coordinate is never guessed.</p>
+<p><strong>Turn Roughing and Turn Finishing</strong> take <code>turning.profile</code> (a profile's id; the model's section when left out). The operation follows the profile on its side (<code>outside</code> or <code>inside</code>) with the setup's stock and its own limits, allowances and plunge, as it follows the model:</p>
+<ul>
+<li>A profile that <strong>starts behind the part's face</strong> has the stock's surface (the bar's radius outside, its bore inside) in front of its start, and its start is the operation's <code>limit_from</code>, or the user's <code>limit_from</code> when that is nearer the chuck (<a href="../topics/cam-turning-limits-and-the-spun-target.html">Turning limits and the spun target</a>): the stock in front is left, the tool comes in over it at the clearance and goes down no steeper than its entry angle, with that section's refusals.</li>
+<li>A finish into undercuts counts only the roughings before it of the same side and spindle that <strong>follow the same geometry</strong> (the same profile, or both the model), each within its own limits.</li>
+<li>An operation naming a profile its setup does not have is refused: &quot;Turn Finishing 1 follows a points profile the setup does not have: choose another geometry for it first.&quot;; so is a setup edit that takes away a profile in use, naming the profile and every operation that follows it (<a href="../topics/cam-points-profiles-deleted.html">Points profiles deleted</a>). Other turning kinds refuse it: &quot;Turn Facing 1: only Turn Roughing and Turn Finishing follow a points profile.&quot; A file where the profile is gone opens; the operation fails at Generate: &quot;The operation's points profile is no longer in the setup: choose another geometry.&quot;</li>
+<li>The profile an operation follows is part of its fingerprint: editing it puts that operation out of date (and a finish counting a roughing that follows it); editing another profile does not. Operations without <code>profile</code> keep their toolpaths and generate as before.</li></ul>
+<p><strong>A setup without bodies</strong> (none picked and none in the design) turns its bar alone, everything given explicitly: the spindle axis (<code>wcs.z</code>, an axis; the design's Z when left out), the work zero on it (<code>wcs.origin</code> a point; else where the axis passes the design's origin, or the axis's own point), and the bar: <code>stock</code> <code>around_bodies</code> with <code>lathe.stock_diameter</code> and <code>stock_length</code> (its face <code>top</code> in front of the work zero), or a stock <code>body</code>; <code>stock_bore</code> makes it a tube. The turned part is the bar from the work zero towards the chuck: Turn Facing cuts what is in front of the zero; roughings and finishes need a points profile (&quot;The setup has no bodies to turn: choose a points profile as the operation's geometry.&quot;). Without the bar's size <code>cam_setups</code> gives the setup's <code>work</code> the error &quot;The setup has no bodies to turn: give the bar's diameter and length to turn points profiles without a model.&quot;. A bar that does not reach past the work zero is refused saying what to change (<a href="../topics/cam-a-lathe-job-without-a-model-end-to-end.html">A lathe job without a model end to end</a>), and so is the sub-spindle's hand-over (&quot;The sub-spindle takes a part over only in a setup with bodies to turn.&quot;). <code>cam_simulate</code> compares the turned stock with the profile of the last finish of each side on the main spindle (else of the last roughing).</p>
+<p><strong>The query <code>cam_points_path</code></strong> <code>{setup, points}</code> (the rows as <code>lathe.profiles</code> keeps them) gives the contour the rows make, as Points Profile draws it while its panel is open: <code>{work, toolpath: {moves}}</code>, a rapid to the first point, then lines and arcs with the corners, in work coordinates; <code>{error}</code> with the row's refusal; the design unchanged. <code>work</code> is the setup's frame as <code>cam_setups</code> gives it (its <code>error</code> while the frame cannot be made: the rows are still checked).</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

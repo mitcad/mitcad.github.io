@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Straight sheet cut through all on both sides – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="straight-sheet-cut-through-all-on-both-sides">Straight sheet cut through all on both sides</h1>
+<p>A straight <code>sheet_cut</code> (mode <code>straight</code>, commands-2.md &quot;Cut across bends&quot;) takes a third extent, <code>symmetric</code>: the profiles swept along the sketch's normal through all on both sides of the sketch's plane, so that one sketch between two walls (a channel's flanges, a bracket's or a tube's sides), in their middle or not, cuts both:</p>
+<pre><code class="language-json">{&quot;type&quot;:&quot;sheet_cut&quot;,&quot;body&quot;:&quot;F3.b0&quot;,&quot;mode&quot;:&quot;straight&quot;,&quot;extent&quot;:{&quot;type&quot;:&quot;symmetric&quot;},
+ &quot;profiles&quot;:[{&quot;sketch&quot;:&quot;F6&quot;,&quot;region&quot;:&quot;r{c1}&quot;}]}</code></pre>
+<ul>
+<li>The sweep's ends come from the sheet's bounding box projected on the sketch's normal, by the rule <code>through_all</code> takes on its one side: past the farthest point behind the plane and past the farthest point ahead (each a quarter more and 1 mm, at least 1 mm off the plane). A cut kept as an overlay stores that <code>start</code> and <code>end</code>.</li>
+<li><code>flip</code> makes no difference to a symmetric cut (the application neither shows nor saves it).</li>
+<li><code>through_all</code> and <code>distance</code> keep their one-sided sweep and their <code>flip</code>, so existing and imported cuts keep their results.</li>
+<li>The copies a pattern or mirror makes, one by one or cut at once, take the same rule from the copy of the sketch's plane: a pattern of a symmetric cut repeats the holes in both walls.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

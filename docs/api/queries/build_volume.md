@@ -1,0 +1,25 @@
+# `build_volume`
+
+Gives the build volume of the root's printer: its bed outline, excluded areas and height.
+
+A query of [Print profiles](../topics/print-profiles.md). Asked as `{"query": "build_volume", …}`.
+
+## Fields
+
+No fields.
+
+## Example
+
+```json
+{
+  "query": "build_volume"
+}
+```
+
+## Result
+
+the root's printer: `printer` (`id`, `name`) or null, `bed` (its outline moved so that its middle is on the origin; null without one), `excluded`, `height`, `shift` (what the bed was moved by), `outside`: the shown bodies whose box is beyond the bed's outline or height, below the bed or over an excluded area: `body`, `occurrence` (uids `O1/O4`), `name`, `path_name`, `min`, `max`, `reasons`
+
+## Also described in
+
+- [Design review](../topics/design-review.md)

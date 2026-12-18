@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>auto_explode – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="auto_explode"><code>auto_explode</code></h1>
+<p>Auto Explode: steps that move the chosen occurrences (the component's top-level ones by default) out from the assembly's centre, each along a slider or cylindrical joint's axis where one lets it slide, else along the main axis of the line from the centre to it, by its size times factor, the outermost first. Replaces the named view's steps (after them with append), or makes a new view. One undo step.</p>
+<p>A command of <a href="../topics/exploded-views.html">Exploded views</a>. Run as <code>{&quot;cmd&quot;: &quot;auto_explode&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>append</code></td><td>boolean</td><td></td><td><code>false</code></td><td>no</td><td>After the view's steps instead of in their place</td></tr>
+<tr><td><code>component</code></td><td>string</td><td></td><td></td><td>no</td><td>A new view's component (uid or name); the root when left out</td></tr>
+<tr><td><code>factor</code></td><td>number</td><td></td><td><code>1</code></td><td>no</td><td>Each part moves by its size (its box's diagonal) times this</td></tr>
+<tr><td><code>name</code></td><td>string</td><td></td><td></td><td>no</td><td>The view; a new one (this name, or Explode&lt;n&gt;) when there is none of this name</td></tr>
+<tr><td><code>occurrences</code></td><td>array of string</td><td></td><td></td><td>no</td><td>The occurrences it moves, paths from the component; its top-level ones when left out</td></tr>
+</tbody></table></div>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;auto_explode&quot;,
+  &quot;factor&quot;: 1.5
+}</code></pre>
+<h2 id="result">Result</h2>
+<p>name, steps (the count).</p>
+<p>Effect: undo step <code>Auto Explode Explode1</code>; result <code>name</code>, <code>steps</code> (the count)</p>
+<h2 id="in-the-reference">In the reference</h2>
+<p>In the application: Explode (the Assemble group) and the Browser's Exploded Views folder (app/COMMANDS.md &quot;Exploded views&quot;).</p>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/exploded-views.html">Exploded views</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

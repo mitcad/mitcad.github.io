@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>router_edge – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="router_edge"><code>router_edge</code></h1>
+<p>A router bit is a body of revolution: its cutting edge is a half profile in (r, h), r from the bit's axis and h up from the cutter's lowest point; a bearing, when the bit has one, turns below the…</p>
+<p>A feature definition of type <code>router_edge</code> is the <code>def</code> of <a href="../commands/add_feature.html">add_feature</a> and <a href="../commands/edit_feature.html">edit_feature</a>, and what the <code>feature</code> query gives; its section: <a href="../topics/router-edge-and-router-bits.html">Router Edge and router bits</a>.</p>
+<h2 id="fields">Fields</h2>
+<p>The section below describes its fields.</p>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{&quot;type&quot;: &quot;router_edge&quot;, &quot;body&quot;: &quot;F1.b0&quot;, &quot;face&quot;: &quot;F1:top&quot;, &quot;edges&quot;: [&quot;E{F1:side0|F1:top}&quot;],
+ &quot;profile&quot;: &quot;roundover&quot;, &quot;radius&quot;: 6, &quot;bearing&quot;: 12.7}
+{&quot;type&quot;: &quot;router_edge&quot;, &quot;body&quot;: &quot;F1.b0&quot;, &quot;face&quot;: &quot;F1:top&quot;, &quot;edges&quot;: [&quot;E{F1:side0|F1:top}&quot;],
+ &quot;profile&quot;: &quot;chamfer&quot;, &quot;diameter&quot;: 30, &quot;bearing&quot;: 12.7, &quot;depth&quot;: 5}
+{&quot;type&quot;: &quot;router_edge&quot;, &quot;body&quot;: &quot;F8.b0&quot;, &quot;face&quot;: &quot;F8:top&quot;, &quot;path&quot;: {&quot;sketch&quot;: &quot;F11&quot;, &quot;curves&quot;: [&quot;c6&quot;]},
+ &quot;profile&quot;: &quot;dovetail&quot;, &quot;diameter&quot;: 14, &quot;angle&quot;: &quot;14 deg&quot;, &quot;length&quot;: 12, &quot;depth&quot;: 8,
+ &quot;ends&quot;: &quot;stopped_end&quot;}</code></pre>
+<h2 id="in-the-reference">In the reference</h2>
+<p>A router bit is a body of revolution: its cutting edge is a half profile in (r, h), r from the bit's axis and h up from the cutter's lowest point; a bearing, when the bit has one, turns below the cutter and does not cut (<code>RouterBit</code>). The profiles and the sizes each uses (lengths in mm, the bearing by its diameter, zero or left out for none):</p>
+<div class="table"><table>
+<thead><tr><th><code>profile</code></th><th>Sizes</th><th>The cutting edge</th></tr></thead>
+<tbody>
+<tr><td><code>straight</code></td><td><code>diameter</code>, <code>length</code></td><td>square: the diameter over the cutting length</td></tr>
+<tr><td><code>dovetail</code></td><td><code>diameter</code>, <code>length</code>, <code>angle</code> (default 14°)</td><td>widest at the bottom, its sides <code>angle</code> from the axis, narrowing upwards</td></tr>
+<tr><td><code>chamfer</code></td><td><code>diameter</code>, <code>angle</code> (default 45°)</td><td>a cone from the bearing's radius (or the tip) out to the diameter</td></tr>
+<tr><td><code>roundover</code></td><td><code>radius</code></td><td>a concave quarter circle out from the bearing: a round on the edge</td></tr>
+<tr><td><code>cove</code></td><td><code>radius</code></td><td>a convex quarter circle: a cove on the edge</td></tr>
+<tr><td><code>ogee</code></td><td><code>radius</code></td><td>a roundover then a cove, both of <code>radius</code>, <code>2 radius</code> high</td></tr>
+<tr><td><code>bead</code></td><td><code>radius</code>, <code>quirk</code></td><td>a roundover with a step <code>quirk</code> into both faces beside it</td></tr>
+<tr><td><code>custom</code></td><td><code>points</code></td><td><code>[r, h]</code> points from the bottom up (h never falling, at most 200), joined by lines</td></tr>
+</tbody></table></div>
+<p>Refused in words: a size a profile needs that is zero or left out, a dovetail whose sides meet within its length (&quot;The dovetail bit's sides meet below its cutting length: make it shorter or its angle smaller.&quot;), a bearing wider than the cutter, a custom profile that falls or does not start at height zero.</p>
+<p><strong>In the tool library</strong> (<code>cam_tool_put</code>, <code>cam_library_tool_put</code>): the shape <code>{&quot;kind&quot;: &quot;router&quot;, &quot;profile&quot;, &quot;radius&quot;, &quot;angle&quot;, &quot;quirk&quot;, &quot;tip_diameter&quot;, &quot;bearing&quot;, &quot;points&quot;}</code> (values with units, angles in degrees). A straight, dovetail or chamfer bit's diameter is the tool's <code>diameter</code>; a roundover's, cove's, ogee's, bead's or custom profile's cutting diameter follows from its sizes (the tool's <code>diameter</code> 0 takes it; another value than it is refused: &quot;Tool 4's diameter must be its router bit's cutting diameter, 24.7 mm.&quot;). The tool's <code>flute_length</code> is the bit's cutting length (left out: a straight bit's three diameters, a dovetail's one, the others' profile height). The tool keeps <code>{&quot;kind&quot;: &quot;router&quot;, &quot;bit&quot;: {...}}</code>, its default name the profile's size and kind (<code>6 mm roundover bit</code>). A straight router bit cuts in the milling operations as a flat end mill; the shaped profiles cut only in Router Edge milling (section <em>Router Edge milling</em>; another operation refuses them: &quot;Tool 4 is a shaped router bit, which only Router Edge milling cuts with.&quot;).</p>
+<p><strong>Router Edge</strong> is a <code>router_edge</code> feature: the bit's profile cut into a body as the bit cuts it. The router sits on a planar face of the body (<code>face</code>); the bit's axis is the face's outward normal, and its cutter's lowest point goes <code>depth</code> below the face (left out: the profile's height, which is what a roundover, cove, ogee or bead is set to; a straight or dovetail bit's <code>length</code> is the depth when left out, and one of them is needed).</p>
+<pre><code class="language-json">{&quot;type&quot;: &quot;router_edge&quot;, &quot;body&quot;: &quot;F1.b0&quot;, &quot;face&quot;: &quot;F1:top&quot;, &quot;edges&quot;: [&quot;E{F1:side0|F1:top}&quot;],
+ &quot;profile&quot;: &quot;roundover&quot;, &quot;radius&quot;: 6, &quot;bearing&quot;: 12.7}
+{&quot;type&quot;: &quot;router_edge&quot;, &quot;body&quot;: &quot;F1.b0&quot;, &quot;face&quot;: &quot;F1:top&quot;, &quot;edges&quot;: [&quot;E{F1:side0|F1:top}&quot;],
+ &quot;profile&quot;: &quot;chamfer&quot;, &quot;diameter&quot;: 30, &quot;bearing&quot;: 12.7, &quot;depth&quot;: 5}
+{&quot;type&quot;: &quot;router_edge&quot;, &quot;body&quot;: &quot;F8.b0&quot;, &quot;face&quot;: &quot;F8:top&quot;, &quot;path&quot;: {&quot;sketch&quot;: &quot;F11&quot;, &quot;curves&quot;: [&quot;c6&quot;]},
+ &quot;profile&quot;: &quot;dovetail&quot;, &quot;diameter&quot;: 14, &quot;angle&quot;: &quot;14 deg&quot;, &quot;length&quot;: 12, &quot;depth&quot;: 8,
+ &quot;ends&quot;: &quot;stopped_end&quot;}</code></pre>
+<div class="table"><table>
+<thead><tr><th>Field</th><th></th></tr></thead>
+<tbody>
+<tr><td><code>body</code>, <code>face</code></td><td>the body and the planar face the router sits on</td></tr>
+<tr><td><code>edges</code></td><td>edges of the face the bearing runs along (along edges)</td></tr>
+<tr><td><code>path</code></td><td>sketch curves (a path as Sweep's) the bit's centre follows, instead of <code>edges</code></td></tr>
+<tr><td><code>profile</code>, <code>diameter</code>, <code>radius</code>, <code>angle</code> (radians, a value with its unit), <code>length</code>, <code>quirk</code>, <code>bearing</code>, <code>points</code></td><td>the bit, as above</td></tr>
+<tr><td><code>profile_sketch</code></td><td>a custom profile drawn in a sketch instead of <code>points</code>: <code>{&quot;sketch&quot;, &quot;curves&quot;}</code>, straight lines joined end to end (section <em>Router Edge's round inside corners, profiles drawn in a sketch and library bits</em>)</td></tr>
+<tr><td><code>depth</code></td><td>how deep the cutter's lowest point goes below the face</td></tr>
+<tr><td><code>ends</code></td><td>a path's ends: <code>through</code> (default: both run out through the body), <code>stopped</code> (both end with the bit's round), <code>stopped_start</code>, <code>stopped_end</code></td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>Along edges:</strong> a bearing-guided bit. The bearing rolls along the side below each edge, so the cut is the cutting edge less the bearing's radius swept along the edge, in the plane square to it: what the bit removes past the side. Edges joined end to end are one run. At an outside corner the runs meet (the bearing rolling round the corner cuts nothing more): the profiles meet mitred, as a bit going round the corner leaves them. At an inside corner (between straight or round edges) the bearing stops where it touches the next side, and the bit turning there leaves its own round (cut as the runs' section turned between the runs' ends, section <em>Router Edge at inside corners: the bit's turn in the cut</em> in commands.md). A free end of the edges picked runs out past an outside corner of the face, and stops as at an inside corner where the next side (straight or round) turns in. Straight and round edges are followed, the sides below them square to the face.</li>
+<li><strong>Along a path:</strong> lines and arcs of a sketch in a plane parallel to the face, joined end to end; the bit's centre follows them plunged to <code>depth</code>, so the cut is the bit swept along them (a groove of the bit's section: a sliding dovetail's groove for a dovetail bit). A through end runs out of the body; a stopped one ends with the bit's round (a dovetail's frustum); at a sharp corner of the path the bit turns where it is.</li>
+<li>The body keeps its id. The cut's faces are named after the section's curves: run <code>k</code> (from 0, in the order the edges or the path give) has the curves from <code>1000 k + 1</code> on, the bit's turns (the stops and inside corners) the next numbers', each a solid of revolution (at a stop of the edges' cut only between the runs' ends).</li>
+<li><strong>Refused</strong> with the reason: both <code>edges</code> and <code>path</code>, or neither; <code>ends</code> with edges (&quot;only a path's cut has stopped ends&quot;); points with another profile than <code>custom</code>; a bit the sizes do not make (above); a cut deeper than the bit's cutting length (&quot;the cut is deeper than the router bit's cutting length&quot;); a face that is not planar; an edge that is neither straight nor round in a plane parallel to the face, or not on it; a round edge tighter than the profile is wide, a round inside edge tighter than the bearing; an inside corner the bearing cannot reach into, a free end against a side that is neither straight nor round; an edge between (or beside) inside corners too short for the bearing; a path that is not lines and arcs parallel to the face or not joined end to end; a path curve tighter than the bit's radius; a profile drawn in a sketch that is not straight lines joined end to end into one open line, or given with <code>points</code> or with another profile than <code>custom</code>.</li></ul>
+<p>The application's command is Router Edge in the Solid tab's Modify group, beside Fillet and Chamfer (app/COMMANDS.md).</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

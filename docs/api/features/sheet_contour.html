@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sheet_contour – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="sheet_contour"><code>sheet_contour</code></h1>
+<p>The standalone contour flange (<code>sheet_contour</code>, Contour Flange) takes these fields beside its <code>width</code>, <code>side</code>, <code>reverse</code> and <code>radius</code>:</p>
+<p>A feature definition of type <code>sheet_contour</code> is the <code>def</code> of <a href="../commands/add_feature.html">add_feature</a> and <a href="../commands/edit_feature.html">edit_feature</a>, and what the <code>feature</code> query gives; its section: <a href="../topics/contour-flanges-options.html">Contour Flange's options</a>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>side</code></td><td></td><td></td><td></td><td>no</td><td><code>right</code> (the default), <code>left</code> or <code>center</code>: the lines are the sheet's middle, half the thickness on each side.</td></tr>
+<tr><td><code>width2</code></td><td></td><td></td><td></td><td></td><td>(Two Sides): the sheet also runs that far on the other side of the sketch plane, against <code>width</code>'s way (<code>reverse</code> turns both); 0 or more.</td></tr>
+<tr><td><code>symmetric</code></td><td></td><td></td><td></td><td></td><td>(Symmetric): <code>width</code> is the whole width, split evenly about the sketch plane.</td></tr>
+<tr><td><code>new_component</code></td><td></td><td></td><td></td><td></td><td>the sheet bodies go into a new component placed in the feature's own, as an Extrude's New Component; the rules and the sketch stay where they are.</td></tr>
+<tr><td><code>radius</code></td><td></td><td></td><td></td><td></td><td>is the bends' radius for this feature only; the rules keep theirs.</td></tr>
+</tbody></table></div>
+<p>Lengths are in mm and angles in radians; every length, angle, count and factor is a value (a number or an expression). A blank Required means the reference does not say; <code>type</code> is always required.</p>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;add_feature&quot;,
+  &quot;def&quot;: {
+    &quot;curves&quot;: [
+      &quot;c1&quot;,
+      &quot;c4&quot;,
+      &quot;c6&quot;,
+      &quot;c9&quot;
+    ],
+    &quot;new_component&quot;: true,
+    &quot;rules&quot;: &quot;F1&quot;,
+    &quot;side&quot;: &quot;center&quot;,
+    &quot;sketch&quot;: &quot;F2&quot;,
+    &quot;type&quot;: &quot;sheet_contour&quot;,
+    &quot;width&quot;: 30,
+    &quot;width2&quot;: 10
+  }
+}</code></pre>
+<h2 id="in-the-reference">In the reference</h2>
+<p>The standalone contour flange (<code>sheet_contour</code>, Contour Flange) takes these fields beside its <code>width</code>, <code>side</code>, <code>reverse</code> and <code>radius</code>:</p>
+<pre><code class="language-json">{&quot;type&quot;:&quot;sheet_contour&quot;,&quot;rules&quot;:&quot;F1&quot;,&quot;sketch&quot;:&quot;F2&quot;,&quot;curves&quot;:[&quot;c1&quot;,&quot;c4&quot;,&quot;c6&quot;,&quot;c9&quot;],
+ &quot;width&quot;:30,&quot;width2&quot;:10,&quot;side&quot;:&quot;center&quot;,&quot;new_component&quot;:true}</code></pre>
+<ul>
+<li><code>side</code>: <code>right</code> (the default), <code>left</code> or <code>center</code>: the lines are the sheet's middle, half the thickness on each side. The sheet is built from the lines moved half the thickness to the left of travel (each line moved square to itself, the corners where the moved lines meet) with the material on their right, so its bends, setbacks and Flat Pattern are those of that surface. Refused when a line is too short for its moved corners or two lines turn back onto each other.</li>
+<li><code>width2</code> (Two Sides): the sheet also runs that far on the other side of the sketch plane, against <code>width</code>'s way (<code>reverse</code> turns both); 0 or more.</li>
+<li><code>symmetric</code> (Symmetric): <code>width</code> is the whole width, split evenly about the sketch plane. Not with <code>width2</code>.</li>
+<li>Several chains: <code>curves</code> are lines joined end to end in the order they run; a line touching none of the chain before it starts a further chain. Each chain is a sheet body of its own: chain <code>k</code> (from 0) is <code>&lt;feature&gt;.b&lt;k&gt;</code>, its panels and bends in the slots from <code>1000k</code> (panel <code>i</code> of chain <code>k</code> is slot <code>1000k + i</code>, its curves <code>g&lt;50+100s&gt;</code> to <code>g&lt;53+100s&gt;</code> for its slot <code>s</code>). Refused: a line that touches the chain before it elsewhere than at its end, chains that meet, more than 1000 chains or a chain of more than 999 lines.</li>
+<li><code>new_component</code>: the sheet bodies go into a new component placed in the feature's own, as an Extrude's New Component; the rules and the sketch stay where they are. The bodies' sheet states go with them (their owner is the new component) and keep naming the rules, which a sheet feature reads wherever they are: a Flange, a Hem or another sheet feature on such a body is added in the new component (<code>add_feature</code>'s <code>component</code>; the app's Flange and Hem activate it on the pick), as any feature on that component's bodies; added in the feature's own component it fails, the body not being one of that component's.</li>
+<li><code>radius</code> is the bends' radius for this feature only; the rules keep theirs.</li></ul>
+<p>A definition without these fields is the sheet it was: the material on the right, one way, one chain, in the feature's component. A contour roll (<code>sheet_contour_roll</code>) takes <code>side</code> <code>right</code> or <code>left</code> only; <code>center</code> is refused there.</p>
+<p>The Contour Flange command offers them without an edge (app/COMMANDS.md, &quot;Contour Flange's options&quot;).</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

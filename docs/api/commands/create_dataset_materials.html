@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>create_dataset_materials – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="create_dataset_materials"><code>create_dataset_materials</code></h1>
+<p>Adds a material of each of several entries of the bundled material dataset, one undo step; a name there already is skipped.</p>
+<p>A command of <a href="../topics/material-properties.html">Material properties</a>. Run as <code>{&quot;cmd&quot;: &quot;create_dataset_materials&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>entries</code></td><td>array of string</td><td></td><td></td><td>yes</td><td>The entries' ids (wood/walnut, panel/plywood_pine)</td></tr>
+<tr><td><code>library</code></td><td>one of <code>user</code>, <code>project</code></td><td></td><td></td><td>no</td><td>user or project: into that library; the design when left out</td></tr>
+<tr><td><code>project</code></td><td>string</td><td></td><td></td><td>no</td><td>The project's folder, when the design is in one (the project library's place)</td></tr>
+</tbody></table></div>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;create_dataset_materials&quot;,
+  &quot;entries&quot;: [
+    &quot;wood/walnut&quot;
+  ]
+}</code></pre>
+<h2 id="result">Result</h2>
+<p>added, skipped.</p>
+<p><code>added</code> (the ids of the materials made, in the entries' order: each as <code>create_material</code> with that <code>dataset</code> makes it, its values, class, look and <code>reference</code>), <code>skipped</code> (the names of the entries not made because a material of that name, any case, is there already: the design's own or a built-in one it shows, or in a library its items or a built-in one; a second entry of the same name too); one undo step <code>Create Materials</code> (one made: <code>Create Material &lt;name&gt;</code>; none: no step), the library's files written in it; an entry the dataset lacks, or none, is refused and nothing is made</p>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li><code>dataset</code> and <code>based_on</code> together are refused; <code>edit_material</code> refuses <code>dataset</code>.</li>
+<li><code>added</code> (the ids of the materials made, in the entries' order: each as <code>create_material</code> with that <code>dataset</code> makes it, its values, class, look and <code>reference</code>), <code>skipped</code> (the names of the entries not made because a material of that name, any case, is there already: the design's own or a built-in one it shows, or in a library its items or a built-in one; a second entry of the same name too); one undo step <code>Create Materials</code> (one made: <code>Create Material &lt;name&gt;</code>; none: no step), the library's files written in it; an entry the dataset lacks, or none, is refused and nothing is made</li></ul>
+<h2 id="in-the-reference">In the reference</h2>
+<ul>
+<li><strong>The dataset</strong> is the bundled material dataset (Apache-2.0): typical values of 112 metals and 7 printing materials, offline; and beside it MitCad's own woods and wood-based panels (MIT): 10 woods (<code>wood/birch</code>, <code>wood/cedar</code>, <code>wood/cherry</code>, <code>wood/douglas_fir</code>, <code>wood/eucalyptus</code>, <code>wood/maple</code>, <code>wood/oak</code>, <code>wood/pine</code>, <code>wood/teak</code>, <code>wood/walnut</code>) with their density and Young's modulus at 12 % moisture, and 7 panels (<code>panel/chipboard</code>, <code>panel/mdf_raw</code>, <code>panel/osb3</code>, <code>panel/plywood_birch</code>, <code>panel/plywood_eucalyptus</code>, <code>panel/plywood_pine</code>, <code>panel/plywood_spruce</code>) with their density, all of the class <code>wood</code>, each with a look of its own from the appearance library (<code>wood_oak</code>, <code>plywood_birch</code>, <code>panel_osb</code>, …) and its <code>reference</code> naming the public source its values were checked against (material-files.md, &quot;The woods and panels&quot;); a value the source does not give is not given. Both are searched and listed as one, the third-party materials first. Their thermal conductivities are MitCad's own data (MIT), by entry id, each from a public source; an entry no public source gives one for has none (material-files.md, &quot;Thermal conductivities&quot;). <code>create_material</code> with <code>dataset</code> (an entry's id, <code>aluminum/6061/t6</code>) makes a material of the entry's values, converted from the dataset's units, its class, an appearance of its kind and the entry as its <code>reference</code> (the dataset, material, grade and the data's revision); it is named as the entry (<code>Aluminum 6061, T6</code>, numbered when the name is taken) and is the user's own: a newer dataset never changes it. With <code>library</code> it is made there. <code>dataset</code> and <code>based_on</code> together are refused; <code>edit_material</code> refuses <code>dataset</code>. <code>create_dataset_materials</code> (below) makes several at once, skipping a name that is there already. Five common woods and panels are built in with the dataset's values (<code>wood_oak</code>, ..., see <a href="../topics/materials.html">Materials</a>).</li></ul>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/material-properties.html">Material properties</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>set_body_appearance – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="set_body_appearance"><code>set_body_appearance</code></h1>
+<p>Sets a body's appearance (an appearance outside its material's list joins it).</p>
+<p>A command of <a href="../topics/commands.html#visibility-and-display">Commands › Visibility and display</a>. Run as <code>{&quot;cmd&quot;: &quot;set_body_appearance&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>uid</code></td><td>string</td><td></td><td></td><td>yes</td><td>The body</td></tr>
+<tr><td><code>appearance</code></td><td>string or null</td><td></td><td></td><td>no</td><td>An appearance of the library or the document by id; null or left out: the default look</td></tr>
+<tr><td><code>expression</code></td><td>string</td><td></td><td></td><td>no</td><td>Instead of appearance: an expression whose text names it, which it then follows (model_reference {&quot;section&quot;: &quot;Bindings: values from expressions&quot;}); &quot;&quot; removes it</td></tr>
+</tbody></table></div>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;appearance&quot;: &quot;paint_black&quot;,
+  &quot;cmd&quot;: &quot;set_body_appearance&quot;,
+  &quot;uid&quot;: &quot;F2.b0&quot;
+}</code></pre>
+<h2 id="result">Result</h2>
+<p><code>expression</code>: a text: an appearance id, else the name of one appearance (<code>switch(Color; 'Black'; 'paint_black'; 'White'; 'Paint - White'; 'plastic_white')</code>)</p>
+<p>Undo step: <code>Set Appearance of Body1</code></p>
+<p><code>{}</code>; one undo step <code>Set Appearance of Body1</code>, with the material's list when the appearance joins it</p>
+<h2 id="in-the-reference">In the reference</h2>
+<ul>
+<li><strong>Outside the list.</strong> An appearance a body gets outside the list of the design's material it is made of joins that list for the design, in the same undo step: <code>set_body_appearance</code> (the Appearance command; not an <code>expression</code>), <code>set_body_material</code> and <code>set_component_material</code> with an <code>appearance_id</code>. A built-in material cannot change in a design: its list stays, and the body's appearance counts as set by hand. The model's own <code>set_body_appearance</code> (imports) adds nothing.</li></ul>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/commands.html#appearances">Commands › Appearances</a></li>
+<li><a href="../topics/import-and-export.html#appearances-and-materials-of-the-file">Import and export › .f3d import with the timeline › Appearances and materials of the file</a></li>
+<li><a href="../topics/new-bodies-take-their-sources-material-and-appearance.html">New bodies take their source's material and appearance</a></li>
+<li><a href="../topics/a-filaments-colour-is-its-appearance.html">A filament's colour is its appearance</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

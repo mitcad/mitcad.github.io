@@ -1,0 +1,21 @@
+# `cam_fixtures`
+
+Gives the fixtures of a CAM setup (the bodies that hold the stock: a vise, clamps, a plate), each with its name and its mesh in the design's coordinates, as the simulation draws them.
+
+A query of [CAM: a turning tool's insert and holder](../topics/cam-a-turning-tools-insert-and-holder.md). Asked as `{"query": "cam_fixtures", …}`.
+
+## Fields
+
+| Field | Type | Unit | Default | Required | Description |
+|---|---|---|---|---|---|
+| `setup` |  |  |  |  |  |
+
+The fields as the reference lists them; a blank Required means it does not say.
+
+## Example
+
+The reference has no example of it.
+
+## Result
+
+A milling setup's fixtures as Simulate draws them (FX2; the setup's `fixtures`, a list of bodies as its `bodies`): `{setup, fixtures: [{body, name, mesh: {vertices, triangles}}]}`, `name` as the findings name it (its component's placement, "Vise:1", else the body's name), the mesh as flat lists in the design's coordinates (mm). The tools are checked against them by `cam_generate` (`findings` of `kind` "fixture") and `cam_playback` (`problems` of `kind` "fixture"), each with `message`, `operation`, `move` and `at`; no toolpath and no program depends on them

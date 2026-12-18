@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Curve on Face over several faces through copies, moves, saves and replacements – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="curve-on-face-over-several-faces-through-copies-moves-saves-and-replacements">Curve on Face over several faces through copies, moves, saves and replacements</h1>
+<p>Follows <em>Curve on Face across several faces</em>. A <code>curve_on_face</code>'s further <code>faces</code> go through the edits of the design as its <code>face</code> does, each the same way, so the curve keeps lying on all of them and a Sweep, Loft or Pipe along it still builds:</p>
+<ul>
+<li><strong>Paste New</strong> of the component holding the body and the curve: both <code>face</code> and every entry of <code>faces</code> name the copy's body and its faces; of a component whose curve reads another component's body through <code>links</code>: the faces stay that body's, seen from the copy's occurrence.</li>
+<li><strong>Move Features into a Component</strong> (<code>move_to_component</code>, a new component or an existing one placed the same way): the faces keep their names; a body moved along stays the curve's own, a linked one is seen from the new component. An existing destination placed differently is refused, as for a one-face curve, saying that the curve cannot yet keep its geometry between placements.</li>
+<li><strong>Save Component as Design</strong>: a body inside the saved component is kept; a body outside is frozen into the new design as a hidden copy (<code>{&quot;kind&quot;: &quot;body&quot;, &quot;frozen&quot;: true, …}</code>), and <code>face</code> and every entry of <code>faces</code> name that copy and its faces, without a link.</li>
+<li><strong>Reparent</strong> (<code>reparent_occurrence</code>) of the body's or of the curve's occurrence: the link takes the new paths; the faces are unchanged.</li>
+<li><strong>Replace Component</strong> of the linked body's component: <code>face</code> and every entry of <code>faces</code> name the replacement's matching faces, by the same link.</li>
+<li><strong>Reorient Design</strong>: the points turn with the faces' body; the faces are unchanged.</li></ul>
+<p>A curve on one face is carried exactly as before.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

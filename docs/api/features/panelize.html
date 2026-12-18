@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>panelize – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="panelize"><code>panelize</code></h1>
+<p>It has no kernel family of its own: each slab is the geometry kernel's extrusion of a body face and booleans.</p>
+<p>A feature definition of type <code>panelize</code> is the <code>def</code> of <a href="../commands/add_feature.html">add_feature</a> and <a href="../commands/edit_feature.html">edit_feature</a>, and what the <code>feature</code> query gives; its section: <a href="../topics/panelize.html">Panelize</a>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>body</code>, <code>faces</code></td><td></td><td></td><td></td><td></td><td>planar faces of the body (a face that is not planar fails: <code>a face to panelize is not planar: panels are made of planar faces</code>, the face in its places), each listed once, at least one.</td></tr>
+<tr><td><code>thickness</code></td><td>value</td><td>mm</td><td></td><td></td><td>(a slot, mm, &gt; 0; <code>the panel thickness must be greater than zero</code> otherwise): each face's slab is the face extruded this far into the body, intersected with it.</td></tr>
+<tr><td><code>remove_remainder</code></td><td>boolean</td><td></td><td><code>false</code></td><td>no</td><td>(default false): the body left after this step is removed (the block inside a cabinet, on the last step).</td></tr>
+<tr><td><code>sheet_parts</code></td><td>boolean</td><td></td><td><code>false</code></td><td>no</td><td>(default false) and <code>rules</code>: each panel a sheet part, see Panelize's Sheet Parts.</td></tr>
+<tr><td><code>result</code></td><td></td><td></td><td></td><td>no</td><td><code>bodies</code> (default) or <code>components</code>.</td></tr>
+</tbody></table></div>
+<p>Lengths are in mm and angles in radians; every length, angle, count and factor is a value (a number or an expression). A blank Required means the reference does not say; <code>type</code> is always required.</p>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{&quot;type&quot;: &quot;panelize&quot;, &quot;body&quot;: &quot;F1.b0&quot;, &quot;faces&quot;: [&quot;F1:side3&quot;, &quot;F1:side1&quot;], &quot;thickness&quot;: &quot;18 mm&quot;}
+{&quot;type&quot;: &quot;panelize&quot;, &quot;body&quot;: &quot;F1.b0&quot;, &quot;faces&quot;: [&quot;F1:top&quot;, &quot;F1:bottom&quot;], &quot;thickness&quot;: &quot;t&quot;,
+ &quot;result&quot;: &quot;components&quot;, &quot;remove_remainder&quot;: true}</code></pre>
+<h2 id="in-the-reference">In the reference</h2>
+<p>It has no kernel family of its own: each slab is the geometry kernel's extrusion of a body face and booleans.</p>
+<pre><code class="language-json">{&quot;type&quot;: &quot;panelize&quot;, &quot;body&quot;: &quot;F1.b0&quot;, &quot;faces&quot;: [&quot;F1:side3&quot;, &quot;F1:side1&quot;], &quot;thickness&quot;: &quot;18 mm&quot;}
+{&quot;type&quot;: &quot;panelize&quot;, &quot;body&quot;: &quot;F1.b0&quot;, &quot;faces&quot;: [&quot;F1:top&quot;, &quot;F1:bottom&quot;], &quot;thickness&quot;: &quot;t&quot;,
+ &quot;result&quot;: &quot;components&quot;, &quot;remove_remainder&quot;: true}</code></pre>
+<ul>
+<li><code>body</code>, <code>faces</code>: planar faces of the body (a face that is not planar fails: <code>a face to panelize is not planar: panels are made of planar faces</code>, the face in its places), each listed once, at least one.</li>
+<li><code>thickness</code> (a slot, mm, &gt; 0; <code>the panel thickness must be greater than zero</code> otherwise): each face's slab is the face extruded this far into the body, intersected with it. Each slab is a body of its own, <code>&lt;feature&gt;.b&lt;i&gt;</code> for the i-th face; several solids of one slab are one body.</li>
+<li>What is left of the body (the slabs cut off) stays the body, with its id, so the next Panelize works on it: panels made in an earlier step run through the corners, and the order of the steps decides the joints. Nothing left removes the body.</li>
+<li><code>remove_remainder</code> (default false): the body left after this step is removed (the block inside a cabinet, on the last step).</li>
+<li><code>sheet_parts</code> (default false) and <code>rules</code>: each panel a sheet part, see Panelize's Sheet Parts.</li>
+<li>The slabs of one step must not overlap: faces that meet at an edge go in separate steps.</li>
+<li><code>result</code>: <code>bodies</code> (default) or <code>components</code>. With <code>components</code> the document adds a <code>component_from_bodies</code> feature right after the Panelize for each panel, in the same undo step: each panel moves into a component of its own, placed where it is. An edit keeps those in step (new faces get one, faces gone and a change to <code>bodies</code> remove them; a component that has features, occurrences or drawings of its own refuses that: <code>Left has features, occurrences or drawings of its own; delete them first, or keep Result Components</code>). They use the panels, so the Panelize is deleted with its dependents.</li>
+<li>Names: after the recompute, a panel without a name is named by its face's outward normal in the component's axes, <code>Left</code> (−X), <code>Right</code> (+X), <code>Front</code> (−Y), <code>Back</code> (+Y), <code>Bottom</code> (−Z), <code>Top</code> (+Z), else <code>Panel &lt;n&gt;</code> (the face's place in <code>faces</code>), unique among the bodies of its component (<code>Left (2)</code>); the component made for it takes the same name.</li>
+<li>Materials: when the Panelize is added or edited, each panel without looks of its own takes the body's material and appearance (with <code>components</code> also the default material of the body's component, which its own component would not give it).</li></ul>
+<p>A cabinet of a box is three steps: the sides, the back, then the top and bottom with <code>remove_remainder</code>. A 600 × 400 × 300 box with 18 mm panels gives sides of 2 160 000 mm³, a back of 3 045 600 mm³ and a top and bottom of 3 878 064 mm³ each, and no remainder.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

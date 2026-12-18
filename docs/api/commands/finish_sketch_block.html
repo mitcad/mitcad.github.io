@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>finish_sketch_block – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="finish_sketch_block"><code>finish_sketch_block</code></h1>
+<p>Finish Block: the open block's geometry becomes the block and every instance follows (constraints on removed geometry are reported in warnings), or with cancel the block stays as it was. A sketch made for the edit goes.</p>
+<p>A command of <a href="../topics/sketch-blocks.html">Sketch blocks</a>. Run as <code>{&quot;cmd&quot;: &quot;finish_sketch_block&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>cancel</code></td><td>boolean</td><td></td><td><code>false</code></td><td>no</td><td>Leave the block as it was</td></tr>
+</tbody></table></div>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;finish_sketch_block&quot;
+}</code></pre>
+<h2 id="result">Result</h2>
+<p>Notes: Finish Block: the open block taken (every instance follows; <code>warnings</code> count lost constraints) or left as it was</p>
+<h2 id="in-the-reference">In the reference</h2>
+<ul>
+<li><strong>Edit Block</strong> opens the block: in place (<code>sketch</code> and <code>instance</code>), its geometry free, the block's constraints and dimensions in the sketch (a turned instance has the block's horizontals and verticals parallel and perpendicular to its direction line; its horizontal and vertical alignments and distances are left out, said in a warning), or, without them, in a sketch made for the edit (&quot;Block Slot&quot;, on XY, the base point at the origin). Everything drawn while it is open joins the block; <code>finish_sketch_block</code> takes the open geometry, with the constraints and dimensions between it, as the block (instances of other blocks among it nest), and every instance follows; <code>cancel</code> leaves the block as it was. A sketch made for the edit goes when it ends. One block is open at a time.</li></ul>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/sketch-blocks.html">Sketch blocks</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two-sided rectangular patterns – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="two-sided-rectangular-patterns">Two-sided rectangular patterns</h1>
+<p>A <code>rectangular_pattern</code> takes an optional <code>layout</code>: <code>&quot;grid&quot;</code> (the default, left out when saved, as every pattern made before reads) or <code>&quot;two_sided&quot;</code>.</p>
+<pre><code class="language-json">{&quot;type&quot;: &quot;rectangular_pattern&quot;, &quot;objects&quot;: {&quot;type&quot;: &quot;features&quot;, &quot;features&quot;: [&quot;F4&quot;]},
+ &quot;direction1&quot;: {&quot;axis&quot;: {&quot;type&quot;: &quot;origin&quot;, &quot;axis&quot;: &quot;y&quot;}, &quot;quantity&quot;: 3, &quot;distance&quot;: 25},
+ &quot;direction2&quot;: {&quot;axis&quot;: {&quot;type&quot;: &quot;origin&quot;, &quot;axis&quot;: &quot;y&quot;}, &quot;quantity&quot;: 3, &quot;distance&quot;: -30},
+ &quot;distance_type&quot;: &quot;spacing&quot;, &quot;compute&quot;: &quot;optimized&quot;, &quot;layout&quot;: &quot;two_sided&quot;}</code></pre>
+<ul>
+<li><code>grid</code>: the copies at every combination of the directions' steps (<em>Patterns</em>, <code>direction3</code>), as before. Two runs along one axis in opposite directions with different spacings then also give the copies at the sums of the steps (25 − 30 = −5 mm above), which overlap the original's neighbours.</li>
+<li><code>two_sided</code>: two runs that start at the original and share it: <code>direction1</code>'s elements, then <code>direction2</code>'s, each with its own <code>quantity</code> (the original included) and <code>distance</code> (a spacing or an extent from the original to the run's last copy, by <code>distance_type</code>), and no copy at a combination of the two. The example's elements are at 0, 25 and 50 mm along Y and at 30 and 60 mm against it. Elements are numbered 0 the original, 1 … q1 − 1 along <code>direction1</code>, then q1 … q1 + q2 − 2 along <code>direction2</code>; <code>suppressed_elements</code>, <code>skipped_copies</code>, the scales and the preview's <code>elements</code> and <code>element_points</code> count them so. With <code>cell_names</code>, <code>direction1</code>'s copies keep their <code>inst&lt;k&gt;</code> names (k is their step) and <code>direction2</code>'s are named by their cells, <code>copy0.&lt;j&gt;</code>, so that they keep their names when <code>direction1</code>'s quantity changes. Each direction's <code>quantity</code> and <code>distance</code> are its own parameters (<code>direction1.quantity</code>, <code>direction2.distance</code>, …), edited one without the other.</li>
+<li>A two-sided pattern needs <code>direction2</code> (<code>a two-sided pattern needs a second direction</code>), has no <code>direction3</code> (<code>a two-sided pattern has no third direction</code>), and neither direction is <code>symmetric</code> (<code>the directions of a two-sided pattern cannot be symmetric</code>); <code>add_feature</code> and <code>edit_feature</code> refuse those.</li></ul>
+<p>The Rectangular Pattern panel's Layout sets it (app/COMMANDS.md &quot;Rectangular Pattern's Layout&quot;).</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

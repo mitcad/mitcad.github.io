@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A double bend's Extend: faces of different spans – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="a-double-bends-extend-faces-of-different-spans">A double bend's Extend: faces of different spans</h1>
+<p><strong><code>sheet_bend</code>: <code>extend</code>.</strong> <code>aligned</code> or <code>perpendicular</code> (only with <code>port_mode</code> <code>double</code>; else refused: <code>… Extend is chosen only for a double bend</code>; <code>DoubleBendExtend</code>). A double bend's two boundaries may then cover different but overlapping intervals along the bend: at each end of the span (from the lower of their starts to the higher of their ends) the face whose boundary falls short is extended in its own plane to that end, so that both bends run over the whole span. Boundaries of the same span build as before, <code>extend</code> or not; without <code>extend</code>, different spans are refused (<code>The two edges of the double bend cover different lengths along the bend. Choose Extend Aligned or Perpendicular …</code>, in words now instead of the intervals in millimetres), and boundaries that do not overlap are refused with or without it (<code>… do not lie side by side along the bend …</code>).</p>
+<ul>
+<li><strong>The extension</strong> at an end: from the span's end on the boundary's line to the boundary's end, along the face's own side there (straight; a curved side, one a bend or another domain is joined to, or a face that goes on along the bend line past its boundary's end are refused in words), and back along a new side from the span's end. <code>perpendicular</code>: the new side at right angles to the face's boundary. <code>aligned</code>: parallel to the side of the face that reaches that end (its side at that end of its boundary, straight and running away from the bend; else refused, <code>Extend Aligned follows the side of the longer face … choose Perpendicular.</code>). The new side runs as deep as the face's own side reaches back from the boundary and is closed across to it there; where the two sides meet sooner, the extension ends at their crossing (a triangle).</li>
+<li><strong>The same sheet</strong>: each extension is united with the face's chart through the thickness (<code>trim</code> <code>union</code>; its curves the feature's generated curves 60 to 63 and 64 to 67 on the fixed face, 70 to 73 and 74 to 77 on the cut face), after a check that it does not run into other material of the face's body (the kernel's interference query, as Extend's strip). The pieces then on the bend line are joined into one edge, the generated curve 68 (fixed face) or 78 (cut face), whose lineage keeps the pieces it replaces as aliases; the bend's seam takes it as one port. Unfold, Refold and the Flat Pattern develop the added material with the rest.</li>
+<li><strong>When</strong>: the fixed face is extended before the bends are built on it; the face that is cut back (shapes <code>angle</code>, <code>degrees_45</code>, <code>degrees_90</code>, <code>full_radius</code>) is cut first, as before, and extended at its new boundary, where the second bend ends (with <code>fix_edges</code>, at its edge). Each face may fall short at one end and the other face at the other.</li>
+<li>Recomputed with the faces: a face made wider or narrower along the bend moves the span, and the extension follows.</li></ul>
+<p>The Bend panel's <strong>Extend</strong> row: app/COMMANDS.md.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

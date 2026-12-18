@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Export of the visible bodies – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="export-of-the-visible-bodies">Export of the visible bodies</h1>
+<p><code>export</code> with <code>&quot;visible&quot;: true</code> and no <code>bodies</code> writes only the bodies the design shows: a body with at least one placement whose body and every occurrence on its path are shown (the <code>instances</code> query's <code>visible</code>, which also leaves out a hidden Bodies folder's bodies); with <code>occurrence</code>, a shown placement within it. In the design's coordinates each body is written at its shown placements, as without <code>visible</code>; in the components' coordinates (<code>coordinates: component</code>) once, as before. The hidden bodies are left out, so a design that keeps hidden alternatives of a body in the same place (an older version, a body before a cut) gives a file with the shown body alone; without <code>visible</code> every body is written as before.</p>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;export&quot;, &quot;path&quot;: &quot;clip.stl&quot;, &quot;visible&quot;: true}</code></pre>
+<p>The answer is the <code>export</code> answer: <code>bodies</code> lists the bodies written. A 3MF file leaves out shown sheet and empty bodies in <code>skipped</code>, as it does for every body (a listed sheet body is refused instead). No body shown is refused (<code>there are no visible bodies to export</code>) and nothing is written. <code>visible</code> with <code>bodies</code> is refused (<code>give the bodies or visible, not both</code>), and with <code>plates</code> or <code>plate</code> too (the print plates write the bodies they hold: <code>leave out visible</code>).</p>
+<p>Visible means shown by the eyes and by Isolate: while something is isolated (<code>set_isolation</code>, kept in the design), a placement counts only when the isolation shows it too (the body isolated at that occurrence path, or the path inside an isolated occurrence), as the view draws it; a body isolated at one placement of its component is written at that placement only. An isolation that leaves nothing shown is refused as <code>there are no visible bodies to export</code>. Without <code>visible</code> the isolation changes nothing: every body is written. The <code>instances</code> query with <code>&quot;shown&quot;: true</code> lists the same placements, which File › Export counts as Visible bodies and its web page and glTF types write.</p>
+<p>In the application: File › Export's <strong>Visible bodies (n)</strong> for STL and 3MF files without plates (&quot;Export: Visible bodies for STL and 3MF&quot;).</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

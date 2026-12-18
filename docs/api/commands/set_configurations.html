@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>set_configurations – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="set_configurations"><code>set_configurations</code></h1>
+<p>Sets the design's configuration table.</p>
+<p>A command of <a href="../topics/configurations-options-rows-and-rules.html#commands-and-queries">Configurations: options, rows and rules › Commands and queries</a>. Run as <code>{&quot;cmd&quot;: &quot;set_configurations&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>configurations</code></td><td>object or null</td><td></td><td></td><td>no</td><td>The table; null or an empty table removes it (model_reference {&quot;section&quot;: &quot;Configurations: options, rows and rules&quot;})</td></tr>
+</tbody></table></div>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;set_configurations&quot;,
+  &quot;configurations&quot;: {
+    &quot;options&quot;: [
+      &quot;Size&quot;
+    ],
+    &quot;rows&quot;: [
+      {
+        &quot;name&quot;: &quot;M5&quot;,
+        &quot;values&quot;: {
+          &quot;Size&quot;: &quot;'M5'&quot;
+        }
+      },
+      {
+        &quot;name&quot;: &quot;M6&quot;,
+        &quot;values&quot;: {
+          &quot;Size&quot;: &quot;'M6'&quot;
+        }
+      }
+    ]
+  }
+}</code></pre>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;set_configurations&quot;,
+  &quot;configurations&quot;: null
+}</code></pre>
+<h2 id="result">Result</h2>
+<p>rows (count), options, added, warnings.</p>
+<p><code>rows</code> (count), <code>options</code> (names, after any migration), <code>added</code> (parameters the migration made), <code>warnings</code>; refused with the first problem; undo step <code>Edit Configurations</code></p>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li><code>rows</code> (count), <code>options</code> (names, after any migration), <code>added</code> (parameters the migration made), <code>warnings</code>; refused with the first problem; undo step <code>Edit Configurations</code></li></ul>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/configurations-options-rows-and-rules.html#the-table">Configurations: options, rows and rules › The table</a></li>
+<li><a href="../topics/configurations-options-rows-and-rules.html#rules">Configurations: options, rows and rules › Rules</a></li>
+<li><a href="../topics/configurations-options-rows-and-rules.html#the-cascade">Configurations: options, rows and rules › The cascade</a></li>
+<li><a href="../topics/configurations-options-rows-and-rules.html#commands-and-queries">Configurations: options, rows and rules › Commands and queries</a></li>
+<li><a href="../topics/filling-a-closed-table.html">Filling a closed table</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>move_drawing_sheet – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="move_drawing_sheet"><code>move_drawing_sheet</code></h1>
+<p>Moves a sheet with its views and annotations to another place in its drawing; the other sheets keep their order around it. One undo step; the same place changes nothing.</p>
+<p>A command of <a href="../topics/moving-a-drawing-sheet.html">Moving a drawing sheet</a>. Run as <code>{&quot;cmd&quot;: &quot;move_drawing_sheet&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>drawing</code></td><td>string</td><td></td><td></td><td>yes</td><td>The drawing: its id (D1) or name</td></tr>
+<tr><td><code>sheet</code></td><td>integer</td><td></td><td></td><td>yes</td><td>The sheet moved, from 0</td></tr>
+<tr><td><code>to</code></td><td>integer</td><td></td><td></td><td>yes</td><td>Its new place, from 0: the place it has after the move</td></tr>
+</tbody></table></div>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;move_drawing_sheet&quot;,
+  &quot;drawing&quot;: &quot;D1&quot;,
+  &quot;sheet&quot;: 2,
+  &quot;to&quot;: 0
+}</code></pre>
+<h2 id="result">Result</h2>
+<p>drawing, sheet (its new place).</p>
+<p><code>drawing</code>, <code>sheet</code> (its new place); undo step <code>Move Sheet3 of Drawing1</code></p>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li>The same place is no change and no undo step; a sheet the drawing does not have (either field) is refused.</li></ul>
+<h2 id="in-the-reference">In the reference</h2>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;move_drawing_sheet&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;sheet&quot;: 2, &quot;to&quot;: 0}</code></pre>
+<p>The whole sheet moves: its views, annotations and text notes, its size, template and title block; the other sheets keep their order around it (moved from 2 to 0, the sheets 0 and 1 become 1 and 2). View and annotation ids are the drawing's, so nothing that refers to them changes. The same place is no change and no undo step; a sheet the drawing does not have (either field) is refused. Undo puts the sheet back in one step, and the order is saved with the design.</p>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/moving-a-drawing-sheet.html">Moving a drawing sheet</a></li>
+<li><a href="../topics/renumbering-a-drawings-sheets.html">Renumbering a drawing's sheets</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

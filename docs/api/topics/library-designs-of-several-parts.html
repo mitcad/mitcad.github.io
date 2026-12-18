@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Library designs of several parts – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="library-designs-of-several-parts">Library designs of several parts</h1>
+<p>A library component's design can be made of several parts that share their options: a box and its lid, the two halves of an enclosure, the jaws of a clamp. The manifest's component entry names them in <code>parts</code> (<em>Parts</em>): each part an <code>id</code>, a <code>name</code> and the design's <code>bodies</code> that make it, by the names the design gives them, and optionally <code>mounts</code>, the mount frames that are its own.</p>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;insert_component&quot;, &quot;library&quot;: {&quot;id&quot;: &quot;test-cases&quot;, &quot;url&quot;: &quot;https://example.org/cases.git&quot;,
+ &quot;rev&quot;: &quot;v1.0.0&quot;, &quot;component&quot;: &quot;case&quot;}}
+{&quot;cmd&quot;: &quot;insert_component&quot;, &quot;library&quot;: {&quot;id&quot;: &quot;test-cases&quot;, &quot;url&quot;: &quot;https://example.org/cases.git&quot;,
+ &quot;rev&quot;: &quot;v1.0.0&quot;, &quot;component&quot;: &quot;case&quot;, &quot;part&quot;: &quot;lid&quot;}}</code></pre>
+<ul>
+<li><strong>One component per part.</strong> A linked <code>insert_component</code> of such a design makes a component of each part, or of the one <code>library.part</code> names (its id). Each component is made by a derived part of the one library source the design keeps, with the part's bodies only (<code>derived_part</code>'s <code>bodies</code>), the same row and the same options (the insert's <code>parameters</code>, none when left out). Each is named after the whole and the part (<code>Carry case Lid</code>); its designation likewise. A part the design does not have is refused with the parts it has; so is a <code>part</code> of a design without parts.</li>
+<li><strong>Mount frames.</strong> Each part has its own: the frames its <code>mounts</code> names, then the frames on its bodies (a joint origin on a face, an edge, a vertex or a body of the part), and a frame on no part's body (a fixed plane, a datum) goes with the first part. A placement by a frame (<code>mount</code>) attaches the part that has the frame; the other parts go where the design has them beside it.</li>
+<li><strong>The answer</strong> is the first part's (or the part placed by its frame), as for any insert, with <code>part</code> (its id) and <code>together</code>: each other part made, in the same form.</li>
+<li><strong>Options stay shared.</strong> Each component records its part and the insert it came with (the component's <code>library.part</code>: <code>id</code>, <code>name</code> and <code>together</code>, the first part's component). <code>set_component_parameters</code> (Edit Options...) on any of them changes the options and the row of every part inserted with it, as one undo step; <code>update_library_parts</code> takes every part inserted with a changed one to the same version and row, each taking its bodies as that version's <code>parts</code> name them (a version without the part is refused). Parts inserted apart keep their own options.</li>
+<li><strong>Lists.</strong> The parts list has a row of each part, and a 3MF file an object of each, since each part is a component of its own.</li>
+<li><strong>Joined parts.</strong> A joint of the design between two of its parts (a lid's hinge on the shell) joins the parts inserted together, a joint of the design they are inserted into, with its limits (<a href="../topics/joints-of-library-parts-with-options-and-between-parts.html">Joints of library parts with options and between parts</a>).</li>
+<li><strong>Not for parts.</strong> A copy (<code>&quot;link&quot;: false</code>) takes the whole design in one component, as before; a copy with <code>library.part</code> is refused. Convert to Features refuses a part of such a design: its design would make the other parts' bodies too. A body a part names that its design does not show in the options chosen is a warning on the part; when it shows none of the part's bodies, the part fails with that reason.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The ends of center marks and centerlines as a dimension's points – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="the-ends-of-center-marks-and-centerlines-as-a-dimensions-points">The ends of center marks and centerlines as a dimension's points</h1>
+<p>The outer end of each line of a centre mark and both ends of each centreline a view draws are now points a dimension picks; the dimension measures from that end and starts its extension line 1 mm (the drawing's extension gap) beyond it.</p>
+<p><strong>The picks.</strong> A <code>drawn</code> pick (commands-2.md &quot;A center pattern's bolt circle and center lines as picks&quot;) with a <code>point</code>:</p>
+<ul>
+<li><code>{&quot;drawn&quot;: {&quot;kind&quot;: &quot;center_mark&quot;, &quot;arm&quot;: &quot;up&quot;}, &quot;point&quot;: &quot;end&quot;}</code> beside the circle's body and edge (or round face): the outer end of that arm of the circle's centre mark, the view's automatic one or a <code>center_mark</code> annotation's, as the sheet draws it (the rim, 2.5 mm of paper and the arm's own reach and the drawing's <code>center_reach</code>). A centre mark's line takes no other <code>point</code> (its circle's centre is picked without <code>drawn</code>, as before).</li>
+<li><code>{&quot;drawn&quot;: {&quot;kind&quot;: &quot;centerline&quot;, &quot;centerline&quot;: 7}, &quot;point&quot;: &quot;start&quot;}</code> (or <code>end</code>) beside the first pick of the <code>centerline</code> annotation 7: its first or second end (by its picks, as its reach's <code>start</code> and <code>end</code> name them), its reach included. A curved slot's centre arc has no end to pick.</li>
+<li><code>{&quot;drawn&quot;: {&quot;kind&quot;: &quot;axis_centerline&quot;}, &quot;point&quot;: &quot;start&quot;}</code> (or <code>end</code>) beside a round face seen from the side (<code>face</code>, no <code>edge</code>): an end of the view's automatic centreline through its axis (its round faces of one axis joined), <code>start</code> the end beyond the face's axis start. With <code>&quot;mark&quot;: 4</code>: the centreline the <code>center_mark</code> annotation 4 draws on that round face, its reach included. This kind is always picked by an end (<code>the centerline of a round face seen from the side is picked by its start or its end</code>).</li></ul>
+<p>Each is found again on every draw, so a dimension on it follows the model, the line's reach edits (Link Ends too) and the drawing's <code>center_reach</code>. It is broken, with words for a person, when its centre mark or centreline annotation is deleted and no centre mark is drawn on the circle any more (<code>the center mark it is drawn by is gone</code>, <code>the centreline it is drawn by is gone</code>), when the view's automatic centre marks are turned off (<code>the view no longer draws its automatic centerlines</code>) or no automatic centreline runs along the face any more. Drawings saved before have no such picks and draw as before; a pick of a centre line whole (an angle's) is unchanged.</p>
+<p>Linear dimensions (horizontal, vertical, aligned; a baseline or a chain) and ordinate dimensions take these points; every other annotation refuses them (<code>the end of a center mark or a centerline is a point a linear or an ordinate dimension measures from</code>). Other points on a drawn pick are refused (<code>a center mark's line is picked whole or by its outer end</code>, <code>a centerline is picked whole or by its start or its end</code>).</p>
+<p><strong>Clicks.</strong> <code>drawing_pick</code> and a command's picks given as sheet points offer these ends as points within 2 mm of paper (the reach of an edge's end), where the view shows them, to a dimension's clicks only, as an edge extension's crossing: with no <code>type</code> (the Dimension tool's Auto) and with the <code>type</code> <code>linear</code> (the baseline and chain series too) or <code>ordinate</code>. The answer's <code>seen</code> is <code>point</code>, its <code>pick</code> the pick above, and <code>center_end</code> is <code>center_mark</code> (a centre mark's arm) or <code>centerline</code> (a centreline annotation, the automatic centreline of a round face, or the centreline a centre mark draws on one); a held press's list (<code>choices</code>) has it too. A click on a centre mark's line away from its tips still picks the circle's centre. Where several round faces of one axis share an automatic centreline end, the end is offered once, by the face whose own axis ends nearest it. A centreline's end measured along the centreline includes its overhang past the part.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

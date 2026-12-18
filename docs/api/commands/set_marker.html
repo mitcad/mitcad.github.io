@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>set_marker – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="set_marker"><code>set_marker</code></h1>
+<p>Moves the timeline marker: the features from position on are rolled back.</p>
+<p>A command of <a href="../topics/commands.html#timeline-and-parameters">Commands › Timeline and parameters</a>. Run as <code>{&quot;cmd&quot;: &quot;set_marker&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>position</code></td><td>integer</td><td></td><td></td><td>yes</td><td>The number of features before the marker</td></tr>
+<tr><td><code>hold_results</code></td><td>boolean</td><td></td><td><code>false</code></td><td>no</td><td>For a sketch edit: the results of the features rolled back stay in memory until the marker is back where it was, so moving it back evaluates none of them again</td></tr>
+<tr><td><code>temporary</code></td><td>boolean</td><td></td><td><code>false</code></td><td>no</td><td>For a command's preview only: no undo step, no new revision; the marker must be put back before anything is committed or saved</td></tr>
+</tbody></table></div>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;set_marker&quot;,
+  &quot;position&quot;: 2
+}</code></pre>
+<h2 id="in-the-reference">In the reference</h2>
+<ul>
+<li><code>set_marker</code> with <code>&quot;temporary&quot;: true</code> evaluates a command editor's rollback without adding an undo step, dropping redo or changing the revision. The editor must restore the original marker with the same flag before committing an edit or saving. Cancellation leaves the marker, history, revision and displayed results unchanged. Ordinary marker moves keep their existing undo behavior.</li></ul>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/commands.html">Commands</a></li>
+<li><a href="../topics/commands.html#timeline-and-parameters">Commands › Timeline and parameters</a></li>
+<li><a href="../topics/a-sketch-edits-rolled-back-results-held.html">A sketch edit's rolled-back results held</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

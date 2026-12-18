@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Point coordinates as expressions – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="point-coordinates-as-expressions">Point coordinates as expressions</h1>
+<p>A coordinate of a new point of a drawing command is a number or a text: <code>sketch.add_point</code>'s <code>at</code>, and the point inputs of <code>sketch.add_line</code>, <code>sketch.rectangle</code>, <code>sketch.circle</code>, <code>sketch.arc</code>, <code>sketch.polygon</code>, <code>sketch.slot</code>, <code>sketch.ellipse</code> and <code>sketch.spline</code>.</p>
+<ul>
+<li><strong>A number</strong> is millimetres in sketch coordinates, a position as before: nothing holds the point there.</li>
+<li><strong>A text</strong> is an expression of the document's parameters (<code>&quot;w&quot;</code>, <code>&quot;w/2&quot;</code>, <code>&quot;h + 3&quot;</code>, <code>&quot;2 * pitch&quot;</code>, also <code>&quot;20&quot;</code> or <code>&quot;0.5 in&quot;</code>), read as a dimension's value is: bare numbers in the document's length unit (Values). It is evaluated when the command runs and the point is drawn there. Then a driving signed <code>horizontal_distance</code> (x) or <code>vertical_distance</code> (y) from the sketch's origin point to the new point holds it there, with the text as its value (<a href="../topics/signed-point-dimensions.html">Signed point dimensions</a>): a parameter's name makes the dimension use that parameter, another expression becomes a parameter of the dimension's own (<code>Sketch1 p5 x</code>). Changing a parameter it uses moves the point at the next recompute, to either side of the origin.</li>
+<li><strong>Frame:</strong> x and y along the sketch's axes from its origin. The origin point, a fixed point at [0, 0], is made in the same edit when the sketch has none (<a href="../topics/the-sketchs-axes-and-origin-as-entities.html">The sketch's axes and origin as entities</a>).</li>
+<li><strong>Mixed and shared points:</strong> <code>[&quot;w&quot;, 5]</code> holds x and leaves y free; nothing else is fixed or dimensioned, so the sketch's other degrees of freedom are the caller's to constrain. A point given by its id (<code>&quot;p3&quot;</code>, or a reference) is that existing point, with whatever holds it: only new points take expressions. To make an existing point follow a parameter, add the signed dimension (<code>sketch.add_dimension</code>).</li>
+<li><strong>Result:</strong> as other edits (the new dimensions in <code>dimensions</code>, new parameters in <code>parameters</code>, the origin point among <code>entities</code> when it was made), and <code>coordinates</code>, each coordinate's dimension and the parameter it uses: <code>[{&quot;point&quot;: &quot;p5&quot;, &quot;axis&quot;: &quot;x&quot;, &quot;dimension&quot;: &quot;k7&quot;, &quot;expression&quot;: &quot;w&quot;, &quot;parameter&quot;: &quot;w&quot;}]</code>.</li>
+<li><strong>Refused</strong>, with the sketch and the parameters as they were: an expression that does not evaluate (<code>end.x: parameter nope does not exist</code>), one at an input where the command makes no point of its own (an arc's <code>through</code>, a circumscribed polygon's <code>vertex</code>: <code>through: the command makes no point of its own there, …</code>), a text in a field that is only a position or a direction (an arc's centre mode <code>end</code>; a move's and a scale's fields say so in words, see <a href="../topics/point-coordinates-as-expressions-in-3d-sketches.html">Point coordinates as expressions in 3D sketches</a>), and coordinates that over-constrain or contradict the sketch (on a fixed point: <code>the coordinates written as expressions would over-constrain the sketch: …</code>). A later constraint that the coordinates' dimensions already imply, or that contradicts them, is refused as any such constraint is.</li>
+<li>Number coordinates and point ids are as before and add no dimension.</li></ul>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;sketch.add_line&quot;, &quot;sketch&quot;: &quot;F1&quot;, &quot;start&quot;: [0, 0], &quot;end&quot;: [&quot;w&quot;, 5]}</code></pre>
+<p>in an empty sketch gives <code>&quot;made&quot;: [&quot;c1&quot;]</code>, <code>&quot;inputs&quot;: {&quot;start&quot;: &quot;p2&quot;, &quot;end&quot;: &quot;p3&quot;}</code> and <code>&quot;coordinates&quot;: [{&quot;point&quot;: &quot;p3&quot;, &quot;axis&quot;: &quot;x&quot;, &quot;dimension&quot;: &quot;k1&quot;, &quot;expression&quot;: &quot;w&quot;, &quot;parameter&quot;: &quot;w&quot;}]</code> (the origin point made for the dimension is <code>p4</code>); after <code>set_parameter w</code> 80 the end is at (80, 5).</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

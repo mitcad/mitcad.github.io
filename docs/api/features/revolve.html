@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>revolve – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="revolve"><code>revolve</code></h1>
+<p>The profile may touch the axis.</p>
+<p>A feature definition of type <code>revolve</code> is the <code>def</code> of <a href="../commands/add_feature.html">add_feature</a> and <a href="../commands/edit_feature.html">edit_feature</a>, and what the <code>feature</code> query gives; its section: <a href="../topics/feature-definitions.html#revolve">Feature definitions › revolve</a>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>surface</code>, <code>curves</code></td><td></td><td></td><td></td><td></td><td>a surface revolution, walls without caps (Surface modelling).</td></tr>
+<tr><td><code>axis</code></td><td></td><td></td><td></td><td></td><td>a line reference: a sketch line <code>{&quot;sketch&quot;: uid, &quot;curve&quot;: &quot;c4&quot;}</code> (from its start to its end; any line, also a construction or centre line), an origin axis, a construction axis <code>&quot;F7&quot;</code>, a straight edge…</td></tr>
+<tr><td><code>extent</code></td><td></td><td></td><td></td><td></td><td>(positive by the right hand rule about the axis direction): <code>{&quot;type&quot;: &quot;angle&quot;, &quot;angle&quot;: a}</code> (one side; negative turns the other way), <code>{&quot;type&quot;: &quot;full&quot;}</code>, <code>{&quot;type&quot;: &quot;symmetric&quot;, &quot;angle&quot;: a}</code> (a to…</td></tr>
+<tr><td><code>object_links</code></td><td></td><td></td><td></td><td></td><td>the body of another component that the <code>to_object</code> object is or is a face of, with where it is seen, <code>{&quot;F2.b0&quot;: {&quot;source&quot;: &quot;O1&quot;, &quot;target&quot;: &quot;O2&quot;}}</code>, as an extrusion's <code>object_links</code>: the body is read…</td></tr>
+<tr><td><code>operation</code>, <code>participants</code></td><td></td><td></td><td></td><td></td><td>as for extrude.</td></tr>
+</tbody></table></div>
+<p>Lengths are in mm and angles in radians; every length, angle, count and factor is a value (a number or an expression). A blank Required means the reference does not say; <code>type</code> is always required.</p>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;add_feature&quot;,
+  &quot;def&quot;: {
+    &quot;axis&quot;: &quot;y&quot;,
+    &quot;extent&quot;: {
+      &quot;angle&quot;: 1.5708,
+      &quot;type&quot;: &quot;angle&quot;
+    },
+    &quot;operation&quot;: &quot;new_body&quot;,
+    &quot;profiles&quot;: [
+      {
+        &quot;region&quot;: &quot;r{c1[c4,c2],c2[c1,c3],c3[c2,c4],c4[c3,c1]}&quot;,
+        &quot;sketch&quot;: &quot;F1&quot;
+      }
+    ],
+    &quot;type&quot;: &quot;revolve&quot;
+  }
+}</code></pre>
+<h2 id="in-the-reference">In the reference</h2>
+<pre><code class="language-json">{&quot;type&quot;: &quot;revolve&quot;,
+ &quot;profiles&quot;: [{&quot;sketch&quot;: &quot;F1&quot;, &quot;region&quot;: &quot;r{c1[c4,c2],c2[c1,c3],c3[c2,c4],c4[c3,c1]}&quot;}],
+ &quot;axis&quot;: &quot;y&quot;,
+ &quot;extent&quot;: {&quot;type&quot;: &quot;angle&quot;, &quot;angle&quot;: 1.5708},
+ &quot;operation&quot;: &quot;new_body&quot;}</code></pre>
+<ul>
+<li><code>surface</code>, <code>curves</code>: a surface revolution, walls without caps (Surface modelling).</li>
+<li><code>axis</code>: a line reference: a sketch line <code>{&quot;sketch&quot;: uid, &quot;curve&quot;: &quot;c4&quot;}</code> (from its start to its end; any line, also a construction or centre line), an origin axis, a construction axis <code>&quot;F7&quot;</code>, a straight edge <code>{&quot;body&quot;: b, &quot;edge&quot;: e}</code> or a fixed axis. <code>project_axis: true</code> projects it into the sketch plane (<code>isProjectAxis</code> in .f3d designs).</li>
+<li><code>extent</code> (positive by the right hand rule about the axis direction): <code>{&quot;type&quot;: &quot;angle&quot;, &quot;angle&quot;: a}</code> (one side; negative turns the other way), <code>{&quot;type&quot;: &quot;full&quot;}</code>, <code>{&quot;type&quot;: &quot;symmetric&quot;, &quot;angle&quot;: a}</code> (a to each side, as .f3d designs measure it), <code>{&quot;type&quot;: &quot;two_sides&quot;, &quot;angle1&quot;: a1, &quot;angle2&quot;: a2}</code> (a1 not negative; a negative a2, ends side two past the profile: the turn runs from -a2 to a1, so a1 + a2 must be more than zero; not for a body face) or <code>{&quot;type&quot;: &quot;to_object&quot;, &quot;object&quot;: &lt;object&gt;}</code> (the positive way to the first face of the object reached; with a body's <code>&quot;through&quot;: true</code>, through the body to its last face, where the turn leaves it for the last time: the pieces of the turn are taken in the order of their angles about the axis up to the last one inside the body).</li>
+<li><code>object_links</code>: the body of another component that the <code>to_object</code> object is or is a face of, with where it is seen, <code>{&quot;F2.b0&quot;: {&quot;source&quot;: &quot;O1&quot;, &quot;target&quot;: &quot;O2&quot;}}</code>, as an extrusion's <code>object_links</code>: the body is read in its component and moved into the revolution's coordinates by the occurrences' placements at its point of the timeline. Without a link another component's body fails the revolution; a link for a body that is not the object's is refused.</li>
+<li><code>operation</code>, <code>participants</code>: as for extrude.</li>
+<li>The face is found by its topological name on every recompute; the feature depends on its body and on the features the name refers to. Extents <code>angle</code>, <code>full</code>, <code>symmetric</code> and <code>two_sides</code> (as for profiles: a negative single angle turns the other way, a side of nothing leaves one side); no <code>profiles</code>, <code>surface</code>, <code>curves</code>, <code>project_axis</code> or <code>to_object</code> (refused: <code>a revolution of a body face …</code>). A face that is gone, not planar, a mesh body's, names several faces, crosses the axis or has the axis through it fails the feature; no other profile is taken instead. Faces: <code>side(&lt;edge&gt;)</code> from each edge of the face off the axis (by the edge's name in the body, an edge without one by its index among the face's edges), <code>start(&lt;face&gt;)</code> and <code>end(&lt;face&gt;)</code> keyed by the stored face reference, as for profiles below; a full turn has no caps.</li></ul>
+<p>The profile may touch the axis. Regions that touch are united into one face before the turn (turned apart and fused, two parts of one surface that their shared edge cut in two were merged back into a face built wrong). A profile that straddles the axis line (an imported one: an edge on the axis with a part beyond it) is parted at the line and each part turns on its own side. An axis that passes through a profile is refused. Faces are named as an extrusion's (a face across two regions carries both their segments' names); a full turn has no caps. An edit that gives a revolution a second angle (Two Sides, Symmetric) or takes it away swaps <code>start(</code> and <code>end(</code> of its cap names in what refers to them, as an extrusion's edit between one side and two does.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

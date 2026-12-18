@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Folders of a component's occurrences – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="folders-of-a-components-occurrences">Folders of a component's occurrences</h1>
+<p>An occurrence can be listed in a folder of its parent component's occurrences in the browser, as a body can in a folder of its component's Bodies folder (<a href="../topics/folders-of-the-bodies-folder.html">Folders of the Bodies folder</a>): organization only, like a name. It changes no geometry, timeline, bill of materials, joint, drawing or export; it is kept with the occurrence in the design file (<code>&quot;folder&quot;: &quot;Frame&quot;</code> on its entry of <code>occurrences</code>, left out when in none; a file saved before has none) and restored by undo.</p>
+<div class="table"><table>
+<thead><tr><th>Command</th><th>Fields</th><th>Effect</th></tr></thead>
+<tbody>
+<tr><td><code>set_occurrence_folder</code></td><td><code>occurrence</code> (uid, name or path), <code>folder</code> (a name; null or left out: in no folder)</td><td>undo step <code>Move Rail:1 to Frame</code> / <code>Take Rail:1 out of its Folder</code> unless nothing changes; nothing recomputed; result <code>folder</code></td></tr>
+<tr><td><code>rename_occurrence_folder</code></td><td><code>component</code> (uid or name), <code>folder</code>, <code>name</code></td><td>every occurrence of the component in the folder takes the name; undo step <code>Rename Frame to Profiles</code>, none for the same name; nothing recomputed</td></tr>
+<tr><td><code>rename_body_folder</code></td><td><code>component</code> (uid or name), <code>folder</code>, <code>name</code></td><td>the same for a folder of the component's Bodies folder: every body of the component at the marker in it takes the name</td></tr>
+</tbody></table></div>
+<ul>
+<li>A folder is a name: the occurrences of one parent with the same <code>folder</code> share it, and a folder no occurrence names any more is gone. Folders do not nest. Names are trimmed.</li>
+<li><strong>Refused:</strong> an empty name; an occurrence whose parent is linked from another file (its occurrences come from that file); a rename of a folder the component does not have, or to a name another of its folders of the same kind has.</li>
+<li><strong>Reparenting</strong> an occurrence (<code>reparent_occurrence</code>, Move to Component) leaves its folder: it comes into its new parent in none.</li>
+<li>The <code>components</code> query lists <code>&quot;folder&quot;</code> on an occurrence in one (left out otherwise).</li>
+<li>Several occurrences or bodies go into a folder by an array of these commands, one undo step (the application names it <code>Move 3 Components to Frame</code>; Ungroup on a folder's row is such an array with no <code>folder</code>, <code>Ungroup Frame</code>).</li>
+<li>The application's browser lists a component's folders among its occurrences, before the occurrences in no folder, in the order of their first occurrences, each with its occurrences under it in the model's order; a folder's eye shows whether an occurrence in it is shown and shows or hides them all (their light bulbs, one undo step: <code>Hide Frame</code>; occurrences that follow Show When stay as they are).</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

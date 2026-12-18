@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cam_tool_put – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="cam_tool_put"><code>cam_tool_put</code></h1>
+<p>Puts a tool into a machine's tool library, replacing the tool of its number.</p>
+<p>A command of <a href="../topics/cam-setups-operations-and-machines.html">CAM: setups, operations and machines</a>. Run as <code>{&quot;cmd&quot;: &quot;cam_tool_put&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>machine</code></td><td>string</td><td></td><td></td><td>yes</td><td>The machine's id</td></tr>
+<tr><td><code>tool</code></td><td>object</td><td>mm</td><td></td><td>yes</td><td>The tool; lengths and angles as values with units (model_reference {&quot;section&quot;: &quot;CAM: setups, operations and machines&quot;}). Milling tools on a mill, lathe tools on a lathe: the number is then the turret station (1 to 99), diameter the holder's size (a boring bar's diameter), flute_length the deepest the insert cuts (4 mm, a grooving insert's 5, a parting blade's 25 when left out), length the overhang (model_reference {&quot;section&quot;: &quot;CAM: turning on a lathe&quot;})</td></tr>
+</tbody></table></div>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;cam_tool_put&quot;,
+  &quot;machine&quot;: &quot;router&quot;,
+  &quot;tool&quot;: {
+    &quot;cutting&quot;: {
+      &quot;feed&quot;: 1200,
+      &quot;plunge_feed&quot;: 300,
+      &quot;spindle_rpm&quot;: 18000
+    },
+    &quot;diameter&quot;: 6,
+    &quot;flutes&quot;: 2,
+    &quot;name&quot;: &quot;6 mm flat&quot;,
+    &quot;number&quot;: 1,
+    &quot;shape&quot;: {
+      &quot;kind&quot;: &quot;flat&quot;
+    }
+  }
+}</code></pre>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;cam_tool_put&quot;,
+  &quot;machine&quot;: &quot;lathe&quot;,
+  &quot;tool&quot;: {
+    &quot;diameter&quot;: &quot;20 mm&quot;,
+    &quot;number&quot;: 2,
+    &quot;shape&quot;: {
+      &quot;kind&quot;: &quot;parting&quot;,
+      &quot;width&quot;: &quot;3 mm&quot;
+    }
+  }
+}</code></pre>
+<h2 id="result">Result</h2>
+<p>tool (as kept, in mm and degrees).</p>
+<p><code>{&quot;tool&quot;}</code> as kept, in mm and degrees; replaces the tool of its number; undo <code>Set CAM Tool</code></p>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/router-edge-and-router-bits.html">Router Edge and router bits</a></li>
+<li><a href="../topics/router-edge-milling.html">Router Edge milling</a></li>
+<li><a href="../topics/cam-turning-on-a-lathe.html">CAM: turning on a lathe</a></li>
+<li><a href="../topics/cam-live-tools-on-a-lathes-c-axis.html">CAM: live tools on a lathe's C axis</a></li>
+<li><a href="../topics/cam-the-y-axis-the-b-head-and-the-sub-spindle.html">CAM: the Y axis, the B head and the sub-spindle</a></li>
+<li><a href="../topics/cam-a-turning-tools-insert-and-holder.html">CAM: a turning tool's insert and holder</a></li>
+<li><a href="../topics/cam-posts-of-your-own-and-the-changed-lines-of-a-repeat-post.html">CAM: posts of your own and the changed lines of a repeat post</a></li>
+<li><a href="../topics/cam-a-lathe-tools-own-offset-number.html">CAM: a lathe tool's own offset number</a></li>
+<li><a href="../topics/cam-machine-libraries-edited-in-place-and-tool-tables.html">CAM: machine libraries edited in place and tool tables</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

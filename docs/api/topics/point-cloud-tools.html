@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Point cloud tools – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="point-cloud-tools">Point cloud tools</h1>
+<p>The point cloud tools place a scan on the design, clean it and build a mesh of it. Each leaves the cloud it works on as it is, except Align, which moves it. The places they take (point pairs, a region, a crop box or lasso) are in the design's coordinates at the marker, as the <code>point_clouds</code> query's <code>bounds</code> are. Run inside a model job they report their progress and stop when the job is cancelled. Refusals are in words.</p>
+<h2 id="align">Align</h2>
+<p>The motion starts from:</p>
+<ul>
+<li><code>&quot;start&quot;: &quot;placed&quot;</code> (the default): where the cloud is;</li>
+<li><code>&quot;start&quot;: &quot;shape&quot;</code>: the cloud's middle and main axes (the eigenvectors of its covariance) turned onto the target's (a body's or mesh's surface sampled by area), each of the 24 turns that map axes onto axes tried with 20 rounds of the best fit on at most 1000 points, the closest kept (the root mean square divided by the share of points matched);</li>
+<li><code>pairs</code> (<code>&quot;start&quot;</code> left out or <code>&quot;pairs&quot;</code>): at least three picked point pairs, <code>{&quot;cloud&quot;: [x, y, z], &quot;target&quot;: [x, y, z]}</code>, the cloud's points not on one line; their rigid fit (Horn's closed form: the unit quaternion of the largest eigenvalue of the pairs' 4 × 4 matrix) is the start.</li></ul>
+<p>The best fit (<code>best_fit</code>, true; iterative closest points) then matches each point with the target's nearest one, leaves out those farther than <code>max_distance</code> (mm; when left out, the round's mean distance and three standard deviations, at least 1 µm: not a share of the median, which drops to nothing when part of the cloud fits first and would leave the rest out for good) and moves the points by the rigid fit of the rest, until the root mean square changes by less than 1e-7 of itself or 1 µm (<code>converged</code>, &quot;settled&quot;) or <code>max_iterations</code> rounds (200, at most 1000). With <code>best_fit</code> false only the start is applied (pairs or the shape; the cloud placed where it is with no best fit is refused, &quot;nothing to align&quot;). At most <code>max_samples</code> of the cloud's points take part (20 000, from 3 to 1 000 000; every n-th of a larger cloud), and only those in <code>region</code> (<code>{&quot;min&quot;, &quot;max&quot;}</code>) when given.</p>
+<div class="table"><table>
+<thead><tr><th>Command</th><th>Fields</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>align_point_cloud</code></td><td><code>name</code>, <code>body</code> with <code>faces</code>, or <code>target_cloud</code>; <code>start</code>, <code>pairs</code>, <code>best_fit</code>, <code>region</code>, <code>max_distance</code>, <code>max_iterations</code>, <code>max_samples</code></td><td><code>motion</code> ({<code>linear</code> row by row, <code>translation</code>}: the cloud's motion in the design), <code>rms_mm</code>, <code>mean_mm</code>, <code>max_mm</code> (the distances of the points matched, after it), <code>matched</code> and <code>sampled</code> (points), <code>iterations</code>, <code>converged</code>, <code>best_fit</code>, <code>pairs_rms_mm</code> (with pairs: their root mean square distance after the motion). The motion goes into the cloud's placement (taken into its component's coordinates), as <code>move_point_cloud</code>'s does: undo step <code>Align PointCloud1</code>, none when it moves nothing</td></tr>
+</tbody></table></div>
+<div class="table"><table>
+<thead><tr><th>Query</th><th>Fields</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>point_cloud_alignment</code></td><td>as <code>align_point_cloud</code></td><td>the same; the cloud stays where it is</td></tr>
+</tbody></table></div>
+<p>Refusals: no target or both (&quot;give what the cloud is aligned to: a <code>body</code> or a <code>target_cloud</code>, one of them&quot;), faces with a cloud target or of a mesh body, a cloud aligned to itself, fewer than 3 points (in the region), fewer than three pairs or pairs on one line, and no overlap: fewer than 3 points within the round's distance of the target (&quot;the cloud and the target do not overlap: 0 of 454 points have a point of the target within 1.000 mm; move the cloud near the target first or pick point pairs&quot;).</p>
+<h2 id="filter">Filter</h2>
+<p>A new cloud of the points a filter keeps, in the same component and placement, its points and colours those of the cloud it came from (moved by the smoothing), named <code>new_name</code> (<code>&lt;name&gt; Filtered</code> or the next free <code>&lt;name&gt; Filtered (2)</code> when left out; a name taken is refused). The cloud it came from is kept, hidden in the same undo step unless <code>keep_shown</code>. The parts, each optional (at least one), run in this order:</p>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td><code>crop_box</code></td><td><code>{&quot;min&quot;, &quot;max&quot;, &quot;inside&quot;}</code>: the points in the box kept (<code>inside</code> true, the default) or taken out</td></tr>
+<tr><td><code>lasso</code></td><td><code>{&quot;normal&quot;, &quot;points&quot;, &quot;inside&quot;}</code>: a polygon (at least three points) on a plane whose normal points to the viewer; a point is inside when it lies inside the polygon seen along the normal (even-odd rule)</td></tr>
+<tr><td><code>statistical</code></td><td><code>{&quot;neighbors&quot; (16, 1 to 200), &quot;ratio&quot; (2)}</code>: a point whose mean distance to its nearest neighbors is more than <code>ratio</code> standard deviations above the mean of those distances over the cloud goes</td></tr>
+<tr><td><code>radius</code></td><td><code>{&quot;radius&quot; (mm), &quot;neighbors&quot; (4)}</code>: a point with fewer than <code>neighbors</code> other points within <code>radius</code> goes</td></tr>
+<tr><td><code>smooth</code></td><td><code>{&quot;neighbors&quot; (16, 3 to 200), &quot;passes&quot; (1, 1 to 20)}</code>: each point moved onto the plane fitted to its nearest points (their covariance's smallest eigenvector), <code>passes</code> times</td></tr>
+</tbody></table></div>
+<div class="table"><table>
+<thead><tr><th>Command</th><th>Fields</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>filter_point_cloud</code></td><td><code>name</code>, <code>new_name</code>, <code>keep_shown</code>, and the parts above</td><td><code>name</code> (the new cloud's), <code>count</code>, <code>from</code> (the cloud's points), <code>cropped</code>, <code>statistical</code>, <code>radius</code> (points each took out), <code>smoothed</code> (points moved), <code>largest_move_mm</code>. Undo step <code>Filter PointCloud1</code></td></tr>
+</tbody></table></div>
+<p>A filter that leaves no point, or too few for its neighbors, is refused.</p>
+<h2 id="reconstruct">Reconstruct</h2>
+<p>A closed mesh of a cloud as a new mesh body (a base feature, its body <code>&lt;name&gt; Mesh</code>, <code>source</code> the cloud's name) in the cloud's component, of the points in that component's coordinates (a cloud of more than 500 000 points thinned evenly). The mesh tools then work on it. The steps:</p>
+<ol>
+<li>each point's normal: the direction of least spread of its <code>neighbors</code> nearest points;</li>
+<li>the normals oriented alike: from the highest point, whose normal points up, along a minimum spanning tree of the neighbors, the most parallel first;</li>
+<li>a signed distance on a grid of cubes, <code>detail</code> cubes along the cloud's longest side and three more round its box: at each grid point the distances from the tangent planes of the 8 nearest points (negative behind them), weighted by exp(-(d² - d₀²) / r²) for a point's distance d beyond the nearest one's d₀, r two of the points' usual spacings (a face's plane itself; a sharp edge rounded a little, where the nearest point alone leaves ripples and bubbles); a grid whose boundary is mostly negative is turned over, and the boundary is outside;</li>
+<li>its zero level meshed by marching tetrahedra (each cube cut into six along its main diagonal, alike in every cube): closed and manifold, the triangles facing outwards;</li>
+<li>shells with more than a fifth of their corners farther from every point than two cubes (or three times the points' usual spacing) left out: surfaces guessed where there are no points; and shells under four cubes across (the diagonal of their box) left out as bubbles.</li></ol>
+<div class="table"><table>
+<thead><tr><th>Command</th><th>Fields</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>reconstruct_point_cloud</code></td><td><code>name</code>, <code>detail</code> (64, 8 to 256), <code>neighbors</code> (12, 3 to 100)</td><td><code>feature</code>, <code>body</code>, <code>body_name</code>, <code>points</code> (used), <code>vertices</code>, <code>triangles</code>, <code>cell_mm</code>, <code>shells</code>, <code>dropped_shells</code> (away from the points), <code>small_shells</code> (bubbles under four cubes across), <code>closed</code> (every edge shared by two triangles, once each way), <code>volume_mm3</code>, <code>mean_deviation_mm</code> and <code>max_deviation_mm</code> (the cloud's points' distances from the mesh, of at most 20 000). Undo step <code>Reconstruct PointCloud1</code></td></tr>
+</tbody></table></div>
+<p>Refusals: fewer than 20 points (or not more than <code>neighbors</code>), points at one place, and points that enclose no volume (&quot;the points enclose no volume at this detail (a flat scan, or one open on too many sides): the surface would be guessed where there are no points&quot;).</p>
+<p>In the application: Align Point Cloud, Filter Point Cloud and Reconstruct Mesh (app/COMMANDS.md &quot;Point Cloud Tools&quot;).</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

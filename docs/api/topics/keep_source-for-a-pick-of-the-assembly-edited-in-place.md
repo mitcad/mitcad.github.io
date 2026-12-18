@@ -1,0 +1,3 @@
+# `keep_source` for a pick of the assembly edited in place
+
+- **`sketch.project` with `keep_source`** while a design is edited in place (`begin_edit_in_place`): a pick of the assembly around the design (its `occurrence` in the occurrence that shows the assembly) without `assembly_link` is fixed where it is, as before, and now remembers no source: no record goes to the sketch's `unlinked_projections`, as the design, which opens on its own, has no such source to follow later. A pick of the design's own geometry keeps its source as before. The application's per-pick Project sends `keep_source` with Preferences › Sketch's *Link projected geometry by default* off.

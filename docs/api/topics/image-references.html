@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Image references – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="image-references">Image references</h1>
+<p>Images placed in the design to model from, such as a photo of a part or a scanned drawing: the browser's Images folder. An image reference keeps the image file's bytes (PNG, JPEG, BMP, WebP or HEIF, at most 32 MB and 32768 pixels on a side) embedded in the design, no path; it changes no geometry, and every command below is an undo step that recomputes nothing.</p>
+<p><strong>HEIF</strong> (<code>.heic</code>, <code>.heif</code>): the file's primary image, a still image coded with HEVC (an <code>hvc1</code> item, or a <code>grid</code> or <code>iden</code> of <code>hvc1</code> tiles), 8 to 10 bits per channel, with or without an alpha plane. Its <code>pixels</code> are the image as it is shown: the <code>ispe</code> size, then the transformations in the file's order (<code>irot</code> turns a quarter or three swap the width and height, <code>clap</code> crops, rounded; <code>imir</code> mirrors), which the application's decoder applies too. A HEIF file states no pixel size (96 to the inch). Refused with the reason: AVIF (AV1), other codecs (<code>coded as 'jpeg'</code>), an image sequence without a still image, a protected item, more than 10 bits per channel, a file cut short. The model keeps the file's bytes as they are; decoding the pixels is the application's, with the operating system's decoder (app/COMMANDS.md, &quot;Image references&quot;), and its Insert › Image Reference embeds a HEIF file as a PNG file of the upright image (<code>data</code>), so that the design opens where no HEIF decoder is.</p>
+<ul>
+<li><strong>Its plane</strong> is a plane reference (an origin plane, a construction plane, a planar face or a fixed plane) with an optional <code>occurrence</code> (the plane's UID path from the design root), as a section analysis' (Analyses). It is resolved at the timeline marker each time it is asked for, so the image follows its plane or face when the model changes; one whose plane is gone says why (<code>error</code>).</li>
+<li><strong>Its place</strong> in the plane's frame: <code>center</code> (mm, <code>[x, y]</code> along the plane's x and y axes), <code>angle</code> (degrees, about the plane's normal, counter-clockwise seen from the side the normal points to) and <code>flip</code> (mirrored left to right). Seen from the normal's side, an image that is not flipped reads as in a picture viewer.</li>
+<li><strong>Its size</strong> is <code>scale</code>, the size of a pixel (mm). A new image takes the size its file states (PNG's <code>pHYs</code>, JPEG's JFIF density, BMP's pixels per metre), else 96 pixels to the inch; <code>width</code> (mm) sets the scale from the image's width instead.</li>
+<li><strong>Pixels</strong> are counted from the image's top left corner, <code>u</code> to the right and <code>v</code> down, <code>[0, 0]</code> to <code>[width, height]</code>.</li>
+<li><strong>Calibration</strong> scales the image about its first point so that two points are a typed distance apart: the first point stays where it is.</li>
+<li><strong>Display:</strong> <code>opacity</code> (0 to 1, a new image 0.5), its light bulb (<code>visible</code>), and <code>through</code>: drawn through the bodies (over them) instead of hidden behind them. The view never picks an image.</li></ul>
+<div class="table"><table>
+<thead><tr><th>Command</th><th>Fields</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>insert_image_reference</code></td><td><code>path</code> (the image file) or <code>data</code> (its bytes, base64) and <code>file_name</code> (kept for the user; the path's own name with <code>path</code>); <code>plane</code>, <code>occurrence</code>; <code>at</code> (a design point the centre is put on, projected onto the plane; the plane's origin when left out) or <code>center</code>; <code>angle</code>, <code>flip</code>, <code>scale</code> or <code>width</code>, <code>opacity</code>, <code>through</code>; <code>name</code> (the next free <code>Image&lt;n&gt;</code> when left out)</td><td><code>name</code>; undo step <code>Insert Image1</code>. Refused: a plane that is no plane at the marker, a file that is no image of those formats, <code>path</code> and <code>data</code> both, <code>scale</code> and <code>width</code> both, a size not greater than zero, an opacity outside 0 to 1, a name in use, other fields</td></tr>
+<tr><td><code>edit_image_reference</code></td><td><code>name</code>, and any of <code>plane</code> (a new plane without <code>occurrence</code> is in the root), <code>occurrence</code> (alone: the same plane in another occurrence), <code>center</code>, <code>angle</code>, <code>flip</code>, <code>scale</code> or <code>width</code>, <code>opacity</code>, <code>through</code>, <code>path</code> or <code>data</code> with <code>file_name</code> (another image in its place, at the same place and pixel size)</td><td>undo step <code>Edit Image1</code> unless nothing changes</td></tr>
+<tr><td><code>calibrate_image_reference</code></td><td><code>name</code>, <code>pixels</code> (two <code>[u, v]</code>) or <code>points</code> (two design points, projected onto the image's plane), <code>distance</code> (mm, greater than zero)</td><td><code>scale</code>, the new size of a pixel; undo step <code>Calibrate Image1</code>. Refused: two points that are the same pixel</td></tr>
+<tr><td><code>set_image_reference_visible</code></td><td><code>name</code>, <code>visible</code></td><td>undo step <code>Show Image1</code> / <code>Hide Image1</code> unless nothing changes</td></tr>
+<tr><td><code>rename_image_reference</code></td><td><code>name</code>, <code>new_name</code></td><td>undo step <code>Rename Image1</code></td></tr>
+<tr><td><code>delete_image_reference</code></td><td><code>name</code></td><td>undo step <code>Delete Image1</code></td></tr>
+</tbody></table></div>
+<div class="table"><table>
+<thead><tr><th>Query</th><th>Fields</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>image_references</code></td><td></td><td>per image, in the order they were inserted: <code>name</code>, <code>visible</code>, <code>plane</code>, <code>occurrence</code> (when it has one), <code>center</code>, <code>angle</code>, <code>flip</code>, <code>scale</code>, <code>opacity</code>, <code>through</code>, <code>file_name</code>, <code>format</code>, <code>pixels</code> (<code>[width, height]</code>), <code>size</code> (mm), <code>sha256</code> (of the file's bytes: the same image, the same digest), and <code>corners</code> (top left, top right, bottom right, bottom left, design coordinates) at the marker or <code>error</code></td></tr>
+<tr><td><code>image_reference_image</code></td><td><code>name</code></td><td><code>name</code>, <code>format</code>, <code>pixels</code>, <code>sha256</code>, <code>data</code> (the file's bytes, base64)</td></tr>
+<tr><td><code>image_reference_outline</code></td><td><code>plane</code>, <code>occurrence</code>, <code>pixels</code>, and <code>at</code> or <code>center</code>, <code>angle</code>, <code>flip</code>, <code>scale</code> or <code>width</code> (96 to the inch when neither)</td><td><code>corners</code>: where an image of that many pixels would lie (a panel's preview); <code>center</code>: its centre in the plane's frame (<code>at</code> projected onto the plane: a panel's X and Y)</td></tr>
+<tr><td><code>image_info</code></td><td><code>path</code></td><td><code>format</code>, <code>pixels</code>, <code>pixel_size</code> (mm: the file's, else 96 to the inch), <code>stated</code> (whether the file states it), <code>size</code> (mm)</td></tr>
+</tbody></table></div>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;insert_image_reference&quot;, &quot;path&quot;: &quot;plan.png&quot;, &quot;plane&quot;: &quot;xy&quot;, &quot;at&quot;: [0, 0, 0]}
+{&quot;cmd&quot;: &quot;calibrate_image_reference&quot;, &quot;name&quot;: &quot;Image1&quot;, &quot;pixels&quot;: [[112, 640], [1530, 640]], &quot;distance&quot;: 450}
+{&quot;cmd&quot;: &quot;edit_image_reference&quot;, &quot;name&quot;: &quot;Image1&quot;, &quot;opacity&quot;: 0.35, &quot;through&quot;: true}</code></pre>
+<p>The design file keeps them as <code>&quot;image_references&quot;</code>, each with its settings (<code>visible</code> left out when shown, <code>center</code>, <code>angle</code> and <code>flip</code> when not zero) and <code>image</code>: <code>{format, width, height, data}</code> (<code>data</code> base64); a file whose bytes are not the image its fields say, or with a name twice, is refused. They are left out when there are none.</p>
+<p>Classes: <code>insert_image_reference</code> and <code>edit_image_reference</code> are the model's own unless they name a <code>path</code>, then file IO (<code>command_class_with</code>); <code>image_info</code> reads a file.</p>
+<p>Not yet: the <code>.f3d</code> import leaves canvases out (the stream decoder does not read their records or the images they keep); a reference does not follow an occurrence moved to another parent or Reorient Design.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

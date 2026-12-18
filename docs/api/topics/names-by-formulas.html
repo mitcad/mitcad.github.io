@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Names by formulas – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="names-by-formulas">Names by formulas</h1>
+<ul>
+<li><code>rename_component</code> and <code>rename_body</code> take <code>formula</code> instead of <code>name</code> (both at once are refused). The formula's text value, without the spaces around it, is the name; it is refused when it cannot be evaluated (an unknown name, a number, a syntax error), when it is empty, or when another component has it (a body: another body of its component). One undo step, the same label as a rename (<code>Rename Plate to Panel 600 mm</code>, <code>Rename Body to Oak top</code>). A component named by a formula does not rename its only default-named body with it: only a literal rename does that. The answer has <code>name</code>, the name given.</li>
+<li>The name follows the formula in the undo step of every edit that changes its value: a parameter's value, a configuration applied, a closed table's row, a table edit. When the value cannot be the name then (it cannot be evaluated, it is empty or another's), the name stays as it was; it follows again once it can. A parameter or a table renamed is renamed in the formula too; a parameter deleted leaves the formula unevaluable (the name stays).</li>
+<li>A literal <code>name</code> takes the formula off, also the same name typed over it. Undo and redo restore names and formulas together.</li>
+<li>The <code>components</code> query's rows and the <code>bodies</code> query's rows have <code>name_formula</code>, <code>{&quot;formula&quot;, &quot;problem&quot;}</code>, while the name has one: <code>problem</code> says why the name is not the formula's value now (null when it is), which Rename shows.</li>
+<li>Saved as <code>name_formulas</code> (<code>components</code> and <code>bodies</code>, formulas by uid); a design that has none saves none. The names are saved as they are, so a design opens with them. A script export names by the formulas after the parameters.</li>
+<li>Uids do not change: occurrences show the component's evaluated name with their numbers (<code>Panel 600 mm:1</code>), and references to the component and its bodies follow the same objects.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

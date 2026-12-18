@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wood grain in the view and edge banding – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="wood-grain-in-the-view-and-edge-banding">Wood grain in the view and edge banding</h1>
+<p><strong>A panel's grain in the view.</strong> The <code>bodies</code> query gives a body of a BUILD panel whose grain is set (<code>build_edit</code>'s <code>grain</code>) <code>grain</code>: the way the grain runs as a unit vector in the body's coordinates, its design's x <code>[1, 0, 0]</code> for <code>width</code>, y <code>[0, 1, 0]</code> for <code>height</code>. Other bodies, and a panel whose grain runs along its longer side, have none, unless the body has a grain direction of its own, which comes first (commands-2.md A body's grain direction). Textures laid along the grain (<code>projection</code> <code>grain</code>, Built-in wood and panel textures) follow it by a seventh rule: on a face of such a body, u and v come from the six rules, then where the body's direction seen in the plane of u and v keeps at least 0.5 of its length (<code>GRAIN_ALONG</code>: within 60° of the plane), u is that direction seen in the plane and v = (u × v) × u, so the face is not mirrored. The faces across it (a panel's end grain) keep u and v. A panel's big faces and the edges along the grain then show it the way it is set, whatever their longest side. The application follows the rule exactly in the shaded view, the rendered view, Render Image, <code>mitcad-cli render</code> and the web page's glTF; the USDZ export reads <code>body_grain</code> itself.</p>
+<p><strong>Edge banding.</strong> <code>build_edit</code> takes <code>edge_banding</code> for a panel:</p>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;build_edit&quot;, &quot;component&quot;: &quot;C5&quot;,
+ &quot;edge_banding&quot;: {&quot;edges&quot;: [&quot;width_2&quot;, &quot;height_1&quot;, &quot;height_2&quot;], &quot;thickness&quot;: 2}}</code></pre>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td><code>edges</code></td><td>the banded edges: <code>width_1</code> and <code>width_2</code> along the panel's width (its design's x) at its lower and upper y, <code>height_1</code> and <code>height_2</code> along its height (y) at its lower and upper x; kept each once in this order</td></tr>
+<tr><td><code>thickness</code></td><td>the band's thickness, mm, more than 0 and at most 10; 1 when left out</td></tr>
+</tbody></table></div>
+<p><code>null</code>, or no edges, takes the banding off. Refused in words, nothing changed: an edge a panel does not have (&quot;an edge band goes on the panel's edges along its width or its height&quot;), a thickness out of range (&quot;an edge band is more than 0 and at most 10 mm thick&quot;), a part that is no panel (&quot;only a panel has edge banding&quot;). <code>build_parts</code> gives each part <code>edge_banding</code> (<code>{edges, thickness}</code>, null without).</p>
+<p>The panel as placed is its finished size, the bands included. The cut list's <code>sheets</code> rows add:</p>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td><code>edge_banding</code></td><td><code>{edges, thickness}</code>, null without</td></tr>
+<tr><td><code>cut_width</code>, <code>cut_height</code></td><td>mm: the size to cut before banding, its width less the thickness for each banded edge along its height and its height less it for each along its width; its width and height without banding</td></tr>
+<tr><td><code>banding_length</code></td><td>mm: the bands' length over the quantity, its width for each edge along its width and its height for each along its height</td></tr>
+</tbody></table></div>
+<p>Panels with different banding go in different rows. <code>sheet_totals</code> adds <code>banding_length</code> over all rows. A <code>rough</code> size (<code>allowance</code>) starts from <code>cut_width</code> and <code>cut_height</code>.</p>
+<p>Code: <code>EdgeBandingInput</code>, <code>edge_banding_of</code>, <code>SheetRow</code>, <code>build_cut_list</code> and <code>build_parts</code>, the MCP schema. The application's side: app/COMMANDS.md, &quot;A panel's grain in the view, its Grain and Edge Banding&quot;.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

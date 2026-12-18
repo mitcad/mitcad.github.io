@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>formula_help – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="formula_help"><code>formula_help</code></h1>
+<p>Helps write an expression: the supported functions with their arguments, the argument the cursor is in and the value of the selected part. It never changes the expression or the parameters.</p>
+<p>A query of <a href="../topics/formula-assistance.html">Formula assistance</a>. Asked as <code>{&quot;query&quot;: &quot;formula_help&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<p>The reference's text below describes its fields.</p>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cursor&quot;: 6,
+  &quot;expression&quot;: &quot;FLOOR(length / pitch)&quot;,
+  &quot;kind&quot;: &quot;unitless&quot;,
+  &quot;query&quot;: &quot;formula_help&quot;,
+  &quot;selection_end&quot;: 20
+}</code></pre>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li>For the formula editor's colors and completion the response also has <code>units</code>, the unit names a value may take (<code>mm</code>, <code>deg</code>, <code>in</code>, …), and <code>tokens</code>, the formula's pieces in order, <code>{kind, start, end}</code> with UTF-8 byte ranges (white space is in none), from the parser's own tokenizer: <code>number</code>, <code>unit</code>, <code>name</code> (a parameter of the design), <code>unknown</code> (a name no parameter has, or a table the design has none of), <code>local</code> (a name a <code>LET</code> binds), <code>table</code> and <code>column</code> (<code>Screws.dk</code>), <code>function</code>, <code>keyword</code> (<code>LET</code>, <code>PI</code>, <code>E</code>), <code>operator</code> (also the <code>.</code> of a column), <code>bracket</code>, <code>separator</code> (<code>;</code>, <code>,</code>), <code>text</code> (quoted, also one not closed yet) and <code>error</code> (a character the tokenizer refuses, a name after a value that is no unit, an unknown function).</li>
+<li>An unfinished or wrong formula keeps its pieces: after a refused character the rest is cut again.</li></ul>
+<h2 id="in-the-reference">In the reference</h2>
+<p><code>formula_help</code> is a read-only query for expression fields and larger editors:</p>
+<pre><code class="language-json">{&quot;query&quot;:&quot;formula_help&quot;,&quot;expression&quot;:&quot;FLOOR(length / pitch)&quot;,&quot;cursor&quot;:6,&quot;selection_end&quot;:20,&quot;kind&quot;:&quot;unitless&quot;}</code></pre>
+<p><code>cursor</code> and optional <code>selection_end</code> are UTF-8 byte positions. <code>kind</code> accepts <code>length</code> (default), <code>angle</code>, <code>unitless</code> and <code>text</code> (<code>result</code> is then <code>{&quot;text&quot;: …}</code> and no selection is inspected); optional <code>parameter</code> evaluates in that existing parameter's unit. The response always contains <code>functions</code>, the supported function catalog with argument labels, descriptions and examples. An unfinished call can return <code>signature</code> with its current zero-based argument. A complete formula returns <code>result</code>; <code>selection</code> describes the smallest AST node containing the cursor or selection, its byte range and evaluated text. It retains lexical <code>LET</code> bindings and reports actual dimensions rather than promoting a selected ratio to the field's length unit. Errors include a message and source range. The query never changes the formula, parameters or limits.</p>
+<p>For the formula editor's colors and completion the response also has <code>units</code>, the unit names a value may take (<code>mm</code>, <code>deg</code>, <code>in</code>, …), and <code>tokens</code>, the formula's pieces in order, <code>{kind, start, end}</code> with UTF-8 byte ranges (white space is in none), from the parser's own tokenizer: <code>number</code>, <code>unit</code>, <code>name</code> (a parameter of the design), <code>unknown</code> (a name no parameter has, or a table the design has none of), <code>local</code> (a name a <code>LET</code> binds), <code>table</code> and <code>column</code> (<code>Screws.dk</code>), <code>function</code>, <code>keyword</code> (<code>LET</code>, <code>PI</code>, <code>E</code>), <code>operator</code> (also the <code>.</code> of a column), <code>bracket</code>, <code>separator</code> (<code>;</code>, <code>,</code>), <code>text</code> (quoted, also one not closed yet) and <code>error</code> (a character the tokenizer refuses, a name after a value that is no unit, an unknown function). An unfinished or wrong formula keeps its pieces: after a refused character the rest is cut again. With <code>&quot;tokens_only&quot;: true</code> the response is only <code>{&quot;tokens&quot;: […]}</code> (nothing is evaluated), for coloring the text on each key.</p>
+<p>The editor's templates are ordinary expression text. Limits continue to use <code>set_parameter</code> with <code>min</code>, <code>max</code>, <code>step</code> and <code>strict</code>; setting a formula and its limits together remains one undoable parameter command.</p>
+<p>An equation curve's formula gives <code>variable</code> (<code>x</code>, <code>t</code>) and optionally <code>variable_value</code> (1 when left out): the variable's tokens are <code>local</code>, and the formula is evaluated as the curve evaluates it (see <a href="../topics/equation-curves-in-a-sketch.html">Equation curves in a sketch</a>). <code>variable_unit</code> (<code>length</code> or <code>angle</code>) makes the variable that quantity, <code>variable_value</code> in the design's length or angle unit.</p>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/tables.html">Tables</a></li>
+<li><a href="../topics/refused-expressions-in-words.html">Refused expressions in words</a></li>
+<li><a href="../topics/equation-curves-in-a-sketch.html">Equation curves in a sketch</a></li>
+<li><a href="../topics/equation-curves-in-a-sketch.html#equation-curve-variables-with-a-unit">Equation curves in a sketch › Equation curve variables with a unit</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

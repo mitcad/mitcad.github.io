@@ -1,0 +1,8 @@
+# Re-attach for every annotation on a view
+
+GitHub mitcad/: an annotation on a drawing's view takes other picks without being made again, its settings and place kept. The model side of the drawing's Re-attach… ("Re-attach for every annotation on a view"):
+
+- **`edit_drawing_annotation` with `picks`** keeps where the annotation was put: its `line_offset` (a dimension line's place across it, an angle's arc radius) and its `text_offset` stay as they were (before, both went back to the defaults); a note's text and a balloon's circle stay where they stand on the sheet, their `text_offset` worked out from the new arrow tip (as when the tip is dragged), when the old first pick is still found (a broken one's text keeps its offset from the tip). The tip's place along the pick (`tip_along`) is found again on the new pick, as before; so is a surface finish's stand. Its format, tolerance, texts, a frame's and a weld's specification, a finish's requirement and a datum's letter are untouched; one undo step `Edit <annotation> 3 of Drawing1`. A balloon's number follows its new pick's component through the Bill of Materials, as for a new one.
+- **`drawing_pick` with `pick`** (an object of an annotation's `picks`, with `view`; `at` is not asked) answers that pick as the view shows it now, as a click's answer (`pick`, `seen`, `at`, `items`), or `"pick": null` when the view does not find it (a broken pick). Refused without `view` (`a pick is answered on its view: the view is needed`), with `choices` or `tangent`, and when neither `at` nor `pick` is given.
+
+Unchanged: the picks' checks (`picks_of` against the type's `wants`), a text note on the sheet refusing picks, tables, the file format.

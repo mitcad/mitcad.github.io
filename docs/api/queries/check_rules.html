@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>check_rules – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="check_rules"><code>check_rules</code></h1>
+<p>Goes through the combinations of the configuration options and reports the values the rules never allow, the rules that never apply and the combinations left without a value.</p>
+<p>A query of <a href="../topics/configurations-options-rows-and-rules.html#commands-and-queries">Configurations: options, rows and rules › Commands and queries</a>. Asked as <code>{&quot;query&quot;: &quot;check_rules&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>limit</code></td><td></td><td></td><td><code>100000</code></td><td>no</td><td>(optional, default 100000)</td></tr>
+</tbody></table></div>
+<p>The fields as the reference lists them; a blank Required means it does not say.</p>
+<h2 id="example">Example</h2>
+<p>The reference has no example of it.</p>
+<h2 id="result">Result</h2>
+<p>the report below</p>
+<h2 id="in-the-reference">In the reference</h2>
+<p><strong>Check Rules</strong> (<code>check_rules</code>) goes through every combination of the options' finite domains (lists, and ranges with a step, a minimum and a maximum) up to <code>limit</code> combinations; above it, it samples <code>limit</code> of them evenly and says so. The report: <code>combinations</code> (how many there are, or null when a domain is not finite), <code>checked</code>, <code>sampled</code>, <code>never_allowed</code> ([{<code>option</code>, <code>text</code>}]: values the cascade never keeps), <code>never_applies</code> (rules whose <code>when</code> never holds), <code>empty</code> ([{<code>option</code>, <code>rules</code>, <code>values</code>}]: combinations of earlier options that leave an option no value), <code>rows</code> ([{<code>row</code>, <code>rule</code>, <code>message</code>}]: rows that break a rule), <code>unrepairable</code> ([{<code>values</code>, <code>rule</code>, <code>message</code>}], at most 20: combinations the cascade cannot repair), <code>problems</code> and <code>lines</code> (the report in words).</p>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/component-libraries.html#configuration-tables">Component libraries › Configuration tables</a></li>
+<li><a href="../topics/configurations-options-rows-and-rules.html#commands-and-queries">Configurations: options, rows and rules › Commands and queries</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

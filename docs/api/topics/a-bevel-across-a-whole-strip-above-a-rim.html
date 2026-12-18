@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A bevel across a whole strip above a rim – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="a-bevel-across-a-whole-strip-above-a-rim">A bevel across a whole strip above a rim</h1>
+<p>A chamfer whose band takes a narrow face beside its edges whole, all along the chain of its selected edges on that face, is no longer refused as running into material standing on that face where the material is a rim beyond that strip: the face's inner loop lies no farther than the bevel reaches along the face (0.001 mm more) from every point of every selected edge of the face joined end to end with the edge (the edge's chain on the face, whatever the angle where its edges meet). The bevel meets the rim as a narrow face's far edge, as it does where the rim stands exactly as far from the edge as the bevel reaches, and the geometry kernel builds it. Material standing beside a part of the chain (a boss, a pin) is refused as before.</p>
+<p>The case: a band round a plate's edge, its vertical corners rounded 1, above a rim 0.5 in from the band's sides with sharp corners, so the band's bottom face is a strip 0.5 wide; its bottom edges (the straight ones and the corner arcs) bevelled 0.5 across the whole strip. At the corners the rim's corner stands 0.293 from the band's arc, nearer than the bevel reaches, and the check refused the bevel when the eight edges were listed. With the straight edges and their tangent chain it let the bevel through (the arcs, added by the chain, never reach the check), so the <code>.f3d</code> import read the bevel's edges from the history state and not from the file. Now the bevel is built the same whichever way its edges are given, and the import reads them from the file.</p>
+<p>The body itself is not yet right: the geometry kernel's walk fails at the exact size and the way past narrow faces (<code>over_narrow_faces</code>) builds it with a triangle of the rim cut away along one of its four sides by the bevel's plane continued:.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

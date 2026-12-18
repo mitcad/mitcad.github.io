@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Joints inside a library design – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="joints-inside-a-library-design">Joints inside a library design</h1>
+<p>A library design whose parts are components joined by joints (a box whose lid turns on a revolute hinge with limits, a folding stand, a clamp) keeps its components and joints when it is inserted, so that its hinge opens and closes in the design with Drive Joint and Animate Joint and its limits hold. It is the mechanism of <a href="../topics/a-whole-design-linked-with-its-components.html">A whole design linked with its components</a>, extended to library parts:</p>
+<ul>
+<li><strong>Linked</strong> (<code>insert_component</code> with <code>library</code>, the default): a library design that has components placed in its root and at least one joint or as-built joint that is not suppressed comes in as a linked file with components does: the linked component (named after the designation, as before, with its <code>library</code> record) holds the root's own bodies (often none: <code>linked_tree</code>), each component of the design becomes a read-only component of its own placed as the design places it and grounded as there, and the design's joints, as-built joints, rigid groups and supported constraint sets and motion links are features of the components they belong to, on fixed frames, with their limits. The design is read at rest, in its row. Its mount frames work as before.</li>
+<li><strong>Read only, flexible.</strong> Nothing of it is edited here (<code>drive_joint</code> of its joints without <code>occurrence</code> is refused: <code>Hinge box is linked from boxes/hinge-box.mitcad; it changes only with that file</code>). Its occurrence made Flexible (<code>set_occurrence_flexible</code>) drives the joints for it alone: <code>drive_joint</code> with <code>occurrence</code>, drags, Animate Joint.</li>
+<li><strong>Limits hold in a flexible occurrence.</strong> <code>drive_joint</code> with <code>occurrence</code> refuses a value past the joint's limits, as <code>drive_joint</code> of the joint itself does (<code>the position of rz is outside its limits</code>), for every flexible occurrence, not only of library parts.</li>
+<li><strong>Versions and rows.</strong> <code>update_library_parts</code> (another version or row) and <code>update_links</code> (opening the design: the part read again at its recorded commit when that design differs from what was saved) update it in place, as Update Link updates a linked file: the joints keep their uids, a flexible occurrence keeps its own values within the new limits, new components and joints come in, and those gone go, with a line for each part kept for this design or own value dropped (in <code>update_library_parts</code>' lines, and the load warnings).</li>
+<li><strong>A copy</strong> (<code>&quot;link&quot;: false</code>) is the design with its history as before, its components and joints included: the joints are the copy's own (with the design's names, as a copy's features have) and are driven as an assembled component's are, within their limits.</li>
+<li><strong>What stays as it was.</strong> A library design without joints, also one with components, comes in flat (its bodies in one base feature). A part linked flat stays flat when a later version has joints; insert it again to take them. Library parts with options (<code>parameters</code>) keep their components and joints too, read in the options, and the parts of a design of several parts are joined by the design's joints between them (<a href="../topics/joints-of-library-parts-with-options-and-between-parts.html">Joints of library parts with options and between parts</a>).</li>
+<li><strong>Script-built designs.</strong> A library's generator makes such a design with commands alone, in a script (<code>run_script</code>, <code>mitcad-cli run</code>): <code>create_component</code> for each part (with its <code>transform</code>), the part's features while it is active, <code>activate_component</code> of <code>C0</code>, <code>ground_occurrence</code>, and <code>add_joint</code> with its <code>kind</code>, origins on the parts (<code>{&quot;occurrence&quot;: &quot;Lid:1&quot;, &quot;geometry&quot;: {&quot;point&quot;: [0, 0, 0]}}</code>) and <code>limits</code>; an <code>expect</code> of the <code>joints</code> query checks that it holds.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

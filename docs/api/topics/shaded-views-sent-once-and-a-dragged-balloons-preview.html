@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shaded views sent once, and a dragged balloon's preview – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="shaded-views-sent-once-and-a-dragged-balloons-preview">Shaded views sent once, and a dragged balloon's preview</h1>
+<p>A shaded view of a large assembly (hardware with modelled threads) has hundreds of thousands of shaded areas (<code>shade</code> items): about 670 000 on a sheet of two such views. Sent with every answer of the <code>drawing</code> query, they made each edit of the sheet, an annotation's move too, compose, encode and read them all again, and the answer of such a sheet exceeds the MCP server's 8 MiB response limit (<code>response_too_large</code>; <code>geometry: false</code> answers the sheet without its items). The query's answer and its limits are unchanged for whoever asks it as before; an asker that keeps the shaded areas it was sent (the application) asks with two optional fields:</p>
+<ul>
+<li><code>known_shading</code>: an object of view group ids, each with the <code>shade_key</code> of the shaded areas it holds of that group. Given (an empty object too), each group that starts with shaded areas (a shaded view's group: its areas under its lines) says <code>shade_key</code>, a 128-bit key of those areas' points and paints in hex, and <code>shade_count</code>, how many there are. A group whose key is the one held comes without them (<code>shades_kept: true</code>), its other items as they are. The key changes with anything that changes an area: the bodies' shapes, placements, explode, the view's direction, scale, place, breaks, detail circle, style and the bodies' colours. An annotation's edit, its undo and a style change of another view keep it.</li>
+<li><code>shade_limit</code> (with <code>cached</code>): a sheet that would send more shaded areas than this (those not held) is not drawn: the answer says <code>uncached</code> with <code>shaded_areas</code>, their number, so that the application reads it in a job of its own, as a sheet the kernel has to project. Without <code>known_shading</code> there is no limit.</li></ul>
+<p><code>drawing_snap</code> of a balloon's drag (<code>edit_drawing_annotation</code> with its <code>move</code>) answers its <code>preview</code> as for a dimension or a hole callout: the balloon's group where the drag puts it (its circle with its number, the row's of the sheet's first parts list that lists its pick, its own view's lists first, <code>?</code> when none does, and its leader from its anchor) and its box. Off the grid the drag is not snapped (<code>snapped: false</code>, <code>move</code> as given, its <code>text_offset</code>); on the grid as before, with the preview.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

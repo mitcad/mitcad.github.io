@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BOM Structure and the Bill of Materials' views – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="bom-structure-and-the-bill-of-materials-views">BOM Structure and the Bill of Materials' views</h1>
+<p>It is the property <code>Bill of Materials / BOM Structure</code> (text) and works as a library's values do: worked out when asked for and never written to the design file, <code>Purchased</code> for a library part that is not cut to length (a BUILD part with a length is made from its stock), <code>Normal</code> otherwise. A value the user sets with <code>set_property</code> in that set and key is stored and overrides it; the property then shows <code>edited</code> with the worked-out value as its <code>source_value</code> (its <code>source_of_value</code> <code>computed</code>). The property gives the five <code>choices</code>; another value is refused (<code>BOM Structure is one of Normal, Purchased, Phantom, Reference, Inseparable, not Maybe</code>), and the set and key are written as here whatever their case.</p>
+<div class="table"><table>
+<thead><tr><th>Structure</th><th>Structured view</th><th>Parts-only view</th><th>Drawing parts list</th></tr></thead>
+<tbody>
+<tr><td><code>Normal</code></td><td>listed, numbered, counted; its children below it</td><td>listed when it has bodies of its own or nothing below it; its children as parts</td><td>listed and numbered</td></tr>
+<tr><td><code>Purchased</code></td><td>one line item: its children are not listed</td><td>one item, its children not listed</td><td>at <code>parts</code> one item, its children not listed</td></tr>
+<tr><td><code>Phantom</code></td><td>not listed: its children move up to its level, their quantities multiplied by its own</td><td>not listed; its children as parts</td><td>at <code>top</code> its children are rows at its level (numbered there); at <code>parts</code> its children are rows as any</td></tr>
+<tr><td><code>Reference</code></td><td>listed without an item number, quantity 0, its children not listed; left out of the mass and volume</td><td>likewise</td><td>listed without a number, <code>REF</code> as its quantity; no balloon; at <code>parts</code> its children are not listed</td></tr>
+<tr><td><code>Inseparable</code></td><td>listed with its children below it</td><td>one item, its children not listed</td><td>at <code>parts</code> one item, its children not listed</td></tr>
+</tbody></table></div>
+<p><strong>The <code>parts_list</code> query</strong> gives each row its <code>bom_structure</code> and takes:</p>
+<div class="table"><table>
+<thead><tr><th>Field</th><th></th></tr></thead>
+<tbody>
+<tr><td><code>bom_structure</code></td><td>structures (<code>[&quot;Purchased&quot;]</code>, any case): only rows of these; every one when empty or left out. A structure that is none is refused (<code>there is no BOM Structure Ghost; the structures are Normal, ...</code>)</td></tr>
+<tr><td><code>view</code></td><td><code>list</code> (default: every component, as before), <code>structured</code> (as the assembly nests them) or <code>parts</code> (the parts the design is made of). Another is refused (<code>there is no view tree; ...</code>)</td></tr>
+</tbody></table></div>
+<p>A filtered answer adds <code>bom_structures</code>, the filter as read. A view's rows are those of the list (the same fields and <code>properties</code> columns) for each component it lists, with <code>level</code> (1 right below the design; deeper in the structured view), <code>item</code> (<code>2</code>, <code>2.1</code>; null for a Reference), <code>quantity</code> (how many its parent holds in the structured view, how many the whole design needs in the parts-only view; 0 for a Reference), <code>placed</code> (how many times it is placed there, a Reference's too), <code>bom_structure</code>, and <code>mass</code> (kg; null while a body has no material) and <code>volume</code> (mm³) of one: its own bodies and those of what it holds, References left out. The design's own bodies are rows of their own after its components. The answer adds <code>view</code> and <code>totals</code>: <code>quantity</code> (the rows' quantities), <code>mass</code> and <code>volume</code> of the whole design, References left out. The parts-only view lists the hardware to buy for printable bearings too, each a numbered Purchased item.</p>
+<p>A drawing's parts list (<code>levels</code> <code>top</code> or <code>parts</code>, <a href="../topics/tables-on-drawing-views.html">Tables on drawing views</a>) and its balloons apply the structures as the table above says: the row a body's balloon takes is the one its structures give it (a Phantom's child's own row at <code>top</code>, its Purchased or Inseparable ancestor's at <code>parts</code>); a balloon on a Reference is broken (<code>Fixture is a reference: its parts list gives it no number</code>) and <code>&quot;balloons&quot;: true</code> places none on it.</p>
+<pre><code class="language-json">[{&quot;cmd&quot;: &quot;set_property&quot;, &quot;owner&quot;: &quot;C2&quot;, &quot;set&quot;: &quot;Bill of Materials&quot;, &quot;key&quot;: &quot;BOM Structure&quot;, &quot;value&quot;: &quot;Phantom&quot;},
+ {&quot;query&quot;: &quot;parts_list&quot;, &quot;view&quot;: &quot;structured&quot;, &quot;properties&quot;: [&quot;BOM Structure&quot;]},
+ {&quot;query&quot;: &quot;parts_list&quot;, &quot;view&quot;: &quot;parts&quot;, &quot;bom_structure&quot;: [&quot;Purchased&quot;]}]</code></pre>
+<p>The application's Bill of Materials window has the view and the filter (app/COMMANDS.md, <em>BOM Structure and the Bill of Materials' views</em>).</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cam_holes – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="cam_holes"><code>cam_holes</code></h1>
+<p>Lists the holes and bosses of a milling setup's bodies along its Z: their faces, centers, diameters, tops, bottoms and steps, whether through, partial, countersunk or open from the setup's side, and the groups of alike holes; with a drilling, the holes it picks and its Hole Selection adds.</p>
+<p>A query of <a href="../topics/cam-hole-selection-on-drill-h1b.html">CAM: Hole Selection on Drill (H1b)</a>. Asked as <code>{&quot;query&quot;: &quot;cam_holes&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<p>The reference's text below describes its fields.</p>
+<h2 id="example">Example</h2>
+<p>The reference has no example of it.</p>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li><code>min</code> and <code>max</code> are refused with it.</li>
+<li><code>same_depth</code>, <code>same_top</code> (Only Same Hole Depth, Only Same Z Top Height): only holes as deep as, or with their top level with, a picked hole; refused with no hole picked.</li>
+<li>With a Bottom given, a found blind hole that the drill's tip would go deeper than (the Bottom, lowered by the point and Break-Through Depth with Drill Tip Through Bottom) is refused, at Generate and in <code>cam_holes</code>' <code>drilled</code>: &quot;Hole Selection found a hole 6 mm deep at X45 Y30: the drilling's Bottom goes deeper. ...&quot; A drill-pointed hole lets the tip go past its wall by the drill's point length.</li>
+<li>Refused on a lathe setup.</li></ul>
+<h2 id="in-the-reference">In the reference</h2>
+<p>A drilling's <code>kind</code> takes <code>holes</code> (left out: the picks alone, as before): <code>{mode, min, max, same_depth, same_top, partial}</code>. The holes it finds in the setup's bodies (<code>cam_holes</code>) are drilled after the picked ones, found again whenever the model changes (a new hole of the rule makes the drilling out of date; Generate drills it).</p>
+<ul>
+<li><code>mode: same_diameter</code>: every hole with the diameter of a picked hole (a pick of a hole's wall; a pick of a point or an edge compares with nothing). <code>min</code> and <code>max</code> are refused with it.</li>
+<li><code>mode: diameter_range</code>: every hole from <code>min</code> to <code>max</code> (a hole's smallest step; either may be left out, not both; any length, a parameter's expression); no pick needed.</li>
+<li><code>same_depth</code>, <code>same_top</code> (Only Same Hole Depth, Only Same Z Top Height): only holes as deep as, or with their top level with, a picked hole; refused with no hole picked.</li>
+<li><code>partial</code> (Include Partial Holes): holes whose wall is not a whole turn too; left out by default.</li>
+<li>A hole is added only when it is <code>open</code> (no material over its top from the setup's side); never a boss. Each added hole is a <code>point</code> input on its drilled wall (its smallest step) with its placement's occurrence, so Auto Bottom from a blind wall works as for a picked hole (a modelled thread's bore, which has no face: a fixed point on its axis, so it needs Bottom set); a drilling has one Bottom, so holes of different depths need Bottom set or Only Same Hole Depth.</li>
+<li>With a Bottom given, a found blind hole that the drill's tip would go deeper than (the Bottom, lowered by the point and Break-Through Depth with Drill Tip Through Bottom) is refused, at Generate and in <code>cam_holes</code>' <code>drilled</code>: &quot;Hole Selection found a hole 6 mm deep at X45 Y30: the drilling's Bottom goes deeper. ...&quot; A drill-pointed hole lets the tip go past its wall by the drill's point length. Picked holes are not checked (as before).</li>
+<li>Refused on a lathe setup. A parameter's rename rewrites <code>min</code> and <code>max</code>, and now also the cycle values <code>dwell</code>, <code>peck_reduction</code>, <code>min_peck</code> and <code>break_through</code> (H2a), which are checked when the operation is added or edited.</li></ul>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/cam-the-holes-of-a-setups-bodies-h1a.html">CAM: the holes of a setup's bodies (H1a)</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

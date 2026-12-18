@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Surface extrusions of 3D sketch curves out of the sketch plane – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="surface-extrusions-of-3d-sketch-curves-out-of-the-sketch-plane">Surface extrusions of 3D sketch curves out of the sketch plane</h1>
+<p>A surface extrusion along a <code>direction</code> of its own takes a 3D sketch's curves that leave its sketch plane: each is extruded straight along the direction where it lies, a wall without caps (the prism of the curve); the sketch plane plays no part, so the direction may also lie in it.</p>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;add_feature&quot;, &quot;def&quot;: {&quot;type&quot;: &quot;extrude&quot;, &quot;surface&quot;: true,
+  &quot;curves&quot;: {&quot;sketch&quot;: &quot;F1&quot;, &quot;curves&quot;: [&quot;c7&quot;]}, &quot;direction&quot;: [0, 0, 1],
+  &quot;extent&quot;: {&quot;type&quot;: &quot;distance&quot;, &quot;distance&quot;: 3}, &quot;operation&quot;: &quot;new_body&quot;}}</code></pre>
+<p>The distances run along the direction (<code>flip</code> and a second side as for other surface extrusions of curves; no taper, no end at an object). When one or more of the listed curves leave the sketch plane, all of them are taken in space, and <code>&quot;chain&quot;: true</code> adds the curves joined to them at the 3D sketch's joints (construction curves left out). Curves all in the sketch plane are taken in the planar form as before (&quot;Curves of 3D sketches that grow walls and surfaces&quot;). Without a <code>direction</code> a curve out of the sketch plane still fails the feature, naming the sketch (<code>3DSketch1's c7 does not lie in its sketch plane: …</code>), as do the other features that grow from curves in their sketch's plane.</p>
+<p>The FreeCAD import uses it for a Part extrusion of a spline in no plane: a 3D sketch holding the spline through control points fixed at its poles (the stored curve exactly) and this extrusion along FreeCAD's direction.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

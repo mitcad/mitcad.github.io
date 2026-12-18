@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>properties – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="properties"><code>properties</code></h1>
+<p>Gives the physical properties of bodies or components: volume, area, mass, center of mass and moments of inertia, from their materials' densities or from densities given.</p>
+<p>A query of <a href="../topics/queries.html#analysis-queries">Queries › Analysis queries</a>. Asked as <code>{&quot;query&quot;: &quot;properties&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>bodies</code></td><td></td><td></td><td><code>all</code></td><td>no</td><td>(default all)</td></tr>
+<tr><td><code>components</code></td><td></td><td></td><td></td><td></td><td>(<a href="../topics/queries.html#physical-properties-extent">Physical Properties' extent</a>)</td></tr>
+<tr><td><code>density</code></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td><code>densities</code></td><td>value</td><td>g/cm³</td><td></td><td></td><td>{uid: g/cm³}</td></tr>
+</tbody></table></div>
+<p>The fields as the reference lists them; a blank Required means it does not say.</p>
+<h2 id="example">Example</h2>
+<p>The reference has no example of it.</p>
+<h2 id="result">Result</h2>
+<p><code>bodies</code>, one entry per placement of a body (<a href="../topics/queries.html#physical-properties-extent">placed bodies</a>): <code>uid</code>, <code>name</code>, <code>occurrence</code> (a body of a component), <code>material</code>, <code>density</code>, <code>no_material</code>: true when no material is set for it anywhere (the built-in default gives <code>material</code>, <code>density</code> and <code>mass</code>), <code>component</code>, <code>component_name</code> and <code>component_bodies</code> (the body's component, its name and its own body count; not for the root's bodies), <code>path</code> (the occurrence path by uids, <code>O1/O4</code>; not for the root's bodies), <code>part</code> (a placed part's body: its definition with the values and the body's index as text, the same for equal parts), <code>volume</code>, <code>area</code>, <code>mass</code>, <code>center_of_mass</code> (design coordinates), <code>inertia</code> (3 × 3, at the centre of mass, along the design's axes), <code>principal_moments</code>, <code>principal_axes</code>, <code>bbox</code> {<code>min</code>, <code>max</code>, <code>size</code>} along the design's axes, <code>faces</code>, <code>edges</code>, <code>vertices</code>; <code>total</code>: <code>volume</code>, <code>area</code>, <code>mass</code>, <code>center_of_mass</code>, <code>inertia</code>, <code>bbox</code>, <code>faces</code>, <code>edges</code>, <code>vertices</code>; with <code>components</code> also <code>components</code>: <code>uid</code>, <code>name</code>, <code>occurrence</code></p>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/queries.html">Queries</a></li>
+<li><a href="../topics/queries.html#analysis-queries">Queries › Analysis queries</a></li>
+<li><a href="../topics/queries.html#physical-properties-extent">Queries › Physical Properties' extent</a></li>
+<li><a href="../topics/components-and-occurrences.html#component-commands-and-queries">Components and occurrences › Component commands and queries</a></li>
+<li><a href="../topics/import-and-export.html#rvt-import">Import and export › .rvt import</a></li>
+<li><a href="../topics/property-value-formats.html">Property value formats</a></li>
+<li><a href="../topics/an-assemblys-volume-area-and-mass-as-totals-of-its-components.html">An assembly's Volume, Area and Mass as totals of its components</a></li>
+<li><a href="../topics/decimals-of-physical-properties.html">Decimals of physical properties</a></li>
+<li><a href="../topics/bill-of-materials-editing.html">Bill of Materials editing</a></li>
+<li><a href="../topics/import-template-a-drawing-template-read-from-a-file.html">Import Template…: a drawing template read from a file</a></li>
+<li><a href="../topics/title-block-fields-align-label-height-template-properties.html">Title block fields: align, label height, template properties</a></li>
+<li><a href="../topics/component-libraries.html#library-parts">Component libraries › Library parts</a></li>
+<li><a href="../topics/properties.html">Properties</a></li>
+<li><a href="../topics/materials.html">Materials</a></li>
+<li><a href="../topics/tables-on-drawing-views.html">Tables on drawing views</a></li>
+<li><a href="../topics/center-of-mass.html">Center of Mass</a></li>
+<li><a href="../topics/read-only-bom-grouping.html">Read-only BOM grouping</a></li>
+<li><a href="../topics/how-volumes-and-areas-are-computed.html">How volumes and areas are computed</a></li>
+<li><a href="../topics/material-properties.html">Material properties</a></li>
+<li><a href="../topics/bill-of-materials-kinds-and-the-sheet-metal-list.html">Bill of Materials kinds and the Sheet Metal list</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

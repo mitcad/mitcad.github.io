@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>add_feature – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="add_feature"><code>add_feature</code></h1>
+<p>Adds a feature at the timeline marker (or after/index) and recomputes.</p>
+<p>A command of <a href="../topics/commands.html#timeline-and-parameters">Commands › Timeline and parameters</a>. Run as <code>{&quot;cmd&quot;: &quot;add_feature&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>def</code></td><td>feature definition</td><td></td><td></td><td>yes</td><td>A feature definition: its <code>type</code> and that type's fields; see the <a href="../index.html#feature-types">feature types</a>.</td></tr>
+<tr><td><code>after</code></td><td>string</td><td></td><td></td><td>no</td><td>Inserted just after this feature instead of at the marker</td></tr>
+<tr><td><code>component</code></td><td>string</td><td></td><td></td><td>no</td><td>The component (uid or name) it goes into; the active component when left out</td></tr>
+<tr><td><code>display_size</code></td><td>number or null</td><td>mm</td><td></td><td>no</td><td>A construction plane's square side or axis's length as drawn, mm, set in the same undo step; null or left out: drawn fitted to what it is made from</td></tr>
+<tr><td><code>fit_faces</code></td><td>boolean</td><td></td><td><code>false</code></td><td>no</td><td>A thread whose faces do not fit it gets them fitted in the same undo step</td></tr>
+<tr><td><code>index</code></td><td>integer</td><td></td><td></td><td>no</td><td>Inserted at this timeline position (the number of features before it) instead of at the marker</td></tr>
+<tr><td><code>name</code></td><td>string</td><td></td><td></td><td>no</td><td>The feature's name; default the type's next name (Extrude1)</td></tr>
+<tr><td><code>pieces</code></td><td>array of object</td><td></td><td></td><td>no</td><td>With uid: what the feature remembers of the pieces of its splits, as the design file keeps it (an exported script's split pieces keep their ids)</td></tr>
+<tr><td><code>placement_sketch</code></td><td>array of object</td><td></td><td></td><td>no</td><td>A hole only: the places of its holes on one face of a body (each like a hole's at placement: {&quot;face&quot;: {&quot;body&quot;, &quot;face&quot;}, &quot;edge1&quot;, &quot;offset1&quot;, &quot;edge2&quot;, &quot;offset2&quot;}); a sketch on that face is added with a point at each place and its two distances as dimensions to the edges projected into it, and the hole on every point of that sketch, in one undo step (the reply names the sketch). Not with uid, after, index or fit_faces</td></tr>
+<tr><td><code>shared</code></td><td>one of <code>parameter</code>, <code>own</code></td><td></td><td></td><td>no</td><td>With fit_faces: change a named parameter used elsewhere too (parameter) or give the dimension its own value (own)</td></tr>
+<tr><td><code>uid</code></td><td>string</td><td></td><td></td><td>no</td><td>The feature's uid instead of the next one (an exported script keeps its features' uids); refused when a feature has it, not with fit_faces</td></tr>
+</tbody></table></div>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;add_feature&quot;,
+  &quot;def&quot;: {
+    &quot;extent&quot;: {
+      &quot;distance&quot;: 20,
+      &quot;type&quot;: &quot;distance&quot;
+    },
+    &quot;operation&quot;: &quot;new_body&quot;,
+    &quot;profiles&quot;: [
+      {
+        &quot;region&quot;: &quot;r{c1[c4,c2],c2[c1,c3],c3[c2,c4],c4[c3,c1]}&quot;,
+        &quot;sketch&quot;: &quot;F1&quot;
+      }
+    ],
+    &quot;type&quot;: &quot;extrude&quot;
+  },
+  &quot;name&quot;: &quot;Base&quot;
+}</code></pre>
+<h2 id="result">Result</h2>
+<p>uid, name, parameters created.</p>
+<p><code>uid</code>, <code>name</code>, <code>parameters</code> (created); with <code>fit_faces</code> <code>fitted</code> and <code>fit_left</code>; for a new-component operation placed beside a component that takes no components <code>placed_in</code>, <code>instead_of</code>, <code>placement_warning</code> (Design policy)</p>
+<p>the feature and its display size in one undo step (the add's label)</p>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li><code>def</code>, <code>name</code> (optional), <code>component</code> (optional: a component's uid or name; the active component when left out), <code>after</code> or <code>index</code> (optional: where in the timeline, see Adding a feature in the middle of the timeline); <code>fit_faces</code> and <code>shared</code> (a thread, at the marker: its faces fitted to it in the same undo step, <a href="../topics/feature-definitions.html#fitting-the-face-to-the-thread">Fitting the face to the thread</a>); <code>uid</code> (optional: the feature's uid instead of the next one, refused when a feature has it; counting goes on after the larger of the two, Scripts from the timeline); <code>pieces</code> (optional, with <code>uid</code>: what the feature remembers of the pieces of its splits, as the design file's <code>split_pieces</code>)</li></ul>
+<h2 id="in-the-reference">In the reference</h2>
+<ul>
+<li>A preview (<code>preview</code> of <code>add_feature</code> or <code>edit_feature</code>) takes the same <code>display_size</code>: its <code>datum</code> <code>drawn</code> is at that size (<code>source</code> <code>display_size</code>); null draws it fitted, left out an edited feature's own size.</li></ul>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/values.html">Values</a></li>
+<li><a href="../topics/feature-definitions.html">Feature definitions</a></li>
+<li><a href="../topics/feature-definitions.html#extrude">Feature definitions › extrude</a></li>
+<li><a href="../topics/feature-definitions.html#hole">Feature definitions › hole</a></li>
+<li><a href="../topics/feature-definitions.html#thread">Feature definitions › thread</a></li>
+<li><a href="../topics/feature-definitions.html#fitting-the-face-to-the-thread">Feature definitions › thread › Fitting the face to the thread</a></li>
+<li><a href="../topics/feature-definitions.html#loft">Feature definitions › loft</a></li>
+<li><a href="../topics/commands.html">Commands</a></li>
+<li><a href="../topics/commands.html#feature-names-are-not-unique">Commands › Timeline and parameters › Feature names are not unique</a></li>
+<li><a href="../topics/commands.html#a-sketch-that-stays-shown-when-a-feature-uses-it">Commands › Visibility and display › A sketch that stays shown when a feature uses it</a></li>
+<li><a href="../topics/preview.html">Preview</a></li>
+<li><a href="../topics/sketch-commands.html">Sketch commands</a></li>
+<li><a href="../topics/components-and-occurrences.html">Components and occurrences</a></li>
+<li><a href="../topics/joints.html#the-component-that-holds-the-picks">Joints › The component that holds the picks</a></li>
+<li><a href="../topics/a-holes-placement-sketch.html">A hole's placement sketch</a></li>
+<li><a href="../topics/a-tangent-fillet-sets-tangency-weight.html">A tangent fillet set's tangency weight</a></li>
+<li><a href="../topics/support-regions.html">Support Regions</a></li>
+<li><a href="../topics/kerf-cuts.html">Kerf Cuts</a></li>
+<li><a href="../topics/punch.html">Punch</a></li>
+<li><a href="../topics/a-previews-answer-from-mitcad-cli-run.html">A preview's answer from mitcad-cli run</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scale Pattern – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="scale-pattern">Scale Pattern</h1>
+<pre><code class="language-json">{&quot;type&quot;: &quot;scale_pattern&quot;, &quot;objects&quot;: {&quot;type&quot;: &quot;features&quot;, &quot;features&quot;: [&quot;F4&quot;]},
+ &quot;quantity&quot;: 3, &quot;scale&quot;: 1.5, &quot;compute&quot;: &quot;identical&quot;}
+{&quot;type&quot;: &quot;scale_pattern&quot;, &quot;objects&quot;: {&quot;type&quot;: &quot;bodies&quot;, &quot;bodies&quot;: [&quot;F2.b0&quot;]},
+ &quot;quantity&quot;: 2, &quot;scale&quot;: 0.5, &quot;combine&quot;: false}</code></pre>
+<p>Copies scaled where they are (FreeCAD's Scaled transformation alone or first in a MultiTransform): element e of <code>quantity</code> is the objects scaled by 1 + (scale − 1) · e / (quantity − 1) about the centre of mass of the first object (a feature's tool, the first body); element 0 is the original. Otherwise a pattern whose elements do not move: <code>objects</code> (bodies, features; not faces, fillets, chamfers or sheet features), <code>compute</code>, <code>original_bodies</code>, <code>combine</code> (bodies) and <code>suppressed_elements</code> as there; copies of bodies are new bodies <code>&lt;pattern&gt;.b&lt;k&gt;</code>, faces <code>&lt;pattern&gt;:inst&lt;e&gt;(&lt;face&gt;)</code>. A pattern or mirror of it (patterns of patterns) places its scaled copies, so that a scale pattern and then a rectangular pattern of it give every scaled copy at every place. A factor must be positive. <code>scale_center</code>, <code>scales</code> (one run per element by default) and <code>skipped_copies</code> as for patterns.</p>
+<p>The patterns' and the mirror's <code>scale</code> scales the copies they make instead of adding scaled ones: each copy (of an inner pattern's copies too) about its own centre by its element's (or its run's, <code>scale_groups</code>, over <code>scale_copies</code>) factor; <code>scales</code> multiply.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

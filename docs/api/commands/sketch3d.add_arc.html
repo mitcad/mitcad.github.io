@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sketch3d.add_arc – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="sketch3dadd_arc"><code>sketch3d.add_arc</code></h1>
+<p>An arc, counter-clockwise about its normal.</p>
+<p>A command of <a href="../topics/3d-sketches-spatial_sketch-and-sketch3d.html">3D sketches: <code>spatial_sketch</code> and <code>sketch3d</code></a>. Run as <code>{&quot;cmd&quot;: &quot;sketch3d.add_arc&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>end</code></td><td>string or array of number or string</td><td>mm</td><td></td><td>yes</td><td>Its end: an existing point &quot;p&lt;n&gt;&quot;, or [x, y, z] in the sketch's frame for a new point; a coordinate is a number (mm) or a text, an expression of parameters (&quot;w&quot;, &quot;w/2&quot;, &quot;h + 3&quot;), kept as a dimension from the sketch's origin so that the point follows the parameters (model_reference {&quot;section&quot;: &quot;Point coordinates as expressions&quot;})</td></tr>
+<tr><td><code>mode</code></td><td>one of <code>three_point</code>, <code>center</code>, <code>tangent</code></td><td></td><td></td><td>yes</td><td>three_point (through), center (center, normal or normal_axis) or tangent (from)</td></tr>
+<tr><td><code>sketch</code></td><td>string</td><td></td><td></td><td>yes</td><td>The 3D sketch (its uid)</td></tr>
+<tr><td><code>start</code></td><td>string or array of number or string</td><td>mm</td><td></td><td>yes</td><td>Its start: an existing point &quot;p&lt;n&gt;&quot;, or [x, y, z] in the sketch's frame for a new point; a coordinate is a number (mm) or a text, an expression of parameters (&quot;w&quot;, &quot;w/2&quot;, &quot;h + 3&quot;), kept as a dimension from the sketch's origin so that the point follows the parameters (model_reference {&quot;section&quot;: &quot;Point coordinates as expressions&quot;})</td></tr>
+<tr><td><code>arc_length</code></td><td>number or string</td><td>mm or rad</td><td></td><td>no</td><td>A driving arc length: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (&quot;40 mm&quot;, &quot;w / 2&quot;, &quot;90 deg&quot;)</td></tr>
+<tr><td><code>center</code></td><td>string or array of number or string</td><td>mm</td><td></td><td>no</td><td>center: its centre: an existing point &quot;p&lt;n&gt;&quot;, or [x, y, z] in the sketch's frame for a new point; a coordinate is a number (mm) or a text, an expression of parameters (&quot;w&quot;, &quot;w/2&quot;, &quot;h + 3&quot;), kept as a dimension from the sketch's origin so that the point follows the parameters (model_reference {&quot;section&quot;: &quot;Point coordinates as expressions&quot;})</td></tr>
+<tr><td><code>construction</code></td><td>boolean</td><td></td><td><code>false</code></td><td>no</td><td>A construction arc</td></tr>
+<tr><td><code>end_source</code></td><td>string or object</td><td></td><td></td><td>no</td><td>Attaches the end: &quot;origin&quot;, or an object that names its kind by its keys ({&quot;body&quot;, &quot;vertex&quot;}, {&quot;body&quot;, &quot;edge&quot;, &quot;at&quot;}, {&quot;body&quot;, &quot;face&quot;}, {&quot;sketch&quot;, &quot;point&quot;}, {&quot;sketch&quot;, &quot;curve&quot;, &quot;at&quot;}, {&quot;feature&quot;}), with &quot;occurrence&quot; (and &quot;context&quot;) for another component's geometry</td></tr>
+<tr><td><code>from</code></td><td>string</td><td></td><td></td><td>no</td><td>tangent: the curve whose end start is (c&lt;n&gt;)</td></tr>
+<tr><td><code>normal</code></td><td>array of number</td><td></td><td></td><td>no</td><td>center: its normal: [x, y, z] in the sketch's frame (numbers only)</td></tr>
+<tr><td><code>normal_axis</code></td><td>one of <code>x</code>, <code>y</code>, <code>z</code></td><td></td><td></td><td>no</td><td>Keep Plane: the normal along this frame axis</td></tr>
+<tr><td><code>normal_sense</code></td><td>one of <code>positive</code>, <code>negative</code></td><td></td><td><code>positive</code></td><td>no</td><td>The normal's sense</td></tr>
+<tr><td><code>radius</code></td><td>number or string</td><td>mm or rad</td><td></td><td>no</td><td>A driving radius: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (&quot;40 mm&quot;, &quot;w / 2&quot;, &quot;90 deg&quot;)</td></tr>
+<tr><td><code>start_source</code></td><td>string or object</td><td></td><td></td><td>no</td><td>Attaches the start: &quot;origin&quot;, or an object that names its kind by its keys ({&quot;body&quot;, &quot;vertex&quot;}, {&quot;body&quot;, &quot;edge&quot;, &quot;at&quot;}, {&quot;body&quot;, &quot;face&quot;}, {&quot;sketch&quot;, &quot;point&quot;}, {&quot;sketch&quot;, &quot;curve&quot;, &quot;at&quot;}, {&quot;feature&quot;}), with &quot;occurrence&quot; (and &quot;context&quot;) for another component's geometry</td></tr>
+<tr><td><code>through</code></td><td>array of number</td><td></td><td></td><td>no</td><td>three_point: a place it passes (no point is made there): [x, y, z] in the sketch's frame (numbers only)</td></tr>
+</tbody></table></div>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;sketch3d.add_arc&quot;,
+  &quot;end&quot;: [
+    10,
+    0,
+    0
+  ],
+  &quot;mode&quot;: &quot;three_point&quot;,
+  &quot;sketch&quot;: &quot;F1&quot;,
+  &quot;start&quot;: [
+    0,
+    0,
+    0
+  ],
+  &quot;through&quot;: [
+    5,
+    5,
+    0
+  ]
+}</code></pre>
+<h2 id="result">Result</h2>
+<p>made, center, start, end.</p>
+<p><code>made</code> the arc, <code>center</code>, <code>start</code>, <code>end</code>; it runs counter-clockwise about its normal from start to end</p>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/3d-sketches-spatial_sketch-and-sketch3d.html#linked-references-of-3d-sketches">3D sketches: <code>spatial_sketch</code> and <code>sketch3d</code> › Linked references of 3D sketches</a></li>
+<li><a href="../topics/3d-sketches-spatial_sketch-and-sketch3d.html#points-on-faces-of-3d-sketches">3D sketches: <code>spatial_sketch</code> and <code>sketch3d</code> › Points on faces of 3D sketches</a></li>
+<li><a href="../topics/point-coordinates-as-expressions-in-3d-sketches.html">Point coordinates as expressions in 3D sketches</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

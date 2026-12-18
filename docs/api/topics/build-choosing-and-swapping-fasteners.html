@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BUILD: choosing and swapping fasteners – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="build-choosing-and-swapping-fasteners">BUILD: choosing and swapping fasteners</h1>
+<p>The wood fastener of a timber frame and of a spacing set, its size and count, and fasteners of a design made from another fastener where they are. The app's Timber tool chooses them in its Frame and Spacing modes, Swap Fastener swaps them (<em>Timber</em> and <em>Swap Fastener</em>).</p>
+<p><strong>A frame's fastener.</strong> <code>build_frame</code> (and a frame's <code>build_edit</code>) takes <code>fastener</code> (a wood screw or nail, <em>Wood fasteners</em>) and <code>fastener_count</code> (how many at each junction, default 2). With a row in <code>fastener.config</code> every junction gets that size (a nail <code>3.1x90</code>); without one each junction's are sized from its members, as <code>build_connect</code> sizes them. The definition keeps both: a frame laid out again drives the same fastener, size and count. The warnings are <code>build_connect</code>'s (the first ten).</p>
+<p><strong>The default fastener</strong>. The model takes the fastener it is given; without <code>fastener</code> a frame has none. The app's Timber tool sends, until the user chooses another, the library's default wood fastener: the one marked <code>wood.default</code> (<em>Timber parts</em>; <code>library_build_candidates</code> with <code>kind: wood</code> lists it first). MitCad's library marks <strong>Wood screw, countersunk</strong>, seated by its head's top (flush with the wood, <em>Seating</em> below), not the pan-head <strong>Connector screw</strong> (<code>head_underside</code>, for a metal connector's plate), which by name came first and stood proud of every default frame. Without a mark the app takes the first screw seated by its head's top.</p>
+<p><strong>A spacing set's fasteners.</strong> <code>build_place</code> with <code>spacing</code> takes <code>spacing.fastener</code> and <code>spacing.fastener_count</code> (as a frame's; none: no fasteners, the default). Each member is then fastened to its hosts: at every junction of a member with a part outside the set that has no connector (a joist on the beams it stands on and reaches, a deck board on each joist it crosses), <code>fastener_count</code> of them as <code>build_connect</code> drives them, in the same undo step as the set. The answer adds <code>fasteners</code>, the junctions fastened, and its <code>warnings</code> the fasteners'. The set keeps them in its definition: <code>build_edit</code> with <code>spacing</code> (which may change <code>fastener</code> and <code>fastener_count</code>) takes the set's fasteners away and drives them anew with the members, in its one undo step, and answers <code>fasteners</code> too; <code>build_remove</code> with <code>&quot;set&quot;: true</code> removes them with the set. A set's fasteners are the wood fasteners at junctions of exactly one of its members with another part; one connected there by hand is taken away with them when the set is laid out again. <code>build_edit</code> with <code>spacing.fastener</code> is class <code>remote</code>.</p>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;build_swap_fasteners&quot;, &quot;fasteners&quot;: [&quot;C41&quot;, &quot;C42&quot;],
+ &quot;part&quot;: {&quot;library&quot;: &quot;mitcad-parts&quot;, &quot;url&quot;: &quot;...&quot;, &quot;rev&quot;: &quot;...&quot;, &quot;component&quot;: &quot;ring-nail&quot;,
+          &quot;config&quot;: &quot;3.1x90&quot;}}</code></pre>
+<p><strong>Swapping fasteners.</strong> <code>build_swap_fasteners</code> (class <code>remote</code>; <code>model</code> with <code>part.source</code>) makes each fastener of <code>fasteners</code> (components of role <code>fastener</code>) from <code>part</code>, in place: the component, its occurrence, its derived part (another source and row), its joint (holding it by the new part's frame of the same kind) and its junction stay, so it stays where it is and what removes or lists it finds it as before; its name becomes the new designation. One undo step, <code>Swap 2 fasteners for Ring nail 3.1x90</code>.</p>
+<ul>
+<li><strong>Which can replace which.</strong> A wood screw or nail (a <code>wood</code> block) only another wood fastener (<code>... is no wood screw or nail: C41 is driven into timber</code>); a connector's nut, screw or washer only another fastener without <code>wood</code>, and when both name slot <code>systems</code>, one that fits (<code>the systems do not fit: ...</code>). Another part is refused (<code>... is no fastener</code>).</li>
+<li><strong>The size.</strong> <code>part.config</code> names the row. Left out, a wood fastener at a junction is sized from the junction's members as <code>build_connect</code> sizes it (once per junction); one without a junction (a hanger's screws) and a connector's fastener take the source's default row.</li>
+<li><strong>The warnings</strong> of each wood fastener at its junction for the new size, as <code>build_connect</code> gives them (embedment, edges, the member's end, through), numbered by the fastener's place at its junction.</li>
+<li>The answer: <code>swapped</code> (the components), <code>count</code>, <code>designation</code>, <code>sizes</code> (<code>[{component, config, diameter, length}]</code>, the diameter and length a wood fastener's) and <code>warnings</code>.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

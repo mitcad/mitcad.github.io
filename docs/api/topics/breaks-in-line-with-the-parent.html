@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Breaks in line with the parent – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="breaks-in-line-with-the-parent">Breaks in line with the parent</h1>
+<p>GitHub mitcad/. A projected view in line with its parent beside, above or below it (<code>aligned</code>, not turned on its own, not from a corner) shares with it, along the sheet axis both keep, the coordinate of its plane: both measure it from the component's origin, in first and third angle alike (one beside its parent shares the parent's y, one above or below its x). Such a view can take its parent's breaks across that axis.</p>
+<p>They are derived, not copied: adding, editing or removing the parent's breaks changes the view's. <code>view_map</code> closes these bands, so the sheet, the print and every export (PDF, SVG, DXF, DWG) draw the same view. In line, its anchor goes where the parent draws the anchor's coordinate (<code>aligned_place</code>), so that both close the same bands from the same place.</p>
+<ul>
+<li><code>add_drawing_view</code> takes <code>inherit_breaks</code> (on when left out for a view that can take them; <code>true</code> for another view is refused: <em>only a projected view in line with its parent beside, above or below it takes its parent's breaks</em>). The setting is made before the view is placed, so it is placed as short as its parent.</li>
+<li><code>edit_drawing_view</code> takes <code>inherit_breaks</code>: <code>true</code> drops the view's own breaks across the shared axis (the parent's take their place); <code>false</code> keeps the parent's bands it took as its own, so that the view looks as it did until they are edited or removed. An <code>add_break</code> or <code>breaks</code> across the shared axis of a view that inherits turns it off the same way (the parent's bands it took kept as its own, unless <code>breaks</code> gives them all again), so that the Break tool works on it as on any view; asked together with <code>inherit_breaks: true</code>, it is refused (<em>a view with Inherit Break on takes its breaks across this direction from its parent, not breaks of its own</em>). A view of a design file written before has it off and keeps its full length. It does nothing while the view is out of line (<code>aligned: false</code>, turned on its own); its own breaks then are all it has.</li>
+<li>The <code>drawing</code> query's views give <code>can_inherit_breaks</code>, <code>inherit_breaks</code> and <code>inherited_breaks</code> (the parent's bands it draws, in its coordinates); <code>breaks</code> stays its own.</li></ul>
+<p><strong>A break's sides by number.</strong> <code>edit_drawing_view</code> takes <code>edit_break</code>: <code>{&quot;index&quot;: n, &quot;from&quot;: mm, &quot;to&quot;: mm, &quot;gap&quot;: mm}</code>, the view's own break at that index (in <code>breaks</code>) with what is given changed: <code>from</code> and <code>to</code> in view millimetres along its direction (the model's millimetres from the component's origin as the view sees it, the same numbers in views in line with each other), <code>gap</code> paper millimetres. Refused: an index it does not have (<em>the view has no such break</em>), <code>from</code> not before <code>to</code> (<em>a break's start lies before its end</em>), a negative gap, and, by the drawing's check, a band that overlaps another (<em>its breaks overlap</em>).</p>
+<p><strong>Where a Break's clicks snap.</strong> The <code>drawing_pick</code> query takes <code>break</code> (<code>&quot;horizontal&quot;</code> or <code>&quot;vertical&quot;</code>, the Break's direction) with <code>want: &quot;snap&quot;</code>:</p>
+<ol>
+<li>On a view in line with its parent along that axis, a side of a band the parent takes out within <code>PICK_REACH</code> (3 mm of paper) of where this view shows that coordinate, or of the parent's break line for it (the line is drawn where the band closes, not where it lies): the nearest one. The answer's <code>at</code> is where this view shows the band's own side; <code>seen</code> is <code>&quot;break_side&quot;</code>, <code>pick</code> <code>{&quot;break_side&quot;: {&quot;view&quot;, &quot;at&quot;, &quot;side&quot;: &quot;start&quot; | &quot;end&quot;}}</code>.</li>
+<li>Else the view's points, as any line's click.</li>
+<li>Else, while the drawing's Snap to Grid is on, the click's coordinate along the direction on the sheet's grid (as <code>drawing_snap</code>'s <code>along</code> puts a break's side): <code>seen</code> <code>&quot;grid&quot;</code>, <code>pick</code> <code>{&quot;grid&quot;: true}</code>.</li></ol>
+<p>The application's Break tool snaps its clicks to the grid before the view's points; it asks <code>drawing_pick</code> first, and a band side of the parent (<code>seen</code> <code>&quot;break_side&quot;</code>) wins over the grid.</p>
+<p>A break added (<code>add_break</code> or <code>breaks</code>) without a <code>gap</code> whose two sides are those of a band of its parent's (within 1e-6 mm) takes that band's gap, so the two views keep the same length. Without <code>break</code> the query answers as before. The application's Break tool asks with its Direction; Shift or Alt asks nothing (the click stays where it is).</p>
+<p>The view panel: <em>Inherit Break</em> for a view that can take them, and each own break's <em>Break Start (mm)</em> and <em>Break End (mm)</em> (<em>Break N Start (mm)</em> with several), which run <code>edit_break</code>.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

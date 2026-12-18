@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A 3D sketch's loop in a plane of its own – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="a-3d-sketchs-loop-in-a-plane-of-its-own">A 3D sketch's loop in a plane of its own</h1>
+<p>A profile of curves (<code>profile_curves</code>) whose first entry is a 3D sketch may lie in one plane other than the sketch plane: a closed loop of lines rising out of the plane, such as the side of a pyramid (a base line, two lines up to the apex and a line between them). Its areas then lie in that plane: its normal is the one nearer the sketch's normal (where it is square to the sketch's normal, the one nearer the sketch's x axis, then its y axis), its x axis the sketch's x axis put into the plane (its y axis where the x axis is square to the plane), its origin the sketch origin's foot on the plane. Extrude goes along that normal (<code>flip</code> the other way), Revolve and Sweep take the areas in that plane. The side faces keep their curves' names (<code>F4:side(c6[c5,c7])</code>), so a later edit of the sketch that keeps the loop keeps them. Curves that lie in no one plane are refused as before (<code>the profile's curves do not lie in one plane</code>). Where the lines up to the apex are cut by the line between them, <code>portions</code> choose the part below the cut, as for any cut curve.</p>
+<p>An imported design's sketch whose own lines leave its plane comes in as such a 3D sketch, and an extrusion of a loop of them as such a profile of curves (&quot;Sketches whose own lines leave their plane&quot;).</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

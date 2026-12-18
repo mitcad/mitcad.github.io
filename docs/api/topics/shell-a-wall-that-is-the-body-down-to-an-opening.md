@@ -1,0 +1,8 @@
+# Shell: a wall that is the body down to an opening
+
+A shell's warning names the faces without an inside of the wall ("the wall does not fit under … faces; the body is left solid there", "the inside of the wall runs past …", see the `shell` section). It now leaves out the faces whose part is no more than the walls asked for, ending on an opening (GitHub mitcad/, the reporter's later screenshots):
+
+- a face whose wall reaches exactly to a removed face: under every point of it, along its normal into the body, the body ends first on a removed face as deep as the face's wall (its own thickness, or the shell's), within a micrometre, judged at a 15 by 15 grid of points over the face (a narrow ring round a wide body gets no point of a coarser grid). The body under it is that wall (a plate 3 mm thick under a step beside a tapered body, shelled 3 mm inside with its bottom open; a flange 8 mm high whose top has a wall of its own of 8 mm);
+- a face without an inside whose inside would lie within the wall of such a face: the point the face's wall deep under each point of it is in the body and no further from one of those faces than that face's wall (the plate's short corner side under the step, the flange's side and a chamfer between it and the flange's top).
+
+A part thinner than two walls with both its faces kept (a fin, a pin, a thin flange), a rounding or a strip the inside runs past, and a face whose part is deeper than its wall but has no inside are still named, as is a wall thinner than given beside them. The result is the same solid as before; only the warning is left out where nothing is left solid beyond the walls.

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trace Image – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="trace-image">Trace Image</h1>
+<p>An <a href="../topics/image-references.html">image reference</a> that lies on a sketch's plane, or on a plane parallel to it, traced into the sketch's own curves: ordinary lines, arcs, circles and splines that can be edited, dimensioned and profiled at once (closed outlines make profiles). One undo step, <code>Trace Image into Sketch1</code>; the image is not changed.</p>
+<div class="table"><table>
+<thead><tr><th>Command / query</th><th>Fields</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>trace_image_reference</code></td><td><code>name</code> (the image reference), <code>sketch</code>; <code>mode</code> (<code>whole</code>, the default, <code>region</code>, <code>magnetic</code> or <code>corridor</code>) with its inputs; the settings below</td><td>the sketch edit's fields (<code>entities</code>, <code>constraints</code>, <code>status</code>, …), <code>curves</code> (the curves made, <code>c&lt;n&gt;</code>, path by path), <code>relations</code> (horizontal, vertical and tangent relations added), <code>lines</code>, <code>arcs</code>, <code>circles</code>, <code>splines</code>, <code>loops</code> (closed outlines), <code>deviation</code> (mm: the largest distance of a traced point from its curves), <code>tolerance</code>, <code>least_size</code>, <code>pixel_size</code> (mm, the image's pixel in the sketch), <code>detected</code> (what <code>auto</code> chose, or null), <code>level</code> (the ink's level used, 0 to 1), <code>left_out</code> (outlines and lines smaller than the least size), <code>warnings</code>, <code>notes</code></td></tr>
+<tr><td><code>image_reference_trace</code> query</td><td>the same</td><td><code>curves</code>: per traced path <code>{closed, curves}</code>, each curve <code>{type: line, start, end}</code>, <code>{type: arc, center, start, end, ccw}</code>, <code>{type: circle, center, radius}</code> or <code>{type: spline, control, knots, closed}</code> in the sketch's coordinates; <code>paths</code>: the traced paths before fitting, <code>{points, closed}</code>; and the counts and settings as the command's. Changes nothing (a tool's live preview)</td></tr>
+</tbody></table></div>
+<p>Every place is in the sketch's coordinates (mm).</p>
+<ul>
+<li><strong><code>whole</code></strong>: every outline (or middle line, or edge) of the image.</li>
+<li><strong><code>region</code></strong>: only what lies inside <code>box</code> (two opposite corners along the sketch's axes), <code>polygon</code> (its corners) or <code>strokes</code> (polylines painted <code>brush_width</code> mm wide); an outline that leaves the region is cut where it leaves.</li>
+<li><strong><code>magnetic</code></strong> (live wire): <code>points</code>, at least two, in order; <code>closed</code> runs back to the first. Each point moves to the strongest edge within six of the image's pixels, and between neighbouring points the path follows the strongest edge: the least-cost path over the pixels, an edge pixel costing little and a strong gradient less than a weak one.</li>
+<li><strong><code>corridor</code></strong>: the polyline <code>corridor</code> brushed <code>brush_width</code> mm wide. When the ink inside the corridor is one thin stroke (narrower than half the brush, meeting the corridor's sides only where it enters and leaves) that joins its two ends, its middle line; else the one edge that runs inside the corridor from its start to its end (refused when the path found runs mostly off edges).</li></ul>
+<p>What the whole image or a region is traced into, <code>detect</code>:</p>
+<ul>
+<li><code>outline</code>: the ink's outlines at a brightness <code>level</code> (0 black to 1 white; Otsu's level when left out), by marching squares between the pixels' centres: closed loops at sub-pixel places. The ink is the darker side unless the darker pixels are most of the image (a light drawing on a dark ground); the image's border counts as paper, so ink that runs off the image is closed along it.</li>
+<li><code>centerline</code>: the middle lines of thin strokes (the ink thinned to lines one pixel wide, after Zhang and Suen), as chains between their ends and where they branch; chains that meet share their end point.</li>
+<li><code>edges</code>: the image's edges after Canny (Gaussian smoothing, Sobel's gradient, thinning to its ridge at sub-pixel places, two contrast thresholds with hysteresis), for a photo.</li>
+<li><code>auto</code> (the default): <code>centerline</code> when the ink is thin strokes (twice its area over its border, about a stroke's width, at most eight pixels), else <code>outline</code>.</li></ul>
+<p>The settings:</p>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Default</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>tolerance</code></td><td>1.5 pixels</td><td>Straightness: the largest distance of the curves from the traced path (mm, at least half a pixel). Small follows the pixels closely, large gives long straight lines and wide arcs</td></tr>
+<tr><td><code>corner_angle</code></td><td>30</td><td>Degrees: where the path turns more sharply than this within a short stretch (two pixels or the tolerance on each side, the turn gathered at one place), a corner is kept sharp</td></tr>
+<tr><td><code>curves</code></td><td><code>lines_arcs</code></td><td><code>lines_arcs</code>: lines, arcs and circles only; <code>splines</code>: a stretch between corners whose lines and arcs have three arcs in a row (a freeform curve) becomes one cubic spline fitted within the tolerance; fillets and slots stay lines and arcs</td></tr>
+<tr><td><code>least_size</code></td><td>10 pixels</td><td>mm: loops whose bounding box is smaller on both sides, and open lines shorter, are left out (<code>left_out</code>)</td></tr>
+<tr><td><code>sensitivity</code></td><td>0.5</td><td>Edges (the <code>edges</code>, <code>magnetic</code> and <code>corridor</code> modes): the brightness step an edge needs, from 0.5 at 0 to 0.02 at 1</td></tr>
+<tr><td><code>level</code></td><td>automatic</td><td>The ink's level for <code>outline</code> and <code>centerline</code></td></tr>
+<tr><td><code>constraints</code></td><td>true</td><td>Relations where they are evident: a line within three degrees and the tolerance of the sketch's horizontal or vertical is constrained so; an arc or spline that joins its neighbour smoothly (no corner, within ten degrees) is tangent to it; a closed spline is smooth where it closes. Neighbouring curves share their end points always. When the sketch does not solve with the relations, the curves are added without them and a warning says so</td></tr>
+</tbody></table></div>
+<p>The fit: a closed path whose points all lie within the tolerance of one circle is a circle. Otherwise the path is cut at its corners, and each stretch between them into runs from its start on, each as long as a straight line between its ends or an arc through its ends (its centre on their bisector) stays within the tolerance of every point; the arc is taken where it reaches clearly further. A line is then the best line through its points (total least squares); two lines meeting at a corner end where they cross; a line and an arc that join smoothly end where the line touches the arc's circle, both fitted without the few points a run reaches past its curve. A closed path without corners starts where it bends most, and once more inside its last piece when that piece and its first are one line or arc.</p>
+<p>Images: PNG (every colour type, depth and interlacing), BMP (1 to 32 bits, RLE) and baseline JPEG are decoded by the model itself; colours count by their brightness, transparent pixels as white paper. A progressive JPEG, WebP and HEIF image is refused in words (insert it as a PNG or baseline JPEG image). An image of more than 16 million pixels is traced whole at a whole fraction of its size (a note says so); a region, the magnetic path and a corridor are traced at full size in the part of the image around them.</p>
+<p>Refused in words: an image reference or a sketch that is not there, an image on a plane that is not parallel to the sketch's (&quot;the image does not lie on the sketch's plane or a plane parallel to it&quot;), a mode without its inputs, a tolerance or brush width not greater than zero, a sensitivity or level outside 0 to 1, a corner angle outside 1 to 179 degrees, and a trace that finds nothing (&quot;the image has no outlines or lines to trace&quot;, &quot;the region holds no outlines or lines to trace&quot;, &quot;no edge was found between the points&quot;, &quot;no edge or stroke runs along the corridor&quot;; for the whole image and a region, followed by &quot;all it has (holds) is smaller than the least size&quot; when that is why).</p>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;trace_image_reference&quot;, &quot;name&quot;: &quot;Image1&quot;, &quot;sketch&quot;: &quot;F2&quot;}
+{&quot;cmd&quot;: &quot;trace_image_reference&quot;, &quot;name&quot;: &quot;Image1&quot;, &quot;sketch&quot;: &quot;F2&quot;, &quot;mode&quot;: &quot;region&quot;, &quot;box&quot;: [[0, 0], [60, 40]], &quot;tolerance&quot;: 0.2}
+{&quot;cmd&quot;: &quot;trace_image_reference&quot;, &quot;name&quot;: &quot;Image1&quot;, &quot;sketch&quot;: &quot;F2&quot;, &quot;mode&quot;: &quot;magnetic&quot;, &quot;points&quot;: [[0, 0], [40, 0], [40, 25]], &quot;closed&quot;: true}
+{&quot;cmd&quot;: &quot;trace_image_reference&quot;, &quot;name&quot;: &quot;Image1&quot;, &quot;sketch&quot;: &quot;F2&quot;, &quot;mode&quot;: &quot;corridor&quot;, &quot;corridor&quot;: [[0, 5], [30, 6], [60, 5]], &quot;brush_width&quot;: 4}</code></pre>
+<p>The sketch's <strong>Trace Image</strong> command (<code>sketch.trace_image</code>, app/COMMANDS.md &quot;Trace Image&quot;) previews the command with its panel's settings and keeps it on OK; the live piece of its magnetic path, from the last point to the pointer, is <code>image_reference_trace</code> with two <code>points</code>, <code>least_size</code> 0 and <code>constraints</code> false, read at each move of the pointer. The image decoded last is kept by its format and its file's SHA-256, so that tracing the same image again does not decode it again.</p>
+<p>Classes: both are the model's own.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

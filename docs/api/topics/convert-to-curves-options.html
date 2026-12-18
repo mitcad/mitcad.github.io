@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Convert to Curve's options – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="convert-to-curves-options">Convert to Curve's options</h1>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>keep_originals</code></td><td>bool, default false</td><td>Keep Originals: the pieces stay, as construction geometry, with their points, constraints and dimensions.</td></tr>
+<tr><td><code>max_control_points</code></td><td>whole number 4–60, optional</td><td>Maximum Control Points: replaces the automatic budget (the pieces' need plus three, at most 60), also to raise it. 3, 61 or 4.5: &quot;Maximum Control Points must be a whole number from 4 to 60&quot;.</td></tr>
+<tr><td><code>keep_corners</code></td><td>bool, default false</td><td>Keep Sharp Corners (open paths): a join where the pieces' one-sided directions turn by more than <code>corner_angle</code> (+1e-9 rad) stays a corner.</td></tr>
+<tr><td><code>corner_angle</code></td><td>degrees 0–180, default 30</td><td>The corner angle.</td></tr>
+<tr><td><code>endpoint_conditions</code></td><td><code>[{&quot;point&quot;: &quot;p&lt;n&gt;&quot;, &quot;condition&quot;: &quot;position&quot; | &quot;tangent&quot;}]</code>, optional</td><td>At the path's end points: Position (on the point) or Tangent (on the point, in the end piece's own direction there, its length free). A point that is not an end, an end named twice, a closed loop or another word is refused.</td></tr>
+</tbody></table></div>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;sketch.convert_to_curve&quot;, &quot;sketch&quot;: &quot;F1&quot;, &quot;curves&quot;: [&quot;c4&quot;, &quot;c5&quot;],
+ &quot;keep_originals&quot;: true, &quot;max_control_points&quot;: 12,
+ &quot;endpoint_conditions&quot;: [{&quot;point&quot;: &quot;p1&quot;, &quot;condition&quot;: &quot;tangent&quot;}]}</code></pre>
+<ul>
+<li><strong>Mixed paths.</strong> Two or more joined lines, arcs, elliptical arcs, open splines (both kinds) and conics in any mix, one open path or one simple closed loop; a closed loop with arcs (a slot) is fitted as a closed spline by the closed fit. A closed loop of lines still needs three. A single piece, a fork, separate groups, circles, closed splines, centerlines, equation curves, conics whose Rho follows a parameter, projected, fixed, offset, patterned or block pieces and a mix of construction and ordinary pieces stay refused.</li>
+<li><strong>Keep Originals.</strong> The pieces turn construction and keep their points, constraints and dimensions; no constraint is added to the spline. The spline keeps the path's construction status and reuses the open path's end points or the closed loop's join. What blocked only because the pieces went no longer does: other curves on inner points, constraints tying the pieces to other geometry, driving dimensions, fixed or shared inner points, a loop held at more than one joint. A later feature that uses the path or a profile it bounds is still refused (the pieces turning construction changes that profile). A one-time fit: editing the originals later does not refit the spline; its shared end points still move with their constraints.</li>
+<li><strong>End conditions.</strong> At each end, by default Tangent where the end piece has a Tangent or Smooth relation there to a curve outside the path (at that end point, or without <code>at</code> on a curve that uses it), else Position. Without Keep Originals such a Tangent relation moves to the spline (its piece replaced by the spline, listed in <code>moved</code>); with Position there it is refused as a tie (&quot;a Tangent constraint at an end of the path ties it to other geometry: make that end Tangent or delete the constraint, then convert&quot;), and a Smooth relation on an end piece that goes is refused either way. With Keep Originals the relations stay on the originals. The fit (<code>EndTangents</code>) puts the second control point on the end piece's direction from the end point (the last but one against it), at the distance that fits best; a fit that would turn the direction back is refused (&quot;no smooth curve keeps the direction of the path at its ends within the tolerance&quot;).</li>
+<li><strong>Keep Sharp Corners.</strong> The path is split at its corners; each stretch of two or more pieces becomes its own spline on the corner points, leaving and arriving in its own end pieces' one-sided directions there; a one-piece stretch stays as it is, with its constraints. The Auto tolerance is worked out once from all pieces, the budget per stretch. All or nothing: one stretch that misses the tolerance keeps the whole path. A closed loop with it is refused (&quot;Keep Sharp Corners takes an open path&quot;); a path whose every join is a corner says there is nothing to convert. Constraints between a converted piece and a piece left as it is go with the converted piece.</li>
+<li><strong>Maximum Control Points.</strong> Given, it is the budget of each fit; a closed fit starts with fewer than its three spans when the budget leaves no room. A fit that misses the tolerance: &quot;the closest smooth curve with at most N control points is X mm off the path, more than the tolerance of Y mm: raise the tolerance or Maximum Control Points&quot;.</li>
+<li><strong>Result.</strong> <code>made</code> lists every spline in path order; <code>replaced</code> the pieces converted (kept as construction with Keep Originals); <code>moved</code> the Tangent relations now on a spline; <code>kept_originals</code>; <code>end_conditions</code> (<code>[&quot;position&quot; | &quot;tangent&quot;, …]</code> at the start and the end, empty for a closed loop); <code>stretches</code> (per stretch in path order <code>{&quot;pieces&quot;, &quot;spline&quot;, &quot;deviation&quot;, &quot;control_points&quot;}</code>, or <code>{&quot;pieces&quot;: [&quot;c&lt;n&gt;&quot;], &quot;unchanged&quot;: true}</code> for a piece left as it was); <code>deviation</code> and <code>control_points</code> are the largest of the splines'.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

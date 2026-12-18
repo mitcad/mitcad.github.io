@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A joint origin on a point aimed along a direction – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="a-joint-origin-on-a-point-aimed-along-a-direction">A joint origin on a point aimed along a direction</h1>
+<p>A joint's origin on a point (a vertex, a sketch point, a construction point, the origin point or a fixed point) resolves to the point with its component's axes (Kinds and frames). Its <code>direction</code> turns that frame (GitHub mitcad/aiming a corner along one of its edges without a joint origin feature in the part):</p>
+<pre><code class="language-json">{&quot;occurrence&quot;: &quot;O2&quot;,
+ &quot;geometry&quot;: {&quot;body&quot;: &quot;F4.b0&quot;, &quot;vertex&quot;: &quot;V{…}&quot;},
+ &quot;direction&quot;: {&quot;geometry&quot;: {&quot;body&quot;: &quot;F4.b0&quot;, &quot;edge&quot;: &quot;E{…}&quot;}, &quot;reverse&quot;: true}}</code></pre>
+<ul>
+<li><code>direction.geometry</code> is a reference with an axis, of the component the origin's path ends in: a straight edge (from its start to its end), a circular edge, a sketch line, an origin, construction or fixed axis, or a cylindrical, conical or toroidal face (their axes as <code>resolve_axis</code> gives them). A plane, a point or a body is refused, and so is geometry of another component.</li>
+<li>The frame stays at the point; its z axis points along the direction (<code>reverse</code>: the other way) and its x axis is the default for that z (the model X projected across z, Y when z is along X), as any frame along an axis has it. <code>frame_override</code> then applies to the turned frame, and <code>offset</code>, <code>angle</code> and <code>flip</code> as for any origin.</li>
+<li>The direction is a reference, not a vector: when the point moves or the geometry turns, the next recompute moves or turns the frame with it. While a linked design is shown by its envelope, the direction's frame is kept with the origin's and its z axis used.</li>
+<li>A direction on another origin (a face, an edge, a plane) is refused (&quot;a direction is only for an origin on a point&quot;), and so is one in a constraint row's or a motion link's reference (&quot;only a joint's origin on a point takes a direction&quot;). Joints' and as-built joints' origins take it; origins without one resolve as before.</li>
+<li><code>add_joint</code> and <code>add_as_built_joint</code> take <code>direction</code> in an origin; the <code>joint_frame</code> query takes <code>direction</code> beside <code>geometry</code>, so that a panel shows the turned frame before the joint exists; the <code>joints</code> query lists each side's <code>direction</code>.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

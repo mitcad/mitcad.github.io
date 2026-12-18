@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edit Offset between One Side and a pair – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="edit-offset-between-one-side-and-a-pair">Edit Offset between One Side and a pair</h1>
+<p><code>sketch.edit_offset</code>'s <code>direction</code> also changes an offset between one side and a pair of both sides, each change one command and one undo step:</p>
+<ul>
+<li>An offset to one side with <code>&quot;two_sides&quot;</code> and <code>distance2</code> (required: <code>two_sides needs distance2, the other side's distance</code>), or with <code>&quot;symmetric&quot;</code> (no <code>distance2</code>: <code>a symmetric offset has one distance for both sides; leave out the second</code>): <code>distance</code> and <code>flip</code> edit it as before, then its other side is made as <code>sketch.offset</code> makes it (which <code>offset_both_sides</code> uses too): the same chain (the record's <code>curves</code>) on the other side of the source, the same <code>corners</code>, by <code>distance2</code> (above zero) or, Symmetric, by the offset's own parameter. The two records name each other in <code>pair</code>. A second side that cannot be made fails the command and nothing changes: <code>the second side cannot be offset: &lt;why&gt;</code> (an error of the edited side's own edit is <code>the first side cannot be offset: &lt;why&gt;</code>).</li>
+<li>A pair with <code>&quot;one_side&quot;</code>: the picked offset is kept and edited by <code>distance</code> and <code>flip</code> as an offset to one side; the other side goes with the curves it made and the points only they use, as deleting those curves does (an offset of them goes, its curves stay). The kept record has no <code>pair</code> and no <code>symmetric</code>; a Symmetric pair's parameter stays the kept side's. <code>distance2</code> is refused with it (<code>distance2 is the other side's distance of two_sides only</code>).</li>
+<li>An offset to one side with <code>&quot;one_side&quot;</code> is edited as without <code>direction</code>.</li></ul>
+<p>The edit's <code>made</code> lists the picked side's curves, then the other side's (one side only after <code>&quot;one_side&quot;</code>).</p>
+<p>Edit Offset's panel offers <strong>Direction</strong> One Side, Two Sides and Symmetric on every offset and sends these.</p>
+<h2 id="a-modelled-thread-whose-face-no-longer-fits-its-size">A modelled thread whose face no longer fits its size</h2>
+<p>A modelled thread's size is its own: when a change makes its face too wide (a hole not narrower than the size's major diameter) or too thin (a shaft not thicker than the size's minor diameter, each limit moved outwards by <code>radial_clearance</code>), the thread fails, and its message says so in words, with the diameters in the design's length unit: &quot;the thread's size M12x1.75 does not fit its hole: the hole is Ø14 mm, not narrower than the size's major diameter Ø12 mm; the size does not follow the hole, so choose one that fits&quot; (on a shaft: &quot;does not fit its shaft: the shaft is Ø…, not thicker than the size's minor diameter Ø…&quot;). A cosmetic thread is made and warns as in &quot;A thread's fit to its face: warnings&quot; above.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

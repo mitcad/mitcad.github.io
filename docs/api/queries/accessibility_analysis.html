@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>accessibility_analysis – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="accessibility_analysis"><code>accessibility_analysis</code></h1>
+<p>Analyzes which faces of bodies a tool reaches from a direction or a plane, with the rest of the design in the way and an optional tool radius, and gives each face as accessible, partly accessible or not accessible with the areas.</p>
+<p>A query of <a href="../topics/accessibility-analysis.html">Accessibility analysis</a>. Asked as <code>{&quot;query&quot;: &quot;accessibility_analysis&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>bodies</code></td><td></td><td></td><td></td><td></td><td>(all at the marker when empty or left out)</td></tr>
+<tr><td><code>method</code></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td><code>direction</code></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td><code>plane</code></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td><code>occurrence</code></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td><code>flip</code></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td><code>tool_radius</code></td><td></td><td></td><td></td><td></td><td>(0)</td></tr>
+<tr><td><code>obstacles</code></td><td></td><td></td><td></td><td></td><td>(every shown body when left out or null) as above</td></tr>
+<tr><td><code>deviation</code></td><td>value</td><td>mm</td><td></td><td></td><td>(mm; the 3MF export's 0.03 when left out)</td></tr>
+<tr><td><code>triangles</code></td><td></td><td></td><td></td><td></td><td>(true; false: the numbers and faces only)</td></tr>
+</tbody></table></div>
+<p>The fields as the reference lists them; a blank Required means it does not say.</p>
+<h2 id="example">Example</h2>
+<p>The reference has no example of it.</p>
+<h2 id="result">Result</h2>
+<p><code>direction</code> (unit, design coordinates) or <code>plane</code> {<code>origin</code>, <code>normal</code>}, <code>method</code>, <code>tool_radius</code>, <code>obstacles</code> (how many placed bodies are in the way), <code>bodies</code>: [{<code>body</code>, <code>name</code>, <code>area</code>, <code>accessible_area</code>, <code>partial_area</code>, <code>inaccessible_area</code> (mm²), <code>accessible_share</code>, <code>partial_share</code>, <code>inaccessible_share</code> (0 to 1), <code>reached_area</code>, <code>reached_share</code>, <code>faces</code>: [{<code>face</code> (its topological name; null for a mesh body), <code>index</code> (in the kernel's order), <code>class</code>, <code>area</code>, <code>reached_share</code>, <code>min</code>, <code>max</code> (the box around it, design coordinates)}], <code>triangles</code>: {<code>accessible</code>, <code>partial</code>, <code>inaccessible</code>: [[x, y, z, x, y, z, x, y, z], …] (each face's triangles in its face's class)}}], and <code>area</code>, the three classes' areas and shares, <code>reached_area</code> and <code>reached_share</code> of all of them</p>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/long-live-queries-as-model-jobs.html">Long live queries as model jobs</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

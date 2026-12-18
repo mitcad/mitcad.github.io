@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mesh triangles picked one by one: the mesh_triangles query – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="mesh-triangles-picked-one-by-one-the-mesh_triangles-query">Mesh triangles picked one by one: the mesh_triangles query</h1>
+<pre><code class="language-json">{&quot;query&quot;: &quot;mesh_triangles&quot;, &quot;body&quot;: &quot;F2.b0&quot;, &quot;point&quot;: [8, 2, 10]}</code></pre>
+<pre><code class="language-json">{&quot;query&quot;: &quot;mesh_triangles&quot;, &quot;body&quot;: &quot;F2.b0&quot;, &quot;triangles&quot;: [17, 18]}</code></pre>
+<p>A mesh body's triangles, numbered as <code>mesh_remove</code>'s <code>triangles</code> takes them (the mesh after its corners are joined: the stored order, triangles without three corners left out). With <code>point</code> (in the coordinates of the body's component, where a click hit the mesh): the triangle nearest to it, with <code>distance</code> (mm) from the point; with <code>triangles</code>: those numbers, a number past the mesh's triangles left out. One of the two, not both. Result: <code>body</code>, <code>count</code> (the mesh's triangles) and <code>triangles</code>: [{<code>triangle</code> (its number), <code>corners</code> (its three corners, [x, y, z] each, in the body's coordinates), <code>distance</code> (with <code>point</code> only)}], empty for a mesh without triangles. Refused for a body that is no mesh body.</p>
+<p>The Remove Region panel's <strong>Select With</strong> <strong>Triangles</strong> asks it for each click on the mesh and sends the triangles picked as <code>mesh_remove</code>'s <code>triangles</code> (app/COMMANDS.md, &quot;Remove Region's Triangles&quot;); the feature itself is unchanged.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

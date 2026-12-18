@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The order of occurrences among their siblings – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="the-order-of-occurrences-among-their-siblings">The order of occurrences among their siblings</h1>
+<p>A parent component's occurrences are kept in an order: the order the browser and the queries (<code>components</code>, <code>instances</code>) list them in, kept in the design file by the order of <code>occurrences</code> (a file saved before opens as it is). A new occurrence comes last.</p>
+<div class="table"><table>
+<thead><tr><th>Command</th><th>Fields</th><th>Effect</th></tr></thead>
+<tbody>
+<tr><td><code>reorder_occurrence</code></td><td><code>occurrence</code> (uid, name or path), <code>index</code> (its new place among the occurrences of its parent, counted without those moved; 0: first), <code>with</code> (other occurrences of the same parent that follow it, in this order; default none)</td><td>undo step <code>Reorder Arm:2</code> (several: <code>Reorder 3 Components</code>) unless the order does not change; nothing recomputed; result <code>index</code> (its place now)</td></tr>
+</tbody></table></div>
+<ul>
+<li>Placements, joints, rigid groups and the timeline stay as they are; only the order changes. The occurrences of other parents keep their places in <code>occurrences</code>.</li>
+<li><strong>Refused:</strong> an <code>index</code> past the end (more than the number of the parent's other occurrences); occurrences of different parents; a parent linked from another file (its order is the file's).</li>
+<li>The browser's folders keep their places: the application moves a row within its folder by placing the folder's occurrences together where its first one is (<code>with</code>), so that the folders stay in the order of their first occurrences.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

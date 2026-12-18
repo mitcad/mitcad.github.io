@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One part of a library design inserted alone – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="one-part-of-a-library-design-inserted-alone">One part of a library design inserted alone</h1>
+<p>Insert from Library offers, for a library design of several parts (Library designs of several parts), every part or one part alone: the application's choice goes as <code>insert_component</code>'s <code>library.part</code> (app/COMMANDS.md, &quot;A design of several parts&quot;).</p>
+<ul>
+<li><strong>Each part's frames.</strong> <code>library_show</code> gives each part of a component (<code>components[].parts</code>) its own mount frames, <code>frames</code> (the names, in the design's order), as the insert gives them to the part's component: the frames the part's <code>mounts</code> names, then the frames whose joint origin lies on one of its bodies, and a frame on no part's body with the first part. Read from the design as saved (a body only some options make is not counted); left out when the design cannot be read. Place Part offers a part inserted alone only these.</li>
+<li><strong>Paste New of a part.</strong> A linked component is copied as its bodies (a base feature) without its library record, so a copy of a part's occurrence joins no options group: Edit Options on the parts inserted together leaves it as it is, and it has no options of its own (<code>set_component_parameters</code> on it is refused). Copy and Paste (<code>copy_occurrence</code>) places the same component again, which stays in its group as every occurrence of it does.</li>
+<li><strong>3MF.</strong> Each part is a component with its own body: a 3MF file of the design has a mesh object of each, and on the print bed with each part's occurrence sent whole (<code>whole</code>) an object of each, named after its occurrence (<code>Carry case Lid:1</code>).</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

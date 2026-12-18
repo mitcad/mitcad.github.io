@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Joins and cuts across the seam of a face of revolution – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="joins-and-cuts-across-the-seam-of-a-face-of-revolution">Joins and cuts across the seam of a face of revolution</h1>
+<p>A face that goes once round an axis (the side of a full <code>revolve</code>, a cylinder, cone, sphere or torus between two boundary loops that each go round the axis) has a seam edge: the line where its surface closes on itself, which the face uses on both of its sides (a revolve's seam lies where its profile is). A tool body whose face lies on such a face across that line left the geometry kernel's join or cut invalid: it took the seam for an edge lying on the tool's face and built the faces on both sides of it wrong. That is what a Circular Pattern of an emboss (or a rib, or an extrusion joined up to the face) about a revolved body's axis gives when a copy lands on the seam: the copy's foot is the original's foot turned, on the same surface. GitHub mitcad/: four embosses with their roundings round a vase, Adjust, Identical and Optimized all refused with <code>the boolean operation produced an invalid shape: the tool body runs along a curved face of the body right on its seam, …</code>.</p>
+<ul>
+<li>An exact join, cut or intersection whose result is invalid, or that fails outright, is made again on the bodies whose faces of that kind have a seam the tool comes within 0.01 mm of, each such face rebuilt with its seam moved: to the middle of the widest range of angles about the axis that neither the tool body nor the face's own holes reach (three degrees kept clear of both), on its surface turned about the axis by that angle (the same points, parameterized from there on). The edges of the face's two loops where the new seam meets them are split there, in the neighbouring faces too; the old seam edge goes. The face keeps its names, the body its volume and faces; the operation's result is kept where it is valid. Where no seam can be moved (a hole of the face across every free angle, a tool reaching round the axis, a loop that does not go round it once), or the operation fails there too, the first refusal stands in its own words.</li>
+<li>Nothing changes for an operation that builds without it: a pattern away from a seam, the other Compute Options' results elsewhere, the words of a refusal that the moved seam does not help.</li>
+<li>A join that leaves no solid at all, also after its fuzzy retries, is made once more with the geometry kernel's gluing of shifted shapes (the faces' edges and vertices intersected, no section curves of face pairs) and kept only where that is the union of the bodies that merely touch: one valid body holding the tool and every target, no target holding material in common with the tool (no ball inside both, as a cut that removes nothing is tested), of their volumes added up within 1e-6 (the integrals' noise: the reported vase's three copies came to 0.32 mm3 of 438337); otherwise <code>the join gave an empty result</code> stands. Optimized on the reported vase, with or without a copy near the seam, joins the material the emboss and its rounding added, whose rounding band is tangent to the vase's spline face along the foot: the exact join of those copies left no solid (the section of the band and the face, tangent along a curve, was lost), though the copies only stand on the face.</li>
+<li>The reported vase's pattern is still built one copy after another, for another reason its trace gives: the emboss's side and its rounding come in two pieces each (<code>…#0</code>, <code>…#1</code>), which the build-once does not name as the copy-by-copy build does (the copies number the pieces after the pattern's name, in their own order).</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The eyes of a component's folders – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="the-eyes-of-a-components-folders">The eyes of a component's folders</h1>
+<div class="table"><table>
+<thead><tr><th>Command</th><th>Fields</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>set_folder_visible</code></td><td><code>component</code> (an id such as <code>C1</code> or a component's name; left out: the root, <code>C0</code>), <code>folder</code> (<code>bodies</code>, <code>sketches</code>, <code>construction</code>, <code>origins</code> (the component's origin and joint origins), or the root's <code>annotations</code>), <code>visible</code></td><td>undo step <code>Hide Sketches</code> / <code>Show Bodies</code> / <code>Hide Construction</code> / <code>Hide Annotations</code> / <code>Show Origins</code> unless nothing changes; nothing recomputed; a component that is not there is refused, and <code>annotations</code> of another component than the root (<code>only the root has an Annotations folder</code>)</td></tr>
+</tbody></table></div>
+<ul>
+<li>A design saved before it opens with every folder shown. The application allows it in read-only documents.</li>
+<li>A hidden folder leaves everything in it out of the view: <code>bodies</code> the component's bodies (the <code>instances</code> query and what reads it, as an occurrence's light bulb does; the command previews too), <code>sketches</code> its sketches (planar and 3D), <code>construction</code> its construction planes, axes, points and Intersection Curves. The component's folder is one for all its occurrences. No item's own light bulb (<code>set_feature_visible</code>, <code>set_body_visible</code>) and no body's Show When condition changes, and they can still be changed while the folder is hidden: showing the folder again shows what they show.</li>
+<li><code>annotations</code>: the root's Annotations folder in the Browser, which holds all the design's annotations (the <code>annotations</code> query's). Hidden, the application draws none of them in the view and none can be picked there; each one's own light bulb (<code>set_measurement_visible</code>, <code>edit_annotation</code>'s <code>visible</code>) stays as it is and can still be changed, and the <code>annotations</code> query lists them with their own <code>visible</code> as before. A drawing brings in the annotations by their own light bulbs (<code>drawing_model_items</code>), as a hidden Bodies folder leaves a drawing's bodies as they are. Kept in the file as <code>&quot;display&quot;: {&quot;folders&quot;: {&quot;C0&quot;: {&quot;annotations&quot;: true}}}</code>.</li>
+<li>The <code>document</code> query's <code>display</code> has <code>&quot;folders&quot;: {&quot;C0&quot;: {&quot;bodies&quot;: bool, &quot;sketches&quot;: bool, &quot;construction&quot;: bool, &quot;annotations&quot;: bool, &quot;origins&quot;: bool}}</code> (true: shown; <code>annotations</code> only in the root's; <code>origins</code> in every component's) for each component with a hidden folder (left out while every folder is shown).</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

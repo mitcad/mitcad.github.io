@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thread depth and fade – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="thread-depth-and-fade">Thread depth and fade</h1>
+<p><strong>A tapped hole's thread depth.</strong> A hole's <code>thread</code> with <code>length</code> runs that long from where the hole's wall starts (the hole's start, or the bottom of its counterbore, countersink or counterdrill), <code>offset</code> further down when given; without <code>length</code> it runs along the whole wall. The drill keeps its own <code>extent</code>: an M6 countersunk hole <code>{&quot;type&quot;: &quot;distance&quot;, &quot;depth&quot;: 15}</code> with <code>&quot;thread&quot;: {&quot;designation&quot;: &quot;M6x1&quot;, &quot;length&quot;: 10}</code> is drilled 15 deep and threaded 10. The <code>threads</code> query lists a cosmetic thread over its part only, a modelled one is cut over it, and the hole callout gives the thread's depth (<code>offset</code> + <code>length</code>) and then the drill's (<code>M6x1 - 6H ↧ 10</code>, <code>Ø4.92 ↧ 15</code>). Holes saved before are unchanged: a stored <code>length</code> and <code>offset</code> (an import's) are read and written as they were.</p>
+<p><strong>A modelled thread's fade.</strong> <code>fade</code> (optional) on a thread feature, or on a hole's <code>thread</code>: past the asked ends of the thread's part, the grooves go on inside a cone from the root at the end (an internal thread's major diameter, an external thread's minor one) to the face (or the crest, where that lies further into the material) at the fade's length further along the axis, so that they taper out to the face over that span.</p>
+<ul>
+<li><code>length</code> (optional): the fade's length along the axis, greater than zero; 2.5 pitches of the size when left out (it follows the size: 2.5 mm for M6x1). The 2.5 pitches are the length of the examples the request came with, not a standard's run-out.</li>
+<li><code>ends</code> (optional): <code>end</code> (the default), <code>start</code> or <code>both</code>, measured as <code>chamfer</code> is: the start is the end <code>location</code> names. On a hole's thread the start is at the hole's start and the end is the thread's deep end.</li></ul>
+<p>A fade is only for a modelled straight thread with a <code>length</code> (<code>only a modeled thread fades out at its end</code>; <code>a tapered taper pipe thread does not fade out</code>; <code>a thread over the whole face has no room to fade out: give it a length</code>, a hole's <code>… whole wall …: give it a depth</code>). Each asked end must lie inside the face (<code>the thread reaches the end of the face where it is to fade out: a fade needs face past the thread</code>), and the face must go on at least the fade's length past it (<code>the thread's fade runs past the end of the face: shorten the fade or the thread</code>; a hole's says <code>wall</code>). A fade takes the place of Chamfer Ends' run-out at its end and is cut with <code>ends</code> <code>flat</code> too; a free end's chamfer at the other end stays. Threads and holes saved before have no fade and keep their geometry.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

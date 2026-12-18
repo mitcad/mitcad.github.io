@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cuts that keep a solid inside the tool, and thin walls along it – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="cuts-that-keep-a-solid-inside-the-tool-and-thin-walls-along-it">Cuts that keep a solid inside the tool, and thin walls along it</h1>
+<p>A cut keeps nothing of its tool's inside. A cut whose result has a solid that lies inside the tool (its box, without tolerances, within the tool's within 0.01 mm, and a point inside it inside the tool) is wrong, with or without a join tolerance: the geometry kernel did not find where the tool's faces lie on the body's within micrometres, split the body there and took the material inside the tool for a solid of its own. Such a cut counts as one that lost a section (as one with unused faces or new internal edges): it is tried again with fuzzy values, as above, and where none helps, the exact result stands.</p>
+<p>In a design with a join tolerance (above), the fuzzy value taken is now the smallest that gives a valid result of all its faces and keeps no wall thinner than the tolerance along the tool: two faces of a piece that both lie on the tool's faces and on each other within the tolerance, their outward normals opposite. Where every such value keeps one, the smallest that gives a valid result stands, as before.</p>
+<p>Found on an imported tube end cap: a cut whose sketch projects the cap's earlier walls (a fillet and a side among them) has its walls on the cap's within 1.6e-4 mm. The exact cut kept 302 mm³ of the 622 mm³ it takes away as a second solid inside the tool (the item fell back with &quot;the extrusion does not cut into any participant body&quot;); a fuzzy value of 1e-5 mm left two walls 1.6e-4 mm thin; 1e-4 mm gives the file's body. The check for a face bounding no material runs beside these: it finds walls of no thickness, not walls 1.6e-4 mm thin.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

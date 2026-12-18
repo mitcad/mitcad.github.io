@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A loop over the edges of several bodies – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="a-loop-over-the-edges-of-several-bodies">A loop over the edges of several bodies</h1>
+<p>A <code>boundary_surface</code> loop (<code>boundary</code>) may take chains of edges of several bodies, surfaces and solids, each an entry of its own with its own <code>continuity</code> (the surfaces round a hole, trimmed and swept on their own, filled without stitching them first, tangent to some and only touching others):</p>
+<pre><code class="language-json">{&quot;type&quot;: &quot;boundary_surface&quot;, &quot;boundary&quot;: [
+   {&quot;body&quot;: &quot;F5.b0&quot;, &quot;openings&quot;: [{&quot;opening&quot;: {&quot;faces&quot;: [&quot;F5:side(c3)&quot;]}, &quot;at&quot;: [[10, 0, 15]]}]},
+   {&quot;sketch&quot;: &quot;F6&quot;, &quot;curves&quot;: [&quot;c5&quot;, &quot;c6&quot;]},
+   {&quot;body&quot;: &quot;F2.b0&quot;, &quot;openings&quot;: [{&quot;opening&quot;: {&quot;faces&quot;: [&quot;F2:side(c3)&quot;]}, &quot;at&quot;: [[10, 0, 5]]}],
+    &quot;continuity&quot;: &quot;g1&quot;}]}</code></pre>
+<p>The model reads each entry as before (Chains of edges); a loop with two chains of edges or more is joined by the kernel. An end with no other chain's end that near is refused: <code>boundary surface: the loop does not close: there is a gap between two of its boundary edges</code>, both ends painted as the failure's places, and for agents <code>boundary N ends 0.05 mm from boundary M, more than 0.01 mm</code> (1-based, in the loop's order). Loops with one chain of edges (with or without sketch curves) and loops of sketch curves alone are joined as before; a closed chain among others is left to the filling. The bodies are not changed.</p>
+<p>Separate surfaces round a hole often lie edge on edge: a side of the hole is then a part of a longer free edge that runs on along a neighbouring surface, and another chain ends on that edge, not at its end (the reported design: three of the hole's six sides). Stitch splits such edges where the others meet them; the fill does the same first (<code>cut_at_joins</code>, as a loop of sketch curves is cut): an end of a chain that lies on another chain within 0.01 mm, not at its end, cuts that chain there, and each chain keeps its part between its two joins (its ends that meet other ends or lie on others, and the places others end on it); the parts beyond are left out. The parts keep their edges' curves on their faces, so G1 and G2 still follow those faces. A chain with fewer than two joins is the gap above; one with more could close the loop more than one way and is refused: <code>boundary surface: the loop could close more than one way: more than two boundary edges meet one of them</code>, the places painted, and for agents <code>boundary N is met at M places; a loop meets each boundary at two</code>.</p>
+<p>Boundary Surface's G2 along edges reaches the filling as its order 2 (<code>order_of</code>): the filling hands its continuity on as the plate's order 0, 1 or 2, and <code>GeomAbs_G2</code> (3) was refused (<code>BRepFill : The continuity is not G0 G1 or G2</code>); Patch's mapping is.</p>
+<p>The panel (app/COMMANDS.md, &quot;Boundary Surface over the edges of several bodies&quot;) makes one entry of each body's picks and opens every loop whose chains of edges are one entry per body.</p>
+<p>Unchanged: networks (<code>u</code>, <code>v</code>), loops of one body's chain or of sketch curves, Patch, Stitch and Blend Surface.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

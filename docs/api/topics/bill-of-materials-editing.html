@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bill of Materials editing – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="bill-of-materials-editing">Bill of Materials editing</h1>
+<p>Each <code>parts_list</code> row (every view) of one owner has <code>owner</code>: its component's id (<code>C3</code>, shared by its occurrences) or, for a body listed on its own, the body's (<code>F7.b0</code>); and <code>edit</code>: <code>part_number</code>, <code>supplier</code> and, in <code>properties</code>, each column's key, each the <code>{set, key}</code> to <code>set_property</code> with that owner (the set the owner stores it in, its own sets first; else the set <code>Set/Key</code> names; else the set the design keeps that key in; else <code>Identity</code>), or null for a value worked out or a library's alone (<code>Computed</code>, <code>Library</code>, <code>Mass</code>, <code>Designation</code>, <code>Version</code>…), which stays read-only. A row combining several owners (Group identical parts) has <code>owners</code>, their count, and no <code>edit</code>.</p>
+<p>A component's own <code>Supplier</code> comes before its library's, which <code>Library/Supplier</code> and <code>supplier_parts</code> keep. A body listed on its own has its own <code>part_number</code>, <code>supplier</code> and property columns, a standing <code>Identity/Part number</code> in <code>property_sets</code>, and a drawing's parts list's body row reads them. The project's part numbering (<code>part_numbering</code> of the shared settings, <code>part_numbers</code>, <code>reserve_part_numbers</code>) is in commands-2.md.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

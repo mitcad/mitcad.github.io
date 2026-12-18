@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BUILD: a part's automatic name – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="build-a-parts-automatic-name">BUILD: a part's automatic name</h1>
+<p>A placed BUILD part is named after its designation (<code>Profile 30x30 B8 L=1000</code>, the library's pattern with the part's values; a second part of the same designation <code>… L=1000 (1)</code>, as a free component name). The name follows the designation while it is automatic:</p>
+<ul>
+<li><strong>Automatic</strong> is a name equal to the designation it came from, or that with the <code> (k)</code> suffix a free name adds. The record keeps that designation (<code>named_after</code>, set at placement and at each automatic rename); in a design saved without it, a name equal to the part's designation before the change (or with the suffix) counts as automatic. A name given at placement (<code>build_place</code>'s <code>name</code>), or set later (<code>rename_component</code>), is the user's and never changes.</li>
+<li><strong>When:</strong> every command whose step changes what a part's designation is made of: a typed length (<code>build_edit</code>'s <code>length</code>, Derived Component's Length, Press Pull's Edit Instead on its free end), a bound length that follows its face (the face's part edited), an along-edge member's edge or offsets (or the face it lies on moving), a length formula's parameters (<code>set_parameter</code>), a row or the options (<code>build_edit</code>'s <code>config</code>, <code>parameters</code>). The part takes the new designation, made unique among the components (when two parts trade designations in one step, each takes the plain name the other leaves).</li>
+<li><strong>Where:</strong> inside the command's own step, after its recompute (a bound length's measured value counts) and before its undo step is kept: one Undo restores the length and the name, and the step keeps its label. A recompute without a command (opening a design) renames nothing; a part the step made, or renamed itself (Swap Fastener, which keeps its own rule), keeps the name the step gave it.</li>
+<li>Only parts whose source, row or values changed in the step are checked, so an edit of a large frame configures no other source.</li>
+<li>Renaming does not change the length: a value would detach a bound length, and a name that is not the library's pattern says nothing. Length and Derived Component change it.</li>
+<li>A library part (not BUILD) keeps its own rule (its options, row or version changed, <code>set_component_parameters</code>, <code>update_links</code>), with the same comparison: its old designation, or that with <code> (k)</code>.</li></ul>
+<p><strong>Press Pull on a part's end.</strong> The <code>face_run</code> query (<em>Press Pull continued</em>) gives a cut-to-length BUILD part's free end a <code>feature_end</code>: <code>{&quot;uid&quot;: &lt;its derived_part&gt;, &quot;name&quot;: &lt;the component's name&gt;, &quot;type&quot;: &quot;derived_part&quot;, &quot;input&quot;: &quot;length&quot;}</code>. The free end is the one its length moves: not the end it is placed from (its joint's own frame, <code>end_b</code> for a flipped part, else <code>end_a</code>), and neither end while its length is bound (to a face, or along an edge). Press Pull then offers <strong>Edit &lt;part&gt; Instead</strong>, which opens Derived Component at its Length; OK sends <code>build_edit</code> with <code>length</code>, so the cut length, the cut list and the name follow.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

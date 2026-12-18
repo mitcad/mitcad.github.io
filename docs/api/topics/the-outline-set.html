@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The outline set – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="the-outline-set">The outline set</h1>
+<p>Extrude and Revolve start with it, a whole sketch picked for their Profiles gives it, and Show profiles fills it (app/COMMANDS.md &quot;Profiles of a whole sketch and the outline set&quot;).</p>
+<ul>
+<li>When no two of the sketch's own curves cross through each other, it is every region the sketch's own curves bound (not <code>face_bounded</code>) at an even nesting depth, the depth being how many holes of the other such regions the region lies in. A plate with two holes and a square island inside one gives the plate's ring and the island; two separate rectangles give both; regions side by side, which share a boundary piece (a rectangle split by a line, a cross of two lines in a rectangle), are all of it: the whole rectangle. Concentric circles alternate: the outer ring, the third ring, and so on.</li>
+<li><strong>Crossing</strong> means that two of the sketch's own curves pass through each other at a point where one of the areas about it is outside every region or inside a hole (two overlapping circles, a circle across a rectangle's side): which areas are meant is not clear, so the sketch has no outline set (<code>outline_set</code> empty, <code>curves_cross</code> true). A curve that ends on another, curves that touch (a slot against a rectangle, a circle inside another touching it), and curves that cross only inside an area (a cross in a rectangle, which divides it as a line does) do not cross. The supporting face's edges are not the sketch's own curves, and on a face sketch neither is the outline projected when the sketch was made: whether curves cross is read from the own curves alone, so a circle drawn across the face's edge is one disc in the outline set, while two overlapping drawn circles on the face still cross.</li>
+<li>Regions bounded in part by the supporting face's edges (the face's leftover region around the drawn shapes) are not part of it, and their holes do not count in the depth: a circle drawn on a face is in the set. When the own curves bound no area (the outline alone, lines drawn from edge to edge), the regions that outline bounds are the set, as any closed curve's. Such a leftover row of the <code>profiles</code> query has no <code>outline</code>, as a face-bounded one.</li>
+<li>Construction curves bound nothing, as for every profile.</li></ul>
+<p>The <code>sketch</code> query gives <code>outline_set</code> (region keys) and <code>curves_cross</code>; each row of the <code>profiles</code> query gives <code>outline</code> (true or false) for a region the sketch's own curves bound in a sketch without crossing curves, and <code>curves_cross: true</code> for every region of a sketch with them. A row with <code>&quot;outline&quot;: false</code> is what Show profiles draws without fill.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

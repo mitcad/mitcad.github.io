@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design presets of new and closed designs – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="design-presets-of-new-and-closed-designs">Design presets of new and closed designs</h1>
+<ul>
+<li><strong>Hybrid</strong> (also every new design made without a preset): the root and an empty, active <code>Component1</code>, both with the general defaults, as before.</li>
+<li><strong>Assembly</strong>: the root alone, active, with the Assembly policy, as before.</li>
+<li>The first sketches, features and bodies are the root's own, and the root takes no components: <code>create_component</code> and other new components there are refused with the policy's reason. Its file stores the root's policy only (<code>root_policy</code>). Like any new design it is empty for an import (<code>has_content</code> false: a STEP file comes in unwrapped). Designs saved with the earlier Component start (a Hybrid root and <code>Component1</code> with the Component policy, active) open as saved: their active owner, contents and policies do not change.</li></ul>
+<p><strong>The preset a design is</strong> (<code>of_design</code>), read from the root's policy and the structure, or none for a custom layout: the root an Assembly is Assembly; the root a Component with no occurrence placed in it is Component; the root Hybrid with one component definition, a Component placed once directly in the root, and no feature of the root's own is Component (the earlier start); any other Hybrid root is Hybrid. The <code>components</code> query gives it as <code>design_preset</code> (null for a custom layout), the Browser Root's icon.</p>
+<p><strong>Closed designs</strong> (<code>design_preset_of_file</code>; the bridge's <code>design_preset_of_file(path)</code>: the id, empty for a custom layout, an error for a file that cannot be read or is no design file) are read from the file's saved <code>root_policy</code>, <code>components</code> (their <code>policy</code>), <code>occurrences</code> (<code>component</code>, <code>parent</code>) and the features' <code>component</code>, with nothing else of the file checked, nothing loaded and nothing computed, so that the design lists can show it for every design on a reading thread. A file of version 1, or one without components, is the root alone with the general defaults: Hybrid.</p>
+<p><strong>Changing a preset where it fits.</strong> The <code>policy</code> query's <code>presets</code> give, for each preset, the blocked settings the owner's present objects would break under it (<code>conflicts</code>, each <code>setting</code> and <code>count</code>). An empty list means the preset fits as it is: a Hybrid root with geometry of its own and no occurrence placed in it can take Component, one undo step with <code>set_policy</code> that changes no content, undone in one step. A root with components placed in it lists <code>components</code> for Component; one with sketches or features of its own lists them for Assembly. The application offers only the presets that fit from the Browser Root's icon and says why the others do not (app/COMMANDS.md, &quot;Design presets' question and icons&quot;); the policy commands themselves keep their rules (a policy governs new work only).</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>add_gear_pair – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="add_gear_pair"><code>add_gear_pair</code></h1>
+<p>Adds two gears in one undo step, the second meshing with the first; when either is refused, neither.</p>
+<p>A command of <a href="../topics/placement-by-picked-geometry.html#gear-pair">Placement by picked geometry › Gear Pair</a>. Run as <code>{&quot;cmd&quot;: &quot;add_gear_pair&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>first</code></td><td>object</td><td></td><td></td><td>yes</td><td>A gear definition as add_feature's def takes it, without type (model_reference {&quot;feature&quot;: &quot;gear&quot;}), usually with its at placement</td></tr>
+<tr><td><code>second</code></td><td>object</td><td></td><td></td><td>yes</td><td>A gear definition as add_feature's def takes it, without type (model_reference {&quot;feature&quot;: &quot;gear&quot;}), usually with its at placement</td></tr>
+<tr><td><code>component</code></td><td>string</td><td></td><td></td><td>no</td><td>The component (uid or name) it goes into; the active component when left out</td></tr>
+<tr><td><code>mesh_angle</code></td><td>number or string</td><td>mm or rad</td><td></td><td>no</td><td>A crown gear pair's (the first a crown gear): the direction of its pinion along the crown's radius, the gear_pair candidate's mesh_angle: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (&quot;40 mm&quot;, &quot;w / 2&quot;, &quot;90 deg&quot;)</td></tr>
+<tr><td><code>names</code></td><td>array of string</td><td></td><td></td><td>no</td><td>The two features' names [first, second]</td></tr>
+</tbody></table></div>
+<ul>
+<li>The second gear must not have a mesh_with of its own: it gets the first's.</li>
+<li>mesh_angle only when the first is a crown gear; its pinion then has no at of its own.</li></ul>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;add_gear_pair&quot;,
+  &quot;first&quot;: {
+    &quot;face_width&quot;: 8,
+    &quot;kind&quot;: &quot;spur&quot;,
+    &quot;module&quot;: 1,
+    &quot;operation&quot;: &quot;new_body&quot;,
+    &quot;teeth&quot;: 20
+  },
+  &quot;names&quot;: [
+    &quot;Pinion&quot;,
+    &quot;Wheel&quot;
+  ],
+  &quot;second&quot;: {
+    &quot;face_width&quot;: 8,
+    &quot;kind&quot;: &quot;spur&quot;,
+    &quot;module&quot;: 1,
+    &quot;operation&quot;: &quot;new_body&quot;,
+    &quot;teeth&quot;: 40
+  }
+}</code></pre>
+<h2 id="result">Result</h2>
+<p>uids, names.</p>
+<p><code>uids</code>, <code>names</code>: both gears added in one undo step (<code>Add Gear Pair</code>), computed once, or, when either is refused, neither, the undo and redo steps staying as they were; the second gets <code>mesh_with: {&quot;gear&quot;: &lt;the first&gt;}</code>, which turns it to engage (it must not have a <code>mesh_with</code> of its own, and since a gear on a <code>seat</code> is not placed by a mesh too, it is placed by <code>at</code> on geometry of its own component); optional <code>mesh_angle</code> (a crown gear's pinion, without <code>at</code>, placed by the mesh in that direction from the crown, <code>mesh_with.angle</code>; refused when the first is not a crown gear)</p>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li><code>uids</code>, <code>names</code>: both gears added in one undo step (<code>Add Gear Pair</code>), computed once, or, when either is refused, neither, the undo and redo steps staying as they were; the second gets <code>mesh_with: {&quot;gear&quot;: &lt;the first&gt;}</code>, which turns it to engage (it must not have a <code>mesh_with</code> of its own, and since a gear on a <code>seat</code> is not placed by a mesh too, it is placed by <code>at</code> on geometry of its own component); optional <code>mesh_angle</code> (a crown gear's pinion, without <code>at</code>, placed by the mesh in that direction from the crown, <code>mesh_with.angle</code>; refused when the first is not a crown gear)</li>
+<li>Adds two gears in one undo step, the second meshing with the first; when either is refused, neither.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

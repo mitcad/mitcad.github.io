@@ -1,0 +1,17 @@
+# Curvature comb
+
+How sharply curves bend, for checking the smoothness of splines and of edges: along each curve, teeth at right angles to it, equally far apart along it, each as long as the curvature there (1/mm) times a scale and standing on the curve's outer side (away from its centre of curvature); the line through the teeth's tips is the comb's envelope. Where the bend turns from one side to the other the comb changes sides: an inflection point, found to the parameter by halving between the samples where d1 × d2 turns round. A straight curve (a line, a spline whose control points lie on a line) has no comb. It is an analysis only: nothing in the design changes.
+
+| Query | Fields | Result |
+|---|---|---|
+| `curvature_comb` | `items` (below), `teeth` (per curve, 2 to 1000; 50), `scale` (mm per 1/mm; left out: the longest tooth of all the combs is `size` times a quarter of the diagonal of the box round the teeth's points), `size` (1, above 0), `in_sketch` (false) | `scale` (the one used), `teeth`, `inflections` (how many in all), `combs`: one per curve, in the items' order: {`item` (its index), `kind` (`sketch_curve`, `edge` or `geometry`), `closed`, `straight`, `length` (mm), `max_curvature` (1/mm), `min_radius` (mm; null when straight), `teeth`: [{`t` (the curve's parameter), `point`, `tip` ([x, y, z]), `curvature`}], `inflections`: [{`t`, `point`}]}, or {`item`, `error`} for an item that cannot be combed |
+
+An item is one of:
+
+- a sketch curve, `{"sketch": "F1", "curve": "c3", "occurrence": "O1"}`: the curve as the sketch solves now (the evaluation's solve when it is of the definition and values there are now, else solved as the `sketch` query solves), placed in the design by the sketch's frame and its component's occurrence (left out: its only placement). With `in_sketch` it stays in the sketch's coordinates (z = 0). A sketch on a cylindrical or conical face has its combs in its flat coordinates only (`in_sketch`); placed, its item answers an error;
+- an edge, as `measure` takes a selection (`{"body": "F2.b0", "edge": "E{…}", "occurrence": "O1"}`): each curve the edge's name gives (lines, circles and ellipses, B-splines, helices), combed in its body's coordinates and moved by its occurrence's placement;
+- `{"geometry": {...}}`: a sketch curve's geometry as the `sketch` query writes it (a line's `start` and `end`; `center` and `radius`, an arc's also `start_angle` and `end_angle`; an ellipse's `major_radius`, `minor_radius`, `rotation`; a spline's `degree`, `control`, `weights`, `knots`), combed in those coordinates: sketch mode sends the curves it has just read, so that a drag's steps are combed without solving the sketch again.
+
+Teeth stand at equal lengths along a curve, measured on a fine walk of at least 400 steps (8 per tooth), the first at its start; a closed curve's are spread round it without repeating the first. A circle of radius r has every tooth `scale / r` long; a curve's curvature is read from its first and second derivatives (`|d1 × d2| / |d1|³`), so a rational curve (a conic) is combed as it is. A rigid placement keeps the curvatures. `teeth` out of range, a negative or non-finite `scale` and a `size` that is not above 0 are refused; an unknown sketch, curve, body or edge, or geometry that is not a curve's, is the item's `error` while the others are combed.
+
+In the application: Inspect › Curvature Comb for picked sketch curves and edges, and sketch mode's Curvature comb option (app/COMMANDS.md "Curvature Comb").

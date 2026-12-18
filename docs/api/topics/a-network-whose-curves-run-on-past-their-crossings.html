@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A network whose curves run on past their crossings – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="a-network-whose-curves-run-on-past-their-crossings">A network whose curves run on past their crossings</h1>
+<p>A <code>boundary_surface</code> network with crossing curves (<code>u</code> and <code>v</code>) no longer needs its curves to end on the outer curves of the other way. Before the surface is fitted, every curve one way is met with every crossing curve (within 1e-3 mm; the curves' extrema, their nearest points, their ends on the other curve and their ends together) and each open curve is cut back to its first and last crossing, an end kept where the crossing lies within 1e-3 mm of it; a closed curve stays whole. The face then runs between the outer crossings, through every curve; the parts of the curves beyond them are left out. Curves of one sketch or of several are the same.</p>
+<p>The failures say in words which kind of problem it is:</p>
+<ul>
+<li><code>boundary surface: a curve one way does not meet a crossing curve (every curve one way must cross every curve the other way)</code> (<code>curves one way do not meet crossing curves</code> for several pairs): both curves of each pair are painted (points along them and the two nearest points). The detail names each pair by number, 1 the first listed, with the kernel's names of its curves, its gap and its nearest points: <code>curve one way 2 (c5) and crossing curve 2 (c7) do not meet: 0.5 mm apart at their nearest, (20, 10, 5.5) and (20, 10, 5)</code>.</li>
+<li><code>boundary surface: the curves cross, but no surface runs through them</code>: every curve meets every other, and the fit fails all the same. The crossings are painted; the detail gives the fit's report (<code>the surface fit stopped (reparametrization failed at reparametrization, contacts up to 0.0001 mm apart)</code>), a curve whose crossings are one point, and the pairs that cross more than once.</li></ul>
+<p>The model adds after the detail which sketch's curves the numbers are: <code>(curves one way: 1 Sketch1 c1, 2 Sketch1 c2, 3 Sketch1 c3; crossing curves: 1 Sketch2 c1, 2 Sketch3 c1)</code> (a chain of edges as <code>edges … of F2.b0</code>, <code>free edges of F2.b0</code>). The message itself names nothing.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

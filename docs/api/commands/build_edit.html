@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>build_edit – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="build_edit"><code>build_edit</code></h1>
+<p>Edits a placed part.</p>
+<p>A command of <a href="../topics/build-profile-assemblies.html#commands">BUILD: profile assemblies › Commands</a>. Run as <code>{&quot;cmd&quot;: &quot;build_edit&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>component</code></td><td>string</td><td></td><td></td><td>yes</td><td>The part's component (uid or name)</td></tr>
+<tr><td><code>along</code></td><td>object</td><td></td><td></td><td>no</td><td>A member along an edge: its edge, face and offsets; along a sketch line also its align</td></tr>
+<tr><td><code>at</code></td><td>object</td><td></td><td></td><td>no</td><td>Its place again: offset, from (a, b, middle, gap), point (a member by two points: its start), across (in parallel: middle, slot)</td></tr>
+<tr><td><code>config</code></td><td>string</td><td></td><td></td><td>no</td><td>Its configuration row</td></tr>
+<tr><td><code>cuts</code></td><td>one of <code>refit</code></td><td></td><td></td><td>no</td><td>refit: its joinery cut anew from where the members are</td></tr>
+<tr><td><code>edge_banding</code></td><td>object or null</td><td>mm</td><td></td><td>no</td><td>A panel's edge banding: its banded edges (width_1, width_2 along its width; height_1, height_2 along its height) and the band's thickness in mm (default 1, at most 10); null or no edges: none</td></tr>
+<tr><td><code>ends</code></td><td>object</td><td></td><td></td><td>no</td><td>Its end cuts: {&quot;a&quot;: {&quot;angle&quot;, &quot;tilt&quot;}, &quot;b&quot;: ...}; null squares an end, left out keeps it</td></tr>
+<tr><td><code>flip</code></td><td>boolean</td><td></td><td></td><td>no</td><td>Which end meets; a slot connector: its legs swapped between the two profiles from where the default puts them (its side wall on the other edge)</td></tr>
+<tr><td><code>frame</code></td><td>object</td><td></td><td></td><td>no</td><td>The timber frame it is in, laid out again with these fields</td></tr>
+<tr><td><code>grade</code></td><td>string or null</td><td></td><td></td><td>no</td><td>Its own grade; null clears it</td></tr>
+<tr><td><code>grain</code></td><td>one of <code>width</code>, <code>height</code>, <code>null</code></td><td></td><td></td><td>no</td><td>A panel's grain: along its width or height; null: along its longer side</td></tr>
+<tr><td><code>joint</code></td><td>object</td><td></td><td></td><td>no</td><td>On its own: the condition of the joint an end of a profile along a sketch line is in, kept with the joint (the build_end_meets query reports it); the reference's Joint conditions</td></tr>
+<tr><td><code>length</code></td><td>number or string or object</td><td></td><td></td><td>no</td><td>Its length: a value detaches, a bind binds: a value, or {&quot;bind&quot;: {&quot;occurrence&quot;, &quot;geometry&quot;}, &quot;mode&quot;: &quot;face&quot;/&quot;centre&quot;/&quot;through&quot;, &quot;add&quot;}, or to a picked face {&quot;mode&quot;: &quot;to_face&quot;, &quot;face&quot;: {&quot;occurrence&quot;, &quot;geometry&quot;}, &quot;offset&quot;}, or in parallel the target's {&quot;match&quot;: &quot;target&quot;}</td></tr>
+<tr><td><code>lie</code></td><td>object</td><td></td><td></td><td>no</td><td>A member by two points: its lie again</td></tr>
+<tr><td><code>limits</code></td><td>object</td><td></td><td></td><td>no</td><td>A part that slides on another (a carriage on its rail): its travel limits again, both sent (each null for its default)</td></tr>
+<tr><td><code>machining</code></td><td>array of object</td><td></td><td></td><td>no</td><td>The part's own end machining, replacing the whole list ([] takes it away): [{&quot;end&quot;: &quot;a&quot;/&quot;b&quot;, &quot;hole&quot;: {&quot;diameter&quot;, &quot;depth&quot;, &quot;thread&quot;}}]</td></tr>
+<tr><td><code>parameters</code></td><td>object</td><td></td><td></td><td>no</td><td>Other source parameters by name: values or expressions</td></tr>
+<tr><td><code>rotate</code></td><td>number or string</td><td>mm or rad</td><td></td><td>no</td><td>Its turn about its axis: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (&quot;40 mm&quot;, &quot;w / 2&quot;, &quot;90 deg&quot;)</td></tr>
+<tr><td><code>shared_mitre</code></td><td>one of <code>a</code>, <code>b</code></td><td></td><td></td><td>no</td><td>On its own: the shared miter at this end with the profile end it meets, as a corner placement makes; of two profiles along sketch lines kept as the joint's condition mitre</td></tr>
+<tr><td><code>slot</code></td><td>integer</td><td></td><td></td><td>no</td><td>A slot connector on a side with two or more slots: the slot it goes on, counted from 1 by the slot frames' numbers</td></tr>
+<tr><td><code>spacing</code></td><td>object</td><td></td><td></td><td>no</td><td>The spacing set it is in: its fields changed</td></tr>
+<tr><td><code>tilt</code></td><td>number or string</td><td>mm or rad</td><td></td><td>no</td><td>A part on a side: its tilt again; 0 squares it: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (&quot;40 mm&quot;, &quot;w / 2&quot;, &quot;90 deg&quot;)</td></tr>
+<tr><td><code>to</code></td><td>object</td><td></td><td></td><td>no</td><td>A member by two points: its end again</td></tr>
+</tbody></table></div>
+<ul>
+<li>MCP refuses the forms that read a library: with frame (a timber frame laid out again) or with spacing.fastener.</li></ul>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;at&quot;: {
+    &quot;from&quot;: &quot;a&quot;,
+    &quot;offset&quot;: 100
+  },
+  &quot;cmd&quot;: &quot;build_edit&quot;,
+  &quot;component&quot;: &quot;C2&quot;
+}</code></pre>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;build_edit&quot;,
+  &quot;component&quot;: &quot;C2&quot;,
+  &quot;ends&quot;: {
+    &quot;a&quot;: null
+  },
+  &quot;length&quot;: 600
+}</code></pre>
+<h2 id="result">Result</h2>
+<p>changed (offset, from, rotate, flip, slot, detached, length, bound, tilt, ends, config, parameters, machining, limits, joint, along). model_reference {&quot;section&quot;: &quot;BUILD: profile assemblies&quot;} (its Commands and Placement).</p>
+<p><code>changed</code> (<code>offset</code>, <code>from</code>, <code>rotate</code>, <code>flip</code>, <code>detached</code>, <code>length</code>, <code>bound</code>, <code>tilt</code>, <code>ends</code>, <code>config</code>, <code>parameters</code>, <code>machining</code>, <code>limits</code>, <code>grain</code>; a shared miter: <code>ends</code>, <code>length</code>, <code>moved</code>; a joint's condition: <code>joint</code>, <code>along</code>, <code>ends</code>); undo step <code>Edit &lt;name&gt;</code>, a shared miter's <code>Shared miter of &lt;name&gt; and &lt;name&gt;</code>, a joint's <code>Joint of &lt;name&gt; and &lt;name&gt;: &lt;condition&gt;</code>; a part's automatic name follows its new designation in the same step (<em>BUILD: a part's automatic name</em>)</p>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li>A wall's <code>from</code> (<em>timber frames</em>) is never <code>gap</code> (refused).</li>
+<li>It is from -80° up to 80°; more is refused (<code>the tilt is 85 degrees; it is from -80 up to 80</code>).</li>
+<li><code>component</code>, and any of <code>at.offset</code>, <code>at.from</code> (on a side or a rail, <code>a</code>, <code>b</code> or <code>middle</code>, on a side <code>gap</code>, an offset alone is from the part's reference, a <code>from</code> alone keeps the part where it is and recomputes its offset; on a plane or a face, <code>at.offset</code> is off it along its normal as <code>build_place</code> takes it, a bound length's ray moving with it, and a <code>from</code> is refused), <code>rotate</code> (quarter turns on a side or an end, any angle on a plane or a face), <code>flip</code> (true or false: which end meets), <code>length</code> (a value detaches, a <code>bind</code> binds), <code>ends</code> (<code>{&quot;a&quot;: {&quot;angle&quot;, &quot;tilt&quot;}, &quot;b&quot;: ...}</code>; null squares an end; the length stays the long point), <code>tilt</code> (a part on a side, its tilt again, its ends recut; 0 squares it), <code>config</code>, <code>parameters</code>, <code>machining</code> (<code>[{&quot;end&quot;: &quot;a&quot;/&quot;b&quot;, &quot;hole&quot;: {&quot;diameter&quot;, &quot;depth&quot;, &quot;thread&quot;}}]</code>: the part's own end machining, not a connector's; it replaces the whole list, an empty list takes it away), <code>shared_mitre</code> (<code>a</code> or <code>b</code>, on its own: the shared miter with the end this end meets, <em>Ends that meet</em>), <code>limits</code> (a part that slides on another, its travel limits again, as <code>build_place</code> takes them, each left out or null for its default; an offset outside the limits is refused), <code>joint</code> (<code>{&quot;end&quot;, &quot;condition&quot;, &quot;through&quot;}</code>, on its own: the condition of the joint an end of a profile along a sketch line is in, <em>Joint conditions</em>), <code>grain</code> (a panel's: <code>width</code>, <code>height</code> or null, commands.md <em>Panels in the cut list and wood grain</em>)</li></ul>
+<h2 id="in-the-reference">In the reference</h2>
+<ul>
+<li><code>build_edit</code>'s <code>at.offset</code> and <code>at.from</code> are measured the same way: an offset alone is from the part's reference; a <code>from</code> alone keeps the part where it is and recomputes the offset from the new reference (its <code>changed</code> has <code>offset</code> and <code>from</code>).</li></ul>
+<p><strong>Middle of Gap.</strong> The profiles standing on a side's slot (BUILD profiles whose slider joint is on that slot frame of that target) split it into free stretches, each from the far face of the profile towards end A (or end A) to the near face of the one towards end B (or end B). A part on the side can be centred in one and stay centred there:</p>
+<ul>
+<li><code>build_edit</code>'s <code>at.from</code> <code>gap</code> keeps the part in place, centred in the free stretch it stands in between the other profiles on its slot (its offset the distance from that stretch's middle); a profile whose slide uses the part's (one centred against it) is left out, so no cycle is made. An offset alone on a part from <code>gap</code> is from the middle of the stretch it stands in. A wall's <code>from</code> (<em>timber frames</em>) is never <code>gap</code> (refused).</li>
+<li><code>tilt</code> and <code>build_edit</code>'s <code>at.offset</code>, <code>at.from</code> and <code>tilt</code> work on it as on a slot.</li></ul>
+<p><strong>Tilt.</strong> A profile on a side can lean along its host: a brace. <code>tilt</code> (an angle, <code>build_place</code>, <code>build_preview</code>, <code>build_edit</code>; 0 or left out: square) leans it in the plane of the host's axis and the side's normal, positive towards the host's end B, negative towards end A, never across the slot. It is from -80° up to 80°; more is refused (<code>the tilt is 85 degrees; it is from -80 up to 80</code>). Only a part on a side tilts (a profile standing on the slot with an end); on an end its direction turns it, and a tilted part takes no <code>mitre</code>.</p>
+<ul>
+<li>The cuts are ordinary end cuts (<code>ends</code>): the cut list shows them and <code>build_edit</code>'s <code>ends</code> changes them. <code>build_edit</code>'s <code>tilt</code> sets the tilt again and cuts both ends anew (0: square, square ends); a turn, a flip or a new length of a tilted part keeps its tilt and recuts its ends.</li>
+<li>The cut's <code>tilt</code> comes from the two axes at the moment of placing and is stored in each part's <code>ends</code>: the target's end leans towards the new part's axis, the new part's end towards the target's. On a side the new part's end leans along the slot. Later rotations do not change it; <code>build_edit</code> does.</li>
+<li>Every cut (<code>new</code>, <code>existing</code>, <code>shared</code>, the Ends command's and <code>build_edit</code>'s <code>ends</code>) keeps the part's length as its long point (<em>Ends</em> of the derived part): a mitred part never reaches past its length, and <code>build_cut_list</code>'s <code>length</code> is the length the body has on its long side. Designs made before simply rebuild with this rule.</li></ul>
+<p><strong>Ends that meet</strong>. Two profiles placed apart (one on the other's side near its end, a square corner on an end face, two parts placed on planes) meet in a corner when an end of each touches, overlaps or comes within 5 mm (<code>near</code>) of the other's section, their axes at an angle and less than 0.5 mm apart across the corner's plane (<code>build_end_meets</code>). <code>build_edit</code>'s <code>shared_mitre</code> (<code>a</code> or <code>b</code>) makes there the shared miter a corner placement makes: both ends cut on the bisector, each by half the angle between the axes and leaning towards the other part, and each end moved to the outer corner, its length the long point:</p>
+<ul>
+<li>a part's free end moves by its length;</li>
+<li>the end it is placed by moves by its joint's frame on the other side (<code>frame_override.shift</code>, along that frame's axes) and its length, so that its other end stays: a part on a side runs through to the other part's outer side;</li>
+<li>a grounded part's end A moves its occurrence and its length;</li>
+<li>a member along an edge or a sketch line (<em>Members along an edge</em>, <em>Along sketch lines</em>) moves its end by its edge frame's <code>start</code> (end A) or <code>end</code> (end B) offset, so that it still follows the edge or the line (<code>changed</code> lists <code>along</code>); two members along sketch lines of one component get the condition <code>mitre</code> kept with their joint instead (<em>Joint conditions</em>), their ends following the lines.</li></ul>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/a-connectors-side-and-slot-flip-and-slot.html">A connector's side and slot: Flip and Slot</a></li>
+<li><a href="../topics/wood-grain-in-the-view-and-edge-banding.html">Wood grain in the view and edge banding</a></li>
+<li><a href="../topics/mount-component.html">Mount Component</a></li>
+<li><a href="../topics/options-of-inserted-components.html">Options of inserted components</a></li>
+<li><a href="../topics/build-profile-assemblies.html#sources">BUILD: profile assemblies › Sources</a></li>
+<li><a href="../topics/build-profile-assemblies.html#bound_length">BUILD: profile assemblies › bound_length</a></li>
+<li><a href="../topics/build-profile-assemblies.html#placement">BUILD: profile assemblies › Placement</a></li>
+<li><a href="../topics/build-profile-assemblies.html#commands">BUILD: profile assemblies › Commands</a></li>
+<li><a href="../topics/build-profile-assemblies.html#queries">BUILD: profile assemblies › Queries</a></li>
+<li><a href="../topics/build-profile-assemblies.html#classes">BUILD: profile assemblies › Classes</a></li>
+<li><a href="../topics/build-profile-assemblies.html#length-to-a-face">BUILD: profile assemblies › Length to a face</a></li>
+<li><a href="../topics/build-profile-assemblies.html#along-sketch-lines">BUILD: profile assemblies › Along sketch lines</a></li>
+<li><a href="../topics/build-profile-assemblies.html#joint-conditions">BUILD: profile assemblies › Joint conditions</a></li>
+<li><a href="../topics/build-profile-assemblies.html#end-caps">BUILD: profile assemblies › End caps</a></li>
+<li><a href="../topics/build-timber-construction.html#face-sides">BUILD: timber construction › Face sides</a></li>
+<li><a href="../topics/build-timber-construction.html#members-by-two-points">BUILD: timber construction › Members by two points</a></li>
+<li><a href="../topics/build-timber-construction.html#members-along-an-edge">BUILD: timber construction › Members along an edge</a></li>
+<li><a href="../topics/build-timber-construction.html#spacing-sets">BUILD: timber construction › Spacing sets</a></li>
+<li><a href="../topics/build-timber-construction.html#joinery">BUILD: timber construction › Joinery</a></li>
+<li><a href="../topics/build-timber-construction.html#lists">BUILD: timber construction › Lists</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

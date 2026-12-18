@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A self-crossing 3D Equation Curve refused as a path or a rail – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="a-self-crossing-3d-equation-curve-refused-as-a-path-or-a-rail">A self-crossing 3D Equation Curve refused as a path or a rail</h1>
+<p>A 3D Equation Curve that crosses or touches itself (<a href="../topics/3d-equation-curve.html">3D Equation Curve</a>, its Warnings) is refused in words by a feature that cannot make a valid result along it, before the geometry kernel is asked; everywhere else it only warns.</p>
+<ul>
+<li><strong>Refused:</strong> a Sweep's or a Pipe's <code>path</code> (<code>{&quot;feature&quot;: &quot;F5&quot;}</code>): <code>the path crosses or touches itself, so the sweep along it would cross itself there; change the curve's formulas or range so that it does not</code> (<code>the pipe along it</code> for a Pipe); a Loft's rail: <code>a rail crosses or touches itself, so the loft through it would cross itself there; …</code>; a Loft's <code>centerline</code>: <code>the center line crosses or touches itself, so the loft along it would cross itself there; …</code>. The failure's place is a point midway between the two nearest points of the pieces that come together (painted on hover, docs/ui-conventions.md &quot;What a message says&quot;); the message names no feature, id or coordinates, the agents' detail names the curve and the point.</li>
+<li><strong>Only the warning:</strong> the curve itself (made, with its warning painted at the same place) and every other use of it: a construction curve, an Intersection Curve, a construction plane or axis on it, a Sweep's guide rail.</li>
+<li><strong>How it is checked:</strong> on the curve as the feature reads it (in its coordinates, moved by a link as it reads the curve): the spline's points at its distinct knots (the points the formulas placed) and midway between them, as one polyline, with pieces apart along it (more than twice the curve's tolerance) no further than the tolerance from each other, as the curve's own warning is checked.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

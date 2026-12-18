@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cylinder – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="cylinder"><code>cylinder</code></h1>
+<p>Placed on the plane at plane coordinates (the frame a sketch on the plane has), height or axis along the plane's normal (negative height: against it).</p>
+<p>A feature definition of type <code>cylinder</code> is the <code>def</code> of <a href="../commands/add_feature.html">add_feature</a> and <a href="../commands/edit_feature.html">edit_feature</a>, and what the <code>feature</code> query gives; its section: <a href="../topics/feature-definitions.html#box-cylinder-cone-sphere-torus">Feature definitions › box, cylinder, cone, sphere, torus</a>.</p>
+<h2 id="fields">Fields</h2>
+<p>The section below describes its fields.</p>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{&quot;type&quot;: &quot;box&quot;, &quot;plane&quot;: &quot;xy&quot;, &quot;corner&quot;: [0, 0],
+ &quot;length&quot;: 30, &quot;width&quot;: 20, &quot;height&quot;: 10, &quot;symmetric&quot;: false, &quot;operation&quot;: &quot;new_body&quot;, &quot;participants&quot;: []}
+{&quot;type&quot;: &quot;cylinder&quot;, &quot;plane&quot;: …, &quot;center&quot;: [u, v], &quot;diameter&quot;: 20, &quot;height&quot;: 30, &quot;symmetric&quot;: false, &quot;operation&quot;: …}
+{&quot;type&quot;: &quot;cone&quot;, &quot;plane&quot;: …, &quot;center&quot;: [u, v], &quot;radius&quot;: 10, &quot;top_radius&quot;: 4, &quot;height&quot;: 30, &quot;symmetric&quot;: false, &quot;operation&quot;: …}
+{&quot;type&quot;: &quot;sphere&quot;, &quot;plane&quot;: …, &quot;center&quot;: [u, v], &quot;diameter&quot;: 30, &quot;operation&quot;: …}
+{&quot;type&quot;: &quot;torus&quot;, &quot;plane&quot;: …, &quot;center&quot;: [u, v], &quot;diameter&quot;: 40, &quot;section_diameter&quot;: 10,
+ &quot;position&quot;: &quot;on_center&quot; | &quot;inside&quot; | &quot;outside&quot;, &quot;operation&quot;: …}</code></pre>
+<h2 id="in-the-reference">In the reference</h2>
+<pre><code class="language-json">{&quot;type&quot;: &quot;box&quot;, &quot;plane&quot;: &quot;xy&quot;, &quot;corner&quot;: [0, 0],
+ &quot;length&quot;: 30, &quot;width&quot;: 20, &quot;height&quot;: 10, &quot;symmetric&quot;: false, &quot;operation&quot;: &quot;new_body&quot;, &quot;participants&quot;: []}
+{&quot;type&quot;: &quot;cylinder&quot;, &quot;plane&quot;: …, &quot;center&quot;: [u, v], &quot;diameter&quot;: 20, &quot;height&quot;: 30, &quot;symmetric&quot;: false, &quot;operation&quot;: …}
+{&quot;type&quot;: &quot;cone&quot;, &quot;plane&quot;: …, &quot;center&quot;: [u, v], &quot;radius&quot;: 10, &quot;top_radius&quot;: 4, &quot;height&quot;: 30, &quot;symmetric&quot;: false, &quot;operation&quot;: …}
+{&quot;type&quot;: &quot;sphere&quot;, &quot;plane&quot;: …, &quot;center&quot;: [u, v], &quot;diameter&quot;: 30, &quot;operation&quot;: …}
+{&quot;type&quot;: &quot;torus&quot;, &quot;plane&quot;: …, &quot;center&quot;: [u, v], &quot;diameter&quot;: 40, &quot;section_diameter&quot;: 10,
+ &quot;position&quot;: &quot;on_center&quot; | &quot;inside&quot; | &quot;outside&quot;, &quot;operation&quot;: …}</code></pre>
+<p>Placed on the plane at plane coordinates (the frame a sketch on the plane has), height or axis along the plane's normal (negative height: against it). Each coordinate of <code>corner</code> and <code>center</code> is a number or, like the sizes, a value: an expression or a parameter, such as <code>&quot;corner&quot;: [&quot;-L/2&quot;, &quot;-W/2&quot;]</code>, which becomes a dimension of the feature (slots <code>corner.x</code>, <code>corner.y</code>, <code>center.x</code>, <code>center.y</code>) and moves the primitive when the parameters it uses change. A plain number stays a number, without a parameter, as documents and imports have always written it, so stored documents load unchanged; the <code>feature</code> query gives a value's parameter name. <code>operation</code> and <code>participants</code> as for extrude. Faces: <code>&lt;feature&gt;:bottom</code>, <code>top</code>, <code>side0</code>..<code>side3</code> for a box (side0 at the corner's y, side1 at x + length, counter-clockwise) and <code>side0</code> for curved faces.</p>
+<p><strong>Cone</strong>: a cone or a frustum, placed as a cylinder (<code>plane</code> and <code>center</code>, or <code>at</code>). <code>radius</code> is the base's, on the plane; <code>top_radius</code> the radius at the height, left out or 0 for a full cone ending in an apex. A negative <code>height</code> goes against the plane's normal with the base still on the plane (the cone turned over, not moved); <code>symmetric</code> puts the base half the height below the plane (above it for a negative height). Its faces keep their names when the values change, so a fillet on the base edge <code>E{&lt;feature&gt;:bottom|&lt;feature&gt;:side0}</code> follows a new radius: <code>bottom</code> the base disc (none when <code>radius</code> is 0), <code>top</code> the top disc (a frustum only) and <code>side0</code> the conical face. Refused in words: a negative radius, both radii 0, a zero height, and equal radii (<em>that is a cylinder, use Cylinder</em>); a parameter changed into one of them fails the feature with the same words.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caches – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="caches">Caches</h1>
+<h2 id="memory-cache-and-diagnostics">Memory cache and diagnostics</h2>
+<p>Beyond it the results used longest ago go, except those the document's results and its preview hold; with a result store they come back from there. Each feature keeps at most eight results whatever the budget; without a budget (the default) nothing else goes.</p>
+<div class="table"><table>
+<thead><tr><th>Command / query</th><th>Fields</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>clear_cache</code></td><td></td><td>drops the cached results the document's results and preview do not hold: <code>results</code>, <code>bytes</code>. No undo step, the revision stays</td></tr>
+<tr><td><code>cache</code> query</td><td><code>disk</code> (default false: also read what the store's files hold)</td><td><code>memory</code>: <code>bytes</code>, <code>budget</code> (null for none), <code>used</code> (bytes / budget), <code>results</code>, <code>features</code>, <code>lookups</code>, <code>hits</code>, <code>misses</code>, <code>restored</code> (from the store), <code>evicted</code>, <code>evicted_bytes</code>, <code>by_feature</code> (<code>uid</code>, <code>name</code>, <code>type</code>, <code>results</code>, <code>bytes</code>; the largest first), <code>by_type</code> (<code>type</code>, <code>features</code>, <code>results</code>, <code>bytes</code>); <code>store</code> (null without one): <code>dir</code>, <code>build_id</code> and what the stores of this process did: <code>lookups</code>, <code>hits</code>, <code>misses</code>, <code>damaged</code>, <code>other_build</code>, <code>read_bytes</code>, <code>read_ms</code>, <code>writes</code>, <code>write_bytes</code>, <code>write_ms</code>, <code>write_errors</code>, and with <code>disk</code> its <code>disk</code>: <code>files</code>, <code>bytes</code>, <code>other_builds</code> {<code>files</code>, <code>bytes</code>}, <code>damaged</code>, <code>by_document</code> (<code>document</code>, <code>features</code>, <code>results</code>, <code>bytes</code>), <code>by_feature</code> (<code>document</code>, <code>uid</code>, <code>name</code>, <code>type</code>, <code>results</code>, <code>bytes</code>), <code>by_type</code>, the largest first; <code>last_recompute</code>: <code>evaluated</code>, <code>restored</code>, <code>cached</code>, <code>evaluate_ms</code>, <code>restore_ms</code>, <code>features</code> in timeline order (<code>uid</code>, <code>name</code>, <code>type</code>, <code>source</code>: <code>evaluated</code>, <code>store</code>, <code>cache</code>, <code>suppressed</code> or <code>rolled_back</code>; <code>ms</code>: how long it took now; <code>evaluated_ms</code>: how long its evaluation took)</td></tr>
+</tbody></table></div>
+<p><code>mitcad-cli info &lt;file&gt; --diagnostics</code> prints it (<code>Cache: {...}</code>, with <code>disk</code>).</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

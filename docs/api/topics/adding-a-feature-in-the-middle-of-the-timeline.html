@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adding a feature in the middle of the timeline – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="adding-a-feature-in-the-middle-of-the-timeline">Adding a feature in the middle of the timeline</h1>
+<p><code>add_feature</code> with <code>&quot;after&quot;: &quot;F12&quot;</code> (a feature's uid) or <code>&quot;index&quot;: 3</code> (the number of features before the new one) inserts the feature there instead of at the marker:</p>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;add_feature&quot;, &quot;after&quot;: &quot;F1&quot;, &quot;def&quot;: {&quot;type&quot;: &quot;extrude&quot;,
+ &quot;profiles&quot;: [{&quot;sketch&quot;: &quot;F1&quot;, &quot;region&quot;: &quot;r{c1}&quot;}],
+ &quot;extent&quot;: {&quot;type&quot;: &quot;distance&quot;, &quot;distance&quot;: 5}, &quot;operation&quot;: &quot;new_body&quot;}}</code></pre>
+<ul>
+<li>One undo step (<code>Add Extrude2</code>) and one recompute: the features before the place come from the cache, the new one and those after it are evaluated.</li>
+<li>The marker stays after the feature it was after (it counts one more); features after it stay rolled back. The place must be at or before the marker: <code>index</code> past it, <code>after</code> a rolled-back feature are refused.</li>
+<li>The new feature may refer only to features before it, as <code>reorder_feature</code> requires; a refused insert (that, an unknown <code>after</code>, both <code>after</code> and <code>index</code>) leaves the document as it was. A feature that is added but fails is in the result's <code>failed_features</code> with <code>edited</code>.</li>
+<li>Not with a Face's inline rules (<code>sheet_face</code> with a <code>rules</code> definition); the preview takes neither field.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

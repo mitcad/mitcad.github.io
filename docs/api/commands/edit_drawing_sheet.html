@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>edit_drawing_sheet – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="edit_drawing_sheet"><code>edit_drawing_sheet</code></h1>
+<p>Changes a sheet's setup; what is given changes.</p>
+<p>A command of <a href="../topics/title-block-fields-align-label-height-template-properties.html">Title block fields: align, label height, template properties</a>. Run as <code>{&quot;cmd&quot;: &quot;edit_drawing_sheet&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>drawing</code></td><td>string</td><td></td><td></td><td>yes</td><td>The drawing: its id (D1) or name</td></tr>
+<tr><td><code>annotations</code></td><td>object</td><td></td><td></td><td>no</td><td>What the sheet works out by itself</td></tr>
+<tr><td><code>name</code></td><td>string</td><td></td><td></td><td>no</td><td>Its new name</td></tr>
+<tr><td><code>orientation</code></td><td>one of <code>landscape</code>, <code>portrait</code></td><td></td><td></td><td>no</td><td>The sheet's orientation</td></tr>
+<tr><td><code>projection</code></td><td>one of <code>third_angle</code>, <code>first_angle</code></td><td></td><td></td><td>no</td><td>The projection method (ISO 5456-2)</td></tr>
+<tr><td><code>sheet</code></td><td>integer</td><td></td><td></td><td>no</td><td>The sheet, from 0; the first when left out</td></tr>
+<tr><td><code>size</code></td><td>one of <code>A4</code>, <code>A3</code>, <code>A2</code>, <code>A1</code>, <code>A0</code>, <code>ANSI_A</code>, <code>ANSI_B</code>, <code>ANSI_C</code>, <code>ANSI_D</code>, <code>ANSI_E</code> or object</td><td>mm</td><td></td><td>no</td><td>The sheet size: a named one, or {&quot;width&quot;, &quot;height&quot;} in mm of the user's own (10 to 10 000 each way)</td></tr>
+<tr><td><code>template</code></td><td>string or object or null</td><td></td><td></td><td>no</td><td>The sheet's template: a built-in one's id (iso, ansi, blank: no frame and no title block), a template's data as the drawing_templates query lists it, or &quot;&quot; or null for the simple title block</td></tr>
+<tr><td><code>title_block</code></td><td>object</td><td></td><td></td><td>no</td><td>The title block's fields: left out, a field stays; &quot;&quot; clears it</td></tr>
+<tr><td><code>units</code></td><td>string</td><td>mm</td><td></td><td>no</td><td>The sheet's length unit by its symbol (mm, in); &quot;&quot; for the design's</td></tr>
+</tbody></table></div>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;edit_drawing_sheet&quot;,
+  &quot;drawing&quot;: &quot;D1&quot;,
+  &quot;orientation&quot;: &quot;portrait&quot;,
+  &quot;sheet&quot;: 0,
+  &quot;title_block&quot;: {
+    &quot;number&quot;: &quot;100-01&quot;
+  }
+}</code></pre>
+<h2 id="result">Result</h2>
+<p>drawing, sheet.</p>
+<p>as before</p>
+<p>undo step <code>Edit Sheet1 of Drawing1</code></p>
+<p>as before</p>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li><code>edit_drawing_sheet</code>'s (and <code>add_drawing_sheet</code>'s) <code>title_block</code> takes <code>properties</code>: each name given is set, an empty value clears it, the names not given are kept; a name refused as above is refused.</li></ul>
+<h2 id="in-the-reference">In the reference</h2>
+<p>A sheet's values: the sheet's <code>title_block</code> has <code>properties</code>, an object of names and values (left out while empty). <code>edit_drawing_sheet</code>'s (and <code>add_drawing_sheet</code>'s) <code>title_block</code> takes <code>properties</code>: each name given is set, an empty value clears it, the names not given are kept; a name refused as above is refused. A new sheet starts with the last sheet's values, as with its title.</p>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;edit_drawing_title_block&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;title_block&quot;: {&quot;width&quot;: 180, &quot;height&quot;: 36,
+  &quot;fields&quot;: [{&quot;label&quot;: &quot;CHECKED BY&quot;, &quot;text&quot;: &quot;{Checked By}&quot;, &quot;at&quot;: [0, 30], &quot;size&quot;: [50, 6],
+              &quot;align&quot;: &quot;center&quot;, &quot;label_height&quot;: 1.8}]},
+ &quot;properties&quot;: [{&quot;name&quot;: &quot;Checked By&quot;, &quot;default&quot;: &quot;QA&quot;}]}
+{&quot;cmd&quot;: &quot;edit_drawing_sheet&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;title_block&quot;: {&quot;properties&quot;: {&quot;Checked By&quot;: &quot;JD&quot;}}}</code></pre>
+<p><strong>Projected once, inside the command</strong>. A view added or edited is projected at the scale it keeps inside its command: <code>add_drawing_view</code>, <code>edit_drawing_view</code> (all but a move or a label's move) and <code>edit_drawing_sheet</code> (when its projection method turns views) work their sheet out before they keep it, so the <code>drawing</code> query after them takes every view from the cache, and the work is the command's job in the application (its progress after 400 ms, its Cancel). A base view's scale that fits the sheet (<code>&quot;fit&quot;</code>, left out, or <code>&quot;parent&quot;</code> on a base view) comes from the boxes of its bodies seen along it, not from a projection: the view is projected once, at that scale (only a kernel without bodies' boxes projects it first to measure it). For tests the job's delay (the application's <code>MITCAD_TEST_RECOMPUTE_DELAY_MS=add_drawing_view=3000</code>) holds each projection that long, ending early on a cancel.</p>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/import-template-a-drawing-template-read-from-a-file.html">Import Template…: a drawing template read from a file</a></li>
+<li><a href="../topics/title-block-fields-align-label-height-template-properties.html">Title block fields: align, label height, template properties</a></li>
+<li><a href="../topics/drawings-in-the-design.html">Drawings in the design</a></li>
+<li><a href="../topics/drawing-templates-of-ones-own-sizes-images-and-the-title-block.html">Drawing templates of one's own: sizes, images and the title block</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

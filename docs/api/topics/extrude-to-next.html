@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Extrude To Next – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="extrude-to-next">Extrude To Next</h1>
+<p>. An extrusion's side may end at the first face it meets without a pick: <code>&quot;extent&quot;: {&quot;type&quot;: &quot;to_next&quot;}</code> (one side, with an optional <code>&quot;taper&quot;</code>), or a side <code>{&quot;type&quot;: &quot;to_next&quot;}</code> of <code>two_sides</code>. To Object stays for a stopping surface of the user's choice.</p>
+<pre><code class="language-json">{&quot;type&quot;: &quot;extrude&quot;,
+ &quot;profiles&quot;: [{&quot;sketch&quot;: &quot;F5&quot;, &quot;region&quot;: &quot;r{c1[c4,c2],c2[c1,c3],c3[c2,c4],c4[c3,c1]}&quot;}],
+ &quot;start&quot;: {&quot;type&quot;: &quot;offset&quot;, &quot;offset&quot;: 40}, &quot;flip&quot;: true,
+ &quot;extent&quot;: {&quot;type&quot;: &quot;to_next&quot;}, &quot;operation&quot;: &quot;new_body&quot;}</code></pre>
+<ul>
+<li><strong>The bodies it ends at</strong>: the participant bodies (all solid and surface bodies of the feature's component when none are listed, mesh bodies left out), a scoped cut's (<code>cut_scope</code>) the bodies its scope finds, as a side through all goes past them; at a pattern's copy (Adjust) the bodies as the pattern has made them. Of these only the bodies that reach ahead of the start along the side's direction count: a body that lies wholly behind the profile's plane (the body whose face the sketch lies on, when the extrusion goes out of it) is no target, and To Next never turns round to reach one (a <code>to_object</code> side does).</li>
+<li>A part of the profile that starts inside a body runs to where it leaves it. Where the outside of the bodies wraps round one (a body that lies higher than its neighbour, or overhangs), the sweep is parted along the bodies' edges and the outlines of their cylindrical faces seen along the extrusion, so that each part ends at its own first face; the outlines of other curved faces (spheres, cones, splines) are not used for that, and such a body's outside wrapping round it can still read as a part without an end.</li>
+<li><strong>Recomputed with the bodies</strong>: the feature reads all bodies it may end at; an edit of one (a block made higher) recomputes the extrusion up to the new faces. It is saved as <code>{&quot;type&quot;: &quot;to_next&quot;}</code>; nothing of the faces it found is stored.</li>
+<li><strong>Errors</strong>: a part of the profile that meets no face ahead fails the feature with <code>To Next finds no face ahead of a part of the profile: each part of the profile must meet a face of the bodies in the extrusion direction; flip the direction, leave that part out of the profiles or choose another extent</code>; no bodies, <code>To Next needs a body to end at: there are no bodies</code>; bodies only behind the start, <code>To Next finds no body ahead of the profile in the extrusion direction; flip the direction or choose another extent</code>. A start object is refused (<code>an extrusion To Next starts at the profile plane or an offset from it, not at an object</code>); <code>symmetric</code> has no To Next, and <code>wrap</code> and a sketch on a curved face go a distance only, as before.</li>
+<li><strong>A body face as the profile</strong> (<code>profile_face</code>) takes To Next alike, along the face's outward normal or its <code>direction</code>.</li></ul>
+<p>The Extrude panel offers it as <strong>To Next</strong>, the last of <strong>Extent</strong> and <strong>Extent 2</strong> (not with <strong>Symmetric</strong> or a <strong>Start</strong> of <strong>Object</strong>).</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

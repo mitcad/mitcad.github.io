@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sketch.edit_pattern – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="sketchedit_pattern"><code>sketch.edit_pattern</code></h1>
+<p>Changes a pattern; the copies follow.</p>
+<p>A command of <a href="../topics/sketch-commands.html">Sketch commands</a>. Run as <code>{&quot;cmd&quot;: &quot;sketch.edit_pattern&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>pattern</code></td><td>string</td><td></td><td></td><td>yes</td><td>The pattern (k&lt;n&gt;)</td></tr>
+<tr><td><code>sketch</code></td><td>string</td><td></td><td></td><td>yes</td><td>The sketch (a planar sketch's uid)</td></tr>
+<tr><td><code>angle</code></td><td>number or string</td><td>mm or rad</td><td></td><td>no</td><td>A circular pattern's angle: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (&quot;40 mm&quot;, &quot;w / 2&quot;, &quot;90 deg&quot;)</td></tr>
+<tr><td><code>center</code></td><td>string or array of number or string</td><td>mm</td><td></td><td>no</td><td>A circular pattern's centre: an existing point &quot;p&lt;n&gt;&quot;, or [x, y] for a new point; a coordinate is a number (mm) or a text, an expression of parameters (&quot;w&quot;, &quot;w/2&quot;, &quot;h + 3&quot;), kept as a dimension from the sketch's origin so that the point follows the parameters (model_reference {&quot;section&quot;: &quot;Point coordinates as expressions&quot;})</td></tr>
+<tr><td><code>count</code></td><td>integer or array</td><td></td><td></td><td>no</td><td>n, or [n1, n2]</td></tr>
+<tr><td><code>direction</code></td><td>array of number</td><td></td><td></td><td>no</td><td>A rectangular pattern's first direction</td></tr>
+<tr><td><code>direction2</code></td><td>array or null</td><td></td><td></td><td>no</td><td>A rectangular pattern's second direction; null: a quarter turn from the first</td></tr>
+<tr><td><code>distance_type</code></td><td>array of one of <code>spacing</code>, <code>extent</code>, <code>fit</code></td><td></td><td></td><td>no</td><td>A rectangular pattern's Distance Types, as sketch.rectangular_pattern's</td></tr>
+<tr><td><code>entities</code></td><td>array of string</td><td></td><td></td><td>no</td><td>The originals</td></tr>
+<tr><td><code>gap</code></td><td>array of number or string</td><td></td><td></td><td>no</td><td>A rectangular pattern's Minimum Gaps, as sketch.rectangular_pattern's</td></tr>
+<tr><td><code>guide</code></td><td>object or null</td><td></td><td></td><td>no</td><td>A rectangular pattern's guide, as sketch.rectangular_pattern's; null takes it away</td></tr>
+<tr><td><code>radial_count</code></td><td>integer</td><td></td><td></td><td>no</td><td>A circular pattern's rows outward</td></tr>
+<tr><td><code>radial_spacing</code></td><td>number or string</td><td>mm or rad</td><td></td><td>no</td><td>A circular pattern's distance between radial rows: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (&quot;40 mm&quot;, &quot;w / 2&quot;, &quot;90 deg&quot;)</td></tr>
+<tr><td><code>size_increment</code></td><td>object or null</td><td></td><td></td><td>no</td><td>A rectangular pattern's size increment, as sketch.rectangular_pattern's; null takes it away</td></tr>
+<tr><td><code>spacing</code></td><td>array of number or string</td><td></td><td></td><td>no</td><td>A rectangular pattern's spacing</td></tr>
+<tr><td><code>symmetric</code></td><td>boolean or array</td><td></td><td></td><td>no</td><td>The originals in the middle (an odd count): a circular pattern's true or false, a rectangular pattern's [bool, bool]</td></tr>
+</tbody></table></div>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;sketch.edit_pattern&quot;,
+  &quot;count&quot;: 8,
+  &quot;pattern&quot;: &quot;k5&quot;,
+  &quot;sketch&quot;: &quot;F1&quot;
+}</code></pre>
+<h2 id="result">Result</h2>
+<p>Notes: the copies follow</p>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/values.html">Values</a></li>
+<li><a href="../topics/feature-definitions.html#sketch">Feature definitions › sketch</a></li>
+<li><a href="../topics/guided-copies-and-size-increments-of-sketch-rectangular-patterns.html">Guided copies and size increments of sketch rectangular patterns</a></li>
+<li><a href="../topics/sketch-rectangular-patterns-distance-type.html">Sketch Rectangular Pattern's Distance Type</a></li>
+<li><a href="../topics/equal-spacing-in-sketches.html">Equal spacing in sketches</a></li>
+<li><a href="../topics/point-coordinates-as-expressions-in-3d-sketches.html">Point coordinates as expressions in 3D sketches</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mesh_offset – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="mesh_offset"><code>mesh_offset</code></h1>
+<p>Each vertex moves so that the planes of its triangles move by the distance: the least-squares solution of <code>n · v = 1</code> over its triangles' normals, each weighted by the triangle's angle at the vertex,…</p>
+<p>A feature definition of type <code>mesh_offset</code> is the <code>def</code> of <a href="../commands/add_feature.html">add_feature</a> and <a href="../commands/edit_feature.html">edit_feature</a>, and what the <code>feature</code> query gives; its section: <a href="../topics/mesh-tools-smooth-combine-offset-and-shell-align-plane-cut.html#offset-and-shell">Mesh tools: Smooth, Combine, Offset and Shell, Align, Plane Cut › Offset and Shell</a>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>mode</code></td><td>value</td><td>mm</td><td></td><td>no</td><td><code>offset</code> (the default): the surface moved by <code>distance</code> (mm, more than 0, at most 100000) to <code>side</code>: <code>outward</code> (the default, along the triangles' normals, out of a closed mesh) or <code>inward</code>; <code>both</code>:…</td></tr>
+<tr><td><code>mode</code></td><td></td><td></td><td></td><td></td><td><code>shell</code>: a closed wall <code>distance</code> thick on <code>side</code> of the surface (<code>outward</code>, <code>inward</code>, <code>both</code>: half each way); <code>openings</code> (only for a shell; picked as Remove Region picks triangles) are taken out…</td></tr>
+</tbody></table></div>
+<p>Lengths are in mm and angles in radians; every length, angle, count and factor is a value (a number or an expression). A blank Required means the reference does not say; <code>type</code> is always required.</p>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{&quot;type&quot;: &quot;mesh_offset&quot;, &quot;body&quot;: &quot;F2.b0&quot;, &quot;distance&quot;: 2}
+{&quot;type&quot;: &quot;mesh_offset&quot;, &quot;body&quot;: &quot;F2.b0&quot;, &quot;mode&quot;: &quot;shell&quot;, &quot;side&quot;: &quot;inward&quot;, &quot;distance&quot;: 2,
+ &quot;openings&quot;: {&quot;lassos&quot;: [{&quot;normal&quot;: [0, 0, 1], &quot;points&quot;: [[-5, -5, 20], [25, -5, 20], [25, 25, 20]]}]}}</code></pre>
+<h2 id="in-the-reference">In the reference</h2>
+<pre><code class="language-json">{&quot;type&quot;: &quot;mesh_offset&quot;, &quot;body&quot;: &quot;F2.b0&quot;, &quot;distance&quot;: 2}
+{&quot;type&quot;: &quot;mesh_offset&quot;, &quot;body&quot;: &quot;F2.b0&quot;, &quot;mode&quot;: &quot;shell&quot;, &quot;side&quot;: &quot;inward&quot;, &quot;distance&quot;: 2,
+ &quot;openings&quot;: {&quot;lassos&quot;: [{&quot;normal&quot;: [0, 0, 1], &quot;points&quot;: [[-5, -5, 20], [25, -5, 20], [25, 25, 20]]}]}}</code></pre>
+<p>Each vertex moves so that the planes of its triangles move by the distance: the least-squares solution of <code>n · v = 1</code> over its triangles' normals, each weighted by the triangle's angle at the vertex, leaving out the directions in which its normals spread less than 2 percent of the most (along a flat or gently curved surface, along a sharp edge), and at most 4 times the distance long. On a flat face a vertex moves along the normal; at a box's edge and corner each face moves by the distance and the corner stays sharp; on a smooth surface about along its normal.</p>
+<ul>
+<li><code>mode</code> <code>offset</code> (the default): the surface moved by <code>distance</code> (mm, more than 0, at most 100000) to <code>side</code>: <code>outward</code> (the default, along the triangles' normals, out of a closed mesh) or <code>inward</code>; <code>both</code>: the closed wall between the surface moved by the distance each way.</li>
+<li><code>mode</code> <code>shell</code>: a closed wall <code>distance</code> thick on <code>side</code> of the surface (<code>outward</code>, <code>inward</code>, <code>both</code>: half each way); <code>openings</code> (only for a shell; picked as Remove Region picks triangles) are taken out first, and every rim (the openings', an open mesh's edges) is joined across the wall by a strip of triangles. The result is closed.</li>
+<li>Trimmed: the vertices move one by one and none are merged, so an offset towards the inside of a sharp edge or corner farther than the triangles beside it are wide turns those triangles over (their normal against the original's, or an edge pointing back), as does one larger than the mesh is round. On a closed mesh (each edge on two triangles running along it opposite ways, facing out) the offset, or the side of the wall that turned, is then built again from the distance to the mesh: the surface where the signed distance (to the surface kept, the openings taken out, for a shell's side, which then ends on the openings) is the distance, contoured on a grid of cubes a quarter of the distance wide (at most 400 across the mesh) by dual contouring, each cube's vertex where the planes through the surface's crossings of its edges meet best, so that planes stay planes and sharp edges and corners stay sharp where the offset moves towards them; one moving away from a sharp edge rounds it, as an offset does. Each rim of a shell's sides is joined to the other side's by a strip of triangles. The information adds a line <code>The moved surface was trimmed where it turned over</code>.</li>
+<li>Refused: on a closed mesh, a distance the shape cannot take: the trimmed offset would not keep the mesh's shape (its pieces, holes and rims) because it splits apart, closes or opens a hole or leaves nothing (<code>Offset by 6 mm is more than the mesh can take: where its sides come closer than that allows (places: 12), the offset surface would split apart, close a hole or vanish; a smaller distance works</code>, painted at each triangle from whose middle a part of the mesh facing back lies nearer than twice the distance along its normal); on an open mesh, a distance that turns triangles over (<code>Offset by 6 mm turns 12 triangles over where the mesh curves tighter than that; a smaller distance works</code>, the turned triangles painted); a result that crosses itself (see above); a mesh with an edge of more than two triangles for a wall.</li>
+<li>Information: <code>Offset 2 mm outward</code> and a line <code>The surface lies 2 to 3.4641 mm from the mesh</code> (each a whole message, the least and the most distance from the mesh, measured at the offset's vertices and its triangles' middles: a box's faces 2 mm out, its sharp corners 2√3 mm), <code>Offset 1 mm both ways: a closed wall 2 mm thick</code>, <code>Shelled 2 mm inward: a closed wall (triangles: 28)</code> and a line <code>The wall is open at 1 rim</code> for its rims. Default name <code>MeshOffset&lt;n&gt;</code>.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

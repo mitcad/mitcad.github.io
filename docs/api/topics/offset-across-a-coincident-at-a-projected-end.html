@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Offset across a Coincident at a projected end – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="offset-across-a-coincident-at-a-projected-end">Offset across a Coincident at a projected end</h1>
+<p>A Coincident between two curve ends merges them into one point (Points that become one), except where a point may not be merged: a linked projection's end, a pattern's or a block instance's point, one a derived offset computes, or two fixed points.</p>
+<ul>
+<li>The sketch's evaluation adds to <code>offset_point_aliases</code> the joins of its active <code>coincident</code> constraints between a point and a point that end different curves, merged with the linked projections' joins: every point of a joined group names its lowest id. The points and the projection keep their ids; the link keeps following.</li>
+<li><code>sketch.offset</code> (explicit curves in either order), Chain Selection in the application (<code>chainOf</code>, which reads the same map), the offset's solve after a change of the source and <code>sketch.edit_offset</code> all use that map, so the drawn line and the projected curve offset as one chain and their copies meet at the corner. One undo removes the offset.</li>
+<li>Ends that only lie at the same place, an inactive <code>coincident</code>, the two ends of one curve and a point that ends no curve join nothing: such a selection is still refused as no chain. Three curves joined at one end are a branch and refused as before. Double-click selection uses shared points only, as before.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

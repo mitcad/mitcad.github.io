@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Surface Loft's Reverse Edge Pairing and Tangent to Face – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="surface-lofts-reverse-edge-pairing-and-tangent-to-face">Surface Loft's Reverse Edge Pairing and Tangent to Face</h1>
+<p>A surface loft between an edge of each of two lugs came out twisted, and its ends at a chain of a body's edges took only <code>free</code> and <code>perpendicular</code>.</p>
+<p>For straight sections that is the pairing whose two distances add up to less; for others the one whose chords point within 90 degrees of each other. Two lugs' facing edges a quarter turn apart differ by a few hundredths of a millimetre between the two ways, so the matching can pair them the way the design did not mean, a surface turned the other way round.</p>
+<p><strong><code>reverse_pairing</code></strong> (Reverse Edge Pairing, default false, left out): <code>{&quot;type&quot;: &quot;loft&quot;, &quot;surface&quot;: true, &quot;sections&quot;: [{&quot;type&quot;: &quot;edges&quot;, …}, {&quot;type&quot;: &quot;edges&quot;, …}], &quot;reverse_pairing&quot;: true, &quot;operation&quot;: &quot;new_body&quot;}</code>. The open sections are matched as before, then every section after the first that is not a point is turned round (its curves in reverse order, each reversed), so the first two meet at their other ends and each later one keeps its pairing with the one before. With rails nothing changes: the rails' matching stays as it is. Refused in words: a loft with no section of curves or edges (<code>reverse edge pairing turns sections of curves or edges round, and the loft has none</code>), a <code>closed</code> loft, a <code>ruled</code> one through more than two sections, and closed sections (<code>Reverse Edge Pairing turns open sections round, and the sections are closed</code>). A loft saved before has no field and builds as before.</p>
+<p><strong><code>tangent</code> at a chain of edges</strong> (Tangent to Face): <code>{&quot;type&quot;: &quot;tangent&quot;, &quot;weight&quot;: 1, &quot;face&quot;: {&quot;body&quot;: &quot;F2.b0&quot;, &quot;face&quot;: &quot;F2:side(c2)&quot;}}</code> at an <code>edges</code> section. At every point of the section the takeoff lies in the face's tangent plane at right angles to the edge, pointing out of the face (the face continued across its edge, as a face section's <code>tangent</code> continues the faces next to it); as long as the sections' corresponding vertices are apart, times <code>weight</code>. Without <code>face</code>, the face the edges all bound (as <code>perpendicular</code>'s). The chain must run along the face's boundary edges within 0.01 mm (<code>the start section does not run along the edges of the face it is to continue tangentially: pick a face beside the section's edges</code>). A face section's <code>tangent</code> takes no <code>face</code> (<code>the start condition tangent takes a face only at a chain of a body's edges</code>); sketch curves take no <code>tangent</code>, a chain of edges no <code>smooth</code>. The surface holds the takeoff all along the section (its rows fitted until within 1e-7 of it, as <code>perpendicular</code>'s on a face), so its tangent plane is the face's within 1e-6 rad. With rails, each rail is eased into the takeoff as at a face section.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

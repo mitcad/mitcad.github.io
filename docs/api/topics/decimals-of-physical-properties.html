@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Decimals of physical properties – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="decimals-of-physical-properties">Decimals of physical properties</h1>
+<p>A design keeps how many decimals masses, areas and volumes are shown with: 0 to 6, or none for the automatic texts (designs saved before, and new designs). It is saved with the design (file field <code>physical_decimals</code>, left out for the automatic texts), so everyone who opens the design, and its exported drawings, read the same texts.</p>
+<div class="table"><table>
+<thead><tr><th>Command</th><th>Fields</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>set_physical_decimals</code></td><td><code>decimals</code>: 0 to 6, or <code>null</code> (left out) for the automatic texts</td><td><code>{&quot;decimals&quot;}</code>; undo step <code>Physical Properties Precision</code> (nothing to recompute), none when nothing changes; more than 6 refused (<code>masses, areas and volumes are shown with 0 to 6 decimals, not 7</code>)</td></tr>
+</tbody></table></div>
+<div class="table"><table>
+<thead><tr><th>Query</th><th>Fields</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>physical_decimals</code></td><td>none</td><td><code>{&quot;decimals&quot;}</code>: the number of decimals, or <code>null</code> for the automatic texts</td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>Rounded where the text is made</strong>, in the unit it is shown in, with exactly that many decimals: with 2, 1.23648 kg reads <code>1.24 kg</code> and 1.2 kg <code>1.20 kg</code>; in grams 1236.48 g reads <code>1236.48 g</code>. Values, stored properties and every calculation stay as they are.</li>
+<li><strong>The <code>properties</code> query</strong> (Physical Properties) answers <code>decimals</code> when the design has them; the window then shows the mass, volume and area of its summary, its table's rows and a body's details with them (density, principal moments, lengths and points keep theirs).</li>
+<li><strong>Drawings' title blocks</strong>: <code>{mass}</code> (a stored <code>Mass</code> number, else the mass of the bodies the drawing shows) and a field naming a property of the drawing's component whose value is a mass, area or volume number (the computed <code>Volume</code> and <code>Area</code> too) take them, in the design's mass unit or the property's unit. A stored <code>Mass</code> is still preferred to the worked-out mass, and one stored as text (a weighed note) is shown as written. An empty field stays empty; the drawing's own Decimals (its dimensions and annotations) is a setting of its own and does not change. Exported drawings draw the sheet's texts.</li>
+<li><strong>A title block's design parameters</strong>: <code>{param:Name}</code> whose parameter is an area or a volume (its unit <code>mm^2</code>, <code>cm^3</code>, …) takes them, rounded in the parameter's unit: with 2, a volume of 1.23648 cm^3 reads <code>1.24 cm^3</code>. Other parameters (lengths, angles, unitless numbers, texts) keep their text, and so do parameters in the sheet's notes and texts.</li>
+<li><strong>A drawing's parts list</strong>: a column naming a property of a row's component whose value is a mass, area or volume number (its <code>Mass</code> column, stored or computed) takes them, as a title block does: a mass of 1.2 kg reads <code>1.20 kg</code>; a <code>Mass</code> stored as text is reproduced as written. Exported drawings draw the same cells.</li>
+<li>The automatic texts are those of before: Physical Properties' mass with 3 decimals, volumes and areas with at most 3; a title block's mass with at most 6.</li>
+<li>An exported script does not set it (it is listed among what the script does not make).</li></ul>
+<p>The window: app/COMMANDS.md.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

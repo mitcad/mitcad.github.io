@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>symmetry_check – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="symmetry_check"><code>symmetry_check</code></h1>
+<p>Checks whether solid bodies are symmetric about a plane given by one plane, two parallel planar faces or two points: each face is symmetric, asymmetric or unique within a tolerance, with the class areas and shares per body and in total. Nothing changes.</p>
+<p>A query of <a href="../topics/symmetry-check.html">Symmetry Check</a>. Asked as <code>{&quot;query&quot;: &quot;symmetry_check&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>bodies</code></td><td></td><td></td><td></td><td></td><td>(every solid body at the marker when empty or left out)</td></tr>
+<tr><td><code>mode</code></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td><code>references</code></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td><code>occurrences</code></td><td></td><td></td><td></td><td></td><td><code>tolerance</code> as above</td></tr>
+<tr><td><code>deviation</code></td><td>value</td><td>mm</td><td></td><td></td><td>(mm; the 3MF export's 0.03 when left out)</td></tr>
+<tr><td><code>triangles</code></td><td></td><td></td><td></td><td></td><td>(true; false: the faces and areas only)</td></tr>
+</tbody></table></div>
+<p>The fields as the reference lists them; a blank Required means it does not say.</p>
+<h2 id="example">Example</h2>
+<p>The reference has no example of it.</p>
+<h2 id="result">Result</h2>
+<p><code>plane</code> {<code>origin</code>, <code>normal</code>}, <code>tolerance</code>, <code>bodies</code>: [{<code>body</code>, <code>name</code>, <code>faces</code>: [{<code>face</code> (its name, or null), <code>class</code>, <code>area</code>}], <code>area</code>, <code>symmetric_area</code>, <code>asymmetric_area</code>, <code>unique_area</code> (mm²), <code>symmetric_share</code>, <code>asymmetric_share</code>, <code>unique_share</code> (0 to 1), <code>symmetric</code> (every face <code>symmetric</code>), <code>triangles</code>: {<code>symmetric</code>, <code>asymmetric</code>, <code>unique</code>: [[x, y, z, x, y, z, x, y, z], …]}}], and <code>area</code>, the three areas and shares of all the bodies together (weighted by their areas) and <code>symmetric</code> (every body's)</p>
+<h2 id="in-the-reference">In the reference</h2>
+<p>In the application: Inspect › Symmetry Check (app/COMMANDS.md &quot;Symmetry Check&quot;).</p>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/symmetry-check.html">Symmetry Check</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

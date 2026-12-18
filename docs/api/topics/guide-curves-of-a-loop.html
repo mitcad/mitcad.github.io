@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guide curves of a loop – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="guide-curves-of-a-loop">Guide curves of a loop</h1>
+<pre><code class="language-json">{&quot;type&quot;: &quot;boundary_surface&quot;,
+ &quot;boundary&quot;: [{&quot;sketch&quot;: &quot;F1&quot;, &quot;curves&quot;: [&quot;c1&quot;, &quot;c5&quot;, &quot;c9&quot;, &quot;c13&quot;, &quot;c17&quot;, &quot;c21&quot;, &quot;c25&quot;]}],
+ &quot;guides&quot;: [{&quot;sketch&quot;: &quot;F2&quot;, &quot;curves&quot;: [&quot;c3&quot;]}, {&quot;sketch&quot;: &quot;F4&quot;, &quot;curves&quot;: [&quot;c2&quot;, &quot;c6&quot;]}]}</code></pre>
+<ul>
+<li>The loop alone bounds the face: its edges are the loop's curves, and no guide bounds or splits it (the guides are the filling's free constraints).</li>
+<li>Each guide entry is one sketch's curves (planar or 3D), one entry per sketch; each curve is a guide of its own, so the curves need not join each other or the loop (they usually end on it). A guide has no continuity and no <code>chain</code>; edges and points are no guides. A guide may also be a curve feature's curve, <code>{&quot;feature&quot;: &quot;F8&quot;}</code>, one continuous guide of all its pieces (Fill a Loop through curve features).</li>
+<li>The face must lie within 0.01 mm (<code>kGuideTolerance</code>) of every guide and of the loop's curves. Refused at evaluation, in words: <code>the surface does not run through a guide curve (a guide must lie inside the loop)</code>, its detail naming the guide and its gap (<code>the face runs 0.0345 mm off guide curve 2 (c6) at its farthest, more than 0.01 mm</code>), its places the guide painted and the farthest point last; <code>the surface through the guide curves does not follow the loop closely enough</code>; <code>the loop could not be filled through its guide curves</code>.</li>
+<li>Refused when added: guides of a network (<code>guide curves are for a boundary loop; a network runs through its curves</code>), a guide that is not sketch curves or has no curves, a guide with a continuity, and a curve that is both one of the loop's and a guide (<code>c5 is both a boundary curve and a guide curve of the loop</code>).</li>
+<li>The guides are references of the feature: an edited guide sketch makes the face again; a loop without <code>guides</code> fills as before.</li></ul>
+<p>In the application (app/COMMANDS.md, &quot;Surface modelling&quot;): Fill a Loop has Guide Curves (<code>guides</code>, one entry per sketch in the order its first curve was picked); editing the feature restores them. Patch with sketch curves alone (no edges) says: &quot;Sketch curves alone do not make a patch. Select the enclosed profile for a flat patch, or use Boundary Surface with Type Fill a Loop for a loop picked as curves.&quot; A loop of sketch curves whose sketch has other curves joined to it (a handle beside a bowl's rim) is picked with Chain Selection off.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

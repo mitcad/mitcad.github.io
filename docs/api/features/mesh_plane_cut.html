@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mesh_plane_cut – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="mesh_plane_cut"><code>mesh_plane_cut</code></h1>
+<p>The mesh cut by <code>plane</code> (an origin plane, a construction plane, a planar face) into the piece above it (on the side its normal points to, <code>&lt;feature&gt;.b0</code>, face <code>&lt;feature&gt;:import(0)</code>) and the piece…</p>
+<p>A feature definition of type <code>mesh_plane_cut</code> is the <code>def</code> of <a href="../commands/add_feature.html">add_feature</a> and <a href="../commands/edit_feature.html">edit_feature</a>, and what the <code>feature</code> query gives; its section: <a href="../topics/mesh-tools-smooth-combine-offset-and-shell-align-plane-cut.html#plane-cut">Mesh tools: Smooth, Combine, Offset and Shell, Align, Plane Cut › Plane Cut</a>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>cap</code></td><td>boolean</td><td></td><td><code>true</code></td><td>no</td><td>(default true, written only when false): each piece's rims in the plane are closed by triangles in the plane, the rims nested as the section is (an outline with holes, islands in holes): each hole…</td></tr>
+</tbody></table></div>
+<p>Lengths are in mm and angles in radians; every length, angle, count and factor is a value (a number or an expression). A blank Required means the reference does not say; <code>type</code> is always required.</p>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;add_feature&quot;,
+  &quot;def&quot;: {
+    &quot;body&quot;: &quot;F2.b0&quot;,
+    &quot;cap&quot;: true,
+    &quot;keep&quot;: &quot;both&quot;,
+    &quot;plane&quot;: &quot;F8&quot;,
+    &quot;type&quot;: &quot;mesh_plane_cut&quot;
+  }
+}</code></pre>
+<h2 id="in-the-reference">In the reference</h2>
+<pre><code class="language-json">{&quot;type&quot;: &quot;mesh_plane_cut&quot;, &quot;body&quot;: &quot;F2.b0&quot;, &quot;plane&quot;: &quot;F8&quot;, &quot;keep&quot;: &quot;both&quot;, &quot;cap&quot;: true}</code></pre>
+<p>The mesh cut by <code>plane</code> (an origin plane, a construction plane, a planar face) into the piece above it (on the side its normal points to, <code>&lt;feature&gt;.b0</code>, face <code>&lt;feature&gt;:import(0)</code>) and the piece below (<code>.b1</code>, <code>import(1)</code>); <code>keep</code>: <code>both</code> (the default), <code>above</code> or <code>below</code> (that piece only, <code>.b0</code>).</p>
+<ul>
+<li>A vertex within a billionth of the mesh's size of the plane lies in it and belongs to both pieces; a triangle across the plane is clipped, the point where an edge crosses the plane shared by the triangles of that edge; a triangle in the plane belongs to neither.</li>
+<li><code>cap</code> (default true, written only when false): each piece's rims in the plane are closed by triangles in the plane, the rims nested as the section is (an outline with holes, islands in holes): each hole joined to its outline by a bridge from its rightmost corner, then ears clipped. A closed mesh gives closed pieces whose volumes add up to its own. A cut that runs across an opening of an open mesh cannot be capped and is refused with the holes painted (<code>… or cut without a cap</code>).</li>
+<li>Refused: a plane that does not cut the mesh (<code>the plane does not cut the mesh: the whole mesh lies above it</code>), a piece wanted with no triangle.</li>
+<li>Information: <code>Cut the mesh, the cut capped: kept the pieces above (6000 mm³) and below (2000 mm³)</code>, <code>Cut the mesh, the cut left open: kept the piece below</code> (a whole message for each side). Default name <code>PlaneCut&lt;n&gt;</code>.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

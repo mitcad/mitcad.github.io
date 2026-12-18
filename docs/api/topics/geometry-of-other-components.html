@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geometry of other components – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="geometry-of-other-components">Geometry of other components</h1>
+<p>A sketch belongs to its component and lies in that component's coordinates, but its plane and its projections may be geometry of another component: a planar face, a construction plane or an origin plane, and edges, faces and vertices to project. Such geometry is named with where it was picked: <code>occurrence</code>, the occurrence path from the root to its component (<code>&quot;O1&quot;</code>, <code>&quot;O1/O4&quot;</code>, <code>&quot;&quot;</code> for the root), and optionally <code>context</code>, the path the sketch's own component is seen at (default: the first path to it). The model keeps both as an <code>OccurrenceLink</code> (<code>{&quot;source&quot;: &quot;O1&quot;, &quot;target&quot;: &quot;O2&quot;}</code>):</p>
+<ul>
+<li><code>sketch.create</code> with <code>occurrence</code> stores the plane's link as the sketch's <code>plane_link</code>; <code>sketch.project</code> with <code>occurrence</code> moves the picked geometry into the sketch, and a linked projection keeps the link in its record (<code>projections[i].link</code>). Geometry in the sketch's own component needs no link, and none is stored for it.</li>
+<li>Evaluation finds the geometry in its component at the sketch's point of the timeline and moves it by <code>placement(target)⁻¹ · placement(source)</code>, the occurrences' placements there. The sketch follows when the geometry changes or either occurrence moves; the cache keys on those placements and on the other component's bodies the evaluation read. A face's frame is the frame of every planar face, taken in the sketch's coordinates; a construction or origin plane keeps its own axes.</li>
+<li>A target that no longer leads to the sketch's component (a copy, an occurrence deleted) is replaced by the first path to it; a source path that leads nowhere fails the sketch with the reason. The sketch must come after the features that make the geometry, as with any reference.</li>
+<li>Without <code>occurrence</code>, another component's body fails the sketch as before (<code>body F3.b0 (from Extrude2) belongs to A; …</code>), a construction plane of another component is refused, and <code>sketch.project</code> refuses a body of another component (<code>… is a body of A, not of B; pick it where an occurrence of A shows it</code>).</li></ul>
+<p>The <code>sketch</code> query shows <code>plane_link</code>. A combine's tools may be bodies of another component the same way (tools in occurrences or <code>tool_links</code>, combine), an extrusion's and a revolution's objects (<code>object_links</code>, extrude, revolve) and a sweep's path and guide surfaces (<code>body_links</code>, sweep), a pulley's or gear's shaft (a seat's <code>link</code>, <a href="../topics/seats-on-shafts.html">Seats on shafts</a>), and an Isoparametric Curve's face, its picked point moved with it (<code>links</code>, <a href="../topics/isoparametric-curve.html">Isoparametric Curve</a>).</p>
+<h2 id="derive">derive</h2>
+<pre><code class="language-json">{&quot;type&quot;: &quot;derive&quot;, &quot;bodies&quot;: [&quot;F12.b0&quot;], &quot;links&quot;: {&quot;F12.b0&quot;: {&quot;source&quot;: &quot;O3/O5&quot;}}}</code></pre>
+<p>Copies of bodies of other components as new bodies of the feature's component (<code>Derive&lt;n&gt;</code>): each body is read in its own component at the derive's point of the timeline and moved into the derive's coordinates by the placements there (<code>links</code>: one occurrence link per body of another component, as a combine's <code>tool_links</code>; a body without one is the derive's own component's), so a copy follows when its source changes or its occurrence moves. The sources stay where they are. The copies are the bodies <code>&lt;derive&gt;.b&lt;j&gt;</code> in the order listed, their faces named <code>&lt;derive&gt;:inst1(&lt;name&gt;)</code>. A body is listed once; a link for a body that is not listed, and an empty list, are refused. Paste New and moves of occurrences carry the links like a combine's (Paste New of a component that holds the source's occurrence links the copy to its own copy of it).</p>
+<p>The <code>.f3d</code> import brings a design's derived bodies in so: each body's document is imported from its own file like the other documents the design refers to (Components of other documents), placed as a hidden occurrence of a component filled with its copy, where the derive puts the body (the source design's placement of the body's occurrence seen from the deriving design's placement there), and the derive copies the body from it; <code>report.designs[0].components</code> then lists the documents among <code>references</code> as for occurrences. A derive made in a version of its source design that is not at hand (the design it was drawn in found only at another version) and whose derive of the bodies at hand is not the file's state comes in as a base feature of the bodies the file stores for it, with the note that says so.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

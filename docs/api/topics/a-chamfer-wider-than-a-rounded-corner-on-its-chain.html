@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A chamfer wider than a rounded corner on its chain – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="a-chamfer-wider-than-a-rounded-corner-on-its-chain">A chamfer wider than a rounded corner on its chain</h1>
+<p><code>add_feature</code> and <code>edit_feature</code> of a <code>chamfer</code> (edge sets) whose chain runs round a rounded corner smaller than the bevel reaches are refused. The chain is the selection with its tangent chain where <code>tangent_chain</code> is on, the selected edges alone where it is off (their run-on is carried on straight or runs out, never round the arc at the bevel's width). The reach on a face is <code>distance</code> for <code>equal_distance</code>; for <code>two_distances</code> <code>distance1</code> on the face it is measured on (the reference face, carried along the chain as the kernel takes it) and <code>distance2</code> on the other; for <code>distance_angle</code> <code>distance</code> and <code>distance · tan(angle)</code>. The error, before anything is built:</p>
+<p><code>chamfer failed; the chamfer is wider than the rounded corner its edges run round and would cross itself there; at most 2 mm fits</code> (with <code>as Distance</code> or <code>as Distance 2</code>, or <code>as Distance at this angle</code>, for the other types), the value the largest of that set's value that fits, rounded down to a thousandth of a millimetre and given in the design's length unit (<code>at most 0.07874 in fits</code>); a distance equal to the radius fits. The places: the edge and the rounded corner's face (the edge's other face); the detail names them, the flat face, the reach and the radius.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

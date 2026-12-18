@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tied edges and where they were – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="tied-edges-and-where-they-were">Tied edges and where they were</h1>
+<p>A sketch change can leave an edge's name as like two edges as each other: a ring's circle that a shortened face's end now cuts into two arcs, where the face's long edge cut it before (rule 3 of Faces, edges and vertices a sketch change renamed).</p>
+<ul>
+<li><strong>A joint origin</strong> reads only a circular edge's centre and axis. Arcs of one and the same circle give it the circle it meant, so the joint takes the first arc without a warning: nothing changed for it and there is nothing for Auto Fix to write. A renamed arc found alone keeps the warning of a renamed edge, as every renamed reference does.</li>
+<li>Each time its name finds its one edge, the feature keeps where the edge's middle is (half way along a line or an arc; the kernel's middle of another curve), for names a sketch change may rename (a face of the edge, or a name in its key, is named by sketch curves). When the name later ties, the candidate whose middle is nearest to that place is taken, with the warning <code>edge E{…} found as E{…} after a change in Sketch1</code>, which Auto Fix writes in as it writes any renamed edge. Candidates whose middles are equally near (within 1e-6 mm), or a candidate the kernel cannot measure, keep the question: <code>a reference is ambiguous after a sketch change: it could be any of 2 candidates</code>.</li></ul>
+<p>The places live with the result cache (as the edges a feature found do, no memory budget drops them, Recompute All and forks keep them, a result read from the result store brings its own). The design file keeps them in a top-level <code>edge_places</code> object, by feature and edge name (<code>{&quot;F3&quot;: {&quot;E{…|…}&quot;: [x, y, z]}}</code>, millimetres in the component's coordinates), only where the feature needs them: for an edge its definition still names whose name the last recompute found under another name or as a tie it could not settle. A feature not evaluated now (suppressed, rolled back, opened and not yet computed) keeps the places its last evaluation needed, or that its file kept, so that a save at another marker writes the same places. Places of names that find their edges stay out of the file, so that a design saves the same whether or not it was computed before. A place is written only by an evaluation whose name found its edge and read only by one whose name did not, so it is not one of the evaluation's reads.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

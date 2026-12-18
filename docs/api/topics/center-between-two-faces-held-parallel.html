@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Center between two faces, held parallel – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="center-between-two-faces-held-parallel">Center between two faces, held parallel</h1>
+<p>A <code>center</code> row of a <code>constraint_set</code> (see &quot;Assembly constraints&quot;) is a width constraint without midplanes: <code>a</code> and <code>a2</code> on the moving occurrence, <code>b</code> and <code>b2</code> on the other, and <code>parallel</code> (bool, default false; a row of another type with it is refused: <code>parallel is for center rows</code>).</p>
+<pre><code class="language-json">{&quot;type&quot;: &quot;center&quot;, &quot;parallel&quot;: true,
+ &quot;a&quot;: {&quot;occurrence&quot;: &quot;O2&quot;, &quot;geometry&quot;: {&quot;body&quot;: &quot;F3.b0&quot;, &quot;face&quot;: &quot;F3:side0&quot;}},
+ &quot;a2&quot;: {&quot;occurrence&quot;: &quot;O2&quot;, &quot;geometry&quot;: {&quot;body&quot;: &quot;F3.b0&quot;, &quot;face&quot;: &quot;F3:side2&quot;}},
+ &quot;b&quot;: {&quot;occurrence&quot;: &quot;O1&quot;, &quot;geometry&quot;: {&quot;body&quot;: &quot;F1.b0&quot;, &quot;face&quot;: &quot;F1:side0&quot;}},
+ &quot;b2&quot;: {&quot;occurrence&quot;: &quot;O1&quot;, &quot;geometry&quot;: {&quot;body&quot;: &quot;F1.b0&quot;, &quot;face&quot;: &quot;F1:side2&quot;}}}</code></pre>
+<ul>
+<li><strong>Position, as before.</strong> a's point (the middle of a's and a2's frame origins: two faces' middles, a round face's or circle's point on its axis) lies on the plane midway between b and b2 (two parallel planar faces), or with b alone on b's normal through its middle (on b's axis). One equation with b2 (the distance across the planes), two without.</li>
+<li><strong><code>parallel</code>.</strong> Also holds a's direction along b's: a planar face's normal along the planes' normal (two equations), an axis (a cylindrical face, a circular edge or sketch circle, a straight edge, an axis datum) across the planes' normal, so the axis lies along the planes (one equation); with b alone b's plane does the same, and an axis of b takes the planes' place (an axis along it, a planar face's normal across it). Either way round: the faces may face or not. The motions the equations leave stay free: an insert between a slot's walls still slides down the slot and up and down and turns about the walls' normal (three degrees of freedom; a drag moves it there), a pin between two planes still moves along them and turns about its axis and the planes' normal (four). A box centred in a box by two such rows at right angles keeps only the move along their common direction; the turn about it, which both rows hold, is counted once, so the degrees of freedom report nothing <code>redundant</code> (see &quot;Center held parallel: shared turns and ambiguous pairs&quot;).</li>
+<li><strong>Refusals</strong> (the row fails at recompute, named: <code>row 1 (center): …</code>; the <code>constraint_row</code> query with <code>type</code> <code>center</code> and <code>parallel</code> gives the same <code>error</code> and the <code>reference</code> it is about, which the panels show at that field): with <code>parallel</code>, a point or a sphere as <code>a</code> (or as <code>b</code> without <code>b2</code>): <code>a point or a sphere has no direction to hold parallel: pick a planar or cylindrical face, a circular edge or an axis</code>; <code>a2</code> not of <code>a</code>'s kind (<code>held parallel, the two moving faces of a center are both planar or both cylindrical</code>); <code>a</code> and <code>a2</code> not parallel (<code>the two moving faces of a center are not parallel</code>; two planar ones also without <code>parallel</code>); with or without it, <code>b</code> or <code>b2</code> not planar (<code>a center between two faces takes two planar faces</code>) and <code>b</code> and <code>b2</code> in one plane (<code>the two faces of a center lie in one plane, so there is no width between them</code>). <code>b</code> and <code>b2</code> across each other (a wedge's faces) are no longer refused: see &quot;Center between faces across each other&quot;.</li>
+<li><strong>Unchanged.</strong> A center without <code>parallel</code> holds what it held before (its position only, an <code>a2</code> of any kind but a planar face across a planar <code>a</code> giving the middle) and is saved without the field; other types are as they were.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

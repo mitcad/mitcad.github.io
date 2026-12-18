@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drawing picks on edges and faces stored as splines – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="drawing-picks-on-edges-and-faces-stored-as-splines">Drawing picks on edges and faces stored as splines</h1>
+<p>A body folded by <code>sheet_fold</code> or a sheet feature stores its flanges' planes, its bends' cylinders and its holes' rims as splines, and so does the developed blank of a Flat Pattern view. Now, in the folded views and in a Flat Pattern view:</p>
+<ul>
+<li>a hole's rim seen end on, or its wall, gives its diameter, a rounded slot's end and a bend's arc seen end on their true radius, and a hole's wall seen from the side its diameter, to the Diameter and Radius types and to the Dimension tool's Auto;</li>
+<li>two straight flange edges give the angle between them as the view sees it, to the Angle type and to Auto;</li>
+<li>linear dimensions are picked as before, now on the edges' true lines.</li></ul>
+<p>The pick follows the model edge or face by its name: the dimension is measured on the model geometry, not on the lines the view draws, so it is the same whether the view is drawn exactly or as fitted strokes (the quick projection that such bodies take, whose visibility and limits are unchanged); it stays valid when the design is saved and opened again, and follows a model edit that keeps the picked item's name.</p>
+<p>An edge on no line and no circle (a genuinely free-form one) keeps its stored type and is still picked whole, by its ends and for a linear dimension; but its chord is no straight edge: the Angle type does not pick it (a straight edge within reach is picked instead), Auto makes a linear dimension rather than an angle of it and another edge, and an <code>angle</code> annotation on it is refused (&quot;an angle is between two straight edges: a curved edge has no straight line to measure it on&quot;). A fitted stroke the view draws is never taken for a circle: only the model's own circles are.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

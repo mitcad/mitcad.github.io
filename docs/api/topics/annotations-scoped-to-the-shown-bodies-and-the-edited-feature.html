@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Annotations scoped to the shown bodies and the edited feature – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="annotations-scoped-to-the-shown-bodies-and-the-edited-feature">Annotations scoped to the shown bodies and the edited feature</h1>
+<p>GitHub mitcad/: a note on another body covered the note on the body in view. Each entry of the <code>annotations</code> (and <code>measurements</code>) query now says what the model view scopes it by; nothing stored changes, and drawings (<code>model_items</code>) bring the annotations in as before.</p>
+<ul>
+<li><code>features</code>: the features its picks name, as <code>[&quot;F2&quot;, &quot;F4&quot;]</code> (always there; empty for one on the origin's planes and axes alone): those of its picks, of its plane's pick and, for a frame under a dimension, of that dimension's picks (the same set that decides <code>rolled_back</code>). Rolled back ones keep it.</li>
+<li>Every body must be shown, each at its pick's <code>occurrence</code> (at any placement when the pick names none): a dimension across two bodies needs both, a note on one placement of a component follows that placement. A frame under a dimension follows that dimension's picks (its own pick is only an anchor). A pick without a body (an origin plane, a construction feature's datum) needs nothing. The annotation's own <code>visible</code> is independent of it.</li></ul>
+<pre><code class="language-json">{&quot;query&quot;: &quot;annotations&quot;}
+→ [{&quot;name&quot;: &quot;Note1&quot;, &quot;kind&quot;: &quot;note&quot;, &quot;visible&quot;: true, &quot;features&quot;: [&quot;F2&quot;], …},
+   {&quot;name&quot;: &quot;Note2&quot;, &quot;kind&quot;: &quot;note&quot;, &quot;visible&quot;: true, &quot;features&quot;: [&quot;F4&quot;],
+    &quot;geometry_hidden&quot;: true, …}]</code></pre>
+<p>The application draws in the model view only the entries without <code>geometry_hidden</code> and, while a feature's edit is open, those whose <code>features</code> hold the edited feature (as they were listed when the edit began, since the edit rolls them back) and those with no feature (app/COMMANDS.md, &quot;Annotations scoped to the shown bodies and the edited feature&quot;).</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

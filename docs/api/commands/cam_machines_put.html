@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cam_machines_put – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="cam_machines_put"><code>cam_machines_put</code></h1>
+<p>Puts several machines with their tool libraries into the design as one undo step, each replacing the machine of its id, or none when one is refused; the operations on a machine that cut with a renumbered tool follow it to its new number.</p>
+<p>A command of <a href="../topics/cam-machine-libraries-edited-in-place-and-tool-tables.html">CAM: machine libraries edited in place and tool tables</a>. Run as <code>{&quot;cmd&quot;: &quot;cam_machines_put&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>machines</code></td><td>array of object</td><td></td><td></td><td>yes</td><td>The machines, each as cam_machine_put takes it: id, machine, tools</td></tr>
+<tr><td><code>renumbered</code></td><td>array of object</td><td></td><td></td><td>no</td><td>Tools given another number: {machine (its id), from, to}; the operations that cut with the tool follow it</td></tr>
+<tr><td><code>take_waiting</code></td><td>array of integer</td><td></td><td></td><td>no</td><td>Numbers whose operations wait for a tool (none has the number) and take the tool renumbered to it</td></tr>
+</tbody></table></div>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;cam_machines_put&quot;,
+  &quot;machines&quot;: [
+    {
+      &quot;id&quot;: &quot;router&quot;,
+      &quot;machine&quot;: {
+        &quot;controller&quot;: &quot;grbl&quot;,
+        &quot;max_feed&quot;: 5000,
+        &quot;name&quot;: &quot;Router&quot;,
+        &quot;rapid_feed&quot;: 8000,
+        &quot;spindle&quot;: {
+          &quot;max_rpm&quot;: 24000,
+          &quot;min_rpm&quot;: 8000,
+          &quot;nose_diameter&quot;: 52,
+          &quot;nose_length&quot;: 60
+        },
+        &quot;travel&quot;: {
+          &quot;max&quot;: [
+            800,
+            600,
+            0
+          ],
+          &quot;min&quot;: [
+            0,
+            0,
+            -80
+          ]
+        }
+      },
+      &quot;tools&quot;: {
+        &quot;tools&quot;: [
+          {
+            &quot;diameter&quot;: 6,
+            &quot;flute_length&quot;: 18,
+            &quot;length&quot;: 25,
+            &quot;name&quot;: &quot;6 mm flat&quot;,
+            &quot;number&quot;: 5,
+            &quot;shape&quot;: {
+              &quot;kind&quot;: &quot;flat&quot;
+            }
+          }
+        ]
+      }
+    }
+  ],
+  &quot;renumbered&quot;: [
+    {
+      &quot;from&quot;: 1,
+      &quot;machine&quot;: &quot;router&quot;,
+      &quot;to&quot;: 5
+    }
+  ]
+}</code></pre>
+<h2 id="result">Result</h2>
+<p>machines (their ids). A renumber is refused when an operation that does not follow uses its new number, unless that number is in take_waiting (model_reference {&quot;section&quot;: &quot;CAM: machine libraries edited in place and tool tables&quot;})</p>
+<p><code>{machines: [ids]}</code>: every machine put, replacing the one of its id, as one undo step <code>Set CAM Machines</code>, or none when one is refused. The operations of the setups on a machine that cut with a renumbered tool (<code>tool</code>, a rest machining's <code>from_tool</code>) follow it to its new number. Refused: a renumber whose new number an operation uses that does not follow (&quot;An operation uses a number a renumbered tool would take: it would then cut with that tool. Choose other numbers.&quot;), unless that number is in <code>take_waiting</code> (the user was asked); a <code>to</code> the machine has no tool of; one tool renumbered twice; the same machine twice</p>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li><code>{machines: [ids]}</code>: every machine put, replacing the one of its id, as one undo step <code>Set CAM Machines</code>, or none when one is refused.</li>
+<li>Refused: a renumber whose new number an operation uses that does not follow (&quot;An operation uses a number a renumbered tool would take: it would then cut with that tool. Choose other numbers.&quot;), unless that number is in <code>take_waiting</code> (the user was asked); a <code>to</code> the machine has no tool of; one tool renumbered twice; the same machine twice</li>
+<li>Puts several machines with their tool libraries into the design as one undo step, each replacing the machine of its id, or none when one is refused; the operations on a machine that cut with a renumbered tool follow it to its new number.</li>
+<li>A renumber is refused when an operation that does not follow uses its new number, unless that number is in take_waiting (model_reference {&quot;section&quot;: &quot;CAM: machine libraries edited in place and tool tables&quot;})</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

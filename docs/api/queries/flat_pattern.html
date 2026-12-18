@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>flat_pattern – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="flat_pattern"><code>flat_pattern</code></h1>
+<p>Gives the flat pattern of a sheet-metal body: every bend developed while the fixed panel stays, with its outlines and bend lines in the fixed panel's coordinates.</p>
+<p>A query of <a href="../topics/sheet-unfold-refold-and-flat-pattern.html#flat-pattern">Sheet Unfold, Refold and Flat Pattern › Flat Pattern</a>. Asked as <code>{&quot;query&quot;: &quot;flat_pattern&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<p>The reference's text below describes its fields.</p>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;body&quot;: &quot;F3.b0&quot;,
+  &quot;query&quot;: &quot;flat_pattern&quot;
+}</code></pre>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li>It fails for a body that has no sheet state at the marker or a panel the sheet does not have.</li>
+<li>A point outside the material fails.</li></ul>
+<h2 id="in-the-reference">In the reference</h2>
+<p>A Flat Pattern is a derived document item, one per sheet-metal body, saved in the design file (<code>flat_patterns</code>). It is not a timeline feature and never a body: body lists, occurrences and physical properties do not see it, and all occurrences of a component share it. It is evaluated on demand at the timeline marker from the body's current sheet state, so edits made after it was set are included.</p>
+<pre><code class="language-json">{&quot;cmd&quot;:&quot;set_flat_pattern&quot;,&quot;body&quot;:&quot;F3.b0&quot;,&quot;stationary&quot;:{&quot;feature&quot;:&quot;F3&quot;,&quot;slot&quot;:0},
+ &quot;x_axis&quot;:{&quot;type&quot;:&quot;panel_x&quot;},&quot;reference_side&quot;:&quot;front&quot;}
+{&quot;cmd&quot;:&quot;remove_flat_pattern&quot;,&quot;body&quot;:&quot;F3.b0&quot;}</code></pre>
+<p><code>set_flat_pattern</code> creates or changes the item; omitted fields keep their previous values, and a new item fixes the body's first panel, the panel's own x axis and the front side. It fails for a body that has no sheet state at the marker or a panel the sheet does not have. Where the fixed panel's feature gives the sheet no panel any more (the sheet made again, such as by Convert to Sheet Metal on the body an import's fallback stored), the item develops from the sheet's first panel, and <code>set_flat_pattern</code> without a <code>stationary</code> fixes that one. Setting the same values again is no undo step; each change and <code>remove_flat_pattern</code> is one undo step that recomputes nothing.</p>
+<p>Paste New and inserting a copy of a design copy the items of the copied bodies, split pieces <code>F&lt;cut&gt;.b&lt;k&gt;</code> included, with their settings and the fixed panel's feature mapped to its copy; each copy has its own item. A component copied as bodies (made from bodies, or linked) has no sheet state and no item.</p>
+<pre><code class="language-json">{&quot;query&quot;:&quot;flat_pattern&quot;,&quot;body&quot;:&quot;F3.b0&quot;}</code></pre>
+<p>Every bend is developed while the fixed panel stays where it is. The drawing is in the fixed panel's material coordinates (its chart), so it does not move with the body and does not depend on which bends the timeline has opened. <code>reference_side: &quot;back&quot;</code> views the back surface: the drawing is mirrored (<code>x -&gt; -x</code>). A valid answer has <code>status: &quot;valid&quot;</code>, the source <code>sheet_version</code>, <code>stationary</code>, <code>x_axis</code>, <code>reference_side</code>, <code>thickness</code>, the 3D <code>frame</code> of the drawing on the viewed surface in the body's coordinates (<code>origin</code>, <code>x_axis</code>, <code>y_axis</code>, <code>normal</code>), <code>regions</code> (the union of all developed charts: one closed material region, exterior loop first, then holes, as exact bounded curves), the developed <code>area</code>, the developed solid's <code>volume</code>, 2D <code>bounds</code>, <code>domains</code> (<code>domain</code> and <code>to_flat</code>, each chart's isometry into the drawing) and <code>bends</code>. Each bend has <code>bend</code>, signed <code>angle</code>, <code>radius</code>, <code>k_factor</code>, <code>allowance</code>, <code>direction</code> (<code>up</code> when its inside is on the viewed side, otherwise <code>down</code>), <code>centerlines</code> at <code>u = BA/2</code> and <code>tangents</code> at <code>u = 0</code> and <code>u = BA</code>, each line clipped to the bend's remaining material. A sheet without a body or sheet state at the marker gives <code>status: &quot;unavailable&quot;</code>; an invalid sheet, a stale or inconsistent development, a self-overlap or a developed solid that does not build gives <code>invalid</code>; a later failure that blocks the sheet gives <code>blocked</code>. They return <code>diagnostics</code> and no <code>regions</code>, so nothing can be exported from them. For an invalid or blocked sheet the one diagnostic says why in words, as a sheet feature on that sheet does: the feature that took the sheet meaning away by its name, its reason and what can be done: a change that only removed material points to Sheet Cut (<code>this body is no longer sheet metal: Extrude2 changed it in a way its sheet metal cannot hold (the cut keeps the cutter's walls, …); to cut across bends, use Sheet Cut instead</code>; so does a change without a sheet-metal form, such as a Scale), one that added material to the sheet's features that add it (<code>… (it adds material where it crosses a bend); to add material to sheet metal, use Face, Flange or Extend instead</code>), and an import's fallback, the body its file stores in place of an item the import could not rebuild (a base feature that replaces the body), says so, why that body is no sheet in words and that the feature's import note gives the import's reason (<code>this body is no longer sheet metal: the import could not rebuild Flange5 and took the body the file stores for it, which its sheet metal cannot hold (the file's body adds material outside the sheet's flat faces); the feature's import note says why it was not rebuilt; to unfold the finished part, convert it with Convert to Sheet Metal</code>; where the feature carries the import's note, the Flat Pattern names the import's reason from it instead, <code>… could not rebuild Flange4 (sheet walls Flange4 (bend) and Flange4 (bend 4) pass through each other) and took …</code>); or the feature that failed on a blocked sheet (<code>this body's sheet metal is blocked: Move1 failed on it</code>), without internal ids; the browser's Flat Pattern row shows it. The sheet's stored diagnostics with the features' ids are its <code>causes</code> (<code>feature</code>, <code>message</code>), for agents. Every other diagnostic is in words too: the body is &quot;this body&quot;, the walls a failed development names are named by their features as the timeline names them (<code>SheetFlange3</code>, <code>SheetFlange3 (wall 2)</code>, <code>SheetFlange1 (bend)</code>), the feature of an overlay by its name; the same diagnostics with the ids (<code>body F3.b0 has no Flat Pattern</code>, <code>panel F6 slot 0 does not develop flat: …</code>) are its <code>details</code>, given only where they differ. Omitting <code>body</code> lists every item. Repeated queries reuse the evaluation while the sheet state, rules, settings and algorithm are unchanged.</p>
+<pre><code class="language-json">{&quot;query&quot;:&quot;flat_point&quot;,&quot;body&quot;:&quot;F3.b0&quot;,&quot;flat&quot;:[2.8,10]}
+{&quot;query&quot;:&quot;flat_point&quot;,&quot;body&quot;:&quot;F3.b0&quot;,&quot;model&quot;:[3.5,10,-0.5]}</code></pre>
+<p><code>flat_point</code> maps a drawing position to the body (<code>model</code>, on the front surface), or a point of the body (inside its material) to the drawing (<code>flat</code>), both with the <code>domain</code>, its <code>chart</code> coordinates and the material <code>depth</code> from the front surface. A point outside the material fails. Both queries are available through MCP's read-only query interface. The DXF export and what the command UI asks follow.</p>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/contour-roll.html">Contour Roll</a></li>
+<li><a href="../topics/punch.html">Punch</a></li>
+<li><a href="../topics/bend-order.html">Bend Order</a></li>
+<li><a href="../topics/drawing-picks-on-edges-and-faces-stored-as-splines.html">Drawing picks on edges and faces stored as splines</a></li>
+<li><a href="../topics/punch-forms-of-components-and-vertices-as-points.html">Punch: forms of components and vertices as points</a></li>
+<li><a href="../topics/fillet-and-chamfer-on-sheet-corners-away-from-bends.html">Fillet and Chamfer on sheet corners away from bends</a></li>
+<li><a href="../topics/bend-order-on-a-flat-pattern-shown-in-the-view.html">Bend Order on a Flat Pattern shown in the view</a></li>
+<li><a href="../topics/tears-on-the-cut-sheet-and-in-flat-pattern-views.html">Tears on the cut sheet and in Flat Pattern views</a></li>
+<li><a href="../topics/a-flat-pattern-views-flip.html">A Flat Pattern view's Flip</a></li>
+<li><a href="../topics/sheet-metal-command-ui-and-flat-pattern-dxf.html#sheet-bodies-for-the-browser">Sheet-metal command UI and Flat Pattern DXF › Sheet bodies for the browser</a></li>
+<li><a href="../topics/sheet-metal-command-ui-and-flat-pattern-dxf.html#dxf-export">Sheet-metal command UI and Flat Pattern DXF › DXF export</a></li>
+<li><a href="../topics/contour-flange-convert-to-sheet-metal-and-perforate.html#approximate-development-by-triangulation">Contour Flange, Convert to Sheet Metal and Perforate › Convert to Sheet Metal › Approximate development by triangulation</a></li>
+<li><a href="../topics/sheet-process-profiles.html#kerf-bends-living-hinges">Sheet process profiles › Kerf bends (living hinges)</a></li>
+<li><a href="../topics/flat-pattern-views.html">Flat Pattern views</a></li>
+<li><a href="../topics/lofted-flange.html">Lofted Flange</a></li>
+<li><a href="../topics/bead.html">Bead</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

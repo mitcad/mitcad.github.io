@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sketch.rectangular_pattern – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="sketchrectangular_pattern"><code>sketch.rectangular_pattern</code></h1>
+<p>Copies in rows and columns.</p>
+<p>A command of <a href="../topics/sketch-commands.html">Sketch commands</a>. Run as <code>{&quot;cmd&quot;: &quot;sketch.rectangular_pattern&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>count</code></td><td>array of integer</td><td></td><td></td><td>yes</td><td>[n1, n2]</td></tr>
+<tr><td><code>entities</code></td><td>array of string</td><td></td><td></td><td>yes</td><td>The originals (p&lt;n&gt;, c&lt;n&gt;)</td></tr>
+<tr><td><code>sketch</code></td><td>string</td><td></td><td></td><td>yes</td><td>The sketch (a planar sketch's uid)</td></tr>
+<tr><td><code>spacing</code></td><td>array of number or string</td><td></td><td></td><td>yes</td><td>[s1, s2]: values, signed, not zero</td></tr>
+<tr><td><code>direction</code></td><td>array of number</td><td></td><td><code>[1,0]</code></td><td>no</td><td>The first direction</td></tr>
+<tr><td><code>direction2</code></td><td>array of number</td><td></td><td></td><td>no</td><td>The second direction, not parallel to the first; default a quarter turn from the first</td></tr>
+<tr><td><code>distance_type</code></td><td>array of one of <code>spacing</code>, <code>extent</code>, <code>fit</code></td><td></td><td><code>[&quot;spacing&quot;,&quot;spacing&quot;]</code></td><td>no</td><td>Per direction, what its spacing value is: spacing (instance to instance), extent (first to last instance position), or fit (Fit to Extent: the count is as many complete sets of the originals as the extent holds, each the originals' width plus the gap apart; the given count is not read). Not with guide or size_increment when fit</td></tr>
+<tr><td><code>gap</code></td><td>array of number or string</td><td></td><td></td><td>no</td><td>Per direction, Fit to Extent's Minimum Gap between the sets, zero or more; default 0</td></tr>
+<tr><td><code>guide</code></td><td>object</td><td></td><td></td><td>no</td><td>One row only: each copy's guided point slides along the second direction onto the guide, with the points of the curves centred on it</td></tr>
+<tr><td><code>size_increment</code></td><td>object</td><td></td><td></td><td>no</td><td>The copies of the circle measure the dimension plus the step times their place in the copy order</td></tr>
+<tr><td><code>symmetric</code></td><td>array of boolean</td><td></td><td></td><td>no</td><td>Per direction: the originals in the middle (an odd count)</td></tr>
+</tbody></table></div>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;sketch.rectangular_pattern&quot;,
+  &quot;count&quot;: [
+    3,
+    2
+  ],
+  &quot;entities&quot;: [
+    &quot;c5&quot;
+  ],
+  &quot;sketch&quot;: &quot;F1&quot;,
+  &quot;spacing&quot;: [
+    10,
+    &quot;pitch&quot;
+  ]
+}</code></pre>
+<h2 id="result">Result</h2>
+<p>constraints (the pattern's id).</p>
+<p>Notes: as above</p>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li><code>entities</code>, <code>direction</code> (default [1, 0]), <code>direction2</code> (the second direction, at any angle to the first but parallel, refused then; left out: a quarter turn counter-clockwise from the first), <code>count</code> [n1, n2], <code>spacing</code> [s1, s2] (values, signed: a negative spacing goes against its direction, not zero), <code>symmetric</code> ([bool, bool], default none: per direction the originals are the middle instance, an odd count, and the copies lie on both sides), <code>guide</code> and <code>size_increment</code> (see &quot;Guided copies and size increments of sketch rectangular patterns&quot;)</li></ul>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/guided-copies-and-size-increments-of-sketch-rectangular-patterns.html">Guided copies and size increments of sketch rectangular patterns</a></li>
+<li><a href="../topics/sketch-rectangular-patterns-distance-type.html">Sketch Rectangular Pattern's Distance Type</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

@@ -1,0 +1,8 @@
+# CAM: A tool without its insert at a turning limit
+
+GitHub mitcad/: at a `turn_rough`'s or `turn_finish`'s `limit_from` inside the part ([Turning limits](../topics/cam-turning-limits-and-the-spun-target.md)) the tool goes down into the stock no steeper than its entry angle. With `plunge` `"none"` that angle comes from the tool's insert and holder (their back angle less 2 degrees). A turning tool or boring bar kept without them (every one made before the insert geometry) has no known room behind its nose: sent straight down, the edge behind the nose of a usual turning insert would cut the stock in front of the limit, which the limit leaves. Its entry angle is therefore 0, and the operation is refused before any path or G-code with the limit's own words: "The tool cannot go down into the stock at the limit towards the face: choose Plunge Free, or a tool whose insert leaves room behind its nose."
+
+- **With the insert and holder** the tool ramps in no steeper than its back angle less 2 degrees, as before.
+- **`plunge` `"free"`** goes straight down at the limit (the user makes sure the tool can); **`"tool"`** goes in at the insert's angle and, without the insert, is refused as before ("Plunge by Tool geometry needs the insert and holder of tool …").
+- **No entry, no change**: an operation without `limit_from`, with only `limit_to`, or with `limit_from` in front of the part's face never goes down into the stock at a limit and works with any tool.
+- The roughing, the finish and the finish's check of what the roughings before it leave all take the angle from one place, so a refused roughing counts as one that leaves nothing known.

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Curvature comb – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="curvature-comb">Curvature comb</h1>
+<p>How sharply curves bend, for checking the smoothness of splines and of edges: along each curve, teeth at right angles to it, equally far apart along it, each as long as the curvature there (1/mm) times a scale and standing on the curve's outer side (away from its centre of curvature); the line through the teeth's tips is the comb's envelope. Where the bend turns from one side to the other the comb changes sides: an inflection point, found to the parameter by halving between the samples where d1 × d2 turns round. A straight curve (a line, a spline whose control points lie on a line) has no comb. It is an analysis only: nothing in the design changes.</p>
+<div class="table"><table>
+<thead><tr><th>Query</th><th>Fields</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>curvature_comb</code></td><td><code>items</code> (below), <code>teeth</code> (per curve, 2 to 1000; 50), <code>scale</code> (mm per 1/mm; left out: the longest tooth of all the combs is <code>size</code> times a quarter of the diagonal of the box round the teeth's points), <code>size</code> (1, above 0), <code>in_sketch</code> (false)</td><td><code>scale</code> (the one used), <code>teeth</code>, <code>inflections</code> (how many in all), <code>combs</code>: one per curve, in the items' order: {<code>item</code> (its index), <code>kind</code> (<code>sketch_curve</code>, <code>edge</code> or <code>geometry</code>), <code>closed</code>, <code>straight</code>, <code>length</code> (mm), <code>max_curvature</code> (1/mm), <code>min_radius</code> (mm; null when straight), <code>teeth</code>: [{<code>t</code> (the curve's parameter), <code>point</code>, <code>tip</code> ([x, y, z]), <code>curvature</code>}], <code>inflections</code>: [{<code>t</code>, <code>point</code>}]}, or {<code>item</code>, <code>error</code>} for an item that cannot be combed</td></tr>
+</tbody></table></div>
+<p>An item is one of:</p>
+<ul>
+<li>a sketch curve, <code>{&quot;sketch&quot;: &quot;F1&quot;, &quot;curve&quot;: &quot;c3&quot;, &quot;occurrence&quot;: &quot;O1&quot;}</code>: the curve as the sketch solves now (the evaluation's solve when it is of the definition and values there are now, else solved as the <code>sketch</code> query solves), placed in the design by the sketch's frame and its component's occurrence (left out: its only placement). With <code>in_sketch</code> it stays in the sketch's coordinates (z = 0). A sketch on a cylindrical or conical face has its combs in its flat coordinates only (<code>in_sketch</code>); placed, its item answers an error;</li>
+<li>an edge, as <code>measure</code> takes a selection (<code>{&quot;body&quot;: &quot;F2.b0&quot;, &quot;edge&quot;: &quot;E{…}&quot;, &quot;occurrence&quot;: &quot;O1&quot;}</code>): each curve the edge's name gives (lines, circles and ellipses, B-splines, helices), combed in its body's coordinates and moved by its occurrence's placement;</li>
+<li><code>{&quot;geometry&quot;: {...}}</code>: a sketch curve's geometry as the <code>sketch</code> query writes it (a line's <code>start</code> and <code>end</code>; <code>center</code> and <code>radius</code>, an arc's also <code>start_angle</code> and <code>end_angle</code>; an ellipse's <code>major_radius</code>, <code>minor_radius</code>, <code>rotation</code>; a spline's <code>degree</code>, <code>control</code>, <code>weights</code>, <code>knots</code>), combed in those coordinates: sketch mode sends the curves it has just read, so that a drag's steps are combed without solving the sketch again.</li></ul>
+<p>Teeth stand at equal lengths along a curve, measured on a fine walk of at least 400 steps (8 per tooth), the first at its start; a closed curve's are spread round it without repeating the first. A circle of radius r has every tooth <code>scale / r</code> long; a curve's curvature is read from its first and second derivatives (<code>|d1 × d2| / |d1|³</code>), so a rational curve (a conic) is combed as it is. A rigid placement keeps the curvatures. <code>teeth</code> out of range, a negative or non-finite <code>scale</code> and a <code>size</code> that is not above 0 are refused; an unknown sketch, curve, body or edge, or geometry that is not a curve's, is the item's <code>error</code> while the others are combed.</p>
+<p>In the application: Inspect › Curvature Comb for picked sketch curves and edges, and sketch mode's Curvature comb option (app/COMMANDS.md &quot;Curvature Comb&quot;).</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

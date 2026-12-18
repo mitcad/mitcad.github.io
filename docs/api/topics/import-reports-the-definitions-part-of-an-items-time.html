@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Import reports: the definitions' part of an item's time – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="import-reports-the-definitions-part-of-an-items-time">Import reports: the definitions' part of an item's time</h1>
+<p>Each item of an import report whose definitions were evaluated on the item's own document also has <code>evaluated_seconds</code>: the part of its <code>seconds</code> those evaluations took, to the hundredth, on the same clock (missing when there was none, or all in under 0.005 s). The rest of the item's time is its translation (the profile's regions, the regions by the stored bodies, a cut's walls) and its checks, so a slow item shows which of the two took its time. Being measured, it is left out like <code>seconds</code> where tests compare whole reports.</p>
+<p>The <code>.sldprt</code> part report (<code>import_sldprt</code>'s <code>report</code>) gives it in its history's <code>replay.items</code> (<code>index</code>, <code>type</code>, <code>outcome</code>, <code>seconds</code>, <code>evaluated_seconds</code>), and the part's <code>step_seconds</code> on the import's clock: <code>stored_bodies</code> (the stored bodies built), <code>history</code> (the feature history read, replayed, compared and, when not kept, undone) and <code>rest</code> (the stored bodies taken in, the checks, the report). The ctests <code>sldprt.corpus.*</code> print both for every part of 120 s or more, by its content's id.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

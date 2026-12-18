@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sheet_seam – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="sheet_seam"><code>sheet_seam</code></h1>
+<p>Gives the two boundaries of the seam two panels of a sheet-metal body share, the stationary one first.</p>
+<p>A query of <a href="../topics/sheet-metal-command-ui-and-flat-pattern-dxf.html#picks-as-semantic-references">Sheet-metal command UI and Flat Pattern DXF › Picks as semantic references</a>. Asked as <code>{&quot;query&quot;: &quot;sheet_seam&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<p>The reference's text below describes its fields.</p>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;body&quot;: &quot;F3.b0&quot;,
+  &quot;moving&quot;: {
+    &quot;feature&quot;: &quot;F3&quot;,
+    &quot;slot&quot;: 1
+  },
+  &quot;query&quot;: &quot;sheet_seam&quot;,
+  &quot;stationary&quot;: {
+    &quot;feature&quot;: &quot;F3&quot;,
+    &quot;slot&quot;: 0
+  }
+}</code></pre>
+<h2 id="in-the-reference">In the reference</h2>
+<pre><code class="language-json">{&quot;query&quot;:&quot;sheet_reference&quot;,&quot;body&quot;:&quot;F3.b0&quot;,&quot;face&quot;:&quot;F3:sheet_side0(F2:sheet_curve(c2[c1,c3]))&quot;}
+{&quot;query&quot;:&quot;sheet_reference&quot;,&quot;body&quot;:&quot;F3.b0&quot;,&quot;edge&quot;:&quot;E{F3:sheet_front(0)|F3:sheet_side0(F2:sheet_curve(c2[c1,c3]))}&quot;,&quot;at&quot;:[5,10,0]}
+{&quot;query&quot;:&quot;sheet_seam&quot;,&quot;body&quot;:&quot;F3.b0&quot;,&quot;stationary&quot;:{&quot;feature&quot;:&quot;F3&quot;,&quot;slot&quot;:0},&quot;moving&quot;:{&quot;feature&quot;:&quot;F3&quot;,&quot;slot&quot;:1}}</code></pre>
+<p><code>sheet_reference</code> names what a face or edge of a sheet body picked in the view stands for. Sheet faces are named by their domains: <code>sheet_front(&lt;slot&gt;)</code> and <code>sheet_back</code> for a panel, <code>sheet_bend_front</code>/<code>sheet_bend_back</code> for a bend, and <code>sheet_side&lt;slot&gt;(&lt;curve&gt;)</code> (<code>sheet_bend_side</code> on a bend) for the wall along a boundary curve, whose key is <code>&lt;S&gt;:sheet_curve(&lt;segment&gt;)</code> for a sketch curve or <code>&lt;G&gt;:sheet_curve(&lt;slot&gt;)</code> for a generated one. The answer has <code>body</code> and <code>domain</code> (<code>{kind, id}</code>); a wall, or the edge between a wall and its own panel's surface, adds <code>boundary</code> (the Flange/Bend form <code>{panel, curve, piece?}</code>), <code>pieces</code> (how many pieces of the curve the panel has) and <code>straight</code>; the edge between two walls of one panel adds <code>corner</code> (the Corner Round/Chamfer form, incoming and outgoing in the contour's direction, with pieces when the curves have several) and <code>straight</code>. When a curve has several pieces, <code>at</code> (a point of the pick in the body's coordinates) chooses the nearest (and the answer's <code>boundary</code> carries the chart point <code>at</code> where the piece number alone leaves several, an edit sends the stored <code>boundary</code> with the query to keep its piece); without it <code>piece</code> is left out and the feature reports the ambiguity. The kernel joins the coplanar caps of panels that meet at a seam into one face named after one of them: on a panel's surface, an <code>at</code> outside the named panel's material that lies on another panel's surface picks that panel. A face of another kind, a domain the sheet does not have or a body that is no sheet at the marker fail. <code>sheet_seam</code> gives the two boundaries of the registered seam two panels share (a coplanar seam a Bend can fold), stationary first; none or several fail.</p>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/sheet-metal-command-ui-and-flat-pattern-dxf.html#dxf-export">Sheet-metal command UI and Flat Pattern DXF › DXF export</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

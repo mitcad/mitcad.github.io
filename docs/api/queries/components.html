@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>components – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="components"><code>components</code></h1>
+<p>Lists the components, the root first, with their features, bodies, occurrences, links and design policies, and names the active one.</p>
+<p>A query of <a href="../topics/components-and-occurrences.html#component-commands-and-queries">Components and occurrences › Component commands and queries</a>. Asked as <code>{&quot;query&quot;: &quot;components&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<p>No fields.</p>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;query&quot;: &quot;components&quot;
+}</code></pre>
+<h2 id="result">Result</h2>
+<p><code>active</code>; <code>design_preset</code> (<code>hybrid</code>, <code>assembly</code>, <code>part</code> or null, Design presets of new and closed designs); <code>components</code> (the root first): <code>uid</code>, <code>name</code>, <code>created_by</code>, <code>link</code> (path), <code>library</code> (a library part's record, or null), <code>features</code>, <code>bodies</code>, <code>occurrences</code> (count), <code>policy</code> (Design policy); <code>occurrences</code>: the tree from the root, each <code>uid</code>, <code>name</code>, <code>path</code>, <code>component</code>, <code>transform</code> (rows, in the parent, at the marker), <code>world</code> (4x4 into the design; inside a flexible occurrence where it is for that one), <code>grounded</code>, <code>visible</code>, <code>children</code>; a flexible occurrence also <code>flexible</code> and <code>joint_values</code> (<a href="../topics/joints.html#flexible-subassemblies">Flexible subassemblies</a>)</p>
+<p>a component with options whose source keeps values per occurrence: <code>per_occurrence</code> ({parameter: text}); one with variants: <code>variants</code> (<code>name</code>, the Browser entry's; <code>components</code>, the family in the design's order)</p>
+<h2 id="in-the-reference">In the reference</h2>
+<ul>
+<li>Design file (version 2 and later), when there are components: <code>root_component</code> (the root's name when renamed), <code>components</code> (<code>uid</code>, <code>name</code>, <code>created_by</code>, <code>link</code>), <code>occurrences</code> (<code>uid</code>, <code>component</code>, <code>parent</code>, <code>number</code>, <code>transform</code> rows unless the identity, <code>grounded</code>, <code>&quot;visible&quot;: false</code>), <code>active_component</code>, and a feature's <code>component</code> when it is not the root. Files without them load with every feature in the root component.</li></ul>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/commands.html#transparent-bodies-and-occurrences">Commands › Visibility and display › Transparent bodies and occurrences</a></li>
+<li><a href="../topics/queries.html">Queries</a></li>
+<li><a href="../topics/queries.html#analysis-queries">Queries › Analysis queries</a></li>
+<li><a href="../topics/queries.html#physical-properties-extent">Queries › Physical Properties' extent</a></li>
+<li><a href="../topics/components-and-occurrences.html#component-commands-and-queries">Components and occurrences › Component commands and queries</a></li>
+<li><a href="../topics/joints.html#flexible-subassemblies">Joints › Flexible subassemblies</a></li>
+<li><a href="../topics/import-and-export.html#step-assemblies-as-components">Import and export › STEP assemblies as components</a></li>
+<li><a href="../topics/import-and-export.html#f3d-import-with-the-timeline">Import and export › .f3d import with the timeline</a></li>
+<li><a href="../topics/import-and-export.html#components-of-other-documents">Import and export › .f3d import with the timeline › Components of other documents</a></li>
+<li><a href="../topics/import-and-export.html#freecad-import-fcstd">Import and export › FreeCAD import (.FCStd)</a></li>
+<li><a href="../topics/import-and-export.html#iam-import">Import and export › .iam import</a></li>
+<li><a href="../topics/import-and-export.html#ifc-import">Import and export › IFC import</a></li>
+<li><a href="../topics/import-and-export.html#dwg-import">Import and export › .dwg import</a></li>
+<li><a href="../topics/import-and-export.html#3dm-import">Import and export › .3dm import</a></li>
+<li><a href="../topics/import-and-export.html#gltf-import">Import and export › glTF import</a></li>
+<li><a href="../topics/import-and-export.html#serp-import">Import and export › .serp import</a></li>
+<li><a href="../topics/import-and-export.html#3mf-import">Import and export › 3MF import</a></li>
+<li><a href="../topics/which-components-have-options.html">Which components have options</a></li>
+<li><a href="../topics/mirror-of-components-about-the-centre-of-the-contents.html">Mirror of Components about the centre of the contents</a></li>
+<li><a href="../topics/board-texts-and-curves-board-options.html">Board texts and curves, Board Options</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

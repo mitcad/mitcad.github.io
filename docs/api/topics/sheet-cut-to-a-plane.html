@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sheet Cut to a plane – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="sheet-cut-to-a-plane">Sheet Cut to a plane</h1>
+<pre><code class="language-json">{&quot;type&quot;:&quot;sheet_cut&quot;,&quot;body&quot;:&quot;F3.b0&quot;,&quot;mode&quot;:&quot;plane&quot;,&quot;plane&quot;:&quot;F8&quot;,
+ &quot;panels&quot;:[{&quot;feature&quot;:&quot;F4&quot;,&quot;slot&quot;:0},{&quot;feature&quot;:&quot;F5&quot;,&quot;slot&quot;:0}]}</code></pre>
+<p><code>sheet_cut</code> mode <code>plane</code> trims the free ends of flat faces (panels) of a sheet to a plane: <code>plane</code> is an origin or construction plane or a planar face, <code>panels</code> the faces to trim (at least one, each once), and the material on the side the plane's normal points to is taken away (<code>&quot;flip&quot;: true</code>: the other side). It takes no <code>profiles</code>, <code>stationary</code>, <code>open_bends</code> or <code>extent</code>, and the other modes take no <code>plane</code> or <code>panels</code>.</p>
+<p>Each panel is cut along one straight line of its chart, so its new wall stands at right angles to its material, and the line lies where the plane meets the surface that reaches further past it: both the front and the back keep to the plane's kept side. On a wall inclined to the plane one surface's edge lies on the plane and the other's is short of it by the thickness times the cosine of the angle between the wall and the plane's normal (a 1 mm wall at 70 degrees to a horizontal plane: 0.342 mm); a wall at right angles to the plane is cut on the plane on both surfaces. The cut is an edit of the panel's chart, as a developed cut's, so the sheet stays valid, later sheet features work on it, and the Flat Pattern holds the new outline. Editing the plane (a construction plane's offset) moves the cuts.</p>
+<p>The first scope is the free ends of planar panels. Refused in words, with the face painted: a plane whose taken side reaches the panel's bend (&quot;the plane would cut into the bend of a selected face …&quot;) or a seam to another panel, and a plane that would leave a panel nothing (a panel parallel to the plane past it or through its thickness: &quot;the plane would remove a selected face whole …&quot;). A panel the plane does not reach, or one parallel to it on its kept side, stays as it is with a warning.</p>
+<p>The command: Sheet Cut's Type To Plane.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A flange on edges that do not meet – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="a-flange-on-edges-that-do-not-meet">A flange on edges that do not meet</h1>
+<p>A <code>sheet_flange</code> (and a <code>sheet_contour_flange</code>) on several edges no longer needs its edges to make one chain or loop: each chain, loop or lone edge gets its walls in the one feature, a lone edge's ends free as a single whole-edge flange's, so that four flanges on the two ends of two flaps added as one feature build the body the four added one at a time build (commands-2.md, <em>A flange on several edges</em>). Connected edges are mitred as before. Still refused in words, with the walls of the edges there and the corner as places: more than two edges at one corner (<code>More than two of the flange's edges meet at one corner; at a corner two walls meet, so leave out the edges that would make a third.</code>); walls of edges in different groups that run into each other are refused by the construction naming them, advising to change the angle, length or position or to put those edges in flanges of their own.</p>
+<p><code>sheet_reference</code> on the edge between a panel's wall and a face the kernel joined from the coplanar caps of several panels (named after another of them) answers the wall's boundary, <code>straight</code> for a straight one: on a flat sheet of several panels in one plane the whole front is one face, and the edges of every panel but the one it is named after named no boundary, so the Flange panel refused them as &quot;Select a straight edge of a flat face of the sheet&quot;. The Flange and Contour Flange panels now say for each pick that takes no flange what it is (curved, through the thickness at a corner, on a bend, not along the outer side of a flat face), numbered when there are several.</p>
+<p>Code: <code>corners</code> and <code>apart</code>, <code>reference_kept</code> and <code>coplanar_panels</code>, <code>flangeEdgeRefusal</code>.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The face's outline as construction geometry – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="the-faces-outline-as-construction-geometry">The face's outline as construction geometry</h1>
+<p>GitHub mitcad/. <code>sketch.create</code> takes <code>&quot;project_face_construction&quot;: true</code> beside <code>&quot;project_face&quot;: true</code>: the outline of the planar face (see <a href="../topics/sketch-commands.html#the-faces-outline-in-a-sketch-on-a-face">The face's outline in a sketch on a face</a>) is projected as before, linked, marked <code>&quot;automatic&quot;: true</code> and in the undo step that adds the sketch, but its curves are construction geometry, as <code>sketch.project</code> with <code>&quot;construction&quot;: true</code> makes them: the same <code>construction</code> flag of the entities, saved with the design, no new kind of geometry. Its points stay points. The curves follow the face when the body changes and keep the flag; they bound no profile, so the sketch's profiles are those the face's own edges and the sketch's curves bound (face-bounded regions), as with the normal outline, whose curves do not split an area the sketch's own curves close either. Without <code>project_face</code> the field adds nothing; left out or <code>false</code>, the outline is normal geometry, as before (scripts, imports and older callers are unchanged). The application sends it while Project's saved Geometry Type is Construction (app/COMMANDS.md, &quot;Project's face outline and Geometry Type settings&quot;).</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

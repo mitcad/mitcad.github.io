@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>set_physical_decimals – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="set_physical_decimals"><code>set_physical_decimals</code></h1>
+<p>Sets how many decimals the design shows masses, areas and volumes with in Physical Properties and in drawing title blocks, rounded in the unit shown (1.2 kg with 2 decimals reads 1.20 kg). Saved with the design; values and calculations do not change, and a stored text such as a weighed mass is shown as written. One undo step that recomputes nothing.</p>
+<p>A command of <a href="../topics/decimals-of-physical-properties.html">Decimals of physical properties</a>. Run as <code>{&quot;cmd&quot;: &quot;set_physical_decimals&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>decimals</code></td><td>integer or null</td><td></td><td></td><td>no</td><td>Decimals, or null (left out) for the automatic texts</td></tr>
+</tbody></table></div>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;set_physical_decimals&quot;,
+  &quot;decimals&quot;: 2
+}</code></pre>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;set_physical_decimals&quot;,
+  &quot;decimals&quot;: null
+}</code></pre>
+<h2 id="result">Result</h2>
+<p>decimals, thousands_separator.</p>
+<p><code>{&quot;decimals&quot;}</code>; undo step <code>Physical Properties Precision</code> (nothing to recompute), none when nothing changes; more than 6 refused (<code>masses, areas and volumes are shown with 0 to 6 decimals, not 7</code>)</p>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li><code>{&quot;decimals&quot;}</code>; undo step <code>Physical Properties Precision</code> (nothing to recompute), none when nothing changes; more than 6 refused (<code>masses, areas and volumes are shown with 0 to 6 decimals, not 7</code>)</li></ul>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/property-value-formats.html">Property value formats</a></li>
+<li><a href="../topics/property-values-that-refer-to-other-values-and-linked-designs-properties.html">Property values that refer to other values, and linked designs' properties</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

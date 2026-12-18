@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Setback Corners refused by the geometry with nothing changed – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="setback-corners-refused-by-the-geometry-with-nothing-changed">Setback Corners refused by the geometry with nothing changed</h1>
+<p>Follow-up of the section &quot;Setback distances per corner of a Fillet and a Chamfer&quot;.</p>
+<ul>
+<li><strong>Refused, nothing changed.</strong> An <code>add_feature</code> (also at a timeline position, or with a uid of the caller's) or an <code>edit_feature</code> of a <code>fillet</code> or <code>chamfer</code> whose <code>setbacks</code> list is not empty is refused when the feature then fails at a listed corner: the design, the timeline, the parameters and the undo history stay as they were. These are the geometry's refusals of a listed setback: too small for the roundings' or bevels' reach (&quot;the setback at a corner is too small: the roundings meet each other farther from the vertex&quot;), longer than an edge or a rounding at the corner (&quot;…an edge is shorter than the setback&quot;, &quot;…a rounding is shorter than the setback&quot;), two setbacks that leave none of an edge between them (&quot;the setbacks at the two ends of an edge leave none of it between them&quot;), a vertex that is not on the body or where the feature sets no corner back, and a corner patch, a cut across the roundings or the closed solid that cannot be built. The refusal is the failure's text: its words for a person, its detail with the vertex and edge names for agents, and its places (the vertex, and the edge where one is involved), which the panel paints.</li>
+<li><strong>What decides it.</strong> A failure is a setback's when one of its places is a listed vertex (the faces of the name in any order). A failure elsewhere (an unlisted corner whose worked-out setback does not fit, an edge the fillet cannot round, a body that is gone) fails the feature as before, also with a list; so does a fillet or chamfer without a list, and a parameter change that makes a listed setback fail.</li>
+<li><strong>Several bodies.</strong> Each corner of a preview's <code>setback_corners</code> carries its <code>body</code>. The preview of an <code>add_feature</code> with <code>more</code> (a fillet or chamfer on each body of the picks) lists the corners of every feature of the batch, the first's first, so that the panel starts a row on any body at its corner's worked-out distance.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

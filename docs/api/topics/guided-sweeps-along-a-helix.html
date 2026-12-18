@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guided sweeps along a helix – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="guided-sweeps-along-a-helix">Guided sweeps along a helix</h1>
+<p>A sweep with <code>guide_surfaces</code> whose path is a helix (its points within 1e-4 mm of one) and whose guide surfaces turn with it (screw surfaces about the helix's axis, as a thread's flank: their normal along the path stays within 1e-3 rad of the frame the screw motion carries along) is the profile moved by the screw motion: every frame the motion carries along moves the profile alike. Where such a sweep passes over itself (a profile taller than the pitch) it is built as the helix feature's overlapping turns are: in pieces of at most a third of a turn along the exact helix, each from the profile moved by the motion to the piece's start, with the axis as the fixed binormal. The sides that straight edges along the axis sweep are made exact cylinders, the same surface in every turn they overlap, and the pieces are fused with a fuzzy value of 1e-5 mm (the caps at the ends have their edges on the cylinders the next turn's sides lie on; fused exactly, a cap's wire came out crossing itself for some inputs a micrometre apart). The faces of one surface stay apart: merged, the turns' sides on one cylinder became one face winding round the axis several times. Swept along the path's own curves with the guide surfaces' normal, each piece fitted on its own, the turns over each other lay on their cylinders a fraction of a micrometre apart: a thread's six turns took over three minutes to fuse, into an invalid solid; now about 5 s. A guided sweep that does not pass over itself, or whose guide surfaces do not turn with the helix, is swept as before.</p>
+<p>Where the path crosses the profile's plane at several places, the profile lies at the crossing nearest to its regions themselves (0 inside them), and of crossings equally near (within a micrometre) at the first along the path.</p>
+<p>The <code>.f3d</code> import's case: a nut's thread profile (a band 5.19 mm high with a tooth) swept along the crest of the mating thread (six turns, pitch 5) guided by its flank fell back to the stored body (its definitions ran out of the item's time, 8 pieces of 3 s each and a fuse that did not finish); it now builds the file's body at the first definition, parametric: 15 485.06 mm³, the union of the turns exactly (by Pappus, 6 turns of the profile less 5 overlaps of the band's 0.19 mm strip: 15 485.1), against the stored body's 15 493.80, which lies up to 8.3 µm off it.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

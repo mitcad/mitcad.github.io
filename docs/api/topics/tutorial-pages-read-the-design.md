@@ -1,0 +1,11 @@
+# Tutorial pages read the design
+
+A tutorial's page reads the design of its window through the bridge's `query` (docs/tutorials.md), so that a lesson can check the learner's geometry. It is no model query of its own: `tutorial_query(document, request, open_sketch, design)` answers an allow-list of the read-only queries above (`TUTORIAL_QUERIES`), each answer cut to what a lesson checks:
+
+| `query` | Fields | Answer |
+|---|---|---|
+| `sketch` | `name` (optional: a sketch's name or uid; the open sketch when left out) | `uid`, `name`, `open`, `plane` (as the sketch's definition has it), `origin` and `normal` (its frame in the design, null when it did not evaluate), `solved`, `error`, `dof`, `fully_constrained` (true when it solved with no degree of freedom left), `dimensions` (`id`, `type`, `value` in mm or radians, `driven`, `parameter`, `active` false for an inactive one), `curves` (the curves that make profiles, counted by type), `construction_curves`, `profiles` (each region's `area`, `centroid`, `perimeter`) |
+| `feature` | `name` (optional: a name or uid), `type` (optional) | `name` given: that feature (of `type` when given); else the last feature before the timeline marker (of `type`): `uid`, `name`, `type`, `suppressed`, `status`, `error`, `rolled_back`, `operation` and `extent` where its definition has them, `def` (its definition with the parameters' values, mm and radians, in place of their names, cut to what a lesson checks, numbers, booleans, words of at most 64 characters without spaces or path separators, and the objects and lists of at most 64 of them, four levels deep; no field whose name has the word name, path, file, url, source, link or text) |
+| `bodies` |  | `count`, `solids` (how many are solids), `bodies`: `uid`, `name`, `kind` (`solid`, `sheet`, `mesh`, `empty`), `solid`, `volume` (mm³), `visible`, `component` (a component's body) |
+
+Every query may name the design, `"design": "<name>"`, which must be the window's (its file's name, as the bridge's `state` gives it). Refused in words: a command (`cmd`), another query, a field the query does not take, another design, a sketch or feature the design does not have, and `sketch` without `name` while no sketch is open.

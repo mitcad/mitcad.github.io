@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Failed features in command results – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="failed-features-in-command-results">Failed features in command results</h1>
+<p>A feature that fails does not reject a command: the command is applied and the feature is skipped. So that a client can tell &quot;the feature this command made fails&quot; from &quot;a feature elsewhere fails&quot;, a command's result has, when any feature is in error after it, <code>&quot;failed_features&quot;</code>: every failed feature in timeline order, each</p>
+<ul>
+<li><code>uid</code>, <code>name</code>, <code>error</code> (the feature's error for agents: with its topological names, ids and coordinates);</li>
+<li><code>message</code>: what a person reads of it, without those, when it differs from <code>error</code>; <code>places</code>: the faces, edges, vertices and points it is about, when it has any (<a href="../topics/errors-message-places-and-detail.html">Errors: message, places and detail</a>);</li>
+<li><code>edited</code>: the command added the feature or edited it: its definition, suppression or component changed, or it is the <code>uid</code> of <code>edit_feature</code>, <code>suppress_feature</code> or <code>reorder_feature</code> or the <code>sketch</code> of a sketch command (an edit of a dimension's value changes no definition);</li>
+<li><code>new</code>: it did not fail before the command (also a later feature this command broke, for example through a parameter, with <code>edited</code> false).</li></ul>
+<pre><code class="language-json">{&quot;changed&quot;: [&quot;d4&quot;], &quot;recomputed&quot;: 1, &quot;error&quot;: &quot;Fillet1: fillet failed&quot;,
+ &quot;failed_features&quot;: [{&quot;uid&quot;: &quot;F3&quot;, &quot;name&quot;: &quot;Fillet1&quot;, &quot;error&quot;: &quot;fillet failed&quot;,
+                      &quot;edited&quot;: false, &quot;new&quot;: true}]}</code></pre>
+<p>Without failed features the field is left out. <code>error</code> stays the first failed feature, as before; <code>error_notice</code> beside it is that failure as a person reads it (<code>level</code>, <code>message</code> &quot;Fillet1: …&quot; without names, ids or coordinates, <code>target</code>, <code>places</code>), which the application's status line shows. The MCP server's <code>model_command</code> is an error only when one of these is <code>edited</code> and lists them at the top level (docs/mcp.md). Its <code>error</code> text then says that the feature stays in the timeline and how to remove it: <code>F57 (Fillet3) was added but failed: fillet failed. It stays in the timeline; edit it, or remove it with undo or delete_feature</code> (&quot;was changed&quot; for an edit; an array's entry is named, <code>commands[1]: …</code>).</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

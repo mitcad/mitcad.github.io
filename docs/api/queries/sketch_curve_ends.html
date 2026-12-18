@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sketch_curve_ends – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="sketch_curve_ends"><code>sketch_curve_ends</code></h1>
+<p>Gives where a curve of a sketch or a 3D sketch starts and ends in space, as a Blend Curve takes its ends.</p>
+<p>A query of <a href="../topics/blend-curve-between-sketch-curve-ends.html">Blend Curve between sketch curve ends</a>. Asked as <code>{&quot;query&quot;: &quot;sketch_curve_ends&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>curve</code></td><td></td><td></td><td></td><td></td><td>(<code>{&quot;sketch&quot;, &quot;curve&quot;}</code>, a planar or a 3D sketch's; an edge <code>{&quot;body&quot;, &quot;edge&quot;}</code>, an open edge of a surface body <code>{&quot;body&quot;, &quot;free_edges&quot;}</code>, a curve feature's curve <code>{&quot;feature&quot;}</code>)</td></tr>
+</tbody></table></div>
+<p>The fields as the reference lists them; a blank Required means it does not say.</p>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;curve&quot;: {
+    &quot;curve&quot;: &quot;c3&quot;,
+    &quot;sketch&quot;: &quot;F1&quot;
+  },
+  &quot;query&quot;: &quot;sketch_curve_ends&quot;
+}</code></pre>
+<h2 id="result">Result</h2>
+<p>Answer: <code>start</code>, <code>end</code>: where the curve starts and ends at the timeline marker, <code>[x, y, z]</code> in its sketch's component's coordinates, as a Blend Curve takes its ends; refused as the blend is for a closed curve, another reference or a curve the sketch no longer has</p>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li><code>start</code>, <code>end</code>: where the curve starts and ends at the timeline marker, <code>[x, y, z]</code> in its sketch's component's coordinates, as a Blend Curve takes its ends; refused as the blend is for a closed curve, another reference or a curve the sketch no longer has</li></ul>
+<h2 id="in-the-reference">In the reference</h2>
+<pre><code class="language-json">{&quot;query&quot;: &quot;sketch_curve_ends&quot;, &quot;curve&quot;: {&quot;sketch&quot;: &quot;F1&quot;, &quot;curve&quot;: &quot;c3&quot;}}</code></pre>
+<p>The Solid tab's Blend Curve picks the end nearer the click with it and marks it.</p>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/blend-curve-between-sketch-curve-ends.html">Blend Curve between sketch curve ends</a></li>
+<li><a href="../topics/blend-curve-from-the-ends-of-model-edges.html">Blend Curve from the ends of model edges</a></li>
+<li><a href="../topics/blend-curve-from-open-edges-of-surface-bodies.html">Blend Curve from open edges of surface bodies</a></li>
+<li><a href="../topics/project-and-blend-curve-take-open-edges-of-surface-bodies.html">Project and Blend Curve take open edges of surface bodies</a></li>
+<li><a href="../topics/blend-curve-from-the-ends-of-curve-features.html">Blend Curve from the ends of curve features</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mesh_segment – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="mesh_segment"><code>mesh_segment</code></h1>
+<p>The mesh split into regions by curvature, <strong>one new mesh body per region</strong> (<code>&lt;feature&gt;.b0</code>, <code>.b1</code>, …, largest first; faces <code>&lt;feature&gt;:import(&lt;k&gt;)</code>):</p>
+<p>A feature definition of type <code>mesh_segment</code> is the <code>def</code> of <a href="../commands/add_feature.html">add_feature</a> and <a href="../commands/edit_feature.html">edit_feature</a>, and what the <code>feature</code> query gives; its section: <a href="../topics/mesh-tools-for-reverse-engineering.html#segment">Mesh tools for reverse engineering › Segment</a>.</p>
+<h2 id="fields">Fields</h2>
+<p>The section below describes its fields.</p>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;add_feature&quot;,
+  &quot;def&quot;: {
+    &quot;angle&quot;: &quot;20 deg&quot;,
+    &quot;body&quot;: &quot;F2.b0&quot;,
+    &quot;tolerance&quot;: 0.05,
+    &quot;type&quot;: &quot;mesh_segment&quot;
+  }
+}</code></pre>
+<h2 id="in-the-reference">In the reference</h2>
+<pre><code class="language-json">{&quot;type&quot;: &quot;mesh_segment&quot;, &quot;body&quot;: &quot;F2.b0&quot;, &quot;angle&quot;: &quot;20 deg&quot;, &quot;tolerance&quot;: 0.05}</code></pre>
+<p>The mesh split into regions by curvature, <strong>one new mesh body per region</strong> (<code>&lt;feature&gt;.b0</code>, <code>.b1</code>, …, largest first; faces <code>&lt;feature&gt;:import(&lt;k&gt;)</code>):</p>
+<ol>
+<li>Smooth patches: triangles joined across edges where their normals differ by at most <code>angle</code> (radians, more than 0 and at most 90 degrees); edges of one or of more than two triangles end a patch.</li>
+<li>A patch within <code>tolerance</code> (mm) of the plane fitted to it is a plane, else within it of the cylinder fitted to it a cylinder.</li>
+<li>A patch that is neither is searched for planes inside it (grown from its largest triangles while each new triangle's corners lie within the tolerance of the region's plane, kept with at least a twentieth of the patch's area); what is left, piece by connected piece, is fitted again, and free-form where nothing fits.</li></ol>
+<p>At most 500000 triangles and 1000 regions. Information: <code>Found 3 regions of the mesh; planes: 1, cylinders: 1, free-form: 0</code>. Default name <code>Segment&lt;n&gt;</code>.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

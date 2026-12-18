@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fractional inch display and input – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="fractional-inch-display-and-input">Fractional inch display and input</h1>
+<p>A design keeps how it shows lengths, apart from its length unit (<code>set_units</code>, which typed bare numbers are read in): <code>decimal</code>, decimals of the unit (the default: designs saved before, and new designs), <code>fractional_inches</code> (<code>122 1/2&quot;</code>) or <code>feet_inches</code> (<code>10' 2 1/2&quot;</code>). It is saved with the design (file field <code>length_display</code>, left out for decimals; a name a later version wrote that this one does not know opens as decimals with a warning). The display changes only texts: the unit, the stored lengths, the expressions as typed and their values stay as they are.</p>
+<div class="table"><table>
+<thead><tr><th>Command</th><th>Fields</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>set_length_display</code></td><td><code>display</code>: <code>decimal</code>, <code>fractional_inches</code> or <code>feet_inches</code></td><td><code>{&quot;display&quot;}</code>; undo step <code>Length Display</code> (nothing to recompute), none when nothing changes; another name refused (<code>“eighths” is not a display of lengths: one of decimal, fractional_inches, feet_inches</code>)</td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>The <code>document</code> query's <code>units</code></strong> has the display as <code>length_display</code>, beside <code>length</code> and <code>angle</code>.</li>
+<li><strong>The application's texts</strong> (sketch dimension values and their tooltips, the dimensions shown outside sketch mode, Measure's lengths and distances): rounded to the nearest 1/64 inch, the fraction in lowest terms and a space before it (<code>1 5/8&quot;</code>, <code>3/4&quot;</code>, <code>12&quot;</code>); with feet from a whole foot up (<code>2 1/2&quot;</code>, <code>1' 0&quot;</code>, a length that rounds up to a foot carries: 11.999 in is <code>1' 0&quot;</code>); a sign in front of a negative length (<code>-10' 2 1/2&quot;</code>); zero, and what rounds to it, <code>0&quot;</code>. Each text typed back reads as the length shown. Areas, volumes and coordinates stay decimals of the unit.</li>
+<li>They bind as one number does: in an inch design <code>1 5/8 - 7/8</code> and <code>(1 1/2)/2</code> are 0.75 in. A fraction without the inch mark is a division as before (<code>5/8</code>, <code>1/2 in</code> is one over two inches), a hyphen subtracts (<code>1-5/8</code> is <code>1 - 5/8</code>), decimals make no mixed number, and decimal feet and inches (<code>3' 6.5&quot;</code>) read as before. Only right after a foot mark, with no space before it, a hyphen joins the inches with the inch mark that follow, as <code>.f3d</code> designs write feet and inches and store their values: <code>0'- 3/4&quot;</code> is 0.75 in, <code>10'-2 1/2&quot;</code> 122.5 in, <code>3'-6&quot;</code> 42 in; <code>3' - 6&quot;</code> and <code>3'-6</code> subtract. A parameter keeps its expression as typed and recalculates from it.</li>
+<li>An exported script sets it with <code>set_length_display</code> after <code>set_units</code>.</li></ul>
+<p>The dialog: app/COMMANDS.md.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

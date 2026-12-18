@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A query's answer from mitcad-cli run – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="a-querys-answer-from-mitcad-cli-run">A query's answer from mitcad-cli run</h1>
+<p><code>mitcad-cli run &lt;script&gt; --query &lt;query.json&gt; &lt;answer.json&gt;</code> asks the query in <code>&lt;query.json&gt;</code> (as the model's queries take it, for instance <code>{&quot;query&quot;: &quot;profiles&quot;, &quot;sketch&quot;: &quot;F1&quot;, &quot;measures&quot;: true}</code>) of the document after the script, and after <code>--preview</code> when both are given (its preview is cleared by then), and writes the query's answer to <code>&lt;answer.json&gt;</code>. <code>--save</code> and the report stay as they are. A script's expectations check an answer; this gives a test the answer itself where it cannot know it beforehand, such as the region keys of a text in a real font, which it then extrudes.</p>
+<p>One sketch with &quot;Test&quot; and &quot;Roboto Black&quot; in Roboto Black (the openly licensed font file in the private test files' <code>sketch-text-overlap/</code> under <code>MITCAD_MITCAD_REPORTED</code>, found by its content id) and &quot;Arial Black&quot; in Arial Black where it is installed (<code>MITCAD_ARIAL_BLACK</code>, else the usual Linux path; its text is left out without it), 10 mm high. Every letter is one region in the sketch's outline set (an i two: its dot apart) with its counters as regions outside it (T, t, s none; e, R, A one; B two), no closed curves cross, and one Extrude of every letter's regions, 5 mm, builds, also after a Recompute All. The one Extrude's volume is the letters' sum and an i's two pieces add up to it, both to a part in a million, and the saved design opened again (its texts laid out from their stored outlines) has the same volume.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAM: a lathe tool's own offset number – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="cam-a-lathe-tools-own-offset-number">CAM: a lathe tool's own offset number</h1>
+<p>A lathe tool in a design's machine tools may have an offset number of its own, apart from its turret station: the controller's geometry and wear offsets the tool is written with.</p>
+<ul>
+<li><strong><code>cam_tool_put</code></strong> and the tools of <strong><code>cam_machine_put</code></strong> take <code>offset</code> (an integer, 1 to 99) on a lathe tool (<code>turning</code>, <code>boring</code>, <code>grooving</code>, <code>parting</code>, <code>threading</code>); left out, the tool takes its station's number, as before. It is kept and saved with the tool (<code>&quot;offset&quot;: 13</code> in the tool as <code>cam_machines</code> lists it, none when left out) and shown by <code>cam_tool_shape</code> as <code>cam_tool_put</code> would keep it.</li>
+<li><strong><code>cam_post</code></strong> writes it with every tool change and in the program's list of tools, each dialect in its own words, station 3 with offset 13:</li></ul>
+<div class="table"><table>
+<thead><tr><th>Dialect</th><th>Tool change</th></tr></thead>
+<tbody>
+<tr><td><code>fanuc_turning</code></td><td><code>T0313</code></td></tr>
+<tr><td><code>linuxcnc_turning</code></td><td><code>T3 M6 G43 H13</code> (<code>(T3 H13 …)</code> in the list of tools)</td></tr>
+<tr><td><code>linuxcnc_turning_t_station_offset</code></td><td><code>T0313</code></td></tr>
+<tr><td><code>linuxcnc_turning_t_offset_station</code></td><td><code>T1303</code></td></tr>
+</tbody></table></div>
+<p>A tool without one writes as before (<code>T0303</code>, <code>T3 M6 G43</code>).</p>
+<ul>
+<li><strong>Refused in words</strong> when the tool or the machine is put (nothing changed) and again before posting: an offset outside 1 to 99 (&quot;Tool 3's offset number must be from 1 to 99.&quot;) or on a milling tool or drill (&quot;Tool 5 is not a lathe tool: only lathe tools take an offset number.&quot;).</li>
+<li><strong>Machines and Tools</strong> (Add Tool…, Edit Tool… on a lathe): Offset Number beside Turret Station, from 1 to 99, &quot;Same as station&quot; at its lowest step (no offset of its own); hidden for a live tool.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rigid_group – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="rigid_group"><code>rigid_group</code></h1>
+<p>The feature type <code>rigid_group</code>.</p>
+<p>A feature definition of type <code>rigid_group</code> is the <code>def</code> of <a href="../commands/add_feature.html">add_feature</a> and <a href="../commands/edit_feature.html">edit_feature</a>, and what the <code>feature</code> query gives; its section: <a href="../topics/joints.html#feature-definitions">Joints › Feature definitions</a>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>joint</code></td><td></td><td></td><td><code>to 0 and false</code></td><td>no</td><td>(named <code>Joint&lt;n&gt;</code>): <code>kind</code>, <code>slide_axis</code> (sliders only), <code>a</code>, <code>b</code>, <code>offset</code> (along z, a length), <code>angle</code> (about z), <code>flip</code>, <code>limits</code>, <code>position</code>, <code>start</code>; <code>offset</code>, <code>angle</code> and <code>flip</code> default to 0 and false.</td></tr>
+<tr><td><code>limits</code></td><td></td><td></td><td></td><td>no</td><td>per free motion of the kind, <code>{&quot;min&quot;, &quot;max&quot;, &quot;rest&quot;}</code>, each optional and a value (parameters and expressions: a turn's slots are angles, <code>limits.rz.min_angle</code>, a slide's lengths, <code>limits.tz.min</code>).…</td></tr>
+<tr><td><code>position</code></td><td></td><td></td><td></td><td></td><td>per free motion of the kind, the value it is driven to (a <a href="../topics/values.html">value</a>: <code>position.rz.position_angle</code>, <code>position.tz.position</code>), within its limits (checked like <code>rest</code>).</td></tr>
+<tr><td><code>start</code></td><td>value</td><td>mm or rad</td><td></td><td></td><td>per free motion of the kind, a number (mm, radians): where the motion is when the joint places its moving side, instead of the value nearest to where that side is.</td></tr>
+<tr><td><code>as_built_joint</code></td><td></td><td></td><td></td><td>no</td><td>(<code>AsBuiltJoint&lt;n&gt;</code>): two occurrence paths <code>a</code> and <code>b</code> joined where they are: <code>relative</code> is <code>a</code>'s placement in <code>b</code>'s coordinates when it was made (rows of a rotation and a translation;…</td></tr>
+<tr><td><code>joint_origin</code></td><td></td><td></td><td></td><td></td><td>(<code>JointOrigin&lt;n&gt;</code>): construction geometry of its component, a frame on <code>geometry</code> (as an origin's) with <code>frame_override</code>, then moved by <code>angle</code> about and <code>offset</code> along its z axis and turned over by <code>flip</code>.</td></tr>
+<tr><td><code>rigid_group</code></td><td></td><td></td><td></td><td></td><td>(<code>RigidGroup&lt;n&gt;</code>): two or more occurrences placed in the feature's component (uids, <code>&quot;O3&quot;</code>), or two or more parts of one Flexible placement in it (paths through it, <code>&quot;O1/O4&quot;</code>, all with the same chain…</td></tr>
+</tbody></table></div>
+<p>Lengths are in mm and angles in radians; every length, angle, count and factor is a value (a number or an expression). A blank Required means the reference does not say; <code>type</code> is always required.</p>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{&quot;type&quot;: &quot;joint&quot;, &quot;kind&quot;: &quot;revolute&quot;,
+ &quot;a&quot;: {&quot;occurrence&quot;: &quot;O2&quot;, &quot;geometry&quot;: {&quot;body&quot;: &quot;F4.b0&quot;, &quot;face&quot;: &quot;F4:start(r{…})&quot;}},
+ &quot;b&quot;: {&quot;occurrence&quot;: &quot;O1&quot;, &quot;geometry&quot;: {&quot;body&quot;: &quot;F2.b0&quot;, &quot;face&quot;: &quot;F2:end(r{…})&quot;}},
+ &quot;offset&quot;: 0, &quot;angle&quot;: 0, &quot;flip&quot;: true,
+ &quot;limits&quot;: {&quot;rz&quot;: {&quot;min&quot;: &quot;-90 deg&quot;, &quot;max&quot;: &quot;90 deg&quot;, &quot;rest&quot;: &quot;30 deg&quot;}},
+ &quot;position&quot;: {&quot;rz&quot;: &quot;45 deg&quot;}}
+{&quot;type&quot;: &quot;joint&quot;, &quot;kind&quot;: &quot;cylindrical&quot;, &quot;a&quot;: {…}, &quot;b&quot;: {…}, &quot;offset&quot;: 300,
+ &quot;start&quot;: {&quot;tz&quot;: 0, &quot;rz&quot;: 0}}
+{&quot;type&quot;: &quot;as_built_joint&quot;, &quot;kind&quot;: &quot;revolute&quot;, &quot;a&quot;: &quot;O2&quot;, &quot;b&quot;: &quot;O1&quot;,
+ &quot;origin&quot;: {&quot;occurrence&quot;: &quot;O2&quot;, &quot;geometry&quot;: &quot;F9&quot;},
+ &quot;relative&quot;: [[1, 0, 0, 100], [0, 1, 0, 0], [0, 0, 1, 0]], &quot;limits&quot;: {}}
+{&quot;type&quot;: &quot;joint_origin&quot;, &quot;geometry&quot;: {&quot;body&quot;: &quot;F2.b0&quot;, &quot;face&quot;: &quot;F2:end(r{…})&quot;},
+ &quot;frame_override&quot;: {&quot;origin&quot;: [5, 5, 10]}, &quot;offset&quot;: 0, &quot;angle&quot;: 0, &quot;flip&quot;: false}
+{&quot;type&quot;: &quot;rigid_group&quot;, &quot;occurrences&quot;: [&quot;O2&quot;, &quot;O3&quot;]}</code></pre>
+<h2 id="in-the-reference">In the reference</h2>
+<pre><code class="language-json">{&quot;type&quot;: &quot;joint&quot;, &quot;kind&quot;: &quot;revolute&quot;,
+ &quot;a&quot;: {&quot;occurrence&quot;: &quot;O2&quot;, &quot;geometry&quot;: {&quot;body&quot;: &quot;F4.b0&quot;, &quot;face&quot;: &quot;F4:start(r{…})&quot;}},
+ &quot;b&quot;: {&quot;occurrence&quot;: &quot;O1&quot;, &quot;geometry&quot;: {&quot;body&quot;: &quot;F2.b0&quot;, &quot;face&quot;: &quot;F2:end(r{…})&quot;}},
+ &quot;offset&quot;: 0, &quot;angle&quot;: 0, &quot;flip&quot;: true,
+ &quot;limits&quot;: {&quot;rz&quot;: {&quot;min&quot;: &quot;-90 deg&quot;, &quot;max&quot;: &quot;90 deg&quot;, &quot;rest&quot;: &quot;30 deg&quot;}},
+ &quot;position&quot;: {&quot;rz&quot;: &quot;45 deg&quot;}}
+{&quot;type&quot;: &quot;joint&quot;, &quot;kind&quot;: &quot;cylindrical&quot;, &quot;a&quot;: {…}, &quot;b&quot;: {…}, &quot;offset&quot;: 300,
+ &quot;start&quot;: {&quot;tz&quot;: 0, &quot;rz&quot;: 0}}
+{&quot;type&quot;: &quot;as_built_joint&quot;, &quot;kind&quot;: &quot;revolute&quot;, &quot;a&quot;: &quot;O2&quot;, &quot;b&quot;: &quot;O1&quot;,
+ &quot;origin&quot;: {&quot;occurrence&quot;: &quot;O2&quot;, &quot;geometry&quot;: &quot;F9&quot;},
+ &quot;relative&quot;: [[1, 0, 0, 100], [0, 1, 0, 0], [0, 0, 1, 0]], &quot;limits&quot;: {}}
+{&quot;type&quot;: &quot;joint_origin&quot;, &quot;geometry&quot;: {&quot;body&quot;: &quot;F2.b0&quot;, &quot;face&quot;: &quot;F2:end(r{…})&quot;},
+ &quot;frame_override&quot;: {&quot;origin&quot;: [5, 5, 10]}, &quot;offset&quot;: 0, &quot;angle&quot;: 0, &quot;flip&quot;: false}
+{&quot;type&quot;: &quot;rigid_group&quot;, &quot;occurrences&quot;: [&quot;O2&quot;, &quot;O3&quot;]}</code></pre>
+<ul>
+<li><code>joint</code> (named <code>Joint&lt;n&gt;</code>): <code>kind</code>, <code>slide_axis</code> (sliders only), <code>a</code>, <code>b</code>, <code>offset</code> (along z, a length), <code>angle</code> (about z), <code>flip</code>, <code>limits</code>, <code>position</code>, <code>start</code>; <code>offset</code>, <code>angle</code> and <code>flip</code> default to 0 and false. The two origins must be on different occurrences, and at most one may be the component's own geometry.</li>
+<li><code>limits</code>: per free motion of the kind, <code>{&quot;min&quot;, &quot;max&quot;, &quot;rest&quot;}</code>, each optional and a <a href="../topics/values.html">value</a> (parameters and expressions: a turn's slots are angles, <code>limits.rz.min_angle</code>, a slide's lengths, <code>limits.tz.min</code>). min ≤ rest ≤ max is checked when the joint is added or edited, and a parameter change that breaks it fails the joint. <code>return_on_release</code> (true/false) sends the motion back to its rest value when a drag lets go.</li>
+<li><code>position</code>: per free motion of the kind, the value it is driven to (a <a href="../topics/values.html">value</a>: <code>position.rz.position_angle</code>, <code>position.tz.position</code>), within its limits (checked like <code>rest</code>). <code>drive_joint</code> and <code>drag_occurrence</code> set it.</li>
+<li>A free motion is <strong>driven</strong> (held at a value) by its <code>position</code>, else by its <code>rest</code> value; without either it is <strong>free</strong>: it moves as the joints need, stays within its limits, and otherwise stays where it is. Driven values say where a motion is, not whether it can move: degrees of freedom leave them out.</li>
+<li><code>start</code>: per free motion of the kind, a number (mm, radians): where the motion is when the joint places its moving side, instead of the value nearest to where that side is. The application's Joint command writes 0 for every free motion of a new joint, so that the moving side goes where its origin meets the other at the offset and angle (a cylindrical joint's offset then moves it), and <code>drag_occurrence</code> writes the values a drag leaves its free motions at. Unused for a driven motion (its <code>position</code> or <code>rest</code>), for a joint that closes a loop (the solver iterates those from where the occurrences are) and when a later joint's solve places the joint again where it holds (it starts at the values it is at there); kept within the motion's limits. A joint without it (older designs, imports, <code>add_joint</code> without it) keeps its free motions nearest to where the moving side is, so that its offset along a free slide only shifts the slide's value.</li>
+<li><code>as_built_joint</code> (<code>AsBuiltJoint&lt;n&gt;</code>): two occurrence paths <code>a</code> and <code>b</code> joined where they are: <code>relative</code> is <code>a</code>'s placement in <code>b</code>'s coordinates when it was made (rows of a rotation and a translation; <code>add_as_built_joint</code> records it; without it the joint takes the placements as they are at its point of the timeline). <code>origin</code> (optional, an origin as above) is the frame of the free motions, <code>b</code>'s coordinates without it; an origin on <code>a</code>'s side is taken where the recorded relation puts it. The joint holds when <code>a</code>'s displacement from where the recorded relation puts it is the kind's motions in that frame (values 0 at the recorded relation). Same kinds, limits and position.</li>
+<li><code>joint_origin</code> (<code>JointOrigin&lt;n&gt;</code>): construction geometry of its component, a frame on <code>geometry</code> (as an origin's) with <code>frame_override</code>, then moved by <code>angle</code> about and <code>offset</code> along its z axis and turned over by <code>flip</code>. Its datum is a plane with that frame (the <code>datums</code> query; a sketch can be placed on it); joints use it as <code>&quot;F9&quot;</code>. It has a light bulb like construction geometry. With <code>mount</code> it is a mount frame of the part (Mount frames); its <code>pitch</code>, <code>cells</code> and <code>footprint</code> are numbers or values of the parameters.</li>
+<li><code>rigid_group</code> (<code>RigidGroup&lt;n&gt;</code>): two or more occurrences placed in the feature's component (uids, <code>&quot;O3&quot;</code>), or two or more parts of one Flexible placement in it (paths through it, <code>&quot;O1/O4&quot;</code>, all with the same chain of Flexible placements: Rigid groups on the parts of Flexible placements), that move as one from its point of the timeline: the joints after it move them together, and a <code>move_occurrence</code> of one member moves the others by the same motion (<code>capture_position</code> sets each occurrence it lists). A group with a grounded member stays where it is: a move of another member fails (<code>Base:1 is grounded</code>). <code>relative</code> (rows of a rotation and a translation per member after the first, in the first member's coordinates; recorded at the marker when the group is added or its members change) holds the members there from the group's point on, also when the joints before it moved them apart (Rigid Groups hold where they were made).</li>
+<li>Joint features recompute nothing of the bodies and are never written to the result store.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Custom threads with a basis, a designation and a class – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="custom-threads-with-a-basis-a-designation-and-a-class">Custom threads with a basis, a designation and a class</h1>
+<p>A custom thread (<code>thread.standard</code> <code>custom</code>) of a <code>thread</code> feature or a tapped <code>hole</code> may name the standard it is based on and a designation in its <code>custom</code> size, and a class in its <code>thread</code>:</p>
+<pre><code class="language-json">{&quot;type&quot;: &quot;thread&quot;, &quot;faces&quot;: [{&quot;body&quot;: &quot;F2.b0&quot;, &quot;face&quot;: &quot;F2:side(c1)&quot;}],
+ &quot;thread&quot;: {&quot;standard&quot;: &quot;custom&quot;, &quot;class&quot;: &quot;6h&quot;, &quot;right_handed&quot;: false},
+ &quot;custom&quot;: {&quot;major&quot;: 10, &quot;pitch&quot;: 0.5, &quot;designation&quot;: &quot;M10x0.5&quot;},
+ &quot;modeled&quot;: true}
+{&quot;type&quot;: &quot;thread&quot;, &quot;faces&quot;: [{&quot;body&quot;: &quot;F2.b0&quot;, &quot;face&quot;: &quot;F2:side(c1)&quot;}],
+ &quot;thread&quot;: {&quot;standard&quot;: &quot;custom&quot;},
+ &quot;custom&quot;: {&quot;major&quot;: 20.32, &quot;pitch&quot;: &quot;25.4 mm / 36&quot;, &quot;basis&quot;: &quot;whitworth&quot;,
+            &quot;designation&quot;: &quot;RMS 0.8 in - 36&quot;},
+ &quot;modeled&quot;: true, &quot;rounded&quot;: true}</code></pre>
+<ul>
+<li><code>custom.basis</code>: <code>iso_metric</code> (the default, left out of a saved design), <code>unified</code>, <code>whitworth</code> or <code>trapezoidal</code>. The thread takes that standard's formulas at its own <code>major</code> and <code>pitch</code>, its flank angle (30, 27.5 or 15 degrees), a trapezoidal basis's crest clearance once (a custom Tr12x3 is cut as the table's Tr12x3) and a Whitworth basis's <code>rounded</code> (Rounded Crests and Roots, a Thread feature's only, as for a Whitworth size). Any other value is refused. The ISO metric basis is the 60-degree profile custom threads always had. The size is never looked up by its designation.</li>
+<li><code>custom.designation</code>: literal text naming the base size, without class, hand, lead or starts; outer spaces are taken off by the command, line breaks and other control characters are refused, at most 128 characters, case kept. Nothing is read from it. Left out (empty), the thread is named <code>&lt;major&gt;x&lt;pitch&gt;</code> (<code>10x0.5</code>) as before.</li>
+<li><code>thread.class</code>: none, or one of the basis's classes (<code>thread_sizes</code>). It is checked as a table size's: a tapped hole refuses an external class (<code>class 6g is for external threads; use 6H for a hole</code>) and changes nothing; a Thread on a shaft with an internal one fails with the same words for its side; a class of another standard is refused (<code>unknown Unified thread class 6g</code>). It is a label: no geometry changes with it.</li>
+<li>A tapped hole's bore is the basis's basic minor diameter. Designs saved before keep their custom threads as they were: ISO metric, no designation, no class; opening and saving adds none.</li></ul>
+<p>Texts: the thread's designation (its own, else <code>10x0.5</code>) replaces the numerical one in the <code>threads</code> query's <code>designation</code>, in hole callouts (<code>M10x0.5 - 6H LH</code>, <code>10x0.5 - 6H</code> without a designation) and in the drawings' hole tables and thread texts that take it from there. The <code>threads</code> query lists a custom thread's <code>basis</code> and <code>pitch_diameter</code> too. CAM keeps writing a custom tapped hole by its values (<code>10x0.5</code>); it takes the basis's diameters.</p>
+<p><code>thread_chamfer</code> and <code>thread_undercut</code> take a custom thread's <code>basis</code> beside its <code>major</code> and <code>pitch</code> (ISO metric when left out).</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

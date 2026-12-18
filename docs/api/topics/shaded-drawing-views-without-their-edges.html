@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shaded drawing views without their edges – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="shaded-drawing-views-without-their-edges">Shaded drawing views without their edges</h1>
+<p>A drawing view's style takes <code>edges</code> (Edges in the application): whether a shaded view draws its projected model strokes over its faces. It is true unless given, and written in the file only when false, so drawings saved before it read with it on and draw as before.</p>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;edit_drawing_view&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;view&quot;: 1,
+ &quot;style&quot;: {&quot;shaded&quot;: true, &quot;tangent_edges&quot;: false, &quot;edges&quot;: false}}</code></pre>
+<ul>
+<li><strong>Where it applies.</strong> Only where the view is shaded: an unshaded view, and a cross-section, which is never shaded, draw their lines whatever <code>edges</code> says. A detail and the views that take their parent's style take its <code>edges</code> with the rest of it.</li>
+<li><strong>What goes.</strong> Off, the view's sharp edges, outlines (hole rims, the silhouettes of round faces), tangent edges, hidden edges and thread roots are left off the sheet: the <code>drawing</code> query's view group, the PDF, the SVG and the print (which prints the SVG) show the shaded faces alone. What the drawing adds over the view stays: a section's hatching, a local section's boundary, an explode's trail lines, a Flat Pattern's bend lines, break lines, labels, the section lines and detail circles drawn on it, dimensions and the other annotations.</li>
+<li><strong>What stays.</strong> The projection is made as before with the style's <code>hidden_lines</code> and <code>tangent_edges</code> (kept as they were set): the view's box, its picks and its annotations' references to its edges are unchanged. <code>edges</code> true again draws the strokes as before.</li>
+<li><strong>DXF and DWG.</strong> <code>export_drawing</code> to <code>.dxf</code> or <code>.dwg</code>, which hold no shading, writes the strokes in the view's line work as with <code>edges</code> on.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

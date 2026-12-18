@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portions of sketch curves and profiles assembled across sketches – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="portions-of-sketch-curves-and-profiles-assembled-across-sketches">Portions of sketch curves and profiles assembled across sketches</h1>
+<p>. Sketch curves may join where an end of one lies on another curve, not only end to end, and a profile may be drawn in several sketches.</p>
+<p><strong>Curves cut at their joins.</strong> Where an end of a curve meets no other curve's end but lies on another curve (within 1e-6 of the largest coordinate, at least 1e-6 mm), that curve is cut there into portions (lines, arcs and circles, ellipses, helices, B-splines by knot insertion). A portion that leads nowhere (with a free end, a tail beyond the join) is left out, again until none is, so a loop keeps the portion of each curve between the joins that close it. The sketches keep their curves whole; only the curves the feature reads are cut, at every recompute, so a change of a sketch that moves a join moves the cut. A closed curve is cut only at two joins or more. Curves joined end to end only are read as before.</p>
+<p><strong>Portions to keep.</strong> Where the cut curves can still close more than one way (a chord across a circle closes with either arc, a point where more than two of them meet beside a cut), each cut curve's portion is chosen by a point: the portion nearest it is kept, the others left out. Without one the feature fails: <code>the curves close into a loop more than one way where one curve cuts another: choose the portion of each cut curve to keep</code>; agents read the point and the cut curves (<code>… at (x, y, z): … (the cut curves: Sketch1 c1)</code>). An entry's <code>portions</code>:</p>
+<pre><code class="language-json">{&quot;sketch&quot;: &quot;F1&quot;, &quot;curves&quot;: [&quot;c1&quot;], &quot;portions&quot;: [{&quot;curve&quot;: &quot;c1&quot;, &quot;at&quot;: [0, 10, 0]}]}</code></pre>
+<p><code>at</code> is in mm, the component's coordinates (where the curve was clicked). Refused at the check: a point that is not finite, a curve the entry does not list (unless <code>chain</code>), a curve twice.</p>
+<p><strong>Boundary Surface's loop.</strong> A <code>boundary_surface</code> loop of sketch curves only (no edges, no point) cuts its curves so before joining them into the loop (A loop through several sketches); its entries may have <code>portions</code>. A genuinely open loop still fails as before, now in words for a person (<code>the boundary curves do not close into a loop: a curve ends with no curve going on</code>; agents read the sketch and the point as before), and so does a point where more than two meet without a cut. Guides and a network's curves take no <code>portions</code> (<code>a guide curve is taken whole: it keeps no portions</code>, <code>portions to keep are for the curves of a boundary loop; a network runs through whole curves</code>). A loop with a chain of edges is read as before.</p>
+<pre><code class="language-json">{&quot;type&quot;: &quot;boundary_surface&quot;, &quot;boundary&quot;: [
+   {&quot;sketch&quot;: &quot;F1&quot;, &quot;curves&quot;: [&quot;c3&quot;]},
+   {&quot;sketch&quot;: &quot;F2&quot;, &quot;curves&quot;: [&quot;c4&quot;]}]}</code></pre>
+<p>(an arc <code>c4</code> of F2 from the end of the line <code>c3</code> of F1 to a point inside it fills to that point; the line's tail lies outside the surface.)</p>
+<p><strong>Profiles of curves.</strong> <code>extrude</code>, <code>revolve</code> and <code>sweep</code> take <code>profile_curves</code> instead of <code>profiles</code>: entries of sketch curves, one per sketch, of planar sketches or 3D sketches (their curves in the sketch plane), each with <code>chain</code> and <code>portions</code> as above:</p>
+<pre><code class="language-json">{&quot;type&quot;: &quot;extrude&quot;, &quot;profile_curves&quot;: [
+   {&quot;sketch&quot;: &quot;F2&quot;, &quot;curves&quot;: [&quot;c4&quot;, &quot;c5&quot;]},
+   {&quot;sketch&quot;: &quot;F3&quot;, &quot;curves&quot;: [&quot;c4&quot;, &quot;c5&quot;]}],
+ &quot;extent&quot;: {&quot;type&quot;: &quot;distance&quot;, &quot;distance&quot;: 5}, &quot;operation&quot;: &quot;new_body&quot;}</code></pre>
+<p>The curves are cut at their joins and joined end to end. A solid feature takes the areas their closed loops bound in the plane of the first entry's sketch (for a 3D sketch's curves that leave its sketch plane but all lie in one other plane, that plane: see &quot;A 3D sketch's loop in a plane of its own&quot; at the end), as that sketch's profile regions: each loop inside an even number of others bounds a region, the loops directly inside it its holes; every option of a profile (extents, tapers, thin walls along the profile, operations, patterns) is as for regions. Refused at evaluation in words: <code>the profile's curves do not close: a curve ends with no curve going on</code>, <code>the profile's curves do not lie in one plane</code>, <code>the profile's curves do not make loops: more than two of them meet at one point</code> (agents read the sketch, the curve and the point). The side faces are named by their segments as a sketch's are, the first entry's curves <code>c&lt;n&gt;</code>, another sketch's <code>s&lt;sketch&gt;.c&lt;n&gt;</code> (<code>F6:side(s3.c4[c5,s3.c5])</code>, a copied feature's names follow the copied sketch). A surface feature (<code>&quot;surface&quot;: true</code>, a new body or component) sweeps the loops and open chains, as its <code>curves</code>, its faces <code>side(&lt;curve&gt;)</code> named so. <code>profile_curves</code> go alone: no <code>profiles</code>, <code>curves</code>, <code>profile_face</code>, <code>wrap</code> or thin walls along curves (<code>a profile of curves goes alone: …</code>); a surface sweep of them takes no twist, taper, guide rail, guide surfaces or frame, as one of <code>curves</code>.</p>
+<p>A <code>loft</code> section <code>{&quot;type&quot;: &quot;profile_curves&quot;, &quot;entries&quot;: [...]}</code> is the area of one closed loop of such curves, without holes (<code>a loft section of curves is one closed loop of them, without holes</code>), as a <code>profile</code> section.</p>
+<p>In the application (app/COMMANDS.md, &quot;Portions of curves and profiles across sketches&quot;): Boundary Surface's Portions to Keep; Extrude's Profiles take curves of several sketches as one profile; Surface Extrude, Surface Revolve and Surface Sweep take sketch curves alone of several sketches.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

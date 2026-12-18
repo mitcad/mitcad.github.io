@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cam_toolpaths – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="cam_toolpaths"><code>cam_toolpaths</code></h1>
+<p>Gives the toolpaths of a CAM setup's operations: their moves, tools, spindle speeds and cut lengths.</p>
+<p>A query of <a href="../topics/cam-setups-operations-and-machines.html">CAM: setups, operations and machines</a>. Asked as <code>{&quot;query&quot;: &quot;cam_toolpaths&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>setup</code></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td><code>operations</code></td><td></td><td></td><td></td><td></td><td>(ids; all when left out)</td></tr>
+</tbody></table></div>
+<p>The fields as the reference lists them; a blank Required means it does not say.</p>
+<h2 id="example">Example</h2>
+<p>The reference has no example of it.</p>
+<h2 id="result">Result</h2>
+<p><code>{setup, work, operations: [{id, name, state, toolpath: {moves: [{kind: rapid | line | arc, to, feed, center, ccw}]}, tool, spindle_rpm, cut_length, duration, bounds, error}], findings, spatial_checks_skipped}</code>: computed now, in work coordinates (<code>work</code> places them in the model); <code>findings</code> the machine check's (<code>{message, operation, at}</code>) when every operation computed</p>
+<h2 id="in-the-reference">In the reference</h2>
+<ul>
+<li><strong>Milling machine check:</strong> An assigned machine's spindle and feed limits are checked for computed programs. With the optional <code>placement</code> (<code>[x, y, z]</code>, the machine position of work zero in mm), the check also covers travel and keep-out zones. Both <code>cam_generate</code> and <code>cam_toolpaths</code> report <code>spatial_checks_skipped</code> for milling setups; it is true when an assigned milling machine has no setup placement. <code>wcs</code> places the work frame in the design.</li></ul>
+<p>Successful milling Contour and Drill entries in <code>cam_generate</code> and <code>cam_toolpaths</code> include <code>resolved_bottom</code> (work Z in mm) and <code>bottom_source</code> (<code>explicit</code>, <code>picked_floor</code>, <code>blind_hole</code>, <code>stock_cutout</code> or <code>legacy_stock_bottom</code>). A legacy fallback also returns <code>warnings</code> on that operation. Preview and posting use the same depth calculation.</p>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/simulates-moves-and-readouts-in-cam_toolpaths.html">Simulate's moves and readouts in <code>cam_toolpaths</code></a></li>
+<li><a href="../topics/2d-chamfer-along-a-sloped-edge-chain.html">2D Chamfer along a sloped edge chain</a></li>
+<li><a href="../topics/cam-setups-operations-and-machines.html">CAM: setups, operations and machines</a></li>
+<li><a href="../topics/cam-turning-on-a-lathe.html">CAM: turning on a lathe</a></li>
+<li><a href="../topics/cam-live-tools-on-a-lathes-c-axis.html">CAM: live tools on a lathe's C axis</a></li>
+<li><a href="../topics/cam-the-y-axis-the-b-head-and-the-sub-spindle.html">CAM: the Y axis, the B head and the sub-spindle</a></li>
+<li><a href="../topics/cam-live-tools-on-the-sub-spindle.html">CAM: live tools on the sub-spindle</a></li>
+<li><a href="../topics/cam-the-sub-spindles-body-its-moving-zones-and-a-z-only-control.html">CAM: the sub-spindle's body, its moving zones and a Z-only control</a></li>
+<li><a href="../topics/reverse-z-on-a-lathe-setup.html">Reverse Z on a lathe setup</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

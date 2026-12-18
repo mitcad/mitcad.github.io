@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moving a note's or a balloon's arrow – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="moving-a-notes-or-a-balloons-arrow">Moving a note's or a balloon's arrow</h1>
+<p><code>edit_drawing_annotation</code> with <code>slide</code> (<code>[dx, dy]</code>, a drag on the sheet) takes a note and a balloon too, besides a datum label and a feature control frame (commands-2.md, <em>Annotations on drawing views</em>, <code>slide</code> and <code>tip_along</code>). The arrow's tip moves to the point of its pick nearest where the drag takes it, clamped to the pick's ends (a point pick keeps its point, and the result says so, a face picked face on moves the point over the face's plane); <code>at</code> and <code>tip_along</code> become that point's, so the arrow keeps its place along the edge when the model or the view changes. Unlike a datum's square or a frame, which keep their <code>text_offset</code> and follow the tip, a note's shoulder and a balloon's circle stay where they are on the sheet: <code>text_offset</code> is set again from the new tip (from the default, 10, 8 for a note and 12, 10 for a balloon, when it was left out). The picks stay, so a balloon, also one a parts list placed (<code>balloons</code>), keeps its body and occurrence and with them its row's number. One undo step, <code>Move note 3 of Drawing1</code> or <code>Move balloon 7 of Drawing1</code>. A <code>move</code> still moves the text or the circle alone. A note's and a balloon's <code>tip_along</code> is a fraction from 0 to 1, as a frame's; left out until the arrow is first slid (the arrow then is the pick's point nearest <code>at</code>, as before). The other annotations still refuse <code>slide</code>.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

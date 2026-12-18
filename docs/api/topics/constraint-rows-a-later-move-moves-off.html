@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Constraint rows a later Move moves off – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="constraint-rows-a-later-move-moves-off">Constraint rows a later Move moves off</h1>
+<p>A constraint set places the occurrences where it is in the timeline. A feature after it that places them again, a <code>move_occurrence</code> or a <code>capture_position</code> (with the occurrences rigid groups take along), is not followed by it: the feature keeps its effect and nothing is moved back. The recompute checks, after each such feature, the rows in effect that it moves a side of (an occurrence on a row's path past the part its two paths share, at any depth: a Move inside a sub-assembly moves the occurrence there, for every placement of that sub-assembly). A row that held where its set is and no longer holds where the feature leaves the occurrences is recorded with that feature, the first after which it did not hold; a later feature after which it holds again takes the record away. At the marker, each recorded row that does not hold:</p>
+<ul>
+<li>is marked in the <code>joints</code> query's <code>constraints</code>: its row's <code>holds</code> is false, as before, and <code>moved_off_by</code> is the feature's uid;</li>
+<li>warns on its set (the set's <code>status</code> is <code>warning</code>, its <code>level</code> <code>warning</code>, and the timeline and the Joints folder show it), one warning per row: <code>row 1 (align) no longer holds: Move2, later in the timeline, moves a component it constrains, and a constraint does not follow the moves after it</code>. The warning's places are the occurrences the feature moved (<code>{&quot;kind&quot;: &quot;occurrence&quot;, &quot;path&quot;: &quot;O1/O3&quot;}</code>, through the set's component's first placement); its detail for agents names them (<code>Constraint1 row 1 (align) no longer holds: Move2, later in the timeline, moves Frame:1/Second:1</code>). A command that adds or edits the feature reports the new warning with its result, as any new warning.</li></ul>
+<p>A move along a direction the row leaves free, a move of an occurrence both sides are in (the sub-assembly that holds both), a move that puts the side back, and a copy of an occurrence (<code>copy_occurrence</code>, which is not on the row) leave the set healthy. Undo, suppressing the feature, moving it before the set (the set then places the occurrences after it) and reopening the design follow, as each recompute checks again. A drag (<code>drag_occurrence</code>) is not such a feature and is unchanged: it keeps the joints and constraint sets or is refused. Joints have their own warning for an occurrence a later Move or captured position places again (<code>… is placed again by a move later in the timeline …</code>); rows brought into a flexible occurrence's solve are not checked here.</p>
+<p>Linked occurrences are checked the same way: a row of the host on a component inside a linked design reaches it through the linked occurrence that places it, so a Move of that occurrence marks the row, the linked occurrence the warning's place, while a Move of another placement of the same design does not; a Move of a linked part marks the rows on it; a linked design's own set has both sides in the moved occurrence and stays healthy.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

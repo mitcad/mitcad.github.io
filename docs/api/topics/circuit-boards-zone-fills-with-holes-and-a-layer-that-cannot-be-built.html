@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Circuit boards: zone fills with holes, and a layer that cannot be built – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="circuit-boards-zone-fills-with-holes-and-a-layer-that-cannot-be-built">Circuit boards: zone fills with holes, and a layer that cannot be built</h1>
+<p><code>insert_board</code> and <code>set_board_options</code> (Circuit boards from .kicad_pcb files) read a zone fill whose copper has holes (the clearances around pads, vias and tracks of other nets in a ground pour) as copper with those holes. The file writes each fill as one closed outline in which every hole is joined to the rest by a cut of no width, an edge run once each way; read as one loop, that outline touched itself and the copper of its side could not be built. Now each pair of such edges is left out, and the edges that remain, joined end to end in the outline's order, are the fill's outer loop and its holes (nested as the board's outline is). A cut drawn out to a hole in one line and back through a corner on it (where another hole's cut joins it) is matched piece by piece: the outline's lines are first cut at the outline's corners that lie on them. A fill without holes is one area as written.</p>
+<p>Each copper and silkscreen layer asked for (the top's and the bottom's) is built on its own. A layer that still cannot be built is left out: the board, the holes chosen, the footprints' components and the other layers come in, a line of <code>messages</code> says which layer and why (<code>the copper of the board's top could not be built, so it is left out: &lt;the kernel's reason&gt;</code>; likewise <code>the copper of the board's bottom</code>, <code>the silkscreen of the board's top</code>, <code>the silkscreen of the board's bottom</code>), and <code>insert_board</code>'s answer lists the layers left out in <code>layers_left_out</code> (<code>copper_top</code>, <code>copper_bottom</code>, <code>silkscreen_top</code>, <code>silkscreen_bottom</code>; empty when all were built). The application logs that line, warns of each layer left out and says which in the status bar (&quot;Circuit boards&quot;).</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

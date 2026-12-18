@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Faces of a linked design followed when it is read again – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="faces-of-a-linked-design-followed-when-it-is-read-again">Faces of a linked design followed when it is read again</h1>
+<p>A linked design's bodies are a base feature whose faces are named by their places in the kernel's face order, <code>&lt;feature&gt;:import(&lt;j&gt;)</code>. A change of the file that gives a body more faces (GitHub mitcad/a flange added to a sheet metal bracket) may list them in another order, so a joint on face 12 would find another face 12, and with the bracket grounded every part joined to it moved. Now, whenever a linked file is read again (<code>update_link</code>, <code>update_links</code> when a design opens, Edit in Place taken back), the references to the faces of each linked body that changed follow their faces before the new bodies are taken:</p>
+<ul>
+<li><strong>Found by geometry.</strong> Each face that a feature (a joint's or as-built joint's origin, a constraint row, a motion link, a sketch's plane or projection, any feature's pick) or a store beside the timeline (comments, decals, drawings' picks, annotations) names is looked for among the faces of the new body of the same id, as Replace Component looks by place: on the same surface (a plane in the same plane facing the same way, a round face on the same axis with the same radius, a sphere or torus at the same centre), within 0.01 mm, and at the same place: of those, the one on which most of the points spread inside the old face lie, or most of its own points lie on the old face, within 0.01 mm; among equals the one of the same number. A face the change makes larger or smaller, or cuts, is still found; a face elsewhere on the same plane is not taken for it.</li>
+<li><strong>Renamed there.</strong> A face found under its own number keeps its name; one found under another is renamed in every reference, also inside the names of edges and vertices and of faces named after it (<code>F20:inst1(F3:import(4))</code>). So a joint keeps its frame where its face keeps its place, and the parts it places do not move.</li>
+<li><strong>Gone, marked.</strong> A face the new body has nothing for (no face on its surface, or none there where it was, or no body of its id any more) becomes a face that no face is (<code>F3:replaced(F3:import(4))</code>, as Replace Component marks one): what used it stays, fails (a joint does not hold) and is marked on the timeline until it is given another face, and the update's messages say so per feature: <code>Joint1: a face it uses on Bracket is no longer in the linked design; it stays, marked as broken, until it is given another face</code>.</li>
+<li>A face of a new body may stand for several old ones (two faces that became one).</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

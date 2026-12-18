@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Envelope – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="envelope">Envelope</h1>
+<p>An <code>envelope</code> feature makes a new body, a light outer skin of bodies, with <code>add_feature</code> and <code>edit_feature</code>, preview, Undo and persistence:</p>
+<pre><code class="language-json">{&quot;type&quot;: &quot;envelope&quot;, &quot;occurrence&quot;: &quot;O1&quot;, &quot;detail&quot;: 20}
+{&quot;type&quot;: &quot;envelope&quot;, &quot;bodies&quot;: [&quot;F2.b0&quot;, &quot;F4.b0&quot;]}
+{&quot;type&quot;: &quot;envelope&quot;}</code></pre>
+<p>This section is the default shape, <code>wrap</code>; the smallest box holding the source (<code>shape</code> <code>box</code>) is in commands.md, &quot;Envelope: the Box shape&quot;.</p>
+<ul>
+<li><strong>Source.</strong> <code>occurrence</code> (an occurrence path from the feature's component, <code>&quot;O1/O4&quot;</code>; left out: the feature's own component) names the component whose bodies it wraps, with the bodies of the occurrences placed in it (and in those), each where its occurrences put it, at the feature's point of the timeline; a linked component's too. <code>bodies</code> (of that component) wraps only those. Hidden bodies and occurrences count: the source is what the timeline holds.</li>
+<li><strong><code>detail</code></strong> (mm, more than 0; left out: 1 % of the diagonal of the source's box, at least 5 mm): gaps, holes and features narrower than it are closed over; openings wider than it stay open; enclosed cavities fill.</li>
+<li><strong>How.</strong> The bodies are tessellated by the kernel within a quarter of the detail size and wrapped in plain Rust on a grid of cells half the detail size: the cells the triangles pass through are marked (a face on a cell boundary marks the cells inside it), grown by one cell, the outside flood-filled from the grid's border, the rest made solid and shrunk back by one cell (a morphological closing), then made well-composed (cells that touch only at an edge or a corner joined), and the cells' surface is taken in runs of flat faces. Convert Mesh's faceted solid (<code>faceted_solid</code>) merges it into planar faces, and the kernel builds them as a solid: faces <code>&lt;feature&gt;:import(&lt;n&gt;)</code>, square to the component's axes, outside the source by at most about one cell. No kernel method of its own. The body is <code>&lt;feature&gt;.b0</code>, a solid of each piece further apart than the detail size.</li>
+<li><strong>The new body</strong> is named after the feature (<code>Envelope1</code>) unless that name is taken, takes the appearance of the first source body that has one when the feature is added (the listed bodies in order, else the component's own bodies before its occurrences'), and is marked <code>&quot;envelope&quot;: true</code> in the <code>bodies</code> query. The feature's information (<code>infos</code>) tells the detail size, the faces and the grid (<code>detail size 20 mm: 10 faces wrapped on 27 × 27 × 27 cells of 10 mm</code>).</li>
+<li><strong>Follows its source</strong>: built again on every recompute from the bodies and placements it read; the bodies are only read.</li>
+<li><strong>Refused:</strong> a body listed twice, a detail size of 0 or less. <strong>Fails:</strong> no bodies to wrap (<code>there are no bodies to wrap</code>), an occurrence path that does not exist, a detail size so small for the source that the grid would have more than 16 777 216 cells (the message names the smallest size that fits) or the surface more than 500 000 triangles.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

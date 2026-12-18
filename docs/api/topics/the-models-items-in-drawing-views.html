@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The model's items in drawing views – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="the-models-items-in-drawing-views">The model's items in drawing views</h1>
+<p>A drawing's views bring in the model's own annotations (<em>Annotations</em>, <em>Datums and feature control frames</em>, <em>Hole callouts and the reference look</em>), as they retrieve the sketches' dimensions (<em>Annotations on drawing views</em>, <code>retrieved_dimensions</code>), and the Drawing tab's Model Items switches both on for the views at once (<code>model_items</code>).</p>
+<p><strong>A view's <code>model_annotations</code></strong> (<code>add_drawing_view</code>, <code>edit_drawing_view</code>; off when left out; the <code>drawing</code> query's views and the file list it, left out when off): the model's shown annotations whose plane the view sees square on, each laid out by the drawing's engine (the same as the drawing's own annotations: its paper text height, its defaults, the drawing's decimals where the annotation has none) with the model's value, format, tolerance, letter, frame and words, worked out whenever the sheet is drawn, so they follow the model:</p>
+<ul>
+<li>a length (<code>distance</code>, <code>offset</code>, <code>axis_distance</code>, <code>center_distance</code>) a linear dimension between its measured ends, horizontal or vertical where they lie level or plumb in the view, else aligned; a radius and a diameter of their circle (end on, or from the side for a diameter on a leader); an angle between its rays;</li>
+<li>a note, a material or process note and a hole callout a note on a leader to the arrow's point with the model's lines; a datum label a datum label of its letter; a feature control frame a frame (one that stands under a dimension on a leader to that dimension's first point);</li>
+<li>a hole callout (and a frame under it) where the view sees its hole end on, whatever its own plane.</li></ul>
+<p>The filters of <code>retrieved_dimensions</code> apply: not on pictorial views, behind a section's plane, in a detail's circle and beside breaks only, in the root's drawings only, and only where the view shows every body the annotation's picks are on (one of construction geometry alone is not brought in). An annotation hidden in the model (<code>visible: false</code>) or broken there is not brought in.</p>
+<p><strong>Once on a sheet.</strong> A model annotation is drawn in the first view of the sheet (in the sheet's order) that brings it in, and not in the views after it; so is each sketch dimension a view retrieves (each placement of it, once). One kept as the drawing's own (below) is not brought into any view of that sheet.</p>
+<p>The <code>drawing</code> query's sheet asked for lists them as <code>model_items</code>: <code>{&quot;view&quot;, &quot;name&quot;, &quot;kind&quot;</code> (the model's), <code>&quot;type&quot;</code> (the drawing's type that draws it), <code>&quot;label&quot;</code> (its words on one line), <code>&quot;box&quot;}</code>. Group <code>model-annotation</code>, its <code>id</code> <code>M:</code> and the annotation's name (<code>M:Offset1</code>; not an annotation of the drawing's, which are <code>A&lt;id&gt;</code>).</p>
+<div class="table"><table>
+<thead><tr><th>Command</th><th>Fields</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>drawing_model_items</code></td><td><code>drawing</code>, <code>sheet</code> (0), <code>views</code> (ids; all the sheet's when left out or empty), <code>sketch_dimensions</code>, <code>model_annotations</code> (each <code>true</code> when left out: switched on; <code>false</code> leaves it as it is)</td><td><code>views</code> (those acted on), <code>switched</code> (those that changed); one undo step <code>Model Items on Sheet1 of Drawing1</code>, none when nothing changes; refused for a cut sheet, a view the sheet has not, and both <code>false</code></td></tr>
+<tr><td><code>keep_drawing_model_items</code></td><td><code>drawing</code>, <code>view</code>, <code>names</code> (the model annotations the view draws; all of them when left out)</td><td><code>annotations</code> (the new ids), <code>kept</code>; one undo step <code>Keep Offset1 in Drawing1</code>, <code>Keep 3 model annotations in Drawing1</code></td></tr>
+</tbody></table></div>
+<p><strong>Kept as the drawing's own.</strong> <code>keep_drawing_model_items</code> makes each model annotation the view draws an annotation of that view, of the type that drew it, with its format, tolerance, letter, frame or words, and <code>kept_from</code> (the model annotation's name; a rename in the model follows it, in the same undo step), so that it is moved, dragged and edited as the drawing's own without changing the model. Its picks are the model's picks as the view picks them: an edge by its name (with the end or middle at the measured point where there is one), a round face by its name, a planar face at the measured point on it (<code>on_face</code>), a vertex as the end of an edge there; refused (with why) for construction geometry or a whole body, for a view that does not draw it, and for a datum letter the drawing has already. A kept note keeps its words as they were. A hole callout is kept as the drawing's own <code>hole_callout</code> on the same pick, not as a note of its words: it follows the hole and takes Text Before, Text After and Replace Value. Files: an annotation's <code>kept_from</code>, left out when none.</p>
+<p>The application (<em>Drawings</em>): the Drawing tab's <strong>Model Items</strong> (Dimensions group), a view's panel's <strong>Model Annotations</strong> beside Sketch Dimensions and its <strong>Keep Model Annotations</strong>.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

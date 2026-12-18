@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shell of a body whose last changes are modelled threads – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="shell-of-a-body-whose-last-changes-are-modelled-threads">Shell of a body whose last changes are modelled threads</h1>
+<p>A modelled thread of many turns has thousands of faces: an M1x0.25 thread over a rod 1000 mm long has about 16 000. The geometry kernel's offset of such a body, which the shell needs for the inside of its wall, costs about half a second per turn (the intersections of each pair of neighbouring offset faces) and, where the crests are thinner than twice the wall, does not close up at all; the shell ran far past any useful time.</p>
+<p><code>shell</code> now looks back along the timeline from itself: while the features that set its body are modelled straight <code>thread</code> features (not tapered, without an undercut), they are the body's last threads. When there are such threads, the wall runs only inside (<code>outside</code> 0), every face the shell names (removed or with its own thickness) is on the body before the threads, and no removed face is a threaded face, the shell</p>
+<ol>
+<li>hollows the body as it was before the first of those threads (a few faces), with the same faces, thicknesses and options, and</li>
+<li>cuts each thread again into the hollowed body, in timeline order, on its faces of this body, named after the thread feature, as the thread made them on the solid body.</li></ol>
+<p>The threads' own warnings stay with the thread features. Before that, the wall under each threaded face (its own <code>inside</code> where it has one) is compared with the thread's depth (from the face to the profile's root moved by the radial clearance, or to the end chamfer's diameter where that is deeper). Otherwise (an outside wall, another feature after the threads, a tapered thread or an undercut, a removed threaded face) the shell hollows the threaded body as before.</p>
+<p>The inside of the wall then follows the face before the thread: the material between the thread's roots and the void is the wall less the thread's depth.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sketch.explode_text – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="sketchexplode_text"><code>sketch.explode_text</code></h1>
+<p>Explode Text: a text or QR code becomes plain, unconstrained sketch curves where it is laid out now, one line per straight piece of its outlines and one spline (degree 2 or 3, by its control points) per Bezier piece, the pieces of a contour sharing their end points; its frame or path curve stays. Later features' names of its pieces (regions, side faces, edges) are rewritten to the new curves; a name that cannot be mapped is a warning.</p>
+<p>A command of <a href="../topics/sketch-commands.html">Sketch commands</a>. Run as <code>{&quot;cmd&quot;: &quot;sketch.explode_text&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>sketch</code></td><td>string</td><td></td><td></td><td>yes</td><td>The sketch (a planar sketch's uid)</td></tr>
+<tr><td><code>text</code></td><td>string</td><td></td><td></td><td>yes</td><td>The text (t&lt;n&gt;, the sketch query's texts)</td></tr>
+</tbody></table></div>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;sketch.explode_text&quot;,
+  &quot;sketch&quot;: &quot;F1&quot;,
+  &quot;text&quot;: &quot;t2&quot;
+}</code></pre>
+<h2 id="result">Result</h2>
+<p>the editing commands' fields, made (the new curves in order), rewritten ({uid, name} of each feature), warnings.</p>
+<p>Notes: the text becomes plain, unconstrained lines and splines (degree 2 or 3) where it is laid out, the pieces of each contour sharing their end points; later features' names of its pieces rewritten to them; result <code>made</code> (the new curves), <code>rewritten</code>, <code>warnings</code>; undo step <code>Explode Text in Sketch1</code>; see Explode Text</p>
+<p>the editing commands' fields (<code>entities</code>: the new points and curves; <code>removed</code>: the text), <code>made</code> (the new curves in order: contour by contour, piece by piece), <code>rewritten</code> (<code>{&quot;uid&quot;, &quot;name&quot;}</code> of each later feature whose names of the text's pieces were rewritten), <code>warnings</code></p>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li>A name that cannot be mapped stays as it was and is a warning, as for the other sketch edits that change the name of a region a later feature uses: <code>Fillet2 uses the edge E{…}, whose name changes: check it</code>; nothing is refused for it.</li>
+<li>Refused in words for a text that does not exist or has no outlines (a text of spaces).</li></ul>
+<h2 id="in-the-reference">In the reference</h2>
+<p><strong>Explode Text.</strong> <code>sketch.explode_text</code> replaces a text by plain sketch curves where it is laid out now:</p>
+<ul>
+<li>One <code>line</code> per straight piece and one <code>spline</code> per Bézier piece (its control points as points). The pieces of a contour share their end points, so each contour stays a closed chain and the same profile regions come out (the same areas). The curves are unconstrained and not construction. A text's frame rectangle or path curve stays as it is. A contour whose pieces do not join (the sketch's &quot;not closed&quot; warning) is left out, with a warning.</li>
+<li>A text that follows a text parameter is exploded with its current string; the parameter stays in the design (only the text's link to it goes).</li>
+<li>One undo step <code>Explode Text in Sketch1</code> and a work step <code>explode_text</code> (<a href="../topics/the-work-steps-of-a-sketch.html">work steps</a>). The app logs <code>Exploded text t2 in Sketch1: 46 curves</code>.</li>
+<li><strong>Later features keep working.</strong> The names later features use for the text's pieces are rewritten to the new curves' ids, as the 3D sketch conversion rewrites later features' paths: a profile region whose key names the text's contours (<code>r{t5.g2.c0}</code>, in a feature's profile of this sketch) takes the key of the region with the same area and centre after the explode; the faces, edges and vertices of the features that sweep the sketch's profiles take the new segments (<code>F3:side(t5.g2.c0)</code> becomes <code>F3:side(c12[c11,c13])</code>, <code>F3:end(r{t5.g2.c0})</code> the new region's cap; names in keys, a fillet's edge, the same way). A side face numbered <code>#k</code> among the pieces of one contour (the pieces of a split face are numbered in geometric order) takes the piece whose middle it passes nearest to, on the bodies before the explode. A face without <code>#k</code> means every piece: in a list (a fillet's <code>edges</code>) it becomes every piece's, and an edge numbered <code>#k</code> between such faces is the k-th piece's, in the order the old loop ran. The result's <code>rewritten</code> lists the features changed; the rewrite is part of the one undo step.</li>
+<li>A name that cannot be mapped stays as it was and is a warning, as for the other sketch edits that change the name of a region a later feature uses: <code>Fillet2 uses the edge E{…}, whose name changes: check it</code>; nothing is refused for it.</li>
+<li>Refused in words for a text that does not exist or has no outlines (a text of spaces).</li></ul>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/cam-setups-operations-and-machines.html">CAM: setups, operations and machines</a></li>
+<li><a href="../topics/the-work-steps-of-a-sketch.html">The work steps of a sketch</a></li>
+<li><a href="../topics/texts-in-a-sketchs-dxf-and-explode-text.html">Texts in a sketch's DXF and Explode Text</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

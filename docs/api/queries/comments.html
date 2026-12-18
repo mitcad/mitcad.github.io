@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>comments – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="comments"><code>comments</code></h1>
+<p>Lists the comments, or those with a status or on a target, with their targets and places.</p>
+<p>A query of <a href="../topics/comments.html">Comments</a>. Asked as <code>{&quot;query&quot;: &quot;comments&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>status</code></td><td></td><td></td><td></td><td>no</td><td>(optional: <code>&quot;open&quot;</code>, or a list <code>[&quot;open&quot;, &quot;addressed&quot;]</code>)</td></tr>
+<tr><td><code>target</code></td><td></td><td></td><td></td><td>no</td><td>(optional: only comments on that target, compared as stored)</td></tr>
+</tbody></table></div>
+<p>The fields as the reference lists them; a blank Required means it does not say.</p>
+<h2 id="example">Example</h2>
+<p>The reference has no example of it.</p>
+<h2 id="result">Result</h2>
+<p><code>comments</code>: each as above with <code>label</code> and <code>place</code> as its target is found now (for an orphan its last known place, <code>label</code> from what is left of the target, and <code>error</code>, why it is gone), <code>orphaned</code>, <code>resolution</code> (null until addressed) and <code>addressed_by</code> once addressed, and the images' fields (<code>attachments</code>, no bytes); <code>open</code>: the number of open comments in the design, whatever the filters; <code>revision</code>: a number that grows whenever the comments as listed change (a command, an image attached or removed, undo, redo, a target found elsewhere or gone) and stays while they do not, for a client to tell whether to read them again</p>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li>An id twice, an empty text, author, resolution or reply, or fields that are no target are refused on load, in words as the application shows it (<code>a comment is damaged: its text is empty</code>), with the field and the ids as the error's detail for agents and the log (<code>comments[1] (C2): the text is empty</code>); a target that is not found loads as an orphan.</li></ul>
+<h2 id="in-the-reference">In the reference</h2>
+<p><strong>The file.</strong> <code>comments</code> (each with its stored fields and <code>place</code>, the last known one; <code>&quot;orphaned&quot;: true</code> only for an orphan) and <code>next_comment</code> where it is not one past the largest id listed; a design without comments leaves both out, so older versions read it. An id twice, an empty text, author, resolution or reply, or fields that are no target are refused on load, in words as the application shows it (<code>a comment is damaged: its text is empty</code>), with the field and the ids as the error's detail for agents and the log (<code>comments[1] (C2): the text is empty</code>); a target that is not found loads as an orphan.</p>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/editing-comments-and-replies.html">Editing comments and replies</a></li>
+<li><a href="../topics/design-properties.html">Design properties</a></li>
+<li><a href="../topics/comments.html">Comments</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

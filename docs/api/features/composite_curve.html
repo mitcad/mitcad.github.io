@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>composite_curve – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="composite_curve"><code>composite_curve</code></h1>
+<p>Later features take it as a path with <code>{&quot;feature&quot;: &quot;F7&quot;}</code>, as every curve feature: Sweep's path, guide rail and second rail, Pipe's path, a Loft's rails and center line, Pattern on Path, a…</p>
+<p>A feature definition of type <code>composite_curve</code> is the <code>def</code> of <a href="../commands/add_feature.html">add_feature</a> and <a href="../commands/edit_feature.html">edit_feature</a>, and what the <code>feature</code> query gives; its section: <a href="../topics/composite-curve.html">Composite Curve</a>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>curves</code></td><td></td><td></td><td></td><td></td><td>the picks in the order picked, each a curve of a sketch or a 3D sketch (<code>{&quot;sketch&quot;, &quot;curve&quot;}</code>), a named edge of a body (<code>{&quot;body&quot;, &quot;edge&quot;}</code>), free edges of a surface body by their opening as a path's…</td></tr>
+<tr><td><code>reversed</code></td><td></td><td></td><td></td><td></td><td>runs the chain the other way; a closed chain keeps its start.</td></tr>
+</tbody></table></div>
+<p>Lengths are in mm and angles in radians; every length, angle, count and factor is a value (a number or an expression). A blank Required means the reference does not say; <code>type</code> is always required.</p>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;add_feature&quot;,
+  &quot;def&quot;: {
+    &quot;chain&quot;: false,
+    &quot;curves&quot;: [
+      {
+        &quot;curve&quot;: &quot;c3&quot;,
+        &quot;sketch&quot;: &quot;F2&quot;
+      },
+      {
+        &quot;feature&quot;: &quot;F3&quot;
+      },
+      {
+        &quot;body&quot;: &quot;F1.b0&quot;,
+        &quot;edge&quot;: &quot;E{F1:bottom|F1:side0}&quot;
+      }
+    ],
+    &quot;reversed&quot;: false,
+    &quot;type&quot;: &quot;composite_curve&quot;
+  }
+}</code></pre>
+<h2 id="in-the-reference">In the reference</h2>
+<p>Later features take it as a path with <code>{&quot;feature&quot;: &quot;F7&quot;}</code>, as every curve feature: Sweep's path, guide rail and second rail, Pipe's path, a Loft's rails and center line, Pattern on Path, a construction plane or point along a path, and Project and Intersect in a sketch, each with its own checks.</p>
+<pre><code class="language-json">{&quot;type&quot;: &quot;composite_curve&quot;,
+ &quot;curves&quot;: [{&quot;sketch&quot;: &quot;F2&quot;, &quot;curve&quot;: &quot;c3&quot;},
+            {&quot;feature&quot;: &quot;F3&quot;},
+            {&quot;body&quot;: &quot;F1.b0&quot;, &quot;edge&quot;: &quot;E{F1:bottom|F1:side0}&quot;}],
+ &quot;chain&quot;: false, &quot;reversed&quot;: false}</code></pre>
+<ul>
+<li><code>curves</code>: the picks in the order picked, each a curve of a sketch or a 3D sketch (<code>{&quot;sketch&quot;, &quot;curve&quot;}</code>), a named edge of a body (<code>{&quot;body&quot;, &quot;edge&quot;}</code>), free edges of a surface body by their opening as a path's <code>openings</code> entry picks them (<code>{&quot;body&quot;, &quot;free_edges&quot;: {&quot;opening&quot;, &quot;faces&quot;, &quot;at&quot;}}</code>) or a whole curve feature (<code>{&quot;feature&quot;}</code>: all of its pieces, in its own order). Picks of one sketch, one body or one feature make one source. Empty: <code>pick the curves to join</code>; the same pick twice: <code>a curve is picked more than once: remove the repeated pick</code>; a feature that is no sketch or makes no curve: <code>a composite curve joins sketch curves, edges and curve features: …</code>. Whether a sketch still has a curve, or a body an edge, is the evaluation's, as for a Blend Curve.</li>
+<li>A curve feature adds nothing. A piece reached twice within its source is taken once. It never looks into another source.</li>
+<li><code>reversed</code>: runs the chain the other way; a closed chain keeps its start.</li>
+<li>The pieces are checked before they are joined, each refusal in words with the place marked (<code>places</code>, points): the same piece twice by what it is (the sketch and curve, the body and edge, the feature and its piece) or by its geometry, also through a nested Composite Curve or a chained pick (<code>the same curve is taken more than once: remove the repeated pick</code>); a closed piece among others (<code>a closed curve can only be a composite curve by itself: …</code>); two pieces where two or more points inside one lie on the other (<code>two of the curves overlap at the marked place: …</code>; one such point is a crossing, which is no join and is left to the feature that uses the curve); an end within the join tolerance of two points where ends meet that are apart (<code>ends of the curves lie too close together at the marked point to tell which of them join</code>); three or more ends at a point (<code>the curves do not make one chain: three or more of them meet at the marked point</code>); a gap wider than the join tolerance (<code>the curves do not make one chain: there is a gap between them at the marked ends</code>, the two nearest free ends marked; separate closed loops: <code>… they make separate loops</code>). Nothing is bridged, trimmed, split or smoothed: each piece keeps its geometry and only turns as the chain runs; sharp corners stay.</li>
+<li>The chain runs as every path does (Paths): from the free end of the first piece of the first pick when that piece ends the chain, else along that piece's own direction; a closed chain from that piece's start. A chained pick keeps its seed as its first piece, a curve feature its own first piece. The chain is joined again on every recompute, so the same picks give the same start and direction, also after saving and opening.</li>
+<li>A source that is gone fails the feature: <code>a picked sketch curve is gone: it was deleted from its sketch, or the sketch was suppressed or failed; pick the curves again</code>, <code>a picked edge is no longer on its body: pick the edges again</code> (the edge marked), <code>a picked free edge is no longer on its body: …</code>, <code>a picked curve feature has no curve: it was suppressed, removed or failed</code>, <code>the body of a picked edge has no result: …</code>. The messages a person reads name no ids or coordinates; the agents' detail does. Edges of bodies of other components are not taken (the feature's own component's, as a path's edges).</li>
+<li>The curve is the feature's curve, its pieces <code>F7:curve1</code>, <code>F7:curve2</code>, ... in order along it: the <code>feature_curves</code> query lists it, the view draws it in the Construction folder with a light bulb, and the design file keeps the definition as above (the curve is joined again, never stored). The 3D Equation Curve each piece comes from (the curve itself, a Move of it or a sketch curve projected from it) is kept with the curve, so that a Sweep's or a Pipe's path or a Loft's rail along the composite refuses a self-crossing equation curve's piece as it refuses the curve itself.</li>
+<li>A preview of a <code>composite_curve</code> reports its chain under <code>composite_curve</code>: <code>length</code> (mm, along its pieces), <code>closed</code>, <code>start</code>, <code>direction</code> (the unit tangent at the start), <code>end</code> and <code>pieces</code>; none when the chain failed. The panel's result line and Start, Direction and End markers read it.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

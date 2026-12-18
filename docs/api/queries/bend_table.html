@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>bend_table – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="bend_table"><code>bend_table</code></h1>
+<p>Gives a sheet-metal body's bend table as the bend table export writes it, without writing a file: one row per piece of each bend line on its Flat Pattern, in the order the bends are made in, with the bend's number, direction, angle, inside radius, K factor, allowance and the line's ends.</p>
+<p>A query of <a href="../topics/bend-order.html">Bend Order</a>. Asked as <code>{&quot;query&quot;: &quot;bend_table&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<p>The reference's text below describes its fields.</p>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;body&quot;: &quot;F3.b0&quot;,
+  &quot;query&quot;: &quot;bend_table&quot;
+}</code></pre>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li>Refused in words: a pick that is no bend with a line on the Flat Pattern, a bend picked twice, a <code>first</code> that leaves the picks no room (<code>the first number of the picked bends is from 1 to 3: the sheet's bends are numbered up to 4</code>), no bends without <code>automatic</code>, <code>automatic</code> with bends or <code>first</code>, and a body that is no sheet or whose Flat Pattern cannot be made (the Flat Pattern's refusal).</li>
+<li>A table annotation <code>bend_table</code> (<code>add_drawing_annotation</code> with <code>at</code> and an optional <code>table</code>, as a hole table; no picks) lists the bends of the Flat Pattern its view shows, a row per bend in the bend order: the columns <code>order</code>, <code>direction</code> (<code>UP</code>, <code>DOWN</code>), <code>angle</code> (<code>90°</code>) and <code>radius</code> (in the sheet's units), any of them in any order (<code>columns</code>), sorted by <code>order</code> unless <code>sort</code> names another, its title <code>BENDS (mm)</code> unless <code>title</code> is given; tags, origin, levels and grouping are refused.</li>
+<li>A view that shows no Flat Pattern is refused (<code>a bend table lists the bends of a Flat Pattern: this view shows no Flat Pattern; …</code>).</li></ul>
+<h2 id="in-the-reference">In the reference</h2>
+<p>The order a press brake makes a sheet's bends in, numbered from 1, kept with the sheet's Flat Pattern item (file field <code>bend_order</code> of its <code>flat_patterns</code> entry, left out while the order is automatic). Only the bends with a line on the Flat Pattern are numbered (those the bend table lists).</p>
+<ul>
+<li><strong>Automatic order</strong> (no order set): from the outside in, the bend whose line lies farthest from the middle of the blank's bounds first (the distance from that point to the line through each piece of the bend's centre line, the farthest piece's); bends as far out (within 0.01 mm) by the length of their lines, the shorter first, then by id. It does not depend on the viewed side.</li>
+<li><strong>A set order</strong> lists bends; the order in force is its bends that the sheet still has, in its order, then the others in their automatic order. So a bend removed later is passed over and the others close up, and a bend added later takes the next number.</li>
+<li><strong><code>set_bend_order</code></strong>: <code>{&quot;cmd&quot;: &quot;set_bend_order&quot;, &quot;body&quot;: &quot;F3.b0&quot;, &quot;bends&quot;: [{&quot;feature&quot;: &quot;F6&quot;, &quot;slot&quot;: 0}, {&quot;feature&quot;: &quot;F4&quot;, &quot;slot&quot;: 0}], &quot;first&quot;: 1}</code>: the bends given take the numbers from <code>first</code> (1 when left out) on, in the order given; the other bends keep their order around them (one bend with <code>first</code> moves it to that number). The whole order in force is kept, with a new Flat Pattern item's settings when the body has none. <code>{&quot;cmd&quot;: &quot;set_bend_order&quot;, &quot;body&quot;: &quot;F3.b0&quot;, &quot;automatic&quot;: true}</code> takes the order away (nothing to do when the body has no item). One undo step (<code>Bend Order</code>, <code>Automatic Bend Order</code>); the same order again is none. The answer is <code>bend_order</code>: <code>[{&quot;number&quot;: 1, &quot;bend&quot;: {...}}, …]</code>, the order in force. Refused in words: a pick that is no bend with a line on the Flat Pattern, a bend picked twice, a <code>first</code> that leaves the picks no room (<code>the first number of the picked bends is from 1 to 3: the sheet's bends are numbered up to 4</code>), no bends without <code>automatic</code>, <code>automatic</code> with bends or <code>first</code>, and a body that is no sheet or whose Flat Pattern cannot be made (the Flat Pattern's refusal). An MCP model command.</li>
+<li><strong>The <code>flat_pattern</code> query</strong> of a valid pattern has <code>bend_order</code>: <code>{&quot;set&quot;: false, &quot;bends&quot;: [{&quot;number&quot;: 1, &quot;bend&quot;: {&quot;feature&quot;: &quot;F5&quot;, &quot;slot&quot;: 0}}, …]}</code> (<code>set</code> whether an order is kept), and its <code>settings</code> the kept <code>bend_order</code>.</li>
+<li><strong>The <code>bend_table</code> query</strong>: <code>{&quot;query&quot;: &quot;bend_table&quot;, &quot;body&quot;: &quot;F3.b0&quot;}</code> (optional <code>reference_side</code>) answers what <code>export_bend_table</code> writes in JSON, without a file: <code>bends</code> and <code>rows</code>, in the bend order, each row with <code>order</code>, its bend's number. <code>export_bend_table</code> writes its rows in the bend order too, <code>order</code> the last CSV column (commands-2.md, &quot;Bend table export&quot;).</li>
+<li><strong>Drawings</strong>: a Flat Pattern view's bend notes start with the bend's number (<code>1: UP 90° R3</code>); the <code>drawing</code> query lists its <code>bend_lines</code> in the bend order, each with <code>number</code>. A table annotation <code>bend_table</code> (<code>add_drawing_annotation</code> with <code>at</code> and an optional <code>table</code>, as a hole table; no picks) lists the bends of the Flat Pattern its view shows, a row per bend in the bend order: the columns <code>order</code>, <code>direction</code> (<code>UP</code>, <code>DOWN</code>), <code>angle</code> (<code>90°</code>) and <code>radius</code> (in the sheet's units), any of them in any order (<code>columns</code>), sorted by <code>order</code> unless <code>sort</code> names another, its title <code>BENDS (mm)</code> unless <code>title</code> is given; tags, origin, levels and grouping are refused. A view that shows no Flat Pattern is refused (<code>a bend table lists the bends of a Flat Pattern: this view shows no Flat Pattern; …</code>). Its <code>drawing</code> query entry has <code>columns</code>, <code>available</code>, <code>sort</code>, <code>rows</code> and <code>cells</code> (the rows' texts).</li>
+<li><strong>Unchanged</strong>: the order is not part of the Flat Pattern's evaluation (its fingerprint leaves it out, as <code>shown</code>): the developed blank, its bend lines and its DXF file are the same with any order or none.</li></ul>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/bend-tables-and-unfold-equations.html">Bend tables and unfold equations</a></li>
+<li><a href="../topics/fillet-and-chamfer-on-sheet-corners-away-from-bends.html">Fillet and Chamfer on sheet corners away from bends</a></li>
+<li><a href="../topics/snap-to-grid-on-a-drawings-sheets.html">Snap to Grid on a drawing's sheets</a></li>
+<li><a href="../topics/a-flat-pattern-views-flip.html">A Flat Pattern view's Flip</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

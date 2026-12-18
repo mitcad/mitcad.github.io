@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Near misses in a union of many, and cuts of bodies a micrometre apart – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="near-misses-in-a-union-of-many-and-cuts-of-bodies-a-micrometre-apart">Near misses in a union of many, and cuts of bodies a micrometre apart</h1>
+<p>Before a union of 8 or more bodies whose boxes meet (a Combine's join, a pattern's <code>combine</code>), the bodies are looked at pair by pair for near misses: a vertex of one lying near a face of the other but not on it (farther than their tolerances together, at most 1e-3 mm). Those pairs, and the bodies linked to them that way, are united first, with the fuzzy value of <a href="../topics/unions-of-many-bodies-and-empty-results.html">Unions of many bodies</a> where their exact union is wrong, and the union of all is then made once. A Combine's cut or intersection whose result the geometry kernel left pieces of unused is made again the same way, with the smallest fuzzy value from 1e-4 mm up to 1e-3 mm (or the join tolerance) that leaves nothing unused; where none does, the exact result stands.</p>
+<p>A cut of one of its back plates by the other, whose side walls lie 1e-4 mm apart, gave the plate whole or nothing, and their intersection was empty.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

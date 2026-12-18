@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sketch3d.detach – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="sketch3ddetach"><code>sketch3d.detach</code></h1>
+<p>Removes points' attachments and their relations with reference curves.</p>
+<p>A command of <a href="../topics/3d-sketches-spatial_sketch-and-sketch3d.html">3D sketches: <code>spatial_sketch</code> and <code>sketch3d</code></a>. Run as <code>{&quot;cmd&quot;: &quot;sketch3d.detach&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>points</code></td><td>array of string</td><td></td><td></td><td>yes</td><td>The points (p&lt;n&gt;)</td></tr>
+<tr><td><code>sketch</code></td><td>string</td><td></td><td></td><td>yes</td><td>The 3D sketch (its uid)</td></tr>
+</tbody></table></div>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;sketch3d.detach&quot;,
+  &quot;points&quot;: [
+    &quot;p1&quot;
+  ],
+  &quot;sketch&quot;: &quot;F1&quot;
+}</code></pre>
+<h2 id="result">Result</h2>
+<p>removes each point's attachment, or its Point on Curve and Midpoint relations with reference curves (a reference curve nothing uses any more goes with them); the point stays where it is, free as far as the other relations allow (<code>removed</code>)</p>
+<h2 id="in-the-reference">In the reference</h2>
+<p><strong>Editing</strong> in the application (app/COMMANDS.md &quot;3D sketch editing&quot;) sends these commands as an API client would: a relation or a dimension added from the selection (<code>sketch3d.add_constraint</code>, <code>sketch3d.add_dimension</code> without <code>value</code>: at what it measures; several alignments merged into one step), <code>sketch3d.set_dimension</code> and <code>sketch3d.set_driven</code> from the list, <code>sketch3d.remove</code> of a relation, a dimension or the selection (<code>dependents</code> once the user takes them), <code>sketch3d.fix</code>, <code>sketch3d.detach</code>, <code>sketch3d.attach</code> and <code>sketch3d.replace_reference</code> with a source picked in the view, and <code>sketch3d.drag</code> with <code>preview</code> while a point, a curve (its points by one offset) or a tangent handle is dragged, without it on release.</p>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/3d-sketches-spatial_sketch-and-sketch3d.html">3D sketches: <code>spatial_sketch</code> and <code>sketch3d</code></a></li>
+<li><a href="../topics/3d-sketches-spatial_sketch-and-sketch3d.html#linked-references-of-3d-sketches">3D sketches: <code>spatial_sketch</code> and <code>sketch3d</code> › Linked references of 3D sketches</a></li>
+<li><a href="../topics/3d-sketches-spatial_sketch-and-sketch3d.html#points-on-faces-of-3d-sketches">3D sketches: <code>spatial_sketch</code> and <code>sketch3d</code> › Points on faces of 3D sketches</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

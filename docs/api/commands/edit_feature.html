@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>edit_feature – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="edit_feature"><code>edit_feature</code></h1>
+<p>Replaces a feature's definition (the same type) and recomputes.</p>
+<p>A command of <a href="../topics/commands.html#timeline-and-parameters">Commands › Timeline and parameters</a>. Run as <code>{&quot;cmd&quot;: &quot;edit_feature&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>def</code></td><td>feature definition</td><td></td><td></td><td>yes</td><td>A feature definition: its <code>type</code> and that type's fields; see the <a href="../index.html#feature-types">feature types</a>.</td></tr>
+<tr><td><code>uid</code></td><td>string</td><td></td><td></td><td>yes</td><td>The feature (F&lt;number&gt;; a name is refused)</td></tr>
+<tr><td><code>display_size</code></td><td>number or null</td><td>mm</td><td></td><td>no</td><td>A construction plane's square side or axis's length as drawn, mm, set in the same undo step; null clears it (drawn fitted), left out keeps it</td></tr>
+</tbody></table></div>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;edit_feature&quot;,
+  &quot;def&quot;: {
+    &quot;extent&quot;: {
+      &quot;distance&quot;: &quot;h&quot;,
+      &quot;type&quot;: &quot;distance&quot;
+    },
+    &quot;operation&quot;: &quot;new_body&quot;,
+    &quot;profiles&quot;: [
+      {
+        &quot;region&quot;: &quot;r{c1[c4,c2],c2[c1,c3],c3[c2,c4],c4[c3,c1]}&quot;,
+        &quot;sketch&quot;: &quot;F1&quot;
+      }
+    ],
+    &quot;type&quot;: &quot;extrude&quot;
+  },
+  &quot;uid&quot;: &quot;F2&quot;
+}</code></pre>
+<h2 id="result">Result</h2>
+<p>parameters created.</p>
+<p><code>parameters</code> (created); <code>user_parameters</code> and <code>notes</code> when a value that uses its slot's own parameter kept that parameter as a user parameter (<a href="../topics/values.html">Values</a>); when the edit makes a new component placed beside a component that takes no components <code>placed_in</code>, <code>instead_of</code>, <code>placement_warning</code> (Design policy)</p>
+<p>the edit and the size in one undo step (the edit's label; <code>Resize Plane1</code> when the definition stays as it was)</p>
+<h2 id="in-the-reference">In the reference</h2>
+<ul>
+<li>A preview (<code>preview</code> of <code>add_feature</code> or <code>edit_feature</code>) takes the same <code>display_size</code>: its <code>datum</code> <code>drawn</code> is at that size (<code>source</code> <code>display_size</code>); null draws it fitted, left out an edited feature's own size.</li></ul>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/values.html">Values</a></li>
+<li><a href="../topics/feature-definitions.html">Feature definitions</a></li>
+<li><a href="../topics/feature-definitions.html#extrude">Feature definitions › extrude</a></li>
+<li><a href="../topics/feature-definitions.html#hole">Feature definitions › hole</a></li>
+<li><a href="../topics/feature-definitions.html#thread">Feature definitions › thread</a></li>
+<li><a href="../topics/feature-definitions.html#loft">Feature definitions › loft</a></li>
+<li><a href="../topics/feature-definitions.html#copies-of-a-grid-named-by-their-cells">Feature definitions › Patterns › Copies of a grid named by their cells</a></li>
+<li><a href="../topics/commands.html">Commands</a></li>
+<li><a href="../topics/commands.html#a-sketch-that-stays-shown-when-a-feature-uses-it">Commands › Visibility and display › A sketch that stays shown when a feature uses it</a></li>
+<li><a href="../topics/preview.html">Preview</a></li>
+<li><a href="../topics/scripts.html">Scripts</a></li>
+<li><a href="../topics/sketch-commands.html">Sketch commands</a></li>
+<li><a href="../topics/joints.html">Joints</a></li>
+<li><a href="../topics/move-to-user-parameters-a-model-parameter-of-a-feature-or-a-sketch.html">Move to User Parameters: a model parameter of a feature or a sketch</a></li>
+<li><a href="../topics/kerf-cuts.html">Kerf Cuts</a></li>
+<li><a href="../topics/punch.html">Punch</a></li>
+<li><a href="../topics/a-previews-answer-from-mitcad-cli-run.html">A preview's answer from mitcad-cli run</a></li>
+<li><a href="../topics/reference-faces-and-reference-edges.html">Reference Faces and Reference Edges</a></li>
+<li><a href="../topics/two-sided-rectangular-patterns.html">Two-sided rectangular patterns</a></li>
+<li><a href="../topics/rectangular-patterns-to-an-object.html">Rectangular patterns to an object</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

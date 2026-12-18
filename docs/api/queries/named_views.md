@@ -1,0 +1,21 @@
+# `named_views`
+
+Lists the document's named views with their cameras.
+
+A query of [Queries](../topics/queries.md). Asked as `{"query": "named_views", …}`.
+
+## Fields
+
+No fields.
+
+## Example
+
+```json
+{
+  "query": "named_views"
+}
+```
+
+## Result
+
+in the order added: `name`, `eye`, `target`, `up`, `perspective` (when true), `orthographic_faces` (when true), `height`

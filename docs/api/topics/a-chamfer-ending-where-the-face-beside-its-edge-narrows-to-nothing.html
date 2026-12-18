@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A chamfer ending where the face beside its edge narrows to nothing – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="a-chamfer-ending-where-the-face-beside-its-edge-narrows-to-nothing">A chamfer ending where the face beside its edge narrows to nothing</h1>
+<p>MitCad Cloud report: a small <code>chamfer</code> (0.2 to 0.5 mm, Equal Distance, <code>tangent_chain: false</code>) of two edges along a sloped face was refused. The sloped face (a ramp running up into a top face) ends beside a wall whose straight part runs tangentially into a rounding of radius 2. The ramp's side edges there are a line on the straight wall and an ellipse on the rounding, tangent to each other. The ellipse reaches the top tangentially, at the point where the rounding meets the wall beyond it. At that vertex the ramp's face narrows to nothing, and the edge between the top and the wall beyond continues the ellipse smoothly.</p>
+<ul>
+<li><strong>Why it failed.</strong> The geometry kernel stopped its chain there: the ramp's face is not tangent to the top across that vertex. It ended the bevel there and failed (<code>Corner_EndAtIntersection</code>). The bevel there has run over the ramp's narrowing face onto the top, and no face at that vertex crosses it: the rounding goes on into the wall, and the top goes on as itself. Tangent Chain off took no other way, because its ways (<code>over_partial_chains</code>) start only from chains that run on into edges not selected. The refusal also named the smooth joint of the two selected edges as &quot;its corner with the bevel of 1 more edge&quot;.</li>
+<li>A face narrows to nothing where its two edges at the vertex meet tangentially, a cusp. The edge continues smoothly where it meets the end edge end to end in the same direction within the tangent chain's angle (<code>EdgeContinuations</code>) and does not run along the vanishing face. Such a chain is <code>vanishing</code>, the continuing edge its unselected one.</li>
+<li>Its bevel is built by the selected edges alone (<code>dressed_alone</code>, with no check for a tighter corner): the body is cut in the plane normal to the chain at that vertex, the part that holds the selected edges is bevelled by the kernel, and the rest is joined to it again. The bevel ends flat in that plane, and that face is named <code>&lt;feature&gt;:runout_end(&lt;vertex&gt;)</code>, as the flat end's. No face end is tried: past that vertex the faces carry the bevel's cross-section on, so it would bevel the next edge. The result is taken when it is one valid closed solid that keeps each selected edge's bevel and holds no other face of the planes. Where it is not built, the chamfer is the kernel's own as before, and its failure says why. The whole tangent chain is not used: it would take in the top's edges past the vanishing face too. Fillets are not changed.</li>
+<li>The refusal of a bevel wider than the face beside its edge (<code>overflow_failure</code>) no longer counts a selected edge that continues the edge smoothly at a vertex as a corner of bevels there: it is the same chain. A selected edge meeting it at a cusp still counts.</li>
+<li>With Tangent Chain on, the chain runs on over the top's edges as before. At 0.5 the kernel cannot build the corner where the three bevels meet at the top, and the refusal says why in words.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

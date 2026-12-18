@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The places of Offset's chain refusal – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="the-places-of-offsets-chain-refusal">The places of Offset's chain refusal</h1>
+<p>Follow-up of <a href="../topics/offsets-refusal-at-an-inactive-coincident.html">Offset's refusal at an inactive Coincident</a>: when <code>sketch.offset</code> refuses curves as &quot;not one connected chain&quot;, the refusal now carries <code>places</code> (<code>FeatureError</code>, the <code>[placed: …]</code> tail), so that hovering its message paints where it is about. Its messages are unchanged, in words, without ids or coordinates.</p>
+<ul>
+<li>Where the curves branch: the branch point.</li>
+<li>Ends held by an inactive Coincident, ends at one place (or within 0.01 mm) on points of their own, and a curve that does not join the others: the two ends the message is about (one place when they lie at exactly the same point).</li>
+<li>An editor without it (the sketch crate's own tests) takes the XY plane.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

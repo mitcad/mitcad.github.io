@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>edit_print_plate – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="edit_print_plate"><code>edit_print_plate</code></h1>
+<p>Renames a print plate and sets or takes away its own print process values.</p>
+<p>A command of <a href="../topics/print-plates.html">Print plates</a>. Run as <code>{&quot;cmd&quot;: &quot;edit_print_plate&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>plate</code></td><td>string</td><td></td><td></td><td>yes</td><td>A print plate by its id (plate2) or name</td></tr>
+<tr><td><code>name</code></td><td>string</td><td></td><td></td><td>no</td><td>Its new name</td></tr>
+<tr><td><code>values</code></td><td>object</td><td></td><td></td><td>no</td><td>Print Process values by their keys in the key map's JSON form (spiral_vase, layer_height, perimeter_generator; model_reference {&quot;query&quot;: &quot;print_keys&quot;}); a key's null takes its value away</td></tr>
+</tbody></table></div>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;edit_print_plate&quot;,
+  &quot;name&quot;: &quot;Vases&quot;,
+  &quot;plate&quot;: &quot;Vase&quot;,
+  &quot;values&quot;: {
+    &quot;layer_height&quot;: null,
+    &quot;spiral_vase&quot;: true
+  }
+}</code></pre>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li>A body or occurrence that is no plate's item refuses the whole call (also when it names items too), changing nothing and making no undo step, a line for each such target:</li>
+<li>Cura has one build plate: refused.</li></ul>
+<h2 id="in-the-reference">In the reference</h2>
+<p>: the design carries the plates it prints on, so that the 3MF goes to the slicer laid out and ready to print, with each plate's own settings.</p>
+<ul>
+<li><strong>A plate</strong> has an <code>id</code> (<code>plate1</code>, the first free number; never another plate's while the design has it), a <code>name</code> (<code>Plate 1</code>; unique ignoring case), its <code>items</code> and its own <code>values</code>. A design has at most 36 plates. The file keeps them as <code>print_plates</code> (<code>[{&quot;id&quot;, &quot;name&quot;, &quot;items&quot;: [{&quot;body&quot;: &quot;F1.b0&quot;, &quot;count&quot;: 4}, {&quot;occurrence&quot;: [&quot;O1&quot;, &quot;O4&quot;]}], &quot;values&quot;: {&quot;spiral_vase&quot;: true}}]</code>, a count of 1 left out); an item whose body or occurrence is gone stays on its plate.</li>
+<li><strong>What goes on a plate:</strong> a body (the body itself, printed <code>count</code> times, each copy a piece of its own at its first shown placement) or an occurrence by its path (its printed bodies as assembled, <code>count</code> copies, each a piece). An item is on one plate at most: putting it on another moves it. What no item names goes on the <strong>first</strong> plate: each shown placement of a printed body without a body item that no occurrence item takes, each a piece of its own (a body that no occurrence places when its light bulb and its component's Bodies folder show it). A body with no shown placement (hidden, or placed only in hidden occurrences) goes on <strong>no</strong> plate and is not exported: hiding a helper or reference body keeps it out of the plates' 3MF, as hiding does for the other exports. A body item keeps its rule (its first shown placement, else its first), so a hidden body put on a plate on purpose still prints; an occurrence item prints its shown placements, all of them when none is shown. The <code>print_plates</code> query, <code>plate_layout</code>, the export and Send to Slicer's plates follow.</li>
+<li><strong>Layout:</strong> automatic within each plate by the export's arranger (<a href="../topics/print-bed-faces.html">Print bed faces</a>): each piece on its print bed face, else the automatic orientation's, dropped onto the bed, the pieces side by side along X, the row centred on the plate. With <code>center: false</code> the pieces keep their places in X and Y, but the copies of an item with a count are still set apart: each further copy beside the one before it along X, from the first copy's place. Neighbours lie apart by <a href="../topics/spacing-beyond-the-brims.html">the spacing beyond their brims</a>, by the settings on their plate.</li>
+<li><strong>Plate settings:</strong> process values of the key map (the <code>Print Process</code> set, not the keys kept per slicer), in its JSON form, as a profile keeps them. The plate is a level of the settings order: profile &lt; plate &lt; component &lt; occurrence &lt; body. Its values come after the design's own (the root's values and its profiles) and before every component's, occurrence's and body's, so a body's own value still wins. A body prints on the plate of its own item, else of the outermost occurrence item of its placement, else the first plate (none without plates); <code>print_settings</code> gives a value from the plate as <code>{&quot;from&quot;: &quot;plate&quot;, &quot;plate&quot;: &quot;plate2&quot;, &quot;level&quot;: &quot;plate&quot;, &quot;owner_name&quot;: &quot;Vase&quot;}</code> and names the plate (<code>&quot;plate&quot;: {&quot;id&quot;, &quot;name&quot;}</code>, null without one).</li></ul>
+<p>Commands, each one undo step that recomputes nothing (a plate by its id or name):</p>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;add_print_plate&quot;, &quot;name&quot;: &quot;Vase&quot;}          → {&quot;id&quot;: &quot;plate2&quot;, &quot;name&quot;: &quot;Vase&quot;}   &quot;Add Vase&quot;
+{&quot;cmd&quot;: &quot;edit_print_plate&quot;, &quot;plate&quot;: &quot;Vase&quot;, &quot;name&quot;: &quot;Vases&quot;,
+ &quot;values&quot;: {&quot;spiral_vase&quot;: true, &quot;layer_height&quot;: null}}        &quot;Edit Vase&quot;
+{&quot;cmd&quot;: &quot;move_print_plate&quot;, &quot;plate&quot;: &quot;Vase&quot;, &quot;index&quot;: 0}       &quot;Move Vase&quot;
+{&quot;cmd&quot;: &quot;delete_print_plate&quot;, &quot;plate&quot;: &quot;Vase&quot;}                 &quot;Delete Vase&quot;
+{&quot;cmd&quot;: &quot;place_on_plate&quot;, &quot;plate&quot;: &quot;Vase&quot;,
+ &quot;items&quot;: [{&quot;body&quot;: &quot;Body1&quot;, &quot;count&quot;: 4}, {&quot;occurrence&quot;: &quot;Arm:1&quot;}]}   &quot;Put 2 items on Vase&quot;
+{&quot;cmd&quot;: &quot;remove_from_plates&quot;, &quot;items&quot;: [{&quot;occurrence&quot;: &quot;O1&quot;}]} &quot;Take Arm:1 off Vase&quot;</code></pre>
+<p><code>name</code> left out is <code>Plate &lt;n&gt;</code>. <code>edit_print_plate</code> renames (<code>Rename …</code>), sets values and takes them away (a key's <code>null</code>); one value alone is <code>Set Layer height of Vase</code> or <code>Clear Layer height of Vase</code>. A body is given by uid or name (a printed body at the marker: a solid or a mesh body), an occurrence by its path of uids or names; <code>count</code> is 1 to 999, left out the count the item has (here or on the plate it leaves), else 1. What is on a deleted plate goes on no plate (the first one's). Nothing changing is no undo step.</p>
+<p><code>remove_from_plates</code> takes items off: what it takes off goes back to the first plate in its shown placements. A body or occurrence that is no plate's item refuses the whole call (also when it names items too), changing nothing and making no undo step, a line for each such target:</p>
+<pre><code class="language-text">Body2 is not placed on a plate by itself: what no plate names prints on the first plate; hide it to leave it out.</code></pre>
+<p><strong>Moves.</strong> An item is on one plate at most, so <code>place_on_plate</code> takes an item that is on another plate off it. Its result lists each such item, in the order of <code>items</code>, with the plate it left and the count it had there, and says so in <code>warnings</code> (one line each):</p>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;place_on_plate&quot;, &quot;plate&quot;: &quot;two&quot;, &quot;items&quot;: [{&quot;body&quot;: &quot;Body1&quot;}]}
+→ {&quot;moved&quot;: [{&quot;body&quot;: &quot;F1.b0&quot;, &quot;name&quot;: &quot;Body1&quot;, &quot;count&quot;: 2,
+              &quot;from&quot;: {&quot;id&quot;: &quot;plate1&quot;, &quot;name&quot;: &quot;one&quot;, &quot;count&quot;: 2},
+              &quot;to&quot;: {&quot;id&quot;: &quot;plate2&quot;, &quot;name&quot;: &quot;two&quot;}}],
+   &quot;warnings&quot;: [&quot;Body1 moved from one to two (count 2)&quot;]}      &quot;Move Body1 from one to two&quot;</code></pre>
+<ul>
+<li>An item is <code>{&quot;body&quot;: uid}</code> or <code>{&quot;occurrence&quot;: &quot;O1/O4&quot;}</code> (its path of uids), with <code>name</code> (the body's, or the occurrence's path of names <code>Arm:1/Pin:2</code>) as <code>print_plates</code> lists items. <code>count</code> is its count on the plate now: the one given, else the one it had (<code>from.count</code>). A count given that replaces another says so: <code>Body1 moved from two to one (count 3, was 2)</code>.</li>
+<li>A first placement, a change on the plate the item is on and a call that changes nothing move nothing: <code>{&quot;moved&quot;: [], &quot;warnings&quot;: []}</code>. In a batch only the items that left another plate are listed, each with its own <code>from</code>.</li>
+<li>One moved item names the move in the undo text (<code>Move Body1 from one to two</code>, <code>Move 3 of Body1 from two to one</code> with a count above 1); several items keep <code>Put 2 items on two</code>. Undo puts the items back on the plates they left with their counts; redo moves them again.</li>
+<li>Through MCP, <code>model_command</code>'s <code>result</code> is this result (the last command's in an array). <code>mitcad-cli run</code> prints a line for each moved item before its report (to stderr with <code>--json</code>): <code>Plates: Body1 moved from one to two (count 2)</code>.</li></ul>
+<p>Queries:</p>
+<ul>
+<li><code>{&quot;query&quot;: &quot;print_plates&quot;}</code> → <code>{&quot;plates&quot;: [{&quot;id&quot;, &quot;name&quot;, &quot;index&quot;, &quot;items&quot;: [{&quot;body&quot; | &quot;occurrence&quot;, &quot;name&quot;, &quot;count&quot;, &quot;missing&quot;: true when gone}], &quot;values&quot;: [{&quot;key&quot;, &quot;name&quot;, &quot;value&quot;, &quot;text&quot;}], &quot;pieces&quot;, &quot;bodies&quot;: [{&quot;body&quot;, &quot;name&quot;, &quot;occurrence&quot;, &quot;occurrence_name&quot;}]}], &quot;unplaced&quot;: [{&quot;body&quot;, &quot;name&quot;, &quot;occurrence&quot;, &quot;occurrence_name&quot;}]}</code>: <code>pieces</code> the objects the plate prints (the first plate's with the placements on no plate), <code>bodies</code> each placement it prints once, as the export makes them (a body item's first shown placement, an occurrence item's bodies by their paths, <code>occurrence</code> empty for a body not placed; <code>print_settings</code> of each gives the settings the export gives it), <code>unplaced</code> the placements on no plate.</li>
+<li><code>{&quot;query&quot;: &quot;plate_layout&quot;, &quot;plate&quot;: &quot;Vase&quot;}</code> → <code>{&quot;plate&quot;, &quot;name&quot;, &quot;index&quot;, &quot;bed&quot;: [[x, y], …], &quot;shift&quot;: [x, y], &quot;pieces&quot;, &quot;bodies&quot;: [{&quot;body&quot;, &quot;name&quot;, &quot;transforms&quot;: [[[a, b, c, t] × 3], …]}], &quot;warnings&quot;}</code>: how the plate's pieces lie, drawn beside the design (the bed's left edge a fifth of its width right of the shown bodies, its middle level with theirs; without shown bodies centred on the origin): the bed's outline and each body's placements there from its component's coordinates, the plate's coordinates (the printer's <code>bed_shape</code>, else 256 × 256 mm) moved by <code>shift</code>. Meshed coarsely.</li>
+<li><code>print_settings</code> takes <code>&quot;plate&quot;</code> (id or name): the settings on that plate; left out, a body's or an occurrence's own plate.</li></ul>
+<p>Export (<code>export</code> of a 3MF; on the print bed, <code>on_bed</code> implied; no <code>bodies</code>, <code>occurrence</code>, <code>occurrences</code>, <code>whole</code> or <code>bed_face</code> with it):</p>
+<ul>
+<li><code>&quot;plates&quot;: &quot;one_file&quot;</code>: every plate in the one file, for the slicers that keep several plates. The Bambu family (and no <code>dialect</code>) lays plates out on a grid of <code>ceil(sqrt(n))</code> columns (one more when the square root rounds down), each a plate's width and depth plus a fifth apart, rows towards −Y; each plate is a <code>&lt;plate&gt;</code> block of <code>model_settings.config</code> with <code>plater_id</code> (from 1), <code>plater_name</code>, <code>locked</code>, a <code>model_instance</code> per object on it (<code>object_id</code>, <code>instance_id</code> 0, <code>identify_id</code>) and the plate settings the family keeps per plate when the project does not set them for every part (<code>spiral_mode</code> <code>true</code>/<code>false</code>, <code>print_sequence</code> by its name), never as an object's override. PrusaSlicer 2.9 and later reads its beds from where the objects lie: the beds on its grid growing in rings from the first ((0, 0), (1, 0), (0, 1), (1, 1), (2, 0), …), a bed's size plus a gap of 3/10 of its diagonal (at most 100 mm) apart; it keeps <code>spiral_vase</code> and <code>complete_objects</code> for the whole project, so a part's own value of one is left out with a warning. Cura has one build plate: refused.</li>
+<li><code>&quot;plates&quot;: &quot;file_per_plate&quot;</code>: a file per plate beside the path, <code>&lt;name&gt; - &lt;plate name&gt;.3mf</code> (characters a file name cannot have become <code>_</code>; a name that gives the file of a plate before it, compared ignoring case, takes <code> (2)</code>, <code> (3)</code>, …: <code>A/B</code> and <code>A:B</code> write <code>&lt;name&gt; - A_B.3mf</code> and <code>&lt;name&gt; - A_B (2).3mf</code>), each plate a project of its own; an empty plate writes no file. For Cura and PrusaSlicer before 2.9.</li>
+<li><code>&quot;plate&quot;: &quot;Vase&quot;</code>: that plate alone, in the path.</li></ul>
+<p>Through MCP, <code>model_export</code> with <code>&quot;format&quot;: &quot;3mf&quot;</code> takes these fields and the other 3MF and print bed fields of <code>export</code> (<code>dialect</code>, <code>on_bed</code>, <code>center</code>, <code>drop</code>, <code>auto_orient</code>, <code>bed_face</code>, <code>spacing</code>, <code>occurrence</code>, <code>occurrences</code>, <code>whole</code>) and answers with this result: <code>{&quot;name&quot;: &quot;model_export&quot;, &quot;arguments&quot;: {&quot;path&quot;: &quot;kit.3mf&quot;, &quot;format&quot;: &quot;3mf&quot;, &quot;plates&quot;: &quot;one_file&quot;, &quot;dialect&quot;: &quot;bambu_studio&quot;}}</code>. Each file of <code>file_per_plate</code> must be a new file in the folders the agent may write to, or an existing one there with <code>&quot;overwrite&quot;: true</code>, checked before any is written. The application's File › Export of a 3MF file sends the same fields (<code>plates</code> or <code>plate</code>, <code>dialect</code>, <code>on_bed</code>, <code>center</code>, <code>drop</code>; app/COMMANDS.md <em>Export and 3D Print</em>).</p>
+<p>The result adds <code>&quot;plates&quot;: [{&quot;id&quot;, &quot;name&quot;, &quot;path&quot; (null for an empty plate of a file per plate), &quot;bodies&quot;, &quot;pieces&quot;, &quot;origin&quot; (where its bed lies in a file of several plates), &quot;bed&quot; (as an export's </code>bed<code>), &quot;warnings&quot;}]</code> and <code>&quot;files&quot;</code> (the paths written, each once); every body on a plate takes that plate's settings. Items whose body or occurrence is gone are left out with a warning. Each placement prints on one plate, its body's: an occurrence item leaves out the bodies under it that have an item of their own, or lie under an outer occurrence item, on another plate, with a warning when that leaves it nothing; the <code>print_plates</code> query's <code>pieces</code> and <code>plate_layout</code> count alike.</p>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/slicer-keys-in-print-values.html">Slicer keys in print values</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

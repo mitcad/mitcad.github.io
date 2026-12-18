@@ -1,0 +1,9 @@
+# CAM: A lathe job without a model end to end
+
+- **Facing** cuts the top margin down to Z 0 (the part's face at the work zero), across the centre on a bar; on a tube (`lathe.stock_bore`) it stops inside the bore, the clearance short of it. The tube's part starts with its bore: its `inside` runs from the bore at the face to the bar's back, its `outside` from the bore outwards.
+- **Simulate** compares the turned section with the profile followed on each side (as before); a bore profile that ends before the part's back is continued there by the tube's own bore, so the bore behind it is not read as cut into. The 3D stock (`solid`) has no part mesh to compare with: its cubes are compared with that same section revolved about the axis. `solid.left` is the material more than half a cube outside it, `solid.gouge` the cubes cut away more than half a cube inside it (a cube on the surface, a shoulder or the face counts as neither). Setups with bodies compare with their mesh as before.
+- **Refusals** in `cam_setups`' `work.error` (and each operation's error at Generate) say what to change:
+  - no bar size (or only one of the two): "The setup has no bodies to turn: give the bar's diameter and length to turn points profiles without a model." (unchanged);
+  - a bar no longer than its top margin: "The bar must be longer than the stock in front of its face: make Bar Length longer than Top Margin.";
+  - the work zero at the part's back (`wcs.origin` `part_back`), which leaves no part: "With the work zero at the back of the part, a setup without bodies has no part to turn: put the work zero at the front of the part or of the stock.";
+  - a stock body that does not reach past the work zero: "The stock body does not reach from the work zero towards the chuck: put the work zero at the front of the stock or on the stock body."

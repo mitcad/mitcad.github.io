@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>split_for_bed – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="split_for_bed"><code>split_for_bed</code></h1>
+<p><code>split_for_bed</code> with <code>plane</code> (a plane reference) cuts the body once at that plane, also when it fits the bed, and puts a connector of <code>connector</code> at each of <code>points</code> (point references, projected onto…</p>
+<p>A feature definition of type <code>split_for_bed</code> is the <code>def</code> of <a href="../commands/add_feature.html">add_feature</a> and <a href="../commands/edit_feature.html">edit_feature</a>, and what the <code>feature</code> query gives; its section: <a href="../topics/split-for-the-print-bed-at-a-plane.html">Split for the print bed at a plane</a>.</p>
+<h2 id="fields">Fields</h2>
+<p>The section below describes its fields.</p>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;add_feature&quot;,
+  &quot;def&quot;: {
+    &quot;body&quot;: &quot;F2.b0&quot;,
+    &quot;connector&quot;: &quot;pins&quot;,
+    &quot;plane&quot;: &quot;F4&quot;,
+    &quot;points&quot;: [
+      {
+        &quot;point&quot;: &quot;p1&quot;,
+        &quot;sketch&quot;: &quot;F5&quot;
+      }
+    ],
+    &quot;type&quot;: &quot;split_for_bed&quot;
+  }
+}</code></pre>
+<h2 id="in-the-reference">In the reference</h2>
+<p><code>split_for_bed</code> with <code>plane</code> (a plane reference) cuts the body once at that plane, also when it fits the bed, and puts a connector of <code>connector</code> at each of <code>points</code> (point references, projected onto the plane); <code>flip</code> turns the connectors' direction, the plane's normal, round. A point without material around its connector is left out with a warning that marks it (a <code>point</code> place), never moved. Fields, defaults and messages: split-for-bed.md, By Plane.</p>
+<pre><code class="language-json">{&quot;type&quot;: &quot;split_for_bed&quot;, &quot;body&quot;: &quot;F2.b0&quot;, &quot;plane&quot;: &quot;F4&quot;, &quot;points&quot;: [{&quot;sketch&quot;: &quot;F5&quot;, &quot;point&quot;: &quot;p1&quot;}], &quot;connector&quot;: &quot;pins&quot;}</code></pre>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>parts_list – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="parts_list"><code>parts_list</code></h1>
+<p>Lists the components with their designations, quantities and library details: the rows of the Parts List.</p>
+<p>A query of <a href="../topics/component-libraries.html#library-parts">Component libraries › Library parts</a>. Asked as <code>{&quot;query&quot;: &quot;parts_list&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<p>No fields.</p>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;group_identical&quot;: true,
+  &quot;query&quot;: &quot;parts_list&quot;
+}</code></pre>
+<pre><code class="language-json">{
+  &quot;group_identical&quot;: true,
+  &quot;query&quot;: &quot;parts_list&quot;,
+  &quot;view&quot;: &quot;parts&quot;
+}</code></pre>
+<pre><code class="language-json">[
+  {
+    &quot;kind&quot;: [
+      &quot;Sheet part&quot;
+    ],
+    &quot;properties&quot;: [
+      &quot;Kind&quot;
+    ],
+    &quot;query&quot;: &quot;parts_list&quot;
+  },
+  {
+    &quot;query&quot;: &quot;sheet_metal_list&quot;
+  },
+  {
+    &quot;bodies&quot;: [
+      {
+        &quot;body&quot;: &quot;F3.b0&quot;,
+        &quot;count&quot;: 1
+      },
+      {
+        &quot;body&quot;: &quot;F6.b0&quot;,
+        &quot;count&quot;: 2
+      }
+    ],
+    &quot;cmd&quot;: &quot;add_cut_sheet&quot;,
+    &quot;flat&quot;: true
+  }
+]</code></pre>
+<h2 id="result">Result</h2>
+<p><code>rows</code>, one per component other than the root in the order they were made: <code>component</code>, <code>name</code>, <code>designation</code> (a library part's, else the name), <code>quantity</code> (how many times the design places it, through every occurrence of the components it is in), <code>linked</code>, <code>library</code>, <code>version</code>, <code>config</code>, <code>license</code>, <code>authors</code>, <code>url</code> (with <code>properties</code>, a list of keys <code>Key</code> or <code>Set/Key</code>: each row's <code>properties</code>, the text of each key's value or null; <a href="../topics/properties.html">Properties</a>)</p>
+<p>components with options count in one row by source, values (per-occurrence ones left out) and designation</p>
+<p>a component with options has <code>options</code>: <code>part</code>, <code>source</code>, <code>config</code>, <code>parameters</code> (its values as written: the part's own expression, or the name of the design's parameter), <code>row</code>, <code>designation</code>, <code>error</code> (the rule a bound value breaks, or why the source cannot be made; null) and <code>options</code> (as the <code>configure</code> query's)</p>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/property-value-formats.html">Property value formats</a></li>
+<li><a href="../topics/an-assemblys-volume-area-and-mass-as-totals-of-its-components.html">An assembly's Volume, Area and Mass as totals of its components</a></li>
+<li><a href="../topics/decimals-of-physical-properties.html">Decimals of physical properties</a></li>
+<li><a href="../topics/bill-of-materials-editing.html">Bill of Materials editing</a></li>
+<li><a href="../topics/snap-to-grid-on-a-drawings-sheets.html">Snap to Grid on a drawing's sheets</a></li>
+<li><a href="../topics/property-values-that-refer-to-other-values-and-linked-designs-properties.html">Property values that refer to other values, and linked designs' properties</a></li>
+<li><a href="../topics/component-libraries.html#standards-and-suppliers-of-library-rows">Component libraries › Standards and suppliers of library rows</a></li>
+<li><a href="../topics/build-profile-assemblies.html#sources">BUILD: profile assemblies › Sources</a></li>
+<li><a href="../topics/build-profile-assemblies.html#end-caps">BUILD: profile assemblies › End caps</a></li>
+<li><a href="../topics/printable-bearings.html">Printable bearings</a></li>
+<li><a href="../topics/tables-on-drawing-views.html">Tables on drawing views</a></li>
+<li><a href="../topics/flex.html#queries">Flex › Queries</a></li>
+<li><a href="../topics/bill-of-materials-kinds-and-the-sheet-metal-list.html">Bill of Materials kinds and the Sheet Metal list</a></li>
+<li><a href="../topics/bom-structure-and-the-bill-of-materials-views.html">BOM Structure and the Bill of Materials' views</a></li>
+<li><a href="../topics/a-whole-design-linked-with-its-components.html">A whole design linked with its components</a></li>
+<li><a href="../topics/weld.html#the-welds-query">Weld › The <code>welds</code> query</a></li>
+<li><a href="../topics/gear-drive-housing-lists-edit-in-place-and-the-worm-drive.html">Gear Drive: housing, lists, edit in place and the worm drive</a></li>
+<li><a href="../topics/purchased-items-of-a-design.html">Purchased items of a design</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

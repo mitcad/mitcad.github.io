@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>edit_analysis – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="edit_analysis"><code>edit_analysis</code></h1>
+<p>Replaces an analysis' definition (any type add_analysis takes).</p>
+<p>A command of <a href="../topics/commands.html#analyses">Commands › Analyses</a>. Run as <code>{&quot;cmd&quot;: &quot;edit_analysis&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>def</code></td><td>object</td><td></td><td></td><td>yes</td><td>What the analysis is, by its type: section, print, draft, point_cloud_deviation, min_radius, minimum_distance, zebra, curvature, isocurve, environment, accessibility, interference, thickness, curvature_comb or symmetry</td></tr>
+<tr><td><code>name</code></td><td>string</td><td></td><td></td><td>yes</td><td>The analysis by its name</td></tr>
+<tr><td><code>visible</code></td><td>boolean</td><td></td><td></td><td>no</td><td>Shows it (hiding the others) or hides it; as it was when left out; an interference check cannot be shown</td></tr>
+</tbody></table></div>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;edit_analysis&quot;,
+  &quot;def&quot;: {
+    &quot;flip&quot;: true,
+    &quot;offset&quot;: 20,
+    &quot;plane&quot;: &quot;xz&quot;,
+    &quot;type&quot;: &quot;section&quot;
+  },
+  &quot;name&quot;: &quot;Section1&quot;
+}</code></pre>
+<h2 id="result">Result</h2>
+<p>undo step <code>Edit Section1</code> unless nothing changes</p>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li>The plane is a <a href="../topics/references-to-geometry.html">plane reference</a> (origin plane, construction plane, planar face, fixed plane); <code>add_analysis</code> and <code>edit_analysis</code> refuse one that is no plane at the marker, and other fields than these.</li>
+<li><code>add_analysis</code> and <code>edit_analysis</code> refuse a non-zero <code>angle</code> without an <code>axis</code>, and an axis along the plane's normal; an analysis whose axis cannot be found at the marker gets the <code>analyses</code> query's <code>error</code> and cuts nothing, as a plane that cannot be found.</li>
+<li><code>name</code>, <code>def</code>, <code>visible</code> (optional: true shows it and hides the others, false hides it; as it was when left out; true is refused for an interference check)</li></ul>
+<h2 id="in-the-reference">In the reference</h2>
+<p>A <code>def</code> is <code>{&quot;type&quot;: &quot;section&quot;, &quot;plane&quot;: &lt;plane reference&gt;, &quot;offset&quot;: mm, &quot;flip&quot;: bool}</code> (<code>offset</code> default 0, <code>flip</code> default false): the bodies cut at <code>plane</code> moved by <code>offset</code> along its normal, the side the normal points to cut away; <code>flip</code> reverses the normal. The plane is a <a href="../topics/references-to-geometry.html">plane reference</a> (origin plane, construction plane, planar face, fixed plane); <code>add_analysis</code> and <code>edit_analysis</code> refuse one that is no plane at the marker, and other fields than these.</p>
+<p>A section can be turned by an angle about an axis: <code>angle</code> (radians, default 0, not written when 0), <code>axis</code> (a line reference: a straight edge, a sketch line, a construction axis or an origin axis) and <code>axis_occurrence</code> (the axis' UID path from the design root, as <code>occurrence</code> is the plane's; inferred and checked the same way). The picked plane is first turned rigidly by <code>angle</code> about the axis, right-handed about the axis' direction, in design coordinates after both occurrence paths; then it is moved by <code>offset</code> along the turned normal; <code>flip</code> then reverses only the normal. An axis with angle 0 leaves the plane as it is. <code>add_analysis</code> and <code>edit_analysis</code> refuse a non-zero <code>angle</code> without an <code>axis</code>, and an axis along the plane's normal; an analysis whose axis cannot be found at the marker gets the <code>analyses</code> query's <code>error</code> and cuts nothing, as a plane that cannot be found. The <code>section_plane</code> query takes the same three fields and then also returns <code>axis</code> (<code>{&quot;origin&quot;, &quot;direction&quot;}</code> in design coordinates) and the resolved <code>axis_occurrence</code>. Drawing section views cut by a Section Analysis follow its angle.</p>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/commands.html#analyses">Commands › Analyses</a></li>
+<li><a href="../topics/curvature-comb-3d-sketch-curves-tightest-bends-a-radius-limit-and-a-reading.html">Curvature comb: 3D sketch curves, tightest bends, a radius limit and a reading</a></li>
+<li><a href="../topics/symmetry-check.html">Symmetry Check</a></li>
+<li><a href="../topics/print-analysis.html">Print analysis</a></li>
+<li><a href="../topics/draft-analysis.html">Draft analysis</a></li>
+<li><a href="../topics/minimum-radius-analysis.html">Minimum radius analysis</a></li>
+<li><a href="../topics/minimum-distance.html">Minimum distance</a></li>
+<li><a href="../topics/surface-quality-analyses.html">Surface quality analyses</a></li>
+<li><a href="../topics/interference-checks-kept-in-the-document.html">Interference checks kept in the document</a></li>
+<li><a href="../topics/thickness-analysis.html">Thickness analysis</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

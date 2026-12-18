@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Split Body's pieces by the sides of its plane – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="split-bodys-pieces-by-the-sides-of-its-plane">Split Body's pieces by the sides of its plane</h1>
+<p>A <code>split_body</code> whose tool is a single plane (no <code>more_tools</code>) gives its pieces their ids as Body ids of a split's pieces says, and also by the side of the plane each piece lies on (front along the plane's normal, judged by the piece's centre of mass), so that a piece keeps its id however much its size changes: a 40 x 50 x 30 mm box split by the xy plane keeps its lower piece as the box's body and its upper piece as <code>F3.b0</code> when its length becomes 20 mm (each piece 2.5 times smaller, beyond the factor of two of the matching by measures) and 50 mm again, and a <code>shell</code> of the upper piece at the cut face (<code>F3:split</code>) keeps building.</p>
+<ul>
+<li>The sides count when there is at most one piece on each side and the pieces the last evaluation made (the remembered pieces not <code>gone</code>) are one on each of the same sides, their remembered centres judged against the plane as it is now. Each piece then takes the id of the remembered piece made on its side, also when its volume and centre would match nothing or another remembered piece.</li>
+<li>One exception: a piece that matches by measures a remembered piece <code>gone</code> on its side whose id is older than that of the piece made there (the body split, then the split's own ids by number) takes that older id back, and the newer id is gone. This repairs a design saved after an earlier version gave the piece a new id: a parameter set back near the value at which the piece last had its first id gives it that id again, and the sides keep it from then on. Opening such a design changes nothing (the piece matches its newer id exactly).</li>
+<li>Otherwise the matching by measures alone holds as before: more pieces on one side, a side without a remembered piece or a remembered piece without a piece (a piece truly removed, for example a <code>keep</code> side changed: its id is gone and a feature that names it fails, <code>body F3.b0 is a piece SplitBody1 no longer makes (its pieces changed)</code>), two remembered centres on one side (the plane moved past one of them) or a remembered centre on the plane. Splits by a face, a body, sketch curves or several tools, and the pieces of cuts, intersections, combines, patterns, mirrors and assembly cuts, keep that matching too.</li>
+<li>Nothing new is saved: <code>split_pieces</code> is as before, and the sides come from the remembered centres each time.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

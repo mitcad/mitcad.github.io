@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cam_post_record – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="cam_post_record"><code>cam_post_record</code></h1>
+<p>Records the program a setup was posted to a file as: the next cam_post compares with it before writing (model_reference {&quot;section&quot;: &quot;CAM: posts of your own and the changed lines of a repeat post&quot;}).</p>
+<p>A command of <a href="../topics/cam-posts-of-your-own-and-the-changed-lines-of-a-repeat-post.html">CAM: posts of your own and the changed lines of a repeat post</a>. Run as <code>{&quot;cmd&quot;: &quot;cam_post_record&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>record</code></td><td>object</td><td></td><td></td><td>yes</td><td>cam_post's record (dialect, units, program, choices, mitcad) with the text written and the date (2026-12-01)</td></tr>
+<tr><td><code>setup</code></td><td>integer or string</td><td></td><td></td><td>yes</td><td>The setup: its id (a number) or its name</td></tr>
+</tbody></table></div>
+<ul>
+<li>It replaces the setup's earlier record; it does not write the file.</li></ul>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;cam_post_record&quot;,
+  &quot;record&quot;: {
+    &quot;choices&quot;: &quot;77a0&quot;,
+    &quot;date&quot;: &quot;2026-12-01&quot;,
+    &quot;dialect&quot;: &quot;grbl&quot;,
+    &quot;program&quot;: &quot;5d1c&quot;,
+    &quot;text&quot;: &quot;G21\nM30\n&quot;,
+    &quot;units&quot;: &quot;millimetres&quot;
+  },
+  &quot;setup&quot;: 1
+}</code></pre>
+<h2 id="result">Result</h2>
+<p><code>{}</code>: the program the setup's next <code>cam_post</code> compares with, replacing the earlier one (a text over 2 MB is kept by its fingerprint only); undo <code>Record Posted Program</code>. No input of the toolpaths: they stay up to date</p>
+<h2 id="in-the-reference">In the reference</h2>
+<ul>
+<li><strong><code>cam_post</code></strong>'s <code>compare</code>, against the program last recorded for the setup: <code>{&quot;state&quot;: &quot;first&quot;}</code> without one; else <code>state</code> (<code>same</code>: the same text; <code>post_changed</code>: the same program and choices, another text; <code>toolpaths_changed</code>; <code>choices_changed</code>), <code>posted</code> (its date), <code>mitcad</code>, <code>dialect</code>, <code>units</code>, <code>lines</code>, <code>toolpaths_changed</code>, <code>choices_changed</code>, and with <code>post_changed</code> the changed lines: <code>changed</code> (per run the longer side), <code>removed</code>, <code>added</code>, <code>changes: [{old_line, new_line, old, new}]</code> (lines 1-based; at most 2000 lines carried) and <code>complete</code>. <code>record</code> is what <code>cam_post_record</code> keeps once the text is written.</li></ul>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/cam-posts-of-your-own-and-the-changed-lines-of-a-repeat-post.html">CAM: posts of your own and the changed lines of a repeat post</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

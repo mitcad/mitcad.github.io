@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>add_render_shot – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="add_render_shot"><code>add_render_shot</code></h1>
+<p>Adds a shot of the Render workspace: a named camera an image is rendered through.</p>
+<p>A command of <a href="../topics/commands.html#render-shots">Commands › Render shots</a>. Run as <code>{&quot;cmd&quot;: &quot;add_render_shot&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>eye</code></td><td>array of number</td><td>mm</td><td></td><td>no</td><td>Where the camera is, mm</td></tr>
+<tr><td><code>height</code></td><td>number</td><td>mm</td><td></td><td>no</td><td>How much of the design the image shows: its height at the target, mm</td></tr>
+<tr><td><code>id</code></td><td>string</td><td></td><td></td><td>no</td><td>Its id (the next free shot&lt;n&gt; when left out)</td></tr>
+<tr><td><code>name</code></td><td>string</td><td></td><td></td><td>no</td><td>Its name, unique among the shots (Shot&lt;n&gt; when left out)</td></tr>
+<tr><td><code>perspective</code></td><td>boolean</td><td></td><td><code>true</code></td><td>no</td><td>A perspective projection; orthographic when false</td></tr>
+<tr><td><code>target</code></td><td>array of number</td><td>mm</td><td></td><td>no</td><td>The point it looks at, mm</td></tr>
+<tr><td><code>up</code></td><td>array of number</td><td></td><td></td><td>no</td><td>Upwards in the image, a vector not along the line of sight</td></tr>
+</tbody></table></div>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;add_render_shot&quot;,
+  &quot;eye&quot;: [
+    300,
+    -300,
+    200
+  ],
+  &quot;height&quot;: 120,
+  &quot;name&quot;: &quot;Hero&quot;,
+  &quot;perspective&quot;: true,
+  &quot;target&quot;: [
+    0,
+    0,
+    0
+  ],
+  &quot;up&quot;: [
+    0,
+    0,
+    1
+  ]
+}</code></pre>
+<h2 id="result">Result</h2>
+<p>id.</p>
+<p><code>id</code>; undo step <code>Add Shot &lt;name&gt;</code></p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

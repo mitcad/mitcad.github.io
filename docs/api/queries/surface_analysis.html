@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>surface_analysis – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="surface_analysis"><code>surface_analysis</code></h1>
+<p>Gives a surface quality analysis of the faces of bodies, such as zebra stripes or curvature, as colored meshes for the view and its numbers.</p>
+<p>A query of <a href="../topics/surface-quality-analyses.html">Surface quality analyses</a>. Asked as <code>{&quot;query&quot;: &quot;surface_analysis&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>analysis</code></td><td></td><td></td><td></td><td></td><td>(a definition as above with its <code>type</code>; a kept one as the <code>analyses</code> query lists it, its <code>name</code>, <code>visible</code>, <code>error</code> and <code>stripe_direction</code> left)</td></tr>
+<tr><td><code>deviation</code></td><td>value</td><td>mm</td><td></td><td></td><td>(mm; the 3MF export's 0.03 when left out)</td></tr>
+<tr><td><code>geometry</code></td><td></td><td></td><td></td><td></td><td>(true; false: the numbers only)</td></tr>
+</tbody></table></div>
+<p>The fields as the reference lists them; a blank Required means it does not say.</p>
+<h2 id="example">Example</h2>
+<p>The reference has no example of it.</p>
+<h2 id="result">Result</h2>
+<p><code>type</code>, and per type: <strong>zebra</strong> <code>direction</code> (unit), <code>stripes</code>, <code>width</code>, <code>bodies</code>: [{<code>body</code>, <code>name</code>, <code>faces</code> (count), <code>triangles</code>: {<code>dark</code>, <code>light</code>: [[x, y, z × 3], …]}, <code>dark_area</code>, <code>light_area</code> (mm²), <code>dark_triangles</code>, <code>light_triangles</code>}], and the four totals; <strong>curvature</strong> <code>kind</code>, <code>unit</code> (<code>1/mm^2</code> or <code>1/mm</code>), <code>limit</code> (given, else the largest magnitude), <code>automatic</code>, <code>bodies</code>: [{<code>body</code>, <code>name</code>, <code>faces</code>, <code>triangles</code>, <code>mesh</code>: {<code>positions</code> (x, y, z after each other), <code>indices</code> (three per triangle), <code>values</code> (per vertex, null for none)}, <code>min</code>, <code>min_at</code>, <code>max</code>, <code>max_at</code>}], <code>triangles</code>, <code>min</code>, <code>min_at</code>, <code>max</code>, <code>max_at</code>; <strong>isocurve</strong> <code>count</code>, <code>curvature</code>, <code>bodies</code>: [{<code>body</code>, <code>name</code>, <code>count</code> (curves), <code>points</code>, <code>curves</code>: [{<code>face</code> (its index among those analysed), <code>along</code> (<code>u</code> or <code>v</code>), <code>at</code> (0 to 1), <code>points</code>, <code>normals</code> (flat), <code>curvatures</code> (1/mm, null for none)}], <code>min</code>, <code>min_at</code>, <code>max</code>, <code>max_at</code>}], <code>curves</code>, <code>points</code>, the extremes, and with <code>curvature</code> <code>limit</code> and <code>automatic</code>; <strong>environment</strong> <code>image</code>, <code>bodies</code>: [{<code>body</code>, <code>name</code>, <code>faces</code>, <code>triangles</code>, <code>mesh</code>: {<code>positions</code>, <code>normals</code>, <code>indices</code>}}], <code>triangles</code></p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

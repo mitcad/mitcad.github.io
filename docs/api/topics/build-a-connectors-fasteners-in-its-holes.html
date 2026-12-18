@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BUILD: a connector's fasteners in its holes – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="build-a-connectors-fasteners-in-its-holes">BUILD: a connector's fasteners in its holes</h1>
+<p>A slot connector's face frames (<code>mount_a</code>, <code>mount_b</code>, a plate's <code>mount</code>) say where it seats; its fasteners go into its holes. Each <code>connector.fasteners[]</code> entry names its face (<code>frame</code>) and lists that face's <strong>hole frames</strong> in <code>frames</code>: frames of kind <code>hole</code> at each through hole's centre on the face, z as the face frame's (into the profile), x along an elongated hole, with the hole's <code>diameter</code> and an elongated hole's <code>length</code> (docs/libraries.md, &quot;Connectors&quot;).</p>
+<ul>
+<li><code>build_connect</code> (and <code>build_preview</code>, whose <code>fasteners</code> list <code>{frame, at}</code> per hole) puts the entry's nut, screw and washer in each of its hole frames that lies <strong>over a slot</strong>: on the face of a slot frame of any profile in the BUILD host (within 0.5 mm), facing it, within half the slot's opening (<code>build.slot.opening</code>, else the system's slot width) of its centre line and along the profile's body. Every slot of the side counts, not only the one the connector mates with, so holes across a 40 or 80 mm side and a plate's hole over the other profile get theirs. The nut is turned a quarter about the hole's z when the hole's x runs across that slot. A hole over no slot (over an end, a closed side, a mounting plate's holes for a device) stays empty, without a warning. An entry without hole frames, or whose design has none of them (a design made before the library listed them, with a warning), puts its hardware on the face frame as before.</li>
+<li><strong>Centred on a side.</strong> On a side with two or more slots a connector whose hole frames lie over more slots when it stands on the side's middle (<code>side_x+</code>) than on the slot it was planned on stands on the middle (its joint's frame), moved across by as much: a bracket as wide as a 60 mm side, its holes over both slots.</li>
+<li><code>build_upgrade</code>'s last step: a connector of the current rule whose fasteners sit on a face frame that its source now lists hole frames for (placed before the library listed them, one in the middle of the face) gets them in the holes as <code>build_connect</code> puts them now; the old ones are removed, the connector stays where it is and its record's <code>adds</code> lists the new ones. Undo step <code>Put connectors' fasteners in their holes</code>; <code>upgraded</code> lists the connectors and their new fasteners. A design saved after it keeps its fasteners; a second upgrade changes nothing.</li>
+<li><code>library check</code>: a slot connector's <code>frames</code> name frames of kind <code>hole</code> the part lists (without a timber fastener's <code>count</code> and <code>on</code>); a fastener entry of a face on a slot without hole frames is a warning. With the geometry kernel (the application's and <code>mitcad-cli</code>'s <code>library_check</code>) each hole frame must lie on a hole of the design, within 0.5 mm of its centre: from points on the frame's axis behind its face, rays along its x and y meet the hole's walls; where the hole is narrowest (the bore, not a recess around it) the middle between them is the centre.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

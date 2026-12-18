@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cam_tool_shape – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="cam_tool_shape"><code>cam_tool_shape</code></h1>
+<p>Gives a CAM tool as it would be kept, with the outlines of a turning tool's insert and holder, or a milling tool's outline and its holder of the holder library.</p>
+<p>A query of <a href="../topics/cam-a-turning-tools-insert-and-holder.html">CAM: a turning tool's insert and holder</a>. Asked as <code>{&quot;query&quot;: &quot;cam_tool_shape&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>tool</code></td><td></td><td></td><td></td><td></td><td>(as <code>cam_tool_put</code>'s)</td></tr>
+</tbody></table></div>
+<p>The fields as the reference lists them; a blank Required means it does not say.</p>
+<h2 id="example">Example</h2>
+<p>The reference has no example of it.</p>
+<h2 id="result">Result</h2>
+<p><code>{tool, back_angle, insert, holder, nose_radius_from_code, outline: {insert, holder}}</code>: the tool as <code>cam_tool_put</code> would keep it, resolved by the same rules; for a turning tool or boring bar with an insert, its back angle (180 − approach − tip, degrees: the steepest wall falling towards the chuck it can follow down without its trailing edge cutting the wall behind it), the codes as read (<code>insert</code>: <code>{text, shape, shape_name, tip_angle, clearance, edge_length, inscribed_circle, thickness, nose_radius}</code>, <code>holder</code>: <code>{text, bar, clamping, shape, style, approach_angle, hand, size}</code>, null without a code), whether the nose radius is the insert code's, and the outline of the insert and of its holder as <code>[x, z]</code> polygons from the controlled point: a boring bar below the axis (the bore's side), a left-hand tool towards −Z. For other tools only <code>tool</code>, and for a milling tool <code>profile</code>: its revolved outline as <code>[r, h]</code> points in millimetres from the tip up (tip, neck, shank; null for a router bit), <code>tool_holder</code>: its holder of the holder library as <code>cam_holders</code> gives it (null without one) and <code>holder_note</code>: a shank outside what the holder grips (&quot;BT40-ER16-70 grips shanks of 1 to 10 mm, not 12 mm.&quot;) or a holder named in words (&quot;Shrink fit is not in the holder library: the simulation draws the machine's spindle nose above the tool.&quot;), null otherwise. Nothing is kept, and the design is unchanged</p>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li>Refused, by <code>cam_tool_put</code> and <code>cam_tool_shape</code> alike: a holder that takes another insert shape (&quot;The holder PCLNR takes C inserts (rhombic 80), not D (rhombic 55).&quot;), a hand that is not the holder code's (&quot;The holder PCLNR 2525 M12 is right hand, not left hand.&quot;), a boring bar's code on a turning tool (&quot;S25S-PCLNR 12 is a boring bar's code: a turning tool needs a holder's code, like PCLNR 2525 M12.&quot;), a code that cannot be read (its part named: &quot;99 is not a corner radius code (00, 02, 04, 08, 12 and so on).&quot;), angles whose trailing edge turns into the work (&quot;An insert of 80 degrees does not fit a holder of 107.5 degrees: …&quot;), and an insert on another kind of tool (&quot;Only turning tools and boring bars take an insert and a holder.&quot;).</li></ul>
+<h2 id="in-the-reference">In the reference</h2>
+<p>Refused, by <code>cam_tool_put</code> and <code>cam_tool_shape</code> alike: a holder that takes another insert shape (&quot;The holder PCLNR takes C inserts (rhombic 80), not D (rhombic 55).&quot;), a hand that is not the holder code's (&quot;The holder PCLNR 2525 M12 is right hand, not left hand.&quot;), a boring bar's code on a turning tool (&quot;S25S-PCLNR 12 is a boring bar's code: a turning tool needs a holder's code, like PCLNR 2525 M12.&quot;), a code that cannot be read (its part named: &quot;99 is not a corner radius code (00, 02, 04, 08, 12 and so on).&quot;), angles whose trailing edge turns into the work (&quot;An insert of 80 degrees does not fit a holder of 107.5 degrees: …&quot;), and an insert on another kind of tool (&quot;Only turning tools and boring bars take an insert and a holder.&quot;).</p>
+<p>CNMG 120408 in a PCLNR 2525 M12 has a back angle of 5° and a nose radius of 0.8 mm; a VBMT 160404 in an SVJBR 52°. The Machines and Tools window's Add Tool… and Edit Tool… show the codes, the typed angles and hand, the back angle and the picture for these two kinds, asking <code>cam_tool_shape</code> as the fields change (<code>askTool</code>). Undercut toolpaths and checking the holder for collisions are later work.</p>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/cam-a-turning-tools-insert-and-holder.html">CAM: a turning tool's insert and holder</a></li>
+<li><a href="../topics/cam-a-lathe-tools-own-offset-number.html">CAM: a lathe tool's own offset number</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Move Face on the reported designs – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="move-face-on-the-reported-designs">Move Face on the reported designs</h1>
+<p>Every script runs and the failures are listed together; a design that is not there is skipped, and the test is skipped without any of them. Each case is previewed (<code>{&quot;preview&quot;: …}</code>) and committed, and must give one body with the expected volume, the moved faces in their places and by their names:</p>
+<ul>
+<li>On the eight-arc boss (sharp rim), the eight sides and the cap by (0, 8, 0) mm: the design's own volume (<code>keep</code> / <code>volume_kept</code>), the foot arcs about their moved centres.</li>
+<li>: MoveFace1, the 17 faces of the eight-arc boss with its rounded rim, edited from its pre-move state (the volume kept with the marker before it): y +2.875 and +3 mm, the Z angle 31.5 and 32 degrees (the volume as before, the foot arcs about their turned centres), the X angle -35 and 32 degrees and the Y angle -32 and 33 degrees (a few degrees past the reporter's limits; 23 faces, the cap on its turned plane: its normal and the plane's point nearest the origin). The angles turn about the pivot the application gives a free move of these faces, the middle of their bounding box (<code>centerOf</code>), with <code>R = Rz Ry Rx</code> and <code>p -&gt; R (p - c) + c</code> (<code>freeMatrixOf</code>).</li>
+<li>: the raised block's end 8.675684 mm from the plate's side moved -8.675 mm (0.684 micrometres short), -8.675684 mm (flush, onto the side's level), -8.676 mm (0.316 micrometres past) and -12 mm (an overhang) by Move Face, Offset Face and Press Pull Straight and Along the walls (no taper): the volume the plate's and the block's section times its new length, which tells the four apart, and the box; Move Face's step face past the side, both names on the flush face. Move Face To Object up to the plate's side as a face and up to the plate's body: flush.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

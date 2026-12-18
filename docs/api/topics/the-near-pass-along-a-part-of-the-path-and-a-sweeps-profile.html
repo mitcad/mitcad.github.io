@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The near pass along a part of the path, and a Sweep's profile – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="the-near-pass-along-a-part-of-the-path-and-a-sweeps-profile">The near pass along a part of the path, and a Sweep's profile</h1>
+<p>Follows the Pipe's near pass of a 3D Equation Curve (<a href="../topics/a-3d-equation-curve-through-a-move-or-a-projection-and-a-pipe-wider-than-its-near-pass.html">above</a>): a path that comes closer to itself than the solid around it is wide, refused in words before the geometry kernel is asked.</p>
+<ul>
+<li><strong>A part of a Pipe's path.</strong> With a <code>partial</code> extent only the part the pipe covers counts: from the section at the path's start <code>fraction</code> of the length on and, on a closed path, <code>fraction2</code> back across the start, as the geometry kernel cuts it (the kernel's <code>swept_range</code>). A pass that lies beyond the part, or that has one side beyond it, is no pipe's and does not refuse it. Within the part the check is the whole path's (the curve between the two sides is the part's own: the part is open unless it runs once round a closed path), only certain passes counting: the part is shortened by the curve's tolerance at each end, as its ends are measured along the spline's polyline. The words are the same.</li>
+<li><strong>Sweep.</strong> A solid Sweep of sketch regions with the <code>perpendicular</code> orientation is refused the same way when every copy of its profile holds a circle about the path, square to it: the profile's width around the path is the diameter of the largest circle about the point where the path crosses the profile's plane (the crossing the geometry kernel starts at: nearest to the profiles, the first of crossings within a micrometre alike) inside the region it lies in (its lines, circles and arcs exactly, ellipses in short chords), times the cosine of the angle between the path and the plane's normal there (the section square to the path is that much narrower). Twist, guide surfaces, a frame or a fixed binormal only turn the profile about the path and keep the circle; a widening taper or an end scale of 1 or more only widen it. Words: <code>the path comes within 1 mm of itself, closer than the profile's 1.999 mm width around the path, so the sweep would pass through itself there; keep the parts of the curve further apart or make the profile narrower around the path</code>; the places are the two nearest points, the agents' detail names the curve and the points. A <code>partial</code> extent counts only the swept part, from the crossing <code>fraction</code> of the rest of the path on and <code>fraction2</code> back (on a closed path of the whole length), with <code>flip</code> the path run the other way.</li>
+<li><strong>Not checked.</strong> A Sweep whose path does not cross the profile's plane inside a profile (the solid is not around the path), a profile with a spline edge (its width is not measured), the <code>parallel</code> orientation (the profile keeps its direction, not a circle square to the path), a guide rail (it sizes the profile), a narrowing taper or an end scale below 1, a body face as the profile, a surface sweep. A Loft is not checked: a rail lies on the loft's outside, not inside it, and between the sections along a center line the loft's own sections are blends whose width about the line is not known before the geometry kernel builds them; its self-crossing rail or center line stays refused.</li></ul>
+<p>The panels: app/COMMANDS.md.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

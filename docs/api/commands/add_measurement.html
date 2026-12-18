@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>add_measurement – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="add_measurement"><code>add_measurement</code></h1>
+<p>Keeps a measurement (a dimension annotation) of one or two picks, measured at the timeline marker whenever asked.</p>
+<p>A command of <a href="../topics/measurement-objects.html">Measurement objects</a>. Run as <code>{&quot;cmd&quot;: &quot;add_measurement&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>a</code></td><td>object</td><td></td><td></td><td>yes</td><td>The first pick: a body (&quot;F2.b0&quot;) with an optional face, edge or vertex by its name, or a datum (&quot;F5&quot;, &quot;xy&quot;), with the occurrence that places it (&quot;O1/O4&quot;; left out in the root)</td></tr>
+<tr><td><code>b</code></td><td>object</td><td></td><td></td><td>no</td><td>The second pick: a body (&quot;F2.b0&quot;) with an optional face, edge or vertex by its name, or a datum (&quot;F5&quot;, &quot;xy&quot;), with the occurrence that places it (&quot;O1/O4&quot;; left out in the root)</td></tr>
+<tr><td><code>color</code></td><td>string</td><td></td><td></td><td>no</td><td>#rrggbb, or auto (the automatic colour)</td></tr>
+<tr><td><code>kind</code></td><td>one of <code>distance</code>, <code>angle</code>, <code>offset</code>, <code>axis_distance</code>, <code>center_distance</code>, <code>radius</code>, <code>diameter</code></td><td></td><td></td><td>no</td><td>What it measures; left out: what the picks give first</td></tr>
+<tr><td><code>name</code></td><td>string</td><td></td><td></td><td>no</td><td>Its name; default the next free &lt;Kind&gt;&lt;n&gt; (Distance1)</td></tr>
+</tbody></table></div>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;a&quot;: {
+    &quot;datum&quot;: &quot;xy&quot;
+  },
+  &quot;b&quot;: {
+    &quot;datum&quot;: &quot;yz&quot;
+  },
+  &quot;cmd&quot;: &quot;add_measurement&quot;,
+  &quot;kind&quot;: &quot;angle&quot;
+}</code></pre>
+<pre><code class="language-json">{
+  &quot;a&quot;: {
+    &quot;body&quot;: &quot;F2.b0&quot;,
+    &quot;face&quot;: &quot;F2:top&quot;
+  },
+  &quot;b&quot;: {
+    &quot;body&quot;: &quot;F2.b0&quot;,
+    &quot;face&quot;: &quot;F2:bottom&quot;
+  },
+  &quot;cmd&quot;: &quot;add_measurement&quot;,
+  &quot;color&quot;: &quot;#ff8000&quot;,
+  &quot;kind&quot;: &quot;offset&quot;
+}</code></pre>
+<h2 id="result">Result</h2>
+<p>name, kind.</p>
+<p><code>name</code>, <code>kind</code>; undo step <code>Add Distance1</code></p>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li><strong>Kept.</strong> <code>add_measurement</code> measures the picks first and refuses those that are not there (<code>the measurement's picks: …</code>) and a kind they do not have (<code>the picks have no offset; they have distance, angle</code>).</li>
+<li><code>set_measurement_kind</code> refuses a kind the picks do not have now.</li></ul>
+<h2 id="in-the-reference">In the reference</h2>
+<p>The kinds (<code>kind</code>) and the picks they take:</p>
+<ul>
+<li><strong>Kept.</strong> <code>add_measurement</code> measures the picks first and refuses those that are not there (<code>the measurement's picks: …</code>) and a kind they do not have (<code>the picks have no offset; they have distance, angle</code>). Without a <code>kind</code> it takes the first the picks have of: a circle's <code>diameter</code> (an arc's <code>radius</code>); of two picks <code>offset</code>, then <code>axis_distance</code>, then <code>center_distance</code>, then <code>distance</code> (each when longer than 1e-6 mm), then <code>angle</code> (two picks that touch), else <code>distance</code>. One pick without a circle has nothing to keep. Names are the measurements' own (an analysis or a body may have the same). <code>set_measurement_kind</code> refuses a kind the picks do not have now.</li></ul>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/measurement-objects.html">Measurement objects</a></li>
+<li><a href="../topics/annotations.html">Annotations</a></li>
+<li><a href="../topics/annotations-look-text-height-auto-colour-and-placement.html">Annotations' look: text height, Auto colour and placement</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

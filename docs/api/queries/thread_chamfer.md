@@ -1,0 +1,28 @@
+# `thread_chamfer`
+
+Gives the default end chamfer of a thread size.
+
+A query of [Queries](../topics/queries.md). Asked as `{"query": "thread_chamfer", …}`.
+
+## Fields
+
+| Field | Type | Unit | Default | Required | Description |
+|---|---|---|---|---|---|
+| `designation` |  |  |  |  |  |
+| `standard` |  |  |  |  | (`iso_metric` when left out) |
+| `internal` |  |  |  |  | (false when left out), for `custom` `major` and `pitch` instead of `designation` |
+
+The fields as the reference lists them; a blank Required means it does not say.
+
+## Example
+
+The reference has no example of it.
+
+## Result
+
+the size's default end chamfer ([thread](../topics/feature-definitions.md#thread)): `diameter` (mm, from the size table), `angle` (45, degrees to the axis)
+
+## Also described in
+
+- [Feature definitions › thread](../topics/feature-definitions.md#thread)
+- [Custom threads with a basis, a designation and a class](../topics/custom-threads-with-a-basis-a-designation-and-a-class.md)

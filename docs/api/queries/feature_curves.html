@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>feature_curves – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="feature_curves"><code>feature_curves</code></h1>
+<p>Lists the curves of the Intersection Curve features before the timeline marker, as polylines.</p>
+<p>A query of <a href="../topics/intersection-curve.html">Intersection Curve</a>. Asked as <code>{&quot;query&quot;: &quot;feature_curves&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<p>The reference's text below describes its fields.</p>
+<h2 id="example">Example</h2>
+<p>The reference has no example of it.</p>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li><strong>Refusals</strong> say why: the two chains of one sketch (<code>both chains are curves of Sketch1</code>); sketches in parallel planes (<code>Sketch1 and Sketch2 lie in parallel planes: curves swept along the same normal cross in no curve</code>); no crossing (<code>the curves do not cross</code>); a result that branches (<code>the curve branches at (x, y, z)</code>, each point where more than two pieces meet); a result in pieces apart (<code>the curves cross in 2 separate stretches (from (…) to (…); a closed loop through (…))</code>).</li>
+<li>The curve is in its component's coordinates, as sketches and construction geometry are: a feature of another component that names it without a link is refused (<code>… is in Motor; a feature of Frame cannot use it</code>).</li>
+<li>A preview that fails (<code>status</code> <code>error</code>, e.g. curves that do not cross) and the previews of other features have none.</li></ul>
+<h2 id="in-the-reference">In the reference</h2>
+<p><strong>The feature.</strong> <code>intersection_curve</code> makes the 3D curve whose views along two sketches' normals are curves of those sketches: each chain is swept along its own sketch's normal, through the other chain's extent, and the curve is where the two surfaces cross.</p>
+<pre><code class="language-json">{&quot;type&quot;: &quot;intersection_curve&quot;,
+ &quot;first&quot;: {&quot;sketch&quot;: &quot;F1&quot;, &quot;curves&quot;: [&quot;c1&quot;], &quot;chain&quot;: true},
+ &quot;second&quot;: {&quot;sketch&quot;: &quot;F2&quot;, &quot;curves&quot;: [&quot;c1&quot;]}}</code></pre>
+<ul>
+<li><code>first</code>, <code>second</code>: curves of one sketch each, in the form of a sweep's path (<code>{&quot;sketch&quot;, &quot;curves&quot;, &quot;chain&quot;}</code>, Paths); each must be a chain that does not branch. The two are curves of different sketches.</li>
+<li>The curve follows both sketches: an edit, a dimension or a parameter of either evaluates it again, and the features that take it with it.</li>
+<li>It makes no body. It has a light bulb as construction geometry has (<code>set_feature_visible</code>; View › Show's construction hides it too), and its results are not kept in the result store.</li></ul>
+<p><strong>Refusals</strong> say why: the two chains of one sketch (<code>both chains are curves of Sketch1</code>); sketches in parallel planes (<code>Sketch1 and Sketch2 lie in parallel planes: curves swept along the same normal cross in no curve</code>); no crossing (<code>the curves do not cross</code>); a result that branches (<code>the curve branches at (x, y, z)</code>, each point where more than two pieces meet); a result in pieces apart (<code>the curves cross in 2 separate stretches (from (…) to (…); a closed loop through (…))</code>).</p>
+<p><strong>As a path.</strong> <code>{&quot;feature&quot;: &quot;F5&quot;}</code> is a path wherever one is taken: a sweep's path and guide rails, a pipe's path, a loft's centre line and rails, a path pattern's path (copies moved along it, and with <code>along_path</code> turned as its tangent turns), and the path of a construction plane or point along a path. The feature it names must be an Intersection Curve before the feature, in the same component. A path pattern and the construction along a path measure it along its length (<code>CurveChain</code>): along its exact pieces, each piece's speed integrated (Gauss-Legendre between samples, within a B-spline's knot spans) and a length's parameter found by Newton's method on the same integral, so a point at a length or a fraction lies on the curve at that length to rounding (within 1e-6 mm on a curve of 1 m, where chords were some 2e-8 of the length off).</p>
+<p><strong>Ribs and webs</strong> grow from it when it lies in one plane: <code>&quot;curves&quot;: {&quot;feature&quot;: &quot;F5&quot;}</code> (rib, web).</p>
+<p><strong>In another component</strong>. The curve is in its component's coordinates, as sketches and construction geometry are: a feature of another component that names it without a link is refused (<code>… is in Motor; a feature of Frame cannot use it</code>). A construction plane, axis or point takes it through its <code>datum_links</code> (<code>{&quot;F5&quot;: {&quot;source&quot;: &quot;O1&quot;, &quot;target&quot;: &quot;O2&quot;}}</code>), and a sketch's projection through the occurrence that shows it (<code>sketch.project</code> with <code>occurrence</code>, and <code>context</code>): the curve is moved into the feature's coordinates by the placements at its point of the timeline and follows when the occurrences move.</p>
+<p><strong>Projected into a sketch.</strong> <code>sketch.project</code> with <code>&quot;source&quot;: {&quot;feature&quot;: &quot;F5&quot;}</code> projects the curve along the sketch's normal, its ends with it; with <code>&quot;section&quot;: true</code> the points where the sketch's plane crosses it instead. Linked (the default for Project and Intersect), the projection records the source <code>{&quot;feature&quot;: &quot;F5&quot;}</code> and follows the curve; the Intersection Curve comes before the sketch, in its component, or in another one through <code>occurrence</code> (and <code>context</code>) as another component's sketch geometry is (the projection records the <code>link</code>). It takes no <code>body</code>. The sketch's Project and Intersect pick it in the view, on its Browser row or on the timeline (&quot;Intersection Curve&quot;).</p>
+<p><strong>Drawn.</strong> The <code>feature_curves</code> query lists the curves of the Intersection Curves before the marker: <code>[{&quot;uid&quot;, &quot;name&quot;, &quot;points&quot;}]</code>, each curve one polyline in its component's coordinates (a line's ends, other pieces cut by how they turn and bend, at most 8 192 points a curve: &quot;Drawn curves follow their shape&quot;). The view draws them as the construction geometry's lines; a click picks the feature, which path inputs take (&quot;Intersection Curve&quot;).</p>
+<p><strong>Previewed</strong>. The <code>preview</code> of an Intersection Curve (added or edited) adds its <code>curve</code>: <code>{&quot;points&quot;: [[x, y, z], …]}</code>, the polyline the <code>feature_curves</code> query gives the finished curve, in its component's coordinates. A preview that fails (<code>status</code> <code>error</code>, e.g. curves that do not cross) and the previews of other features have none.</p>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/projected-curve-sketch-curves-projected-onto-faces.html">Projected Curve: sketch curves projected onto faces</a></li>
+<li><a href="../topics/blend-curve-between-sketch-curve-ends.html">Blend Curve between sketch curve ends</a></li>
+<li><a href="../topics/reference-faces-and-reference-edges.html">Reference Faces and Reference Edges</a></li>
+<li><a href="../topics/coordinate-system-to-coordinate-system-moved-feature-curves.html">Coordinate System to Coordinate System; moved feature curves</a></li>
+<li><a href="../topics/drawn-curves-follow-their-shape.html">Drawn curves follow their shape</a></li>
+<li><a href="../topics/3d-equation-curve.html">3D Equation Curve</a></li>
+<li><a href="../topics/curves-on-faces-offset-curves-and-plane-sections.html">Curves on faces, offset curves and plane sections</a></li>
+<li><a href="../topics/composite-curve.html">Composite Curve</a></li>
+<li><a href="../topics/curve-through-points.html">Curve Through Points</a></li>
+<li><a href="../topics/curve-tools-helix-curve-intersection-curve-of-faces-and-bodies-surface-helix.html">Curve tools: Helix Curve, Intersection Curve of faces and bodies, Surface Helix</a></li>
+<li><a href="../topics/isoparametric-curve.html">Isoparametric Curve</a></li>
+<li><a href="../topics/weld.html">Weld</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

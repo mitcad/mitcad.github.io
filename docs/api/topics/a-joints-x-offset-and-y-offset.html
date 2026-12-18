@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A joint's X Offset and Y Offset – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="a-joints-x-offset-and-y-offset">A joint's X Offset and Y Offset</h1>
+<p>GitHub mitcad/. A <code>joint</code> puts origin <code>a</code> on origin <code>b</code>, and its <code>offset</code> moves it along the joint's z only (Joints): two rails joined at their edges, each origin at its edge's middle, could slide along the edge but not across it. Two more values move origin <code>a</code> across z:</p>
+<ul>
+<li><code>joint</code> definitions and <code>add_joint</code> take <code>x_offset</code> and <code>y_offset</code> (lengths, values: numbers, parameters or expressions; slots <code>x_offset</code> and <code>y_offset</code>, parameters in the parameters table like <code>offset</code>'s). Each defaults to 0 and is written to the design file only when given; <code>edit_feature</code> changes them as any value.</li>
+<li>The joint holds when <code>frame_a = frame_b · motion(values) · Rz(angle) · T(x_offset, y_offset, offset) · flip</code>: the three offsets go along the joint's axes as <code>angle</code> turned them, before the flip and after the free motions, for every kind (they place the joint's frame; the free motions, their limits, <code>position</code> and <code>start</code> are as before).</li>
+<li>Unchanged: <code>offset</code>, <code>angle</code>, <code>flip</code>, a joint without the new fields (a design saved before them opens with both at 0 and the same placements), <code>as_built_joint</code>, <code>joint_origin</code> (its <code>offset</code> and <code>angle</code> stay the only ones), the joints the <code>.f3d</code> and other imports and BUILD make (offsets 0).</li></ul>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;add_joint&quot;, &quot;kind&quot;: &quot;rigid&quot;,
+ &quot;a&quot;: {&quot;occurrence&quot;: &quot;Rail:1&quot;, &quot;geometry&quot;: {&quot;body&quot;: &quot;F4.b0&quot;, &quot;edge&quot;: &quot;E{…|…}&quot;}},
+ &quot;b&quot;: {&quot;occurrence&quot;: &quot;Base:1&quot;, &quot;geometry&quot;: {&quot;body&quot;: &quot;F2.b0&quot;, &quot;edge&quot;: &quot;E{…|…}&quot;}},
+ &quot;x_offset&quot;: 6, &quot;y_offset&quot;: &quot;4 mm&quot;, &quot;offset&quot;: -30}</code></pre>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minimum radius analysis – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="minimum-radius-analysis">Minimum radius analysis</h1>
+<p>The smallest radius of curvature of faces: where the faces of bodies, or faces picked, bend most, and with a limit the faces that bend tighter than it, such as the inside corners a milling tool of that radius cannot reach. It is an analysis only: no body, feature or export changes.</p>
+<p>A face's radius of curvature at a point is one over its largest principal curvature there (its magnitude: convex and concave alike); a face's smallest radius is that of the point where it bends most. A face that does not bend (a plane, a mesh body's facets) has no radius.</p>
+<p>A minimum radius analysis is kept in the document as an analysis with <code>&quot;type&quot;: &quot;min_radius&quot;</code> (default name <code>MinRadius1</code>, <code>MinRadius2</code>, …):</p>
+<pre><code class="language-json">{&quot;type&quot;: &quot;min_radius&quot;, &quot;bodies&quot;: [&quot;F2.b0&quot;],
+ &quot;faces&quot;: [{&quot;body&quot;: &quot;F5.b0&quot;, &quot;face&quot;: &quot;F5:side0&quot;}], &quot;limit&quot;: 3}</code></pre>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td><code>bodies</code></td><td>body uids whose every face is analysed (default none; always written)</td></tr>
+<tr><td><code>faces</code></td><td>face references (<code>{&quot;body&quot;, &quot;face&quot;}</code>) of any body, analysed besides <code>bodies</code>' faces; a face of a body in <code>bodies</code> adds nothing. Faces are named by their topological names, as a Point Cloud Deviation's</td></tr>
+<tr><td><code>limit</code></td><td>mm, greater than 0: the faces whose smallest radius is under it are marked; left out: none is</td></tr>
+</tbody></table></div>
+<p>A body or a face is needed. Other fields are refused, in commands and in design files. <code>add_analysis</code> and <code>edit_analysis</code> refuse a limit of 0 or less, a reference that is not a face (<code>the XY plane is not a face of a body</code>), a body that is not there at the marker and a face its body does not have there. The <code>analyses</code> query gives each its file form with <code>error</code> when a body or a face is gone (the analysis stays and the application shows it red with the reason). Reorient and moves to other components change nothing in it: bodies and faces are kept by uid and name.</p>
+<div class="table"><table>
+<thead><tr><th>Query</th><th>Fields</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>min_radius_analysis</code></td><td><code>bodies</code>, <code>faces</code> as above (every body at the marker when both are empty or left out), <code>limit</code> (mm; none when left out), <code>deviation</code> (mm, the marked faces' mesh; the 3MF export's 0.03 when left out), <code>triangles</code> (true; false: the numbers only)</td><td><code>smallest</code> (mm, the smallest radius of all, null when no face bends), <code>at</code> (where it is, design coordinates), <code>body</code>, <code>body_name</code>, <code>face</code> (its face's name), <code>limit</code>, <code>under_count</code> and <code>under_area</code> (the faces under the limit, their exact area in mm²), <code>bodies</code>: [{<code>body</code>, <code>name</code>, <code>faces</code> (how many were analysed), <code>smallest</code>, <code>at</code>, <code>face</code>, <code>under_count</code>, <code>under_faces</code> (their names), <code>under_area</code>, <code>triangles</code>: the marked faces' triangles [[x, y, z, x, y, z, x, y, z], …]}]</td></tr>
+</tbody></table></div>
+<p>A radius equal to the limit is not under it. A body is analysed where Print Analysis analyses it (its first shown occurrence, else its first), so places and triangles are in design coordinates; the triangles are those of the body's mesh with their faces, made only when a face is under the limit. A body or face that is gone or a curvature the kernel cannot evaluate answers <code>{&quot;error&quot;: ...}</code>; a limit of 0 or less, a reference that is not a face or an unknown field is refused. Run inside a model job, the query stops between bodies when the job is cancelled. Results are kept by the body's shape, its placement, the faces named and the limit (the print cache), so showing an analysis again computes nothing.</p>
+<p>In the application: Inspect › Minimum Radius (app/COMMANDS.md &quot;Minimum Radius&quot;).</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

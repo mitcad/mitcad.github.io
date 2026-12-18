@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projected Curve: sketch curves projected onto faces – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="projected-curve-sketch-curves-projected-onto-faces">Projected Curve: sketch curves projected onto faces</h1>
+<p>GitHub mitcad/. An <code>intersection_curve</code> whose one input is a chain of sketch curves (<code>{&quot;sketch&quot;, &quot;curves&quot;, &quot;chain&quot;}</code>, of a planar or a 3D sketch) and the other faces or bodies (<code>{&quot;geometry&quot;: [...]}</code>) is a Projected Curve. Two sketches' curves, two sets of faces and bodies, and a plane with faces or bodies are taken as before, and saved designs read as they were.</p>
+<pre><code class="language-json">{&quot;type&quot;: &quot;intersection_curve&quot;,
+ &quot;first&quot;: {&quot;sketch&quot;: &quot;F2&quot;, &quot;curves&quot;: [&quot;c1&quot;], &quot;chain&quot;: true},
+ &quot;second&quot;: {&quot;geometry&quot;: [{&quot;body&quot;: &quot;F1.b0&quot;, &quot;face&quot;: &quot;F1:side0&quot;}]},
+ &quot;direction&quot;: &quot;z&quot;, &quot;both_sides&quot;: false, &quot;flip&quot;: true}</code></pre>
+<ul>
+<li><strong>The curve.</strong> The chain is swept along the direction, far enough to pass through the faces and bodies from every point of the curves (as a split's tool sweeps), into a surface, and the surface is sectioned with the faces picked, or with the whole body where a body is picked. The pieces are joined into one curve (<code>joined_curve</code>'s rules and tolerance), which runs from its end nearer to where the chain starts. It is the feature's curve as every curve feature's: a path <code>{&quot;feature&quot;: &quot;F5&quot;}</code>, its pieces <code>F5:curve1</code>, …; Project and Intersect take it; the <code>feature_curves</code> query lists it (the Construction folder).</li>
+<li><strong><code>direction</code></strong> (optional, a reference): an axis, a straight edge or a sketch line (its direction), or a plane or a planar face (its normal), resolved as Emboss's projection direction. Absent: the sketch's normal (a 3D sketch's support plane's). A direction in a planar sketch's own plane is refused: &quot;the projection direction lies in the sketch's plane&quot;.</li>
+<li><strong><code>both_sides</code></strong> (default true): false sweeps only along the direction, from where the curves lie. <strong><code>flip</code></strong> (default false) reverses the direction. Both are written only when they differ from the default.</li>
+<li><strong>Refusals</strong>, in words, naming no face: a direction, one side or a flip on an intersection curve that is no projection (&quot;taken only when sketch curves are projected onto faces or bodies&quot;); a plane as the faces (&quot;not onto a plane&quot;); curves that miss the faces (&quot;projected along the direction, the curves do not meet the faces or bodies&quot;, one way: &quot;project the other way, or both ways&quot;); a result in several pieces (&quot;the curves fall in N separate pieces: … project one way only …&quot;) or one that branches.</li>
+<li><strong>The name.</strong> A new Projected Curve is <code>ProjectedCurve&lt;n&gt;</code> (<code>document.rs#name_base</code>); the type stays <code>intersection_curve</code>.</li>
+<li><strong>The app.</strong> Solid › Create › Curves › Projected Curve (<code>solid.projected_curve</code>, after Intersection Curve; a repeat in the Surface tab's Curves group), app/COMMANDS.md &quot;Projected Curve&quot;.</li>
+<li>Left out: projection along the faces' normals (the closest points).</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

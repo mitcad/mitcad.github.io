@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Constraints and dimensions on control polygon segments – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="constraints-and-dimensions-on-control-polygon-segments">Constraints and dimensions on control polygon segments</h1>
+<p>The straight segment between two consecutive control points of a spline by control points (<code>&quot;type&quot;: &quot;spline&quot;</code>, its <code>control</code> list) is a line operand of constraints and dimensions, in 2D and 3D sketches. A segment is written <code>&quot;&lt;curve&gt;:&lt;point&gt;-&lt;point&gt;&quot;</code>, e.g. <code>&quot;c5:p2-p3&quot;</code>: the spline and two of its control points that follow each other in its <code>control</code> list, in that order (a closed spline's last and first control point too). It acts as a line from the first point to the second: the solver moves the two control points, so a driving value reshapes the spline, and the line adds no unknowns. A fit point spline, a conic and an equation curve have none.</p>
+<ul>
+<li>2D constraints: <code>segment_horizontal</code>, <code>segment_vertical</code> (<code>segment</code>), <code>segment_parallel</code>, <code>segment_perpendicular</code>, <code>segment_equal</code> (<code>segment</code>, <code>to</code>: a line of the sketch or another segment).</li>
+<li>2D dimensions: <code>segment_length</code> (<code>segment</code>, the distance between its two points, a length) and <code>segment_angle</code> (<code>segment</code>, <code>to</code> as above, <code>reverse</code>: the other direction of <code>to</code>, written only when true; 0 to 180 degrees, an angle). Both may be driven, as other dimensions.</li>
+<li>3D relations (<code>sketch3d.add_constraint</code>): <code>segment_align</code> (<code>segment</code>, <code>axis</code> <code>x</code>, <code>y</code> or <code>z</code> of the sketch, <code>sense</code> <code>positive</code> or <code>negative</code>), <code>segment_align_along</code> (<code>segment</code>, <code>direction</code> in the sketch's coordinates, <code>sense</code>), <code>segment_parallel</code>, <code>segment_perpendicular</code> (<code>segment</code>, <code>to</code>: a line, an arc's or circle's normal, or another segment), <code>segment_equal</code> (<code>segment</code>, <code>to</code>: a line or another segment). 3D dimensions (<code>sketch3d.add_dimension</code>): <code>segment_length</code> (<code>segment</code>) and <code>segment_angle</code> (<code>segment</code>, <code>to</code> as for Parallel).</li>
+<li><code>sketch.add_constraint</code>, <code>sketch.add_dimension</code>, their 3D forms, <code>dof</code>, <code>conflicts</code>, <code>set_dimension</code>, Undo, Redo, saving and opening work as for any other constraint or dimension (<code>&quot;dimension&quot;: {&quot;type&quot;: &quot;segment_length&quot;, &quot;segment&quot;: &quot;c5:p2-p3&quot;}, &quot;value&quot;: 25</code>). Conflict texts name them &quot;the Horizontal on a control polygon segment&quot;, &quot;between two control polygon segments&quot;, &quot;between a control polygon segment and a line&quot;.</li>
+<li>Refused, in words: a curve that does not exist or is no spline by control points (&quot;c4 is not a spline by control points&quot;), two control points that are not next to each other (&quot;p1 and p3 are not consecutive control points of c5&quot;), a segment written against the control points' order (&quot;write it c5:p2-p3&quot;), a <code>to</code> that is no line, a segment constrained to itself.</li>
+<li>An edit that leaves a segment out of its spline (Insert Point between its two points, Remove Point of either, Break, a changed control list) drops the constraints and dimensions on it in the same edit, so in the same undo step (<code>drop_lost_segments</code>); one is never moved to another segment. Remove Point drops them as it drops any item naming the point.</li>
+<li>Copies, pattern copies, Move, mirror and paste rename the segment's parts with the spline (a quarter turn swaps <code>segment_horizontal</code> and <code>segment_vertical</code>). A 3D sketch flattened to a planar one keeps them (<code>segment_align</code> along the sketch's X or Y as <code>segment_horizontal</code> or <code>segment_vertical</code>; along Z, <code>segment_align_along</code> and a relation to a normal are left out). Converting a planar sketch to a 3D sketch is refused while a constraint or dimension holds a segment (&quot;delete it before the conversion and add it again in the 3D sketch&quot;); pasting a planar sketch's items into a 3D sketch leaves them out.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

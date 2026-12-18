@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The release check covers flexible occurrences – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="the-release-check-covers-flexible-occurrences">The release check covers flexible occurrences</h1>
+<p>The release check of &quot;Drags start where the components are shown&quot; also covers the occurrences inside flexible occurrences that the drag moved: after the recompute in timeline order, each must be where the preview showed it for its chain of flexible occurrences (0.01 mm, 1e-5 in its rotation's entries), as each moved top-level occurrence must, else <code>drag_occurrence</code> is refused atomically (no undo step, every placement, joint value and flexible occurrence's own values as before). An occurrence inside a flexible occurrence that only constraint rows hold, for example, has no joint value that keeps where the drag leaves it: the recompute puts it back where it is placed, and its release is refused with <code>Puck:1 was not moved: recomputed in timeline order, the joints would not keep Holder:1/Puck:1 where the drag leaves it</code> (the moved occurrence named by its path). One that the flexible occurrence's own joint values (or the place it keeps for a free part) put where the drag left it is kept, in one undo step.</p>
+<p>The refusal names the joints and constraint rows on the moved occurrences that, with the frames the recompute resolved, would not hold where the drag leaves them (then those that do not hold in the recompute). So a joint whose frame the recompute takes from where another occurrence is now, which a drag cannot know (an as-built joint whose origin is a point of an occurrence it does not join), is named: <code>Arm:1 was not moved: recomputed in timeline order, AsBuiltJoint1 would not hold, and Arm:1 would not stay where the drag leaves it</code>.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

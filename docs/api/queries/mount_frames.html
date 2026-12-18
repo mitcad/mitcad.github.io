@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mount_frames – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="mount_frames"><code>mount_frames</code></h1>
+<p>Lists the mount frames of a component and of the components placed in it, at the timeline marker.</p>
+<p>A query of <a href="../topics/mount-frames.html">Mount frames</a>. Asked as <code>{&quot;query&quot;: &quot;mount_frames&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>occurrence</code></td><td></td><td></td><td></td><td></td><td>(a path from the active component; empty: its own)</td></tr>
+</tbody></table></div>
+<p>The fields as the reference lists them; a blank Required means it does not say.</p>
+<h2 id="example">Example</h2>
+<p>The reference has no example of it.</p>
+<h2 id="result">Result</h2>
+<p><code>component</code>, <code>frames</code>: the mount frames at the marker of the component the path ends in and of those placed in it, each <code>name</code>, <code>kind</code>, <code>joint</code>, <code>pitch</code>, <code>cells</code>, <code>footprint</code>, <code>height</code> (when given; the number its value gives now), <code>feature</code>, <code>occurrence</code> (its path name), <code>path</code>, <code>frame</code> (<code>{origin, x_axis, y_axis, z_axis}</code> in the design)</p>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li>A value that is not refuses the command (<code>mount: a grid's cells along x must be a whole number, got 2.5: use floor(…) or round(…) for a whole number</code>, <code>mount: the height is a length above 0</code>) and, when a parameter change brings it in, fails the joint origin with that message.</li>
+<li>Everything that reads a frame takes the numbers its values give now: <code>mount_frames</code>, <code>mount_preview</code> and a placement on a grid (a grid that a parameter grows takes parts on its new cells, the parts on it keep theirs; a grid's <code>height</code> that a parameter lowers refuses the next part too tall for it, the parts on it stay), an inserted part's frames (the source's values with its row or options, written into its joint origins as numbers when they are made or read again) and the library's <code>mounts</code> and <code>library_check</code> (the design's parameters as saved).</li></ul>
+<h2 id="in-the-reference">In the reference</h2>
+<p>A number stays a number (in the file too, <code>[3, 2]</code>, as before); an expression becomes a parameter of the joint origin (<code>cells_x</code>, <code>cells_y</code>, <code>pitch_x</code>, <code>height</code>, ...; unitless for the counts, mm for the pitch and the height) as its <code>offset</code> does, and the feature query and the file give its name. The values are read with the parameters at each recompute: cells and a footprint are whole numbers of 1 to 10000, a pitch and a height lengths above 0. A value that is not refuses the command (<code>mount: a grid's cells along x must be a whole number, got 2.5: use floor(…) or round(…) for a whole number</code>, <code>mount: the height is a length above 0</code>) and, when a parameter change brings it in, fails the joint origin with that message. Everything that reads a frame takes the numbers its values give now: <code>mount_frames</code>, <code>mount_preview</code> and a placement on a grid (a grid that a parameter grows takes parts on its new cells, the parts on it keep theirs; a grid's <code>height</code> that a parameter lowers refuses the next part too tall for it, the parts on it stay), an inserted part's frames (the source's values with its row or options, written into its joint origins as numbers when they are made or read again) and the library's <code>mounts</code> and <code>library_check</code> (the design's parameters as saved).</p>
+<p><code>analysis_shape</code> with <code>{&quot;shape&quot;: &quot;mount_preview&quot;, ...}</code> and the same fields gives the part's bodies where the placement puts them, in the design's coordinates; without <code>mount</code> where <code>insert_component</code> without <code>mount</code> and <code>transform</code> drops the part in, at the active component's origin (Place Component's preview before a pick). <code>mount_frames</code> is class <code>model</code>, <code>mount_preview</code> <code>file IO</code> (it reads the part as <code>insert_component</code> does); with <code>library</code> both are <code>model</code>, as <code>insert_component</code>'s.</p>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/one-part-of-a-library-design-inserted-alone.html">One part of a library design inserted alone</a></li>
+<li><a href="../topics/systems-on-mount-frames-and-grid-boards-edge-to-edge.html">Systems on mount frames and grid boards edge to edge</a></li>
+<li><a href="../topics/mount-frames.html">Mount frames</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

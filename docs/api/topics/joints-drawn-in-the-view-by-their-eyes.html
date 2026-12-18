@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Joints drawn in the view by their eyes – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="joints-drawn-in-the-view-by-their-eyes">Joints drawn in the view by their eyes</h1>
+<p>A joint's or an as-built joint's row has an eye, and so has each component's Joints folder: display state the design keeps, each change one undo step that recomputes nothing (as the folders' eyes). The application draws a drawn joint's frames at the marker.</p>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;set_joint_shown&quot;, &quot;joint&quot;: &quot;F7&quot;, &quot;shown&quot;: true}
+{&quot;cmd&quot;: &quot;set_folder_visible&quot;, &quot;component&quot;: &quot;C1&quot;, &quot;folder&quot;: &quot;joints&quot;, &quot;visible&quot;: true}</code></pre>
+<ul>
+<li><code>set_joint_shown</code> turns a joint's own eye on or off: <code>Show Joint1</code>, <code>Hide Joint1</code>, nothing when it is so already. Any other feature is refused (<code>Sketch1 is not a joint whose frames can be shown</code>): a constraint set, a rigid group and a motion link have no frame of their own, a joint origin has its light bulb (<code>set_feature_visible</code>).</li>
+<li><code>set_folder_visible</code> takes <code>joints</code>: the component's Joints folder, <code>Show Joints</code>, <code>Hide Joints</code>. Unlike the other folders it is hidden until its eye shows it, so a design saved before draws no joint.</li>
+<li>A joint is drawn while its own eye is on or its component's Joints folder is shown. Its occurrences' visibility, Isolate and the rest decide in the view as for other items.</li>
+<li>The <code>document</code> query: <code>display.joints</code>, the uids of the joints whose own eyes are on (left out when none; a deleted joint's is dropped), and in <code>display.folders</code> a component's entry <code>&quot;joints&quot;: true</code> while its Joints folder is shown (left out when hidden). Saved in the design file under <code>display.shown_joints</code> and <code>display.folders.&lt;component&gt;.joints_shown</code>.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

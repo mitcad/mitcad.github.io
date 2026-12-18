@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cam_my_post_put – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="cam_my_post_put"><code>cam_my_post_put</code></h1>
+<p>Puts a post of your own into the design as id, replacing the post of that id (its version one up when it changed); a machine's controller my:&lt;id&gt; then writes with it.</p>
+<p>A command of <a href="../topics/cam-posts-of-your-own-and-the-changed-lines-of-a-repeat-post.html">CAM: posts of your own and the changed lines of a repeat post</a>. Run as <code>{&quot;cmd&quot;: &quot;cam_my_post_put&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>id</code></td><td>string</td><td></td><td></td><td>yes</td><td>The post's id in the design</td></tr>
+<tr><td><code>post</code></td><td>object</td><td></td><td></td><td>yes</td><td>The post as cam_my_post_template gives it: format mitcad-cam-post, revision, name, base and milling or turning with its lines</td></tr>
+</tbody></table></div>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;cam_my_post_put&quot;,
+  &quot;id&quot;: &quot;shop-grbl&quot;,
+  &quot;post&quot;: {
+    &quot;base&quot;: &quot;grbl&quot;,
+    &quot;format&quot;: &quot;mitcad-cam-post&quot;,
+    &quot;milling&quot;: {
+      &quot;extension&quot;: &quot;nc&quot;
+    },
+    &quot;name&quot;: &quot;Shop grbl&quot;,
+    &quot;revision&quot;: 1
+  }
+}</code></pre>
+<h2 id="result">Result</h2>
+<p>controller (my:&lt;id&gt;) and version (model_reference {&quot;section&quot;: &quot;CAM: posts of your own and the changed lines of a repeat post&quot;}).</p>
+<p><code>{controller: &quot;my:&lt;id&gt;&quot;, version}</code>: kept in the design, replacing the post of that id; its version one up when it changed, the same when it did not; undo <code>Set CAM Post</code>. Refused in words: a post a newer MitCad saved (&quot;This post was saved by a newer MitCad, which writes programs in ways this MitCad does not know: it refuses to post with it rather than write the program differently.&quot;), settings this MitCad does not know, a value in braces its part does not have, a character a controller does not read, a tape mark inside a line, more than 64 posts</p>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li>Refused in words: a post a newer MitCad saved (&quot;This post was saved by a newer MitCad, which writes programs in ways this MitCad does not know: it refuses to post with it rather than write the program differently.&quot;), settings this MitCad does not know, a value in braces its part does not have, a character a controller does not read, a tape mark inside a line, more than 64 posts</li></ul>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/cam-the-next-tool-selected-ahead-of-its-change.html">CAM: the next tool selected ahead of its change</a></li>
+<li><a href="../topics/cam-a-post-of-your-own-without-a-first-move-up-the-first-tool-at-its-length-offsets-height.html">CAM: a post of your own without a first move up, the first tool at its length offset's height</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

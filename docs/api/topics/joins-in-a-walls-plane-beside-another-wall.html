@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Joins in a wall's plane beside another wall – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="joins-in-a-walls-plane-beside-another-wall">Joins in a wall's plane beside another wall</h1>
+<p>Follows Extend and Joins that stay sheet. An Extrude Join drawn on a flange wall's face up to a slanted wall's outside surface (a Contour Flange's at 30 degrees beside it, the region between the wall's end and that surface, extruded by the thickness into the wall) keeps the body sheet metal: the joined material is the wall's, 2 mm clear of the slanted wall's end where the walls meet at a corner, and a Flange on the rest of the edge, Hem, Fold, Unfold and the Flat Pattern take it.</p>
+<ul>
+<li><strong>Only material through the thickness is a flat face's.</strong> The adapter reads added material from the result's faces on each flat face's front surface (<code>derive</code>). Such a Join's side along the slanted wall lies in that wall's front plane, so it was read as material added to the slanted wall, touching none of it, and the body stopped being sheet metal.</li>
+<li><strong>Its own sides and the faces it ends against.</strong> Where a Join cannot stay sheet, the material it added is measured as before, with its faces told apart: its own sides (the extrusion's, where they stand free) and the faces it shares with the body before it (points inside them lie on that body). Its own sides not square to the sheet keep the taper's words (<code>the added material's sides are not square to the sheet</code>, the remark <code>… Extrude it straight, without a taper, …</code>). Its own sides square but a shared face not (the Join runs across a bend or into another wall at an angle) is a reason of its own, naming the feature whose material it runs into by the shared face's name: <code>the added material runs into SheetContourFlange1 at an angle; to join two walls at a corner, use Corner Seam</code>, the remark <code>This body stops being sheet metal: the added material runs into SheetContourFlange1 at an angle. To join two walls at a corner, use Corner Seam with Extend Corner, or add the material with Face or Extend.</code> (<code>the sheet's other material</code> where the face names no feature). A plane or cylinder the kernel stores as a spline or an extrusion counts as one; where the kernel cannot place the faces' points every face is the piece's own, as before.</li>
+<li><strong>Not done here.</strong> Material a Join adds over a relief of the same wall, or into another wall's material with no bend between them, still ends the sheet: re-cutting the rules' reliefs and ripping the Join from that wall by the corner gap (recorded as a gap of the sheet, as Corner Seam records one) wait for the approver's decision.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>interference – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="interference"><code>interference</code></h1>
+<p>Finds the pairs of bodies that pass through each other and the volume each pair shares, each body where the design places it: once per occurrence that shows it, so that occurrences of one component are checked against each other.</p>
+<p>A query of <a href="../topics/queries.html#analysis-queries">Queries › Analysis queries</a>. Asked as <code>{&quot;query&quot;: &quot;interference&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>bodies</code></td><td></td><td></td><td><code>all</code></td><td>no</td><td>(default all; each a body uid, every placement of the body, or <code>{&quot;body&quot;, &quot;occurrence&quot;}</code>, the body where that occurrence path places it, by ids or names), or <code>name</code> (a kept interference check: its…</td></tr>
+<tr><td><code>min_volume</code></td><td>value</td><td>mm³</td><td><code>1e-6</code></td><td>no</td><td>(mm³, default 1e-6)</td></tr>
+</tbody></table></div>
+<p>The fields as the reference lists them; a blank Required means it does not say.</p>
+<h2 id="example">Example</h2>
+<p>The reference has no example of it.</p>
+<h2 id="result">Result</h2>
+<p><code>bodies</code> (count of the placements checked), <code>pairs</code>: <code>a</code>, <code>b</code> (body uids), <code>names</code>, <code>volume</code>, and where a component places either body <code>occurrences</code> (the two paths by ids, <code>&quot;&quot;</code> for a root body) and <code>occurrence_names</code> (the same by names); <code>warning</code> (text for an agent) when no <code>bodies</code> were given and the design's bodies make more than 1000 pairs (Long analyses bounded)</p>
+<h2 id="in-the-reference">In the reference</h2>
+<p><code>analysis_shape(request)</code> returns a shape handle for display, null when there is none:</p>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/feature-definitions.html#assembly-scope-for-extrude-cut">Feature definitions › extrude › Assembly scope for Extrude Cut</a></li>
+<li><a href="../topics/feature-definitions.html#hole">Feature definitions › hole</a></li>
+<li><a href="../topics/queries.html#analysis-queries">Queries › Analysis queries</a></li>
+<li><a href="../topics/how-volumes-and-areas-are-computed.html">How volumes and areas are computed</a></li>
+<li><a href="../topics/narrow-gaps-between-bodies-printed-in-place.html">Narrow gaps between bodies printed in place</a></li>
+<li><a href="../topics/assembly-paths.html">Assembly paths</a></li>
+<li><a href="../topics/long-live-queries-as-model-jobs.html">Long live queries as model jobs</a></li>
+<li><a href="../topics/long-analyses-bounded.html">Long analyses bounded</a></li>
+<li><a href="../topics/interference-checks-kept-in-the-document.html">Interference checks kept in the document</a></li>
+<li><a href="../topics/interference-where-the-design-places-the-bodies.html">Interference where the design places the bodies</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sketch blocks – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="sketch-blocks">Sketch blocks</h1>
+<p>A sketch block is sketch geometry saved as a named block of the design; instances of it go into any sketch of the design, each a rigid copy placed and turned by the sketch's constraints and dimensions, and an edit of the block remakes every instance.</p>
+<pre><code class="language-json">{&quot;sketch_blocks&quot;: [{&quot;id&quot;: 1, &quot;name&quot;: &quot;Slot&quot;,
+  &quot;content&quot;: {&quot;version&quot;: 1, &quot;base&quot;: [0, 0], &quot;entities&quot;: [], &quot;constraints&quot;: [], &quot;dimensions&quot;: []}}]}
+{&quot;blocks&quot;: [{&quot;id&quot;: &quot;k9&quot;, &quot;block&quot;: 1, &quot;base&quot;: &quot;p20&quot;, &quot;direction&quot;: &quot;c22&quot;,
+  &quot;entities&quot;: {&quot;p3&quot;: &quot;p3&quot;, &quot;c1&quot;: &quot;c1&quot;}, &quot;shape&quot;: []}]}</code></pre>
+<ul>
+<li><strong>The block</strong> (the design file's <code>sketch_blocks</code>): its <code>name</code> (unique), and its <code>content</code>, a copied fragment (<em>Copy and paste of sketch geometry</em>) in the block's own frame: the base point at the origin, the base direction along +x; its points and curves, the constraints and dimensions between them (a dimension keeps its value and, where it uses other parameters, its expression). Its <code>instances</code> are instances of other blocks inside it (nested blocks), in the content's ids; a block holding itself, directly or through others, is refused. Projected and intersected geometry and texts cannot go into a block (refused in words); the sketch's origin and axes are not taken.</li>
+<li><strong>An instance</strong> (a sketch's <code>blocks</code>, <code>k&lt;n&gt;</code> with the constraints, dimensions, patterns and offsets): the block's points and curves as ordinary sketch entities (<code>entities</code> maps the block's ids to the sketch's), a base point (<code>base</code>) and a base direction (<code>direction</code>, a construction line from the base point). It keeps the block's entities as it was made from them (<code>shape</code>), so the sketch solves on its own: each solve holds every point of the block at its distance and direction from the base point (an arc's end by its direction from its centre), circles and ellipses at their sizes, and the direction line at its length. The instance therefore has three degrees of freedom: where its base point is and its turn. The block's own constraints and dimensions are not in the sketch.</li>
+<li><strong>Placing it:</strong> its points and curves (its base point and direction line among them) are picked for constraints and dimensions with the sketch's own geometry: a coincident of its base point with a corner, a distance, an angle of its direction line. A constraint or dimension between its own points and curves is refused in words (it keeps its block's shape: explode it first, or edit the block); horizontal and vertical constraints and distances, which turn or place it, are not its own. Trim, Extend, Fillet and Chamfer of its curves are refused the same way. Deleting any of its entities deletes the whole instance. <code>sketch.remove</code> with its id (<code>k9</code>) deletes it too. Its curves bound profiles and regions as any curves do.</li>
+<li><strong>Edits of a block</strong> remake every instance, in every sketch and in the blocks that hold it, where each is: the entities it keeps (by the block's ids) keep their sketch ids and the constraints on them; new ones get new ids. A constraint or dimension of a sketch on what the edit removed goes, and the instance keeps it as lost (<code>lost</code>: its type and where its geometry was): the sketch warns &quot;a constraint lost its geometry when its block was edited&quot; with those places, and still solves.</li>
+<li><strong>Edit Block</strong> opens the block: in place (<code>sketch</code> and <code>instance</code>), its geometry free, the block's constraints and dimensions in the sketch (a turned instance has the block's horizontals and verticals parallel and perpendicular to its direction line; its horizontal and vertical alignments and distances are left out, said in a warning), or, without them, in a sketch made for the edit (&quot;Block Slot&quot;, on XY, the base point at the origin). Everything drawn while it is open joins the block; <code>finish_sketch_block</code> takes the open geometry, with the constraints and dimensions between it, as the block (instances of other blocks among it nest), and every instance follows; <code>cancel</code> leaves the block as it was. A sketch made for the edit goes when it ends. One block is open at a time.</li>
+<li><strong>Explode Block</strong> (<code>sketch.explode_block</code>) turns an instance into plain sketch geometry with its block's constraints and dimensions; nested instances stay instances. Its base point and direction line go unless the sketch's constraints use them.</li>
+<li><strong>Copy and paste:</strong> a copy of a whole instance (<code>sketch_fragment</code>) keeps it as an instance (the fragment's <code>instances</code>) and brings the blocks it uses (<code>blocks</code>, with those they hold). A paste into the same design makes instances of the same block; into another design, a block of the same name and content is that block, another of the name takes the copy renamed <code>Slot (2)</code>, and a missing block is added, in the paste's undo step.</li>
+<li><strong>Steps:</strong> Create Block, Insert Block, Explode Block and Edit Block are steps of the sketch (<code>create_block</code>, <code>insert_block</code>, <code>explode_block</code>, <code>edit_block</code>).</li></ul>
+<div class="table"><table>
+<thead><tr><th>Command</th><th>Fields</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td><code>add_sketch_block</code></td><td><code>sketch</code>, <code>items</code> (points and curves), <code>name</code> (default <code>Block&lt;n&gt;</code>), <code>base</code> [x, y] (default the first item's first point), <code>angle</code> (radians, default 0)</td><td>Create Block: the selection becomes block <code>name</code> and an instance of it in place, keeping its ids and the sketch's constraints that place it (dropped when the sketch would not solve with them); undo step <code>Create Block Slot</code>; result as a sketch edit, with <code>block</code>, <code>name</code>, <code>sketch</code>, <code>instance</code></td></tr>
+<tr><td><code>rename_sketch_block</code></td><td><code>block</code> (a name or a number), <code>name</code></td><td>a name another block has is refused</td></tr>
+<tr><td><code>remove_sketch_block</code></td><td><code>block</code></td><td>refused in words while it has instances in sketches or blocks</td></tr>
+<tr><td><code>sketch.insert_block</code></td><td><code>sketch</code>, <code>block</code>, <code>at</code> ([x, y] or a point, default the origin), <code>angle</code> (radians)</td><td>Insert Block: an instance, its base point at <code>at</code>; refused into the block being edited or a block that holds it; result with <code>instance</code></td></tr>
+<tr><td><code>sketch.explode_block</code></td><td><code>sketch</code>, <code>instance</code> (<code>k9</code>)</td><td>Explode Block</td></tr>
+<tr><td><code>edit_sketch_block</code></td><td><code>block</code>, <code>sketch</code> and <code>instance</code> (in place)</td><td>Edit Block: opens it; result with the <code>sketch</code> it is open in and the <code>instance</code></td></tr>
+<tr><td><code>finish_sketch_block</code></td><td><code>cancel</code> (default false)</td><td>Finish Block: the open block taken (every instance follows; <code>warnings</code> count lost constraints) or left as it was</td></tr>
+</tbody></table></div>
+<div class="table"><table>
+<thead><tr><th>Query</th><th>Fields</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td><code>sketch_blocks</code></td><td></td><td><code>blocks</code>: <code>id</code>, <code>name</code>, <code>instances</code> (in sketches and blocks), <code>holds</code> (the blocks it holds), <code>entities</code>, <code>outline</code> (its curves as polylines in its frame, for a preview), <code>bounds</code> [x0, y0, x1, y1]; <code>open</code>: <code>sketch</code>, <code>instance</code>, <code>block</code> while a block is being edited</td></tr>
+</tbody></table></div>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

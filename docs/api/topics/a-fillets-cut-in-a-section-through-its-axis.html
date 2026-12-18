@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A fillet's cut in a section through its axis – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="a-fillets-cut-in-a-section-through-its-axis">A fillet's cut in a section through its axis</h1>
+<p>A section whose plane runs through a torus face's axis (a fillet round a turned part, between a bore and a shoulder; within 0.001 mm of the axis, the planar cut lines' tolerance) cuts the face along a circle of its tube's radius on each side of the axis; a section cuts a sphere face along a circle (the sphere's radius through its centre, smaller off it). Where the cut faces' outlines run along such a circle, its pieces are picks of the section view (<code>drawing_pick</code>, a dimension's clicks), as a planar face's cut line pieces are:</p>
+<ul>
+<li><code>{&quot;body&quot;, &quot;face&quot;, &quot;on_cut&quot;: [a, b]}</code>: the piece whole, seen end on as an arc of the circle (a whole circle where nothing breaks it). <code>on_cut</code> is the piece's middle in the face's own coordinates: on a torus the angle round its axis (radians, from the first of <code>face_axes(axis)</code> towards the second) and the tube's angle there (0 out from the axis, a quarter turn along it); on a sphere its longitude and latitude about the body's z axis. Each draw finds the piece that point lies on again, so a dimension on it follows the model (the fillet's radius changed).</li>
+<li>With <code>&quot;point&quot;: &quot;start&quot;</code> or <code>&quot;end&quot;</code>: an arc's ends, which a click takes where no edge's end is seen there; <code>&quot;center&quot;</code>: its centre.</li>
+<li><strong>Radius</strong> on a piece is the fillet's radius, <strong>Diameter</strong> twice it; <code>dimension</code> (Auto) makes a radius of an arc, a diameter of a whole circle. <code>drawing_pick</code> answers <code>&quot;seen&quot;: &quot;circle&quot;</code>, and <code>alone: true</code>.</li>
+<li>Where the view's torus outline arc seen from the side (<code>side</code>) lies on such a piece, the piece stands for it in the section's picks; a saved <code>side</code> pick still resolves as before. Views that are no sections, the straight cut lines of planar faces and of cylinders cut along their axis are unchanged. A torus cut off its axis leaves curves that are no circles, and offers no such pick. A piece has no extreme points of its own (its ends stand for them).</li>
+<li>A pick that no longer lies on a piece: <code>the point picked on the cut of the rounded face lies on no piece of it</code>; a section that no longer cuts the face in a circle: <code>the section's plane no longer cuts the rounded face in a circle</code>.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

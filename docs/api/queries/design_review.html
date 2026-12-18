@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>design_review – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="design_review"><code>design_review</code></h1>
+<p>Reviews the design against modeling and printing rules and lists the findings with their levels, messages and advice.</p>
+<p>A query of <a href="../topics/design-review.html">Design review</a>. Asked as <code>{&quot;query&quot;: &quot;design_review&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>scope</code></td><td></td><td></td><td></td><td>no</td><td>(<code>all</code> by default, a component uid or name, or an array of feature uids)</td></tr>
+<tr><td><code>checks</code></td><td></td><td></td><td></td><td></td><td>(rule ids; all when omitted, none for an empty array)</td></tr>
+<tr><td><code>print</code></td><td></td><td></td><td></td><td>no</td><td>(<code>auto</code> by default, <code>true</code>, <code>false</code>)</td></tr>
+</tbody></table></div>
+<p>The fields as the reference lists them; a blank Required means it does not say.</p>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;print&quot;: false,
+  &quot;query&quot;: &quot;design_review&quot;
+}</code></pre>
+<pre><code class="language-json">{
+  &quot;checks&quot;: [
+    &quot;failed-feature&quot;,
+    &quot;fixed-placement&quot;
+  ],
+  &quot;query&quot;: &quot;design_review&quot;,
+  &quot;scope&quot;: &quot;C2&quot;
+}</code></pre>
+<pre><code class="language-json">{
+  &quot;checks&quot;: [
+    &quot;sketch-underconstrained&quot;,
+    &quot;fixed-placement&quot;,
+    &quot;volatile-parent&quot;
+  ],
+  &quot;print&quot;: false,
+  &quot;query&quot;: &quot;design_review&quot;,
+  &quot;scope&quot;: [
+    &quot;F2&quot;,
+    &quot;F5&quot;
+  ]
+}</code></pre>
+<h2 id="result">Result</h2>
+<p><code>findings</code>: <code>rule</code>, <code>level</code> (<code>error</code>, <code>warning</code>, <code>info</code>, the Notice levels), <code>target</code> (feature uid, body uid, plate id or user parameter name), <code>message</code>, <code>advice</code>, <code>guide</code> (<code>topic</code>, <code>anchor</code>); <code>errors</code> (print checks that could not run: <code>rule</code>, <code>target</code>, <code>message</code>); <code>print</code> (<code>enabled</code>, <code>bodies</code>, <code>contexts</code>, <code>default_nozzle_diameter</code>, <code>default_layer_height</code>)</p>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li>Unknown components, feature uids and check ids are refused.</li></ul>
+<h2 id="in-the-reference">In the reference</h2>
+<p>A read-only review of the current design (<code>design_review</code>). It returns modeling guidance from the existing definitions and computed results; it does not repair references, change geometry, recompute or add an undo step. The ordinary non-print checks do not request meshes.</p>
+<p>Examples through the model query tool:</p>
+<pre><code class="language-json">{&quot;query&quot;: &quot;design_review&quot;, &quot;print&quot;: false}
+{&quot;query&quot;: &quot;design_review&quot;, &quot;scope&quot;: &quot;C2&quot;, &quot;checks&quot;: [&quot;failed-feature&quot;, &quot;fixed-placement&quot;]}
+{&quot;query&quot;: &quot;design_review&quot;, &quot;scope&quot;: [&quot;F2&quot;, &quot;F5&quot;], &quot;checks&quot;: [&quot;sketch-underconstrained&quot;, &quot;fixed-placement&quot;, &quot;volatile-parent&quot;], &quot;print&quot;: false}</code></pre>
+<p>A component scope selects features owned by that component; <code>C0</code> selects only the root's own features, while <code>all</code> selects the whole design. A feature array selects exactly those features, each once; an empty array selects none. Unknown components, feature uids and check ids are refused. User parameters are global, so <code>unused-parameter</code> runs only with scope <code>all</code>. Geometry and sketch guidance is for unsuppressed features before the timeline marker; names and grouping also describe rolled-back and suppressed definitions.</p>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/feature-definitions.html">Feature definitions</a></li>
+<li><a href="../topics/design-review.html">Design review</a></li>
+<li><a href="../topics/modeling-hints-in-mcp-command-results.html">Modeling hints in MCP command results</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

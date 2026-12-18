@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>set_component_material – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="set_component_material"><code>set_component_material</code></h1>
+<p>Sets a component's default material for its bodies without one of their own.</p>
+<p>A command of <a href="../topics/materials.html">Materials</a>. Run as <code>{&quot;cmd&quot;: &quot;set_component_material&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>component</code></td><td>string</td><td></td><td></td><td>yes</td><td>The component by uid (C0 the root) or name</td></tr>
+<tr><td><code>appearance_id</code></td><td>string</td><td></td><td></td><td>no</td><td>One of the material's appearances for its bodies without one of their own; left out: the material's default</td></tr>
+<tr><td><code>library</code></td><td>one of <code>base</code>, <code>user</code>, <code>project</code></td><td></td><td></td><td>no</td><td>The material is that library's item, copied into the design (or its copy reused) in the same undo step</td></tr>
+<tr><td><code>material</code></td><td>string or null</td><td></td><td></td><td>no</td><td>A material's id (with library: that library's item); null or left out: none of its own</td></tr>
+<tr><td><code>project</code></td><td>string</td><td></td><td></td><td>no</td><td>The project's folder, when the design is in one (the project library's place)</td></tr>
+</tbody></table></div>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;set_component_material&quot;,
+  &quot;component&quot;: &quot;C0&quot;,
+  &quot;material&quot;: &quot;pla&quot;
+}</code></pre>
+<h2 id="result">Result</h2>
+<p>undo step <code>Set Default Material of Arm</code> unless nothing changes; a library's item is copied in first (or the design's copy of it reused) in the same step</p>
+<p><code>{}</code>; one undo step <code>Set Default Material of Arm</code></p>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li><strong>A component's appearance.</strong> <code>set_component_material</code> takes <code>appearance_id</code> too: the appearance of the component's default material that its bodies without one of their own print with (left out: the material's default; refused without a material).</li>
+<li>A <em>default</em> that is none of these (a slicer import or an older version wrote the item without it) refuses only a change that names it (<code>appearance</code>): <code>edit_material</code> and <code>create_material</code> with a <code>library</code> (a rename, a density, print settings, a Duplicate of the item) and <code>merge_materials</code> go on.</li></ul>
+<h2 id="in-the-reference">In the reference</h2>
+<ul>
+<li><strong>A component's appearance.</strong> <code>set_component_material</code> takes <code>appearance_id</code> too: the appearance of the component's default material that its bodies without one of their own print with (left out: the material's default; refused without a material). The design file keeps it in the component's <code>component_materials</code> entry (<code>appearance</code>). A file whose entry names an appearance neither the design nor the library has (edited by hand) still opens: that appearance is dropped, the component keeps its material and shows the material's appearance, and <code>load_warnings</code> says so (<code>component_materials[0]: there is no appearance no_such_look; the component shows its material's</code>). The <code>materials</code> query gives a material's <code>component_appearances</code> (<code>{&quot;C2&quot;: &quot;plastic_black&quot;}</code>, only the components that chose one).</li>
+<li><strong>Outside the list.</strong> An appearance a body gets outside the list of the design's material it is made of joins that list for the design, in the same undo step: <code>set_body_appearance</code> (the Appearance command; not an <code>expression</code>), <code>set_body_material</code> and <code>set_component_material</code> with an <code>appearance_id</code>. A built-in material cannot change in a design: its list stays, and the body's appearance counts as set by hand. The model's own <code>set_body_appearance</code> (imports) adds nothing.</li>
+<li><strong>A library's material</strong> keeps its whole list: its file carries every appearance of the list that is not the library's, the default's in <code>appearance</code> as before and the others in <code>appearances</code> (in the list's order; left out when there are none, so a material of one appearance is written as before). <code>save_to_print_library</code>, <code>create_material</code> and <code>edit_material</code> with a <code>library</code> carry them from the design (or from the item duplicated). Inserting the item into a design (<code>copy_from_print_library</code>, a <code>library</code> named by <code>set_body_material</code> or <code>set_component_material</code>, <code>update_from_print_library</code>, <code>create_material</code> based on it) brings the whole list: a carried appearance the design does not have is added; one the design has of the same id and look is used; one of the same id and another look comes under a free id (<code>translucent_blue_1</code>) in its place of the list, and counts as the same when a newer version is compared. Another of the list that is neither the library's nor carried nor the design's is left out. A <em>default</em> that is none of these (a slicer import or an older version wrote the item without it) refuses only a change that names it (<code>appearance</code>): <code>edit_material</code> and <code>create_material</code> with a <code>library</code> (a rename, a density, print settings, a Duplicate of the item) and <code>merge_materials</code> go on. When it is the material's own color, <code>&lt;id&gt;_colour</code> of its id or of the one it was copied from (<code>based_on</code>), its <code>-</code> and <code>/</code> as <code>_</code> (<code>generic-tpu-bbl-a1m</code> → <code>generic_tpu_bbl_a1m_colour</code>), it is made again as an import makes it (the library's white plastic in the material's filament color: its own <code>filament_colour</code>, else a slicer's <code>default_filament_colour</code> it keeps, else the neutral gray <code>#BFBFBF</code>; named <code>&lt;name&gt; color</code>, an FDM plastic's look) and the file carries it from then on (a design copy showing it gets it too); another id stays the default, carried by none, and the answer's <code>warnings</code> names it (<code>material generic-tpu: there is no appearance lost_look; kept as its default</code>). <code>library_items</code> gives a library material row's <code>carried_appearances</code> (<code>id</code>, <code>name</code>, <code>base_color</code>, <code>display_color</code>), so that its appearances are named and coloured before the design has them.</li></ul>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/material-targets.html">Material targets</a></li>
+<li><a href="../topics/component-libraries.html#materials-of-inserted-components">Component libraries › Materials of inserted components</a></li>
+<li><a href="../topics/print-profiles.html">Print profiles</a></li>
+<li><a href="../topics/a-filaments-colour-is-its-appearance.html">A filament's colour is its appearance</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

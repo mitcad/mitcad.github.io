@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAM: Haas mills on the classic control and an example machine – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="cam-haas-mills-on-the-classic-control-and-an-example-machine">CAM: Haas mills on the classic control and an example machine</h1>
+<p>GitHub mitcad/: a milling dialect <code>haas_pre_ngc</code> (label <em>Haas pre-NGC</em>, <code>.nc</code> files) for Haas mills on the classic control, the generation before Haas's Next Generation Control, and MitCad's first built-in example machine, a Mini Mill on that control.</p>
+<ul>
+<li><strong><code>cam_dialects</code></strong> lists <code>{&quot;id&quot;: &quot;haas_pre_ngc&quot;, &quot;label&quot;: &quot;Haas pre-NGC&quot;, &quot;extension&quot;: &quot;nc&quot;}</code> with the other milling dialects, so a milling machine's <code>controller</code> and a setup's <code>dialect</code> take it, and <strong><code>cam_post</code></strong> writes it (docs/cam.md, <em>Post-processors</em>, Haas pre-NGC): <code>%</code> and the program number <code>O1000</code> around the program, every length, feed and dwell with its decimal point, no feed mode code (G93, G94, G95) at the start or after drilling, <code>T M6</code> with <code>G43 H</code> and nothing moving Z before the first length offset, one M code a line, canned cycles with <code>G98</code> and <code>G80</code>; a rapid across in X and Y together as <code>G1</code> at the machine's fastest cutting feed (the smaller of <code>max_feed</code> and <code>rapid_feed</code>), because the control's rapids move each axis at its own rate and so not in a straight line, and between two holes of a cycle across in X and Y the same <code>G1</code>, which ends the cycle, and the cycle again. Refused in words: mist coolant (&quot;Haas pre-NGC has no command for mist coolant; use flood coolant.&quot;) and air blast (&quot;Haas pre-NGC has no command for air blast.&quot;).</li>
+<li><strong><code>cam_library</code></strong> lists, after the user's and the project's machines, MitCad's example machines with <code>library</code> <code>examples</code>, <code>path</code> null and <code>in_design</code> the design's copy, if any: <code>haas-mini-mill-pre-ngc</code>, <em>Haas Mini Mill (pre-NGC)</em> on <code>haas_pre_ngc</code>, version 1, no tools.</li>
+<li><strong><code>cam_machine_from_library</code></strong> with <code>library</code> <code>examples</code> copies one into the design (<code>as_id</code> as for the libraries), its <code>origin</code> <code>{&quot;library&quot;: &quot;examples&quot;, &quot;id&quot;, &quot;version&quot;}</code>; the copy is edited like any machine and saved into the user's or the project's library with <code>cam_machine_to_library</code>. An unknown id is refused (&quot;MitCad has no example machine of that id.&quot;). <strong><code>cam_library_machine</code></strong> with <code>library</code> <code>examples</code> gives one whole (<code>path</code> null). The examples are read-only: the library commands (<code>cam_library_put</code>, <code>cam_library_delete</code>, the tool commands) take <code>user</code> and <code>project</code> only, as before.</li>
+<li>The dialect cannot be copied into a post of your own (<code>cam_my_post_template</code> refuses it as it refuses a dialect that writes more than such a post holds).</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

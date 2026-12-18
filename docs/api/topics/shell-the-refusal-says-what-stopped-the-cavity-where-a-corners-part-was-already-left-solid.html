@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shell: the refusal says what stopped the cavity where a corner's part was already left solid – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="shell-the-refusal-says-what-stopped-the-cavity-where-a-corners-part-was-already-left-solid">Shell: the refusal says what stopped the cavity where a corner's part was already left solid</h1>
+<p>Where the geometry kernel's offset of a Sharp shell fails, the cavity takes away the small parts no thicker than the wall (thin parts, plates, a part beyond an edge whose inside walls do not meet) and leaves them solid, with the faces round them extended over their feet. Where the cavity then still built nothing, the refusal named a corner whose faces have inside walls that do not meet (&quot;the faces that meet at a corner have inside walls that do not meet there at this thickness, so the wall cannot keep that corner sharp&quot;), even when the part at that corner had already been left solid: then the corner was not what stopped the shell.</p>
+<p>The cavity now records, for the shell being built, the faces of the parts it left solid and how its last inward offset failed (it is not valid, it fails, it crashes, it closes no solid, it is empty, it crosses itself everywhere). The refusal names only an unmet corner or edge none of whose faces belongs to such a part. Where every one has a face of such a part, it says what stopped the cavity: &quot;shell failed; the small parts no thicker than the wall are left solid, but the geometry kernel's inward offset of the rest of the body &lt;how it failed&gt;, so the inside of the wall cannot be built&quot;, with &quot;; the Rounded shell type builds the wall&quot; where it does. The detail names the faces of those parts (painted as the places) and keeps the kernel's own failure.</p>
+<ul>
+<li>A spline extrusion 2400 mm across with a boss whose side passes 0.00001 mm inside the top's edge by the outline's tip, and two square bosses (77 mm wall): the boss and the square bosses' plates left solid; the inward offset of the rest is not valid.</li>
+<li>With the shell changes it was checked together with, it builds: the boss is left solid and the shell warns that the wall does not fit under three faces.</li>
+<li>A ball with a flat top, two cylinders 0.00001 mm apart on it and a row of holes whose last runs under one of them (120 mm wall): the cylinders and that hole's ceiling left solid; the offset crashes, and with the holes filled it is not valid.</li>
+<li>A cylinder with two cylinders 0.00002 mm apart on its top and such a row of holes (72 mm wall): the same parts left solid; the offset raises a failure of its own, and with the holes filled it is not valid.</li>
+<li>Half a torus with two cylinders 0.0001 mm apart on its flat face and a row of holes (0.96 mm wall): the cylinders left solid, a hole's floor not; the first cavity hollows nothing, and with the holes filled the offset fails.</li></ul>
+<p>The other four are not built yet; why the kernel's offset of the body without those parts fails is still open. A probe takes it apart: <code>test_geometry_loft_shell probe_shell_cavity_offset &lt;body.brep&gt; &lt;thickness&gt;</code> on the body the cavity wrote with <code>MITCAD_SHELL_DUMP</code>: the cavity's own offset of it, of it with its faces on one surface unified, and of it healed, with the faults the checker finds and the input faces they come from. The probe is built only in a build configured with <code>-DMITCAD_SHELL_CAVITY_PROBE=ON</code>; the normal build and the checks leave it out.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

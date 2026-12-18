@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Texts in a sketch's DXF and Explode Text – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="texts-in-a-sketchs-dxf-and-explode-text">Texts in a sketch's DXF and Explode Text</h1>
+<p>A sketch text (and a QR code, a text with <code>code</code>) is no sketch geometry: the sketch keeps it in <code>texts</code> and lays its outlines out at every solve. Its glyph contours bound profiles, but they are no entities that Trim, Offset and the other sketch tools take. The outline pieces are straight lines and quadratic or cubic Bézier curves; each is exactly a sketch <code>line</code> or a <code>spline</code> of degree 2 or 3 by its control points with the default clamped knots on [0, 1], so both of the following lose nothing. The mapping is one (<code>piece</code>).</p>
+<p><strong>The DXF export.</strong> <code>export_sketch</code> writes each text's and QR code's outlines with the sketch's curves: every piece a LINE or a SPLINE (degree 2 or 3) on the layer <code>0</code>, so a cutting file has the letters and Insert DXF (<code>sketch.import_dxf</code>) reads them back as curves. <code>entities</code> counts them. A sketch that holds only a text is no longer an empty drawing.</p>
+<p><strong>Explode Text.</strong> <code>sketch.explode_text</code> replaces a text by plain sketch curves where it is laid out now:</p>
+<div class="table"><table>
+<thead><tr><th>Command</th><th>Fields</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>sketch.explode_text</code></td><td><code>sketch</code>, <code>text</code> (<code>t5</code>; a text or a QR code)</td><td>the editing commands' fields (<code>entities</code>: the new points and curves; <code>removed</code>: the text), <code>made</code> (the new curves in order: contour by contour, piece by piece), <code>rewritten</code> (<code>{&quot;uid&quot;, &quot;name&quot;}</code> of each later feature whose names of the text's pieces were rewritten), <code>warnings</code></td></tr>
+</tbody></table></div>
+<ul>
+<li>One <code>line</code> per straight piece and one <code>spline</code> per Bézier piece (its control points as points). The pieces of a contour share their end points, so each contour stays a closed chain and the same profile regions come out (the same areas). The curves are unconstrained and not construction. A text's frame rectangle or path curve stays as it is. A contour whose pieces do not join (the sketch's &quot;not closed&quot; warning) is left out, with a warning.</li>
+<li>A text that follows a text parameter is exploded with its current string; the parameter stays in the design (only the text's link to it goes).</li>
+<li>One undo step <code>Explode Text in Sketch1</code> and a work step <code>explode_text</code> (<a href="../topics/the-work-steps-of-a-sketch.html">work steps</a>). The app logs <code>Exploded text t2 in Sketch1: 46 curves</code>.</li>
+<li><strong>Later features keep working.</strong> The names later features use for the text's pieces are rewritten to the new curves' ids, as the 3D sketch conversion rewrites later features' paths: a profile region whose key names the text's contours (<code>r{t5.g2.c0}</code>, in a feature's profile of this sketch) takes the key of the region with the same area and centre after the explode; the faces, edges and vertices of the features that sweep the sketch's profiles take the new segments (<code>F3:side(t5.g2.c0)</code> becomes <code>F3:side(c12[c11,c13])</code>, <code>F3:end(r{t5.g2.c0})</code> the new region's cap; names in keys, a fillet's edge, the same way). A side face numbered <code>#k</code> among the pieces of one contour (the pieces of a split face are numbered in geometric order) takes the piece whose middle it passes nearest to, on the bodies before the explode. A face without <code>#k</code> means every piece: in a list (a fillet's <code>edges</code>) it becomes every piece's, and an edge numbered <code>#k</code> between such faces is the k-th piece's, in the order the old loop ran. The result's <code>rewritten</code> lists the features changed; the rewrite is part of the one undo step.</li>
+<li>A name that cannot be mapped stays as it was and is a warning, as for the other sketch edits that change the name of a region a later feature uses: <code>Fillet2 uses the edge E{…}, whose name changes: check it</code>; nothing is refused for it.</li>
+<li>Refused in words for a text that does not exist or has no outlines (a text of spaces).</li></ul>
+<p>A stencil font needs no bridges; with another font, lines drawn across an exploded text and trimmed (or a text left whole with bridges drawn over it) split its letters into separate profiles.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAM: Points profiles edited, copied and shown – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="cam-points-profiles-edited-copied-and-shown">CAM: Points profiles edited, copied and shown</h1>
+<p><strong>The eye</strong> is a profile's <code>visible</code> in <code>lathe.profiles</code>:</p>
+<pre><code class="language-json">{&quot;id&quot;: 1, &quot;name&quot;: &quot;Pin&quot;, &quot;points&quot;: [...], &quot;visible&quot;: false}</code></pre>
+<ul>
+<li><code>visible</code> (optional, default true): the profile is drawn in the view while its setup is shown. It is written only when false, so designs from before it open with every profile shown.</li>
+<li>It is display state, like a setup's <code>visible</code>: changing it puts no toolpath out of date.</li></ul>
+<p><strong>What a toolpath depends on.</strong> An operation's fingerprint counts only the profile it follows (<code>turning.profile</code>), and of that profile only its rows, with their values as the parameters evaluate them. Its name and its eye do not count. Adding a profile, copying one, renaming one, hiding one or editing another profile's rows leaves the generated toolpaths up to date. Editing the rows of the profile an operation follows puts that operation out of date, and so does a change of a parameter its rows use.</p>
+<p><strong>A copy</strong> is a new entry of <code>lathe.profiles</code> with a new <code>id</code> and the rows as they are. The application's Points Profile writes it with Save as a new profile. The original profile and the operations that follow it are unchanged.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

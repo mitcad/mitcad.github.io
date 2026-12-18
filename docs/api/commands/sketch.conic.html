@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sketch.conic – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="sketchconic"><code>sketch.conic</code></h1>
+<p>A conic curve from start to end whose end tangents meet at the shoulder apex (an ordinary point that constraints and dimensions hold), shaped by rho between 0 and 1: 0.5 a parabola, less an elliptical arc, more a hyperbolic one. Exactly the rational quadratic Bezier of start, apex and end with middle weight rho / (1 - rho). Refused in words for rho outside (0, 1), two of the points at one place and the apex on the line through the ends.</p>
+<p>A command of <a href="../topics/sketch-commands.html">Sketch commands</a>. Run as <code>{&quot;cmd&quot;: &quot;sketch.conic&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>apex</code></td><td>string or array of number or string</td><td>mm</td><td></td><td>yes</td><td>The shoulder: where its end tangents meet: an existing point &quot;p&lt;n&gt;&quot;, or [x, y] for a new point; a coordinate is a number (mm) or a text, an expression of parameters (&quot;w&quot;, &quot;w/2&quot;, &quot;h + 3&quot;), kept as a dimension from the sketch's origin so that the point follows the parameters (model_reference {&quot;section&quot;: &quot;Point coordinates as expressions&quot;})</td></tr>
+<tr><td><code>end</code></td><td>string or array of number or string</td><td>mm</td><td></td><td>yes</td><td>Where it ends: an existing point &quot;p&lt;n&gt;&quot;, or [x, y] for a new point; a coordinate is a number (mm) or a text, an expression of parameters (&quot;w&quot;, &quot;w/2&quot;, &quot;h + 3&quot;), kept as a dimension from the sketch's origin so that the point follows the parameters (model_reference {&quot;section&quot;: &quot;Point coordinates as expressions&quot;})</td></tr>
+<tr><td><code>sketch</code></td><td>string</td><td></td><td></td><td>yes</td><td>The sketch (a planar sketch's uid)</td></tr>
+<tr><td><code>start</code></td><td>string or array of number or string</td><td>mm</td><td></td><td>yes</td><td>Where it starts: an existing point &quot;p&lt;n&gt;&quot;, or [x, y] for a new point; a coordinate is a number (mm) or a text, an expression of parameters (&quot;w&quot;, &quot;w/2&quot;, &quot;h + 3&quot;), kept as a dimension from the sketch's origin so that the point follows the parameters (model_reference {&quot;section&quot;: &quot;Point coordinates as expressions&quot;})</td></tr>
+<tr><td><code>construction</code></td><td>boolean</td><td></td><td><code>false</code></td><td>no</td><td>A construction conic</td></tr>
+<tr><td><code>rho</code></td><td>number or string</td><td>mm or rad</td><td></td><td>no</td><td>Its Rho, 0.5 by default: a number, a parameter's name or an expression (then the conic follows it): a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (&quot;40 mm&quot;, &quot;w / 2&quot;, &quot;90 deg&quot;)</td></tr>
+</tbody></table></div>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;apex&quot;: [
+    10,
+    10
+  ],
+  &quot;cmd&quot;: &quot;sketch.conic&quot;,
+  &quot;end&quot;: [
+    20,
+    0
+  ],
+  &quot;rho&quot;: 0.7,
+  &quot;sketch&quot;: &quot;F1&quot;,
+  &quot;start&quot;: [
+    0,
+    0
+  ]
+}</code></pre>
+<h2 id="result">Result</h2>
+<p>made (the conic, c&lt;n&gt;).</p>
+<p>Notes: a conic whose end tangents meet at <code>apex</code>; <code>made</code> is the conic; refused in words for <code>rho</code> outside (0, 1), two of the points at one place and <code>apex</code> on the line through the ends; see Conic curves in a sketch</p>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li>a conic whose end tangents meet at <code>apex</code>; <code>made</code> is the conic; refused in words for <code>rho</code> outside (0, 1), two of the points at one place and <code>apex</code> on the line through the ends; see Conic curves in a sketch</li>
+<li>Refused in words for rho outside (0, 1), two of the points at one place and the apex on the line through the ends.</li></ul>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/conic-curves-in-a-sketch.html">Conic curves in a sketch</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Measure's live readout: boundary length and the click – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="measures-live-readout-boundary-length-and-the-click">Measure's live readout: boundary length and the click</h1>
+<p>The <code>measure</code> query's answer for a single face also has <code>boundary_length</code>, in mm: the face's outer boundary and every hole's boundary added together, each edge once; a seam (where a closed surface such as a cylinder's meets itself) and a degenerated edge (a cone's apex) bound nothing and are left out. Measure shows it as <strong>Total boundary length</strong>. A face with holes, planar or curved, also has <code>outer_boundary_length</code> and <code>inner_boundary_length</code> (<em>Measure: a planar face's Outer and Inner boundary lengths</em>, <em>Measure: a curved face's Outer and Inner boundary lengths</em>). The circle's <code>sweep</code> (2π for a full circle) tells a trimmed arc from a full circle; its chord is <code>2 · radius · sin(sweep / 2)</code>.</p>
+<p>The answer gives each such pick an <code>&quot;at&quot;</code> in the design's coordinates, placed as the pick is measured: by its occurrence and the explode view shown (<code>explode</code>). A datum is made where it is in the design, so its click is answered as given. Measure's callout of the last pick points there.</p>
+<pre><code class="language-json">{&quot;query&quot;: &quot;measure&quot;, &quot;a&quot;: {&quot;body&quot;: &quot;F4.b0&quot;, &quot;face&quot;: &quot;F4:end(r{c1})&quot;, &quot;occurrence&quot;: &quot;O1/O2&quot;},
+ &quot;a_at&quot;: [10, 5, 20]}
+→ {&quot;a&quot;: {&quot;kind&quot;: &quot;face&quot;, &quot;area&quot;: 400, &quot;boundary_length&quot;: 80, &quot;at&quot;: [88, 35, 61], …}}</code></pre>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

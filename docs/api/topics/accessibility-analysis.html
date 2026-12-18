@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accessibility analysis – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="accessibility-analysis">Accessibility analysis</h1>
+<p>Which faces of bodies a tool reaches from a direction or a plane, the rest of the design in its way; an analysis only. Worked out in Rust on the triangle meshes Print Analysis uses, in design coordinates; no kernel method of its own.</p>
+<p>Each triangle is sampled (up to 8 × 8 pieces, about one per 2 mm). A sample is reached, without a tool radius, when its face turns towards the tool (a face square to the direction is not) and the ray from it meets no triangle; with a tool radius <code>r</code>, when the ball of radius <code>r</code> touching the face from outside moves away without cutting into a triangle by more than the meshes' accuracy (three times the mesh deviation): the face may be square to the direction, not turned away, and a slot, hole or pocket corner narrower than the ball is not reached. The direction method goes to far away; the plane method goes square to the plane from either side and stops there (a sample on the plane is reached). A face is <code>accessible</code> when all its samples are reached, <code>inaccessible</code> when none is, else <code>partial</code>; areas are the mesh's.</p>
+<p>An accessibility analysis is kept in the document as an analysis with <code>&quot;type&quot;: &quot;accessibility&quot;</code> (default name <code>Accessibility1</code>, <code>Accessibility2</code>, …):</p>
+<pre><code class="language-json">{&quot;type&quot;: &quot;accessibility&quot;, &quot;bodies&quot;: [&quot;F2.b0&quot;], &quot;direction&quot;: {&quot;body&quot;: &quot;F2.b0&quot;, &quot;face&quot;: &quot;F2:end_a&quot;},
+ &quot;occurrence&quot;: &quot;O1&quot;, &quot;flip&quot;: false, &quot;tool_radius&quot;: 3, &quot;obstacles&quot;: [{&quot;body&quot;: &quot;F4.b0&quot;}, {&quot;occurrence&quot;: &quot;O2&quot;}]}</code></pre>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td><code>bodies</code></td><td>body uids, at least one, each where Print Analysis places it</td></tr>
+<tr><td><code>method</code></td><td><code>direction</code> (the default) or <code>plane</code></td></tr>
+<tr><td><code>direction</code></td><td>towards the tool, as a <a href="../topics/draft-analysis.html">draft analysis</a>' <code>pull</code>; left out: +Z. Not with the plane method</td></tr>
+<tr><td><code>plane</code></td><td>the plane method's plane (needed there; not with the direction method)</td></tr>
+<tr><td><code>occurrence</code></td><td>the direction's or plane's occurrence, as a section's</td></tr>
+<tr><td><code>flip</code></td><td>the direction reversed; not with the plane method</td></tr>
+<tr><td><code>tool_radius</code></td><td>mm, 0 or more (default 0: a ray)</td></tr>
+<tr><td><code>obstacles</code></td><td>picks <code>{&quot;body&quot;}</code> (its every placement), <code>{&quot;body&quot;, &quot;occurrence&quot;}</code> or <code>{&quot;occurrence&quot;}</code> (every body it places; <code>&quot;&quot;</code> all); empty: only the analysed bodies; left out: every shown body</td></tr>
+</tbody></table></div>
+<p>The analysed bodies are always in their own way. Other fields are refused; so are no body, a negative tool radius, the plane method without a plane, and a body, obstacle, occurrence or direction not there at the marker. The <code>analyses</code> query adds <code>approach</code> (<code>{&quot;direction&quot;: [x, y, z]}</code> or <code>{&quot;plane&quot;: {&quot;origin&quot;, &quot;normal&quot;}}</code>, design coordinates) or <code>error</code> in words. Reorient turns the direction and plane with the bodies.</p>
+<div class="table"><table>
+<thead><tr><th>Query</th><th>Fields</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>accessibility_analysis</code></td><td><code>bodies</code> (all at the marker when empty or left out), <code>method</code>, <code>direction</code>, <code>plane</code>, <code>occurrence</code>, <code>flip</code>, <code>tool_radius</code> (0), <code>obstacles</code> (every shown body when left out or null) as above, <code>deviation</code> (mm; the 3MF export's 0.03 when left out), <code>triangles</code> (true; false: the numbers and faces only)</td><td><code>direction</code> (unit, design coordinates) or <code>plane</code> {<code>origin</code>, <code>normal</code>}, <code>method</code>, <code>tool_radius</code>, <code>obstacles</code> (how many placed bodies are in the way), <code>bodies</code>: [{<code>body</code>, <code>name</code>, <code>area</code>, <code>accessible_area</code>, <code>partial_area</code>, <code>inaccessible_area</code> (mm²), <code>accessible_share</code>, <code>partial_share</code>, <code>inaccessible_share</code> (0 to 1), <code>reached_area</code>, <code>reached_share</code>, <code>faces</code>: [{<code>face</code> (its topological name; null for a mesh body), <code>index</code> (in the kernel's order), <code>class</code>, <code>area</code>, <code>reached_share</code>, <code>min</code>, <code>max</code> (the box around it, design coordinates)}], <code>triangles</code>: {<code>accessible</code>, <code>partial</code>, <code>inaccessible</code>: [[x, y, z, x, y, z, x, y, z], …] (each face's triangles in its face's class)}}], and <code>area</code>, the three classes' areas and shares, <code>reached_area</code> and <code>reached_share</code> of all of them</td></tr>
+</tbody></table></div>
+<p>A body, reference or obstacle that is gone answers <code>{&quot;error&quot;: ...}</code>; settings out of range and unknown fields are refused. It runs as a model job that can be cancelled, and results are kept by the bodies' shapes and placements, the mesh tolerance and the settings. In the application: Inspect › Accessibility Analysis (app/COMMANDS.md).</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

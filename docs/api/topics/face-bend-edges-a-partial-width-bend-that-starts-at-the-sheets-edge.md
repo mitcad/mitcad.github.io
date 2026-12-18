@@ -1,0 +1,3 @@
+# Face Bend Edges: a partial-width bend that starts at the sheet's edge
+
+A `sheet_face` with `body` and `bend_edges` whose face lies one bend radius out from the sheet's edge (its inner surface `r` from the edge's end face, within the sheet's thickness of it, so `r <= t`) is bent from the sheet's edge itself: the panel is not cut back to a setback line, and a tab on part of the edge only takes the rules' bend reliefs beside the bend's ends inside the edge (their depth from the edge). The bend then runs over the piece of the sheet's edge between the reliefs, which `bend_part` finds among the panel's free edges on the edge's line after the cut, as a flange at position `edge` does.

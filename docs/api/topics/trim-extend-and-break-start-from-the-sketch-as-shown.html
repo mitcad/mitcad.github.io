@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trim, Extend and Break start from the sketch as shown – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="trim-extend-and-break-start-from-the-sketch-as-shown">Trim, Extend and Break start from the sketch as shown</h1>
+<p><code>sketch.trim</code>, <code>sketch.extend</code> and <code>sketch.break</code> first store the positions of the sketch as it solves now (as shown) in its definition, and the solve after the edit starts from them. The stored positions are not those shown after a parameter changes outside the sketch (the Parameters dialog, an expression of a dimension): the sketch shows its solve with the new values, while its definition keeps the positions of the last edit. The edit makes the solve another system (a trimmed circle becomes an arc, whose radius is its ends' distance from the centre), and from the stored positions that system could solve to another of the sketch's solutions: a click on a circle's cap above a chord whose ends are held on the circle removed nothing that was shown, the chord's far end went across to its other end and a point held on the circle went to the other side. Now the cap goes between the chord's ends, the rest of the circle becomes an arc ending at them, and the chord and everything else stay where they were shown; one undo brings the circle back.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

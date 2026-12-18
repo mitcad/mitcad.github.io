@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drawings: the dimensioning standard – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="drawings-the-dimensioning-standard">Drawings: the dimensioning standard</h1>
+<p>A drawing's dimensions are written to ISO 129-1 (the default) or ASME Y14.5. It is the drawing's, beside its decimals and letters' height (<em>Drawing defaults, sketches, patterns and turned views</em>); the model's 3D annotations keep ISO 129-1.</p>
+<ul>
+<li><strong>Commands.</strong> <code>add_drawing</code> takes <code>standard</code> (<code>iso</code>, <code>asme</code>); left out, the template's (<code>template</code>), else <code>iso</code>. <code>edit_drawing</code> takes <code>standard</code> (undo step <code>Edit Drawing1</code>): every dimension of the drawing follows. The <code>drawing</code> query gives <code>standard</code>. File: the drawing's <code>defaults.standard</code>, left out for <code>iso</code>, so drawings and files of before open as ISO and are written as they were.</li>
+<li><strong>Templates.</strong> A template's optional <code>standard</code> is what a drawing made with it starts with, as its <code>projection</code>: the built-in ANSI template's is <code>asme</code>, ISO's <code>iso</code>. <code>save_drawing_template</code> keeps the drawing's.</li>
+<li><strong>ASME layout.</strong> Linear, aligned, angular and ordinate values (their tolerances with them) are written horizontal, reading from the bottom of the sheet: a linear's or an aligned one's in a break of its dimension line, an angle's in a break of its arc, centred there; an ordinate's beyond its line's end. A value that does not fit between the feet (its box and the text gap on each side) goes beyond the line's end, past an arrow, the line run on to it (a short upright one on an elbow; one that fits with no room for the arrows beside it keeps its place and has the arrows outside:, below); an angle's outside the arc. The text offset keeps its meaning: along the line (the way ISO's text reads) and across it; the break follows the text while it sits on the line, and a text moved past an end has the line run on to it. Placing and dragging (<code>placed_at</code>, <code>moved</code>) are as under ISO, except that a value drawn past the line's end starts its drag from there (below). Radius, diameter of a circle seen end on and leader texts stay horizontal on a shoulder (a radius's and a diameter's as below). The same layout serves the drawing editor and every export (PDF, SVG, DXF, DWG), and the retrieved sketch dimensions and the export's automatic overall dimensions of a kept drawing.</li>
+<li><strong>ASME values in inches.</strong> When the sheet's length unit is the inch, values have no unit after them (the title block's units field names it) and no zero before the decimal point: <code>.44</code>, deviations <code>+.005</code>/<code>-.005</code>, <code>±.002</code>. Millimetre values under ASME keep their leading zero; ISO drawings keep their text exactly.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

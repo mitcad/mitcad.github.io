@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mesh and CAD files over MCP – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="mesh-and-cad-files-over-mcp">Mesh and CAD files over MCP</h1>
+<p><code>import_file</code> is a file command, which MCP's <code>model_command</code> refuses. An agent imports a mesh or CAD file with the MCP tool <code>model_import</code> instead (&quot;Mesh and CAD files: model_import&quot;). It runs <code>import_file</code> on a file the connection may read: in the headless server's workspace, or live in a folder for designs. Instead of a path, it takes the file's bytes in base64 (<code>data</code>, at most 4 MiB of file) with <code>filename</code>. Those bytes are written to a private file named <code>filename</code>, imported and removed. So the base feature's <code>source</code> and the undo step (<code>Import ramp.stl</code>) name the file as the agent sent it.</p>
+<p><code>name</code>, <code>unit_mm</code> and <code>wrap</code> are <code>import_file</code>'s, passed on as they are. The formats are <code>import_file</code>'s (Files); the imports of designs with their history are not among them. The answer holds <code>import_file</code>'s result. Live, the import is one undo step labelled (agent).</p>
+<p><code>model_command</code> refuses <code>{&quot;cmd&quot;: &quot;import_file&quot;, ...}</code> with a pointer to <code>model_import</code>.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

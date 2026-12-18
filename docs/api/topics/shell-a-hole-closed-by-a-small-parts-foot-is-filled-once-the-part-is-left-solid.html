@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shell: a hole closed by a small part's foot is filled once the part is left solid – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="shell-a-hole-closed-by-a-small-parts-foot-is-filled-once-the-part-is-left-solid">Shell: a hole closed by a small part's foot is filled once the part is left solid</h1>
+<p>A closed Sharp <code>shell</code> of a body with a row of holes whose last hole runs under a small part (two cylinders a hair apart on the face the holes start from, each no thicker than the wall) was refused. The cavity left the cylinders solid and, on the body without them, filled the cuts along cylinders, but not the last hole: it was a cut beside a thin part, as it met the cylinders along the piece of their foot that closes it. That hole lies nearer the body's side than the wall, so the inward offset of the body with only the other holes filled was not valid, or failed.</p>
+<p>The piece of the foot over the hole is a floor of the hole's own cut. A cut's wall that meets a thin part only along a floor of its own cut is no longer beside the part once the parts are taken away: the hole, open at that end now, is filled with the others, and the cavity is the inward offset of the body without the holes less each hole grown by the wall. Where the parts cannot be taken away, every face beside them stays so, as before; the bore a modelled thread runs along meets its teeth themselves and is left unfilled as before.</p>
+<p>The fourth, a spline extrusion with a boss 0.00001 mm inside its tip and two square bosses (77 mm wall), has no hole and is not changed by this rule; it builds on the current code, with the bosses left solid and the warning that the wall does not fit under them.</p>
+<p>Code: <code>without_thin_parts</code>.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

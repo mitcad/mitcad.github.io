@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sheet_cut – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="sheet_cut"><code>sheet_cut</code></h1>
+<p>A developed <code>sheet_cut</code> (the Type Profiles, Cut across bends) took a sketch on the front or the back surface of its <code>stationary</code> panel only; a sketch on a plane between a channel's two flanges was…</p>
+<p>A feature definition of type <code>sheet_cut</code> is the <code>def</code> of <a href="../commands/add_feature.html">add_feature</a> and <a href="../commands/edit_feature.html">edit_feature</a>, and what the <code>feature</code> query gives; its section: <a href="../topics/sheet-cut-from-a-sketch-parallel-to-its-face-on-one-face-or-two.html">Sheet Cut from a sketch parallel to its face, on one face or two</a>.</p>
+<h2 id="fields">Fields</h2>
+<p>The section below describes its fields.</p>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;add_feature&quot;,
+  &quot;def&quot;: {
+    &quot;body&quot;: &quot;F3.b0&quot;,
+    &quot;open_bends&quot;: [
+      {
+        &quot;feature&quot;: &quot;F4&quot;,
+        &quot;slot&quot;: 0
+      },
+      {
+        &quot;feature&quot;: &quot;F5&quot;,
+        &quot;slot&quot;: 0
+      }
+    ],
+    &quot;profiles&quot;: [
+      {
+        &quot;region&quot;: &quot;r{c1[c4,c2],c2[c1,c3],c3[c2,c4],c4[c3,c1]}&quot;,
+        &quot;sketch&quot;: &quot;F7&quot;
+      }
+    ],
+    &quot;second_stationary&quot;: {
+      &quot;feature&quot;: &quot;F5&quot;,
+      &quot;slot&quot;: 0
+    },
+    &quot;stationary&quot;: {
+      &quot;feature&quot;: &quot;F4&quot;,
+      &quot;slot&quot;: 0
+    },
+    &quot;type&quot;: &quot;sheet_cut&quot;
+  }
+}</code></pre>
+<h2 id="in-the-reference">In the reference</h2>
+<pre><code class="language-json">{&quot;type&quot;:&quot;sheet_cut&quot;,&quot;body&quot;:&quot;F3.b0&quot;,&quot;stationary&quot;:{&quot;feature&quot;:&quot;F4&quot;,&quot;slot&quot;:0},
+ &quot;second_stationary&quot;:{&quot;feature&quot;:&quot;F5&quot;,&quot;slot&quot;:0},
+ &quot;open_bends&quot;:[{&quot;feature&quot;:&quot;F4&quot;,&quot;slot&quot;:0},{&quot;feature&quot;:&quot;F5&quot;,&quot;slot&quot;:0}],
+ &quot;profiles&quot;:[{&quot;sketch&quot;:&quot;F7&quot;,&quot;region&quot;:&quot;r{c1[c4,c2],c2[c1,c3],c3[c2,c4],c4[c3,c1]}&quot;}]}</code></pre>
+<p>A developed <code>sheet_cut</code> (the Type Profiles, Cut across bends) took a sketch on the front or the back surface of its <code>stationary</code> panel only; a sketch on a plane between a channel's two flanges was refused (&quot;the cut sketch … is not on a surface of the developed …&quot;), so a cutout dimensioned once on the channel's mid-plane could not be cut across a flange's bend, and not into both flanges at once.</p>
+<ul>
+<li><strong>A sketch on any parallel plane.</strong> Each sketch may lie on the <code>stationary</code> panel or on any plane parallel to it: in front of it, behind it, inside the material or between two walls (<code>sketch_parallel_map</code>). Its profiles are projected along the panel's normal into the panel's chart, which is the same map a sketch on the face had, and cut as before: the bends of <code>open_bends</code> developed, every chart in the panel's developed plane trimmed, the input configuration restored. A cut from a parallel plane therefore takes exactly what the same profiles drawn on the face take, across bends too; the Flat Pattern, Unfold and Refold follow it as they follow any developed cut. A sketch that is not parallel to the face is refused: &quot;the cut's sketch is not parallel to the face it cuts: draw it on that face or on a plane parallel to it&quot;.</li>
+<li><strong>A second face.</strong> <code>second_stationary</code> (optional; saved only when set) names a second flat panel, such as the other flange of a U-channel. The same profiles are projected onto it along its normal and cut there, after the first face, in the second panel's developed plane. Each bend of <code>open_bends</code> is developed with the face nearer to it through the sheet's seams (counted in material domains crossed; the first face on a tie or when neither reaches it, <code>bends_by_panel</code>), so a channel's flanges each open the bend that joins them to the web. Every sketch must be parallel to both faces. Refused: the same panel twice (&quot;the sheet cut's two faces are the same face&quot;), two faces in one plane (&quot;… lie in one plane: one of them cuts both&quot;), a second face on a lofted flange's sheet, and <code>second_stationary</code> with the modes <code>straight</code> and <code>plane</code>. Profiles that reach one face only give the warning &quot;the cut profiles do not reach the material of one of its two faces&quot;; profiles that reach neither keep the old warning.</li>
+<li><strong>Unchanged.</strong> <code>sketch_surface_map</code>, which Perforate, Bead and Punch use, still takes a sketch on the front or back surface only; Sheet Cut's Types Straight (also with Symmetric) and To Plane, cuts without <code>second_stationary</code> and those the imports make read and evaluate as before. Patterns and mirrors repeat a developed cut's material change whatever plane its sketch lies on, and an edit of the sketch's plane offset leaves such a cut as it was.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

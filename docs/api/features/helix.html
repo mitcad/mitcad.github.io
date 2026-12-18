@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>helix – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="helix"><code>helix</code></h1>
+<p>The profiles turn about the axis (a line reference, as a revolve's) while they move along its direction (against it with <code>flip</code>): <code>revolutions</code> turns (need not be whole) rising <code>pitch</code> each,…</p>
+<p>A feature definition of type <code>helix</code> is the <code>def</code> of <a href="../commands/add_feature.html">add_feature</a> and <a href="../commands/edit_feature.html">edit_feature</a>, and what the <code>feature</code> query gives; its section: <a href="../topics/feature-definitions.html#helix">Feature definitions › helix</a>.</p>
+<h2 id="fields">Fields</h2>
+<p>The section below describes its fields.</p>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;add_feature&quot;,
+  &quot;def&quot;: {
+    &quot;axis&quot;: &quot;z&quot;,
+    &quot;flip&quot;: false,
+    &quot;left_handed&quot;: false,
+    &quot;operation&quot;: &quot;new_body&quot;,
+    &quot;pitch&quot;: 5,
+    &quot;profiles&quot;: [
+      {
+        &quot;region&quot;: &quot;r{c1}&quot;,
+        &quot;sketch&quot;: &quot;F1&quot;
+      }
+    ],
+    &quot;revolutions&quot;: 4,
+    &quot;type&quot;: &quot;helix&quot;
+  }
+}</code></pre>
+<h2 id="in-the-reference">In the reference</h2>
+<pre><code class="language-json">{&quot;type&quot;: &quot;helix&quot;, &quot;profiles&quot;: [{&quot;sketch&quot;: &quot;F1&quot;, &quot;region&quot;: &quot;r{c1}&quot;}],
+ &quot;axis&quot;: &quot;z&quot;, &quot;pitch&quot;: 5, &quot;revolutions&quot;: 4, &quot;left_handed&quot;: false, &quot;flip&quot;: false,
+ &quot;operation&quot;: &quot;new_body&quot;}</code></pre>
+<p>The profiles turn about the axis (a line reference, as a revolve's) while they move along its direction (against it with <code>flip</code>): <code>revolutions</code> turns (need not be whole) rising <code>pitch</code> each, right-handed about the direction of travel unless <code>left_handed</code>. Every section of the result in a plane through the axis is the profile turned there (a screw motion; a coil's sections are instead fixed shapes at right angles to its helix). A height is given as a ratio: <code>&quot;&lt;height&gt; / &lt;pitch&gt;&quot;</code> for <code>revolutions</code> or <code>&quot;&lt;height&gt; / &lt;revolutions&gt;&quot;</code> for <code>pitch</code> (as the FreeCAD import and the application write it). <code>operation</code> and <code>participants</code> as for extrude. A profile longer along the axis than the pitch overlaps its next turn: the tool is the union of the turns. With <code>surface</code> it makes surface bodies of the profiles' walls and of open or closed sketch <code>curves</code> instead, a helicoid from a line (Surface Helix).</p>
+<p><code>growth</code> (a length, optional) widens the helix: the profiles move that far out from the axis per turn (negative: in); a cone's angle is the growth <code>pitch * tan(angle)</code>. <code>construction</code> says how a growth is built:</p>
+<ul>
+<li><code>&quot;mitcad&quot;</code> (the default for commands): the screw motion, the profiles also moved out along the direction from the axis towards their centre (across their plane's normal when the centre is on the axis) in proportion to the turn. Every section in a plane through the axis is the profile turned there and moved out, the same for every profile position, growth sign and direction, so the volume of a profile in a plane through the axis is its area times <code>2 pi revolutions</code> times its centre's mean distance from the axis. A narrowing that would take the profiles to the axis fails.</li>
+<li><code>&quot;freecad&quot;</code> (what the FreeCAD import writes): as FreeCAD builds its conical and growing helices, so that they import exactly. The profiles follow the Frenet frame of a spiral of the same pitch and growth a hundred times as far from the axis, which FreeCAD raises along the axis by ten thousand times the profiles' height above the axis' origin when the growth is not positive (otherwise by that much of the origin's height); the profiles stay nearly in planes through the axis, and a narrowing helix whose profiles sit at the axis' origin runs the other way, as in FreeCAD.</li>
+<li><code>&quot;freecad_0_21&quot;</code> (what the FreeCAD import writes for files FreeCAD 0.21 saved): as FreeCAD 0.21 builds the same helices. The profiles move along that far spiral built in one piece per turn and raised along the axis by ten thousand times the profiles' height above the axis' origin (in every case), with their frame turned towards the same spiral lowered along the axis (an auxiliary spine taken at the same fraction of its length) instead of the Frenet frame. It differs from <code>&quot;freecad&quot;</code> most for a reversed narrowing helix and a left-handed growing one.</li></ul>
+<p>A growing helix always stores its construction. A command without one gives MitCad's, or keeps the construction of the helix it edits; in files written before the field (by the FreeCAD import) a growing helix without one is FreeCAD's, so it keeps its shape. Without a growth both are the screw motion and the field is left out unless given.</p>
+<p><code>start</code> and <code>end</code> (optional), each <code>{&quot;transition_angle&quot;: a, &quot;flat_angle&quot;: b}</code>, make flat ends as a coil's: over the transition the pitch changes linearly between zero at the outer end and <code>pitch</code>, and over the flat part the profiles turn without rising. They come in addition to the <code>revolutions</code>, which are the turns at the full pitch: the start's flat part comes first, then its transition, the turns, the end's transition and its flat part. With ends a growth follows the rise (the profiles move out by <code>growth</code> for every <code>pitch</code> they rise, so a cone's growth stays <code>pitch * tan(angle)</code> and the flat parts keep their distance from the axis), and the helix is built by MitCad's construction (<code>freecad</code> with ends is an error).</p>
+<p><code>piece_shift</code> (turns, optional, at least 0 and less than a third) shifts the seams of the pieces the helix is swept in (a third of a turn each): the shape is the same, but a boolean that failed or left part of the helix uncut where those seams meet the seams of the bodies' faces about the axis can work with them moved. The <code>.ipt</code> import tries a coil as decoded once more with <code>&quot;piece_shift&quot;: 1/6</code> when it does not give the file's state. Without it, a join, cut or intersection that fails, or whose result the geometry kernel's checker finds invalid, is tried once more with the seams shifted by a sixth of a turn, and the feature then has a warning that says so; a helix whose boolean works is built once, as before.</p>
+<p>A helix of one profile (of corners, no closed curve) touching one of the bodies' cylinders about the axis (a thread), whose turns do not overlap and whose seams are not shifted, is built as a B-rep whose faces each run all the turns, as the bodies stored in files keep threads: each edge of the profile sweeps one face (a B-spline surface whose rows of poles are the helices of the edge's poles, an exact cylinder for a straight side along the axis), the profile at both ends closing it (the sweep in pieces left a thread running out past the end face of a body in many small faces, some of them slivers, that a later union with that body's surroundings could not take).</p>
+<p>A side of such a profile on a cylinder as long as the pitch (at most one, more than one turn) makes the turns meet in one edge there, as the bodies stored in files have them: no strip of the cylinder is left between the turns, and a rolling ball rounds that crest. The solid holds a core beyond that side (out to a tenth of the pitch, at most a fifth of the room to the bodies' next cylinder beyond it; twice that at the side's middle), so that its turns join along faces instead of touching along an edge; along the bodies' faces on that cylinder the core lies where the boolean changes nothing. Beyond those faces the core is cut away over the whole helix, and the turns meet in an edge there too (a thread running out past a blind bore's bottom into the material). For the booleans the faces are split every third of a turn into pieces that share their surface, and the face merge after the boolean makes each face whole again. When the core cannot be cut away, the helix fails.</p>
+<p>Other helices with a side on a cylinder (more profiles, closed curves, overlapping turns, shifted seams, more than one side as long as the pitch) are swept in pieces, a side as long as the pitch moved 0.1 µm off its cylinder along the bodies' faces there (the shifted seams' retry), and their straight sides along the axis made exact cylinders.</p>
+<p>Faces: <code>side(&lt;segment&gt;)</code>, <code>start(&lt;region&gt;)</code> at the profile and <code>end(&lt;region&gt;)</code>.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

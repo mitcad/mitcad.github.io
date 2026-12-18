@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>suppress_feature – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="suppress_feature"><code>suppress_feature</code></h1>
+<p>Suppresses a feature, takes the suppression away, or makes it follow a condition. With dependents, the result lists in suppressed the features whose suppression changed (uids in timeline order).</p>
+<p>A command of <a href="../topics/commands.html#timeline-and-parameters">Commands › Timeline and parameters</a>. Run as <code>{&quot;cmd&quot;: &quot;suppress_feature&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>uid</code></td><td>string</td><td></td><td></td><td>yes</td><td>The feature</td></tr>
+<tr><td><code>dependents</code></td><td>boolean</td><td></td><td><code>false</code></td><td>no</td><td>When suppressing: also suppress the active features that depend on it, in the same undo step; one whose suppression follows a condition is left to it. Not with suppressed false or expression</td></tr>
+<tr><td><code>expression</code></td><td>string</td><td></td><td></td><td>no</td><td>Instead of suppressed: a condition the suppression follows (Holes = 'No'); &quot;&quot; removes it</td></tr>
+<tr><td><code>suppressed</code></td><td>boolean</td><td></td><td><code>true</code></td><td>no</td><td>true suppresses, false takes the suppression away</td></tr>
+</tbody></table></div>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;suppress_feature&quot;,
+  &quot;uid&quot;: &quot;F3&quot;
+}</code></pre>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;suppress_feature&quot;,
+  &quot;suppressed&quot;: false,
+  &quot;uid&quot;: &quot;F3&quot;
+}</code></pre>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;suppress_feature&quot;,
+  &quot;dependents&quot;: true,
+  &quot;uid&quot;: &quot;F2&quot;
+}</code></pre>
+<h2 id="result">Result</h2>
+<p>with <code>dependents</code> <code>suppressed</code>: the uids whose suppression changed, in timeline order</p>
+<p><code>expression</code>: a condition: suppressed while it holds (<code>Holes = 'No'</code>)</p>
+<p>Undo step: <code>Suppress Extrude2 When</code></p>
+<h2 id="in-the-reference">In the reference</h2>
+<ul>
+<li><strong>Values follow.</strong> Every command settles the bound values after its edit, in the same undo step: changing <code>Color</code> in Change Parameters, a configuration row, a CSV import or undo all switch the look. The value is stored next to the expression, so readers that ignore bindings (the exports, older versions) see the value as if it were set by hand.<ul>
+<li>A changed suppression recomputes from that feature on, as <code>suppress_feature</code> does; the features before it keep their results.</li>
+<li>Appearance, material and visibility recompute nothing.</li>
+<li>A material that follows an expression gives the body the new material's appearance by the rule of <a href="../topics/materials.html">Materials</a>: unless the body's appearance was set by hand or follows an expression of its own.</li></ul>
+</li></ul>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/commands.html">Commands</a></li>
+<li><a href="../topics/commands.html#suppressing-with-the-dependents">Commands › Timeline and parameters › Suppressing with the dependents</a></li>
+<li><a href="../topics/failed-features-in-command-results.html">Failed features in command results</a></li>
+<li><a href="../topics/bindings-values-from-expressions.html">Bindings: values from expressions</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

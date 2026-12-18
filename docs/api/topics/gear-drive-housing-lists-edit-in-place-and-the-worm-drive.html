@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gear Drive: housing, lists, edit in place and the worm drive – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="gear-drive-housing-lists-edit-in-place-and-the-worm-drive">Gear Drive: housing, lists, edit in place and the worm drive</h1>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;add_gear_drive&quot;, &quot;drive&quot;: {&quot;type&quot;: &quot;worm_drive&quot;, &quot;module&quot;: 2, &quot;face_width&quot;: 10,
+ &quot;wheel_teeth&quot;: 30, &quot;housing&quot;: true}}
+{&quot;cmd&quot;: &quot;add_gear_drive&quot;, &quot;drive&quot;: {&quot;type&quot;: &quot;gear_train&quot;, &quot;module&quot;: 2, &quot;face_width&quot;: 10,
+ &quot;teeth&quot;: [20, 40, 30], &quot;housing&quot;: true, &quot;housing_wall&quot;: 5, &quot;housing_clearance&quot;: 2}}</code></pre>
+<p><strong>Worm drive</strong> (<code>&quot;type&quot;: &quot;worm_drive&quot;</code>): a worm and its wheel at 90 degrees, both <a href="../topics/gears.html"><code>gear</code></a> features (<code>worm</code> and <code>worm_wheel</code>) made as components of their own. Its fields:</p>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td><code>module</code></td><td>the worm's axial module, the wheel's transverse one</td></tr>
+<tr><td><code>face_width</code></td><td>the wheel's; less than the worm's outside diameter</td></tr>
+<tr><td><code>starts</code></td><td>the worm's, a whole number from 1 to 8; 1 without it</td></tr>
+<tr><td><code>wheel_teeth</code></td><td>the wheel's (needed), a whole number of at least 5</td></tr>
+<tr><td><code>lead_angle</code></td><td>1 to 45 degrees; a worm 10 modules across without it (<code>atan(starts / 10)</code>)</td></tr>
+<tr><td><code>worm_length</code></td><td>along its axis, <code>(11 + 0.06 wheel_teeth)</code> modules without it</td></tr>
+<tr><td><code>left_handed</code></td><td>true: the worm and the wheel left-handed</td></tr>
+<tr><td><code>bore</code>, <code>worm_bore</code></td><td>the wheel's and the worm's plain bores</td></tr>
+</tbody></table></div>
+<p><code>pressure_angle</code> and <code>backlash</code> as for the other types; a <code>helix_angle</code> is refused (<code>a worm drive takes no helix angle: …</code>). The worm's and the wheel's own checks as gears refuse too (their threads, their bores), before anything is made. In the drive's component: the wheel (<code>Wheel</code>) on the xy plane about the z axis, the worm (<code>Worm</code>) meshing with it towards -y at the centre distance (<code>mesh_with</code>, angle -90 degrees), its axis along x through the wheel's middle plane, the middle of its length across the wheel's axis; each on a revolute joint (<code>Wheel Joint</code>, <code>Worm Joint</code>), and a <code>ratio</code> link <code>Worm Mesh</code> from the wheel's joint to the worm's of <code>-z2/z1</code> (<code>z2/z1</code> left-handed): a right-handed worm turning forward about its axis turns the wheel back about its own. The input is the worm's joint. <code>gear_drive_values</code> gives <code>ratio</code> (<code>z2/z1</code>, worm turns per wheel turn), <code>centre_distance</code>, <code>lead_angle</code>, <code>pitch_diameters</code> (<code>worm</code>, <code>wheel</code>), <code>worm_outside_diameter</code> and <code>worm_length</code>.</p>
+<p><strong>Housing</strong> (every type): <code>housing: true</code> makes a closed casing in the drive's component, a component of its own (<code>Housing</code>, its body a <code>box</code>) held by a rigid joint (<code>Housing Joint</code>) on the drive's own geometry:</p>
+<ul>
+<li>its inside (a <code>box</code> cut, <code>Housing Inside</code>) is the axis-aligned box, in the drive's coordinates, round the room every member takes, grown by <code>housing_clearance</code> (the module, at least 1 mm, without it): each gear a cylinder along its axis over its face width out to its tips (a ring to its rim, a worm wheel to its pitch radius and a module, a worm to its threads along its length), the carrier a disc, a rack a box from its back to its tips a module past each end, a bevel gear a cylinder from its back to its apex out to where its teeth reach on its back (its virtual gear's tip circle carried along the cone onto the plane the teeth are cut from), at least three modules past its pitch circle;</li>
+<li>its walls are <code>housing_wall</code> thick (twice the module, at least 3 mm, without it); a rack's casing is open at both ends of its travel;</li>
+<li>a bore (<code>Housing Bore 1</code>, …, a <code>cylinder</code> cut) along each shaft: the sun's and the carrier's, each shaft of a train (a compound train's shared shafts once), the pinion's, the wheel's and the worm's through both walls they meet; a bevel gear's from the apex out through the wall behind its back only. Its diameter is the shaft's gear's bore, or a third of its root diameter (of the smaller root on a compound train's shared shaft) without one.</li></ul>
+<p>The result's <code>housing</code>: <code>name</code>, <code>component</code>, <code>occurrence</code>, <code>feature</code>, <code>inside</code> and <code>outside</code> (<code>min</code>, <code>max</code>, in the drive's coordinates) and <code>bores</code> (<code>point</code>, <code>axis</code>, <code>diameter</code>, <code>through</code>); <code>gear_drive_values</code> gives <code>housing</code> (<code>wall</code>, <code>clearance</code>). <code>housing_wall</code> or <code>housing_clearance</code> without <code>housing</code> is refused.</p>
+<p><strong>The lists.</strong> Each component placed in a drive's component (its gears, the carrier, the rack, the housing) has <code>gear_drive</code> (<code>component</code>, <code>name</code>: the drive's) in the <code>parts_list</code> query's rows, in every view, and so in the Cut List's <code>other</code> rows (<code>build_cut_list</code>); the structured view lists them under the drive's component. The drive's own row has none.</p>
+<p><strong>Edit in place.</strong> The first gear's <code>drive</code> record keeps each made feature's role (<code>roles</code>: <code>Sun</code>, <code>Planet 2</code>, <code>Pin 1</code>, <code>Sun Joint</code>, <code>Planet 1 Mesh</code>, <code>Housing Bore 2</code>, …; a drive recorded before has its features' names, a bevel pair's two moves <code>Bevel Gear 1</code> and <code>Bevel Gear 2</code> by their order). A bevel pair keeps its two moves. Steps of new roles (a fourth planet, a housing turned on) are added; the features of roles the new definition does not make (the fourth planet again, a housing turned off, another type's members) are deleted afterwards, the latest first, and the edit is refused in words when another feature uses one (<code>the changed drive leaves out a part that other features use: …</code>). The contact set is made again. One undo step, <code>Edit Gear Drive</code>.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The sketch's axes and origin as entities – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="the-sketchs-axes-and-origin-as-entities">The sketch's axes and origin as entities</h1>
+<p>Constraints and dimensions refer to the sketch's own x and y axes and its origin through entities that stand for them, made on demand the first time something refers to them:</p>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;sketch.axis&quot;, &quot;sketch&quot;: &quot;F1&quot;, &quot;axis&quot;: &quot;x&quot;}
+→ {&quot;entity&quot;: &quot;c4&quot;, &quot;new&quot;: true, &quot;entities&quot;: [&quot;p5&quot;, &quot;c4&quot;], ...}
+{&quot;cmd&quot;: &quot;sketch.axis&quot;, &quot;sketch&quot;: &quot;F1&quot;, &quot;axis&quot;: &quot;x&quot;}
+→ {&quot;entity&quot;: &quot;c4&quot;, &quot;new&quot;: false, ...}</code></pre>
+<ul>
+<li><code>axis</code>: <code>&quot;x&quot;</code>, <code>&quot;y&quot;</code> or <code>&quot;origin&quot;</code> (anything else is refused: <code>unknown axis “z” (x, y or origin)</code>).</li>
+<li><strong>The origin</strong> is the sketch's fixed point stored at [0, 0] (the one drawing makes when it snaps to the origin): the first such point that is not projected. Without one, <code>sketch.axis</code> makes it.</li>
+<li><strong>An axis</strong> is a fixed construction line from the origin point (made first when there is none) to a fixed point 100 mm along the axis. The line and that far end carry <code>&quot;axis&quot;: &quot;x&quot;</code> (or <code>&quot;y&quot;</code>) in the sketch definition and the <code>sketch</code> query; the origin point does not. Only the line's direction counts: constraints and dimensions take it as the infinite axis (<code>coincident</code> puts a point on it, <code>point_line_distance</code> is a point's distance from it, <code>angle</code> a line's angle to it, <code>symmetric</code> mirrors about it), and as construction geometry it bounds no profile. The app draws the axis across the view instead of the line and does not show its far end (Sketch Dimension and the constraint tools).</li>
+<li><strong>One of each.</strong> An entity that is there is returned with <code>&quot;new&quot;: false</code>, and nothing changes: no undo step. A new one is one undo step <code>Axis in Sketch1</code>, and the result has the editing commands' fields (<code>entities</code>, <code>status</code>, …) besides <code>entity</code> and <code>&quot;new&quot;: true</code>. The app runs it inside the action that needs it and merges the steps (<code>merge_undo</code>), so undo takes the axis back with the constraint or dimension.</li>
+<li>Sketches saved before have no <code>axis</code> flags and read and save as they were. Copies (move, mirror, patterns) do not copy the flag. The DXF export (<code>export_sketch</code>) leaves the axes' lines out, also with <code>construction</code>.</li>
+<li><strong>Mirror about an axis</strong>: <code>sketch.mirror</code> takes <code>&quot;axis&quot;: &quot;x&quot;</code> or <code>&quot;y&quot;</code> as well as a line; the axis is made (as <code>sketch.axis</code> makes it) in the mirror's own undo step <code>Mirror in Sketch1</code>, and the copies are symmetric about it. Its made line's <code>c</code> id works as any line.</li>
+<li><strong>Not redundant</strong>: a fixed line whose both end points are fixed (an axis line, a projected line) is held in the solve by its points' fixes alone, so the sketch's <code>redundant</code> does not list it; the line stays <code>&quot;fixed&quot;: true</code> in the definition and the <code>sketch</code> query. So is every fixed curve made only of fixed points: an arc with its centre and ends, a spline with its control or fit points (as a projection makes them). A circle or an ellipse keeps its own fix (its radius), and a set of fixes that only repeat each other (a projected arc's three points, which its own equation ties; a projected circle's centre) is not listed either.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

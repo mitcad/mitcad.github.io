@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Combine Cut across the components of an assembly – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="a-combine-cut-across-the-components-of-an-assembly">A Combine Cut across the components of an assembly</h1>
+<p>A <code>combine</code> with the operation <code>cut</code> may take <code>cut_scope</code> in place of <code>target</code>: the occurrences it cuts, chosen as an Extrude cut's are (see the <code>extrude</code>'s <code>cut_scope</code>, and assembly cuts), with its tools (one or more solid bodies, united) as the one cutter (<code>scoped_cut</code>):</p>
+<pre><code class="language-json">{&quot;type&quot;: &quot;combine&quot;, &quot;tools&quot;: [&quot;F7.b0&quot;], &quot;operation&quot;: &quot;cut&quot;,
+ &quot;sheet_walls&quot;: &quot;square&quot;,
+ &quot;cut_scope&quot;: {&quot;context&quot;: {&quot;component&quot;: &quot;C0&quot;, &quot;occurrence&quot;: &quot;&quot;},
+   &quot;targets&quot;: {&quot;type&quot;: &quot;explicit&quot;, &quot;included&quot;: [
+     {&quot;component&quot;: &quot;C1&quot;, &quot;occurrence&quot;: &quot;O1&quot;},
+     {&quot;component&quot;: &quot;C2&quot;, &quot;occurrence&quot;: &quot;O2&quot;},
+     {&quot;component&quot;: &quot;C0&quot;, &quot;occurrence&quot;: &quot;&quot;}]}}}</code></pre>
+<ul>
+<li><strong>Where each target is cut.</strong> Each occurrence is cut in its own coordinates, the tools moved there: a component placed once in its definition, a linked component or one placed more than once machined at that occurrence only, its design and other occurrences as they were (<code>frames</code> kept, as an Extrude's); the Combine's own component (the context) in its definition. The tool bodies are no targets of their own cut; Keep Tools, the tools of other components (<code>{&quot;body&quot;, &quot;occurrence&quot;, &quot;context&quot;}</code>) and <code>clearance</code> are as a one-body combine's. The preview's <code>cut_targets</code> are the Affected components, as an Extrude cut's. A weld's solid bead (a body of the weld's component) is cut as any body; a cosmetic bead has none.</li>
+<li><strong>Refused, in words:</strong> a scope on a join or an intersection (&quot;only a cut takes its targets across the components of an assembly&quot;), a scope beside a <code>target</code> (&quot;a cut across the components of an assembly takes its targets from its scope, not a target body&quot;), a scope with <code>new_component</code>, and neither <code>target</code> nor scope (&quot;no target body selected&quot;); the scope's own refusals are an Extrude's.</li>
+<li><strong><code>sheet_walls</code></strong> (any combine cut, with or without a scope; refused on another operation: &quot;only a cut chooses the walls it leaves in sheet metal&quot;): <code>square</code> or <code>cutter</code>, as an Extrude cut's (&quot;An Extrude cut's walls in sheet metal&quot;); left out, as before. The sheet-domain adapter re-derives each sheet the cut reaches in its own component's coordinates (a sheet of another component than the Combine's, read there; a piece machined at an occurrence from the body it cut there, its sheet valid when re-derived), so <code>square</code> makes each sheet's walls square to its own faces and keeps its Flat Pattern.</li>
+<li><strong>What the tools' own walls cut, said before it is made.</strong> With <code>square</code>, a row of <code>cut_targets</code> whose bodies the cut cannot make square has <code>walls</code>: &quot;Not sheet metal: the tool's own walls are cut.&quot; (a body without a sheet: a solid, a bead, an imported body without sheet regions), &quot;No longer sheet metal, so its walls cannot be made square to the sheet: the tool's own walls are cut.&quot; (a sheet an earlier change invalidated, a fused weldment; the feature then warns &quot;a target the cut reaches is no longer sheet metal: an earlier change, such as fusing its parts into one body, took away the sheet regions and thickness its walls are made square to, so the tool's own walls are cut there&quot;), &quot;Its walls cannot be made square to the sheet: the tool's own walls are cut.&quot; (a sheet whose rebuild the adapter refuses, its reason in the warning).</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

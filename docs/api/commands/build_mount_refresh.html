@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>build_mount_refresh – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="build_mount_refresh"><code>build_mount_refresh</code></h1>
+<p>Brings a mounted component's holes along after a later timeline step moved it: its linked points and holes move to the marker, so that they are cut where it is now. One undo step.</p>
+<p>A command of <a href="../topics/mount-component.html">Mount Component</a>. Run as <code>{&quot;cmd&quot;: &quot;build_mount_refresh&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>component</code></td><td>string</td><td></td><td></td><td>yes</td><td>The mounted component (uid or name)</td></tr>
+</tbody></table></div>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;build_mount_refresh&quot;,
+  &quot;component&quot;: &quot;Bracket&quot;
+}</code></pre>
+<h2 id="result">Result</h2>
+<p>component. The build_mounts query says which mounts are out of date. model_reference {&quot;section&quot;: &quot;Mount Component&quot;}.</p>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li>Refused in words, with nothing changed: a component without bodies or with meshes only (<code>... needs a model with a solid to be mounted: a STEP, IGES or BRep file or a MitCad design; a mesh (STL, OBJ, glTF, 3MF) has no faces and holes to mount by</code>), a face that is not flat, a pick off the component, a hole not square to the face, no hole, a hole twice, a face name its frames use already.</li>
+<li><code>component</code>: a component of the design with its mount setup, by uid or name; its occurrence in the Build host that no joint places (one inserted at the origin) is the one placed, else a new one; a component mounted already is refused (repeat it, or mount a copy).</li>
+<li>Slot nut over no slot is refused.</li>
+<li>The profile's component must allow references to others and the component references from others (both by default); else it is refused in words.</li>
+<li><code>build_mount_edit</code> (<code>component</code> and any of <code>build_mount</code>'s <code>at</code>, <code>across</code>, <code>rotate</code>, <code>flip</code>, <code>side</code>, <code>face</code>, <code>holes</code>, <code>hole</code> and <code>hardware</code>; another field is refused) does so for all of them, the fields left out kept.</li>
+<li>A replacement without a mount setup is refused in words (<code>&lt;name&gt; has no mount setup: pick the face it lies on and its mount holes, then replace again</code>), with nothing changed: the old component stays.</li></ul>
+<h2 id="in-the-reference">In the reference</h2>
+<p>Build's Mount Component puts any component of the design (a bracket, a motor, a plate, a model inserted with Component from Web) on a profile's side by its <strong>mount setup</strong>, cuts its holes into the profile and, optionally, puts library screws in them. Everything it makes is ordinary design content: an occurrence placed by a joint, construction points, Hole features and fastener components, owned by the component's Build record (role <code>mounted</code>), as a connector owns its holes and fasteners.</p>
+<p><strong>Mount setup.</strong> <code>build_mount_setup</code> gives a component its mount face and holes, in the existing format: a <code>face</code> mount frame and <code>hole</code> mount frames with their <code>diameter</code> (<code>mount:&lt;name&gt;</code> joint origins, &quot;Mount frames&quot;):</p>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;build_mount_setup&quot;, &quot;component&quot;: &quot;Bracket&quot;,
+ &quot;face&quot;: {&quot;body&quot;: &quot;F3.b0&quot;, &quot;face&quot;: &quot;F3:bottom&quot;},
+ &quot;holes&quot;: [{&quot;body&quot;: &quot;F3.b0&quot;, &quot;edge&quot;: &quot;E{...|...}&quot;}, {&quot;body&quot;: &quot;F3.b0&quot;, &quot;face&quot;: &quot;F7:side(...)&quot;}],
+ &quot;name&quot;: &quot;base&quot;}</code></pre>
+<ul>
+<li><code>face</code> is a flat face of the component's bodies (of a STEP assembly's too: each frame goes into the component whose body it is on); <code>holes</code> round edges (a rim) or hole faces (STEP B-spline cylinders count), each square to the face. A hole frame lies where the hole's axis meets the face, on the rim there when one is (else on a fixed frame), its z out of the component through the face as the face frame's; <code>name</code> (<code>base</code> when left out) names the face frame, the holes are <code>hole_1</code>, <code>hole_2</code>, ... The answer: <code>{component, face: {feature, name}, holes: [{feature, name, diameter}]}</code>, one undo step <code>Mount Setup of &lt;name&gt;</code>.</li>
+<li>Refused in words, with nothing changed: a component without bodies or with meshes only (<code>... needs a model with a solid to be mounted: a STEP, IGES or BRep file or a MitCad design; a mesh (STL, OBJ, glTF, 3MF) has no faces and holes to mount by</code>), a face that is not flat, a pick off the component, a hole not square to the face, no hole, a hole twice, a face name its frames use already.</li>
+<li>The query <code>build_mount_holes</code> (<code>component</code>, <code>face</code>, optional <code>like</code>, a hole pick) lists the holes of the face: the round hole faces whose axes cross it square and open on it, each once, with <code>centre</code> (the component's coordinates), <code>world</code> (where the component is first placed), <code>diameter</code>, <code>edge</code> (the rim on the face) and <code>face</code>; with <code>like</code>, those of its diameter (within 0.01 mm): picking one hole offers all holes of its size. <code>setup</code> says whether the component has its mount setup (a face frame and a hole frame with a diameter); without <code>face</code> only that, with no holes.</li>
+<li>A frame's <code>diameter</code> (mm, a number or a value of the parameters) is for <code>hole</code> and <code>shaft</code> frames only and above 0; <code>library check</code> reads and compares it, and Publish to Library writes it into <code>mounts</code> (<em>Mount frames</em>).</li></ul>
+<p><strong>Mounting.</strong> <code>build_mount</code> (the query <code>build_mount_preview</code> takes the same fields and changes nothing):</p>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;build_mount&quot;, &quot;component&quot;: &quot;Bracket&quot;,
+ &quot;at&quot;: {&quot;occurrence&quot;: &quot;O2&quot;, &quot;geometry&quot;: {&quot;body&quot;: &quot;F5.b0&quot;, &quot;face&quot;: &quot;...&quot;},
+        &quot;point&quot;: [20, 0, 500], &quot;offset&quot;: 100, &quot;from&quot;: &quot;a&quot;},
+ &quot;across&quot;: 0, &quot;rotate&quot;: &quot;90 deg&quot;, &quot;flip&quot;: false,
+ &quot;hole&quot;: {&quot;kind&quot;: &quot;tapped&quot;, &quot;depth&quot;: &quot;first_wall&quot;},
+ &quot;hardware&quot;: {&quot;screw&quot;: &quot;iso4762&quot;, &quot;washer&quot;: true},
+ &quot;repeat&quot;: {&quot;count&quot;: 5, &quot;distance&quot;: 150}}</code></pre>
+<ul>
+<li><code>component</code>: a component of the design with its mount setup, by uid or name; its occurrence in the Build host that no joint places (one inserted at the origin) is the one placed, else a new one; a component mounted already is refused (repeat it, or mount a copy). <code>face</code> (its face frame, the first when left out) and <code>holes</code> (its hole frames, all when left out) choose among its frames.</li>
+<li><code>at</code>: the profile's side as Build's placements pick it (<code>occurrence</code> from the Build host, the side's face, the click), <code>offset</code> from <code>from</code> (<code>a</code>: the component's near face from end A; <code>b</code>: its far face from end B; <code>middle</code>: its middle from the profile's), or, without <code>offset</code>, the click (from end A). <code>side</code> names the side frame instead of the pick (a mount keeps it). A side with two or more slots takes the component centred across it; <code>across</code> (mm) moves it along the side's y. <code>rotate</code> turns it in quarter turns about the side's normal, <code>flip</code> end for end.</li>
+<li>The joint: a slider between the component's face frame and the side's frame, flipped (face to face), its slide bound to <code>from</code> as Build's side placements are (<code>build_edit</code> edits it; the assembly tools too), <code>angle</code> the turn, <code>x_offset</code>/<code>y_offset</code> the offset across.</li>
+<li><code>hole</code>: <code>kind</code> <code>none</code>, <code>drill</code>, <code>tapped</code> or <code>slot_nut</code> (an extensible list; when left out a slot nut where the hole lies over a slot, as connectors' holes, else a drilled hole); a drilled hole's <code>diameter</code> (the ISO 273 normal clearance of the screw size the component's hole is a clearance of when left out: 5.5 is M5, a 5.5 mm hole), a tapped hole's <code>thread</code> (that size, its bore the thread's minor diameter D1, as the Hole command cuts it); <code>depth</code> <code>first_wall</code> (to where the hole's axis first leaves the profile's material), <code>through</code> or <code>distance</code> with <code>distance</code> (mm). Slot nut over no slot is refused.</li>
+<li>Per hole, in the profile's component, after the joint: a construction point (<code>coordinates</code> of the component's hole frame, 0, 0, 0) linked by its <code>datum_links</code> to the component's occurrence, and a Hole placed <code>at</code> that point with <code>plane</code> the profile's side frame (<code>{&quot;mount&quot;: &quot;F5:mount(slot_x+_1)&quot;}</code>): it starts on the side's face, square to it, into the profile. Linked geometry reads the placements at its own place in the timeline, so the holes follow the component when its joint is edited or it is dragged. The profile's component must allow references to others and the component references from others (both by default); else it is refused in words.</li>
+<li><code>hardware</code> (optional): <code>screw</code> <code>iso4762</code>, <code>iso4017</code> or <code>iso10642</code> of MitCad's component library (<code>library</code>, <code>url</code>, <code>rev</code> name another), <code>washer</code> (ISO 7089; none under a countersunk head), <code>nut</code> (ISO 4032 behind a drilled hole, its bearing face against the first wall's inside), <code>slot_nut</code> (a library part held by its <code>slot</code> frame, for Slot nut holes), <code>screw_part</code>/<code>washer_part</code> (another library's part, in the row given), <code>length</code> (mm). The length when left out: the component's wall at the hole (measured beside the hole, as connectors' walls are), the washer, then 1.5 d in a tapped hole, the slot nut's height, or the first wall and the nut behind a drilled hole, rounded up to the next of the standard lengths (<code>SCREW_LENGTHS</code>); a wall not found is a warning and no screw. Each piece is a fastener component on the hole frame, <code>added_by</code> the mounted component.</li>
+<li><code>repeat</code> (K6): <code>count</code> mounts in all, each <code>distance</code> further along from the one before (towards end A from end B): the first the component itself, the others copies of it (Paste New), each its own component, joint, points, holes and hardware, their records' <code>set</code> the first; one undo step.</li>
+<li>The answer: <code>{component, occurrence, joint, points, holes, hardware, copies, warnings}</code>; the record's <code>mount</code> keeps the fields (without the click) to mount again. One undo step <code>Mount &lt;name&gt;</code>.</li></ul>
+<p><strong>Editing and keeping it up to date.</strong></p>
+<ul>
+<li><code>build_edit</code> of a mounted component (<code>at.offset</code>, <code>at.from</code>, <code>rotate</code>, <code>flip</code>) mounts it again: its joint, points and holes edited in place (the same uids), its hardware made anew. <code>build_mount_edit</code> (<code>component</code> and any of <code>build_mount</code>'s <code>at</code>, <code>across</code>, <code>rotate</code>, <code>flip</code>, <code>side</code>, <code>face</code>, <code>holes</code>, <code>hole</code> and <code>hardware</code>; another field is refused) does so for all of them, the fields left out kept.</li>
+<li>A timeline step added after the mount that moves the component (a new joint, a Move feature) is not seen by its points. The query <code>build_mounts</code> lists the mounted components with their <code>mount</code>, <code>out_of_date</code> and the <code>message</code> in words; <code>build_mount_refresh</code> (<code>component</code>) moves its points and holes to the marker, after that step, one undo step <code>Bring the holes of &lt;name&gt; along</code>.</li>
+<li><code>build_remove</code> of a mounted component takes its points, holes and hardware with it (as a connector's), and a joint on a frame of a component inside it.</li>
+<li>The Cut List lists its holes as the profile's machining (<code>at</code> the side frame of the Hole's placement); the linked points are not the profile's own features, so identical profiles stay grouped.</li>
+<li><code>part_info</code> reads a mounted component's mount frames from its own joint origins (and those of the components it holds), so that Build's rules see it as a part.</li></ul>
+<p><strong>Replace (Build-aware).</strong> After <code>replace_component</code> re-pointed what held the old component, a Build part's record moves to the replacement in the same undo step (the Replace's label), with what it added: a connector's holes and fasteners stay its own (the fasteners' <code>added_by</code> names the replacement). A mounted component's replacement that is a component of the design made later on the timeline is first followed by the mount: its joint, points and holes move, in their order, after the replacement's last feature, so that they can read its frames (left where they are when another feature before that place uses them; Replace then says what to move). A mounted component is mounted again by the replacement's mount setup: its points and holes on the same hole frames (else in their order) are edited in place, the same uids with new diameters; more holes are added; a point or hole no longer needed is deleted unless another feature uses it, else kept and reported in <code>warnings</code>; the screws are chosen again. A replacement without a mount setup is refused in words (<code>&lt;name&gt; has no mount setup: pick the face it lies on and its mount holes, then replace again</code>), with nothing changed: the old component stays.</p>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/mount-component-slot-nut-set-edit-replace-set-up-later.html">Mount Component: slot nut, set edit, Replace set up later</a></li>
+<li><a href="../topics/mount-component-patterns-the-features-of-a-mount.html">Mount Component: patterns, the features of a mount</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

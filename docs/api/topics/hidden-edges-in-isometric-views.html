@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hidden edges in isometric views – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="hidden-edges-in-isometric-views">Hidden edges in isometric views</h1>
+<p>An isometric drawing view draws its hidden edges with the hidden pen (<code>hidden</code>, dashed) when its style's <code>hidden_lines</code> is on, as the other views do; until now an isometric view drew none whatever its style. A view is isometric when its eye is one of the four isometric views' however it is turned on the sheet, or when it is projected from a corner of its parent (<code>side</code> <code>above_right</code> and the others); a detail of one is too. A section view, and a detail of one, still draws no hidden edges: its <code>no_hidden_lines</code> stays <code>&quot;section&quot;</code>. The <code>&quot;isometric&quot;</code> value of <code>no_hidden_lines</code> is gone: an isometric view's is null, its style decides.</p>
+<p>An isometric view's Hidden Edges is its own, never its parent's, and it starts off:</p>
+<ul>
+<li>A view's <code>style</code> is its own or its parent's; for an isometric view, <code>hidden_lines</code> comes only from its own style (a detail's chain down to the view it enlarges), so a corner view projected from a front view with Hidden Edges on starts without them.</li>
+<li><code>add_drawing_view</code> and <code>edit_drawing_view</code> with a <code>style</code> whose <code>hidden_lines</code> is true on an isometric view mark the view (<code>isometric_hidden_lines: true</code> in the design file, written only then); only a marked isometric view draws hidden edges. The <code>drawing</code> query's <code>style</code> of an unmarked isometric view has <code>hidden_lines</code> off.</li>
+<li>A drawing laid out by <code>add_drawing</code> with a <code>layout</code> (and <code>export_drawing</code> without a kept drawing) gives its isometric view no hidden edges, whatever the layout's <code>hidden_lines</code>.</li>
+<li>A design file written before has no mark: an isometric view saved with <code>hidden_lines</code> on in its style (which drew nothing) is read with it off, and is saved so again, so that every existing sheet and its exports look as they did. Turning it on in the view's panel or menu marks it.</li></ul>
+<p>A view of an explode view projects each part at its explode place, so its hidden edges are drawn there; the trail lines are drawn after the projection with their own phantom pen. The sheet, File › Print and the PDF, SVG, DXF and DWG exports draw the same lines.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

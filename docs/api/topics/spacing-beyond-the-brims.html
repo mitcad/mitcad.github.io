@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spacing beyond the brims – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="spacing-beyond-the-brims">Spacing beyond the brims</h1>
+<p>Two neighbours, in a row along X and between rows along Y, lie apart by the <strong>spacing</strong> plus how far each one's first layer reaches past it by the settings it prints with (a plate's pieces by the plate's, profile &lt; plate &lt; component &lt; occurrence &lt; body):</p>
+<ul>
+<li>its brim: <code>brim_width</code> plus <code>brim_separation</code> (the brim's gap from the piece), unless <code>brim_type</code> is <code>no_brim</code> or <code>inner_only</code>; <code>auto_brim</code> (and no <code>brim_type</code> at all) counts, as the slicer adds that brim to tall, narrow pieces;</li>
+<li>a skirt of its own (<code>skirt_per_object</code> on, <code>skirts</code> loops above 0): <code>skirt_distance</code> plus a nozzle's width (the printer's <code>nozzle_diameter</code>, else 0.4 mm) per loop;</li>
+<li>the further of the two; 0 without either. A piece of several bodies reaches as far as its furthest.</li></ul>
+<p>So two pieces with an 8 mm brim lie 8 + 5 + 8 = 21 mm apart, two without one 5 mm. The rows are wrapped and centred with the brims counted, and the warning that pieces do not fit on the bed gives their size with them (<code>… (they take 300 x 40 mm with their brims): …</code>).</p>
+<p><code>export</code> with <code>on_bed</code> (implied by <code>plates</code> and <code>plate</code>) takes <code>spacing</code>: the clearance in mm between two neighbours beyond their brims, 0 to 1000, 5 when left out, for slicer settings the export cannot see. Refused without <code>on_bed</code> and outside its range.</p>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;export&quot;, &quot;path&quot;: &quot;kit.3mf&quot;, &quot;plates&quot;: &quot;one_file&quot;, &quot;dialect&quot;: &quot;bambu_studio&quot;, &quot;spacing&quot;: 8}</code></pre>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

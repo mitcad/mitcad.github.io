@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arrows that slide on a view from an angle – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="arrows-that-slide-on-a-view-from-an-angle">Arrows that slide on a view from an angle</h1>
+<p>On a view that sees the model from an angle (an isometric or a given direction square to no planar face of the pick's body) only a dimension (linear, angle, radius, diameter, ordinate; a baseline and a chain series) takes its picks as points and measures their true distance. Every other annotation keeps the pick the view shows: a note's and a balloon's arrow, a datum label's triangle, a feature control frame's, a surface finish symbol's and a weld symbol's tip stay on the edge, so that <code>edit_drawing_annotation</code> with <code>slide</code> moves them along it each time, one undo step each (<code>Move balloon 6 of Drawing1</code>), as on a view square to the model (<em>Moving a note's or a balloon's arrow</em>). The same holds where they are placed (<code>add_drawing_annotation</code>, the placing preview), laid out on the sheet and edited with <code>at</code>, <code>shift</code>, <code>picks</code> or <code>reach</code>. An annotation placed before keeps its look: its tip was already on the edge. Dimensions' values, aligned dimensions' true lengths and the refusal of foreshortened ones (<code>the view looks at the model from an angle: …</code>) are unchanged.</p>
+<p>A slide that cannot move the tip is no longer silent: the edit succeeds, nothing changes and no undo step is added, and the result carries a <code>warning</code> in words: <code>the arrow is on a point and cannot slide</code> for a point pick (which keeps its point, as documented), <code>the arrow cannot slide further along its edge</code> when the drag ends where the tip already is (a note's or a balloon's arrow at its edge's end, dragged on past it). The application shows it as the sheet's hint after the drag.</p>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;edit_drawing_annotation&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;annotation&quot;: 7, &quot;slide&quot;: [0, 5]}
+→ {&quot;drawing&quot;: &quot;D1&quot;, &quot;annotation&quot;: 7, &quot;warning&quot;: &quot;the arrow is on a point and cannot slide&quot;}</code></pre>
+<p><strong>model_export and its defaults.</strong> <code>model_export</code> no longer refuses a field given at its schema's default, or null, where the export does not take it: <code>labels</code> false without <code>cut_sheet</code> (a drawing's PDF or SVG with <code>&quot;labels&quot;: false</code>, as a client that fills the schema's defaults sends it), <code>points</code> true without <code>sketch</code>, and <code>on_bed</code> false, <code>center</code>, <code>drop</code> and <code>auto_orient</code> true, <code>spacing</code> 5, <code>print_colors</code> false, <code>effort</code> 100, <code>velocity</code> 1 for a format that does not take them; such a field is not passed on (the export takes the same default). A value that asks for something is refused as before: <code>labels</code> true without <code>cut_sheet</code> (<code>labels is only accepted with cut_sheet</code>), <code>points</code> false without <code>sketch</code>, a bed field other than its default for a PDF.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

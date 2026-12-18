@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Replace Component with a STEP, IGES or board file – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="replace-component-with-a-step-iges-or-board-file">Replace Component with a STEP, IGES or board file</h1>
+<p><code>replace_component</code>'s <code>path</code> takes, beside a design file, a STEP or IGES file (<code>.step</code>, <code>.stp</code>, <code>.iges</code>, <code>.igs</code>, any case) and a circuit board's <code>.kicad_pcb</code>:</p>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;replace_component&quot;, &quot;occurrence&quot;: &quot;O3&quot;, &quot;path&quot;: &quot;parts/HD-45.step&quot;}
+{&quot;cmd&quot;: &quot;replace_component&quot;, &quot;occurrence&quot;: &quot;O3&quot;, &quot;path&quot;: &quot;boards/switchover.kicad_pcb&quot;}</code></pre>
+<ul>
+<li><strong>STEP or IGES:</strong> the file comes in as <code>import_file</code> with <code>wrap</code> brings it in (Import's New Component): a copy in a new component named after the file, placed in the active component, then put in the old one's places as a design is. <code>structure</code> (<code>components</code>, the default, or <code>base</code>, as <code>import_file</code>'s) says how a STEP assembly comes in; it is refused with any other file. A STEP or IGES file is never linked: <code>link</code> left out or false; <code>link: true</code> is refused (&quot;a STEP or IGES file comes in as a copy; it cannot be linked&quot;). A changed file is not followed: replace the component again.</li>
+<li><strong>Board:</strong> the file is linked as <code>insert_board</code> links it, read with the replaced component's board options (<code>board_options</code>) when it was a board, else with <code>insert_board</code>'s defaults; the link records the new path (relative to <code>base</code> as <code>insert_board</code> records it), so a board whose file moved is linked to it again. <code>link</code> left out or true; <code>link: false</code> is refused (&quot;a circuit board stays linked to its file; it cannot come in as a copy&quot;).</li>
+<li><code>parameters</code> is refused with either (&quot;options are for a design file or a library part, not for a STEP, IGES or circuit board file&quot;).</li>
+<li>What used the old component's geometry is re-pointed as for a design file: by name (the old base feature read as the new one's, its faces by their names), else by place, else marked; the answer is the same (<code>references</code>, <code>unmatched</code>, <code>inserted_name</code>). A replacement of the old component's kind keeps its name in all occurrences: a STEP or IGES copy replacing a component of the design's own (an earlier import), a board replacing a linked board or design.</li>
+<li><code>link</code> of a design file or library part still defaults to true.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Print jobs: geometry only or a print project – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="print-jobs-geometry-only-or-a-print-project">Print jobs: geometry only or a print project</h1>
+<p>A slicer's 3MF (<code>export</code> with <code>dialect</code>) is delivered in one of two ways, decided by what is chosen, not by a switch:</p>
+<ul>
+<li><strong>Geometry only</strong> (<code>&quot;delivery&quot;: &quot;geometry&quot;</code> in the result): nothing is chosen (every body's material None, which a body has when neither it nor a component up its path has one; no printer or process profile; no print value set on the design, a component, an occurrence, a body or a plate; no slicer key of the design's; no filament change at a print height). The file carries the geometry, the placements, the core 3MF colours and each part's filament slot, slot 1 (MitCad keeps no slot number of a body's own), in the Bambu family's <code>Metadata/model_settings.config</code> (with the print plates and their objects when the plates are sent) or PrusaSlicer's <code>Metadata/Slic3r_PE_model.config</code>, and no project settings: no <code>project_settings.config</code> or <code>Slic3r_PE.config</code>, no stand-in printer, process or filament, no machine G-code. The receiver keeps its own printer, process and filaments. Cura's parts carry <code>cura:extruder_nr</code> 0 and nothing else.</li>
+<li><strong>Print project</strong> (<code>&quot;delivery&quot;: &quot;project&quot;</code>): anything chosen sends the printer, process and materials chosen with their overrides, as the sections above describe. A project names every filament it uses: the slicer's project format has one list of filaments for the whole project and a slot number per object, so it cannot leave one body to the slicer's own filament while it sends materials for the others.</li></ul>
+<p><code>export</code>'s <code>print_materials</code> is the print job's material per body (uid or name): a material id, or <code>null</code> for &quot;None (slicer's own)&quot;. A body not listed prints with the design's material. A map with some bodies <code>null</code> and others not is refused in plain words (<code>The slicer's project format cannot leave one body to the slicer's own filament while it sends materials for the others. …</code>). The job's choice changes nothing in the design.</p>
+<p>The <strong><code>print_job</code></strong> query answers what a job sends, before Send:</p>
+<div class="table"><table>
+<thead><tr><th>query</th><th>fields</th><th>answer</th></tr></thead>
+<tbody>
+<tr><td><code>print_job</code></td><td><code>bodies</code> (uid or name, in the list's order), <code>dialect</code> (the slicer), optional <code>materials</code> (the job's choices so far per body: a material id or <code>null</code>; bodies not listed take the design's material, their own or their component's, else <code>null</code>; unless every body is listed, a mixed list is made sendable: the bodies without a material take the first body's, so that the list shows what is sent), optional <code>choose</code> (<code>{&quot;body&quot;, &quot;material&quot;}</code>: a choice in the list; without <code>body</code> it is Set to all)</td><td><code>delivery</code>, <code>status</code>, <code>bodies</code>, <code>common</code>, <code>printer</code>, <code>process</code>, <code>notes</code>, <code>left_out</code>, <code>capabilities</code>, and <code>refused</code> for a refused choice (below)</td></tr>
+</tbody></table></div>
+<p>The rules of <code>choose</code>: Set to all gives every body the material (or <code>null</code>: the way back to geometry only). A material chosen for one body while every body is <code>null</code> goes to every body; with materials chosen, only that body changes. One body set to <code>null</code> while another carries a material is refused: the answer's <code>refused</code> says why in words (no names or ids) and the materials stay as they were.</p>
+<p>The answer: <code>delivery</code> (<code>geometry</code> or <code>project</code>), <code>status</code> (<code>receiver</code>: geometry only, the receiver's own settings; <code>complete</code>: a printer, a process and every material chosen; <code>partial</code>: some parts come from the receiver's defaults, or the destination leaves chosen settings out), <code>bodies</code> (<code>body</code>, <code>name</code>, <code>material</code>, <code>material_name</code>), <code>common</code> (<code>{&quot;material&quot;, &quot;mixed&quot;}</code>: the job-level value, the material every body has or <code>mixed</code>), <code>printer</code> and <code>process</code> (<code>{&quot;chosen&quot;, &quot;name&quot;}</code>), <code>notes</code> (in words, what comes from the receiver's defaults: no printer, a printer with only MitCad's own settings, no process), <code>left_out</code> (in words, the chosen settings the destination does not take) and <code>capabilities</code> (<code>project</code>, <code>printer</code>, <code>materials</code>, <code>sends</code>, <code>note</code>).</p>
+<pre><code class="language-json">[{&quot;query&quot;: &quot;print_job&quot;, &quot;bodies&quot;: [&quot;Body1&quot;, &quot;Body2&quot;], &quot;dialect&quot;: &quot;bambu_studio&quot;},
+ {&quot;query&quot;: &quot;print_job&quot;, &quot;bodies&quot;: [&quot;Body1&quot;, &quot;Body2&quot;], &quot;dialect&quot;: &quot;bambu_studio&quot;,
+  &quot;choose&quot;: {&quot;body&quot;: &quot;Body1&quot;, &quot;material&quot;: &quot;pla&quot;}}]</code></pre>
+<p>The export then takes the list as <code>&quot;print_materials&quot;: {&quot;Body1&quot;: &quot;pla&quot;, &quot;Body2&quot;: &quot;pla&quot;}</code>.</p>
+<p><strong>UltiMaker Cura</strong> gets no project stacks: <code>capabilities</code> are <code>sends</code> <code>[&quot;geometry&quot;, &quot;extruder_slots&quot;, &quot;process_values&quot;]</code> with <code>printer</code> and <code>materials</code> false and a <code>note</code> that Cura uses the printer and materials chosen in Cura. Each body's slot is its object's <code>cura:extruder_nr</code> (0-based) and its process values its per-model settings. A chosen printer, materials, or process values Cura has no per-model setting for are listed in <code>left_out</code> and in the export's <code>warnings</code>.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

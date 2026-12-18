@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Out-of-date views – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="out-of-date-views">Out-of-date views</h1>
+<p>GitHub mitcad/. A base view placed with the whole design or component records the bodies the 3D view shows then and keeps them; components added later are not in it until it is edited or updated (Update from Model). Such a view now also records what else the component held (the placements the 3D view did not show) and what was taken out of it on purpose, so that it can say when it is out of date. Nothing changes a view on its own: it keeps what it records until an edit or an update.</p>
+<p><strong>Its scope</strong> (<code>scope</code> of a view in a design file and in the <code>drawing</code> query): <code>{&quot;type&quot;: &quot;component&quot;, &quot;hidden&quot;: [...], &quot;excluded&quot;: [...], &quot;excluded_occurrences&quot;: [...], &quot;warn&quot;: false}</code> for a view of the whole component (<code>hidden</code>: the placements not shown then, each <code>{body, occurrence}</code>; <code>excluded</code>: placements cleared in its Shows; <code>excluded_occurrences</code>: occurrences cleared with all they place, bodies added to them later included; <code>warn</code> left out when on), <code>{&quot;type&quot;: &quot;chosen&quot;}</code> for a view of chosen bodies, none for a view of an occurrence or a Flat Pattern and for a view of a design file written before it.</p>
+<ul>
+<li><code>add_drawing_view</code> with the whole design (<code>subject</code> left out or <code>design</code>) records the component's scope; with a list of bodies, <code>chosen</code>. <code>add_drawing</code> with a <code>layout</code> of the bodies shown records the whole design's; with <code>bodies</code> or <code>per_body</code>, <code>chosen</code>.</li>
+<li><code>edit_drawing_view</code> with <code>subject</code> <code>design</code> (Update from Model) records the component again as the 3D view shows it, without what was taken out on purpose: that stays out, and its warning setting stays. When that leaves nothing, it is refused: &quot;view 1 leaves out everything the 3D view shows: check what it is to show in its Shows&quot;.</li>
+<li><code>edit_drawing_view</code> with a list of bodies (its Shows): a whole component's view takes the placements cleared as taken out on purpose (an occurrence none of whose placements is left in the view, one of them cleared and the rest hidden, as the occurrence) and those checked as back in (one checked in an occurrence taken out whole brings back that one only). A view without a scope takes one now, its bodies reviewed: what is not in it is out on purpose (known, when the 3D view hides it), so nothing omitted is guessed. A view of chosen bodies stays one.</li>
+<li><code>edit_drawing_view</code>'s <code>warn_out_of_date</code> (Warn When View Is Out of Date, a whole component's view only; others are refused): <code>false</code> keeps the view off the sheet's marks, its panel's warning and its tab's summary; the query still reports it.</li></ul>
+<p><strong>The <code>drawing</code> query</strong>: each view of recorded bodies (a base view, or a section without a parent) on every sheet adds <code>scope</code> (<code>component</code>, <code>chosen</code> or null), <code>warn_out_of_date</code>, <code>out_of_date</code> and</p>
+<ul>
+<li><code>missing</code>: <code>[{body, occurrence}]</code>, the placements the 3D view shows that a whole component's view does not, that its component did not hold when it was placed or last updated and that were not taken out of it on purpose: what Update from Model would add. Each placement counts on its own (a component placed twice adds two). Empty bodies are not missing.</li>
+<li><code>gone</code>: <code>[{body, occurrence, what}]</code>, its recorded bodies (<code>what</code> <code>body</code>) and the bodies whose occurrence was deleted (<code>what</code> <code>occurrence</code>); any view of recorded bodies, its <code>warnings</code> saying so as before.</li></ul>
+<p><code>out_of_date</code> is true while either list has a row. A view from one that is out of date (projected, section, detail) adds <code>out_of_date_from</code>: the id of the view whose subject it shows; its own omissions are that view's and are not counted again. Each sheet adds <code>out_of_date_views</code>: the ids of its views out of date whose warning is on and that are not hidden, for its tab. The <code>drawings</code> query's sheets add the same <code>out_of_date_views</code>, and their <code>contents</code> rows the same fields as the views, worked out from the definitions and the design's placements without drawing a sheet. A view of an occurrence follows it and has none of these.</p>
+<pre><code class="language-json">{&quot;id&quot;: 1, &quot;type&quot;: &quot;base&quot;, &quot;scope&quot;: &quot;component&quot;, &quot;warn_out_of_date&quot;: true, &quot;out_of_date&quot;: true,
+ &quot;missing&quot;: [{&quot;body&quot;: &quot;F2.b0&quot;, &quot;occurrence&quot;: &quot;O3&quot;}], &quot;gone&quot;: []}</code></pre>
+<p><strong><code>export_drawing</code>'s <code>include_view_warnings</code></strong> (Include View Warnings, default false): a review copy. Each view out of date whose warning is on gets a red mark beside its box (a triangle with &quot;!&quot; and <em>Out of date: 8 bodies not shown</em>, <em>1 recorded body gone</em>), above it at its left where that is clear of the sheet's other items, else above at its right, at the left or the right of its top, or below it; in the PDF, SVG, DXF and DWG as a group of its own (<code>view-warning</code>, never one of the drawing's annotations). The answer adds <code>view_warnings</code>, how many were drawn. Without it, no file carries a mark.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

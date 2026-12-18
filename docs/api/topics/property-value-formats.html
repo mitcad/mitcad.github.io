@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Property value formats – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="property-value-formats">Property value formats</h1>
+<p>How property values' numbers are written where they are shown: a stored number's or quantity's own decimals, and the design's Thousands separator. Only the texts change: the stored values, the values typed and every calculation stay as they are.</p>
+<p><strong>Own decimals.</strong> A stored property of a number or quantity type (<code>number</code>, <code>length</code>, <code>area</code>, <code>volume</code>, <code>mass</code>, <code>angle</code>, and own types based on them) may have <code>decimals</code> of its own, 0 to 6: an optional field of the property in the file (<code>properties[].sets[].properties[].decimals</code>), left out when it has none and absent in older files; a file with more than 6, or with decimals on a text, whole number, yes/no or date value, is refused. <code>set_property</code> takes <code>decimals</code>: a number gives them, <code>null</code> takes them away, left out keeps the property's (a new value of an occurrence over its component's takes the component's). Given without a <code>value</code>, the value stays as it is and the undo step is named <code>Decimals of &lt;key&gt;</code>; otherwise <code>Set &lt;key&gt;</code> as before. Refused in words: <code>only numbers and quantities have decimals of their own, not a text value</code>, <code>a property is shown with 0 to 6 decimals, not 7</code>, <code>print settings have no decimals of their own</code>. The answer has <code>decimals</code> when the property has them.</p>
+<p>Computed values (Mass, Area, Volume, Length, Thickness) are never stored and take the design's.</p>
+<p><strong>Thousands separator.</strong></p>
+<div class="table"><table>
+<thead><tr><th>Command</th><th>Fields</th><th>Answer</th></tr></thead>
+<tbody>
+<tr><td><code>set_thousands_separator</code></td><td><code>on</code>: <code>true</code> or <code>false</code></td><td><code>{&quot;decimals&quot;, &quot;thousands_separator&quot;}</code> as the query; undo step <code>Thousands Separator</code> (nothing to recompute), none when nothing changes</td></tr>
+</tbody></table></div>
+<p>The <code>physical_decimals</code> query's answer has <code>thousands_separator</code> beside <code>decimals</code>, and the <code>properties</code> answer (Physical Properties) <code>thousands_separator: true</code> while it is on. The file keeps <code>thousands_separator: true</code>, left out while off (off in older files; any other value is refused as damaged).</p>
+<p>Whole numbers (<code>integer</code>), texts and parameters' values are not grouped.</p>
+<p><strong>Where.</strong> Both apply wherever a stored or computed property value is filled in: the <code>property_sets</code> query's <code>text</code> (Property Sets; a mass, area or volume there now takes the design's decimals too), <code>{Key}</code> references in other values, <code>property_search</code>'s <code>text</code>, the <code>parts_list</code> query's <code>properties</code> (the Build tab's bill of materials, its CSV and PDF), a drawing's parts list columns, title block fields and the title block's mass.</p>
+<p><strong>Edited and exported ungrouped.</strong> A <code>property_sets</code> entry whose <code>text</code> is rounded or grouped has <code>edit_text</code>: the value as <code>format_value</code> writes it (<code>1234.5 kg</code>), what Property Sets edits. While the separator is on, each <code>parts_list</code> row with <code>properties</code> has <code>properties_plain</code>: the same texts never grouped, which the bill of materials' CSV writes so that a spreadsheet reads them as numbers. Typed values are read as before (a decimal comma or point, no group marks).</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>drag_occurrence – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="drag_occurrence"><code>drag_occurrence</code></h1>
+<p>Drags an occurrence as far as its joints let it.</p>
+<p>A command of <a href="../topics/joints.html#commands-and-queries">Joints › Commands and queries</a>. Run as <code>{&quot;cmd&quot;: &quot;drag_occurrence&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>occurrence</code></td><td>string</td><td></td><td></td><td>yes</td><td>The occurrence: a path from the root (&quot;O1/O3&quot;, &quot;Hinge:1/Arm:1&quot;) or a uid or name</td></tr>
+<tr><td><code>from</code></td><td>array of number</td><td>mm</td><td></td><td>no</td><td>Where the contact sets are checked from: the last joint_drag answer's reached of the same drag; the point when left out: [x, y, z] in mm</td></tr>
+<tr><td><code>point</code></td><td>array of number</td><td>mm</td><td></td><td>no</td><td>The point dragged, on the occurrence; its origin when left out: [x, y, z] in mm</td></tr>
+<tr><td><code>ray</code></td><td>object</td><td></td><td></td><td>no</td><td>The pointer's ray instead of target, in the occurrence's parent's coordinates: the point goes where the joints let it lie nearest the ray</td></tr>
+<tr><td><code>target</code></td><td>array of number</td><td>mm</td><td></td><td>no</td><td>Where the point is dragged to; give target or ray, not both: [x, y, z] in mm</td></tr>
+</tbody></table></div>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;drag_occurrence&quot;,
+  &quot;occurrence&quot;: &quot;Arm:1&quot;,
+  &quot;point&quot;: [
+    50,
+    0,
+    0
+  ],
+  &quot;target&quot;: [
+    40,
+    30,
+    0
+  ]
+}</code></pre>
+<h2 id="result">Result</h2>
+<p>what moved and the joints' values.</p>
+<p>as <code>joint_drag</code>; one undo step <code>Drag Pin:1</code></p>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li>An occurrence a <code>move_occurrence</code> or <code>capture_position</code> before the marker places keeps its own placement: the drag is kept when the joints, with their start values, put it where the drag left it, else refused (<code>capture the position instead</code>).</li></ul>
+<h2 id="in-the-reference">In the reference</h2>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;drive_joint&quot;, &quot;joint&quot;: &quot;Joint1&quot;, &quot;values&quot;: {&quot;rz&quot;: &quot;crank_angle&quot;, &quot;tz&quot;: null}}
+{&quot;cmd&quot;: &quot;drag_occurrence&quot;, &quot;occurrence&quot;: &quot;Rocker:1&quot;, &quot;point&quot;: [130, 0, 0], &quot;target&quot;: [140, -10, 0]}</code></pre>
+<ul>
+<li><code>drive_joint</code> edits the joint's <code>position</code>: a parameter (<code>crank_angle</code>) makes the mechanism follow the parameter. With contact sets, <code>drive_joint</code>, <code>drag_occurrence</code> and <code>joint_drag</code> stop where bodies of a set touch (Motion studies and contact sets).</li>
+<li><code>drag_occurrence</code> keeps where <code>joint_drag</code> puts the occurrences: their own placements become the dragged ones, every driven motion that moved is driven to its new value (its <code>position</code> becomes the number), and a joint whose free motions moved keeps their new values as its <code>start</code>. The joints before the marker then reproduce the dragged placements. An occurrence a <code>move_occurrence</code> or <code>capture_position</code> before the marker places keeps its own placement: the drag is kept when the joints, with their start values, put it where the drag left it, else refused (<code>capture the position instead</code>). A drag after which a joint, as-built joint, rigid group, constraint set or motion link that held would fail, recomputed in timeline order, moves nothing: <code>Arm:1 was not moved: where the drag would leave it, AsBuiltJoint1 would no longer hold (AsBuiltJoint1: over-constrained: …)</code>. (An as-built joint whose motion origin is on another occurrence is one such: the drag cannot know that its axis moves with that occurrence.)</li>
+<li><code>joint_drag</code> pulls <code>point</code> toward <code>target</code> while every joint in effect at the marker in the occurrence's parent component holds (driven motions follow like free ones, limits hold), moving the other units as little as possible: as near as the joints let it. A grounded occurrence does not drag (<code>Crank:1 is grounded</code>). The joints BUILD placed its parts with keep their driven values, and a part BUILD placed does not drag (<code>Arm:1 stays where it was placed: move it with Placement</code>), but a carriage on its rail (<em>BUILD: drags and travel limits</em>). For a UI's drag preview: call it per pointer position, then <code>drag_occurrence</code> on release.</li></ul>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/joints.html#feature-definitions">Joints › Feature definitions</a></li>
+<li><a href="../topics/joints.html#commands-and-queries">Joints › Commands and queries</a></li>
+<li><a href="../topics/joints.html#flexible-subassemblies">Joints › Flexible subassemblies</a></li>
+<li><a href="../topics/joints.html#placements-kept-rigid">Joints › Placements kept rigid</a></li>
+<li><a href="../topics/assembly-constraints.html">Assembly constraints</a></li>
+<li><a href="../topics/contact-checked-drags-that-stay-responsive.html">Contact-checked drags that stay responsive</a></li>
+<li><a href="../topics/drags-start-where-the-components-are-shown.html">Drags start where the components are shown</a></li>
+<li><a href="../topics/the-release-check-covers-flexible-occurrences.html">The release check covers flexible occurrences</a></li>
+<li><a href="../topics/assembly-pose.html">Assembly Pose</a></li>
+<li><a href="../topics/drags-of-an-occurrence-whose-sketch-lies-on-another-component.html">Drags of an occurrence whose sketch lies on another component</a></li>
+<li><a href="../topics/constraint-rows-a-later-move-moves-off.html">Constraint rows a later Move moves off</a></li>
+<li><a href="../topics/joint-drags-that-follow-the-pointer.html">Joint drags that follow the pointer</a></li>
+<li><a href="../topics/motion-studies-and-contact-sets.html">Motion studies and contact sets</a></li>
+<li><a href="../topics/mount-frames.html">Mount frames</a></li>
+<li><a href="../topics/build-drags-and-travel-limits.html">BUILD: drags and travel limits</a></li>
+<li><a href="../topics/joints-return-to-the-rest-value-on-release.html">Joints: return to the rest value on release</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

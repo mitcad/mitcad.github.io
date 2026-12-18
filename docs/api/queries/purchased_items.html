@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>purchased_items – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="purchased_items"><code>purchased_items</code></h1>
+<p>Lists the purchased items of the design, or of a component inserted with options, with the quantity and length their parameters give or why they give none.</p>
+<p>A query of <a href="../topics/purchased-items-of-a-design.html">Purchased items of a design</a>. Asked as <code>{&quot;query&quot;: &quot;purchased_items&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>component</code></td><td></td><td></td><td></td><td>no</td><td>(uid or name, optional)</td></tr>
+</tbody></table></div>
+<p>The fields as the reference lists them; a blank Required means it does not say.</p>
+<h2 id="example">Example</h2>
+<p>The reference has no example of it.</p>
+<h2 id="result">Result</h2>
+<p>the design's own items (<code>component</code> the root's uid), or with <code>component</code> those of a component made from a design with options (a library part or a linked design inserted with options, a BUILD part) as its options give them, or of a component inserted from a design without options or standing for a component of one (the items its design gave it, written with their values, <code>3</code> and <code>98 mm</code>); <code>component</code>, <code>items</code> in the order added: each <code>designation</code>, <code>quantity</code> and <code>length</code> as written (<code>length</code> null when it has none), <code>supplier</code>, <code>part_number</code>, <code>supplier_url</code>, <code>value</code> (<code>quantity</code>, <code>length</code> in mm or null) and <code>error</code> (why its expressions give nothing, or null; then <code>value</code> is null). Refused for another component (<code>… has no purchased items of its own: …</code>)</p>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li>Refused for another component (<code>… has no purchased items of its own: …</code>)</li></ul>
+<h2 id="in-the-reference">In the reference</h2>
+<ul>
+<li><strong>A design inserted with options</strong> lists its source design's items worked out with the values the component's options give its parameters. Made by one derived part that takes every body of the source (a library part or a BUILD part), it lists the items of the designs inside the source too, as the source's options give them, each times its component's placements in the source, one row per article: the <code>purchased_items</code> query gives them after the source's own items, written with their values (<code>16</code>, <code>98 mm</code>). One part of a library design of several parts lists the source's own items only, and a design linked with its components and options makes components of its own for the designs inside it, which list theirs.</li>
+<li><strong>The design file</strong> keeps them in <code>purchased_items</code> (<code>designation</code>, <code>quantity</code>, <code>length</code> when it has one, <code>supplier</code>, <code>part_number</code>, <code>supplier_url</code> when set), left out when there are none. An item whose expressions the parameters do not work out loads. An exported script lists them among what its replay lacks. A component keeps the rows of the design it was inserted from in its <code>purchased</code>, left out when it has none.</li></ul>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/purchased-items-of-a-design.html">Purchased items of a design</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

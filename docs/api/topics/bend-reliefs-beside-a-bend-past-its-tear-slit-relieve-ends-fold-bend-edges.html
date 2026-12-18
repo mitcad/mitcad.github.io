@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bend reliefs beside a bend past its Tear slit: relieve-ends, Fold, Bend Edges – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="bend-reliefs-beside-a-bend-past-its-tear-slit-relieve-ends-fold-bend-edges">Bend reliefs beside a bend past its Tear slit: relieve-ends, Fold, Bend Edges</h1>
+<p>The free stretch of an edge beside a bend whose relief is a Tear ends 0.00001 mm (the Tear's clearance) short of that bend. The other places a relief is cut beside a new bend's end now keep the neighbour's bend whole as well:</p>
+<ul>
+<li><strong><code>sheet_flange</code> with <code>relieve_ends</code>.</strong> An end beside the slit is no concave corner (the outline turns into the slit), and <code>relieve_ends</code> takes no relief beside an end outside the span. Where the panel's material lies beside the bend's end and a relief there would reach the seam of a bend with the panel (the neighbour behind its slit), the end is set in as a concave corner's is: by the relief's width (a Tear's width too, the slit then at the flange's end and the material up to the neighbour's slit flat), the relief inside the span. Where the reliefs at both ends leave no flange, it is refused in words. An end with no bend beside it is as before.</li>
+<li><strong><code>sheet_fold</code>.</strong> A fold line ending inside material whose end relief would reach the seam of a bend with the panel (a line along a neighbour's bend start, ending closer to its slit than the relief is wide) is refused in words before anything is cut: <code>the fold's bend relief at an end of its line reaches into a bend beside that end: a fold line that stops further from that bend, or a narrower relief, leaves the bend whole</code>. A seam the fold's strip itself crosses is refused as before.</li>
+<li><strong><code>sheet_face</code> with <code>bend_edges</code>.</strong> Where the face's edge ends inside the sheet's edge and the rules' relief beside it would reach the seam of a bend with the panel (a neighbour past its slit, or the bend of another part of the face), it is refused in words before anything is cut: <code>the bend relief beside an end of the face's bend reaches into a bend beside it on the sheet's edge: a face whose edge stops further from that bend, or a narrower bend relief in the sheet's rules, leaves that bend whole</code>. Where the cut back itself crosses a bend's seam, it goes on through that bend as before.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

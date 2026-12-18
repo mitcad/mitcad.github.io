@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Control cages of imported Form bodies – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="control-cages-of-imported-form-bodies">Control cages of imported Form bodies</h1>
+<p>A body of a base feature may carry <code>cage</code>, the control cage its faces were made from (an <code>.f3d</code> file's Form body; the <code>.f3d</code> import sets it, <em>Form bodies and their control cages</em>):</p>
+<pre><code class="language-json">{&quot;name&quot;: &quot;Body1&quot;, &quot;brep&quot;: {…},
+ &quot;cage&quot;: {&quot;source&quot;: &quot;TSpline.&lt;uuid&gt;.tsm&quot;, &quot;degree&quot;: 3,
+          &quot;vertices&quot;: [{&quot;position&quot;: [0, 0, 0], &quot;tag&quot;: &quot;dart&quot;},
+                       {&quot;position&quot;: [20, 0, 0], &quot;weight&quot;: 0.5}, …],
+          &quot;faces&quot;: [[1, 2, 0], …],
+          &quot;edges&quot;: [{&quot;vertices&quot;: [0, 1], &quot;knot&quot;: 2, &quot;crease&quot;: true, &quot;boundary&quot;: true}, …],
+          &quot;grips&quot;: [{&quot;vertex&quot;: 2, &quot;position&quot;: [1, 2, 3]}],
+          &quot;settings&quot;: {&quot;end-conditions&quot;: &quot;SUBD_CREASES&quot;},
+          &quot;tolerance&quot;: 0.01, &quot;geometric_tolerance&quot;: 0.001,
+          &quot;native&quot;: [&quot;105sym 0&quot;, …]}}</code></pre>
+<p>Lengths are mm in the body's component. <code>vertices</code> are the control vertices with their own control points (<code>weight</code> when not 1; <code>tag</code> <code>dart</code>, <code>crease</code> or <code>corner</code> by the creased edges at them, absent when smooth); <code>faces</code> their rings (indices into <code>vertices</code>); <code>edges</code> with the knot interval (when not 1), <code>crease</code> and <code>boundary</code>; <code>grips</code> the secondary control points of vertices; <code>settings</code>, the tolerances and <code>native</code> (the source's other records, as written) what the source declares. The cage is saved and read with the design and does not take part in the body's evaluation (the body is its B-rep data; the cage is not in the definition's fingerprint); where it maps onto a Form's cage it opens as an editable Form (<a href="../topics/forms-from-imported-cages.html">Forms from imported cages</a>). A cage whose indices name no vertex, whose numbers are not finite or whose knot intervals are not positive fails the feature's check.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

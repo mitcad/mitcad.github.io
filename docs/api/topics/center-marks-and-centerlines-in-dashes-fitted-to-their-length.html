@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Center marks and centerlines in dashes fitted to their length – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="center-marks-and-centerlines-in-dashes-fitted-to-their-length">Center marks and centerlines in dashes fitted to their length</h1>
+<p>A centre mark's group (<code>center-mark</code>: a view's automatic marks, a <code>center_mark</code> annotation, the marks of a <code>center_pattern</code>) no longer draws its cross as four lines from the centre out in the pen's own pattern, which drew every arm shorter than the pen's 12 mm long dash as one unbroken stroke. With a patterned pen (<code>chain</code> by default, or the <code>hidden</code> or <code>phantom</code> pen of its own <code>pattern</code> or the drawing's <code>center_pattern</code>) each of its two lines is drawn piece by piece from end to end: a short dash of 2 mm (a third of the pen's long dash where that is shorter) about the centre, so that the two lines cross on it, the pen's gaps and dots on each side, and on each side as many long dashes of one length as fit, none longer than the pen's long dash, the last ending at the arm's tip; a side too short for that runs the centre dash on to its tip. A <code>center_pattern</code>'s radial and cross lines through each circle are drawn the same way. Each piece is a <code>line</code> item no longer than its pen's first dash, so the sheet, printing and the PDF, SVG and DXF/DWG files draw the same dashes. A continuous pen (a circle under 8 mm across on the paper in Auto, or the <code>continuous</code> pattern) draws as before: four arms from the centre, a centreline as one line.</p>
+<p>What refers to a mark is unchanged: a click on a mark's line, <code>drawn</code> <code>center_mark</code> with its <code>arm</code> and a dimension to it take each arm whole, from the centre to its tip as far as its reach runs it, over its gaps and dots; <code>drawn</code> <code>centerline</code> its whole line.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

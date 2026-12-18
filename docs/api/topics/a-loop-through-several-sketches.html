@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A loop through several sketches – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="a-loop-through-several-sketches">A loop through several sketches</h1>
+<p>A <code>boundary_surface</code> loop may take sketch curves of several sketches, planar and 3D, listed in any order, one entry per sketch or more:</p>
+<pre><code class="language-json">{&quot;type&quot;: &quot;boundary_surface&quot;, &quot;boundary&quot;: [
+   {&quot;sketch&quot;: &quot;F1&quot;, &quot;curves&quot;: [&quot;c1&quot;], &quot;chain&quot;: true, &quot;continuity&quot;: &quot;g1&quot;},
+   {&quot;sketch&quot;: &quot;F3&quot;, &quot;curves&quot;: [&quot;c3&quot;], &quot;chain&quot;: true},
+   {&quot;sketch&quot;: &quot;F2&quot;, &quot;curves&quot;: [&quot;c1&quot;], &quot;chain&quot;: true, &quot;continuity&quot;: &quot;g1&quot;}]}</code></pre>
+<p>Each entry's curves are read as the runs they make: curves joined at their ends (within the paths' join tolerance) are one chain, and the curves of a sketch the loop passes twice (two runs in one entry) are two chains. The chains are then joined end to end in the loop's order before the kernel fills them, whatever order they are listed in:</p>
+<ul>
+<li>Without a chain of edges, the chains must close into one loop. Refused at evaluation, in words: <code>the boundary curves do not close into a loop: the curves of Sketch1 end at (x, y, z) with no curve going on</code>, <code>the boundary curves do not make one loop: more than two of them meet at (x, y, z)</code>, <code>… they close into several</code>.</li>
+<li>With one chain of edges, chains of curves that make one open path run along it from a free end, and the edges close the loop after them.</li>
+<li>Anything else (a closed chain beside others, several chains of edges, chains that make no one path) is passed as listed, for the kernel to join.</li></ul>
+<p>Each chain keeps its entry's <code>continuity</code>: <code>g1</code> against the sketch's plane for a planar sketch's curves. The edges of a loop, the network and the definition's form are as before.</p>
+<p>In the application (app/COMMANDS.md, &quot;Surface modelling&quot;): Boundary Surface is enabled by any sketch, 3D sketches too; Fill a Loop's Boundary Curves take curves of several sketches, one entry for each sketch in the order its first curve was picked, Tangent to Sketch Plane making the planar sketches' entries <code>g1</code> (shown only while a planar sketch's curves are picked), Edge Continuity shown only while Boundary Edges or Open Edges Of hold something; editing such a feature lists all its sketches' curves.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

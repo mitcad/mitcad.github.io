@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cam_turn_face – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="cam_turn_face"><code>cam_turn_face</code></h1>
+<p>Gives where a face picked for lathe threading lies in a lathe setup's work coordinates: its start and end along the axis and its diameter, without changing the design.</p>
+<p>A query of <a href="../topics/turn-threading-from-the-thread-table-and-the-picked-face.html">Turn Threading from the thread table and the picked face</a>. Asked as <code>{&quot;query&quot;: &quot;cam_turn_face&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<p>The reference's text below describes its fields.</p>
+<h2 id="example">Example</h2>
+<p>The reference has no example of it.</p>
+<h2 id="result">Result</h2>
+<p>Arguments: <code>setup</code> (a lathe setup), <code>input</code> (<code>{&quot;kind&quot;: &quot;face&quot;, &quot;body&quot;, &quot;face&quot;, &quot;occurrence&quot;}</code>), <code>inside</code> (false), <code>sub_spindle</code> (false: the main spindle's work coordinates)</p>
+<p>The face in the setup's work coordinates as the generation measures a threaded face for the values left out, and as the panel fills Z Start, Z End and X1 from it: <code>z_start</code> (towards the face), <code>z_end</code> (towards the chuck), <code>diameter</code> (the largest outside, the smallest in a bore). Refused in words: a setup not on a lathe, a body not in the design, a face not on the turned profile</p>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li>Refused in words: a setup not on a lathe, a body not in the design, a face not on the turned profile</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The warning of a cut saved before Sheet Walls – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="the-warning-of-a-cut-saved-before-sheet-walls">The warning of a cut saved before Sheet Walls</h1>
+<p>A cut without <code>sheet_walls</code> (an <code>extrude</code> or <code>revolve</code> with the operation <code>cut</code>, a <code>combine</code> cut or a <code>hole</code>, saved before the choice of &quot;Sheet Walls of an Extrude cut&quot;) that leaves a sheet body with no valid sheet now says so in its own warning, as the chosen walls do: <code>the body is no longer sheet metal and has no Flat Pattern: &lt;reason&gt;</code>, which the panel's preview and the Timeline show. The feature succeeds with the warning (status <code>warning</code>); the geometry is unchanged (square in the bends the cut crosses, the cutter's walls elsewhere).</p>
+<p>Where the re-derived sheet is not the cut's result (the adapter's reason <code>the result is not the sheet's material changed through its thickness (…)</code>, with volumes), the reason is given in words in its place, in the warning and in the sheet's invalidation, so in the Flat Pattern's diagnostic too: <code>the cut keeps the cutter's walls outside the bends, and they do not go through the sheet's thickness square to the material, so the sheet cannot be flattened; choose the Sheet Walls Square to Sheet to keep it sheet metal</code>. Another reason (one the adapter already gives in words) is kept as it is. Other features that replace a sheet body without <code>sheet_walls</code> (fillets, joins, moves, an import's stored bodies) keep their own ways of saying it; a cut that keeps a valid sheet warns nothing.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

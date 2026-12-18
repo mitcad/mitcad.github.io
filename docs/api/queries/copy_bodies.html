@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>copy_bodies – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="copy_bodies"><code>copy_bodies</code></h1>
+<p>Copies bodies and the visible bodies of occurrences as they are placed now, each with its shape data, name, material and appearances, for the paste_bodies command of this design or another. Nothing changes.</p>
+<p>A query of <a href="../topics/copy-and-paste-of-bodies-between-designs.html">Copy and Paste of bodies between designs</a>. Asked as <code>{&quot;query&quot;: &quot;copy_bodies&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>bodies</code></td><td></td><td></td><td></td><td></td><td>(each <code>{&quot;body&quot;: &quot;F2.b0&quot;, &quot;occurrence&quot;: &quot;O1/O4&quot;}</code>: a body where it is shown; <code>occurrence</code> empty or left out for a body of the root)</td></tr>
+<tr><td><code>occurrences</code></td><td></td><td></td><td></td><td></td><td>(occurrence paths, uids or names: their visible bodies)</td></tr>
+</tbody></table></div>
+<p>The fields as the reference lists them; a blank Required means it does not say.</p>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;bodies&quot;: [
+    {
+      &quot;body&quot;: &quot;F1.b0&quot;
+    }
+  ],
+  &quot;occurrences&quot;: [
+    &quot;O1&quot;
+  ],
+  &quot;query&quot;: &quot;copy_bodies&quot;
+}</code></pre>
+<h2 id="result">Result</h2>
+<p><code>source</code> (the design's name), <code>count</code>, <code>names</code> (the bodies' names), <code>bodies</code> (each <code>name</code>, <code>brep</code> (its shape placed in the design's coordinates, the B-rep data as a base feature writes it), <code>mesh</code>, <code>material</code> and <code>material_appearance</code> (the material the design gives it and its default appearance there, as definitions), <code>appearance</code> (its own appearance or its component's, as a definition), <code>face_appearances</code> (painted faces by their place among the body's faces))</p>
+<h2 id="in-the-reference">In the reference</h2>
+<pre><code class="language-json">{&quot;query&quot;: &quot;copy_bodies&quot;, &quot;bodies&quot;: [{&quot;body&quot;: &quot;F1.b0&quot;}], &quot;occurrences&quot;: [&quot;O1&quot;]}
+{&quot;cmd&quot;: &quot;paste_bodies&quot;, &quot;source&quot;: &quot;Hardware&quot;, &quot;bodies&quot;: [{&quot;name&quot;: &quot;Screw&quot;, &quot;brep&quot;: {&quot;format&quot;: &quot;occt&quot;, &quot;compression&quot;: &quot;zlib&quot;, &quot;size&quot;: 4211, &quot;data&quot;: &quot;eJ…&quot;}}]}</code></pre>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/copy-and-paste-of-bodies-between-designs.html">Copy and Paste of bodies between designs</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

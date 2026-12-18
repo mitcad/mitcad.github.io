@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bodies that differ from their component – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="bodies-that-differ-from-their-component">Bodies that differ from their component</h1>
+<p>: the Make tab marks the Browser rows of the bodies whose material or print settings differ from their component's. The query <code>{&quot;query&quot;: &quot;make_differences&quot;}</code> lists them:</p>
+<pre><code class="language-json">[{&quot;body&quot;: &quot;F2.b0&quot;, &quot;name&quot;: &quot;Body1&quot;, &quot;material&quot;: &quot;ABS&quot;,
+  &quot;print&quot;: [&quot;Walls&quot;, &quot;Process profile&quot;, &quot;gcode_comments (PrusaSlicer)&quot;]}]</code></pre>
+<ul>
+<li><code>material</code>: the name of the body's own material when it is not the one its components give it in one of its placements (the nearest component's default up the occurrence path, else the root's, else the built-in default, as <code>body_material</code> takes it); null when it has none of its own or the same.</li>
+<li><code>print</code>: what the body itself sets of its print settings, in its property sets' order: a printer or process value by its plain name (<code>Walls</code>), a profile choice as <code>Printer profile</code> or <code>Process profile</code>, a slicer's own key with the slicer's name. <code>Print Filament</code> is the material's and is not listed.</li></ul>
+<p>A body with neither is left out; a design without such bodies gives <code>[]</code>.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sketch.import_points – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="sketchimport_points"><code>sketch.import_points</code></h1>
+<p>Insert Points: x y coordinates, one point per line (two numbers separated by spaces, tabs, commas or semicolons; other lines skipped), into the sketch as one smooth spline or as points. Up to 30 points: a fit point spline through each; more: a cubic spline fitted by least squares within tolerance (at most 60 control points, a warning when that stops it). An airfoil (x in about 0 to 1, the Selig or Lednicer layout) is detected: one open spline from the trailing edge round the leading edge, chord along +X from the leading edge at at, a line across a blunt trailing edge, a point at the leading edge. One undo step.</p>
+<p>A command of <a href="../topics/import-and-export.html#point-files-into-sketches">Import and export › Point files into sketches</a>. Run as <code>{&quot;cmd&quot;: &quot;sketch.import_points&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>sketch</code></td><td>string</td><td></td><td></td><td>yes</td><td>The sketch (a planar sketch's uid)</td></tr>
+<tr><td><code>airfoil</code></td><td>boolean</td><td></td><td></td><td>no</td><td>Read as an airfoil; default: when the points are one; false reads an airfoil as plain points</td></tr>
+<tr><td><code>angle</code></td><td>number</td><td>rad</td><td></td><td>no</td><td>An airfoil's angle of attack, radians; positive raises the leading edge</td></tr>
+<tr><td><code>as</code></td><td>one of <code>spline</code>, <code>points</code></td><td></td><td></td><td>no</td><td>One spline (the default) or one sketch point per point</td></tr>
+<tr><td><code>at</code></td><td>array of number</td><td>mm</td><td></td><td>no</td><td>Where the numbers' origin goes (an airfoil's leading edge, or its pivot): [x, y] in mm, sketch coordinates (numbers only)</td></tr>
+<tr><td><code>chord</code></td><td>number</td><td>mm</td><td></td><td>no</td><td>An airfoil's chord length, mm (default 100)</td></tr>
+<tr><td><code>close_trailing_edge</code></td><td>boolean</td><td></td><td><code>true</code></td><td>no</td><td>A line between a blunt trailing edge's two ends</td></tr>
+<tr><td><code>closed</code></td><td>boolean</td><td></td><td></td><td>no</td><td>The spline runs on from the last point to the first; default: when the first and last points coincide; never for an airfoil</td></tr>
+<tr><td><code>flip</code></td><td>boolean</td><td></td><td><code>false</code></td><td>no</td><td>An airfoil mirrored across its chord</td></tr>
+<tr><td><code>path</code></td><td>string</td><td></td><td></td><td>no</td><td>The .csv, .txt or .dat file to read (refused through MCP: give text)</td></tr>
+<tr><td><code>pivot</code></td><td>number</td><td></td><td></td><td>no</td><td>The share of the chord at places and angle turns about: 0 the leading edge (default), 0.25 the quarter chord</td></tr>
+<tr><td><code>scale</code></td><td>number</td><td></td><td></td><td>no</td><td>The numbers in the design's length unit times this (default 1; not for an airfoil)</td></tr>
+<tr><td><code>text</code></td><td>string</td><td></td><td></td><td>no</td><td>The points' text instead of path, as a file would hold it</td></tr>
+<tr><td><code>tolerance</code></td><td>number</td><td>mm</td><td></td><td>no</td><td>The largest distance of a point from a fitted spline, mm; default the larger of 0.01 mm and half the last decimal place times the scale (chord)</td></tr>
+</tbody></table></div>
+<ul>
+<li>MCP refuses path (a file read): give the points as text.</li></ul>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;sketch.import_points&quot;,
+  &quot;sketch&quot;: &quot;F1&quot;,
+  &quot;text&quot;: &quot;0 0\n10 5\n20 0\n30 5\n&quot;
+}</code></pre>
+<h2 id="result">Result</h2>
+<p>curves, points, spline, closing_line, leading_edge, fit (through, least_squares or null), control_points, fit_points, closed, airfoil, airfoil_name, tolerance, deviation (mm), warnings.</p>
+<p>as other edits, and <code>curves</code> and <code>points</code> (how many were made), <code>spline</code>, <code>closing_line</code> and <code>leading_edge</code> (their ids or null), <code>fit</code> (<code>through</code>, <code>least_squares</code> or null for points), <code>control_points</code> (a fitted spline's), <code>fit_points</code> (a spline's through the points), <code>closed</code>, <code>airfoil</code>, <code>airfoil_name</code> (an airfoil file's name line, or null), <code>tolerance</code> and <code>deviation</code> (mm: the largest distance of a file point from the spline), <code>warnings</code>; one undo step named after the file, <code>Insert naca2412.dat</code> (<code>Insert Points</code> for a text)</p>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li>A file with fewer than two points is refused in words.</li>
+<li><code>sketch</code>; <code>path</code> (a <code>.csv</code>, <code>.txt</code> or <code>.dat</code> file) or <code>text</code> (its text: nothing is read); <code>as</code> (<code>spline</code>, the default, or <code>points</code>); <code>scale</code> (the file's numbers in the design's length unit, times this; default 1); <code>at</code> (where the file's origin goes, mm, default [0, 0]; an airfoil's leading edge); <code>closed</code> (default: when the first and last points coincide; refused for an airfoil); <code>tolerance</code> (mm; default the larger of 0.01 mm and half the file's last decimal place times <code>scale</code>, or times the chord for an airfoil); <code>airfoil</code> (default: when the file is one; false reads an airfoil file as plain points); for an airfoil <code>chord</code> (mm, default 100, in place of <code>scale</code>), <code>angle</code> (the angle of attack, radians, default 0: positive raises the leading edge), <code>pivot</code> (the share of the chord that <code>at</code> places and <code>angle</code> turns about: 0 the leading edge, the default; 0.25 the quarter chord), <code>flip</code> (mirrored across the chord, default false), <code>close_trailing_edge</code> (default true)</li></ul>
+<h2 id="in-the-reference">In the reference</h2>
+<ul>
+<li>A line that starts with two numbers, separated by spaces, tabs, commas or semicolons and written with a decimal point (<code>-.00041</code>, <code>61.</code>, <code>1.5e-3</code>), is a point. Other lines are skipped: a header, an airfoil's name, <code>#</code> comments; the first of them before any point is the file's name, later ones are counted in a warning. A third value on a line is ignored with a warning; a point repeated on the next line is read once. A file with fewer than two points is refused in words.</li>
+<li>An airfoil: a file whose x values lie in about 0 to 1 that runs from the trailing edge over the upper surface round the leading edge (its smallest x) back to the trailing edge (the Selig layout), or whose first line of numbers holds the two surfaces' point counts (<code>61. 61.</code>), followed by the upper and the lower surface each from the leading edge to the trailing edge (the Lednicer layout). The counts line is not a point; the surfaces are split by the counts (blank lines between them are not relied on) and put in the Selig order, the repeated leading-edge point dropped.</li>
+<li>The spline: up to 30 points become one spline through every point (a Fit Point Spline, <code>fitted_spline</code>, closed when <code>closed</code>). More are fitted by least squares with one cubic spline by control points (<code>spline</code> with its knots): chord-length parameters, the ends on the first and last point, knots added one at a time in the span the points are furthest from (between its middle two points), each fit's parameters corrected to the points' nearest places on the curve, until every point is within <code>tolerance</code>; at most 60 control points, with a warning naming the deviation reached when that cap stops it. A closed list's fit starts and ends at its first point with the same tangent. Why not a spline through 200 points: coordinates rounded to four to six digits put wiggles into the curvature of a cubic forced through all of them, which show on an extruded surface, and leave 200 points to drag; the fit is smooth, puts its knots where the curve turns fastest (an airfoil's leading edge), and keeps a few dozen control points to edit.</li>
+<li>An airfoil is always one open spline in the Selig order, its chord along the sketch's +X from the leading edge, <code>chord</code> long (the file's x extent scaled to it), turned clockwise by <code>angle</code> about the pivot. A sharp trailing edge (both ends within 1e-6 mm) keeps its corner: the spline's two ends are one point. A blunt one gets a line between its two ends (with <code>close_trailing_edge</code>), so the profile is closed and extrudes at once. A sketch point marks the leading edge.</li>
+<li><code>as: points</code>: one sketch point per point of the file (an airfoil's in the Selig order), nothing else.</li>
+<li>Through MCP the command takes <code>text</code> only; <code>path</code> is a file read.</li></ul>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/import-and-export.html#point-files-into-sketches">Import and export › Point files into sketches</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

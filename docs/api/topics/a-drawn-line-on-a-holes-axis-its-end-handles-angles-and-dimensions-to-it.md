@@ -1,0 +1,25 @@
+# A drawn line on a hole's axis, its end handles, angles, and dimensions to it
+
+Follows *Lines and arcs that follow their snaps, and Hatch* (commands-3.md) and *An angle's sector* (commands-3.md). A line drawn in a view can start on a hole's axis away from the part and follow the hole; it is lengthened or shortened by its ends and dimensioned.
+
+**A point along a centre line.** A pick may name a point of a centre line by its distance along it, `along` (view mm, the model's, from the line's start as the view sees it, negative before it), beside the line's pick whole: a round face seen from the side (`face`, no `edge`: its axis), a centre mark's line or a centre pattern's radial line (`"drawn": {"kind": "center_mark", "arm": "up"}`, `pattern_line`) or a centreline annotation's line (`"drawn": {"kind": "centerline", "centerline": 4}`), with no `point`, `on_face`, `on_cut`, `side`, `outline`, `extreme`, `bend` or `crossing` (else refused: "a point along a center line is picked by the line alone: …"). It is found again on every draw from the line, so it follows the model as the face or the annotation does. Only what a line's or an arc's point drawn in a view refers to (`refs`, `from_ref`/`to_ref`, `center_ref`/`start_ref`/`end_ref`) takes it; an annotation's pick with `along` is refused ("a point along a center line is what a line drawn in the view refers to, not a pick of an annotation"). A file with it is not read by an older MitCad (`deny_unknown_fields`); files of before read and draw as they were.
+
+```json
+{"cmd": "add_drawing_annotation", "drawing": "D1", "view": 1, "type": "line",
+ "points": [[170, 170], [170, 190]], "pattern": "chain",
+ "refs": [{"body": "F2.b0", "face": "F2:side(c3[c2,c4])", "along": 18},
+          {"body": "F2.b0", "face": "F2:side(c3[c2,c4])", "along": 38}]}
+```
+
+**The snap.** `drawing_pick` with `"want": "snap"` near no point of the model goes onto the nearest centre line within reach at the click's foot, as before, and its `pick` is now that point with `along` (`center_line` true, the line in `items`); where the line's pick cannot say so (a pick that does not find the line again), the centre or the face as before. A drawn item's snap (`"quadrants": true`: Line, Arc, Circle, Rectangle and a drawn item's end dragged) also goes onto a centreline annotation's line; Section View's and Break's snaps do not (unchanged).
+
+**Ends edited.** `edit_drawing_annotation` of a line or an arc with `points` (where it is drawn now, one moved) and `refs`, as before: the app's end handles send the dragged point's snap, or `null`, and the others' references as kept; one undo step.
+
+**Dimensions to a drawn line.** A straight line drawn in a view that refers to the model (`"drawn": {"kind": "view_line", "line": <id>}` on the body and the edge or face of one of its references) is now also
+
+- picked whole by a dimension's click (the Dimension tool's Auto, `type` `linear`) where it is nearer than the model's edges (the model's when as near), and in a held press's list; a linear dimension measures to it (its middle along the view's x or y, square to it when aligned), an angle as before; Auto on the line alone measures its length between its ends;
+- picked by an end, `"point": "start"` (its `from`) or `"end"` (its `to`), where it is drawn now: offered as a point within 2 mm of paper to a dimension's clicks (Auto, `linear`, `ordinate`) where no point of the model lies there, `drawing_pick` answering `"seen": "point"`, `"drawn_line": "line_end"`; linear (aligned too) and ordinate dimensions take it.
+
+Both are found again on every draw where the line's references take it, so the dimension follows the line as the line follows the design; the line deleted, it is broken ("the line drawn in the view is gone"). Refused: a whole line on other kinds than an angle or a linear dimension ("a line drawn in the view is a reference of an angle or a linear dimension only"), an end on other kinds than a linear or an ordinate dimension ("the end of a line drawn in the view is a point a linear or an ordinate dimension measures from"), another point of it ("a line drawn in the view is picked whole or by its start or its end"). An edge extension's line stays an angle's only.
+
+**The app.** Line drawn In the View Clicked turns its second end onto 0°, 45°, 90° and their multiples from its first within 4°, or along the last straight edge the pointer passed over (a `drawing_pick` with `"want": "line"` while no point is near) or square to it, the angle beside the pointer (logged `Drawing point 2 at X,Y (at 90 degrees)`); a point snap and Snap to Grid win over the angle, Shift (Alt where the desktop leaves it) places it as clicked; On the Sheet as before. A selected or hovered drawn line or arc is marked along its own path instead of its box (`Drawing annotation 3 marked along its path, handles at …`); selected alone, a drag on an end handle moves that end alone, snapping as Line's clicks do (a point of the view, a centre line, the grid, a line's angle from its other end; Shift as clicked), logged `Drawing annotation 3 end 1 dragged to …`. See app/COMMANDS.md.

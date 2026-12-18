@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clearance holes and recesses by screw size – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="clearance-holes-and-recesses-by-screw-size">Clearance holes and recesses by screw size</h1>
+<p>: the clearance holes and the screw head recesses of the ISO metric screw sizes M1.6 to M24 (the sizes of MitCad's fastener tables), which the Hole panel's Hole Tap Type Clearance fills its fields from. The data file has one section per standard, each naming it:</p>
+<ul>
+<li>ISO 273 (ISO 20273): the clearance hole of the fine, medium and coarse series; the panel's Fit Normal is the medium series.</li>
+<li>DIN 974-1, series 1: the counterbore for an ISO 4762 socket head without a washer; its depth is ISO 4762's head height k plus an allowance (0.2 mm for M1.6 to M2.5, 0.4 mm for M3 to M6, 0.6 mm for M8 to M20, 0.8 mm for M24). A counterdrill takes the counterbore's diameter and depth, its cone 90°.</li>
+<li>ISO 10642: the theoretical head diameter dk of the 90° countersunk socket head (M3 to M20), and ISO 15065: the countersink diameter for the heads of ISO 7721 (M1.6 to M10). A size's countersink is the larger of the two, so that either head is at or just below the face; M24 has none.</li>
+<li>A tapped hole's countersink: 1.1 times the thread's major diameter, rounded to 0.1 mm and at least 0.1 mm over it, at 90°.</li></ul>
+<p>For printed parts:</p>
+<ul>
+<li>ISO 4032 (hexagon regular nuts, style 1): the nut's width across flats s and its height m (max), M1.6 to M24, the same values as MitCad's nut library. A nut pocket is the nut with a clearance on both: MitCad's own default of 0.3 mm, or the query's <code>nut_clearance</code>.</li>
+<li>The Fit: Normal is the published hole; Fine (an inch insert's Close) 0.1 mm smaller on the diameter, a firmer grip in a soft material; Coarse (Loose) 0.1 mm larger, for a stiff material or a printer whose holes come out small: MitCad's own allowances, the same for every size. Other inserts need other holes: type the values in.</li></ul>
+<p>Licences: every number of the table is MitCad's own data under the MIT licence (each section naming its source): dimensions tabulated from the standards named (ISO 273, DIN 974-1 with ISO 4762's head heights, ISO 10642, ISO 15065, ISO 4032) and from the insert maker's published product dimensions. These are facts; no text, table layout or drawing of a source is copied. The clearances and allowances (a counterbore's depth allowance, the tapped countersink's factor, the nut pocket's clearance, the insert hole's depth allowance) are MitCad's own choices.</p>
+<div class="table"><table>
+<thead><tr><th>Query</th><th>Fields</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>hole_sizes</code></td><td><code>size</code> (<code>M6</code>, case and spaces ignored; every size when left out), <code>major</code> (a thread's major diameter, mm), <code>thread</code> (a tapped hole's thread as <code>thread_sizes</code> names it, <code>standard</code>, <code>iso_metric</code> when left out, <code>size</code> (<code>6</code>) and <code>designation</code> (<code>M6x1</code>, optional))</td><td>For printed parts each size also has <code>nut</code> (<code>across_flats</code>, <code>height</code>: ISO 4032's), <code>nut_pocket</code> (<code>across_flats</code>, <code>depth</code>: the nut with the clearance) and, in the insert series, <code>insert</code> (<code>diameter</code>, <code>depth</code>, <code>length</code>: the hole and the insert; <code>fits</code>: <code>fine</code>, <code>normal</code>, <code>coarse</code>, the hole of each Fit, an inch size's too, 1/4 and 3/8); the answer has <code>nut_clearance</code> (the clearance used: the field <code>nut_clearance</code>, mm, 0 or more, else 0.3) and <code>standards</code> also <code>nut</code> and <code>insert</code> (naming the insert's source). A size the table lacks is refused (<code>no clearance hole for the screw size M7: the metric sizes are M1.6, …; the inch sizes are #0, …</code>; the inch sizes and <code>family</code>: Inch clearance holes), and so are a <code>major</code> not greater than zero and a negative <code>nut_clearance</code></td></tr>
+</tbody></table></div>
+<p>Lengths are millimetres, angles degrees. A hole stores the values the panel filled in as plain values, and names its size and fit in <code>clearance</code> (hole); the table does not change a hole later.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A body's print orientation – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="a-bodys-print-orientation">A body's print orientation</h1>
+<p>: how a body lies on the print bed is a body property its design carries, a library design's included. It is either the body's <a href="../topics/print-bed-faces.html">print bed face</a> (a planar face by its topological name, which follows the body's edits) or a <strong>direction</strong> in the body's own coordinates (the component's coordinates its shape is modelled in) that points down onto the bed. A direction needs no face: where the design's options (its parameters, configuration rows or options of a library design) change the body's faces, it stays the same side down. A body has one or the other; neither is none, and then the export orients the body itself (<a href="../topics/centered-dropped-and-oriented-on-the-bed.html">the automatic orientation</a>).</p>
+<div class="table"><table>
+<thead><tr><th>Command</th><th>Fields</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>set_print_orientation</code></td><td><code>uid</code> (body), <code>face</code> (a planar face of the body at the marker by its topological name) or <code>down</code> ([x, y, z], any length; not both); neither takes the orientation away</td><td><code>print_orientation</code> as the <code>bodies</code> query gives it (null when taken away); undo step <code>Set Print Orientation of Body1</code> / <code>Clear Print Orientation of Body1</code> unless nothing changes; it recomputes nothing but print-shaped and print-bridged holes, as <code>set_print_bed_face</code></td></tr>
+</tbody></table></div>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;set_print_orientation&quot;, &quot;uid&quot;: &quot;F2.b0&quot;, &quot;down&quot;: [0, 0, 1]}
+→ {&quot;print_orientation&quot;: {&quot;down&quot;: [0.0, 0.0, 1.0]}}
+{&quot;cmd&quot;: &quot;set_print_orientation&quot;, &quot;uid&quot;: &quot;F2.b0&quot;, &quot;face&quot;: &quot;F2:end(r{c1})&quot;}
+{&quot;cmd&quot;: &quot;set_print_orientation&quot;, &quot;uid&quot;: &quot;F2.b0&quot;}</code></pre>
+<ul>
+<li><strong>Refused</strong>: a body that is not there or is no solid or mesh body (<code>Body2 is no solid or mesh body: it is not printed</code>), a direction without a length (<code>the direction down onto the print bed must have a length</code>), both fields (<code>give the print orientation either as a face or as a direction down</code>), and a face as <code>set_print_bed_face</code> refuses it.</li>
+<li><strong>One orientation</strong>: a face replaces a direction and a direction a face; <code>set_print_bed_face</code> sets the face the same way, and its null takes either away. The direction is kept as a unit vector.</li>
+<li><strong>The <code>bodies</code> query</strong> gives <code>print_orientation</code>: <code>{&quot;face&quot;, &quot;faces&quot;}</code> for a face (as <code>print_bed_face</code>, which stays), or <code>{&quot;down&quot;: [x, y, z]}</code> for a direction, with <code>&quot;error&quot;</code> when it cannot be used (the face's reasons; <code>a surface body is not printed</code> for a direction too); left out without one.</li>
+<li><strong>The design file</strong> keeps a direction with the body as <code>&quot;print_down&quot;: [x, y, z]</code> (left out without one); a file with a direction without a length, or with both <code>print_down</code> and <code>print_bed_face</code>, is not read. The comparison of versions lists it with the body.</li>
+<li><strong>Where it is used</strong>: wherever a print bed face lays a body on the bed, a direction does the same: the export <code>on_bed</code> (3MF, STL and OBJ; a piece turns so that the direction where its placement puts it points straight down, its lowest point on the bed; <code>bed.face</code> and an object's or choice's <code>face</code> are null for a direction, <code>body</code> names it), <a href="../topics/export-by-occurrences.html">Export by occurrences</a>, <a href="../topics/print-bed-face-chosen.html">Print bed face chosen</a> (<code>bed_face</code> names the body and its placement, whichever it has), the <a href="../topics/print-plates.html">print plates</a> and <code>plate_layout</code>, print-shaped and print-bridged holes (away from the bed is against the direction), filament changes, the design review's <code>no-bed-face</code> and overhang checks, Save As Mesh's on-the-bed choice and Print Analysis' render overlay (<code>model_render</code>). Print Analysis takes it when it is given no bed face: <code>print_overhangs</code> without <code>down</code> and <code>bed_face</code>, and a kept print analysis whose <code>bed_face</code> is null, print along the direction (in design coordinates, where the body is analysed from) when the one analysed body with a usable print orientation has a direction, else along the design's −Z as before; a face is the analysis' own <code>bed_face</code>, which the application fills in from it.</li>
+<li><strong>Inserted designs</strong>: a copy keeps its bodies' orientations (a face named after the copy's feature). A linked design (a file or a library part, also with options) gives each linked body its source body's orientation as a direction in the linked body's coordinates (a face by its outward normal there, as the linked body's faces are named anew), when the linked body has none of its own: one set on it in the holding design stays when the link is read again.</li>
+<li><strong>Split for the print bed</strong> (split-for-bed.md): <code>split_for_bed</code> lays the body by it before it works out the cuts (the automatic ones and a cut at a <code>plane</code>), the bed's height and the connectors, and turns the pieces back into the body's place. Each piece and pin without an orientation of its own takes the body's as a direction (a face by its outward normal in the body before the split), so the plates and the export lay them so; the <code>bodies</code> query lists it, and one set on a piece replaces it. Setting or clearing a body's orientation splits again.</li></ul>
+<p>The application: the Make tab's body card shows and sets it (<strong>On the bed</strong>, <strong>Lay Flat</strong>, app/COMMANDS.md); the Browser's tooltip of a body with a direction says <em>Printed with a chosen side down</em>. MCP: <code>set_print_orientation</code> and the 3D printing guide.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

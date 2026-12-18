@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>bound_length – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="bound_length"><code>bound_length</code></h1>
+<p><code>BoundLength&lt;n&gt;</code> is a feature of the component that places both parts: the BUILD commands make it in the parent of the two occurrences.</p>
+<p>A feature definition of type <code>bound_length</code> is the <code>def</code> of <a href="../commands/add_feature.html">add_feature</a> and <a href="../commands/edit_feature.html">edit_feature</a>, and what the <code>feature</code> query gives; its section: <a href="../topics/build-profile-assemblies.html#bound_length">BUILD: profile assemblies › bound_length</a>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>add</code></td><td></td><td></td><td></td><td></td><td>is added to the result: an overlap or a gap, and may be negative.</td></tr>
+</tbody></table></div>
+<p>Lengths are in mm and angles in radians; every length, angle, count and factor is a value (a number or an expression). A blank Required means the reference does not say; <code>type</code> is always required.</p>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;add_feature&quot;,
+  &quot;def&quot;: {
+    &quot;add&quot;: 0,
+    &quot;direction&quot;: &quot;z&quot;,
+    &quot;from&quot;: {
+      &quot;geometry&quot;: {
+        &quot;mount&quot;: &quot;F5:mount(slot_y+_1)&quot;
+      },
+      &quot;occurrence&quot;: &quot;O3&quot;,
+      &quot;shift&quot;: {
+        &quot;x&quot;: &quot;d9&quot;,
+        &quot;y&quot;: 0,
+        &quot;z&quot;: 0
+      }
+    },
+    &quot;mode&quot;: &quot;face&quot;,
+    &quot;parameter&quot;: &quot;d12&quot;,
+    &quot;to&quot;: {
+      &quot;geometry&quot;: {
+        &quot;body&quot;: &quot;F8.b0&quot;,
+        &quot;face&quot;: &quot;F8:part(...)&quot;
+      },
+      &quot;occurrence&quot;: &quot;O4&quot;
+    },
+    &quot;type&quot;: &quot;bound_length&quot;
+  }
+}</code></pre>
+<h2 id="in-the-reference">In the reference</h2>
+<pre><code class="language-json">{&quot;type&quot;: &quot;bound_length&quot;, &quot;parameter&quot;: &quot;d12&quot;,
+ &quot;from&quot;: {&quot;occurrence&quot;: &quot;O3&quot;, &quot;geometry&quot;: {&quot;mount&quot;: &quot;F5:mount(slot_y+_1)&quot;},
+          &quot;shift&quot;: {&quot;x&quot;: &quot;d9&quot;, &quot;y&quot;: 0, &quot;z&quot;: 0}},
+ &quot;direction&quot;: &quot;z&quot;,
+ &quot;to&quot;: {&quot;occurrence&quot;: &quot;O4&quot;, &quot;geometry&quot;: {&quot;body&quot;: &quot;F8.b0&quot;, &quot;face&quot;: &quot;F8:part(...)&quot;}},
+ &quot;mode&quot;: &quot;face&quot;, &quot;add&quot;: 0}</code></pre>
+<p><code>BoundLength&lt;n&gt;</code> is a feature of the component that places both parts: the BUILD commands make it in the parent of the two occurrences. It owns <code>parameter</code>, a <strong>reference parameter</strong> (kind <code>reference</code>, like a driven dimension's, Values). Its value is a length measured at the feature's point of the timeline:</p>
+<ul>
+<li>The ray starts at <code>from</code>'s frame, an origin as for a joint, taken in the feature's component through the occurrences' placements there.</li>
+<li>The start is shifted along that frame's axes by <code>shift</code>, a set of values. BUILD writes there the parameters of the joint that slides the new part along a slot, so the ray follows the part when it is moved along the slot.</li>
+<li>The ray runs along the frame's <code>direction</code> (<code>z</code>, the default, <code>-z</code>, <code>x</code>, ...), or a vector <code>[x, y, z]</code> in the frame's coordinates (a part turned at an end).</li>
+<li>It ends on <code>to</code>, a planar face or a frame (the plane through its origin across its z axis). <code>mode</code> decides where:<ul>
+<li><code>face</code>: the distance to the face;</li>
+<li><code>centre</code>: to the middle of the profile the face belongs to, half its section further;</li>
+<li><code>through</code>: to its far side;</li>
+<li><code>to_face</code>: to the plane of a face picked anywhere, not only one in the ray's way (<em>Length to a face</em> below); <code>to</code> may then also be an origin or construction plane. (The part is the body of the face, or of the derived part the frame is of; its far side is the farthest corner of its box along the ray.)</li></ul>
+</li>
+<li><code>add</code> is added to the result: an overlap or a gap, and may be negative.</li></ul>
+<p><strong>Timeline order.</strong> BUILD always puts the three features in this order:</p>
+<ol>
+<li>the <code>bound_length</code>;</li>
+<li>the derived part whose length the parameter sets;</li>
+<li>the joint that places that part.</li></ol>
+<p>The ray never depends on the part it sizes. So moving the target (dragging its joint), or moving the part along its slot, recomputes the length.</p>
+<p><strong>Failures and detaching.</strong></p>
+<ul>
+<li>A ray that meets nothing (its target behind the start or along the ray), a length of zero or less, or a target that is gone, fails the feature with the reason, and the reference keeps its last value.</li>
+<li>Two lengths bound to each other (each part's ray ends on the other) make a cycle, and the second one is refused when it is made. A length is bound only to a part placed before it in the timeline (its joint before the part's derived part): one placed later is refused too.</li>
+<li><strong>Detaching</strong> (<code>build_edit</code> with a length value) replaces the reference with a dimension parameter of the same name, keeps its last value, and deletes the feature; the value given is then the length.</li>
+<li>A new bound length's <code>parameter</code> is given as a number, its first value: it becomes the feature's own reference parameter.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

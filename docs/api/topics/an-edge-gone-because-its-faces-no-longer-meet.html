@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>An edge gone because its faces no longer meet – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="an-edge-gone-because-its-faces-no-longer-meet">An edge gone because its faces no longer meet</h1>
+<p>An edge name that finds no edge (suggestions) is refused with what tells why. Before the general refusal, one more case is told apart: the feature found the edge in an earlier recompute, and both its faces are still on the body (by their names, or found again by them) but no edge runs between them any more, as when a sketch change puts a round between the two side faces or a parameter change moves one face off the other. The feature then fails with</p>
+<ul>
+<li>the person's message <code>an edge is gone: the two faces it ran between no longer meet</code>, its places the edge and the two faces as the body has them (painted while the pointer is over the message);</li>
+<li>the agents' detail <code>edge E{…} is gone: its faces F… and F… are on the body but no longer meet</code>, followed by the suggestions as before. Auto Fix counts it as a reference that is gone.</li></ul>
+<p>The refusals that say more come first, as before: <code>edge E{…} no longer exists after Chamfer1</code> (the timeline had the edge and an earlier feature took it away) and <code>edge E{…} does not exist because Fillet1 failed</code>. An edge between faces that never met (a name that was never an edge, such as one between a block's front and back) keeps <code>the body has no such edge</code> / <code>the body has no edge E{…}</code>: the feature never found it.</p>
+<p>What the feature found is kept for the session: each evaluation records the edges it found by their names, and the document's result cache gathers them per feature: no memory budget drops them, Recompute All and forks keep them, a result read from the result store adds none (a stored failure keeps its words). A design opened afresh whose edge is already gone on its first recompute gives the general refusal.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

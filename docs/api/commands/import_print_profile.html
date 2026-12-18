@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>import_print_profile – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="import_print_profile"><code>import_print_profile</code></h1>
+<p><strong>Headless MCP import.</strong> <code>model_command</code> permits <code>import_print_profile</code> and <code>import_slicer_presets</code> into the design only (<code>into</code> omitted or <code>design</code>).</p>
+<p>A command of <a href="../topics/print-profiles.html">Print profiles</a>. Run as <code>{&quot;cmd&quot;: &quot;import_print_profile&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>path</code></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td><code>dialect</code></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td><code>into</code></td><td></td><td></td><td></td><td>no</td><td>(<code>design</code> the default, <code>user</code>, <code>project</code>)</td></tr>
+<tr><td><code>project</code></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td><code>choose</code></td><td></td><td></td><td></td><td>no</td><td>(into the design: the root chooses the printer and process read; true by default)</td></tr>
+</tbody></table></div>
+<p>The fields as the reference lists them; a blank Required means it does not say.</p>
+<h2 id="example">Example</h2>
+<p>The reference has no example of it.</p>
+<h2 id="result">Result</h2>
+<p>into the design (one undo step <code>Import Print Settings plate.3mf</code>): <code>printers</code>, <code>processes</code> (<code>id</code>, <code>name</code>), <code>materials</code> (<code>id</code>, <code>name</code>: a name the design already holds is numbered, <code>PLA (2)</code>, <code>PLA (3)</code>, ...; <code>colour</code>: its appearance's <code>#RRGGBB</code>; <code>source</code>: the file it came from), <code>chosen</code>; into a library: <code>items</code> (<code>kind</code>, <code>id</code>, <code>name</code>, <code>version</code>, <code>path</code>); both <code>dialect</code> and <code>report</code>: <code>mapped</code>, <code>mapped_keys</code>, <code>kept</code>, <code>kept_keys</code>, <code>left_out</code>, <code>problems</code>, <code>log</code></p>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li><code>project</code> paths and library targets are refused.</li>
+<li>The live connection takes them by the same rules from the folders for designs (&quot;Folders for designs&quot;), its counterpart of the workspace: every source must lie in one of them with its links resolved, <code>..</code> is refused, and a relative path starts in the first folder; with no folder allowed, or a source outside them, the import is refused in words and reads nothing.</li>
+<li>A standalone inherited JSON file or a missing base is refused.</li></ul>
+<h2 id="in-the-reference">In the reference</h2>
+<p><strong>Headless MCP import.</strong> <code>model_command</code> permits <code>import_print_profile</code> and <code>import_slicer_presets</code> into the design only (<code>into</code> omitted or <code>design</code>). <code>project</code> paths and library targets are refused. Source paths, including <code>folder</code>, selected presets and every inherited preset, must stay inside the configured workspace; relative paths start there. The live connection takes them by the same rules from the folders for designs (&quot;Folders for designs&quot;), its counterpart of the workspace: every source must lie in one of them with its links resolved, <code>..</code> is refused, and a relative path starts in the first folder; with no folder allowed, or a source outside them, the import is refused in words and reads nothing. There it is one undo step labelled <code>(agent)</code>, and the root chooses the printer and process read as Import from Slicer does. MCP reads neither installed slicer folders nor print libraries. For inherited JSON use <code>import_slicer_presets</code> with a copied data folder containing <code>user/&lt;account&gt;/</code> and/or <code>system/</code>; <code>import_print_profile</code> can infer this folder when its preset lies in the same layout. A standalone inherited JSON file or a missing base is refused. All array sources are checked before any entry runs, under the command memory guard. A whole call shares a limit of 4,096 file reads, 4,096 directory entries and 64 MiB of input bytes plus expanded preset snapshots, including repeated sources in an array. The existing package reader also bounds unpacked entries and reads archives in memory without extracting files.</p>
+<p><strong>Import.</strong> <code>import_print_profile</code> reads a slicer's settings, never its geometry:</p>
+<ul>
+<li>a 3MF project: the Bambu Studio family's <code>Metadata/project_settings.config</code> (the member by the model's <code>Application</code>: <code>BambuStudio-</code>, <code>OrcaSlicer-</code>, <code>QIDIStudio-</code>; <code>dialect</code> when the file does not say), PrusaSlicer's <code>Metadata/Slic3r_PE.config</code>, or Cura's stacks under <code>Cura/</code> (the global and extruder stacks' instance containers the file carries, the nearest first, and the materials' own files for the type, maker, colour and density; values Cura works out by formulas are left out);</li>
+<li>a Bambu-family preset (<code>.json</code>) or exported bundle (a zip of presets), a PrusaSlicer configuration (<code>.ini</code>) or config bundle (its <code>print</code>, <code>filament</code> and <code>printer</code> sections, <code>inherits</code> within the bundle; the presets only others inherit from are left out).</li></ul>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/print-profiles.html">Print profiles</a></li>
+<li><a href="../topics/purge-volumes.html">Purge volumes</a></li>
+<li><a href="../topics/a-filaments-variants-per-printer-and-nozzle.html">A filament's variants per printer and nozzle</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAM: the next tool selected ahead of its change – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="cam-the-next-tool-selected-ahead-of-its-change">CAM: the next tool selected ahead of its change</h1>
+<p>A milling setup's post settings (<code>cam_setup_add</code>, <code>cam_setup_edit</code>: <code>post</code>) take <code>preload_next_tool</code> (a boolean; left out: the dialect's default, and left out of the saved setup until given). With it on, a tool change by the machine's controller (<code>tool_changer</code> <code>controller</code>) is followed, after the tool length offset when one is written, by the next different tool of the program in the posted order, its T word on a line of its own, so that a carousel gets it ready while this tool cuts:</p>
+<pre><code>T1 M6
+G43 H1
+T2</code></pre>
+<ul>
+<li>Programs of tools 1, 1 and 2: <code>T2</code> after the first change, none after the last change (no different tool follows), nothing at the repeated tool; programs 1, 2, 2, 1: <code>T2</code> after the first change, <code>T1</code> after the second.</li>
+<li>Never at a manual change (<code>manual</code>, or no machine) nor where the program's macro loads the tools (<code>macro</code>), even with the setting on.</li>
+<li>On by default for LinuxCNC (milling). The other milling dialects have no such command: <code>false</code> changes nothing, <code>true</code> is refused in words (&quot;Mach3 has no command for selecting the next tool ahead of its change.&quot;). The turning posts do not read it.</li>
+<li>A post of your own (<code>cam_my_post_template</code>, <code>cam_my_post_put</code>): a milling post's <code>preload</code> lines (<code>{tool}</code>, <code>{name}</code>, <code>{name_q}</code>, <code>{length}</code>, <code>{diameter}</code> of the next tool; left out of the post when empty). A new copy of LinuxCNC has <code>[&quot;T{tool}&quot;]</code> and writes as the dialect; the other copies and LinuxCNC copies saved before have none, write what they wrote and refuse <code>true</code> (&quot;This post has no command for selecting the next tool ahead of its change.&quot;). The post editor's <em>Next tool</em> row (<code>camMyPostPreload</code>) edits it.</li>
+<li>Its <code>first_retract</code> lines (no values) are the move up before the first tool change: <code>[&quot;G53 G0 Z0&quot;]</code> in a new copy of LinuxCNC (which writes no <code>G49</code>), Mach3 or Mach4; left out when empty (the other copies, and copies saved before): the safe height in the work offset. The post editor's <em>First move up</em> row (<code>camMyPostFirstRetract</code>) edits it.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tangent dimensions between circles – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="tangent-dimensions-between-circles">Tangent dimensions between circles</h1>
+<p>A sketch dimension can measure from a circle's or arc's tangent side instead of its centre: the gap between two circles, or from one circle's side to a point. Each is the nearest gap, measured along the line through the centres; its value is a length that must not be negative.</p>
+<ul>
+<li><code>tangent_circle_distance</code> (<code>a</code>, <code>b</code>: circles or arcs, two different ones; optional <code>side</code>): with <code>side</code> <code>outside</code> (the default, not written) the gap between two circles outside each other, the distance of their centres minus both radii; with <code>inside</code>, one within the other, the gap between the inner circle's far side and the outer circle: the larger radius minus the smaller one minus the distance of the centres. Which one is the outer is taken from the radii when the dimension is added; <code>a</code> and <code>b</code> may come in either order.</li>
+<li><code>tangent_point_distance</code> (<code>circle</code>: a circle or arc, <code>point</code>; optional <code>side</code>): with <code>outside</code> (the default) the point's distance from the centre minus the radius, for a point outside the circle; with <code>inside</code> the radius minus that distance. The point may be another circle's centre: the distance from one circle's tangent side to the other's centre.</li>
+<li>From a circle's side to a line stays <code>tangent_distance</code>; between centres, the usual <code>distance</code> and <code>point_line_distance</code> of the centre points.</li></ul>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;sketch.add_dimension&quot;, &quot;sketch&quot;: &quot;F1&quot;,
+ &quot;dimension&quot;: {&quot;type&quot;: &quot;tangent_circle_distance&quot;, &quot;a&quot;: &quot;c3&quot;, &quot;b&quot;: &quot;c5&quot;}, &quot;value&quot;: 12}
+{&quot;cmd&quot;: &quot;sketch.add_dimension&quot;, &quot;sketch&quot;: &quot;F1&quot;,
+ &quot;dimension&quot;: {&quot;type&quot;: &quot;tangent_point_distance&quot;, &quot;circle&quot;: &quot;c3&quot;, &quot;point&quot;: &quot;p4&quot;, &quot;side&quot;: &quot;inside&quot;},
+ &quot;driven&quot;: true}</code></pre>
+<p>The Sketch Dimension tool makes them from its right-click menu: Center or Tangent for each circle or arc picked, and Driving or Driven for the dimension (Sketch Dimension).</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Move Face and Offset Face through the regions the faces enclose – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="move-face-and-offset-face-through-the-regions-the-faces-enclose">Move Face and Offset Face through the regions the faces enclose</h1>
+<p><code>move_face</code> and <code>offset_face</code> keep the body's topology where the faces around the moved ones can follow them along their surfaces, and cross a step, move a feature whole or stretch it where those apply (Move face, face features). Where none of these works, the faces now move through the regions they enclose with the faces around them, so that the body's topology may change: a face may become whole, shrink to a small piece, or vanish. A feature moves whole or stretches only where the faces around close over the moved faces without taking another face away with them: a hole's round wall and chamfer moved off a flat that cuts into the hole used to move the hole whole, flat and all (the flat, not moved, then lay 1 mm from where it was); now the flat stays and the faces move through the regions.</p>
+<ul>
+<li>A hole's round wall and its chamfer moved away from a flat that cut into the hole: the wall is a whole round afterwards (its straight edges on the flat are gone), and the flat a small face below it where the chamfer still crosses it.</li>
+<li>A chamfer offset out of the material past the round wall it meets: the chamfer is gone, the wall runs to the bottom, and the flat beside the chamfer is gone with it.</li>
+<li>A slanted wall offset into the material past a small notch beside its end: the notch's faces vanish, the wall moves by the distance along its whole width.</li></ul>
+<p>The regions are those closed by the moved faces and the faces around them alone (each continued along its surface), with a moved face among their sides: a hollow of the body (a hole, a pocket, wholly outside it) or a part of it (a boss, wholly inside it). Each is described by the side of each of these surfaces it lies on; at the faces' new place (moved by the motion, or offset by the distance: a plane, cylinder, cone, sphere or torus offset is one again), the region on the same sides of the moved surfaces and of the surfaces around is the region's new place. The old regions are taken out (a hollow filled, a part removed) and the new ones put in. The moved faces and the faces around keep their names; a face of no face's surface is <code>&lt;feature&gt;:step(&lt;face&gt;)</code> after the first moved face. A result in which a piece of a moved face would stay where it was (the faces around close only part of the region the faces move through) is refused, as are a result that splits the body or leaves none, and one that is not a valid solid; the reason of the faces' own rebuild is said then. Planar faces offset this way are checked at their distance as before.</p>
+<p>The <code>.f3d</code> import replays such Move Face and Offset Faces items live: a reported bracket's last two items that came in as the file's bodies (the moved hole, the chamfer offset away) are parametric and checked against the file's states, and its base plate made 3 mm thick rebuilds its corner cut's offset past the notch the thicker plate leaves.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

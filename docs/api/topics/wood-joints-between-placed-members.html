@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wood joints between placed members – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="wood-joints-between-placed-members">Wood joints between placed members</h1>
+<p>A <a href="../topics/wood-joint.html">Wood Joint</a> or a <a href="../topics/mortise-and-tenon.html">Mortise and Tenon</a> may join timber members placed as components of their own, as Build places each member: a component with the member's body, placed once. Each part is named by its body and, when the body is not one of the feature's own component, by the occurrence path from the feature's component to the body's (<code>&quot;O1/O4&quot;</code>):</p>
+<div class="table"><table>
+<thead><tr><th>Feature</th><th>The first part's path</th><th>The second part's path</th></tr></thead>
+<tbody>
+<tr><td><code>wood_joint</code></td><td><code>body_occurrence</code> (of <code>body</code>, whose end face <code>face</code> is)</td><td><code>other_occurrence</code> (of <code>other</code>)</td></tr>
+<tr><td><code>mortise_tenon</code></td><td><code>body_occurrence</code> (of <code>body</code>, the tenon's)</td><td><code>mortise_occurrence</code> (of <code>mortise_body</code>)</td></tr>
+</tbody></table></div>
+<pre><code class="language-json">{&quot;type&quot;: &quot;wood_joint&quot;, &quot;kind&quot;: &quot;dado&quot;, &quot;body&quot;: &quot;F23.b0&quot;, &quot;face&quot;: &quot;F23:side1&quot;,
+ &quot;other&quot;: &quot;F24.b0&quot;, &quot;depth&quot;: 6, &quot;body_occurrence&quot;: &quot;O1&quot;, &quot;other_occurrence&quot;: &quot;O2&quot;}
+{&quot;type&quot;: &quot;mortise_tenon&quot;, &quot;body&quot;: &quot;F29.b0&quot;, &quot;face&quot;: &quot;F29:side1&quot;, &quot;mortise_body&quot;: &quot;F30.b0&quot;,
+ &quot;width&quot;: 40, &quot;thickness&quot;: 8, &quot;length&quot;: 25, &quot;body_occurrence&quot;: &quot;O5&quot;, &quot;mortise_occurrence&quot;: &quot;O6&quot;}</code></pre>
+<p>Both paths are left out (empty) for bodies of the feature's own component, as before. The feature goes into a component that holds both occurrences (the application puts it in the deepest one, the root for members placed side by side there: <code>add_feature</code>'s <code>component</code>). It reads each part in its component, moved into the feature's coordinates by the placements on its path at the feature's point of the timeline, so the joint is made where the design shows the members. What it makes of each part (a grown end or tenon, a housing, groove, slot or mortise, the holes of loose pieces, the pieces a cut splits off) is moved back into the part's coordinates and stays in the part's component under the part's ids; the members keep their components and placements, and nothing else changes. Loose pieces (dowels, loose tenons, biscuits, splines, keys) are bodies of the feature's component. An edit builds both members again, and an undo takes the feature back in one step.</p>
+<p>Each component on a path must be placed once and not be linked: the feature changes the component's definition, which every placement would show. Refused in words: &quot;a part of the joint is in a component placed more than once, and the joint would change every placement of it&quot;, &quot;a part of the joint is in a linked component, which this design cannot change&quot;, and a path that no longer leads to the body's component, &quot;a part of the joint is no longer placed where it was picked; pick it again&quot;. When an occurrence on a path moves into another component inside the feature's component, the path follows it; a copy of the occurrences with the feature names the copies.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

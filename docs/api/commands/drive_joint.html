@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>drive_joint – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="drive_joint"><code>drive_joint</code></h1>
+<p>Drives a joint's free motions.</p>
+<p>A command of <a href="../topics/joints.html#commands-and-queries">Joints › Commands and queries</a>. Run as <code>{&quot;cmd&quot;: &quot;drive_joint&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>joint</code></td><td>string</td><td></td><td></td><td>yes</td><td>A joint by its uid or name</td></tr>
+<tr><td><code>values</code></td><td>object</td><td>mm or rad</td><td></td><td>yes</td><td>The values, keyed by motion (tx, ty, tz: mm; rx, ry, rz: radians), each a number or an expression (&quot;30 deg&quot;); null takes a motion's value away</td></tr>
+<tr><td><code>occurrence</code></td><td>string</td><td></td><td></td><td>no</td><td>A flexible occurrence: the joint of its component driven for it alone</td></tr>
+</tbody></table></div>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;drive_joint&quot;,
+  &quot;joint&quot;: &quot;Revolute1&quot;,
+  &quot;values&quot;: {
+    &quot;rz&quot;: &quot;30 deg&quot;
+  }
+}</code></pre>
+<h2 id="result">Result</h2>
+<p>uid, parameters, state, values; contact and warnings when a contact set stopped it.</p>
+<p><code>uid</code>, <code>parameters</code> (created), <code>state</code>, <code>values</code>; one undo step <code>Drive Joint1</code></p>
+<p>the joint driven for that occurrence alone: <code>uid</code>, <code>occurrence</code>, <code>values</code> (its values there); with contact sets, <code>contact</code> and <code>warnings</code> where it stopped; one undo step <code>Drive Joint1 in Hinge:1</code></p>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li>Refused for an occurrence whose component has neither components in it nor joints of its own (<code>Plain:1 cannot be flexible: Plain has no components in it to move</code>), and <code>drive_joint</code> with an occurrence that is not flexible (<code>Hinge:1 is not flexible: make it Flexible to drive Joint1 in it alone</code>) or a joint of another component (one that does not move inside it).</li></ul>
+<h2 id="in-the-reference">In the reference</h2>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;drive_joint&quot;, &quot;joint&quot;: &quot;Joint1&quot;, &quot;values&quot;: {&quot;rz&quot;: &quot;crank_angle&quot;, &quot;tz&quot;: null}}
+{&quot;cmd&quot;: &quot;drag_occurrence&quot;, &quot;occurrence&quot;: &quot;Rocker:1&quot;, &quot;point&quot;: [130, 0, 0], &quot;target&quot;: [140, -10, 0]}</code></pre>
+<ul>
+<li><code>drive_joint</code> edits the joint's <code>position</code>: a parameter (<code>crank_angle</code>) makes the mechanism follow the parameter. With contact sets, <code>drive_joint</code>, <code>drag_occurrence</code> and <code>joint_drag</code> stop where bodies of a set touch (Motion studies and contact sets).</li></ul>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;set_occurrence_flexible&quot;, &quot;occurrence&quot;: &quot;Hinge:1&quot;}
+{&quot;cmd&quot;: &quot;drive_joint&quot;, &quot;joint&quot;: &quot;Joint1&quot;, &quot;occurrence&quot;: &quot;Hinge:1&quot;, &quot;values&quot;: {&quot;rz&quot;: &quot;90 deg&quot;}}
+{&quot;cmd&quot;: &quot;drag_occurrence&quot;, &quot;occurrence&quot;: &quot;Hinge:1/Arm:1&quot;, &quot;point&quot;: [50, 0, 0], &quot;target&quot;: [0, 50, 0]}</code></pre>
+<ul>
+<li><strong>Its own values.</strong> A flexible occurrence keeps its own values of its component's joints (the design file's occurrence <code>flexible</code>: <code>position</code> and <code>start</code>, per joint uid and motion, mm and radians): a motion driven for it (<code>drive_joint</code> with <code>occurrence</code>, held within the motion's limits) and where its free motions start (kept by a drag). Without them a joint's motion is as the component has it (its position, rest value or start). Made rigid again, the occurrence drops them. Refused for an occurrence whose component has neither components in it nor joints of its own (<code>Plain:1 cannot be flexible: Plain has no components in it to move</code>), and <code>drive_joint</code> with an occurrence that is not flexible (<code>Hinge:1 is not flexible: make it Flexible to drive Joint1 in it alone</code>) or a joint of another component (one that does not move inside it).</li>
+<li><strong>Contact sets stop it</strong>. With contact sets, <code>drive_joint</code> with <code>occurrence</code> moves the joint from where it is for the occurrence toward the values and stops where bodies of a set touch, as the joint's own drive and a drag do: the occurrence's own positions are then where it stopped, and the answer has <code>contact</code> and <code>warnings</code>.</li>
+<li><strong>Nested flexible occurrences</strong>. The joints, constraint sets and motion links a flexible occurrence brings into its parent's solve are brought on in the same way into the parent of each flexible occurrence of that parent, through the chain of flexible occurrences (<code>Frame:1/Hinge:1/Arm:1</code> moves the Arm inside Hinge:1 inside Frame:1 for Frame:1 alone, when both are flexible), held where they are. A flexible occurrence keeps its own values of these nested joints as of its component's, by joint uid (<code>drive_joint</code> with it, a drag), so two flexible placements of one component inside it share them. A rigid occurrence on the way ends the chain: what is inside it is where its component places it.</li></ul>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/feature-definitions.html#assembly-scope-for-extrude-cut">Feature definitions › extrude › Assembly scope for Extrude Cut</a></li>
+<li><a href="../topics/commands.html#feature-names-are-not-unique">Commands › Timeline and parameters › Feature names are not unique</a></li>
+<li><a href="../topics/joints.html#feature-definitions">Joints › Feature definitions</a></li>
+<li><a href="../topics/joints.html#commands-and-queries">Joints › Commands and queries</a></li>
+<li><a href="../topics/joints.html#animate-joints-frames">Joints › Animate Joint's frames</a></li>
+<li><a href="../topics/joints.html#flexible-subassemblies">Joints › Flexible subassemblies</a></li>
+<li><a href="../topics/a-linked-designs-part-frames-and-study-keys-of-flexible-occurrences.html">A linked design's part frames and study keys of flexible occurrences</a></li>
+<li><a href="../topics/rigid-groups-hold-in-flexible-occurrences.html">Rigid Groups hold in Flexible occurrences</a></li>
+<li><a href="../topics/saving-an-assembly-as-a-single-body.html">Saving an assembly as a single body</a></li>
+<li><a href="../topics/positions-of-an-assembly.html">Positions of an assembly</a></li>
+<li><a href="../topics/positions-with-flexible-occurrences.html">Positions with flexible occurrences</a></li>
+<li><a href="../topics/save-targets-with-a-shared-source-tests-and-a-bound-parameter-in-save-component-as-design.html">Save targets with a shared source: tests and a bound parameter in Save Component as Design</a></li>
+<li><a href="../topics/motion-studies-and-contact-sets.html">Motion studies and contact sets</a></li>
+<li><a href="../topics/motion-links.html">Motion links</a></li>
+<li><a href="../topics/a-whole-design-linked-with-its-components.html">A whole design linked with its components</a></li>
+<li><a href="../topics/build-carriages-that-move-together.html">BUILD: carriages that move together</a></li>
+<li><a href="../topics/gear-drive.html">Gear Drive</a></li>
+<li><a href="../topics/joints-return-to-the-rest-value-on-release.html">Joints: return to the rest value on release</a></li>
+<li><a href="../topics/gear-drive-the-crown-drive-and-driven-values-kept-by-an-edit.html">Gear Drive: the crown drive and driven values kept by an edit</a></li>
+<li><a href="../topics/joints-inside-a-library-design.html">Joints inside a library design</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

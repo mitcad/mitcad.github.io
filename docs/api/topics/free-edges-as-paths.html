@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free edges as paths – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="free-edges-as-paths">Free edges as paths</h1>
+<p>A path of a body's edges (Paths) also takes free edges of a surface body (edges of one face only, which have no names), picked by their openings as a surface loft's section of edges picks them: <code>{&quot;body&quot;: &quot;F5.b0&quot;, &quot;openings&quot;: [{&quot;opening&quot;: {&quot;faces&quot;: [...], &quot;index&quot;: k}, &quot;at&quot;: [[x, y, z], ...]}]}</code>, an entry per opening, a point per free edge (the edge nearest it), or without <code>at</code> every free edge of the opening. Named <code>edges</code> of the same body may stand beside them; the named edges and the free edges are joined end to end into the one path as any path's edges are (the named edges listed first). A free edge's piece is named after the face it bounds, as in a loft's section, so the sweep's faces from it are <code>side(&lt;face&gt;)</code>.</p>
+<ul>
+<li><strong>Where:</strong> every path whose curves are read: a Sweep's path (Surface Sweep's Path), guide rails and auxiliary curve, a Pipe's path, a loft's rails and centre line (Surface Loft's Rail), a path pattern's path of edges. A construction plane or point along a path takes them too (<a href="../topics/free-edges-as-axes-and-along-paths.html">Free edges as axes and along paths</a>).</li>
+<li><strong>Written:</strong> <code>edges</code> is left out when there are only free edges, and <code>openings</code> when there are none, so paths of named edges are written as before. A turned design (<code>reorient</code>) turns the points with the rest.</li>
+<li><strong>Refused in words:</strong> a path of neither (<code>the path has no edges</code>), openings that pick no free edges (<code>the path's openings pick no free edges of the body</code>), a solid's opening (<code>body … has no opening along the faces …</code>), a point that is not finite or points without an opening (as for the surface features' <code>openings</code>).</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

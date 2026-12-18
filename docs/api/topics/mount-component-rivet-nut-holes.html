@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mount Component: Rivet nut holes – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="mount-component-rivet-nut-holes">Mount Component: Rivet nut holes</h1>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;build_mount&quot;, &quot;component&quot;: &quot;Bracket&quot;,
+ &quot;at&quot;: {&quot;occurrence&quot;: &quot;O2&quot;, &quot;point&quot;: [20, 0, 500], &quot;offset&quot;: 100, &quot;from&quot;: &quot;a&quot;},
+ &quot;hole&quot;: {&quot;kind&quot;: &quot;rivet_nut&quot;, &quot;rivet_nut&quot;: {&quot;size&quot;: &quot;M5&quot;, &quot;head&quot;: &quot;flat&quot;, &quot;material&quot;: &quot;steel&quot;}},
+ &quot;hardware&quot;: {&quot;screw&quot;: &quot;iso4762&quot;, &quot;washer&quot;: false}}</code></pre>
+<ul>
+<li><strong>The size</strong>: <code>rivet_nut.size</code>, else the screw size the component's hole is a clearance of (<code>screw_size_for</code>, as Tapped: 5.5 mm is M5); a size without a rivet nut (M4 to M10) is refused in words. <code>head</code> <code>flat</code> (default) or <code>reduced</code>, <code>material</code> <code>steel</code> (default) or <code>aluminum</code>.</li>
+<li><strong>The hole</strong>: per hole, in the profile's component, a Hole of the rivet nut's mounting hole (7 mm for M5), naming it (<code>&quot;rivet_nut&quot;: {&quot;size&quot;: &quot;M5&quot;}</code>), no thread, <code>extent</code> <code>distance</code> the wall: through the first wall whatever <code>depth</code> says. A hole over a slot is refused (<code>… a rivet nut needs a wall to grip: choose Slot nut there</code>), a hole that meets no wall too.</li>
+<li><strong>The component lies on the rivet nuts' heads</strong>: the mount's joint has <code>offset</code> the head's height (the highest head of its holes; 1 mm for an M5 flat head, 0.6 mm reduced), along the side's normal. Each linked point is on the hole frame's axis where it meets the side's face (<code>coordinates</code> 0, 0 and the lift along the hole frame's z), so that the Hole starts on the profile's face; <code>build_mounts</code>' out-of-date check reads the point's coordinates in the hole frame.</li>
+<li>A rivet nut the library cannot give is a warning (<code>the rivet nut of the hole … is left out: …</code>). It is hardware of the mount (<code>adds</code>, <code>added_by</code> the component), made anew when the mount is edited.</li>
+<li><strong>The screw</strong> (with <code>hardware</code>): of the rivet nut's thread, on the hole frame as the other kinds' screws; its length when left out the component's wall at the hole, the washer and the rivet nut's <code>screw_reach</code> (the head's height and the body's length: 12.5 mm for M5 flat 0.5-3), the next standard length up: a 4 mm bracket on M5 flat rivet nuts takes M5x20.</li>
+<li><strong>The preview</strong> (<code>build_mount_preview</code>): <code>lift</code>, and per hole <code>kind</code> <code>rivet_nut</code>, <code>drill</code> (the mounting hole), <code>depth</code> (the wall) and <code>rivet_nut</code> <code>{size, head, material, wall, grip, component, row, reach}</code>.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

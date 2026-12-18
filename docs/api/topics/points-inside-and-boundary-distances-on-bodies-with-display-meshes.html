@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Points inside and boundary distances on bodies with display meshes – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="points-inside-and-boundary-distances-on-bodies-with-display-meshes">Points inside and boundary distances on bodies with display meshes</h1>
+<p>The window meshes the bodies it shows into their own faces; <code>mitcad-cli</code> makes no display meshes. Both calls skip a solid or a face early when a point lies outside its box, and they take that box from the surfaces and the edges' curves, never from a display mesh. That deviation is zero on a plane, so a flat face's box can end up to the display deviation inside a circular rim. Before this change, a point on a ring's top face 1 µm inside its 100 mm rim had a boundary distance of 1 µm in the window and 0 in <code>mitcad-cli</code>. Many features use these calls: split body, split for bed, pattern, weld, router edge, delete face, sheet lofted cut, point cloud deviation and board design. No other box in the analysis bridge is built from a display mesh. The edges' boxes and the face boxes come from the curves and surfaces. The section box comes from the trimmed faces and uses a triangulation only for a mesh body, whose faces have no surface.</p>
+<p>A 100 mm cylinder and a cone frustum 100 mm across its top are each meshed as the window meshes at its Low refinement. Each is then asked for points inside and boundary distances 1 µm (on the frustum, 3 µm) inside and outside the top rim. The points lie on the side where the top face's mesh box ends short of the rim. Both bodies must give the expected answers, the same as their unmeshed copies.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

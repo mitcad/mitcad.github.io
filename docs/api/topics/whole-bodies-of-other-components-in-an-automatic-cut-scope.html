@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Whole bodies of other components in an automatic cut scope – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="whole-bodies-of-other-components-in-an-automatic-cut-scope">Whole bodies of other components in an automatic cut scope</h1>
+<p>An <code>automatic</code> cut scope finds its targets again at every recompute (Assembly scope for Extrude Cut), so a part that comes to lie in the tool would be cut without anyone choosing it: a part that goes back to its stored placement when the joint that placed it is deleted (<code>delete_feature</code> of the joint by itself, and its redo; a joint deleted as a dependent leaves its part where it was), or a part dragged or placed there. Where the cut would leave nothing of a body of another component (not the cut's own component, and not an occurrence it machines), that body stays as it is:</p>
+<ul>
+<li>the cut's other targets are cut as before, and the cut has the warning <code>The cut would take away a whole body of another component, so that body is left as it is.</code> (the <code>timeline</code> query's <code>status</code> <code>warning</code>);</li>
+<li>a cut that then cuts no body fails with <code>The cut would only take away whole bodies of other components, so they are left as they are and nothing is cut.</code> instead of <code>No eligible components intersect the cut</code>;</li>
+<li>in <code>cut_targets</code>, the body's row <code>intersects</code>, the body is not <code>checked</code>, the row's <code>reason</code> is <code>Lies wholly inside the cut, so it is left as it is.</code> (when it had none) and it has <code>&quot;kept_whole&quot;: true</code> (left out when false). The Affected components list lets the row or the body be checked, which turns the scope explicit with it, as a row that moves through joints.</li></ul>
+<p>An <code>explicit</code> scope cuts what it includes as before: a body it leaves nothing of is removed, and so is the cut's own component's body in either scope. The rule holds at every recompute, so a design saved with such a body cut away shows it again when it is opened.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

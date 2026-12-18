@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sketch.chamfer – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="sketchchamfer"><code>sketch.chamfer</code></h1>
+<p>A line across a corner with its distance (and distance or angle) dimensions, or across several corners: the first corner dimensioned, the others by expressions of its parameters. Give a and b, or curves and/or points.</p>
+<p>A command of <a href="../topics/sketch-commands.html">Sketch commands</a>. Run as <code>{&quot;cmd&quot;: &quot;sketch.chamfer&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>distance</code></td><td>number or string</td><td>mm or rad</td><td></td><td>yes</td><td>The distance along a (at several corners: along the line from which a counter-clockwise turn of less than 180 degrees reaches the other): a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (&quot;40 mm&quot;, &quot;w / 2&quot;, &quot;90 deg&quot;)</td></tr>
+<tr><td><code>sketch</code></td><td>string</td><td></td><td></td><td>yes</td><td>The sketch (a planar sketch's uid)</td></tr>
+<tr><td><code>a</code></td><td>string</td><td></td><td></td><td>no</td><td>A line of the corner (c&lt;n&gt;)</td></tr>
+<tr><td><code>angle</code></td><td>number or string</td><td>mm or rad</td><td></td><td>no</td><td>Instead of distance2: the angle: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (&quot;40 mm&quot;, &quot;w / 2&quot;, &quot;90 deg&quot;)</td></tr>
+<tr><td><code>b</code></td><td>string</td><td></td><td></td><td>no</td><td>The other line</td></tr>
+<tr><td><code>curves</code></td><td>array of string</td><td></td><td></td><td>no</td><td>Several corners: where two of these lines end together (two lines alone: their corner, the first taking distance)</td></tr>
+<tr><td><code>distance2</code></td><td>number or string</td><td>mm or rad</td><td></td><td>no</td><td>The distance along b: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (&quot;40 mm&quot;, &quot;w / 2&quot;, &quot;90 deg&quot;)</td></tr>
+<tr><td><code>flip</code></td><td>array of array of string</td><td></td><td></td><td>no</td><td>With curves or points: corners, each by its two lines in either order, whose lines swap (which takes distance)</td></tr>
+<tr><td><code>points</code></td><td>array of string</td><td></td><td></td><td>no</td><td>Several corners: these corner points (p&lt;n&gt;)</td></tr>
+</tbody></table></div>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;a&quot;: &quot;c1&quot;,
+  &quot;b&quot;: &quot;c2&quot;,
+  &quot;cmd&quot;: &quot;sketch.chamfer&quot;,
+  &quot;distance&quot;: 2,
+  &quot;sketch&quot;: &quot;F1&quot;
+}</code></pre>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;sketch.chamfer&quot;,
+  &quot;curves&quot;: [
+    &quot;c1&quot;,
+    &quot;c2&quot;,
+    &quot;c3&quot;,
+    &quot;c4&quot;
+  ],
+  &quot;distance&quot;: 2,
+  &quot;distance2&quot;: 5,
+  &quot;flip&quot;: [
+    [
+      &quot;c1&quot;,
+      &quot;c4&quot;
+    ]
+  ],
+  &quot;sketch&quot;: &quot;F1&quot;
+}</code></pre>
+<h2 id="result">Result</h2>
+<p>Notes: a line and its distance (and distance or angle) dimensions from the kept corner; a trimmed line's Midpoint, midpoint references and Equal length move to its full side between the kept corners (Sketch Chamfer and Fillet keep midpoints and equal lengths)</p>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/feature-definitions.html#sketch">Feature definitions › sketch</a></li>
+<li><a href="../topics/sketch-chamfer-at-several-corners-at-once.html">Sketch Chamfer at several corners at once</a></li>
+<li><a href="../topics/sketch-chamfer-and-fillet-keep-midpoints-and-equal-lengths.html">Sketch Chamfer and Fillet keep midpoints and equal lengths</a></li>
+<li><a href="../topics/angle-dimensions.html">Angle dimensions</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

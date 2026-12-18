@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>move_to_user_parameters – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="move_to_user_parameters"><code>move_to_user_parameters</code></h1>
+<p>Moves model parameters (a feature's value, a sketch dimension's) to the user parameters in one undo step that recomputes nothing: each keeps its name, expression and value, and the value that used it uses it by name. Refused for a user parameter, a measured value (a driven dimension's) or a parameter more than one value uses.</p>
+<p>A command of <a href="../topics/move-to-user-parameters-a-model-parameter-of-a-feature-or-a-sketch.html#move_to_user_parameters">Move to User Parameters: a model parameter of a feature or a sketch › <code>move_to_user_parameters</code></a>. Run as <code>{&quot;cmd&quot;: &quot;move_to_user_parameters&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>names</code></td><td>array of string</td><td></td><td></td><td>yes</td><td>The model parameters</td></tr>
+</tbody></table></div>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;move_to_user_parameters&quot;,
+  &quot;names&quot;: [
+    &quot;depth&quot;
+  ]
+}</code></pre>
+<h2 id="result">Result</h2>
+<p>user_parameters (name, feature, feature_name, slot).</p>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li>Refused, with nothing moved, in words: an unknown name; a user parameter (<code>gap is a user parameter already</code>); a measured value (a driven dimension's reference, a bound length's, a measured parameter's: <code>… is a value the design measures, not one it is given: only a value that is set can be a user parameter</code>); a parameter more than one value uses, two slots of its feature (two dimensions of a sketch) or another feature's value as well (<code>depth is used by more than one value (Extrude1; Extrude2): only a parameter that one value uses moves to User Parameters</code>, a feature using it in several values as <code>Sketch1: 2 values</code>); an empty list.</li>
+<li>Refused for a user parameter, a measured value (a driven dimension's) or a parameter more than one value uses.</li></ul>
+<h2 id="in-the-reference">In the reference</h2>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;move_to_user_parameters&quot;, &quot;names&quot;: [&quot;depth&quot;, &quot;ring_od&quot;]}</code></pre>
+<ul>
+<li><code>names</code>: the model parameters (kind <code>model</code> in the <code>parameters</code> query). Each becomes a user parameter, in no group, with its name, expression, value, unit, limits and comment; its feature or sketch goes on using it (features refer to parameters by id), now by its name as a user parameter, so nothing recomputes and the shape stays as it is. Expressions, configurations, bindings and comments that name it keep it. The result is what <code>sketch.set_dimension</code> with the bare own name makes of a dimension's parameter.</li>
+<li>One undo step for all of them, <code>Move depth to User Parameters</code> (<code>Move 2 Parameters to User Parameters</code>); a name given twice counts once.</li>
+<li>Refused, with nothing moved, in words: an unknown name; a user parameter (<code>gap is a user parameter already</code>); a measured value (a driven dimension's reference, a bound length's, a measured parameter's: <code>… is a value the design measures, not one it is given: only a value that is set can be a user parameter</code>); a parameter more than one value uses, two slots of its feature (two dimensions of a sketch) or another feature's value as well (<code>depth is used by more than one value (Extrude1; Extrude2): only a parameter that one value uses moves to User Parameters</code>, a feature using it in several values as <code>Sketch1: 2 values</code>); an empty list.</li>
+<li>Answer: <code>user_parameters</code>, for each moved parameter its <code>name</code>, the <code>feature</code> that owned it (uid) with its <code>feature_name</code> (absent for a model parameter no feature owned) and the <code>slot</code> of that feature that uses it (<code>extent.distance</code>; empty when none does).</li>
+<li>The application runs it from the context menu of a model parameter's row in Edit Parameters (app/COMMANDS.md, &quot;Edit Parameters: Move to User Parameters&quot;).</li></ul>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/values.html">Values</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rounded Shell outside along a concave edge that reaches the removed face – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="rounded-shell-outside-along-a-concave-edge-that-reaches-the-removed-face">Rounded Shell outside along a concave edge that reaches the removed face</h1>
+<p>A Rounded Shell outside a body in which two faces meet along a concave edge reaching the face the Shell removes was not done by the geometry kernel, at any thickness. Sharp built there, and so did Rounded inside. The Shell refused it with the kernel's words (&quot;the offset faces do not close up&quot;).</p>
+<ul>
+<li>Outside, the offsets of two faces that meet along a concave edge cross each other. Their section ends on the removed face, where the removed face's sections with the two offsets cross. Those sections run past that point, to where the faces' moved edges end. So the point is cut into them twice: once on the removed face and once on the offset face. Each cut keeps its own side of the point.</li>
+<li>The kernel's loops sorted both cuts to the same place on the edge. Where the cut that starts a piece came first, the two made a piece of no length, and the whole edge was lost. The offsets of the two faces then got no boundary and the wall did not close.</li>
+<li>Now the cut that ends a piece comes first. The pieces on both sides of the point are made, and the loops drop the one that hangs past the corner.</li></ul>
+<p>Where the cause reaches: every offset of the kernel that rebuilds faces from their cut edges, wherever one point ends one piece and starts another of the same edge. Without the patch such an edge was always lost there. That covers Shell (<code>thick_wall</code> and <code>offset_body</code>), Offset Face (<code>move_faces</code>, same file) and Thicken. Rounded inside, Sharp inside and Sharp outside are unchanged.</p>
+<p>The whole reported design (mirrored) still fails there, for a second cause. The wall is built, but one of its edges has a range that runs past the end of its curve (<code>BRepCheck_InvalidRange</code>). Where the mirrored cut side's offset meets the offset of the sweep's tight end, their section ends 4 sin 15 = 1.035 mm above the open bottom. A Shell result with such an edge is refused in words: &quot;the shell produced an invalid shape: where the geometry kernel carried the offsets of the faces down to the removed face, it made an edge of the wall reach past the end of the curve it lies on&quot;. The edge's end past its curve is painted on hover (<code>shell_invalid_cause</code> in <code>check_result</code>). A Shell result the checker refuses for another reason keeps its words as before.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

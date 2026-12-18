@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thin Extrude of a body face or body edges – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="thin-extrude-of-a-body-face-or-body-edges">Thin Extrude of a body face or body edges</h1>
+<p>An extrusion with <code>thin</code> walls follows, besides sketch profiles and sketch curves, body geometry directly, without a sketch:</p>
+<ul>
+<li><strong>A planar body face</strong>: <code>profile_face</code> (<code>{&quot;body&quot;: &quot;F2.b0&quot;, &quot;face&quot;: &quot;F2:end(r{…})&quot;}</code>) with <code>thin</code>. The face's boundary edges, as found on its body on every recompute, are joined into loops: the outer loop bounds one profile region in the face's plane and the loops inside it are its holes, so the walls lie as a sketch region's do (side 1 away from the face's area: outside the outer loop, into each hole; side 2 towards it; <code>center</code> and <code>both</code> as for profiles). The walls rise along the face's outward normal (reversed by <code>flip</code> or a negative distance) with every extent, start offset and <code>direction</code> a face's solid extrusion takes; no start object, <code>cut_scope</code>, sketch <code>curves</code> or <code>edges</code> beside it (<code>a thin extrusion of a body face follows the face's boundary: no curves or edges beside it</code>). Without <code>thin</code> the face's extrusion is the solid one, unchanged.</li>
+<li><strong>Edges of one body</strong>: <code>thin.edges</code>, <code>{&quot;body&quot;: &quot;F2.b0&quot;, &quot;edges&quot;: [&quot;E{…|…}&quot;, …]}</code> (each once, any order), instead of profiles, a face, profile curves or sketch <code>curves</code> (refused beside them: <code>thin walls follow sketch curves or body edges, not both</code>, <code>thin walls along body edges take no profiles, face or profile curves beside them</code>, <code>… have no surface, sketch curves or wrap</code>, <code>… work on the bodies of their own component, without cut_scope</code>, <code>… start in the edges' plane or offset from it</code>). The edges are joined end to end into chains, open or closed, and walled as sketch curves' chains are (<code>thin.curves</code>): a closed chain like a region's boundary, an open one so that it bends to its left with side 1 on its right, its ends square to it. The plane the walls lie in is that of the first planar face of the body (in the body's face order) whose plane holds every edge, with that face's outward normal, so walls along a face's boundary edges rise from the face as its extrusion does; when no planar face holds them, the plane the edges span, its normal turned away from the middle of the body's box. A straight run of edges lies in the planes of two faces of a box; the first of them is taken, and Flip turns the walls.</li></ul>
+<p>The wall curves are named <code>c1</code>, <code>c2</code>, … in the order of the face's boundary (as the kernel lists it) or of the listed edges, so the walls' faces are named as a sketch's are (<code>F5:outer(c1)</code>, <code>F5:inner(c1)</code>, <code>F5:side(c1[c4,c2])</code>, the caps by the region or chain key); the feature has no sketch. A face or an edge an upstream edit renamed is found again (with the usual warning), and the walls follow where it lies now. One that is gone fails the feature with the face's or edge's refusal (suggestions for an edge), and nothing else is taken instead. Refused in words, the feature failing:</p>
+<ul>
+<li><code>Thin Extrude follows a planar face; the selected face is not planar</code>;</li>
+<li><code>the selected face has no boundary edges to follow</code>, <code>the face's boundary edges do not close</code>;</li>
+<li><code>the selected edges do not lie in one plane: Thin Extrude walls lie in one plane</code>;</li>
+<li><code>the selected edges lie on one straight line and bound no planar face: select edges that turn, or the face itself</code>;</li>
+<li><code>a selected edge stands for several edges; select one edge at a time</code>, <code>a selected edge has no length to follow</code>.</li></ul>
+<p>A pattern's copy (Adjust) finds the face or the edges on the body as the original did and moves them with their plane as a sketch's profiles and curves are moved, a <code>direction</code> of the extrusion's own turned with them (a copy of walls leaning to +x, turned half round, leans to -x) and a mirror's reflection kept.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

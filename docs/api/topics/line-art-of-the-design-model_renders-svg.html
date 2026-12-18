@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Line art of the design: model_render's SVG – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="line-art-of-the-design-model_renders-svg">Line art of the design: model_render's SVG</h1>
+<ul>
+<li>The bodies, their placements, <code>explode</code> and the camera are the PNG's, always orthographic: a view without a projection of its own is drawn orthographic, framed as the orthographic PNG of the same arguments; a perspective is refused.</li>
+<li>The lines are a drawing view's: the bodies placed where they are drawn, projected along the camera with hidden lines removed (exact edges with the drawings' quick path): the edges seen and the silhouettes of curved faces; with <code>hidden_edges</code> the hidden ones too. Edges where faces meet tangentially are left out, as a drawing view's default style leaves them.</li>
+<li>Each edge is one SVG <code>&lt;path&gt;</code> in the picture's pixels (<code>size</code>, y down, numbers to three decimals, so the same arguments give the same text): <code>&lt;g id=&quot;visible&quot;&gt;</code> black and solid, <code>&lt;g id=&quot;hidden&quot;&gt;</code> under it dashed, <code>&lt;g id=&quot;highlight&quot;&gt;</code> over everything in the selection blue.</li>
+<li>An unknown reference is a warning, as in the PNG.</li>
+<li><code>section</code>, <code>overlay</code>, <code>print_colors</code> and <code>edges: false</code> are refused: they are the PNG's.</li></ul>
+<pre><code class="language-json">{&quot;document&quot;: &quot;D1&quot;, &quot;view&quot;: &quot;iso&quot;, &quot;format&quot;: &quot;svg&quot;, &quot;hidden_edges&quot;: true}
+→ {&quot;format&quot;: &quot;svg&quot;, &quot;paths&quot;: {&quot;visible&quot;: 9, &quot;hidden&quot;: 3, &quot;highlight&quot;: 0},
+   &quot;svg&quot;: &quot;&lt;?xml …&quot;, &quot;camera&quot;: {&quot;projection&quot;: &quot;orthographic&quot;, …}, …}</code></pre>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>create_component – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="create_component"><code>create_component</code></h1>
+<p>Makes a new empty component with one occurrence in the active component.</p>
+<p>A command of <a href="../topics/components-and-occurrences.html#component-commands-and-queries">Components and occurrences › Component commands and queries</a>. Run as <code>{&quot;cmd&quot;: &quot;create_component&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>activate</code></td><td>boolean</td><td></td><td><code>true</code></td><td>no</td><td>Activate the new component</td></tr>
+<tr><td><code>name</code></td><td>string</td><td></td><td></td><td>no</td><td>Its name; default the next Component&lt;n&gt;</td></tr>
+<tr><td><code>policy</code></td><td>string or object</td><td></td><td></td><td>no</td><td>Its design policy: a preset (hybrid, part or assembly) or an object of settings (true or false) over the general defaults: sketches, features, components, attach_to_others, attachments_from_others, first_sketch_attaches, first_sketch_attachments_from_others, reference_others, references_from_others; the general defaults when left out</td></tr>
+<tr><td><code>transform</code></td><td>array of array of number or object</td><td>mm or rad</td><td></td><td>no</td><td>Where its occurrence is placed; default where it is: 3 or 4 rows of 4 numbers (a rotation and a translation in mm), or {&quot;translation&quot;: [x, y, z] (mm, default 0), &quot;rotation&quot;: {&quot;axis&quot;: [x, y, z], &quot;angle&quot;: a number in radians or a text with an angle unit (&quot;90 deg&quot;), right-handed}} (the rotation about an axis through the origin, applied first)</td></tr>
+</tbody></table></div>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;create_component&quot;,
+  &quot;name&quot;: &quot;Bracket&quot;
+}</code></pre>
+<pre><code class="language-json">{
+  &quot;activate&quot;: false,
+  &quot;cmd&quot;: &quot;create_component&quot;,
+  &quot;name&quot;: &quot;Arm&quot;,
+  &quot;policy&quot;: &quot;part&quot;,
+  &quot;transform&quot;: {
+    &quot;translation&quot;: [
+      50,
+      0,
+      0
+    ]
+  }
+}</code></pre>
+<h2 id="result">Result</h2>
+<p>component, occurrence, name; placed_in, instead_of and placement_warning when it went beside an active component that takes no components.</p>
+<p><code>component</code>, <code>occurrence</code>, <code>name</code>; <code>placed_in</code>, <code>instead_of</code>, <code>placement_warning</code> when it went beside an active component that takes no components (Design policy)</p>
+<h2 id="in-the-reference">In the reference</h2>
+<ul>
+<li>A <code>transform</code> is 3 or 4 rows of 4 numbers (a 4x4 matrix ends with <code>[0, 0, 0, 1]</code>), or <code>{&quot;translation&quot;: [x, y, z], &quot;rotation&quot;: {&quot;axis&quot;: [x, y, z], &quot;angle&quot;: a}}</code> (both optional; the rotation about the origin comes first). The same in <code>create_component</code>, <code>set_occurrence_transform</code>, <code>copy_occurrence</code>, <code>paste_new</code>, <code>insert_component</code>, <code>insert_board</code> and <code>pose_occurrence</code>'s <code>by</code>.</li></ul>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/components-and-occurrences.html">Components and occurrences</a></li>
+<li><a href="../topics/components-and-occurrences.html#component-commands-and-queries">Components and occurrences › Component commands and queries</a></li>
+<li><a href="../topics/a-projects-design-policy-and-own-presets.html">A project's design policy and own presets</a></li>
+<li><a href="../topics/design-presets-of-new-and-closed-designs.html">Design presets of new and closed designs</a></li>
+<li><a href="../topics/assembly-pose.html">Assembly Pose</a></li>
+<li><a href="../topics/design-policy.html">Design policy</a></li>
+<li><a href="../topics/new-content-under-hidden-parents-is-shown.html">New content under hidden parents is shown</a></li>
+<li><a href="../topics/gear-drive.html">Gear Drive</a></li>
+<li><a href="../topics/joints-inside-a-library-design.html">Joints inside a library design</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>form.set_cage – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="formset_cage"><code>form.set_cage</code></h1>
+<p>Replaces the cage whole (an editor's own edit, an import), keeping the earlier cage's next ids; undo step Edit Cage in &lt;Form&gt;.</p>
+<p>A command of <a href="../topics/form-subdivision-surfaces-from-a-control-cage-form-and-form.html">Form: subdivision surfaces from a control cage: <code>form</code> and <code>form.*</code></a>. Run as <code>{&quot;cmd&quot;: &quot;form.set_cage&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>cage</code></td><td>object</td><td>mm</td><td></td><td>yes</td><td>The new cage: vertices [{id, at [x, y, z] mm}], faces [{id, vertices (counter-clockwise from outside, three or more)}], creases [{edge [a, b], sharpness}], corners, symmetry {origin, normal}, next_vertex, next_face (model_reference {&quot;feature&quot;: &quot;form&quot;})</td></tr>
+<tr><td><code>form</code></td><td>string</td><td></td><td></td><td>yes</td><td>The Form (its uid)</td></tr>
+<tr><td><code>preview</code></td><td>boolean</td><td></td><td><code>false</code></td><td>no</td><td>Nothing changes: the answer has the edited cage and its limit mesh (3 steps), for an editor's drag</td></tr>
+</tbody></table></div>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cage&quot;: {
+    &quot;faces&quot;: [
+      {
+        &quot;id&quot;: 1,
+        &quot;vertices&quot;: [
+          1,
+          3,
+          2
+        ]
+      },
+      {
+        &quot;id&quot;: 2,
+        &quot;vertices&quot;: [
+          1,
+          2,
+          4
+        ]
+      },
+      {
+        &quot;id&quot;: 3,
+        &quot;vertices&quot;: [
+          1,
+          4,
+          3
+        ]
+      },
+      {
+        &quot;id&quot;: 4,
+        &quot;vertices&quot;: [
+          2,
+          3,
+          4
+        ]
+      }
+    ],
+    &quot;vertices&quot;: [
+      {
+        &quot;at&quot;: [
+          0,
+          0,
+          0
+        ],
+        &quot;id&quot;: 1
+      },
+      {
+        &quot;at&quot;: [
+          10,
+          0,
+          0
+        ],
+        &quot;id&quot;: 2
+      },
+      {
+        &quot;at&quot;: [
+          0,
+          10,
+          0
+        ],
+        &quot;id&quot;: 3
+      },
+      {
+        &quot;at&quot;: [
+          0,
+          0,
+          10
+        ],
+        &quot;id&quot;: 4
+      }
+    ]
+  },
+  &quot;cmd&quot;: &quot;form.set_cage&quot;,
+  &quot;form&quot;: &quot;F1&quot;
+}</code></pre>
+<h2 id="result">Result</h2>
+<p>the cage replaced whole (an editor's own edit, an import), undo step <code>Edit Cage in Form1</code></p>
+<h2 id="in-the-reference">In the reference</h2>
+<p><strong>The definition</strong> (<code>add_feature</code>, <code>edit_feature</code>, the design file):</p>
+<ul>
+<li><code>next_vertex</code>, <code>next_face</code> (in the cage, written once an edit gave or took out an id): the ids the next new vertex and face get at least, so that an id that went is never given again and a later feature's reference to a face that is gone finds no new one. <code>form.set_cage</code> keeps the earlier cage's.</li></ul>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/form-subdivision-surfaces-from-a-control-cage-form-and-form.html">Form: subdivision surfaces from a control cage: <code>form</code> and <code>form.*</code></a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

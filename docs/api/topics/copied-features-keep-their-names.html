@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Copied features keep their names – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="copied-features-keep-their-names">Copied features keep their names</h1>
+<p>A component copied with its history gives each copied feature its source's name as it is, a chosen name (<code>ex_cut_dovetail</code>) and a generated one (<code>Extrude3</code>) alike: a feature's name carries no mark of having been chosen, so the copier takes it verbatim instead of numbering the copy afresh. This holds for every caller of the shared history copier: <code>paste_new</code>, <code>make_unique</code>, <code>insert_component</code> and Insert from Library with <code>&quot;link&quot;: false</code> (a design copied with its history), and the imports' component copies (<code>add_component_copy</code>, <code>fill_component_copy</code>). Convert to Features (<code>convert_derived_part</code>) copies the same way.</p>
+<ul>
+<li>The copy's features have new uids; the references among them (profiles, bodies, topological names, joints, expressions, their own parameters) are remapped as before.</li>
+<li>Names may be shared: a copy's feature and its source, or a feature of the destination with the same name. A command or query that takes a feature by name refuses a name several features have, listing their uids (<code>feature_by_text</code>); the uid finds the one meant.</li>
+<li>Renaming a copy's feature changes only that feature.</li>
+<li>Unchanged: <code>copy_occurrence</code> (Paste) places the same definition and copies nothing; components are named as before (<code>Part (1)</code>), bodies as before (an Envelope's body after its feature, <code>Envelope1 (2)</code> when a body already has that name); the mount frames of an inserted part are named <code>mount:&lt;name&gt;</code> apart from the frames already there, as before; Save Component as Design keeps the source's names, as before; a copy of bodies only (a component made from bodies, a linked one) is a base feature with a generated name, as before.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

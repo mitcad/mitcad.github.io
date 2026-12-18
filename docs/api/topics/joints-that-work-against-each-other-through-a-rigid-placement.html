@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Joints that work against each other through a rigid placement – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="joints-that-work-against-each-other-through-a-rigid-placement">Joints that work against each other through a rigid placement</h1>
+<p>When the joints and constraint rows of a solve work against each other (the solver finds them conflicting, <code>solve_error</code>) and their sides lie on different parts of one rigid placement in the feature's component that Flexible would free (<code>flexible_would_free</code>, taken across the sides of all of them as it is for one joint's two: this design can make the placement Flexible, no rigid group of its component joins the parts, and they are not all grounded there), the failed feature's notice names those parts and the placement and points to Flexible on its row: &quot;Joint1 and Joint2 work against each other: Component2:1 and Component2:2 both move with Subroot:1, which is rigid; select Flexible on its row in the Browser so that its parts move apart&quot; (&quot;… all move with …&quot; for three or more parts; <code>rigid_placement_between</code>). Its places are the relations as before and the placement. The detail for agents (<code>error</code>: &quot;over-constrained: … cannot all hold&quot;) is unchanged. The same words come for Joint, As-Built Joint and Constraint Set rows, which share the message; a Rigid Group's own hold never gives them, as a member picked inside a rigid placement joins nothing. Other conflicts keep their words, and the Joint command asks nothing for a local rigid subassembly (message only).</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

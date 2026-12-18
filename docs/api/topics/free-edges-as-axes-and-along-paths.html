@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free edges as axes and along paths – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="free-edges-as-axes-and-along-paths">Free edges as axes and along paths</h1>
+<ul>
+<li><strong>The axis of a revolution or a helix</strong> (<code>revolve</code>'s and <code>helix</code>'s <code>axis</code>: Surface Revolve and Surface Helix, the solid ones too): beside every reference it took before (a sketch line, an origin or construction axis, a straight or circular edge, a face round about an axis, a fixed axis), one free edge in the form a path's free edges have, without named edges: <code>{&quot;body&quot;: &quot;F1.b0&quot;, &quot;openings&quot;: [{&quot;opening&quot;: {&quot;faces&quot;: [...]}, &quot;at&quot;: [[x, y, z]]}]}</code>. The openings must pick exactly one free edge, a straight one; the axis runs along it from its start to its end as the kernel gives the edge (Flip or a negative angle turns the other way, as for a named edge). The edge is found again on every recompute, on the body as the feature reads it (another component's moved into its coordinates). Written back as read; other references keep their forms. A turned design (<code>reorient</code>) turns the points with the rest.</li>
+<li><strong>Refused in words:</strong> openings that pick several free edges (<code>the axis's openings pick more than one free edge: pick a single straight one</code>), a curved one (<code>the free edge picked as the axis is not straight</code>), none (<code>the axis's openings pick no free edge of the body</code>; <code>the axis picks no free edge</code> for an empty list), an opening the body does not have (<code>body … has no opening along the faces …</code>), named <code>edges</code> beside the openings (<code>an axis of open edges is one free edge, without named edges beside it</code>), a mesh body.</li>
+<li><strong>Along a path</strong> (<code>construction_plane</code>'s and <code>construction_point</code>'s <code>along_path</code>, and the plane's <code>normal_at_point</code>): a path of a body's edges with <code>openings</code> is joined end to end as a sweep's path of edges is and measured along its pieces as an Intersection Curve's is (a fraction, a length, or the point nearest to another). References resolved at the timeline marker outside a recompute (<code>DocResolver</code>) have no free edges: there such a path says that the open edges are not available.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Autoselect profile groups – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="autoselect-profile-groups">Autoselect profile groups</h1>
+<p><code>{&quot;query&quot;: &quot;autoselect_profiles&quot;}</code> returns the current profile groups for Solid mode's Autoselect box:</p>
+<pre><code class="language-json">{&quot;eligible&quot;: true, &quot;sketch&quot;: &quot;F3&quot;, &quot;component&quot;: &quot;C0&quot;,
+ &quot;projected&quot;: [], &quot;drawn&quot;: [&quot;r{c9}&quot;, &quot;r{c11}&quot;, &quot;r{c13}&quot;],
+ &quot;hybrid&quot;: [&quot;r{c1[c7,c3],c3[c1,c5],c5[c3,c7],c7[c5,c1]}&quot;],
+ &quot;all&quot;: [&quot;r{c1[c7,c3],c3[c1,c5],c5[c3,c7],c7[c5,c1]}&quot;, &quot;r{c9}&quot;, &quot;r{c11}&quot;, &quot;r{c13}&quot;]}</code></pre>
+<p>Only the final item of the whole history can qualify: an evaluated, unsuppressed sketch with closed regions, no feature using the sketch and the timeline marker at the end. A consumer of any of its profiles, curves or points makes the whole sketch used; suppressed consumers and consumers beyond the marker count too. The query never searches older sketches. Otherwise it returns <code>eligible: false</code>, null <code>sketch</code> and <code>component</code>, and empty group lists. The application controls Solid-mode visibility and maps the component to its displayed occurrence.</p>
+<p>The three origin groups are disjoint, and <code>all</code> is their union, with each current region key once. Every segment of a region's outer boundary and holes contributes its original curve's provenance. <code>reference</code> entities (including unlinked projections) and entities in linked <code>projections</code> are projected; other sketch curves and text contours are drawn. <code>fixed</code> alone does not make a drawing projected. A region with both origins is hybrid. Intersection segments retain their source curve's origin.</p>
+<p>For a projected rectangle containing three drawn circles, the three circle interiors are drawn and the surrounding rectangle region is hybrid: its holes have drawn boundaries. Nested loops likewise produce individual regions with their immediate holes, not one selection per closed curve. Open curves and construction geometry add no candidates on their own; an open curve may help bound a closed region where it intersects other geometry.</p>
+<p>This query neither changes selection nor creates features. The application toggles each candidate against the actual current selection, preserving unrelated items; hover only previews. Query again after edits, undo/redo and timeline changes. Keys are current exact identities, not cached or best-matched references; <code>profiles</code> lists the current identities of all evaluated sketches when pruning stale application selection.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

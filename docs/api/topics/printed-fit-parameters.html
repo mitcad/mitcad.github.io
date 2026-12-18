@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Printed fit parameters – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="printed-fit-parameters">Printed fit parameters</h1>
+<p>The Thread, Gear, Pulley, Bearing, Hole and Split for Print Bed panels offer ordinary user parameters for different printed fits.</p>
+<div class="table"><table>
+<thead><tr><th>Parameter</th><th>Panel field</th><th>Default</th></tr></thead>
+<tbody>
+<tr><td><code>thread_radial_clearance</code></td><td>modelled thread <code>radial_clearance</code></td><td>0.1 mm</td></tr>
+<tr><td><code>thread_flank_clearance</code></td><td>modelled thread <code>flank_clearance</code></td><td>0.1 mm, at most what each thread's pitch takes (see the thread's <code>flank_clearance</code>)</td></tr>
+<tr><td><code>shaft_bore_clearance</code></td><td>seated gear or pulley <code>bore_clearance</code></td><td>0.2 mm</td></tr>
+<tr><td><code>gear_backlash</code></td><td>gear <code>backlash</code></td><td>0.2 mm</td></tr>
+<tr><td><code>bearing_radial_clearance</code></td><td>printable bearing <code>radial_clearance</code></td><td>0.4 mm</td></tr>
+<tr><td><code>bearing_axial_clearance</code></td><td>printable bearing <code>axial_clearance</code></td><td>0.4 mm</td></tr>
+<tr><td><code>bearing_element_gap</code></td><td>printable bearing <code>element_gap</code></td><td>0.6 mm</td></tr>
+<tr><td><code>bearing_fit_clearance</code></td><td>printable bearing <code>fit_clearance</code></td><td>0.5 mm</td></tr>
+<tr><td><code>press_fit_interference</code></td><td>press-fit hole <code>press_fit.interference</code></td><td>0.1 mm</td></tr>
+<tr><td><code>print_in_place_gap</code></td><td>none: Print Analysis' narrow gap reads it (<a href="../topics/narrow-gaps-between-bodies-printed-in-place.html">Narrow gaps between bodies printed in place</a>)</td><td>0.3 mm</td></tr>
+<tr><td><code>hole_roof_sag</code></td><td>flat-roofed hole <code>roof_sag</code></td><td>0.4 mm</td></tr>
+<tr><td><code>connector_clearance</code></td><td>split for the print bed <code>clearance</code> (<a href="../topics/split-for-the-print-bed.html">Split for the print bed</a>)</td><td>0.15 mm</td></tr>
+</tbody></table></div>
+<p>An explicit feature-field expression referencing one of these names creates the missing user parameter with its default, unit and a comment describing the fit and the printer quality that affects it. Creation and <code>add_feature</code> or <code>edit_feature</code> share one undo step: undo removes both, redo restores both, and a rejected command leaves neither behind. Previews use a private definition-state copy; canceling a panel adds no parameters. An applied feature with a geometry error keeps the parameters its definition uses, like other applied features.</p>
+<p>An existing parameter always wins: its value, unit and comment stay as they are. Features bind parameter IDs, so renaming keeps their references; the next explicit use of the old default name creates a new parameter. Deleting an in-use parameter is refused as for any other user parameter.</p>
+<p>Omitted fields keep their existing JSON API defaults. Numeric definitions, old files and imports acquire no fit parameters merely by opening or recomputing. Plain Hole has no new clearance field; its Press Fit offers <code>press_fit_interference</code> in Interference, and its Flat Roof print shape <code>hole_roof_sag</code> in Roof Sag.</p>
+<p><code>{&quot;query&quot;:&quot;printed_fit_parameters&quot;}</code> returns the table as an array of <code>name</code>, <code>field</code>, <code>features</code>, <code>value</code> (millimetres), <code>unit</code> and <code>comment</code>. The panel's <code>evaluate</code> query can pass <code>&quot;printed_fits&quot;:true</code> to evaluate not-yet-created fit names against a temporary parameter copy. Without that opt-in, unknown names remain errors. Definition-based <code>gear_values</code>, <code>pulley_values</code> and <code>bearing_values</code> also understand these prospective defaults; none of these queries changes the document.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rectangular patterns to an object – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="rectangular-patterns-to-an-object">Rectangular patterns to an object</h1>
+<p>A <code>rectangular_pattern</code>'s <code>distance_type</code> may be <code>&quot;to_object&quot;</code>: along each direction the extent is measured, on every recompute, from an object of the original to an object to pattern to, so that the copies follow both when the design changes.</p>
+<pre><code class="language-json">{&quot;type&quot;: &quot;rectangular_pattern&quot;, &quot;objects&quot;: {&quot;type&quot;: &quot;features&quot;, &quot;features&quot;: [&quot;F4&quot;]},
+ &quot;direction1&quot;: {&quot;axis&quot;: &quot;x&quot;, &quot;quantity&quot;: 5,
+                &quot;from&quot;: {&quot;body&quot;: &quot;F2.b0&quot;, &quot;face&quot;: &quot;F4:side(c2[c1,c3])&quot;},
+                &quot;to&quot;: {&quot;body&quot;: &quot;F2.b0&quot;, &quot;face&quot;: &quot;F2:side(c2[c1,c3])&quot;}, &quot;offset&quot;: 0},
+ &quot;direction2&quot;: {&quot;axis&quot;: &quot;y&quot;, &quot;quantity&quot;: 3, &quot;symmetric&quot;: true,
+                &quot;from&quot;: {&quot;sketch&quot;: &quot;F3&quot;, &quot;point&quot;: &quot;p1&quot;}, &quot;to&quot;: &quot;F7&quot;},
+ &quot;distance_type&quot;: &quot;to_object&quot;}</code></pre>
+<ul>
+<li>Each direction of a pattern to an object has <code>from</code> and <code>to</code> and no <code>distance</code>; <code>offset</code> (a length parameter, <code>direction1.offset</code>, …) is optional, 0 when left out. <code>from</code> and <code>to</code> are references (<em>References</em>): a planar face or a plane (an origin plane, a construction plane, a fixed plane), which must be at right angles to the direction (within a cosine of 1 − 10⁻⁶), or a point (a vertex, an edge's middle or a circular edge's centre, a sketch point, a construction or origin point, a fixed point). A plane stands at its distance along the direction, a point at its projection on it.</li>
+<li>The measured distance D runs along the direction's axis from <code>from</code> to <code>to</code> (negative: against it). The last copy's <code>from</code> lands <code>offset</code> before <code>to</code> (past it with a negative offset): the step is sign(D) · (|D| − offset) / (quantity − 1). <code>symmetric</code>: the outermost copies on both sides lie at that distance, the step sign(D) · (|D| − offset) / ⌊quantity / 2⌋ (with an odd quantity both sides reach it; with an even one the side before the original, which has one copy more). A quantity of 1 makes no copy.</li>
+<li>The step is the only change: element numbering, <code>layout</code> (<code>two_sided</code> included), <code>suppressed_elements</code>, the scales and <code>cell_names</code> work as for a spacing. Each direction has its own objects.</li>
+<li>Refused by <code>add_feature</code> and <code>edit_feature</code>: a pattern to an object whose direction has no <code>from</code> (<code>direction 1 has no face, edge or point to measure from</code>), no <code>to</code> (<code>direction 1 has no object to pattern to</code>) or a <code>distance</code> (<code>direction 1 patterns to an object and has no distance of its own</code>); a spacing or extent whose direction has no <code>distance</code> (<code>direction 1 has no distance</code>) or has <code>from</code>, <code>to</code> or <code>offset</code>; an object that is not a face, a plane, an edge or a point (an axis, a body, sketch curves); a <code>path_pattern</code> with <code>to_object</code> (<code>a pattern on a path is spaced or spread over an extent, not patterned to an object</code>).</li>
+<li>The pattern fails, its message in words and the object's place painted, when an object is no longer in the design (<code>direction 1, the object to pattern to is no longer in the design</code>: its body or feature deleted or suppressed), when a face or plane is not at right angles to the direction or a face is not planar, when <code>from</code> already lies level with <code>to</code>, and when the offset is as long as the distance or longer.</li>
+<li>Patterns saved with <code>spacing</code> or <code>extent</code> read and save as before (<code>distance</code> stays, no <code>from</code>, <code>to</code> or <code>offset</code>).</li></ul>
+<p>The Rectangular Pattern panel's Distance Type To Object builds it (app/COMMANDS.md &quot;Rectangular Pattern To Object&quot;).</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

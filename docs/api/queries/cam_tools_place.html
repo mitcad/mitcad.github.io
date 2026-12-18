@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cam_tools_place – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="cam_tools_place"><code>cam_tools_place</code></h1>
+<p>Gives a CAM machine with tools added as they would be, each keeping its number when free or taking the next free one, and the tools the machine cannot take with the reasons, without changing the design.</p>
+<p>A query of <a href="../topics/cam-machine-libraries-edited-in-place-and-tool-tables.html">CAM: machine libraries edited in place and tool tables</a>. Asked as <code>{&quot;query&quot;: &quot;cam_tools_place&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>machine</code></td><td></td><td></td><td></td><td></td><td>(whole, as it is now)</td></tr>
+<tr><td><code>tools</code></td><td></td><td></td><td></td><td></td><td>(as the machines keep them)</td></tr>
+<tr><td><code>reserved</code></td><td></td><td></td><td></td><td></td><td>(numbers not to give)</td></tr>
+</tbody></table></div>
+<p>The fields as the reference lists them; a blank Required means it does not say.</p>
+<h2 id="example">Example</h2>
+<p>The reference has no example of it.</p>
+<h2 id="result">Result</h2>
+<p><code>{machine, placed: [{from, to, name}], left_out: [{number, name, reason}]}</code>: the tools added as they would be: a tool keeps its number when it is free and within the machine's slots (a lathe's turret stations, else 1 to 999) and not <code>reserved</code>, else takes the next free one above it; a lathe tool is left out on a milling machine (&quot;it is a lathe tool and this machine takes milling tools only&quot;), a milling tool on a lathe without live tools; a live tool's <code>mount</code> is dropped on a milling machine. Nothing is kept</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

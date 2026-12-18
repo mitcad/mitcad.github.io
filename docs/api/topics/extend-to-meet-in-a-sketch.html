@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Extend to Meet in a sketch – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="extend-to-meet-in-a-sketch">Extend to Meet in a sketch</h1>
+<p><code>sketch.extend_to_meet</code> extends or shortens two curves to a point where they meet, so that they end in one shared corner point: two lines, a line and an arc, or two arcs. One undo step, <code>Extend to Meet in &lt;sketch&gt;</code>; the work step's kind is <code>extend_to_meet</code>, with both curves as <code>changed</code>.</p>
+<div class="table"><table>
+<thead><tr><th>command</th><th>fields</th><th>result</th></tr></thead>
+<tbody>
+<tr><td><code>sketch.extend_to_meet</code></td><td><code>sketch</code>; <code>a</code>, <code>at_a</code> [x, y]; <code>b</code>, <code>at_b</code> [x, y]; <code>result</code> (a number, 0 by default)</td><td>the editing commands' fields, <code>joined</code> (the shared point), <code>results</code> (how many results there were), <code>result</code> (the one taken)</td></tr>
+</tbody></table></div>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;sketch.extend_to_meet&quot;, &quot;sketch&quot;: &quot;F1&quot;, &quot;a&quot;: &quot;c3&quot;, &quot;at_a&quot;: [2, 0],
+ &quot;b&quot;: &quot;c4&quot;, &quot;at_b&quot;: [20, 12]}</code></pre>
+<ul>
+<li><strong>Where they can meet:</strong> on the whole carriers, the endless line through a line's ends and the whole circle of an arc: two lines meet in one point, a line and an arc or two arcs in none, one (touching, within a millionth of the curves' size) or two.</li>
+<li><strong>What stays:</strong> the part of each curve around its pick, as Trim reads a pick. A line's end on the meeting point's side of the pick moves there, extending or shortening the line. An arc whose circle meets the other curve on the arc moves the end on that side of the pick; at a point in the arc's gap it can reach it either way round, giving two results, the end nearer the pick first. A result that would leave a curve without length, or close an arc, is not one.</li>
+<li><strong>Which result:</strong> the results are ordered by the sum of the distances from their meeting point to the two picks, nearest first; results at one point keep the order above. <code>result</code> takes one of them, counted round (so <code>result</code> 2 of two results is the first again): the application's Tab steps through them. The application's tool computes the same list for its preview.</li>
+<li><strong>One point:</strong> a moving end that only this curve uses (and that is neither fixed nor projected) moves to the meeting point with its constraints and dimensions, which then measure the new place (as Extend's end does); an end shared with another curve stays with it, and the curve gets a new end. The two ends then become one point (Points that become one).</li>
+<li><strong>Constraints and dimensions keep their meaning:</strong> a <code>length</code> or an <code>arc_length</code> of either curve takes the new value (a parameter with an expression or shared with another dimension keeps its value, and the solve then follows it); a <code>horizontal</code>, <code>vertical</code>, <code>parallel</code> or other constraint of the curve stays; a <code>midpoint</code> on either curve goes, since the middle moves. Curves that meet tangentially (a line touching an arc's circle, two touching circles) get a <code>tangent</code> between them when the sketch still solves with it.</li>
+<li><strong>Refused in words</strong> (the message names no ids; its detail does for agents): one curve picked twice, a curve that is no line or arc, parallel lines, lines on one line, a line that misses an arc's circle, arcs whose circles do not reach each other or that share a centre, meeting points where a curve would shrink to nothing, and ends that already meet there.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

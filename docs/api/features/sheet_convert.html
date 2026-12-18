@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sheet_convert – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="sheet_convert"><code>sheet_convert</code></h1>
+<p><code>sheet_convert</code> with no <code>bends</code>, on a body that is no plate of the picked face, converts across the bends the body has formed as cylindrical faces (an imported sheet-metal part, which comes in as a…</p>
+<p>A feature definition of type <code>sheet_convert</code> is the <code>def</code> of <a href="../commands/add_feature.html">add_feature</a> and <a href="../commands/edit_feature.html">edit_feature</a>, and what the <code>feature</code> query gives; its section: <a href="../topics/convert-to-sheet-metal-across-formed-bends.html">Convert to Sheet Metal across formed bends</a>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>radius</code></td><td></td><td></td><td></td><td></td><td>other than the bend's inside radius (the message gives it), or rules whose bend (a crease table) gives another radius;</td></tr>
+</tbody></table></div>
+<p>Lengths are in mm and angles in radians; every length, angle, count and factor is a value (a number or an expression). A blank Required means the reference does not say; <code>type</code> is always required.</p>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;add_feature&quot;,
+  &quot;def&quot;: {
+    &quot;body&quot;: &quot;F3.b0&quot;,
+    &quot;face&quot;: &quot;F3:side(c1[c12,c4])&quot;,
+    &quot;rules&quot;: &quot;F1&quot;,
+    &quot;type&quot;: &quot;sheet_convert&quot;
+  }
+}</code></pre>
+<h2 id="in-the-reference">In the reference</h2>
+<p><code>sheet_convert</code> with no <code>bends</code>, on a body that is no plate of the picked face, converts across the bends the body has formed as cylindrical faces (an imported sheet-metal part, which comes in as a solid with its bends): from <code>face</code>, each cylindrical face tangent to a panel along a straight edge of its axis' direction that leads on, tangent along another such edge, to one flat face is a bend, and that face the next panel, its front on the same side of the sheet. The bend keeps the body's geometry: its inside radius is the body's (the front cylinder's radius on the bend's inside, less the thickness on its outside), the face after it is placed by the flange construction from the tangent line and must lie in the body's plane. The bend runs along each tangent line as far as the face there does (below). The bends are developed by the rules' allowance at that radius, the faces' holes and cut-outs in the panels' outlines. The sheet's volume and centre of mass must be the body's.</p>
+<pre><code class="language-json">{&quot;type&quot;:&quot;sheet_convert&quot;,&quot;rules&quot;:&quot;F1&quot;,&quot;body&quot;:&quot;F3.b0&quot;,&quot;face&quot;:&quot;F3:side(c1[c12,c4])&quot;}</code></pre>
+<p>Refused, in words, with the bend's cylindrical face painted:</p>
+<ul>
+<li>a formed bend with no cylindrical face about the same axis on its other side (the body is no sheet of even thickness there);</li>
+<li>a wall of another thickness than the rules': the message gives the wall's thickness measured between the bend's two cylinders, so that rules of that thickness can be chosen;</li>
+<li><code>radius</code> other than the bend's inside radius (the message gives it), or rules whose bend (a crease table) gives another radius;</li>
+<li>a bend that meets more than one flat face on its far side, formed bends that close a loop, <code>rips</code>, and a sheet whose volume or centre of mass is not the body's (with the reason where it is found, below).</li></ul>
+<p>Bodies without such bends are unchanged: a plate converts as before, and the bends of <code>bends</code> are sharp edges as before. The plate refusal names the body's volume divided by the face's area as such, an average over the whole body and no measured wall thickness.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>apply_property_form – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="apply_property_form"><code>apply_property_form</code></h1>
+<p>Applies a property form to a component, occurrence or body: every field is checked first, and a blank required field or a value that does not fit its editor refuses the whole form, naming the fields. Then each value that differs from the one shown is set as an ordinary typed property, and a blank field removes the owner's own value; all as one undo step, none when nothing changes.</p>
+<p>A command of <a href="../topics/property-forms.html">Property forms</a>. Run as <code>{&quot;cmd&quot;: &quot;apply_property_form&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>name</code></td><td>string</td><td></td><td></td><td>yes</td><td>The form</td></tr>
+<tr><td><code>owner</code></td><td>string</td><td></td><td></td><td>yes</td><td>The owner by id or name: a component (C2, C0 the root), an occurrence (O3, Wall:2, O1/O4) or a body (F7.b0)</td></tr>
+<tr><td><code>values</code></td><td>array of string or number or boolean or null</td><td></td><td></td><td>yes</td><td>One value per field, in the form's order; null or empty text for an empty field</td></tr>
+</tbody></table></div>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;apply_property_form&quot;,
+  &quot;name&quot;: &quot;Purchasing&quot;,
+  &quot;owner&quot;: &quot;C1&quot;,
+  &quot;values&quot;: [
+    &quot;000123&quot;,
+    &quot;Acme Steel&quot;,
+    &quot;2.5&quot;,
+    true
+  ]
+}</code></pre>
+<h2 id="result">Result</h2>
+<p>owner, changed (how many properties changed).</p>
+<p><code>owner</code>, <code>changed</code> (how many properties changed). Every field is checked first; a blank required field or a value that does not fit refuses the whole form, its message naming each field (<code>Material number needs a value; Weight needs a number, not “12x”</code>). Then each value that differs from the one the owner shows is set as an ordinary typed property (<code>set_property</code> underneath: the existing property's type when the editor fits it, an own type's allowed values checked, else <code>text</code>, <code>number</code> or <code>boolean</code>), and a blank field removes the owner's own value; all as one undo step <code>Apply &lt;form&gt;</code>, none when nothing changes</p>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li>Every field is checked first; a blank required field or a value that does not fit refuses the whole form, its message naming each field (<code>Material number needs a value; Weight needs a number, not “12x”</code>).</li>
+<li>Applies a property form to a component, occurrence or body: every field is checked first, and a blank required field or a value that does not fit its editor refuses the whole form, naming the fields.</li></ul>
+<h2 id="in-the-reference">In the reference</h2>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;save_property_form&quot;, &quot;name&quot;: &quot;Purchasing&quot;, &quot;fields&quot;: [
+  {&quot;set&quot;: &quot;Purchasing&quot;, &quot;key&quot;: &quot;Material number&quot;, &quot;editor&quot;: &quot;text&quot;, &quot;required&quot;: true},
+  {&quot;set&quot;: &quot;Purchasing&quot;, &quot;key&quot;: &quot;Supplier&quot;, &quot;editor&quot;: &quot;choice&quot;,
+   &quot;choices&quot;: [&quot;Acme Steel&quot;, &quot;Nordic Metals&quot;], &quot;default&quot;: &quot;Acme Steel&quot;},
+  {&quot;set&quot;: &quot;Purchasing&quot;, &quot;key&quot;: &quot;Weight&quot;, &quot;editor&quot;: &quot;number&quot;},
+  {&quot;set&quot;: &quot;Purchasing&quot;, &quot;key&quot;: &quot;Stocked&quot;, &quot;editor&quot;: &quot;yes_no&quot;, &quot;default&quot;: false}]}
+{&quot;cmd&quot;: &quot;apply_property_form&quot;, &quot;name&quot;: &quot;Purchasing&quot;, &quot;owner&quot;: &quot;C1&quot;,
+ &quot;values&quot;: [&quot;000123&quot;, &quot;Nordic Metals&quot;, &quot;2.5&quot;, true]}
+→ {&quot;owner&quot;: &quot;C1&quot;, &quot;changed&quot;: 4}</code></pre>
+<p>The window: app/COMMANDS.md.</p>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/property-forms.html">Property forms</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

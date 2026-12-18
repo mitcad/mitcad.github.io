@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mirror of Components about the centre of the contents – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="mirror-of-components-about-the-centre-of-the-contents">Mirror of Components about the centre of the contents</h1>
+<p>The copy is now turned about the plane through the centre of the component's contents instead (the Mirror bullet of &quot;Components in the patterns and Mirror&quot;):</p>
+<pre><code class="language-json">{&quot;type&quot;: &quot;mirror&quot;, &quot;objects&quot;: {&quot;type&quot;: &quot;components&quot;, &quot;occurrences&quot;: [&quot;O1/O3&quot;]},
+ &quot;plane&quot;: &quot;yz&quot;, &quot;about_centre&quot;: true}</code></pre>
+<ul>
+<li><strong>The rule.</strong> The copy is <code>R ∘ P ∘ S_c</code>: <code>R</code> the mirror, <code>P</code> the source's placement in the mirror's component, <code>S_c</code> the reflection in the component's plane through <code>c</code>, the centre of the bounding box of its bodies and its occurrences' bodies at that point of the timeline (in its own coordinates; its origin when it has none), at right angles to the local axis least aligned with the mirror normal (X, then Y, then Z on a tie, as before). Two reflections: the placement stays rigid, and the <code>step</code> of the copy stays <code>[1, 0, 0]</code>. The copy fills the box the mirror image fills, whatever the plane (XY, XZ, YZ, a plane of another occurrence, <code>plane_occurrence</code>), and is the exact mirror image of a component symmetric about that plane. The mirror reads the component's bodies through the evaluation, so the copy follows when they change.</li>
+<li><strong><code>about_centre</code></strong> (an option; <code>true</code>, <code>false</code> or left out) is the rule's version flag: a mirror of components added or edited by a command without it gets <code>true</code> (beside <code>settle_compute</code>); a design saved before has none and its copies stay where they were, turned about the component's origin plane, until the mirror is edited (joints on the copies keep their places on opening); an explicit <code>false</code> keeps the origin plane. A mirror of bodies, features or faces keeps none.</li>
+<li><strong>Unchanged.</strong> Mirror of Bodies, Features and Faces; Rectangular, Circular and Path Pattern and Pattern at Points of components; the <code>.f3d</code> import's component mirrors (which mirror bodies); a Build mount's mirrored copy of a bracket centred on its origin.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

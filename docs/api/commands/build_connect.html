@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>build_connect – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="build_connect"><code>build_connect</code></h1>
+<p>Connects the members of a junction with a connector or fastener, or cuts joinery.</p>
+<p>A command of <a href="../topics/build-profile-assemblies.html#commands">BUILD: profile assemblies › Commands</a>. Run as <code>{&quot;cmd&quot;: &quot;build_connect&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>count</code></td><td>integer</td><td></td><td></td><td>no</td><td>How many screws or nails (default 2)</td></tr>
+<tr><td><code>end</code></td><td>object</td><td></td><td></td><td>no</td><td>A post base's member end</td></tr>
+<tr><td><code>fasteners</code></td><td>boolean</td><td></td><td><code>true</code></td><td>no</td><td>Its fasteners too</td></tr>
+<tr><td><code>flip</code></td><td>boolean</td><td></td><td></td><td>no</td><td>A slot connector: its legs swapped between the two profiles from where the default puts them (its side wall on the other edge); build_preview's leans says which way its body leans</td></tr>
+<tr><td><code>joint</code></td><td>object</td><td></td><td></td><td>no</td><td>Joinery instead of a part</td></tr>
+<tr><td><code>junction</code></td><td>string</td><td></td><td></td><td>no</td><td>A junction (an id from the build_junctions query); a post base names end instead</td></tr>
+<tr><td><code>machining</code></td><td>boolean</td><td></td><td><code>true</code></td><td>no</td><td>The holes it needs</td></tr>
+<tr><td><code>name</code></td><td>string</td><td></td><td></td><td>no</td><td>Its name</td></tr>
+<tr><td><code>part</code></td><td>object</td><td></td><td></td><td>no</td><td>The connector or wood fastener; left out with joint: {&quot;source&quot;: &quot;S&lt;n&gt;&quot;, &quot;config&quot;} reuses a source of the design (a library part is {&quot;library&quot;, &quot;url&quot;, &quot;rev&quot;, &quot;component&quot;, &quot;config&quot;}, which MCP refuses)</td></tr>
+<tr><td><code>side</code></td><td>one of <code>x+</code>, <code>x-</code>, <code>y+</code>, <code>y-</code></td><td></td><td></td><td>no</td><td>An angle bracket's side of member a</td></tr>
+<tr><td><code>slot</code></td><td>integer or one of <code>each</code></td><td></td><td></td><td>no</td><td>A slot connector on a side with two or more slots: the slot (counted from 1 by the slot frames' numbers), or each (one connector on each slot, one undo step); left out, the first slot across the side</td></tr>
+</tbody></table></div>
+<ul>
+<li>MCP runs it only with part.source, a source the design has (&quot;S1&quot;: the library_parts query lists them); a part read from a library (part.library, url, rev) is refused. Joinery (joint) reads no library.</li></ul>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;build_connect&quot;,
+  &quot;junction&quot;: &quot;C5:end_a|C3:face_xp&quot;,
+  &quot;part&quot;: {
+    &quot;source&quot;: &quot;S2&quot;
+  }
+}</code></pre>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;build_connect&quot;,
+  &quot;joint&quot;: {
+    &quot;kind&quot;: &quot;half_lap&quot;
+  },
+  &quot;junction&quot;: &quot;C7:end_b|C6:side&quot;
+}</code></pre>
+<h2 id="result">Result</h2>
+<p>component, occurrence, adds, warnings (and cuts with joint; members and count with slot each). model_reference {&quot;section&quot;: &quot;BUILD: profile assemblies&quot;} (its Commands and Placement).</p>
+<p><code>component</code>, <code>occurrence</code>, <code>adds</code>, <code>warnings</code> (a fastener that cannot be read is left out with a warning); undo step <code>Connect &lt;designation&gt;</code></p>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li><strong>Refusals.</strong> The command changes nothing when:</li></ul>
+<h2 id="in-the-reference">In the reference</h2>
+<p><strong>Refusals.</strong> The command changes nothing when:</p>
+<ul>
+<li>the role cannot go there (a panel, a connector or a fastener through <code>build_place</code>: they have <code>build_panel</code>, <code>build_connect</code> and their connector);</li></ul>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/build-a-connectors-fasteners-in-its-holes.html">BUILD: a connector's fasteners in its holes</a></li>
+<li><a href="../topics/a-connectors-side-and-slot-flip-and-slot.html">A connector's side and slot: Flip and Slot</a></li>
+<li><a href="../topics/build-profile-assemblies.html#commands">BUILD: profile assemblies › Commands</a></li>
+<li><a href="../topics/build-profile-assemblies.html#queries">BUILD: profile assemblies › Queries</a></li>
+<li><a href="../topics/build-profile-assemblies.html#classes">BUILD: profile assemblies › Classes</a></li>
+<li><a href="../topics/build-timber-construction.html#wood-fasteners">BUILD: timber construction › Wood fasteners</a></li>
+<li><a href="../topics/build-timber-construction.html#brackets-hangers-and-post-bases">BUILD: timber construction › Brackets, hangers and post bases</a></li>
+<li><a href="../topics/build-timber-construction.html#joinery">BUILD: timber construction › Joinery</a></li>
+<li><a href="../topics/build-timber-construction.html#classes">BUILD: timber construction › Classes</a></li>
+<li><a href="../topics/build-choosing-and-swapping-fasteners.html">BUILD: choosing and swapping fasteners</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

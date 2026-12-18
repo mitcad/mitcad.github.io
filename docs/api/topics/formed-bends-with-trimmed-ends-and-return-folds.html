@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formed bends with trimmed ends and return folds – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="formed-bends-with-trimmed-ends-and-return-folds">Formed bends with trimmed ends and return folds</h1>
+<ul>
+<li><strong>Tangent lines of other lengths.</strong> The flat faces on the two sides of a bend may touch it over different stretches of its axis (shorter, longer or offset): the corners of a tray whose walls run past its base, where the bend's ends are cut obliquely across it. The bend's strip then runs along each tangent line as far as the face there does, its ends joining the ends of the two edges: straight lines in the development, helices on the bend's two cylinders (the strip of a fold across edges oblique to its line). The strip is the rectangle it was wherever both faces run the whole bend. A face touching a bend along no length is refused (<code>a flat face beside a formed bend touches it along no length</code>).</li>
+<li><strong>Return folds.</strong> A bend whose face after it runs straight back along the face before it is a bend of 180 degrees to the side of its axis (positive where the front is its outside): the open hem of a flange (one bend of 180 degrees whose inside radius is half the gap between the walls), developed by the rules' allowance as that hem is. A bend that does not turn, or turns away from its axis's side, is still refused (<code>a formed bend does not turn between its flat faces by an angle of more than 0 and at most 180 degrees about its axis</code>).</li></ul>
+<p>The sheet must still be the body (volume and centre of mass). When it is not, the refusal says why where it finds it, with the face painted:</p>
+<ul>
+<li>a bend's cylindrical face whose area is not the strip's at its radius (<code>radius x sweep x the mean length of the two tangent lines</code>, the front face alone, the other cylinder's faces together): <code>a formed bend is not the strip between the edges of its flat faces: a cylindrical face of it covers … mm², the strip … mm²; a hole or a cut-out in the bend, or ends not cut square across the sheet, keep it from developing exactly</code>;</li>
+<li>a face beside one of the flat faces that is cut off square to it (a plane leaning from its normal, a cylinder whose axis is oblique to it; bends and rounds lying along the face are left alone): <code>a face of the body beside one of its flat faces is cut … degrees off square to it: …</code>; a cone beside it (a countersink): <code>… is cone-shaped (a countersink): …</code>;</li>
+<li>otherwise the volume refusal as before.</li></ul>
+<p>A body whose faces are stored trimmed by approximated curves does not close exactly, and the integrals of its faces miss the strips along those edges: an imported bend's end cut obliquely across it may be a cubic patch whose rails approximate the bend's arcs up to 0.05 mm inside its cylinders, its edges carrying that tolerance (a reported cover's four such ends measure 5.9 mm³, 0.014 %, less than its mesh and the sheet). Where neither reason above is found, the sheet and the body are then compared as the <code>.ipt</code> import compares an item's change with the file's: the faces that differ integrated about one point must agree within the slack their edges' tolerances leave (a third of each edge's length times its tolerance beyond 1e-7 mm times its distance from that point), and the centres of mass within twice that slack times the body's size over its volume. A body of exact edges has no slack: it is compared as before.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

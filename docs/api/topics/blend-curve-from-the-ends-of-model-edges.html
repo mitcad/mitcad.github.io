@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blend Curve from the ends of model edges – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="blend-curve-from-the-ends-of-model-edges">Blend Curve from the ends of model edges</h1>
+<p>An end of a <a href="../topics/blend-curve-between-sketch-curve-ends.html">Blend Curve</a> may be an end of a model edge besides a sketch curve's (GitHub mitcad/a 3D curve between the ends of two edges of two solids, tangent to them, as a loft's rail between the solids): a straight or curved edge of a solid or a surface body, by its topological name, in a placed component too.</p>
+<pre><code class="language-json">{&quot;type&quot;: &quot;blend_curve&quot;,
+ &quot;first&quot;: {&quot;curve&quot;: {&quot;body&quot;: &quot;F1.b0&quot;, &quot;edge&quot;: &quot;E{F1:bottom|F1:side0}&quot;}, &quot;end&quot;: &quot;end&quot;, &quot;continuity&quot;: &quot;curvature&quot;},
+ &quot;second&quot;: {&quot;curve&quot;: {&quot;body&quot;: &quot;F7.b0&quot;, &quot;edge&quot;: &quot;E{F7:bottom|F7:side0}&quot;}, &quot;end&quot;: &quot;start&quot;},
+ &quot;links&quot;: {&quot;F7.b0&quot;: {&quot;source&quot;: &quot;O1&quot;}}}</code></pre>
+<ul>
+<li><code>curve</code> <code>{&quot;body&quot;, &quot;edge&quot;}</code>: one edge; <code>end</code> its start or end in the direction of its curve (the <code>sketch_curve_ends</code> query tells which is which); one end may be an edge and the other a sketch curve. The edge's feature must come before the blend.</li>
+<li>The end's point, its direction outward (the edge's tangent) and its curvature vector come from the edge's curve at that end (lines, circles and ellipses exactly, other curves as the kernel's B-spline of the edge), as for a 3D sketch's curve. The edge is found again on every recompute by its name, a renamed one followed as other edge references are, so the blend moves with the edge's end and stays tangent to it when a dimension of the body changes.</li>
+<li><code>links</code> (optional, as an Isoparametric Curve's): for an edge of another component's body, <code>{body: {&quot;source&quot;, &quot;target&quot;}}</code>, the occurrence it was picked at and where the blend's component is seen; the body is read in its component and moved into the blend's coordinates by the placements at the blend's point of the timeline. A link to a body that is no edge end's is refused. Moving, copying, reparenting and saving features as a component carry the links as they carry an Isoparametric Curve's.</li>
+<li>Failures, in words without names or ids (the agents' detail names them): an edge the body no longer has (<code>the edge of the blend's first end is no longer on its body: pick the end again</code>, or <code>… second end …</code>), a name that now finds several edges (<code>the edge of the blend's first end is now several edges: pick the end again</code>), a body without a result (<code>the body of the blend's first end has no result: it was suppressed, removed or failed</code>) and a closed edge, a whole circle or a closed spline (<code>a closed curve has no end to blend from: pick an open curve</code>).</li>
+<li>The <code>sketch_curve_ends</code> query takes an edge as <code>curve</code> (<code>{&quot;body&quot;, &quot;edge&quot;}</code>) and answers where its curve starts and ends in its body's component's coordinates.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

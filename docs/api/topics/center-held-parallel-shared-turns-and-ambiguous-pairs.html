@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Center held parallel: shared turns and ambiguous pairs – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="center-held-parallel-shared-turns-and-ambiguous-pairs">Center held parallel: shared turns and ambiguous pairs</h1>
+<p>Follows <a href="../topics/center-between-two-faces-held-parallel.html">Center between two faces, held parallel</a>.</p>
+<ul>
+<li><strong>Shared turns counted once.</strong> A <code>center</code> row with <code>parallel</code> whose directions are both planar normals or both axes holds a's direction along b's: two turns, about the two directions across b's. Rows before it on the same two occurrences (earlier rows of its set and rows of earlier constraint sets in the component, the suppressed and rolled back left out) that hold a direction across this row's on both sides already hold the turn about their common direction. With one such row the center holds only the other turn (one equation: a's direction across the common direction, its position's equations unchanged in a frame turned about b's origin); with two in different directions every turn is held and the center holds its position only. So two width centers at right angles (a box centered in a box, in one set or in two constraints) leave one degree of freedom and report nothing <code>redundant</code> or <code>conflicting</code>, and a third across both (the heights too) leaves none, again without redundancy. A row's <code>holds</code> still checks its whole direction (a's along b's), so a row whose turn is left to an earlier one does not hold while that one does not. Without the earlier row (suppressed, deleted) the center holds both turns again.</li>
+<li><strong>Ambiguous pairs refused at their field</strong> (the <code>constraint_row</code> query's <code>reference</code>; at recompute the row is named): <code>b</code> and <code>b2</code> in one plane (the same face twice, or two faces in one plane facing either way): <code>the two faces of a center lie in one plane, so there is no width between them</code> at <code>b2</code>, with <code>parallel</code> or without it; two planar moving faces <code>a</code> and <code>a2</code> not parallel: <code>the two moving faces of a center are not parallel</code> at <code>a2</code>, with <code>parallel</code> or without it. Other <code>a2</code> kinds without <code>parallel</code>, and centers without <code>a2</code>, load and solve as before.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

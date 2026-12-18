@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profile offset whose grown hole reaches the outline – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="profile-offset-whose-grown-hole-reaches-the-outline">Profile offset whose grown hole reaches the outline</h1>
+<p>An inward profile offset grows the holes of a region or of a planar body face while its outline closes in. Where a hole would reach the outline (the area would open up there, or fall apart), the offset is refused in words, for sketch profiles and body faces alike:</p>
+<ul>
+<li><code>the inward profile offset makes a hole reach the profile's outline from 2.5 mm on, which would open up or split the profile: use a smaller offset</code> (a sketch profile of a solid <code>extrude</code> or <code>revolve</code>), and the same with <code>the face's outline</code> and <code>split the face</code> for the <code>profile_offset</code> of a body face's <code>extrude</code>.</li>
+<li><strong>The size.</strong> A hole meets the outline at half the shortest gap between them, or sooner where a sharp corner of the offset outlines reaches across first. An offset of half the gap or more is refused before it is made; the message names half the gap (to a thousandth of a millimetre, no trailing zeros) when, a thousandth short of it, the outline and each hole offset each on its own (a hole as the area inside it, so the kernel never offsets loops that nearly touch) are still as far apart as the gap less twice that offset: both closed in at the offset's rate. When a corner reaches across sooner, the message has no size (<code>… reach the profile's outline, which would open up …</code>), as it has for a smaller offset that already meets it.</li>
+<li><strong>Unchanged.</strong> An offset that leaves nothing of the outline itself still says &quot;the inward profile offset is larger than the profile allows: nothing of it would be left&quot;; one that splits an area without a hole reaching the outline still gives the split message; holes that grow into each other become one hole as before.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

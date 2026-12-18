@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paste a sketch as a new sketch – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="paste-a-sketch-as-a-new-sketch">Paste a sketch as a new sketch</h1>
+<div class="table"><table>
+<thead><tr><th>Command</th><th>Fields</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>paste_sketch</code></td><td><code>sketch</code> (the planar sketch's uid)</td><td><code>uid</code>, <code>name</code> (the next free <code>Sketch&lt;n&gt;</code>), <code>parameters</code> (the names made for the copy), <code>status</code> (as the <code>feature</code> query's), <code>warnings</code> (when any), and as every command's answer <code>error</code> (null, or the failure, with <code>failed_features</code>); undo step <code>Paste Sketch3</code> (the copy's name)</td></tr>
+</tbody></table></div>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;paste_sketch&quot;, &quot;sketch&quot;: &quot;F1&quot;}</code></pre>
+<ul>
+<li><strong>What the copy is:</strong> a new sketch feature with its own uid and default name, added at the timeline marker in the source's component (whatever component is active), with the source's definition: its plane or face (and the frame stored with a face, <code>placed</code>), its own frame and placement (offset, move, rotation, flip), its entities, constraints, dimensions, projections, texts, patterns, offsets and blocks. Its light bulb, Show Dimensions and a Suppress When condition come along; a suppressed source gives a suppressed copy.</li>
+<li><strong>Its own parameters:</strong> the parameters the source owns (its dimensions, the placement's values) are copied with their expressions: dimensions get the next free <code>d&lt;n&gt;</code> names, other own names the first free <code>name_1</code>, <code>name_2</code>…; an expression that uses another own parameter of the source uses the copy's. Driven dimensions stay reference parameters. The design's parameters the source uses (user parameters, another feature's dimensions) are shared. So editing a dimension of the copy, moving the copy with <code>sketch.redefine_plane</code>, or deleting it leaves the source, its parameters and the features that use it as they are; nothing uses the copy until a feature takes it.</li>
+<li><strong>Its references:</strong> the source's references to earlier geometry (the face it lies on, the edges and faces of linked projections, another component's plane) stay as they are. They are evaluated at the marker, after the features between the source and the marker; a face sketch with a stored frame is carried onto the face as it is there, as any face sketch is (see A face sketch keeps its place when the face tilts). A reference that no longer resolves there (a face a later feature removed) fails or warns on the copy as on any feature: the copy's timeline item shows it, and the answer's <code>status</code>, <code>error</code> and <code>warnings</code> say so. The copy is still added, so that Redefine Sketch Plane or Edit Sketch can put it right.</li>
+<li><strong>Refused in words:</strong> a 3D sketch (&quot;a 3D sketch cannot be pasted as a new sketch: only a planar sketch can&quot;), a feature that is no sketch (&quot;only a sketch can be pasted as a new sketch: pick a sketch to copy&quot;), a sketch after the timeline marker (&quot;the copied sketch is after the timeline marker: move the marker past it to paste it&quot;), and a sketch of a component that cannot be edited.</li>
+<li><strong>One undo step:</strong> <code>undo</code> takes the copy and its parameters away, <code>redo</code> brings them back.</li></ul>
+<p>The app: Copy on a sketch's row in the Browser or its item in the Timeline, then Paste on a sketch's row or item (&quot;Copy and Paste of a sketch&quot;). Copy and Paste of geometry inside an open sketch (<code>sketch.copy</code>, <code>sketch.paste</code>, the system clipboard) are not changed.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

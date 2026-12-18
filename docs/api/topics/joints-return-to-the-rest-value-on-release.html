@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Joints: return to the rest value on release – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="joints-return-to-the-rest-value-on-release">Joints: return to the rest value on release</h1>
+<p>A joint's <code>limits</code> take <code>return_on_release</code> per free motion (default false): the motion follows a drag within its limits, and when the drag lets go (<code>drag_occurrence</code>) it goes back to its <code>rest</code> value instead of keeping where the drag left it, like a spring-loaded slide. It needs a <code>rest</code> value (<code>limits of tz: returning on release needs a rest value</code> otherwise); a constraint set's row limits do not take it.</p>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;add_joint&quot;, &quot;kind&quot;: &quot;slider&quot;, &quot;a&quot;: {&quot;occurrence&quot;: &quot;Plunger:1&quot;, &quot;geometry&quot;: {&quot;point&quot;: [0, 0, 0]}},
+ &quot;b&quot;: {&quot;geometry&quot;: {&quot;point&quot;: [0, 0, 0]}},
+ &quot;limits&quot;: {&quot;tz&quot;: {&quot;min&quot;: 0, &quot;max&quot;: &quot;40 mm&quot;, &quot;rest&quot;: 0, &quot;return_on_release&quot;: true}}}</code></pre>
+<ul>
+<li><code>joint_drag</code> (the preview while the pointer moves) is unchanged: the motion follows the drag within its limits. The <code>joints</code> query's <code>limits</code> give <code>&quot;return_on_release&quot;: true</code> for such a motion.</li>
+<li><code>drag_occurrence</code> keeps no <code>position</code> for a motion that returns and the drag moved off its driven value (by more than 1e-6), and takes away a <code>position</code> the joint had for it (one left by an earlier drag or <code>drive_joint</code>), so the motion is at its <code>rest</code> value; a flexible occurrence's own position for it is taken away the same way. A motion the drag did not move keeps its position. The answer's <code>values</code> give the rest value for it.</li>
+<li>A drag that moved nothing but such motions leaves every occurrence's own placement as it was, and its answer has no <code>placements</code>; when no position had to be taken away it changes nothing and makes no undo step. A drag that also moved other joints keeps their values, their starts and the placements as before, and an occurrence a feature before the marker places may then stay where it was as well as go where the drag left it.</li>
+<li><code>drive_joint</code> and Animate Joint are unchanged: a position given to such a motion holds it there until a drag moves it.</li>
+<li>Without <code>return_on_release</code> a drag keeps where it leaves the motion, as before.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

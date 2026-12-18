@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sketch.add_code – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="sketchadd_code"><code>sketch.add_code</code></h1>
+<p>A QR code of a text.</p>
+<p>A command of <a href="../topics/sketch-commands.html">Sketch commands</a>. Run as <code>{&quot;cmd&quot;: &quot;sketch.add_code&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>sketch</code></td><td>string</td><td></td><td></td><td>yes</td><td>The sketch (a planar sketch's uid)</td></tr>
+<tr><td><code>text</code></td><td>string</td><td></td><td></td><td>yes</td><td>The content</td></tr>
+<tr><td><code>angle</code></td><td>number</td><td>rad</td><td></td><td>no</td><td>Its angle, radians</td></tr>
+<tr><td><code>at</code></td><td>array of number or string</td><td>mm</td><td></td><td>no</td><td>Its lower left corner; default [0, 0]: [x, y], sketch coordinates; each a number in mm, or a parameter or expression (&quot;w / 2&quot;) the text follows</td></tr>
+<tr><td><code>ecc</code></td><td>one of <code>L</code>, <code>M</code>, <code>Q</code>, <code>H</code></td><td></td><td><code>M</code></td><td>no</td><td>The error correction level</td></tr>
+<tr><td><code>kind</code></td><td>one of <code>qr</code></td><td></td><td></td><td>no</td><td>The code</td></tr>
+<tr><td><code>module</code></td><td>number or string</td><td>mm or rad</td><td></td><td>no</td><td>A module's size, default 1 mm; a parameter or expression is followed: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (&quot;40 mm&quot;, &quot;w / 2&quot;, &quot;90 deg&quot;)</td></tr>
+</tbody></table></div>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;sketch.add_code&quot;,
+  &quot;module&quot;: 0.8,
+  &quot;sketch&quot;: &quot;F1&quot;,
+  &quot;text&quot;: &quot;https://example.org&quot;
+}</code></pre>
+<h2 id="result">Result</h2>
+<p>Notes: a text with <code>code</code> (see the sketch definition's <code>texts</code>), <code>texts</code> [its id]; undo step <code>Add QR Code to Sketch1</code>; a content no QR code holds (too long for the level) or a module of no size is refused</p>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li>a text with <code>code</code> (see the sketch definition's <code>texts</code>), <code>texts</code> [its id]; undo step <code>Add QR Code to Sketch1</code>; a content no QR code holds (too long for the level) or a module of no size is refused</li></ul>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/sketch-text-numbers-as-parameters.html">Sketch text numbers as parameters</a></li>
+<li><a href="../topics/qr-code-module-size-and-corner-as-parameters.html">QR code module size and corner as parameters</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

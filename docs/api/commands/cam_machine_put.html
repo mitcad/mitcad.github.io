@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cam_machine_put – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="cam_machine_put"><code>cam_machine_put</code></h1>
+<p>Puts a machine with its tool library into the design, replacing the machine of its id.</p>
+<p>A command of <a href="../topics/cam-setups-operations-and-machines.html">CAM: setups, operations and machines</a>. Run as <code>{&quot;cmd&quot;: &quot;cam_machine_put&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>machine</code></td><td>object</td><td>mm/min</td><td></td><td>yes</td><td>The machine: id (letters, digits, _ and -), machine {name, controller (grbl, grblhal, reprapfirmware, millenniumos, mach3, mach4, linuxcnc, carvera, carvera_air, estlcam, haas_pre_ngc), travel {min, max} (mm, machine coordinates), spindle {min_rpm, max_rpm, spin_up_seconds, nose_diameter, nose_length, power_kw}, max_feed, rapid_feed (mm/min), rigidity (router, small, medium, heavy: the speeds and feeds calculator's cut sizes), zones, tool_changer, park, table (optional, drawn in the simulation only: {kind t_slot with slots, pitch, width; or grid_plate with pitch, first [x, y], hole_diameter, counterbore [diameter, depth]; or bed; size [x, y, thickness], position [x, y, z] of its top front left corner in machine coordinates}), lathe}, tools {tools} (model_reference {&quot;section&quot;: &quot;CAM: setups, operations and machines&quot;}). A lathe has lathe {turret_stations (1 to 99), chuck_diameter, chuck_length (mm), axes} and a turning controller (fanuc_turning, linuxcnc_turning, linuxcnc_turning_t_station_offset, linuxcnc_turning_t_offset_station; cam_dialects lists them with lathe true); its travel and zones are in the lathe's axes: X the distance from the spindle axis (a radius, Y unused), Z along the spindle (model_reference {&quot;section&quot;: &quot;CAM: turning on a lathe&quot;})</td></tr>
+</tbody></table></div>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;cam_machine_put&quot;,
+  &quot;machine&quot;: {
+    &quot;id&quot;: &quot;router&quot;,
+    &quot;machine&quot;: {
+      &quot;controller&quot;: &quot;grbl&quot;,
+      &quot;max_feed&quot;: 5000,
+      &quot;name&quot;: &quot;Router&quot;,
+      &quot;rapid_feed&quot;: 8000,
+      &quot;spindle&quot;: {
+        &quot;max_rpm&quot;: 24000,
+        &quot;min_rpm&quot;: 8000,
+        &quot;nose_diameter&quot;: 52,
+        &quot;nose_length&quot;: 60
+      },
+      &quot;travel&quot;: {
+        &quot;max&quot;: [
+          800,
+          600,
+          0
+        ],
+        &quot;min&quot;: [
+          0,
+          0,
+          -80
+        ]
+      }
+    }
+  }
+}</code></pre>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;cam_machine_put&quot;,
+  &quot;machine&quot;: {
+    &quot;id&quot;: &quot;lathe&quot;,
+    &quot;machine&quot;: {
+      &quot;controller&quot;: &quot;fanuc_turning&quot;,
+      &quot;lathe&quot;: {
+        &quot;chuck_diameter&quot;: 160,
+        &quot;chuck_length&quot;: 50,
+        &quot;turret_stations&quot;: 12
+      },
+      &quot;max_feed&quot;: 5000,
+      &quot;name&quot;: &quot;Lathe&quot;,
+      &quot;rapid_feed&quot;: 20000,
+      &quot;spindle&quot;: {
+        &quot;max_rpm&quot;: 3000,
+        &quot;min_rpm&quot;: 50,
+        &quot;nose_diameter&quot;: 0,
+        &quot;nose_length&quot;: 0
+      },
+      &quot;travel&quot;: {
+        &quot;max&quot;: [
+          150,
+          0,
+          200
+        ],
+        &quot;min&quot;: [
+          -5,
+          0,
+          -300
+        ]
+      }
+    }
+  }
+}</code></pre>
+<h2 id="result">Result</h2>
+<p>machine (its id).</p>
+<p><code>{&quot;machine&quot;: id}</code>; replaces the machine of its id; undo <code>Set CAM Machine</code>. Refused: a controller MitCad does not write for (&quot;The machine Router has a controller MitCad does not write for.&quot;), a dialect of the other kind of machine (&quot;The machine Router is a milling machine; Fanuc (turning) writes for lathes.&quot;, &quot;The lathe Lathe needs a lathe controller; grbl writes for milling machines.&quot;), two tools of one number. A design file's machine whose controller MitCad does not write for (a design made in another build) is read and kept as it is: the design opens with its setups and toolpaths, and <code>cam_post</code> refuses in words</p>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li>Refused: a controller MitCad does not write for (&quot;The machine Router has a controller MitCad does not write for.&quot;), a dialect of the other kind of machine (&quot;The machine Router is a milling machine; Fanuc (turning) writes for lathes.&quot;, &quot;The lathe Lathe needs a lathe controller; grbl writes for milling machines.&quot;), two tools of one number.</li>
+<li>A design file's machine whose controller MitCad does not write for (a design made in another build) is read and kept as it is: the design opens with its setups and toolpaths, and <code>cam_post</code> refuses in words</li></ul>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/cam-turning-on-a-lathe.html">CAM: turning on a lathe</a></li>
+<li><a href="../topics/cam-live-tools-on-a-lathes-c-axis.html">CAM: live tools on a lathe's C axis</a></li>
+<li><a href="../topics/cam-the-y-axis-the-b-head-and-the-sub-spindle.html">CAM: the Y axis, the B head and the sub-spindle</a></li>
+<li><a href="../topics/cam-live-tools-on-the-sub-spindle.html">CAM: live tools on the sub-spindle</a></li>
+<li><a href="../topics/cam-the-sub-spindles-body-its-moving-zones-and-a-z-only-control.html">CAM: the sub-spindle's body, its moving zones and a Z-only control</a></li>
+<li><a href="../topics/cam-the-sub-spindle-drawn-in-simulate-the-turrets-body-against-it-its-own-profile.html">CAM: the sub-spindle drawn in Simulate, the turret's body against it, its own profile</a></li>
+<li><a href="../topics/cam-the-zones-and-the-turret-drawn-in-simulate-the-turret-against-the-main-chuck-and-the-fixed-zones.html">CAM: the zones and the turret drawn in Simulate, the turret against the main chuck and the fixed zones</a></li>
+<li><a href="../topics/cam-a-lathes-tool-change-position-by-g30.html">CAM: a lathe's tool change position by G30</a></li>
+<li><a href="../topics/cam-posts-of-your-own-and-the-changed-lines-of-a-repeat-post.html">CAM: posts of your own and the changed lines of a repeat post</a></li>
+<li><a href="../topics/cam-a-lathe-tools-own-offset-number.html">CAM: a lathe tool's own offset number</a></li>
+<li><a href="../topics/cam-machine-libraries-edited-in-place-and-tool-tables.html">CAM: machine libraries edited in place and tool tables</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

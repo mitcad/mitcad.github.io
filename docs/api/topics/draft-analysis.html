@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Draft analysis – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="draft-analysis">Draft analysis</h1>
+<p>A draft check before molding: each face of bodies colored by its draft from the pull direction of a mold, the angle between the face's outward normal <code>n</code> and the plane square to the pull: <code>asin(n · pull)</code>. It is an analysis only: no body, feature or export changes.</p>
+<div class="table"><table>
+<thead><tr><th>Class</th><th>Draft</th><th>Means</th></tr></thead>
+<tbody>
+<tr><td><code>positive</code></td><td><code>angle</code> or more towards the pull (<code>n · pull ≥ sin(angle)</code>)</td><td>releases when the mold half is pulled along the pull</td></tr>
+<tr><td><code>under</code></td><td>less than <code>angle</code> either way</td><td>needs more draft</td></tr>
+<tr><td><code>negative</code></td><td><code>angle</code> or more against the pull</td><td>releases only when pulled the opposite way (the other mold half)</td></tr>
+</tbody></table></div>
+<p>A face exactly at the angle has enough; with <code>angle</code> 0 nothing is <code>under</code> and a face square to the pull is <code>positive</code>. Curved faces are classed where they are steep, triangle by triangle, not as a whole. A face hidden by another part of the body along the pull (an undercut) is not looked for.</p>
+<p>A draft analysis is kept in the document as an analysis with <code>&quot;type&quot;: &quot;draft&quot;</code> (default name <code>Draft1</code>, <code>Draft2</code>, …):</p>
+<pre><code class="language-json">{&quot;type&quot;: &quot;draft&quot;, &quot;bodies&quot;: [&quot;F2.b0&quot;], &quot;pull&quot;: {&quot;body&quot;: &quot;F2.b0&quot;, &quot;face&quot;: &quot;F2:end_a&quot;},
+ &quot;occurrence&quot;: &quot;O1&quot;, &quot;flip&quot;: false, &quot;angle&quot;: 1}</code></pre>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td><code>bodies</code></td><td>body uids, at least one</td></tr>
+<tr><td><code>pull</code></td><td>the pull direction: a plane's normal (an origin or construction plane, a planar face, a fixed plane) or a line's direction (an origin or construction axis, a straight edge, a sketch line, a fixed axis) as a reference; <code>null</code> (the default): the design's +Z. A face or edge follows the model by its topological name (found again after a sketch change renames it, as features' references are), and the direction is taken where the reference is at the marker</td></tr>
+<tr><td><code>occurrence</code></td><td>the pull reference's occurrence, a path from the root (<code>&quot;O1/O3&quot;</code>), as a section's <code>occurrence</code>: a component's face, edge or datum is moved through it into design coordinates; left out for the root, or inferred when the component is placed once. Assembly moves rewrite it as a section's</td></tr>
+<tr><td><code>flip</code></td><td>the pull reversed (default false; written only when true)</td></tr>
+<tr><td><code>angle</code></td><td>the least draft a face needs, degrees, from 0 to less than 90 (default 1)</td></tr>
+</tbody></table></div>
+<p>Other fields are refused, in commands and in design files. <code>add_analysis</code> and <code>edit_analysis</code> refuse an angle out of range, no body, a body that is not there at the marker, and a pull reference that is neither a plane nor a line there (an origin point, a curved face, a circular edge). The <code>analyses</code> query gives each draft analysis its file form with <code>pull_direction</code> (the unit pull, flipped when it says so, in design coordinates at the marker) or <code>error</code> (why a body or the pull reference is not there, in words: &quot;the pull direction: …&quot;; the analysis stays and the application shows it red with the reason). A design turned by Reorient keeps its pull with the bodies: the design's +Z, an origin datum or a fixed plane or axis becomes the one the turn takes it to.</p>
+<div class="table"><table>
+<thead><tr><th>Query</th><th>Fields</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>draft_analysis</code></td><td><code>bodies</code> (all at the marker when empty or left out), <code>pull</code>, <code>occurrence</code>, <code>flip</code>, <code>angle</code> (1) as above, <code>deviation</code> (mm; the 3MF export's 0.03 when left out), <code>triangles</code> (true; false: the areas only)</td><td><code>pull</code> (unit, design coordinates), <code>angle</code>, <code>bodies</code>: [{<code>body</code>, <code>name</code>, <code>area</code>, <code>positive_area</code>, <code>under_area</code>, <code>negative_area</code> (mm²), <code>positive_share</code>, <code>under_share</code>, <code>negative_share</code> (0 to 1), <code>triangles</code>: {<code>positive</code>, <code>under</code>, <code>negative</code>: [[x, y, z, x, y, z, x, y, z], …]}}], and <code>area</code>, the three areas and the three shares of all of them</td></tr>
+</tbody></table></div>
+<p>A body is analysed where Print Analysis analyses it (its first shown occurrence, else its first; a mirroring placement keeps its triangles facing out), so triangles are in design coordinates. A body that is gone, a pull reference that cannot be found or a mesh the kernel cannot make answers <code>{&quot;error&quot;: ...}</code>; an angle out of range or an unknown field is refused. Run inside a model job, the query stops when the job is cancelled. Results are kept by the body's shape, its placement, the mesh tolerance, the pull and the angle (the print cache), so showing an analysis again computes nothing. <code>model_render</code>'s <code>draft</code> overlay (docs/mcp.md) draws the <code>under</code> class and reports the other two in numbers (<code>positive_area</code>, <code>negative_area</code>).</p>
+<p>In the application: Inspect › Draft Analysis (app/COMMANDS.md &quot;Draft Analysis&quot;).</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

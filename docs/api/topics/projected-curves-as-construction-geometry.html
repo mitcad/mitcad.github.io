@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projected curves as construction geometry – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="projected-curves-as-construction-geometry">Projected curves as construction geometry</h1>
+<p><code>sketch.project</code> takes <code>construction</code> (default false): the new curves are construction geometry, guides that bound no profile, in the same edit (one undo step) as the projection. Project sends it when the sketch's Construction (X) mode is on.</p>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;sketch.project&quot;, &quot;sketch&quot;: &quot;F4&quot;, &quot;source&quot;: {&quot;sketch&quot;: &quot;F1&quot;}, &quot;linked&quot;: true, &quot;construction&quot;: true}
+{&quot;cmd&quot;: &quot;sketch.project&quot;, &quot;sketch&quot;: &quot;F3&quot;, &quot;source&quot;: &quot;F2:top&quot;, &quot;body&quot;: &quot;F2.b0&quot;, &quot;construction&quot;: true}</code></pre>
+<ul>
+<li>Every source takes it: body edges, faces and vertices, curves and points of earlier sketches, a whole sketch, an Intersection Curve, and sections (<code>section</code>). Points stay points (no construction flag); a pick of a point alone gives a projected point as before.</li>
+<li><code>linked</code> stays its own choice. A linked construction curve follows its source as any projected curve does and keeps its flag; Project Again (<code>sketch.project_again</code>) of a projection whose curves are all construction geometry makes its new curves construction geometry too.</li>
+<li>Curves already in the sketch keep their flag. The projection is joined to the projected geometry there as before, but a new curve is left out as the same as one already there only when both are of the same kind: a construction projection over a normal projected curve adds a construction curve beside it (sharing its end points), and a normal projection over a construction curve adds a normal one. The rule that no three curves of the outline's kind end at one point counts the curves of the new curves' kind.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

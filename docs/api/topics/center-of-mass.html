@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Center of Mass – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="center-of-mass">Center of Mass</h1>
+<div class="table"><table>
+<thead><tr><th>Command</th><th>Fields</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>add_center_of_mass</code></td><td></td><td>undo step <code>Add Center of Mass</code>; a hidden marker is shown (<code>Show Center of Mass</code>), a shown one stays as it is (no undo step)</td></tr>
+<tr><td><code>set_center_of_mass_visible</code></td><td><code>visible</code></td><td>undo step <code>Show Center of Mass</code> / <code>Hide Center of Mass</code> unless nothing changes; refused without a marker (<code>the design has no Center of Mass marker</code>)</td></tr>
+<tr><td><code>delete_center_of_mass</code></td><td></td><td>undo step <code>Delete Center of Mass</code>; refused without a marker</td></tr>
+</tbody></table></div>
+<div class="table"><table>
+<thead><tr><th>Query</th><th>Fields</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>center_of_mass</code></td><td></td><td><code>center_of_mass</code> (mm, design coordinates; null without bodies of a material), <code>mass</code> (kg), <code>volume</code> (mm³), <code>bodies</code> (counted, one per placement), <code>without_material</code> (how many placements of bodies without a material were left out), <code>marker</code>: <code>{&quot;visible&quot;: bool}</code>, or null without a marker</td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>Display state</strong>, as the Origin folder is (Visibility and display): the commands recompute nothing, a project does not version them, and the design file keeps the marker in its display state, <code>&quot;display&quot;: {&quot;center_of_mass&quot;: {&quot;visible&quot;: false}}</code> (left out without a marker). The <code>document</code> query's <code>display</code> has <code>center_of_mass</code> (<code>{&quot;visible&quot;: bool}</code>) while there is a marker.</li>
+<li><strong>Placed bodies.</strong> The query counts the bodies the <code>properties</code> query counts, each once per occurrence that places it, at the occurrence's place in the design and with the material it has there: its own, else the nearest component default up the occurrence path, else the root's; a body with none has no mass and is left out, never steel. Each body's properties are computed once per density and their centers moved by the placements, so a component placed twice counts twice and moving a component moves the center. It is the <code>properties</code> query's total over every body when every body has a material: both walk the bodies' placements the same way and give each the same material (Physical Properties' extent, placed bodies); only a body that no occurrence places counts in <code>properties</code> and not here. A body the kernel cannot measure fails the query with its name.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

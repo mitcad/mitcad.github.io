@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>View › Show of the whole design – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="view--show-of-the-whole-design">View › Show of the whole design</h1>
+<div class="table"><table>
+<thead><tr><th>Command</th><th>Fields</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>set_view_show</code></td><td><code>origins</code>, <code>construction</code>, <code>sketches</code> (each optional: true shows that kind, false hides it, left out keeps it; at least one)</td><td>undo step <code>Hide All Construction</code> / <code>Show All Sketches</code> (several joined by <code>, </code>) unless nothing changes; nothing recomputed</td></tr>
+</tbody></table></div>
+<ul>
+<li>Display state as the Origin folder's light bulb is (Visibility and display): kept in the design file as <code>&quot;display&quot;: {&quot;hidden&quot;: {&quot;origins&quot;: true, &quot;construction&quot;: true, &quot;sketches&quot;: true}}</code> (each left out while shown, the whole object while nothing is hidden), per user in a project, an undo step that the project's versions leave out. The application allows it in read-only documents, as the Origin folder's light bulb.</li>
+<li>A hidden kind is left out of the view in every component, linked ones included: <code>origins</code> the design's origin planes, axes and point and the joint origins, <code>construction</code> the construction planes, axes and points, <code>sketches</code> the sketches. No feature's own light bulb (<code>set_feature_visible</code>, <code>set_origin_visible</code>) changes: showing the kind again shows what the light bulbs show.</li>
+<li>The <code>document</code> query's <code>display</code> has <code>&quot;show&quot;: {&quot;origins&quot;: bool, &quot;construction&quot;: bool, &quot;sketches&quot;: bool}</code> while a kind is hidden (left out while everything is shown).</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

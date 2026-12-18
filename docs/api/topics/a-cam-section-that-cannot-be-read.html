@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A CAM section that cannot be read – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="a-cam-section-that-cannot-be-read">A CAM section that cannot be read</h1>
+<p>A design file whose <code>cam</code> section this build cannot read (a value written by another build or a newer one that this build does not take, two setups or operations with one id, a section that is no object) opens without its CAM instead of being refused: the model, the drawings and everything else are read and checked as always; the design has no machines, setups or operations. A section that reads opens as before (a machine's controller of another build is kept), and a file broken anywhere else (invalid JSON, an unsupported <code>version</code>, a feature's unknown field) is still refused, a broken <code>cam</code> or not.</p>
+<ul>
+<li>Opening says why in <code>load_warnings</code>, after the warning of the unknown fields if there is one: <code>the design's CAM could not be read, so it opened without its machines, setups and operations: two setups or operations have the same id</code>.</li>
+<li>The section is kept like the unknown fields above (the reason): a save over the file it was read from drops it (<code>fields_dropped_by_saving(path)</code> has <code>cam</code>), Save As to another file leaves that file as it is, and a save over it clears it. The <code>unknown_fields</code> query lists <code>cam</code> in <code>fields</code> and <code>unreadable</code>, with the save's own words (it does not say that a newer MitCad wrote it: this build, a newer one or another build may have).</li>
+<li>The application warns on opening (&quot;This design's CAM could not be read and was left out (machines, setups and operations). Two setups or operations have the same id. Saving over the design drops it.&quot;) and asks before writing over the file, by Save, by Edit in Place's save of the linked design and by Save of the design recovered from an autosave (<code>keep_fields_not_read</code> above): <strong>Save and Drop Them</strong>, <strong>Save As…</strong> (not in Edit in Place) or <strong>Cancel</strong>. An MCP save over it is refused; <code>mitcad-cli</code> writes and warns on stderr (<code>saving over this design drops its CAM …</code>).</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

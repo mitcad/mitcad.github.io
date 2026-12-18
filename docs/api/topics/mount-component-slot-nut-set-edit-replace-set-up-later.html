@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mount Component: slot nut, set edit, Replace set up later – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="mount-component-slot-nut-set-edit-replace-set-up-later">Mount Component: slot nut, set edit, Replace set up later</h1>
+<p>Follow-up of &quot;Mount Component&quot; above.</p>
+<p><strong>The slot nut chosen.</strong> A <code>slot_nut</code> hole with <code>hardware</code> and no <code>hardware.slot_nut</code> gets the slot nut of the profile's system from the component libraries on this computer, as a connector's library names its nut: a <code>fastener</code> made for the profile's <code>system</code> (the pickers' rule of <code>library_build_candidates</code>) and held by a <code>slot</code> frame, in its row named by the screw size (<code>M5</code>), else one without rows whose name gives that size (<code>T-nut B8 M5</code>); the pickers' best first. Without one (a profile of no system, no such nut fetched) the hole gets the screw alone and a warning in words (<code>no slot nut of the profile's system in M5 is in the component libraries on this computer: ...</code>). The model reads the libraries through its resolver's <code>build_parts</code> (<code>LinkResolver</code>; the library, url, version, component, name, <code>build</code> block and rows; a resolver that cannot list its libraries has none), which <code>mitcad-vcs</code> answers from the clones the pickers read, never fetching.</p>
+<p><strong>A repeated set edited as one.</strong> <code>build_mount</code> with <code>repeat</code> keeps the <code>repeat</code> (<code>count</code>, <code>distance</code>) in the first mount's record (<code>mount</code>, as <code>build_mounts</code> lists it). <code>build_mount_edit</code> with <code>repeat</code> edits the whole set, given any of its mounts:</p>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;build_mount_edit&quot;, &quot;component&quot;: &quot;Bracket&quot;, &quot;repeat&quot;: {&quot;count&quot;: 4, &quot;distance&quot;: 120}}</code></pre>
+<ul>
+<li><code>count</code> (1 or more, at most 1000) and <code>distance</code> (mm, a number or an expression), each kept when left out; a mounted component of no set becomes the first of one.</li>
+<li>The first mount is mounted again with the other fields given, then each copy k at the first's offset plus k times the distance (towards end B from end A, towards end A from end B), with the first's fields: the copies there edited in place (the same components, points and holes), more made as <code>build_mount</code>'s repeat makes them (Paste New), those no longer counted removed with what they added (<code>build_remove</code>). Count 1 leaves the first alone and drops its <code>repeat</code>. One undo step <code>Edit &lt;name&gt;</code>; the answer's <code>copies</code> lists the set, the first first.</li>
+<li>Without <code>repeat</code>, <code>build_mount_edit</code> edits the one mount as before.</li>
+<li>The application's Mount Component runs this command for its Count and Spacing (&quot;Mount Component: the preview of a repeat&quot;); its Rectangular Pattern of a mounted component sends <code>pattern</code> since then (app/COMMANDS.md, &quot;Mount Component: copied with an array&quot;).</li></ul>
+<p><strong>Replace set up later.</strong> <code>replace_component</code> takes <code>mount_setup</code> for a mounted component whose replacement has no mount setup:</p>
+<ul>
+<li><code>&quot;later&quot;</code>: the replacement takes the Build record (and keeps the joint, points and holes as Replace left them), with the warning <code>&lt;name&gt; has no mount setup yet: ...</code>; the answer has <code>mount_setup_needed: true</code>. <code>build_mount_edit</code> on it once it has a setup mounts it again (the same points and holes, new diameters).</li>
+<li><code>{&quot;face&quot;: ..., &quot;holes&quot;: [...], &quot;name&quot;: ...}</code>: picks on the replacement's bodies, as <code>build_mount_setup</code>'s; the setup is made on it in the same undo step and it is mounted again at once.</li>
+<li>Left out, such a replacement is refused in words as before. A replacement that has a setup ignores <code>mount_setup</code>.</li>
+<li>A replacement of the design (<code>with</code>) gets the picks' setup before Replace moves the mount after it; with <code>&quot;later&quot;</code> the mount moves after it without a setup. A mount done again (<code>build_mount_edit</code>, Replace's step) first moves its joint, points and holes after the component's own features when some of those come later (its setup given afterwards), in the same undo step.</li></ul>
+<p><strong>Holes out of date.</strong> The application marks the components that <code>build_mounts</code> lists <code>out_of_date</code> and offers <code>build_mount_refresh</code> (app/COMMANDS.md).</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

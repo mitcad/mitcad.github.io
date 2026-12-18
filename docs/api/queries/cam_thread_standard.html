@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cam_thread_standard – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="cam_thread_standard"><code>cam_thread_standard</code></h1>
+<p>Gives a standard thread's numbers for lathe threading, outside or in a bore: its form, pitch, diameters at both ends and the depth the toolpath takes, without changing the design.</p>
+<p>A query of <a href="../topics/turn-threading-from-the-thread-table-and-the-picked-face.html">Turn Threading from the thread table and the picked face</a>. Asked as <code>{&quot;query&quot;: &quot;cam_thread_standard&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<p>The reference's text below describes its fields.</p>
+<h2 id="example">Example</h2>
+<p>The reference has no example of it.</p>
+<h2 id="result">Result</h2>
+<p>Arguments: <code>standard</code> (as <code>thread_sizes</code>; <code>iso_metric</code> when left out), <code>designation</code>, <code>inside</code> (false), <code>length</code> (the length X2 is worked out over; a taper pipe thread's standard length when left out), <code>pitch</code> (the pitch the depth is for; the standard's when left out), <code>tool_angle</code> (the tool's included angle; the form's when left out), <code>tip_radius</code> (a partial-profile insert's); without <code>designation</code>, a thread typed without a standard: <code>pitch</code> needed (&quot;Give the thread's pitch.&quot;), <code>tool_angle</code> 60 when left out</p>
+<p>A standard thread's numbers as Threading's panel fills them: <code>designation</code>, <code>form</code> (<code>iso</code>, <code>whitworth</code>, <code>npt</code>, <code>trapezoidal</code>), <code>angle</code> (the form's), <code>pitch</code>, <code>diameter</code> (X1: the major diameter outside, the basic minor diameter inside, <code>d - P</code> for a trapezoidal nut; a taper pipe thread's at its small end outside and its opening inside), <code>diameter_end</code> (X2 over <code>length</code>), <code>length</code> (none for a straight thread given none), <code>taper</code> (the change of the diameter per mm along the axis: 0.0625, or 0), <code>full_depth</code> (a full-profile insert's at <code>pitch</code>), <code>depth</code> (the depth the generation takes when it is left out) or, when the generation would refuse it, <code>depth_problem</code> (why, in words: also a <code>tip_radius</code> below 0, the other numbers still given). Without <code>designation</code> only <code>full_depth</code> and <code>depth</code> or <code>depth_problem</code> at <code>pitch</code>, as the generation takes them without a standard (Threading's panel passes the tip the operation's depth takes). Refused in words: a size not in the table, a multi-start thread, <code>custom</code>, a <code>length</code> not above zero</p>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li>A standard thread's numbers as Threading's panel fills them: <code>designation</code>, <code>form</code> (<code>iso</code>, <code>whitworth</code>, <code>npt</code>, <code>trapezoidal</code>), <code>angle</code> (the form's), <code>pitch</code>, <code>diameter</code> (X1: the major diameter outside, the basic minor diameter inside, <code>d - P</code> for a trapezoidal nut; a taper pipe thread's at its small end outside and its opening inside), <code>diameter_end</code> (X2 over <code>length</code>), <code>length</code> (none for a straight thread given none), <code>taper</code> (the change of the diameter per mm along the axis: 0.0625, or 0), <code>full_depth</code> (a full-profile insert's at <code>pitch</code>), <code>depth</code> (the depth the generation takes when it is left out) or, when the generation would refuse it, <code>depth_problem</code> (why, in words: also a <code>tip_radius</code> below 0, the other numbers still given).</li>
+<li>Refused in words: a size not in the table, a multi-start thread, <code>custom</code>, a <code>length</code> not above zero</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

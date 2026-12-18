@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panelize's Sheet Parts – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="panelizes-sheet-parts">Panelize's Sheet Parts</h1>
+<p>A Panelize with <code>sheet_parts: true</code> makes each panel a sheet part of one panel, so that it is listed with its dimensions in the <code>sheet_metal_list</code> query (the Bill of Materials' Sheet Parts tab), goes onto cut sheets with <code>add_cut_sheet</code>'s <code>flat</code> and is nested like any other sheet part. Left out it is false: a Panelize saved before (or added without it) makes plain bodies, as it did. The Panelize panel of the app has it on for a new Panelize.</p>
+<pre><code class="language-json">{&quot;type&quot;: &quot;panelize&quot;, &quot;body&quot;: &quot;F1.b0&quot;, &quot;faces&quot;: [&quot;F1:side3&quot;, &quot;F1:side1&quot;], &quot;thickness&quot;: &quot;t&quot;,
+ &quot;sheet_parts&quot;: true}</code></pre>
+<ul>
+<li><strong>Its sheet rules.</strong> When the Panelize is added or edited with <code>sheet_parts</code>, the document adds a <code>sheet_rules</code> feature right before it, in its component and the same undo step (defaults of new rules: bend radius 1 mm, K-factor 0.44, round reliefs 1 × 2 mm), and writes its uid into the Panelize's <code>rules</code>. The rules' <code>thickness</code> is the Panelize's own thickness parameter, so a change of either is a change of both (an edit of the Panelize puts it back when the rules were given another). Their <code>process</code> is left out, so the material decides it (wood and plastics a laser-cut sheet, metal metal; &quot;Sheet process profiles&quot;): the panels' own material (which they take from the body) first, then the rules' component's. An edit that leaves <code>rules</code> out keeps the rules it had; an edit to <code>sheet_parts</code> false removes them, unless another feature uses them. Deleting the Panelize (<code>delete_feature</code>) deletes its rules too, unless a feature that stays uses them, in the same undo step; the reply's <code>deleted</code> lists them. The Sheet Rules panel opened on them shows Process <strong>From Material</strong> (rules without a <code>process</code>), and OK without a change sends them back without one.</li>
+<li><strong>Rules that give nothing</strong>. When its rules fail, the Panelize fails with <code>the sheet rules of its sheet parts failed: &lt;the rules' reason&gt;</code>; suppressed rules give <code>the sheet rules of its sheet parts are suppressed: unsuppress them, or turn Sheet Parts off</code>. The rules' id is only in the error's detail (the raw error and MCP).</li>
+<li><strong>Each panel's sheet.</strong> The panel is rebuilt as a one-panel sheet of those rules from its face, as Convert to Sheet Metal does without bends: the face's outline read exactly from the body the step cut it from, the material behind it; the result is the panel's shape and its sheet state (<code>sheet_state</code>: one chart, no bends), its chart the Panelize's panel <code>&lt;feature&gt;</code> slot <code>&lt;i&gt;</code> (the i-th face). The flat pattern's x axis runs along the outline's longest straight edge, so its box (the list's <code>width</code> × <code>height</code>) is the panel's length and width along its own edges, not the design's axes. Names (Left, Right, …) come from the chart's outward normal.</li>
+<li><strong>A panel that is no plate</strong> (its volume over the face's area is not the thickness, or the sheet of the face differs from it in volume or centre of mass: a slanted wall, a thickness that varies) stays a plain body and is not listed; the Panelize succeeds with a warning on that face: <code>a panel stays a plain body, not a sheet part: it is not a flat plate of the panel thickness behind its face (a slanted wall or a varying thickness)</code>, its detail naming the panel and the face.</li>
+<li><strong>Result Components.</strong> Each panel's <code>component_from_bodies</code> carries its sheet state into its component, which owns it then; the list names that component.</li>
+<li><strong>Leaving the list.</strong> A later feature after which a Panelize's sheet part is no longer a valid sheet (a dado or a pocket that does not go through, a scale; the sheet adapter's own reason) gets a warning: <code>a panel made as a sheet part is no longer one and has left the sheet list: &lt;reason&gt;</code>; its detail names the body. A cut through the panel keeps it a sheet part, and a move keeps it, without a warning.</li></ul>
+<p>The cabinet of Panelize with <code>sheet_parts</code> lists five 18 mm rows: Left and Right 400 × 300, Back 564 × 300, Top and Bottom 564 × 382, each with 0 bends.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

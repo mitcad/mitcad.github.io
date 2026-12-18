@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A connector's side and slot: Flip and Slot – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="a-connectors-side-and-slot-flip-and-slot">A connector's side and slot: Flip and Slot</h1>
+<p>A slot connector whose two legs go to the same kind of frame (a bracket's <code>mount_a</code> and <code>mount_b</code> both to a slot) can sit at a junction two ways round, its first leg on either profile; one whose body is not the same either way (a bracket with a side wall on one edge) looks different each way. Its default no longer depends on which profile was placed first (the junction's profile a is the newer one at coincident ends), and the user chooses the other way and the slot.</p>
+<p><code>build_connect</code> takes two more fields (the junction's other fields as before; a timber junction's and a joint's ignore them):</p>
+<ul>
+<li><code>flip</code> (bool, default false): the connector's legs swapped between the two profiles: its second mate on profile a's slot, its first on b. A connector without a second leg to the same kind of frame refuses it: &quot;… does not flip: it has no second leg that goes where its first does&quot;.</li>
+<li><code>slot</code>: on a side of profile a with two or more slots, which one: a number from 1 (by the slot frames' numbers, <code>slot_x+_10</code> after <code>slot_x+_9</code>, never by their names' order), or <code>&quot;each&quot;</code>: one connector on each slot of the side, in one command and one undo step (the answer's <code>component</code> the first, <code>members</code> all of them and <code>count</code>). A number the side does not have refuses: &quot;there is no slot 3 on that side of …: slots on it: 2&quot;.</li></ul>
+<p>The default, the same whichever profile was placed first:</p>
+<ol>
+<li><strong>The slot:</strong> the first across the side, the canonical way: the side's slots ordered along their frames' y axis turned towards +Z, else +Y, else +X (a component of 1e-6 or less counts as none); ties go to the lower number.</li>
+<li><strong>The side:</strong> the connector placed both ways, its body's centre (by volume where the kernel measures it, else its box's centre) compared: where the centres differ across the slot by more than 0.001 mm, the way that puts the centre towards the middle of profile a's side when it has two or more slots (two brackets on its two slots mirror each other), else towards the canonical direction across the side; where they differ only otherwise (legs of different lengths), the connector's first mate on the profile whose axis is nearer level (the smaller |z| of its axis, then the smaller |y|); a connector the same either way keeps its first mate on profile a, as before.</li>
+<li><strong>Centred on the side</strong> (<em>A connector's fasteners in its holes</em>): with the default slot only, the connector stands on the middle of a side with two or more slots instead when more of its hole frames lie over slots there; a slot the user chose is kept.</li></ol>
+<p><code>flip</code> is relative to that default: <code>flip: true</code> is always the other way.</p>
+<p><code>build_edit</code> of a placed slot connector takes <code>flip</code> (bool) and <code>slot</code> (a number, 1 up) on their own (other fields refuse: &quot;a connector's Flip and Slot are edited on their own: send the other fields in another build_edit&quot;): the connector is planned again at its junction with them, a field left out keeping the record's, its joint moved to the new slot and mate, its holes placed again where it has them, and the fasteners it brought placed anew in its holes over slots where it now stands (as <code>build_connect</code> places them). One undo step; the answer's <code>changed</code> names <code>flip</code> and <code>slot</code>. <code>slot</code> on a part that is no connector refuses (&quot;… is no connector: Slot is a connector's&quot;), on a connector not placed at a junction too.</p>
+<p>The record keeps them (<code>connector_flip</code>, written only when true; <code>connector_slot</code>, the number chosen, written only when one was), so a save and reopen and <code>build_upgrade</code> leave the connector where it is.</p>
+<p><code>build_preview</code> of a connector (the <code>build_connect</code> fields with <code>&quot;query&quot;: &quot;build_preview&quot;</code>) answers, beside its fields before:</p>
+<ul>
+<li><code>flip</code>: as asked; <code>flipped</code>: whether it is placed with its legs swapped (the default's way and <code>flip</code> together); <code>flips</code>: whether it can flip;</li>
+<li><code>slot</code> (the number it goes on, of the first with <code>each</code>), <code>slots</code> (how many slots that side has), <code>slot_frame</code> (that slot frame's name);</li>
+<li><code>leans</code>: the direction across the slot (a unit vector in the design's coordinates) its body leans to as placed, the edge its side wall takes; null for a connector the same either way;</li>
+<li><code>frames</code>: the frame of each connector placed (two with <code>each</code> on a side of two slots), whose bodies the preview shape shows.</li></ul>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;build_connect&quot;, &quot;junction&quot;: &quot;J3&quot;, &quot;part&quot;: {&quot;library&quot;: &quot;…&quot;, &quot;component&quot;: &quot;bracket20x40-i5&quot;}, &quot;slot&quot;: 2, &quot;flip&quot;: true}
+{&quot;cmd&quot;: &quot;build_edit&quot;, &quot;component&quot;: &quot;C12&quot;, &quot;flip&quot;: false}</code></pre>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

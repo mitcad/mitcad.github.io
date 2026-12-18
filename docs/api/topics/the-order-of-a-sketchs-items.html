@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The order of a sketch's items – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="the-order-of-a-sketchs-items">The order of a sketch's items</h1>
+<p>The <code>sketch</code> query's <code>order</code> lists the ids of the sketch's points, curves, constraints and dimensions (<code>p1</code>, <code>c3</code>, <code>k1</code>, …) in the order they were made; sketch mode's list of the sketch's work steps in the timeline's place follows it (<a href="../topics/the-work-steps-of-a-sketch.html">The work steps of a sketch</a>, app/COMMANDS.md, &quot;The sketch's work steps in the timeline's place&quot;). Texts, patterns, offsets and projections are not listed.</p>
+<p>A sketch stores no order across its two numberings, but each numbering gives out its numbers in the order things are made (one more than the largest in use, see Sketch commands), so the points and curves are in creation order by their numbers and the constraints and dimensions by theirs. The two are merged by what a constraint or dimension names: it comes right after the newest point or curve it refers to (and after the constraints and dimensions numbered before it), ahead of the points and curves made later. A curve comes with its points: those numbered after it (the rectangle numbers its lines first, then its corners) follow it at once, so a rectangle lists each line with its new corner and its horizontal or vertical constraint. A constraint that an edit moved onto a newer curve (a trim, a merge of points) is listed after that curve.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

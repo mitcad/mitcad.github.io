@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>References to geometry – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="references-to-geometry">References to geometry</h1>
+<p>Every feature or query that takes a plane, an axis, a point, a face, a body or sketch curves takes it in one form (<code>GeomRef</code>):</p>
+<div class="table"><table>
+<thead><tr><th>JSON</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>&quot;xy&quot;</code>, <code>&quot;xz&quot;</code>, <code>&quot;yz&quot;</code></td><td>origin planes; frames XY: x = +X, y = +Y; XZ: x = +X, y = -Z (normal +Y); YZ: x = -Z, y = +Y (normal +X)</td></tr>
+<tr><td><code>&quot;x&quot;</code>, <code>&quot;y&quot;</code>, <code>&quot;z&quot;</code>, <code>&quot;origin&quot;</code></td><td>origin axes and point</td></tr>
+<tr><td><code>&quot;F5&quot;</code></td><td>the datum (plane, axis or point) of construction feature F5</td></tr>
+<tr><td><code>{&quot;body&quot;: &quot;F2.b0&quot;, &quot;face&quot;: &quot;F2:end(r{c5})&quot;}</code></td><td>a face; a plane when planar (outward normal), an axis when a cylinder, cone or torus</td></tr>
+<tr><td><code>{&quot;body&quot;: &quot;F2.b0&quot;, &quot;edge&quot;: &quot;E{…|…}&quot;}</code></td><td>an edge; an axis (straight: along the edge's curve; circular: through the centre) or a point (a circle's centre, a line's middle)</td></tr>
+<tr><td><code>{&quot;body&quot;: &quot;F2.b0&quot;, &quot;vertex&quot;: &quot;V{…|…|…}&quot;}</code></td><td>a vertex; a point</td></tr>
+<tr><td><code>{&quot;body&quot;: &quot;F2.b0&quot;}</code></td><td>a body (a face feature's tool)</td></tr>
+<tr><td><code>{&quot;sketch&quot;: &quot;F1&quot;, &quot;curve&quot;: &quot;c4&quot;}</code></td><td>a sketch curve; a line is an axis from its start to its end, a circle or an arc (where an axis is wanted: pattern, align, move) the axis through its centre normal to the sketch. <code>&quot;curves&quot;: [&quot;c1&quot;, &quot;c3&quot;]</code> several, neither all (a face feature's tool; open curves too)</td></tr>
+<tr><td><code>{&quot;sketch&quot;: &quot;F1&quot;, &quot;point&quot;: &quot;p3&quot;}</code></td><td>a sketch point</td></tr>
+<tr><td><code>{&quot;origin&quot;: [x, y, z], &quot;normal&quot;: [x, y, z], &quot;x_axis&quot;: [x, y, z]}</code></td><td>a fixed plane (<code>x_axis</code> optional)</td></tr>
+<tr><td><code>{&quot;origin&quot;: [x, y, z], &quot;direction&quot;: [x, y, z]}</code></td><td>a fixed axis</td></tr>
+<tr><td><code>{&quot;point&quot;: [x, y, z]}</code></td><td>a fixed point</td></tr>
+</tbody></table></div>
+<ul>
+<li>Frames: an origin plane has the frame above. A planar face and a fixed plane without <code>x_axis</code> have the model origin projected onto the plane as origin and the model X axis projected as x axis (Y when the plane faces ±X), with the face's outward normal; sketches on faces, mirror planes, primitives and extents to faces all use it.</li>
+<li>The axes of cylinders, cones, tori and circular edges point along their largest component (+Z for a hole along Z).</li>
+<li>A face name may name the pieces of a split face when they lie on one surface; an edge or vertex name must name one (<code>#k</code>).</li>
+<li>Older files' forms with a <code>&quot;type&quot;</code> (<code>{&quot;type&quot;: &quot;origin_plane&quot;, &quot;plane&quot;: &quot;yz&quot;, &quot;offset&quot;: d}</code>, <code>{&quot;type&quot;: &quot;origin&quot;, …}</code>, `{&quot;type&quot;: &quot;plane&quot; | &quot;face&quot;</li></ul>
+<div class="table"><table>
+<thead><tr><th>&quot;edge&quot;</th><th>&quot;vertex&quot;</th><th>&quot;construction&quot;</th><th>&quot;fixed&quot;</th><th>&quot;sketch_curve&quot;</th><th>&quot;line&quot;</th></tr></thead>
+<tbody>
+<tr><td>&quot;body&quot;</td><td>&quot;sketch&quot;, …}<code>; a face without </code>body` means the feature's own</td></tr>
+</tbody></table></div>
+<p>body) are read and saved in the forms above.</p>
+<h2 id="paths">Paths</h2>
+<p>A path (of a sweep, a pipe or a path pattern, a sweep's guide rail, a loft's centre line or rails, a rib's or web's curves, a construction plane or point along a path) is a <code>PathRef</code>:</p>
+<div class="table"><table>
+<thead><tr><th>JSON</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>{&quot;sketch&quot;: &quot;F1&quot;, &quot;curves&quot;: [&quot;c1&quot;, &quot;c4&quot;]}</code></td><td>curves of a sketch (any order), joined end to end</td></tr>
+<tr><td><code>{&quot;sketch&quot;: &quot;F1&quot;, &quot;curves&quot;: [&quot;c1&quot;], &quot;chain&quot;: true}</code></td><td>also every curve joined to them end to end (construction curves only when listed)</td></tr>
+<tr><td><code>{&quot;sketch&quot;: &quot;F1&quot;, &quot;curve&quot;: &quot;c1&quot;}</code></td><td>one curve; a circle starts at its <code>start_angle</code> (the sketch x axis by default) and runs counter-clockwise</td></tr>
+<tr><td><code>&quot;reversed&quot;: true</code> (with <code>curves</code> or <code>curve</code>)</td><td>the same curves, the other way (a 3D sketch turned back into 2D keeps its paths' direction this way)</td></tr>
+<tr><td><code>{&quot;body&quot;: &quot;F2.b0&quot;, &quot;edges&quot;: [&quot;E{…}&quot;, …]}</code></td><td>connected edges of a body, in order; each name must name one edge</td></tr>
+<tr><td><code>{&quot;body&quot;: &quot;F2.b0&quot;, &quot;openings&quot;: [{&quot;opening&quot;: {…}, &quot;at&quot;: [[x, y, z]]}]}</code></td><td>free edges of a surface body, with or without named <code>edges</code> (Free edges as paths): sweeps, pipes, loft rails, path patterns, and construction planes and points along a path</td></tr>
+<tr><td><code>{&quot;start&quot;: [x, y, z], &quot;end&quot;: [x, y, z]}</code></td><td>a fixed line</td></tr>
+<tr><td><code>{&quot;helix&quot;: {&quot;center&quot;: [x, y, z], &quot;axis&quot;: [x, y, z], &quot;x_axis&quot;: [x, y, z], &quot;radius&quot;: r, &quot;pitch&quot;: p, &quot;start_angle&quot;: a, &quot;end_angle&quot;: b}}</code></td><td>a fixed helix: the points <code>center + r (cos t x + sin t (axis × x)) + p t / 2π axis</code> (<code>x</code> is <code>x_axis</code> made square to the axis) for <code>t</code> from <code>start_angle</code> to <code>end_angle</code> (radians, either way round: the path runs from the first to the second); <code>p</code>, the rise per turn counter-clockwise about the axis, is negative for a left-handed helix</td></tr>
+<tr><td><code>{&quot;fixed_curves&quot;: [{&quot;type&quot;: &quot;line&quot;, &quot;start&quot;: [x, y, z], &quot;end&quot;: [x, y, z]}, {&quot;type&quot;: &quot;conic&quot;, &quot;center&quot;, &quot;normal&quot;, &quot;x_axis&quot;, &quot;major&quot;, &quot;minor&quot;, &quot;start&quot;, &quot;end&quot;, &quot;closed&quot;}, {&quot;type&quot;: &quot;spline&quot;, &quot;degree&quot;: d, &quot;poles&quot;: [[x, y, z], …], &quot;weights&quot;: [w, …], &quot;knots&quot;: [k, …]}]}</code></td><td>fixed curves in model space, joined end to end: lines, circle or ellipse arcs (<code>center + major cos t x_axis + minor sin t (normal × x_axis)</code> for <code>t</code> from <code>start</code> to <code>end</code>), B-splines (<code>weights</code> left out: not rational; the full knot vector, <code>poles + degree + 1</code> knots, never decreasing); the FreeCAD import's edges that lie in no plane, a conical helix as its file stores it. Not a construction plane's or point's path, nor a path pattern's</td></tr>
+<tr><td><code>{&quot;feature&quot;: &quot;F5&quot;}</code></td><td>the curve of an Intersection Curve before the feature, in its component, or with a construction feature's <code>datum_links</code> in another (Intersection Curve); every path takes it, and ribs' and webs' curves when it lies in one plane</td></tr>
+</tbody></table></div>
+<p>A Pipe's or Sweep's path (and a sweep's guide rails and auxiliary curve) may also be curves of a 3D sketch: <code>{&quot;spatial_sketch&quot;: &quot;F3&quot;, &quot;curves&quot;: [&quot;c3&quot;, &quot;c6&quot;], &quot;reversed&quot;: false}</code>, with <code>&quot;chain&quot;: true</code> for chain selection (Pipe and Sweep along 3D sketch curves); a loft's centre line and rails and the other paths do not take it yet.</p>
+<p>A path runs from the free end of the first listed curve or edge when it ends the chain, else along the first listed curve's own direction (a closed chain from that curve's start); <code>&quot;reversed&quot;: true</code> runs it the other way. A path may not branch or have gaps; a closed curve is a path by itself. A path pattern's path is a sketch line, arc or circle, a chain of sketch lines and arcs (<code>{&quot;sketch&quot;: &quot;F1&quot;, &quot;curves&quot;: [&quot;c1&quot;, &quot;c2&quot;]}</code>), connected edges of a body (with the pattern's <code>tangent_chain</code>), or a fixed line.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

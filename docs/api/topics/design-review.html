@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design review – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="design-review">Design review</h1>
+<p>A read-only review of the current design (<code>design_review</code>). It returns modeling guidance from the existing definitions and computed results; it does not repair references, change geometry, recompute or add an undo step. The ordinary non-print checks do not request meshes.</p>
+<div class="table"><table>
+<thead><tr><th>Query</th><th>Fields</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>design_review</code></td><td><code>scope</code> (<code>all</code> by default, a component uid or name, or an array of feature uids), <code>checks</code> (rule ids; all when omitted, none for an empty array), <code>print</code> (<code>auto</code> by default, <code>true</code>, <code>false</code>)</td><td><code>findings</code>: <code>rule</code>, <code>level</code> (<code>error</code>, <code>warning</code>, <code>info</code>, the Notice levels), <code>target</code> (feature uid, body uid, plate id or user parameter name), <code>message</code>, <code>advice</code>, <code>guide</code> (<code>topic</code>, <code>anchor</code>); <code>errors</code> (print checks that could not run: <code>rule</code>, <code>target</code>, <code>message</code>); <code>print</code> (<code>enabled</code>, <code>bodies</code>, <code>contexts</code>, <code>default_nozzle_diameter</code>, <code>default_layer_height</code>)</td></tr>
+</tbody></table></div>
+<p>Examples through the model query tool:</p>
+<pre><code class="language-json">{&quot;query&quot;: &quot;design_review&quot;, &quot;print&quot;: false}
+{&quot;query&quot;: &quot;design_review&quot;, &quot;scope&quot;: &quot;C2&quot;, &quot;checks&quot;: [&quot;failed-feature&quot;, &quot;fixed-placement&quot;]}
+{&quot;query&quot;: &quot;design_review&quot;, &quot;scope&quot;: [&quot;F2&quot;, &quot;F5&quot;], &quot;checks&quot;: [&quot;sketch-underconstrained&quot;, &quot;fixed-placement&quot;, &quot;volatile-parent&quot;], &quot;print&quot;: false}</code></pre>
+<p>A component scope selects features owned by that component; <code>C0</code> selects only the root's own features, while <code>all</code> selects the whole design. A feature array selects exactly those features, each once; an empty array selects none. Unknown components, feature uids and check ids are refused. User parameters are global, so <code>unused-parameter</code> runs only with scope <code>all</code>. Geometry and sketch guidance is for unsuppressed features before the timeline marker; names and grouping also describe rolled-back and suppressed definitions.</p>
+<div class="table"><table>
+<thead><tr><th>Rule id</th><th>Level</th><th>What it checks</th></tr></thead>
+<tbody>
+<tr><td><code>failed-feature</code></td><td>error</td><td>A feature's current failure.</td></tr>
+<tr><td><code>auto-fixable</code></td><td>warning</td><td>References which the model found under another name and Auto Fix can write back.</td></tr>
+<tr><td><code>sketch-underconstrained</code></td><td>warning</td><td>A solved sketch with degrees of freedom greater than zero.</td></tr>
+<tr><td><code>sketch-fixed-heavy</code></td><td>warning</td><td>Ordinary sketch entities held by fixed flags; projected geometry and the sketch axes are excluded.</td></tr>
+<tr><td><code>fixed-placement</code></td><td>warning</td><td>A primitive on a fixed plane, including its picked-geometry placement, or a sketch on a fixed construction plane.</td></tr>
+<tr><td><code>volatile-parent</code></td><td>warning</td><td>A selected face, edge or vertex whose topological name refers to a fillet, chamfer, pattern or mirror. Merely modifying a body after a fillet is not enough.</td></tr>
+<tr><td><code>repeated-literal</code></td><td>info</td><td>The same literal length in at least three independent feature-owned parameter slots within the scope. Angles, counts, raw coordinates, shared named parameters and computed expressions are excluded.</td></tr>
+<tr><td><code>unused-parameter</code></td><td>info</td><td>A user parameter not referenced by feature slots, parameter expressions or limits, bindings or configurations.</td></tr>
+<tr><td><code>default-names</code></td><td>info</td><td>A feature name still formed from its type's default base followed by digits.</td></tr>
+<tr><td><code>ungrouped-timeline</code></td><td>info</td><td>A feature outside every timeline group.</td></tr>
+<tr><td><code>overhang</code></td><td>warning</td><td>Unsupported area from the existing print-overhang query, using the assigned bed face or design -Z, at 45 degrees.</td></tr>
+<tr><td><code>thin-wall</code></td><td>warning</td><td>Thin regions from the existing print-thickness query, with a minimum of two nozzle diameters.</td></tr>
+<tr><td><code>outside-build-volume</code></td><td>warning</td><td>The existing build-volume query lists the body's current shown placement outside the printer bed, height or permitted area.</td></tr>
+<tr><td><code>min-gap</code></td><td>warning</td><td>Two checked bodies on the same plate (or, without plates, in the design) are apart but closer than the design's <code>print_in_place_gap</code>, else 0.3 mm, as <code>print_min_gap</code> finds them; the target is the pair's first body.</td></tr>
+<tr><td><code>stray-bodies</code></td><td>warning</td><td>A piece that a feature in the scope split off a body (a cut that leaves a body in several pieces gives the extra pieces new bodies) still has a default name while another piece of the same split was named. The target is the unnamed piece. Splits where no piece is named are left to the user's naming.</td></tr>
+<tr><td><code>no-bed-face</code></td><td>warning</td><td>A checked body on a print plate whose piece has no usable print bed face, so the 3D print export orients it automatically. A body on its own plate item, or on none, is a piece of its own; bodies on a plate through an occurrence item print as assembled, are one piece that turns onto a bed face of any of its bodies, and are reported once, at their first checked body.</td></tr>
+<tr><td><code>no-print-profile</code></td><td>warning</td><td>A plate whose checked bodies include one without an effective printer profile: its 3MF names a placeholder printer the slicer cannot slice with. The target is the plate's id.</td></tr>
+<tr><td><code>split-profile</code></td><td>warning</td><td>A feature whose profile region references a sketch change found as several regions (the region was split) or as fewer regions than the feature selected (selected regions merged). The feature builds with the regions found and otherwise keeps only its region warning; <code>auto_fix</code> writes them into the definition.</td></tr>
+</tbody></table></div>
+<p>With <code>print: auto</code>, only scoped final bodies with an assigned print bed face, a print plate or an effective printer profile are checked. Explicit <code>true</code> checks all scoped printable bodies; <code>false</code> runs no print checks. If <code>checks</code> selects no print rule, none runs regardless of <code>print</code>. <code>no-bed-face</code> and <code>no-print-profile</code> are print checks that apply only to a design with print plates; like <code>outside-build-volume</code> they request no meshes. A selected modifying feature includes the final bodies its output sets. The review uses the current body's first shown occurrence (else its first occurrence, else its own coordinates), as the underlying print queries do. Printer settings and the assigned plate are resolved through that same occurrence path, including body overrides. The build-volume check uses that placement's effective printer, which can differ from the root's printer used by the ordinary <code>build_volume</code> query. The <code>contexts</code> list identifies each checked body's occurrence path, assigned plate, effective printer, nozzle diameter and layer height, including defaults and body overrides. The build-volume check describes assembly placement, not the later export's automatic arrangement; inspect the exported plate layout too.</p>
+<p>Without an effective nozzle size the print checks use 0.4 mm, and the assumed layer height is 0.2 mm. These defaults do not invent a printer's bed dimensions: without a bed, build-volume fit is reported in <code>errors</code> as unchecked. A failed print query likewise appears there, not as an empty successful check. Findings link to the modeling guide topic and anchor: look it up with <code>model_reference {&quot;guide&quot;: &quot;&lt;topic&gt;&quot;}</code>.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

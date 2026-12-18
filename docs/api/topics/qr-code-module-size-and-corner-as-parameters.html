@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QR code module size and corner as parameters – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="qr-code-module-size-and-corner-as-parameters">QR code module size and corner as parameters</h1>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;sketch.add_code&quot;, &quot;sketch&quot;: &quot;F1&quot;, &quot;text&quot;: &quot;MC&quot;,
+ &quot;module&quot;: &quot;QrM&quot;, &quot;at&quot;: [&quot;QrX&quot;, &quot;QrX + 3 mm&quot;]}</code></pre>
+<ul>
+<li>A parameter's name makes the code follow that parameter; an expression becomes the sketch's own parameter of the number (slot <code>texts[t9].height</code> for the module size, <code>texts[t9].x</code>, <code>texts[t9].y</code>), kept in the sketch's <code>text_numbers</code>. A changed parameter changes the code's size and place at the next evaluation; the <code>sketch</code> query's <code>numbers</code> tell them, so Edit QR Code shows the formula again.</li>
+<li>The code is checked with the values the expressions give now: a content the code cannot hold or a module size not greater than zero is refused in words, as before.</li>
+<li>A plain number, as a number or typed as text (<code>0.5</code>, <code>&quot;0.5 mm&quot;</code>), is the code's own, as before; <code>module</code> left out is 1 mm and <code>at</code> left out [0, 0].</li></ul>
+<p>A 3D sketch's text (<code>sketch3d.add_text</code>) takes plain numbers: the 3D Sketch Palette's Text Height is a plain field without the fx button that evaluates what is typed once, its place is a click, and a 3D sketch has no command that edits a text, so there is no panel where a kept formula would show again.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

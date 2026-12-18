@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chamfer and Draft refusals that say what stopped them – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="chamfer-and-draft-refusals-that-say-what-stopped-them">Chamfer and Draft refusals that say what stopped them</h1>
+<p>Two refusals that guessed or gave no cause now say what stopped the operation:</p>
+<ul>
+<li><strong>Chamfer</strong>: a bevel the geometry kernel cannot build was refused as <code>chamfer failed; the distance may be too large for the edges</code>, whatever stopped it. The person reads it with the contour's edges and the vertex painted; the error's <code>detail</code> names them. Without a record of where it stopped, the old words stay. The chamfer's other refusals and the edges tried one at a time are as before.</li>
+<li><strong>Draft</strong>: where the kernel's draft fails without a cause (<code>draft failed; the neighbouring faces cannot follow the drafted faces</code>) and the draft's way past features standing at the drafted faces' edge (above, &quot;Features standing on or cut into the body near the drafted faces&quot;) fails too, the refusal adds why that way fails: <code>…, and a feature standing at their edge cannot be taken away to draft the body without it: the faces around it cannot be grown to close the body where it stood</code>, <code>… cannot be taken away without taking the drafted faces with it</code>, <code>… cannot be taken away without changing the body beyond it</code>, <code>… cannot be told apart from the body to be put back after the draft</code>, <code>… is not what stops it: with the feature taken away, the drafted faces cannot be tilted either</code>, <code>… cannot be cut out of the drafted faces again after the draft</code>, <code>… cannot be joined to the drafted faces again after the draft</code>. A failure in words of its own (a rounding in the tangent chain, a side that narrows to a point) stays as it is.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

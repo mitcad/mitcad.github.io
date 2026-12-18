@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>drawing – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="drawing"><code>drawing</code></h1>
+<p>Gives a drawing: its sheets with their views, annotations and title block, and on request the views' drawn geometry.</p>
+<p>A query of <a href="../topics/drawings-in-the-design.html">Drawings in the design</a>. Asked as <code>{&quot;query&quot;: &quot;drawing&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<p>The reference's text below describes its fields.</p>
+<h2 id="example">Example</h2>
+<p>The reference has no example of it.</p>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li><code>export_drawing</code> with <code>drawing</code> writes one (<em>Drawings</em>); <code>mitcad-cli export-drawing &lt;design&gt; &lt;out&gt; --drawing D1 [--sheet N]</code> too (the sheet from 1; the options that lay out a new drawing are refused with it).</li></ul>
+<h2 id="in-the-reference">In the reference</h2>
+<div class="table"><table>
+<thead><tr><th>Command</th><th>Fields</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>add_drawing</code></td><td><code>component</code> (uid or name; the root when left out), <code>name</code> (the next free <code>Drawing&lt;n&gt;</code>), the first sheet's <code>size</code>, <code>orientation</code>, <code>projection</code>, <code>title_block</code>, <code>units</code>, <code>annotations</code> (below), <code>layout</code> (instead of an empty sheet: <code>export_drawing</code>'s fields without <code>path</code> and <code>format</code>, laid out as the export lays them out; the root's only)</td><td><code>drawing</code>, <code>name</code>, <code>component</code>, <code>sheets</code>, <code>warnings</code>; undo step <code>Add Drawing1</code></td></tr>
+<tr><td><code>edit_drawing</code></td><td><code>drawing</code>, <code>name</code></td><td>undo step <code>Rename Drawing1</code></td></tr>
+<tr><td><code>delete_drawing</code></td><td><code>drawing</code></td><td>undo step <code>Delete Drawing1</code></td></tr>
+<tr><td><code>add_drawing_sheet</code></td><td><code>drawing</code>, <code>sheet</code> (where it goes; the end), <code>name</code> (<code>Sheet&lt;n&gt;</code>), and the sheet's fields; the others are the last sheet's (not its views, linked views, text notes and what is drawn on it)</td><td><code>sheet</code>; undo step <code>Add Sheet2 to Drawing1</code></td></tr>
+<tr><td><code>edit_drawing_sheet</code></td><td><code>drawing</code>, <code>sheet</code> (0), and the fields to change</td><td>undo step <code>Edit Sheet1 of Drawing1</code></td></tr>
+<tr><td><code>delete_drawing_sheet</code></td><td><code>drawing</code>, <code>sheet</code>; refused for the last one</td><td>undo step <code>Delete Sheet2 of Drawing1</code></td></tr>
+<tr><td><code>add_drawing_view</code></td><td><code>drawing</code>, <code>sheet</code> (0), <code>type</code>, and the fields of its type (below)</td><td><code>view</code>; undo step <code>Add view 3 to Drawing1</code></td></tr>
+<tr><td><code>edit_drawing_view</code></td><td><code>drawing</code>, <code>view</code>, and what changes (below)</td><td>undo step <code>Move view 3 of Drawing1</code> (a move alone) or <code>Edit view 3 of Drawing1</code></td></tr>
+<tr><td><code>delete_drawing_view</code></td><td><code>drawing</code>, <code>view</code></td><td><code>deleted</code>: the view and the views that come from it; undo step <code>Delete view 3 of Drawing1</code></td></tr>
+</tbody></table></div>
+<p><strong>The views' projections in answers</strong>. A drawing command (above, and the annotation, revision and template commands) and the <code>drawing</code> query answer with <code>projections</code> when their work asked for any view's projection: one entry per view, <code>{&quot;view&quot;: 1, &quot;bodies&quot;: 1, &quot;ms&quot;: 2252.7, &quot;cached&quot;: false, &quot;polygonal&quot;: false}</code>: how many bodies the view shows (a view of the design: the bodies it recorded, shown in the 3D view when it was placed), whether the kernel projected them (<code>cached</code> false, its milliseconds) or the projection came from the document's projection cache (<code>cached</code> true, the lookup's milliseconds), and whether the projection was made from a triangulation (<code>polygonal</code>: the quick path, <code>exact</code> above, or the <code>polygonal</code> style) instead of the exact edges, for some of its bodies at least. A move projects nothing: the cache's key is the bodies' shape versions and placements and the view's direction and style, never its place on the sheet; a projection made from a triangulation is kept by the view's scale too (its lines follow it), so a new scale projects such a view again, never an exact one. The application writes one line of each to its log (<code>Drawing projection of view 1: 1 bodies, 2252.7 ms, projected exactly</code>, <code>…, projected from a triangulation</code>, or <code>…, from the cache</code>).</p>
+<p><strong>Projected once, inside the command</strong>. A view added or edited is projected at the scale it keeps inside its command: <code>add_drawing_view</code>, <code>edit_drawing_view</code> (all but a move or a label's move) and <code>edit_drawing_sheet</code> (when its projection method turns views) work their sheet out before they keep it, so the <code>drawing</code> query after them takes every view from the cache, and the work is the command's job in the application (its progress after 400 ms, its Cancel). A base view's scale that fits the sheet (<code>&quot;fit&quot;</code>, left out, or <code>&quot;parent&quot;</code> on a base view) comes from the boxes of its bodies seen along it, not from a projection: the view is projected once, at that scale (only a kernel without bodies' boxes projects it first to measure it). For tests the job's delay (the application's <code>MITCAD_TEST_RECOMPUTE_DELAY_MS=add_drawing_view=3000</code>) holds each projection that long, ending early on a cancel.</p>
+<p>The <code>drawings</code> query lists the drawings: <code>drawing</code>, <code>name</code>, <code>component</code>, <code>component_name</code>, <code>exported</code>, <code>sheets</code> (<code>name</code>, <code>size</code>, <code>views</code>: their count). <code>exported</code> numbers the drawings <code>add_drawing</code> laid out from a <code>layout</code>, in the order they were made (1, 2, …; 0 for the others): File › Export Drawing offers the highest one first and writes it as it is. A drawing is never laid out again: what was made on it by hand stays.</p>
+<p>Groups: <code>view</code> (<code>id</code> <code>view-front</code>, … by its direction, <code>view-section</code>, <code>view-detail</code>, else <code>view-V&lt;id&gt;</code>), <code>view-label</code>, <code>section-line</code>, <code>detail-circle</code>, the automatic annotations' groups, <code>frame</code>, <code>title-block</code>. Each view drawn names the <code>group</code> of its lines (<code>view-front</code>, the application draws them scaled while a new scale is worked out).</p>
+<p>Classes: the commands and both queries are the model's. <code>export_drawing</code> with <code>drawing</code> writes one (<em>Drawings</em>); <code>mitcad-cli export-drawing &lt;design&gt; &lt;out&gt; --drawing D1 [--sheet N]</code> too (the sheet from 1; the options that lay out a new drawing are refused with it).</p>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/thread-symbols-each-drawing-views-own.html">Thread Symbols: each drawing view's own</a></li>
+<li><a href="../topics/snap-to-grid-labels-letters-line-arc-break-and-detail-view.html">Snap to Grid: labels, letters, Line, Arc, Break and Detail View</a></li>
+<li><a href="../topics/breaks-in-line-with-the-parent.html">Breaks in line with the parent</a></li>
+<li><a href="../topics/a-threads-lines-and-edit-lines-pens-a-drawings-line-widths.html">A thread's lines and Edit Line's pens; a drawing's Line Widths</a></li>
+<li><a href="../topics/fractional-inches-alternate-units-and-architectural-scales-on-drawings.html">Fractional inches, alternate units and architectural scales on drawings</a></li>
+<li><a href="../topics/properties-in-drawings-notes-and-texts.html">Properties in drawings' notes and texts</a></li>
+<li><a href="../topics/a-revision-table-in-edit-title-block.html">A revision table in Edit Title Block</a></li>
+<li><a href="../topics/section-hatching-per-body.html">Section hatching per body</a></li>
+<li><a href="../topics/bend-order.html">Bend Order</a></li>
+<li><a href="../topics/moving-a-drawing-sheet.html">Moving a drawing sheet</a></li>
+<li><a href="../topics/drawing-annotation-colors.html">Drawing annotation colors</a></li>
+<li><a href="../topics/lines-and-arcs-that-follow-their-snaps-and-hatch.html">Lines and arcs that follow their snaps, and Hatch</a></li>
+<li><a href="../topics/material-targets.html">Material targets</a></li>
+<li><a href="../topics/export-drawing-pack.html">Export Drawing Pack</a></li>
+<li><a href="../topics/drawing-center-line-ends-section-letters-and-drawing-settings.html">Drawing center line ends, section letters and Drawing settings</a></li>
+<li><a href="../topics/local-sections-of-drawing-views.html">Local sections of drawing views</a></li>
+<li><a href="../topics/local-section-boundaries.html">Local section boundaries</a></li>
+<li><a href="../topics/linked-sketched-local-section-boundaries.html">Linked sketched local-section boundaries</a></li>
+<li><a href="../topics/a-drawing-dimensions-text-on-several-lines.html">A drawing dimension's text on several lines</a></li>
+<li><a href="../topics/out-of-date-views.html">Out-of-date views</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

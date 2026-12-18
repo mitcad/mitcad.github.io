@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>filament_changes – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="filament_changes"><code>filament_changes</code></h1>
+<p>Gives the filament changes at print heights of a print plate or of the design.</p>
+<p>A query of <a href="../topics/filament-changes-at-print-heights.html">Filament changes at print heights</a>. Asked as <code>{&quot;query&quot;: &quot;filament_changes&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>plate</code></td><td></td><td></td><td></td><td></td><td>(id or name; the design's own schedule when left out)</td></tr>
+<tr><td><code>trial</code></td><td></td><td></td><td></td><td></td><td>(an event not in the schedule: <a href="../topics/filament-changes-at-print-heights.html#a-trial-event">a trial event</a>)</td></tr>
+</tbody></table></div>
+<p>The fields as the reference lists them; a blank Required means it does not say.</p>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;query&quot;: &quot;filament_changes&quot;
+}</code></pre>
+<pre><code class="language-json">{
+  &quot;query&quot;: &quot;filament_changes&quot;,
+  &quot;trial&quot;: {
+    &quot;at&quot;: &quot;F5&quot;,
+    &quot;kind&quot;: &quot;pause&quot;
+  }
+}</code></pre>
+<h2 id="result">Result</h2>
+<p><code>plate</code> (<code>{id, name}</code> or null), <code>inherited</code> (the plate takes the design's), <code>layer_height</code>, <code>first_layer_height</code> (the plate's process), <code>changes</code>: <code>[{height, kind, material, appearance, message, material_name, color, boundary, print_z, layer}]</code> (<code>boundary</code> the layer boundary it happens at, <code>print_z</code> what the slicer gets, <code>layer</code> that layer's number from 1; <code>left_out</code> for the earlier of two on one boundary; <code>error</code> for an unknown material), <code>notes</code>, <code>schedules</code>: <code>[{plate, name, events}]</code> of the whole design; with <code>trial</code> also <code>trial</code>: <code>{height, place, body, warning}</code></p>
+<h2 id="in-the-reference">In the reference</h2>
+<p><strong>Export</strong> (<code>export</code> of a 3MF with a <code>dialect</code>; the result's <code>filament_changes</code> lists each event written: <code>{plate, height, print_z, layer, kind, material}</code>, <code>plate</code> from 0 in the design's plates' order):</p>
+<ul>
+<li>A change is a colour change (<code>type</code> 0, M600 from the printer profile) of the plate's extruder (<code>extruder</code> 1 in a project of one filament) with the filament's <code>color</code>; a pause is <code>type</code> 1 with its message as <code>extra</code>. A colour change keeps the first filament's settings: a warning says so when the two differ in type or temperatures.</li>
+<li>Their G-code export leaves colour changes out, so a change is a filament change (<code>type</code> 2) to the filament's own slot (<code>extruder</code> from 1), which the export adds to the project's filaments, in <code>MultiAsSingle</code> mode; a pause is <code>type</code> 1. A change to the filament already printing changes nothing there: left out with a warning (a pause stops for a new spool).<ul>
+<li><em>Prime tower off.</em> When every plate's parts print with one filament (the second filament slot is only the manual change's), the project's <code>enable_prime_tower</code> is written <code>0</code> (and named in the process's <code>different_settings_to_system</code>), with a warning when the design had turned it on. With it on, the slicers build a tower for every plate of two filaments at the project's <code>wipe_tower_x</code> / <code>wipe_tower_y</code> (per plate; their defaults are a corner of their own printers' beds, and the export does not know the tower's depth, which they compute from the purge volumes): on a printer of another bed it falls outside the printable area, and Bambu Studio and QIDI Studio stop with -104 (&quot;G-code outside of the printable area&quot;). A manual change needs no tower: the printer purges the old filament in its own filament-change G-code, and the tower's other layers would only print waste. A project with a plate whose parts print with several filaments keeps the slicer's tower.</li>
+<li><em>Filament count.</em> The slicers count a project's filaments by its <code>filament_diameter</code> list (OrcaSlicer's <code>ToolOrdering</code>: <code>num_filaments = filament_diameter.size()</code>), and with one entry they take a filament change as a colour change, whose G-code their export leaves out (<code>emit_custom_gcode_per_print_z</code>: &quot;inserting color gcode is removed&quot;): a real OrcaSlicer run wrote no change. So a project of several filament slots always has <code>filament_diameter</code> with an entry per slot (1.75, their default, where no slot sets it). With two, a <code>MultiAsSingle</code> change becomes a tool change of that layer (<code>ToolOrdering</code>'s <code>custom_tool_changes</code>), which runs the printer's <code>change_filament_gcode</code> and writes <code>T&lt;n&gt;</code>.</li>
+<li><em>Filament change G-code.</em> For such manual changes (the prime tower off) on a printer without a <code>change_filament_gcode</code> of its own, the export writes <code>{if previous_extruder &gt; -1}{if previous_extruder != next_extruder}M600{endif}{endif}</code>, with a warning: M600 (Marlin's filament change, PrusaSlicer's default colour change) at each change, not at the print's first filament, for which the slicers run the same G-code with <code>previous_extruder</code> -1. The slicers still write the tool change <code>T&lt;n&gt;</code>, which a printer of one extruder ignores or reports. A printer's own G-code stays. The M600 is written only where the change G-code that counts is the file's (the rule of the relative extrusion reset below): the printer names no system preset of the export's own slicer (no preset name, or only a name another member of the family has), or its printer block (one kept from an imported project included) lists <code>change_filament_gcode</code> in <code>different_settings_to_system</code>. A printer that names a preset of the export's own slicer and does not list it keeps the key to that preset (for a printer of several extruders or a filament changer, its own tool change): it is not written or listed, and there is no warning.</li>
+<li><em>Relative extrusion.</em> Every Bambu-family export (with changes or without): with <code>use_relative_e_distances</code> on (the slicers' default when the printer does not say) and no line resetting E (<code>G92 E0</code>) in <code>before_layer_change_gcode</code> or <code>layer_change_gcode</code>, the export adds <code>G92 E0</code> as the last line of <code>before_layer_change_gcode</code> (where the family's own printer profiles keep it), writes <code>use_relative_e_distances</code> <code>1</code> when the printer did not say, and names both in the printer's <code>different_settings_to_system</code>. Relative E stays, as the prime tower needs it; a printer with relative E off is left as it is. This is done only where the layer G-code that counts is the file's: the printer names no system preset of the export's own slicer (no preset name, or only a name another member of the family has, which this slicer may lack and then uses its built-in defaults), or its printer block (one kept from an imported project included) lists <code>before_layer_change_gcode</code> or <code>layer_change_gcode</code> in <code>different_settings_to_system</code>. A printer that names a preset of the export's own slicer and does not list either keeps both keys and <code>use_relative_e_distances</code> to that preset: none of them is written or listed by this step, so the slicer does not report modified G-code the design never set.</li></ul>
+</li>
+<li><strong>PrusaSlicer</strong> is not changed by these: it writes a colour change (M600 from its printer profile) and no second filament.</li>
+<li><strong>Cura</strong> keeps no such events in a project (they are post-processing scripts of the machine's settings): nothing is written, and a warning names each event's layer and height to add in Cura (Extensions, Post Processing: Filament Change or Pause at Height).</li>
+<li><strong>Without a dialect</strong> nothing is written, with a warning.</li></ul>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;set_filament_changes&quot;, &quot;changes&quot;: [
+  {&quot;height&quot;: 10, &quot;material&quot;: &quot;pla_two&quot;, &quot;appearance&quot;: &quot;blue_pla&quot;},
+  {&quot;height&quot;: 4, &quot;kind&quot;: &quot;pause&quot;, &quot;message&quot;: &quot;Insert the magnets&quot;}]}
+{&quot;query&quot;: &quot;filament_changes&quot;}
+→ {&quot;plate&quot;: null, &quot;inherited&quot;: false, &quot;layer_height&quot;: 0.2, &quot;first_layer_height&quot;: 0.2,
+   &quot;changes&quot;: [{&quot;height&quot;: 4.0, &quot;kind&quot;: &quot;pause&quot;, &quot;message&quot;: &quot;Insert the magnets&quot;,
+                &quot;boundary&quot;: 4.0, &quot;print_z&quot;: 4.2, &quot;layer&quot;: 21, ...},
+               {&quot;height&quot;: 10.0, &quot;kind&quot;: &quot;change&quot;, &quot;material&quot;: &quot;pla_two&quot;,
+                &quot;appearance&quot;: &quot;blue_pla&quot;, &quot;material_name&quot;: &quot;PLA Two&quot;, &quot;color&quot;: &quot;#0000FF&quot;,
+                &quot;boundary&quot;: 10.0, &quot;print_z&quot;: 10.2, &quot;layer&quot;: 51, ...}], ...}</code></pre>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/filament-changes-at-print-heights.html">Filament changes at print heights</a></li>
+<li><a href="../topics/filament-changes-at-print-heights.html#filament-changes-at-planes-and-faces">Filament changes at print heights › Filament changes at planes and faces</a></li>
+<li><a href="../topics/filament-changes-at-print-heights.html#a-trial-event">Filament changes at print heights › A trial event</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

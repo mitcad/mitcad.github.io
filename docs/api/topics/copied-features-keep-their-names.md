@@ -1,0 +1,8 @@
+# Copied features keep their names
+
+A component copied with its history gives each copied feature its source's name as it is, a chosen name (`ex_cut_dovetail`) and a generated one (`Extrude3`) alike: a feature's name carries no mark of having been chosen, so the copier takes it verbatim instead of numbering the copy afresh. This holds for every caller of the shared history copier: `paste_new`, `make_unique`, `insert_component` and Insert from Library with `"link": false` (a design copied with its history), and the imports' component copies (`add_component_copy`, `fill_component_copy`). Convert to Features (`convert_derived_part`) copies the same way.
+
+- The copy's features have new uids; the references among them (profiles, bodies, topological names, joints, expressions, their own parameters) are remapped as before.
+- Names may be shared: a copy's feature and its source, or a feature of the destination with the same name. A command or query that takes a feature by name refuses a name several features have, listing their uids (`feature_by_text`); the uid finds the one meant.
+- Renaming a copy's feature changes only that feature.
+- Unchanged: `copy_occurrence` (Paste) places the same definition and copies nothing; components are named as before (`Part (1)`), bodies as before (an Envelope's body after its feature, `Envelope1 (2)` when a body already has that name); the mount frames of an inserted part are named `mount:<name>` apart from the frames already there, as before; Save Component as Design keeps the source's names, as before; a copy of bodies only (a component made from bodies, a linked one) is a base feature with a generated name, as before.

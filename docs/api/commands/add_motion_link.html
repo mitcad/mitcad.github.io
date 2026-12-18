@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>add_motion_link – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="add_motion_link"><code>add_motion_link</code></h1>
+<p>Adds a motion link: one joint's motion follows another's.</p>
+<p>A command of <a href="../topics/motion-links.html">Motion links</a>. Run as <code>{&quot;cmd&quot;: &quot;add_motion_link&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>a</code></td><td>object</td><td></td><td></td><td>yes</td><td>The leading motion</td></tr>
+<tr><td><code>b</code></td><td>object</td><td></td><td></td><td>yes</td><td>The following motion</td></tr>
+<tr><td><code>coupling</code></td><td>object</td><td></td><td></td><td>yes</td><td>How b follows a, by its type: ratio {ratio}, gear {ra, rb, internal}, rack_pinion {radius}, screw {lead} (a size is a value or round geometry {occurrence, geometry}), cam {profile, follower, tip}; model_reference {&quot;section&quot;: &quot;Motion links&quot;}</td></tr>
+<tr><td><code>as_built</code></td><td>boolean</td><td></td><td></td><td>no</td><td>Without an offset: keep the joints where they are (the default for every coupling but a cam)</td></tr>
+<tr><td><code>component</code></td><td>string</td><td></td><td></td><td>no</td><td>The component (uid or name) it goes into; the active component when left out</td></tr>
+<tr><td><code>name</code></td><td>string</td><td></td><td></td><td>no</td><td>Its name</td></tr>
+<tr><td><code>offset</code></td><td>number or string</td><td>mm or rad</td><td></td><td>no</td><td>b's value where a's is zero: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (&quot;40 mm&quot;, &quot;w / 2&quot;, &quot;90 deg&quot;)</td></tr>
+<tr><td><code>reverse</code></td><td>boolean</td><td></td><td><code>false</code></td><td>no</td><td>Reverses the following motion</td></tr>
+</tbody></table></div>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;a&quot;: {
+    &quot;joint&quot;: &quot;Revolute1&quot;,
+    &quot;motion&quot;: &quot;rz&quot;
+  },
+  &quot;b&quot;: {
+    &quot;joint&quot;: &quot;Slider1&quot;,
+    &quot;motion&quot;: &quot;tz&quot;
+  },
+  &quot;cmd&quot;: &quot;add_motion_link&quot;,
+  &quot;coupling&quot;: {
+    &quot;ratio&quot;: 2,
+    &quot;type&quot;: &quot;ratio&quot;
+  }
+}</code></pre>
+<h2 id="result">Result</h2>
+<p>uid, name, parameters, state, solved.</p>
+<p><code>uid</code>, <code>name</code>, <code>parameters</code>, <code>state</code>, <code>solved</code>; without <code>offset</code> and with <code>as_built</code>, the offset that keeps the joints where they are at the marker (b's value less what the relation gives for a's); undo step <code>Add MotionLink1</code></p>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/commands.html#feature-names-are-not-unique">Commands › Timeline and parameters › Feature names are not unique</a></li>
+<li><a href="../topics/motion-links.html">Motion links</a></li>
+<li><a href="../topics/gears.html">Gears</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

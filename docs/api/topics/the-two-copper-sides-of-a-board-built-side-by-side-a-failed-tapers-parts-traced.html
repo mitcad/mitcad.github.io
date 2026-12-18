@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The two copper sides of a board built side by side; a failed taper's parts traced – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="the-two-copper-sides-of-a-board-built-side-by-side-a-failed-tapers-parts-traced">The two copper sides of a board built side by side; a failed taper's parts traced</h1>
+<p>Follows the first round above (its section &quot;A failed taper's explanation and a glued join's overlap check side by side&quot;). What the checks after it measured (bundle checks 943 to 950):</p>
+<ul>
+<li><strong>The board insert</strong> (307 to 377 s): of each copper side's step (160 to 200 s), the union of its outlines took 147 to 185 s; the sweeps, cuts, the check of the points inside and the B-rep together 5 to 15 s. The bodies, their names, the messages and the layers left out are those of the sides built one after the other.</li>
+<li>Its parts and the resolved taper's are now traced with <code>MITCAD_TAPER_TRACE</code> (<code>taper_trace</code>), so that the next check's log names the part: <code>closure: the profile's offset at the far end</code>, <code>closure: the offsets &lt;k&gt; to &lt;m&gt; of 64, side by side</code>, <code>closure: the walls' distances</code>, <code>closure: worked out</code>, <code>explanation: its words and places</code>, <code>draft failed: explained, thrown</code> (what follows the error's throw, up to the caller's next line), and <code>resolved taper: the bands and mitres</code>, <code>&lt;n&gt; pieces checked</code>, <code>the fuse, exact</code>, <code>the fuse within &lt;d&gt; mm</code>, <code>its result checked</code>, <code>the points inside the bands</code>. Nothing else changed.</li>
+<li><strong>The glued join's overlap check</strong> (<code>cli.script_round_trip. circular_pattern_emboss_across_seam</code>): 120 to 123 s where its node had the cores (checks 943, 948 and 950; the overlap check 5.5 to 12.1 s at each glued join, 24 to 47 s before), 276 to 326 s beside a full node (945, 946), its processor time 395 to 547 s in both.</li></ul>
+<p>The tests' expectations are unchanged.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

@@ -1,0 +1,54 @@
+# `edit_drawing_line`
+
+A width and a pattern for the lines of an edge, a body or an occurrence in one view, or (reset) the view's own lines again. Not on a cut sheet.
+
+A command of [Line styles in drawing views](../topics/line-styles-in-drawing-views.md). Run as `{"cmd": "edit_drawing_line", …}`.
+
+## Fields
+
+| Field | Type | Unit | Default | Required | Description |
+|---|---|---|---|---|---|
+| `drawing` | string |  |  | yes | The drawing: its id (D1) or name |
+| `view` | integer |  |  | yes | The view by its id in the drawing (the drawing query lists them) |
+| `at` | array of number | mm |  | no | A point on the view: the edge a click there picks: [x, y] in sheet mm |
+| `body` | string |  |  | no | Instead of at: the body (F2.b0) |
+| `edge` | string |  |  | no | With body: the edge's topological name |
+| `occurrence` | string |  |  | no | With body: the occurrence path that places it (O1/O4) |
+| `of` | one of `edge`, `body`, `component` |  |  | no | What of the edge picked at at: its lines (the default), its body's or its occurrence's |
+| `pattern` | one of `continuous`, `dashed`, `chain`, `phantom` |  |  | no | The lines' pattern |
+| `reset` | boolean |  | `false` | no | The view's own lines again: the choice removed |
+| `width` | one of `thin`, `thick`, `extra_thick` |  |  | no | The lines' width |
+
+## Example
+
+```json
+{
+  "at": [
+    110,
+    140
+  ],
+  "cmd": "edit_drawing_line",
+  "drawing": "D1",
+  "of": "body",
+  "view": 1,
+  "width": "thick"
+}
+```
+
+## Result
+
+`drawing`, `view`, `line` (the choice as kept, null after a reset); undo step `Edit line in view 1 of Drawing1` or `Reset line in view 1 of Drawing1`; a reset of what has no choice changes nothing
+
+## In the reference
+
+```json
+{"cmd": "edit_drawing_line", "drawing": "D1", "view": 1, "body": "F2.b0",
+ "edge": "E{F2:end(r{…})|F2:side(c1[c4,c2])}", "width": "thick", "pattern": "phantom"}
+```
+
+The application: Edit Line… in a projected edge's menu (app/COMMANDS.md, "Drawings").
+
+## Also described in
+
+- [A thread's lines as a dimension's pick](../topics/a-threads-lines-as-a-dimensions-pick.md)
+- [Line styles in drawing views](../topics/line-styles-in-drawing-views.md)

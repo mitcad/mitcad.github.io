@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>.sldprt and .sldasm import – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="sldprt-and-sldasm-import">.sldprt and .sldasm import</h1>
+<p>Geometry and assembly structure only: the parts' feature history is not read yet.</p>
+<ul>
+<li><strong>A part:</strong> the bodies its configuration keeps (the active one when the file was saved, or <code>configuration</code>, a name or number), read from their XT data and built by the B-rep builder of the imports, one base feature named after the file (source <code>&lt;file&gt;, &lt;configuration&gt;</code>), bodies named after the file (<code>&lt;name&gt; n</code> when there are several). A body's colour is its colour attribute, else the colour most of its faces have; faces of other colours get face appearances (when every stored face was built). One undo step.</li>
+<li><strong>An assembly:</strong> its instance tree's references: each part file in each configuration a component of its own (its bodies a base feature), each sub-assembly a component whose occurrences are placed in it (from the tree, else from its own file), each reference an occurrence with the file's placement (metres become mm; one that is not rigid is placed at the origin with a warning). Suppressed references are left out, hidden ones hidden; a component kept inside the assembly (a virtual one) is left out with a warning. One undo step.</li>
+<li><strong>Referenced files:</strong> a file chosen for it (<code>files</code>: the saved path, or its file name alone, to the file), else where the assembly saved it, beside the assembly, relative to it as both were saved, by name in the assembly's folder tree, then in the <code>search_paths</code> folders. A file not found is an empty component marked with its saved path (as the <code>.iam</code> import's). <code>list_files</code> lists the referenced files and how each is found (<code>files</code>: <code>saved</code>, <code>name</code>, <code>kind</code>, <code>found</code>, <code>found_by</code>, <code>path</code>, <code>occurrences</code>; <code>missing</code>), importing nothing.</li>
+<li><strong>Checks</strong> (<code>checks</code>, <code>pass</code>): a part: bodies stored, every body built, every solid valid, each body's box holding its own geometry (its vertices and points along its edges, within 1 % of the box's diagonal, at least 0.05 mm). An assembly: no file missing or failed, each part's bodies within the box the assembly stores for that part and configuration (<code>boxes</code>: <code>compared</code>, <code>agree</code>).</li>
+<li><strong>Report</strong> (<code>report</code>): a part: <code>container</code> (compound file or record container), <code>version</code>, <code>configurations</code> (<code>name</code>, <code>id</code>, <code>active</code>), <code>configuration</code>, <code>source</code> (<code>partition</code>, <code>imported features</code>, <code>none</code>), <code>transmits</code> (each XT transmit read: <code>stream</code>, <code>modeller_version</code>, <code>schema</code>, <code>nodes</code>, <code>bodies</code>), <code>bodies</code> (<code>name</code>, <code>kind</code>, <code>built</code>, <code>solid</code>, <code>valid</code>, <code>volume</code>, <code>faces</code>, <code>stored_faces</code>, <code>skipped_faces</code>, <code>unknown_edges</code>, <code>issues</code>, <code>bounds</code>, <code>geometry_bounds</code>, <code>box_holds_geometry</code>, <code>error</code>), <code>bounds</code>. An assembly: <code>container</code>, <code>version</code>, <code>occurrences</code> (<code>placed</code>, <code>hidden</code>, <code>suppressed</code>, <code>virtual</code>, <code>not_placed</code>, <code>not_rigid</code>), <code>files</code> (as <code>list_files</code>, with <code>outcome</code>: <code>bodies</code>, <code>assembly</code>, <code>missing</code>, <code>failed</code>; <code>error</code>; each configuration's part report with <code>built_bounds</code>, <code>stored_bounds</code>, <code>within_stored_bounds</code>), <code>parts</code> (<code>files</code>, <code>imported</code>, <code>missing</code>, <code>failed</code>), <code>assemblies</code>, <code>boxes</code>. Both: <code>warnings</code>, <code>notices</code>, <code>seconds</code>. The command's result: <code>file</code>, <code>format</code>, <code>notices</code>, <code>report</code>.</li>
+<li><strong>Options:</strong> <code>text</code>, <code>report_path</code>, <code>configuration</code>, <code>search_paths</code> (<code>search</code>), <code>files</code>, <code>list_files</code>.</li></ul>
+<p><code>mitcad-cli import-sldprt &lt;file&gt; [--save] [--report] [--configuration] [--search] [--json] [--check] [--list-files]</code>; <code>--write-test &lt;folder&gt;</code> writes the reader's test files (<code>sldprt_write_test_files</code>).</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

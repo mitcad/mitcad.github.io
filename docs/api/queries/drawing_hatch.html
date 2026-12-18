@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>drawing_hatch – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="drawing_hatch"><code>drawing_hatch</code></h1>
+<p>Tells which body a point on a section view falls on and how the sheet hatches it: its own and its component's choices and whether it is cut.</p>
+<p>A query of <a href="../topics/section-hatching-per-body.html">Section hatching per body</a>. Asked as <code>{&quot;query&quot;: &quot;drawing_hatch&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>drawing</code></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td><code>view</code></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td><code>at</code></td><td></td><td></td><td></td><td></td><td>(a sheet point on the view)</td></tr>
+</tbody></table></div>
+<p>The fields as the reference lists them; a blank Required means it does not say.</p>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;at&quot;: [
+    251.5,
+    118.0
+  ],
+  &quot;drawing&quot;: &quot;D1&quot;,
+  &quot;query&quot;: &quot;drawing_hatch&quot;,
+  &quot;view&quot;: 2
+}</code></pre>
+<h2 id="result">Result</h2>
+<p><code>body</code> and <code>occurrence</code> found at the point as the command finds them, <code>body_choice</code> and <code>component_choice</code> (the sheet's choices for the body and for its occurrence, or null), <code>library_not_sectioned</code>, <code>sectioned</code> (whether the sheet's sections cut it)</p>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li>Refused in words: a spacing out of range (<code>the hatch spacing is 0.5 to 20 mm on the sheet</code>), another angle (<code>a hatch's angle is 45 or 135 degrees, not 60</code>), <code>of: component</code> on a body in no component, what the view does not show, a point on no body, a cut sheet.</li></ul>
+<h2 id="in-the-reference">In the reference</h2>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;edit_drawing_hatch&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;view&quot;: 2, &quot;body&quot;: &quot;F6.b0&quot;, &quot;sectioned&quot;: false}
+{&quot;cmd&quot;: &quot;edit_drawing_hatch&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;view&quot;: 2, &quot;at&quot;: [251.5, 118.0], &quot;angle&quot;: 135, &quot;spacing&quot;: 4}
+{&quot;cmd&quot;: &quot;edit_drawing_hatch&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;view&quot;: 2, &quot;body&quot;: &quot;F4.b0&quot;, &quot;angle&quot;: null}
+{&quot;query&quot;: &quot;drawing_hatch&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;view&quot;: 2, &quot;at&quot;: [251.5, 118.0]}</code></pre>
+<p>Refused in words: a spacing out of range (<code>the hatch spacing is 0.5 to 20 mm on the sheet</code>), another angle (<code>a hatch's angle is 45 or 135 degrees, not 60</code>), <code>of: component</code> on a body in no component, what the view does not show, a point on no body, a cut sheet.</p>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/section-hatching-per-body.html">Section hatching per body</a></li>
+<li><a href="../topics/local-sections-of-drawing-views.html">Local sections of drawing views</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

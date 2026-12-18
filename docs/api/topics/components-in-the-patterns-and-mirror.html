@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Components in the patterns and Mirror – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="components-in-the-patterns-and-mirror">Components in the patterns and Mirror</h1>
+<pre><code class="language-json">{&quot;type&quot;: &quot;rectangular_pattern&quot;,
+ &quot;objects&quot;: {&quot;type&quot;: &quot;components&quot;, &quot;occurrences&quot;: [&quot;O2&quot;, &quot;O5/O7&quot;]},
+ &quot;direction1&quot;: {&quot;axis&quot;: &quot;F12&quot;, &quot;occurrence&quot;: &quot;O9&quot;, &quot;quantity&quot;: 3, &quot;distance&quot;: 40},
+ &quot;direction2&quot;: {&quot;axis&quot;: &quot;y&quot;, &quot;quantity&quot;: 2, &quot;distance&quot;: 15},
+ &quot;distance_type&quot;: &quot;extent&quot;, &quot;context&quot;: &quot;&quot;}
+{&quot;type&quot;: &quot;circular_pattern&quot;, &quot;objects&quot;: {&quot;type&quot;: &quot;components&quot;, &quot;occurrences&quot;: [&quot;O2&quot;]},
+ &quot;axis&quot;: &quot;z&quot;, &quot;quantity&quot;: 6, &quot;angle&quot;: 6.283185307179586}
+{&quot;type&quot;: &quot;path_pattern&quot;, &quot;objects&quot;: {&quot;type&quot;: &quot;components&quot;, &quot;occurrences&quot;: [&quot;O2&quot;]},
+ &quot;path&quot;: {&quot;type&quot;: &quot;sketch_curve&quot;, &quot;sketch&quot;: &quot;F4&quot;, &quot;curve&quot;: &quot;c1&quot;}, &quot;path_occurrence&quot;: &quot;O9&quot;,
+ &quot;quantity&quot;: 3, &quot;distance&quot;: 60, &quot;distance_type&quot;: &quot;extent&quot;}
+{&quot;type&quot;: &quot;mirror&quot;, &quot;objects&quot;: {&quot;type&quot;: &quot;components&quot;, &quot;occurrences&quot;: [&quot;O2&quot;]},
+ &quot;plane&quot;: &quot;yz&quot;, &quot;plane_occurrence&quot;: &quot;O9&quot;}
+{&quot;type&quot;: &quot;rectangular_pattern&quot;,
+ &quot;objects&quot;: {&quot;type&quot;: &quot;components&quot;, &quot;occurrences&quot;: [&quot;O3&quot;, &quot;O4&quot;, &quot;O5&quot;]},
+ &quot;direction1&quot;: {&quot;axis&quot;: &quot;x&quot;, &quot;quantity&quot;: 2, &quot;distance&quot;: 20}, &quot;distance_type&quot;: &quot;spacing&quot;,
+ &quot;follow&quot;: {&quot;feature&quot;: &quot;F7&quot;, &quot;occurrence&quot;: &quot;O1&quot;}}</code></pre>
+<p>GitHub mitcad/. <code>objects</code> of a Rectangular, Circular or Path Pattern or a Mirror may be <code>components</code>, as Pattern at Points' (absolute occurrence paths, each once, none containing the feature's component): each copy is an occurrence of the source's component (a shared definition, no new bodies), placed in the feature's component at <code>element ∘ source placement</code>, the source placement carried into the feature's component through <code>context</code> (the absolute path of the occurrence that places the feature's component; omitted: its first placement).</p>
+<ul>
+<li><strong>References on other occurrences</strong>: <code>direction&lt;n&gt;.occurrence</code>, <code>axis_occurrence</code>, <code>axis2.occurrence</code>, <code>path_occurrence</code> and <code>plane_occurrence</code> name the absolute path of the occurrence whose component the axis, path or plane is geometry of (omitted: the feature's component). A path on another occurrence is lines and arcs of a sketch (<code>sketch_curve</code>, <code>curves</code>); its elements are worked out in the sketch's component and conjugated into the feature's. The check refuses a reference whose sketch or construction feature is not in the component its occurrence places (<code>check_components</code>).</li>
+<li><strong>Mirror</strong>: a copy is the same component, so its placement must stay rigid: the mirror image <code>R ∘ P</code> of the source's placement <code>P</code> is reflected again in the component's own plane through the centre <code>c</code> of its contents (the bounding box of its bodies and of its occurrences' bodies at that point of the timeline, in its own coordinates; its origin when it has none) at right angles to the local axis whose image is least aligned with the mirror normal (X before Y before Z on a tie): <code>R ∘ P ∘ S_c</code>, <code>S_c = T(c) ∘ S ∘ T(−c)</code> (<code>mirrored_placement</code>). The copy fills the box the mirror image fills and follows when the contents change; a component symmetric about that plane is its exact mirror image, any other comes out turned. A part at (20, 0, 0) with a 10 mm box from its origin, mirrored in YZ: the box at x −30..−20, y 0..10, the part turned half a turn about Z, its origin at (−20, 10, 0). <code>about_centre</code> is the version flag of this rule: a mirror of components added or edited without it gets <code>true</code>; one saved before (without it) reflects in the component's origin plane (<code>c</code> the origin) until it is edited, and so does an explicit <code>false</code>.</li>
+<li><strong>Follow</strong> (<code>follow</code>, the three patterns): the copies go to the instances of an earlier Rectangular, Circular or Path Pattern or Pattern at Points (<code>feature</code>), in the component <code>occurrence</code> places (omitted: the feature's own): at each active element <code>T</code> of it (suppressed elements left out, the feature's own <code>suppressed_elements</code> too, by the followed pattern's numbers) the copy is <code>W ∘ T ∘ W⁻¹ ∘ P</code>, <code>W</code> that occurrence's placement in the feature's component. A fastener set grouped at the original hole is so placed at every other hole and follows the hole pattern's spacing, quantity, suppressed elements and the plate's placement; none lands on the original. The feature's own directions, axis or path are kept but unused. A mirror cannot be followed, nor a pattern whose copies are scaled (<code>… scales or mirrors its copies</code>). The followed pattern is not a reference: deleting it is allowed, and the feature then fails with <code>the pattern the components follow is no longer in the design</code> and keeps no copies; it must come before the feature in the timeline.</li>
+<li><strong>Identity</strong>: the copies are definition-state occurrences owned by the feature, keyed by <code>pattern: {&quot;feature&quot;, &quot;source&quot;, &quot;step&quot;: [i, j, k]}</code> in the design file (Pattern at Points' keep <code>target</code>): the copy's steps along the directions (turns about the axes, steps along the path; a mirror's <code>[1, 0, 0]</code>; following, the followed pattern's steps, a Pattern at Points' n-th target <code>[n, 0, 0]</code>). A definition whose copies cannot be numbered now keeps none. The recompute places them (never cached or stored); one it does not place is not in the design. A missing source or reference fails the feature in words (<code>a component the pattern repeats is no longer in the design</code>) without stale copies.</li>
+<li><strong>Refused</strong>: <code>scale</code>, <code>scales</code>, <code>scale_center</code>, <code>combine</code>, <code>combine_any</code>, <code>skipped_copies</code>, <code>inner_elements</code> (<code>copies of components cannot be scaled</code>, <code>… joined</code>, <code>… skipped</code>) and Distance Type <code>to_object</code> (<code>a pattern of components is spaced by Spacing or Extent</code>); <code>compute</code> and <code>cell_names</code> are ignored. The occurrence fields, <code>context</code> and <code>follow</code> on bodies, features or faces: <code>references on other components and followed patterns are for patterns of components</code>.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

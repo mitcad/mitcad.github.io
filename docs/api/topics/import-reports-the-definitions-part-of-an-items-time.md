@@ -1,0 +1,5 @@
+# Import reports: the definitions' part of an item's time
+
+Each item of an import report whose definitions were evaluated on the item's own document also has `evaluated_seconds`: the part of its `seconds` those evaluations took, to the hundredth, on the same clock (missing when there was none, or all in under 0.005 s). The rest of the item's time is its translation (the profile's regions, the regions by the stored bodies, a cut's walls) and its checks, so a slow item shows which of the two took its time. Being measured, it is left out like `seconds` where tests compare whole reports.
+
+The `.sldprt` part report (`import_sldprt`'s `report`) gives it in its history's `replay.items` (`index`, `type`, `outcome`, `seconds`, `evaluated_seconds`), and the part's `step_seconds` on the import's clock: `stored_bodies` (the stored bodies built), `history` (the feature history read, replayed, compared and, when not kept, undone) and `rest` (the stored bodies taken in, the checks, the report). The ctests `sldprt.corpus.*` print both for every part of 120 s or more, by its content's id.

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assembly constraints – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="assembly-constraints">Assembly constraints</h1>
+<p>Assembly constraints hold geometry of one occurrence against geometry of another, each taking away only some motions, and are solved together with the joints. A <code>constraint_set</code> feature holds rows, each one constraint; one row is a constraint, several are solved together.</p>
+<pre><code class="language-json">{&quot;type&quot;: &quot;constraint_set&quot;, &quot;rows&quot;: [
+  {&quot;type&quot;: &quot;insert&quot;, &quot;offset&quot;: -10,
+   &quot;a&quot;: {&quot;occurrence&quot;: &quot;O2&quot;, &quot;geometry&quot;: {&quot;body&quot;: &quot;F4.b0&quot;, &quot;edge&quot;: &quot;E{F4:bottom|F4:side0}&quot;}},
+   &quot;b&quot;: {&quot;occurrence&quot;: &quot;O1&quot;, &quot;geometry&quot;: {&quot;body&quot;: &quot;F2.b0&quot;, &quot;edge&quot;: &quot;E{F2:end(r{…})|F3:side0}&quot;}}},
+  {&quot;type&quot;: &quot;align&quot;, &quot;limits&quot;: {&quot;min&quot;: 0, &quot;max&quot;: &quot;10 mm&quot;, &quot;rest&quot;: 2},
+   &quot;a&quot;: {&quot;occurrence&quot;: &quot;O3&quot;, &quot;geometry&quot;: {&quot;body&quot;: &quot;F6.b0&quot;, &quot;face&quot;: &quot;F6:start(r{…})&quot;}},
+   &quot;b&quot;: {&quot;occurrence&quot;: &quot;O1&quot;, &quot;geometry&quot;: {&quot;body&quot;: &quot;F2.b0&quot;, &quot;face&quot;: &quot;F2:end(r{…})&quot;}}}]}</code></pre>
+<ul>
+<li><code>constraint_set</code> (named <code>Constraint&lt;n&gt;</code>): <code>rows</code>, one or more. A row has <code>type</code>, <code>a</code> and <code>b</code> (references as <a href="../topics/joints.html#kinds-and-frames">joint origins</a>: an occurrence path from the feature's component and geometry of the component it ends in, a <code>frame_override</code> allowed), and per type <code>offset</code> (a length), <code>angle</code>, <code>flip</code>, <code>limits</code> (<code>min</code>, <code>max</code>, <code>rest</code>), <code>lock_rotation</code>, and for a center <code>a2</code> and <code>b2</code> (on a's and b's occurrence) and <code>parallel</code> (Center between two faces, held parallel). <code>a</code> and <code>b</code> must be on different occurrences, at most one the component's own geometry. Fields a type does not take are refused (<code>row 1 (align): lock_rotation is for insert rows</code>).</li>
+<li><strong>References.</strong> Each resolves to a frame as a joint origin does, and a kind: a point (a vertex, sketch or construction point, a sphere's centre for an align), a plane (a planar face, a plane; z its outward normal), an axis (a straight edge, an axis, a cone or torus), a circle (a circular edge, a sketch circle or arc; z the outward normal of a planar face the edge bounds, else the axis), a cylinder (its axis and radius) or a sphere (centre and radius).</li></ul>
+<div class="table"><table>
+<thead><tr><th>Type</th><th>References</th><th>Holds</th></tr></thead>
+<tbody>
+<tr><td><code>align</code></td><td>plane (or circle) and plane</td><td>a's plane <code>offset</code> above b's along b's normal, normals facing; <code>flip</code>: the same way</td></tr>
+<tr><td><code>align</code></td><td>two points</td><td>coincident; at a distance with an <code>offset</code></td></tr>
+<tr><td><code>align</code></td><td>two axes, cylinders or circles</td><td>concentric (axes along each other, either way); <code>offset</code> apart</td></tr>
+<tr><td><code>align</code></td><td>a point and a plane, a point and an axis, an axis and a plane</td><td>the point on the plane or the axis (<code>offset</code> off it), the axis in the plane (<code>offset</code> above it)</td></tr>
+<tr><td><code>angle</code></td><td>planes or axes</td><td>the angle between the normals or axes, 0 to 180°; 0 and 180° are parallel; <code>flip</code> measures from a's reversed normal</td></tr>
+<tr><td><code>center</code></td><td>a (and a2); b, or b and b2</td><td>a's point (the middle of a's and a2's) on the plane midway between b and b2 (parallel planar faces); with b alone on b's normal through its middle (a cylinder: on its axis); <code>parallel</code>: a also held parallel to b</td></tr>
+<tr><td><code>tangent</code></td><td>planes, cylinders, spheres</td><td>touching from outside: a plane on a plane facing, a cylinder lying on a plane, cylinders side by side (axes the sum of the radii apart), spheres; <code>flip</code>: inside (the other side of the plane, the difference of the radii)</td></tr>
+<tr><td><code>insert</code></td><td>circle, circle</td><td>the centres together, a's plane <code>offset</code> along b's normal, the planes facing (a pin's bottom rim into a hole's top rim); <code>flip</code>: the same way</td></tr>
+<tr><td><code>insert_axis</code></td><td>circle, a cylinder (a hole) or circle</td><td>a's centre on b's axis, the axes along each other, the depth free</td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>Values.</strong> An align's offset and an angle's angle are values (parameters and expressions; <code>rows.0.offset</code>, <code>rows.0.angle</code>). With <code>limits</code> (min or max given; an angle row's are angles, <code>rows.0.limits.min_angle</code>) the value is free between them, held at <code>rest</code> when given, instead of fixed (offset and angle are then refused). Angles are between 0 and 180°; min ≤ rest ≤ max.</li>
+<li><strong>Lock rotation.</strong> An insert (either) with <code>lock_rotation</code> also holds the turn about the axis: a's x axis at <code>angle</code> about b's z axis from b's x axis. The application records the turn where the picks are (the <code>constraint_row</code> query's <code>twist</code>); without <code>angle</code> it is 0.</li>
+<li><strong>Recompute.</strong> At its point of the timeline the rows are solved with the joints and constraints in effect before it in the same component that share moving units with them, exactly as a joint is (<a href="../topics/joints.html#what-recompute-does">What recompute does</a>): constraints place their free side first by the smallest motion that makes each row hold, join nothing, and leave the rest to the iteration; a row whose sides cannot move only holds or fails (<code>row 1 (align): neither side can move (Pin:1 is grounded, and Plate:1 is grounded) and the constraint does not hold</code>, with the occurrences' places). Contradictions name rows: <code>over-constrained: Joint1 and Constraint2 row 1 (align) cannot all hold</code>, a value at its rest <code>(at its offset)</code>. Constraint rows count in the degrees of freedom, <code>redundant</code> and <code>conflicting</code> (by the set's uid; an align of faces with an axis insert repeats the axes' direction: redundant, it holds) and hold while dragging (<code>joint_drag</code>, <code>drag_occurrence</code>: a value between limits moves with the drag and goes back to its rest value at the next recompute).</li>
+<li>Like joints, sets are never written to the result store, are deleted with an occurrence they name (<code>delete_occurrence</code>), follow copies of components and are saved as features.</li></ul>
+<div class="table"><table>
+<thead><tr><th>Command</th><th>Fields</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>add_constraint_set</code></td><td><code>rows</code> (as above; occurrences also by names from the component, <code>Pin:1</code>), <code>name</code>, <code>component</code> (the active one when left out)</td><td><code>uid</code>, <code>name</code>, <code>parameters</code>, <code>state</code>, <code>solved</code></td></tr>
+</tbody></table></div>
+<div class="table"><table>
+<thead><tr><th>Query</th><th>Fields</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>joints</code></td><td></td><td>also <code>constraints</code>: every constraint set in timeline order: <code>uid</code>, <code>name</code>, <code>type</code>, <code>component</code>, <code>rows</code> (<code>row</code> from 1, <code>type</code>, <code>a</code> and <code>b</code> {<code>occurrence</code>, <code>path</code>}, <code>holds</code> at the marker, <code>value</code> of a row with limits, <code>moved_off_by</code>: the uid of the later feature that moved a row that held off it, Constraint rows a later Move moves off), <code>status</code>, <code>error</code>, <code>state</code> (<code>placed</code>, <code>satisfied</code>, or the status), <code>moved</code>, <code>solved</code> (every row holds)</td></tr>
+<tr><td><code>constraint_row</code></td><td><code>a</code>, <code>b</code> (references; <code>occurrence</code> from <code>component</code>, uids or names), <code>a2</code>, <code>b2</code>, <code>type</code> (optional), <code>parallel</code> (a center's, default false), <code>component</code> (the active one when left out)</td><td><code>kinds</code> {<code>a</code>, <code>b</code>: <code>point</code>, <code>plane</code>, <code>axis</code>, <code>circle</code>, <code>cylinder</code>, <code>sphere</code>}, <code>types</code> (those the references fit, the likeliest first: two circles an insert, a circle and a cylinder an axis insert, a cylinder or sphere with a plane, or spheres, a tangent, else an align), <code>type</code> (the first), <code>measures</code> (in the component at the marker: <code>offset</code> a's origin above b's plane or a points' distance, <code>angle</code> between the z axes, <code>twist</code> a's x axis about b's z); with <code>type</code>: <code>fits</code> and <code>error</code>, and <code>reference</code> (<code>a</code>, <code>a2</code>, <code>b</code> or <code>b2</code>) when a center's error is about one reference</td></tr>
+</tbody></table></div>
+<p>The <code>.f3d</code> import brings the file's assembly relationships in as constraint sets (<em>Assembly relationships</em> in the import notes).</p>
+<p>Not yet: a tangent's contact passing to the second body's other faces (&quot;all faces&quot;), cones and tori in tangents, symmetry and motion constraints.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

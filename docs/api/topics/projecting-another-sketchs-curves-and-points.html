@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projecting another sketch's curves and points – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="projecting-another-sketchs-curves-and-points">Projecting another sketch's curves and points</h1>
+<p><code>sketch.project</code> takes a curve or a point of an earlier sketch as its <code>source</code>, in the form the references to geometry give sketch entities:</p>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;sketch.project&quot;, &quot;sketch&quot;: &quot;F4&quot;, &quot;source&quot;: {&quot;sketch&quot;: &quot;F1&quot;, &quot;curve&quot;: &quot;c3&quot;}, &quot;linked&quot;: true}
+{&quot;cmd&quot;: &quot;sketch.project&quot;, &quot;sketch&quot;: &quot;F4&quot;, &quot;source&quot;: {&quot;sketch&quot;: &quot;F1&quot;, &quot;point&quot;: &quot;p7&quot;}}
+{&quot;cmd&quot;: &quot;sketch.project&quot;, &quot;sketch&quot;: &quot;F4&quot;, &quot;source&quot;: {&quot;sketch&quot;: &quot;F1&quot;}, &quot;linked&quot;: true}</code></pre>
+<ul>
+<li>Any entity of the source sketch: lines, arcs, circles, ellipses and elliptical arcs, splines (by control points and through fit points) and points, construction and projected ones too. <code>{&quot;sketch&quot;: &quot;F1&quot;}</code> without <code>curve</code> or <code>point</code> (a whole sketch picked in the browser) takes every curve of it, each as a projection of its own; its loose points are not curves and are left out.</li>
+<li>The geometry is where the source sketch's last evaluation solved it, in model space, projected along the sketch's normal onto its plane as body edges are: on the same plane an exact copy, on a parallel plane the same shapes, on an oblique plane lines shorter, circles and arcs ellipses and elliptical arcs, splines with their poles projected; a curve seen edge on is a line, a point stays a point. The entities are fixed reference geometry, joined to the projected geometry already there as projections of model geometry are, but only to that of the same source sketch.</li>
+<li>Linked (<code>&quot;linked&quot;: true</code>), each entity's projection is recorded in the sketch's <code>projections</code> with the entity as its <code>source</code>: <code>{&quot;source&quot;: {&quot;sketch&quot;: &quot;F1&quot;, &quot;curve&quot;: &quot;c3&quot;}, &quot;entities&quot;: [...], &quot;by_geometry&quot;: true}</code>. Entity ids stay with a sketch's entities across its edits, so the record follows the same curve when the source sketch is edited, solved again or its parameters change: at every evaluation its entities take the fresh geometry, each the fresh curve of its kind most like it. A source entity removed from its sketch makes the projection lost, as a body edge that is gone: its entities keep their last geometry, the <code>sketch</code> query marks the record <code>&quot;lost&quot;: true</code>, and the sketch warns <code>the projection of F1/c3 does not follow it: it is gone, ...</code> (messages name the entity <code>F1/c3</code>). Unlinked, the entities are fixed copies with no record.</li>
+<li>Order: only a sketch before the edited one in the timeline. A later sketch is refused (<code>Sketch3 (F3) comes after Sketch2 (F2) in the timeline; only the curves and points of a sketch before it can be projected</code>), so no sketch follows one that follows it; a linked projection whose source the timeline later puts after it fails the sketch's check, as a reference to a later feature does. The sketch's own geometry is refused (<code>a sketch does not project its own geometry</code>), as is an entity the sketch does not have (<code>Sketch1 has no c99</code>) and a <code>body</code> with a sketch's geometry. With <code>&quot;section&quot;: true</code> the entities are where the sketch's plane crosses the curves (<a href="../topics/section-curves-in-sketches.html">Section curves in sketches</a>).</li>
+<li>Another component's sketch, and a sketch of a component placed more than once, come through <code>occurrence</code> and <code>context</code> as its bodies' edges do (<a href="../topics/geometry-of-other-components.html">Geometry of other components</a>): the record keeps the link and the geometry is moved by the occurrence's placement. Without the occurrence such a sketch is refused (<code>Sketch1 is a sketch of A, not of …; pick it where an occurrence of A shows it</code>).</li>
+<li>In the design file the source of a projection of model geometry is the name's text, as in every earlier version, so earlier files open unchanged; a sketch entity's source is the object above. A copied sketch's projection of a copied sketch names the copy.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

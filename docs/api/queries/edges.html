@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>edges – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="edges"><code>edges</code></h1>
+<p>Lists the edges of a body with their topological names; on request also their geometry (curve type, length, radius and the faces they lie between), filtered and in pages.</p>
+<p>A query of <a href="../topics/queries.html">Queries</a>. Asked as <code>{&quot;query&quot;: &quot;edges&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>body</code></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td><code>geometry</code></td><td></td><td></td><td></td><td></td><td>filters <code>curve</code></td></tr>
+<tr><td><code>min_length</code></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td><code>max_length</code></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td><code>radius</code></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td><code>between</code></td><td></td><td></td><td></td><td></td><td>and <code>offset</code></td></tr>
+<tr><td><code>limit</code></td><td></td><td></td><td></td><td></td><td>(<a href="../topics/queries.html#faces-and-edges-with-geometry">Faces and edges with geometry</a>)</td></tr>
+</tbody></table></div>
+<p>The fields as the reference lists them; a blank Required means it does not say.</p>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;body&quot;: &quot;F2.b0&quot;,
+  &quot;curve&quot;: &quot;circle&quot;,
+  &quot;geometry&quot;: true,
+  &quot;min_length&quot;: 30,
+  &quot;query&quot;: &quot;edges&quot;
+}</code></pre>
+<h2 id="result">Result</h2>
+<p>per edge: <code>name</code>, <code>curve</code> (<code>line</code>, <code>circle</code>, …), <code>length</code>; with <code>&quot;geometry&quot;: true</code> also its curve's geometry and <code>bbox</code>; with a filter, <code>offset</code> or <code>limit</code> an object: <code>total</code>, <code>offset</code>, <code>edges</code> (each also with <code>index</code>)</p>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/references-to-geometry.html#paths">References to geometry › Paths</a></li>
+<li><a href="../topics/feature-definitions.html#sketch">Feature definitions › sketch</a></li>
+<li><a href="../topics/feature-definitions.html#extrude">Feature definitions › extrude</a></li>
+<li><a href="../topics/feature-definitions.html#fillet">Feature definitions › fillet</a></li>
+<li><a href="../topics/feature-definitions.html#chamfer">Feature definitions › chamfer</a></li>
+<li><a href="../topics/feature-definitions.html#loft">Feature definitions › loft</a></li>
+<li><a href="../topics/feature-definitions.html#construction_plane-construction_axis-construction_point">Feature definitions › construction_plane, construction_axis, construction_point</a></li>
+<li><a href="../topics/queries.html#faces-and-edges-with-geometry">Queries › Faces and edges with geometry</a></li>
+<li><a href="../topics/queries.html#analysis-queries">Queries › Analysis queries</a></li>
+<li><a href="../topics/queries.html#physical-properties-extent">Queries › Physical Properties' extent</a></li>
+<li><a href="../topics/import-and-export.html#freecad-import-fcstd">Import and export › FreeCAD import (.FCStd)</a></li>
+<li><a href="../topics/a-linked-designs-shaded-view-without-its-edges-in-dxf-and-dwg.html">A linked design's shaded view without its edges in DXF and DWG</a></li>
+<li><a href="../topics/support-regions.html">Support Regions</a></li>
+<li><a href="../topics/auto-bottom-of-a-contour-on-picked-edges.html">Auto Bottom of a contour on picked edges</a></li>
+<li><a href="../topics/surface-loft-of-curves-through-rails.html">Surface Loft of curves through rails</a></li>
+<li><a href="../topics/check-geometry.html">Check geometry</a></li>
+<li><a href="../topics/corner-seam-and-rip.html">Corner Seam and Rip</a></li>
+<li><a href="../topics/drawing-picks-on-edges-and-faces-stored-as-splines.html">Drawing picks on edges and faces stored as splines</a></li>
+<li><a href="../topics/reference-geometry-collections.html">Reference Geometry collections</a></li>
+<li><a href="../topics/router-edge-and-router-bits.html">Router Edge and router bits</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

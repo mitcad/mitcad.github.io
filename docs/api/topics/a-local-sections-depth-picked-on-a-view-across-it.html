@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A local section's depth picked on a view across it – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="a-local-sections-depth-picked-on-a-view-across-it">A local section's depth picked on a view across it</h1>
+<p>Follow-up of &quot;Local sections of drawing views&quot;, &quot;Local section boundaries&quot; and &quot;Linked sketched local-section boundaries&quot;. A local section's depth is its value, measured from the front of what the view shows, or, now, <strong>picked on a view across it</strong>: an edge, an axis or a hole's centre that another view shows. Its plane then lies through what was picked, square to the view's direction, and follows the model.</p>
+<p><code>add_local_section</code> and each entry of <code>local_sections</code> also take <code>depth_from: {&quot;view&quot;: v, &quot;pick&quot;: {…}}</code> or <code>depth_from: {&quot;view&quot;: v, &quot;at&quot;: [x, y]}</code>: the view <code>v</code> it is picked on, and the pick there as the <code>drawing_pick</code> query lists one (<code>body</code>, <code>occurrence</code>, <code>edge</code> or <code>face</code>, <code>point</code>), or a sheet point on <code>v</code> where the nearest pick is found as a dimension's click finds it (<code>want</code> <code>any</code>). <code>depth</code> is still given: the value kept for when the reference is given up, and cut while it is lost.</p>
+<p>What gives a depth (the level of a point along the local section's view direction, in the coordinates the view shows its bodies in):</p>
+<ul>
+<li>an edge's <code>point</code> (<code>start</code>, <code>end</code>; <code>center</code>: a straight edge's middle, a circle's or an arc's centre);</li>
+<li>a straight edge picked whole whose two ends lie at one depth (within 0.0001 mm): an edge lying across the view's direction, as a step's edge seen in a side view;</li>
+<li>a circle or an arc picked whole: its centre (a hole seen end on in the side view);</li>
+<li>a cylinder's or a cone's face (an axis seen from the side): its axis, which must lie square to the view's direction.</li></ul>
+<p><code>v</code> is another view of the same sheet that comes from the same base view (a view projected from it, or from one of its views, or their sections and details; so it shows the same bodies, placed alike) and looks square across the local section's view (its direction at right angles to the view's, within 1e-6).</p>
+<p><code>edit_drawing_view</code> also takes <code>edit_local_section: {&quot;index&quot;: k, …}</code>: the <code>k</code>-th local section changed in place, what is left out kept:</p>
+<ul>
+<li><code>boundary</code> with <code>shape</code>, or <code>sketch_at</code>, or <code>sketch</code> (as <code>add_local_section</code> takes them): its boundary drawn again; its depth value and its depth's pick kept. <code>shape</code> alone: the same corners run another way (not to or from <code>sketched</code>).</li>
+<li><code>depth</code>: its depth value.</li>
+<li><code>depth_from</code>: a new pick, as above; <code>null</code> gives the pick up (the depth value cuts again).</li></ul>
+<p><code>local_section_depth</code> (the panel's value) now also gives up a pick the local section had. Each is one undo step (<code>Edit view &lt;id&gt; of &lt;drawing&gt;</code>).</p>
+<p>Refused in words (the drawing unchanged): a pick on the local section's own view (&quot;… picked on another view, one that looks across it&quot;), on a view not on the sheet, on a view of another base view, on one that does not look across it (&quot;… as a view projected to its side does&quot;), a body the view does not show, an edge or face not on its body, a straight edge whose ends lie at different depths (&quot;the edge picked for the depth runs toward the eye of the local section's view: pick an edge that lies across it, an axis or a hole's center&quot;), an axis that is not square to the view's direction, anything else (a silhouette, a centre line drawn by an annotation, a point on a face: &quot;a local section's depth is picked on an edge, an axis or a hole's center&quot;), a click where nothing is (&quot;nothing to pick there for a local section's depth: …&quot;), a view that cannot be drawn, both <code>pick</code> and <code>at</code> or neither; for <code>edit_local_section</code> an index the view does not have, a boundary that crosses itself or overlaps another, a <code>shape</code> alone to or from <code>sketched</code>. A pick on the local section's own view is refused in files too.</p>
+<p>Every time the views are worked out (the sheet, its details, picks, print, every export) the pick is found again by its topological names on the bodies the view shows, and the kernel is given the plane's level (in the coordinates the bodies are given in, along <code>toward_eye</code> from the plane through the origin square to it), which it cuts at in place of <code>depth</code> behind the front (the projection cache keys it). So a model change moves the cut with the edge, axis or centre. A level in front of the bodies cuts nothing; one behind them cuts through. When the pick cannot be found again (its view deleted, or no longer looking across the view, its body not shown, its edge or face gone, the edge no longer across the view) the view says so in its <code>warnings</code> (&quot;the view a local section's depth was picked on is gone: it cuts at its depth value&quot;, and the like) and cuts at its depth value; nothing is changed in the drawing, so the pick comes back when the model does.</p>
+<p>The <code>drawing</code> query and files list a local section's <code>depth_from</code> (<code>view</code>, <code>pick</code>; left out without one). Pasting a view with the view its depth was picked on gives the copy the copied view.</p>
+<p>The panel: app/COMMANDS.md.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Construction planes moved into a component placed differently – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="construction-planes-moved-into-a-component-placed-differently">Construction planes moved into a component placed differently</h1>
+<p><code>move_to_component</code> with an existing <code>destination</code> (see &quot;Choosing an existing or new destination&quot; in commands-2.md) also takes construction planes when the destination is placed differently from the source: the plane is made again in the destination's coordinates and keeps its place and orientation in the design, its definition (an Offset Plane's distance, a plane through points or lines) and its parameters. Its origin datums (<code>&quot;xy&quot;</code>, <code>&quot;x&quot;</code>, <code>&quot;origin&quot;</code>, …) and fixed planes, axes and points become fixed ones where they were (<code>{&quot;origin&quot;, &quot;normal&quot;, &quot;x_axis&quot;}</code>, <code>{&quot;origin&quot;, &quot;direction&quot;}</code>, <code>{&quot;point&quot;}</code>), a fixed plane's frame is moved along; construction features, faces, edges and sketches it is made from go with it (the move's dependency plan) or, held by other components, are read through its links as before. A sketch on such a plane moves with it and keeps its frame on the plane.</p>
+<p>What each definition keeps:</p>
+<ul>
+<li><code>offset</code>, <code>offset_through_point</code>, <code>angle</code>, <code>midplane</code>, <code>two_edges</code>, <code>three_points</code>, <code>edge_and_point</code>, <code>fixed</code>: the place, the normal and the axes in the plane, so sketches and planes made on it may go along;</li>
+<li><code>tangent_at_point</code>, <code>along_path</code>, <code>normal_at_point</code>, and the planes above made from a planar face: the place and the normal; the axes in the plane follow the destination's (as when the plane is made there), so the move is refused while a feature uses the plane (&quot;its axes in the plane follow the component's, and Sketch3 is made on them&quot;);</li>
+<li>refused with the reason: <code>tangent</code> (it turns about a curved face's axis, whose sense the component's axes set), <code>perpendicular_at_point</code>, <code>flange_wall</code>, a plane along a fixed path, one that takes a line from a face's axis or is made on a mount frame.</li></ul>
+<p>The refusal is the picker's <code>reason</code> for that destination (the Browser's drag shows it before the release) and the command's error, ending with &quot;choose Create New or a destination with the same placement&quot;. After the recompute and before the move is kept, every moved plane is compared with where it was in the design (its place and normal, and its axes when something is made on it): a plane that would turn (a circular edge read as its line, whose sense follows the axes) refuses the move, which changes nothing. Coincident placements change no definition. Construction axes and points keep their refusal for differing placements.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>min_radius_analysis – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="min_radius_analysis"><code>min_radius_analysis</code></h1>
+<p>Finds the faces of bodies whose radius of curvature is smaller than a limit, such as places a cutter cannot reach.</p>
+<p>A query of <a href="../topics/minimum-radius-analysis.html">Minimum radius analysis</a>. Asked as <code>{&quot;query&quot;: &quot;min_radius_analysis&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>bodies</code></td><td></td><td></td><td></td><td></td><td><code>faces</code> as above (every body at the marker when both are empty or left out)</td></tr>
+<tr><td><code>limit</code></td><td>value</td><td>mm</td><td></td><td></td><td>(mm; none when left out)</td></tr>
+<tr><td><code>deviation</code></td><td>value</td><td>mm</td><td></td><td></td><td>(mm, the marked faces' mesh; the 3MF export's 0.03 when left out)</td></tr>
+<tr><td><code>triangles</code></td><td></td><td></td><td></td><td></td><td>(true; false: the numbers only)</td></tr>
+</tbody></table></div>
+<p>The fields as the reference lists them; a blank Required means it does not say.</p>
+<h2 id="example">Example</h2>
+<p>The reference has no example of it.</p>
+<h2 id="result">Result</h2>
+<p><code>smallest</code> (mm, the smallest radius of all, null when no face bends), <code>at</code> (where it is, design coordinates), <code>body</code>, <code>body_name</code>, <code>face</code> (its face's name), <code>limit</code>, <code>under_count</code> and <code>under_area</code> (the faces under the limit, their exact area in mm²), <code>bodies</code>: [{<code>body</code>, <code>name</code>, <code>faces</code> (how many were analysed), <code>smallest</code>, <code>at</code>, <code>face</code>, <code>under_count</code>, <code>under_faces</code> (their names), <code>under_area</code>, <code>triangles</code>: the marked faces' triangles [[x, y, z, x, y, z, x, y, z], …]}]</p>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/long-live-queries-as-model-jobs.html">Long live queries as model jobs</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

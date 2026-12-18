@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>acknowledge_warnings – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="acknowledge_warnings"><code>acknowledge_warnings</code></h1>
+<p>Marks features' warnings as seen (the timeline's acknowledged), or shows them again; lapses when a warning changes. Failed features are refused.</p>
+<p>A command of <a href="../topics/commands.html#acknowledged-warnings">Commands › Visibility and display › Acknowledged warnings</a>. Run as <code>{&quot;cmd&quot;: &quot;acknowledge_warnings&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>uids</code></td><td>array of string</td><td></td><td></td><td>yes</td><td>The features with warnings (uids)</td></tr>
+<tr><td><code>acknowledged</code></td><td>boolean</td><td></td><td><code>true</code></td><td>no</td><td>Acknowledged; false shows them again</td></tr>
+</tbody></table></div>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;acknowledge_warnings&quot;,
+  &quot;uids&quot;: [
+    &quot;F4&quot;
+  ]
+}</code></pre>
+<pre><code class="language-json">{
+  &quot;acknowledged&quot;: false,
+  &quot;cmd&quot;: &quot;acknowledge_warnings&quot;,
+  &quot;uids&quot;: [
+    &quot;F4&quot;
+  ]
+}</code></pre>
+<h2 id="result">Result</h2>
+<p>undo step <code>Acknowledge Fillet1</code> / <code>Acknowledge 3 Warnings</code> (<code>Unacknowledge …</code> when shown again) unless nothing changes; nothing recomputed</p>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li>Failed features are refused.</li></ul>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/a-sketchs-own-warnings-in-the-sketch-query.html">A sketch's own warnings in the sketch query</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Curve on Face across several faces – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="curve-on-face-across-several-faces">Curve on Face across several faces</h1>
+<p>GitHub mitcad/: a <code>curve_on_face</code> may run over several faces of one body that meet at edges (the flat top of a part and the rounded ends beside it), as one curve.</p>
+<pre><code class="language-json">{&quot;type&quot;: &quot;curve_on_face&quot;, &quot;face&quot;: {&quot;body&quot;: &quot;F2.b0&quot;, &quot;face&quot;: &quot;F2:end(r{c1})&quot;},
+ &quot;faces&quot;: [{&quot;body&quot;: &quot;F2.b0&quot;, &quot;face&quot;: &quot;F2:side(c1)&quot;}],
+ &quot;points&quot;: [[30, 20, 20], [30, 5, 20], [30, 0, 10]]}</code></pre>
+<ul>
+<li><code>faces</code> (optional): the further faces after <code>face</code>, faces of the same body, each chosen once. Left out for a curve on one face, which reads, writes and is made exactly as before. <code>links</code>, the points' coordinates and their carrying through Copy, Move to Component, Save as Component, Reparent, Replace Component and Reorient Design go by the faces' one body, as for one face; the faces' names are carried as <code>face</code> is (Copy maps every reference of the definition).</li>
+<li>The kernel takes each point to the chosen face nearest to it (on a tie, the face of the point before) and to that face's nearest point. Points of one face in a row are a run; between two runs the curve crosses an edge the two faces share, where the edge comes nearest a provisional spline through all the points (chord-length spaced), between the run's last point and the next run's first (a point within 0.01 mm of that place is taken as the crossing). There the curve runs as that spline does: its direction and curvature are laid into the faces' tangent planes (the two faces' views averaged, carried over the edge as the faces would unfold about it).</li>
+<li>At each crossing the pieces have one place, one direction and the same curvature along the faces (the geodesic curvature); across the faces each bends as its own face does, so on faces that meet smoothly and bend alike (coplanar faces) the curve is smooth to curvature, and over a sharp edge it folds, keeping its direction's part along the edge.</li>
+<li>Refusals in words: <code>the faces of a curve on several faces must all be faces of one body: …</code>, <code>a face of the curve on several faces is chosen twice: …</code> (the definition's check); at evaluation, with the faces painted, <code>the faces of a curve on faces must meet at edges: pick faces that join one another, each sharing an edge with another of them</code>, <code>two points of the curve, one after the other, lie on faces that do not meet at an edge: add a point on each face the curve crosses between them</code>, and the one face's refusals (a curve that leaves the face between its points, held ends off the face).</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

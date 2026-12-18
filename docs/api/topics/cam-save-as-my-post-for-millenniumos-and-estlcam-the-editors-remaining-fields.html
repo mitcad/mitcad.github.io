@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAM: Save as My Post for MillenniumOS and Estlcam, the editor's remaining fields – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="cam-save-as-my-post-for-millenniumos-and-estlcam-the-editors-remaining-fields">CAM: Save as My Post for MillenniumOS and Estlcam, the editor's remaining fields</h1>
+<p><code>cam_my_post_template</code> copies every milling dialect, MillenniumOS and Estlcam too: a milling post (<code>milling</code>) may also hold, each left out of the post when not used (an earlier MitCad reads the other copies as before and refuses these settings in words):</p>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>tool_table</code></td><td>Lines written once per tool of the program where a line of <code>header</code> is <code>{tool_table}</code>: <code>{tool}</code>, <code>{name}</code>, <code>{name_q}</code>, <code>{length}</code>, <code>{diameter}</code>, <code>{radius}</code> (MillenniumOS: <code>M4000 P{tool} R{radius} S&quot;{name_q}&quot;</code>)</td></tr>
+<tr><td><code>probe</code></td><td>Probing the work zero, written where a line of <code>header</code> is <code>{probe}</code> when the setup's <code>probe_work_zero</code> asks for it: <code>{work_offset}</code> (<code>G55</code>), <code>{work_offset_number}</code> (<code>2</code>). Empty: the post has no command for it, and a setup that asks is refused (&quot;This post has no command for probing the work zero.&quot;)</td></tr>
+<tr><td><code>one_work_zero</code></td><td><code>true</code>: the controller has one work zero; a setup with another work offset than G54 is refused (&quot;This post has one work zero, set in its controller; choose G54 as the setup's work offset.&quot;)</td></tr>
+<tr><td><code>notices_mm</code>, <code>notices_inch</code></td><td>Comment texts written before the header in a program in millimeters or in inches, even with comments off (Estlcam's units to set)</td></tr>
+</tbody></table></div>
+<p>Refused in words when the post is put: a tool table or probing without its header line (&quot;The post's tool table is written where a line of its header is {tool_table}: add that line to the header.&quot;), <code>{tool_table}</code> or <code>{probe}</code> inside a longer line, and a value in braces the part does not have.</p>
+<p><code>cam_dialects</code> gives <code>probes_work_zero: true</code> for a dialect that probes the work zero when the setup asks (MillenniumOS, a post of your own with <code>probe</code> lines); the setup panel shows <em>Probe the Work Zero First</em> for them.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

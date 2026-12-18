@@ -1,0 +1,5 @@
+# A rounding whose contact leaves its wall before the end is cut by the bottom
+
+A fillet along a wall whose ball's contact leaves the wall across the wall's bottom edge short of the chain's end now ends on the bottom's plane. The rounding runs on past that edge on the wall's plane continued, and the bottom cuts it over both of its last pieces from the point where the contact left the wall. The bottom face grows up to the cut. A rounding of 1 at the junction of a keyhole-shaped body's stem walls with its bevelled head had edges with tolerances of 0.22 and 0.44 mm and faces reaching 0.29 mm below the bottom. No command or field changes.
+
+A check that refused every fillet or chamfer whose new edges lay off their faces by more than a tenth of the radius was tried and dropped. It refused results of other roundings that were right. It builds the keyhole body with MitCad's own extrusion, bevels and roundings and rounds its junction with 1. Expected: one valid solid, nothing below its bottom, the bottom end's tolerances within 1e-3 and the added volume within 0.01 of the stored design's 0.592.

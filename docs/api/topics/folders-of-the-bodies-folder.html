@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Folders of the Bodies folder – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="folders-of-the-bodies-folder">Folders of the Bodies folder</h1>
+<p>A body can be listed in a folder of its component's Bodies folder in the browser: organisation only, like its name, kept with the body in the design file (<code>&quot;folder&quot;: &quot;Glass&quot;</code> on the body's entry) and restored by undo. The <code>.f3d</code> import puts the file's bodies into the folders the file keeps them in, and names them as the file does.</p>
+<div class="table"><table>
+<thead><tr><th>Command</th><th>Fields</th><th>Effect</th></tr></thead>
+<tbody>
+<tr><td><code>set_body_folder</code></td><td><code>uid</code> (body), <code>folder</code> (a name; null or left out: the Bodies folder itself)</td><td>undo step <code>Move Body1 to Glass</code> / <code>Take Body1 out of its Folder</code> unless nothing changes; nothing recomputed; the body must exist at the marker; an empty name is refused</td></tr>
+</tbody></table></div>
+<ul>
+<li>A folder is a name: the bodies of a component with the same <code>folder</code> share it, and a folder no body names any more is gone. Folders do not nest.</li>
+<li>The <code>bodies</code> query lists <code>&quot;folder&quot;</code> for a body in one (left out otherwise).</li>
+<li>Body names are unique within a component (<code>rename_body</code> refuses a name another body of the same component has); bodies of different components may share one, as an imported design's do. A command that takes a body by name finds the first body of that name at the marker; give the uid where names repeat.</li>
+<li>The application's browser lists a component's folders under its Bodies folder, before the bodies in no folder, each with the bodies in it; a folder's eye shows whether a body in it is shown and shows or hides them all (their light bulbs, one undo step: <code>Hide Glass</code>; bodies that follow Show When stay as they are).</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

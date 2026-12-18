@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Draft of a swept body's ends – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="draft-of-a-swept-bodys-ends">Draft of a swept body's ends</h1>
+<ul>
+<li><strong>Two Sides and Symmetric refuse in words.</strong> A <code>draft</code> with <code>angle2</code> splits the body at the fixed plane and drafts each half. Where the geometry kernel cannot draft a half and gives no reason, or the halves join into an invalid body, the draft now refuses as One Side does: if a drafted face of that half leans out past the end of a free-form face (B-spline, Bezier, revolution or extrusion surface) and even that face, continued, does not meet it, the message is &quot;draft failed on a face; the drafted face beside it leans out past the end of this curved face, and continued past its end the curved face does not meet the drafted face; draft by a smaller angle or the other way&quot;, and the curved face is marked by its name on the body drafted (a piece the split cut, <code>X#k</code>, is named by its face <code>X</code>). Otherwise the kernel's failure stands as before.</li>
+<li>The drafted geometry is right: mirrored, the two results cut each other to nothing, every face but the drafted sphere measures the same, the edges' curves on the sphere lie within 3e-8 mm of the edges, and the sphere face's exact area (radius 32 where y ≥ 0, z ≥ 0 and -16 ≤ x ≤ 16 + z tan 15) is 1814.994 mm², as the left end's measures, while BRepGProp gives 1828.63 mm² for the right end's. R / 3 times the 13.64 mm² is the 148 mm³.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interference checks kept in the document – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="interference-checks-kept-in-the-document">Interference checks kept in the document</h1>
+<p>Without <code>bodies</code> (left out or empty) it checks every body at the timeline marker when it runs, so bodies added after it was kept are checked too. It changes no body and no feature.</p>
+<pre><code class="language-json">{&quot;type&quot;: &quot;interference&quot;, &quot;bodies&quot;: [&quot;F2.b0&quot;, &quot;F4.b0&quot;]}
+{&quot;type&quot;: &quot;interference&quot;, &quot;bodies&quot;: [{&quot;body&quot;: &quot;F2.b0&quot;, &quot;occurrence&quot;: &quot;O1&quot;}, {&quot;body&quot;: &quot;F2.b0&quot;, &quot;occurrence&quot;: &quot;O2&quot;}]}</code></pre>
+<p>It is not drawn in the view: <code>add_analysis</code> keeps it not shown and leaves the shown analysis shown, <code>edit_analysis</code> with <code>&quot;visible&quot;: true</code> and <code>set_analysis_visible</code> showing it are refused in words (&quot;an interference check is not shown in the view: open it to run it&quot;), hiding it changes nothing. Its file form always has <code>&quot;visible&quot;: false</code>; a file that leaves <code>visible</code> out loads it not shown, and a shown section after it stays shown.</p>
+<p>The <code>interference</code> query with <code>name</code> runs a kept check on its bodies and answers as for <code>bodies</code> given; with both <code>name</code> and <code>bodies</code> it is refused, as is a name that is no interference check. Other fields of the definition, and a body listed twice, are refused in commands and in design files. <code>add_analysis</code> and <code>edit_analysis</code> refuse a body that is not there at the marker. While a kept check's body is gone (deleted, or past the marker) the <code>analyses</code> query gives its <code>error</code> in words without the body's id (&quot;one of its bodies is not in the design at the timeline marker: edit the check to choose its bodies again&quot;, &quot;2 of its bodies …&quot;), the query by its name is refused with the same words, and the check stays until it is edited or the body comes back (an undo). A body's occurrence that is gone (deleted, or placing another component since) is said the same way, after the gone bodies: &quot;the occurrence of one of its bodies is not in the design at the timeline marker: edit the check to choose its bodies again&quot;, &quot;the occurrences of 2 of its bodies …&quot;. Moving an occurrence into another component (<code>reparent_occurrence</code>) takes the paths through it along.</p>
+<p>The application's Inspect › Interference (&quot;Interference checks kept in the Analysis folder&quot;) keeps the check on OK and opens it from the Analysis folder to run it again.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section curves in sketches – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="section-curves-in-sketches">Section curves in sketches</h1>
+<p><code>sketch.project</code> with <code>&quot;section&quot;: true</code> adds the curves where the sketch's plane cuts a face (<code>source</code>, a face name; every face of a name without <code>#k</code>) instead of the face's projected boundary:</p>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;sketch.project&quot;, &quot;sketch&quot;: &quot;F5&quot;, &quot;source&quot;: &quot;F2:side(c3)&quot;, &quot;body&quot;: &quot;F2.b0&quot;,
+ &quot;linked&quot;: true, &quot;section&quot;: true}</code></pre>
+<ul>
+<li>The fields are <code>sketch.project</code>'s: <code>body</code>, <code>linked</code>, and <code>occurrence</code> and <code>context</code> for a face of another component (<a href="../topics/geometry-of-other-components.html">Geometry of other components</a>); the sketch's plane is moved into that component's coordinates, cut there, and the curves moved back.</li>
+<li>The kernel cuts each face by itself: a line, circle or ellipse per piece; B-spline pieces that meet end to end where no other piece ends (a thread's faces cut along its axis) become one B-spline, exactly. The curves come in as <code>sketch.project</code> makes entities: fixed reference geometry, ends that meet sharing a point.</li>
+<li>A linked section is recorded as a projection with <code>&quot;section&quot;: true</code> in the sketch's <code>projections</code>; it is recomputed from the body at every evaluation and its entities follow it as a linked projection's do (each the fresh curve of its kind most like it; one that finds none keeps its last geometry and the sketch warns). A face the plane no longer cuts is a lost source.</li>
+<li>Linked, the record is a projection with <code>&quot;section&quot;: true</code> whose source is the edge, and its points follow the fresh crossings.</li>
+<li>Another sketch's curve or point: <code>source</code> as in <a href="../topics/projecting-another-sketchs-curves-and-points.html">Projecting another sketch's curves and points</a>, without <code>body</code>; the entities are the points where the plane crosses the curve where its sketch solved it (lines and conics exactly, splines and helices by sign changes refined by bisection; a curve lying in the plane gives its ends, a point on the plane itself), in the curve's order. A single curve the plane does not cross is refused (<code>the sketch's plane does not cross c4 of Sketch1</code>); of a whole sketch, the curves it does not cross are left out. Linked, each is a projection with <code>&quot;section&quot;: true</code> whose source is the curve, and its points follow the fresh crossings when the source sketch changes. One edit, one undo step (<code>Section Curves to Sketch2</code>). The app's Intersect sends it for another sketch's curves and points, or a whole sketch picked in the browser.</li>
+<li>A whole body (Intersect): no <code>source</code>, <code>body</code> given. The kernel cuts all of the body's faces (<code>section_curves</code> without a face) and the pieces come in grouped by the face they lie on: each face's pieces are a section of that face of their own (linked: one projection record per face, as a face's section would be), a B-spline joined across faces one of its first face with the others as its <code>chain</code>, and pieces on faces without names unlinked. One edit, one undo step (<code>Section Curves to Sketch1</code>). Each record follows its face; a face the body gains later in the plane adds nothing.</li>
+<li>Refused: a vertex (<code>a section's source is a face, an edge or a body</code>); a face or edge that is not before the sketch or that the plane does not cut (<code>the sketch's plane does not cut it (or nothing named so is before the sketch)</code>); a body the plane does not cut (<code>the sketch's plane does not cut the body</code>); <code>sketch.project</code> without <code>source</code> and without <code>section</code> (<code>needs a source</code>).</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

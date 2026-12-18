@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tears on the cut sheet and in Flat Pattern views – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="tears-on-the-cut-sheet-and-in-flat-pattern-views">Tears on the cut sheet and in Flat Pattern views</h1>
+<p>A Tear bend relief's slit (the type <code>slit</code>, &quot;Tear bend relief, and Contour Flange's sizes in the view&quot;) is one cut line in every output of a Flat Pattern, as in its <code>tears</code> and its DXF. The Flat Pattern's <code>regions</code> and <code>area</code> keep the slit's notch as the body has it.</p>
+<ul>
+<li><strong>Cut sheet.</strong> A flat part's outline is closed across each slit's mouth: the slit's sides and its 0.00001 mm bottom are gone, the outline runs on across the mouth, and a loop with a curve that is no line or circle is closed so too. Each tear is an open cut line of the part (after a kerf bend's slits; <code>tears</code> counts them), cut once: on the inner cut layer of <code>export_cut_sheet</code>'s DXF. The <code>cut_sheet</code> query's parts add, with <code>geometry</code>, <code>cut_lines</code> (<code>[{&quot;line&quot;: [a, b], &quot;length&quot;}]</code> on the sheet: a kerf bend's slits, the tears and straight Cut marks). The cutting check (<code>cut_sheet_cutting</code>) refuses a part with tears in words: &quot;A component has a Tear bend relief's slits, which a plasma torch cannot cut: export the cut sheet as DXF for a laser instead, or choose a Rectangular or Round relief.&quot;</li>
+<li><strong>Drawing views.</strong> A Flat Pattern view leaves out the projected edges of each slit's notch, visible and hidden: an edge all inside the slit (its bottom, its shorter side, the thickness's edges seen end on) and the part of a side that runs on past the mouth between the mouth and the bottom (within 0.000001 mm of the slit's band). The tear's line is drawn in their place as a visible edge, cut by a detail's circle and breaks as the view's edges are. The <code>drawing</code> query's <code>flat_pattern</code> adds <code>tears</code> (<code>[{&quot;line&quot;: [a, b], &quot;length&quot;}]</code>, its ends on the sheet, its length in model mm).</li>
+<li><strong>Unchanged.</strong> Rectangular and Round bend reliefs, corner reliefs and Legacy Tear Slot reliefs are drawn and cut as before: only a notch the clearance wide is a tear.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

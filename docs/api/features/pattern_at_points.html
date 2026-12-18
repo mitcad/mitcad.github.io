@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>pattern_at_points – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="pattern_at_points"><code>pattern_at_points</code></h1>
+<p>Repeats bodies (<code>objects.type:&quot;bodies&quot;, bodies:[BodyUid]</code>), features (<code>features:[FeatureUid]</code>), or shared component occurrences (<code>objects.type:&quot;components&quot;, occurrences:[&quot;O1/O2&quot;,…]</code>).</p>
+<p>A feature definition of type <code>pattern_at_points</code> is the <code>def</code> of <a href="../commands/add_feature.html">add_feature</a> and <a href="../commands/edit_feature.html">edit_feature</a>, and what the <code>feature</code> query gives; its section: <a href="../topics/feature-definitions.html#pattern_at_points">Feature definitions › pattern_at_points</a>.</p>
+<h2 id="fields">Fields</h2>
+<p>The section below describes its fields.</p>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;add_feature&quot;,
+  &quot;def&quot;: {
+    &quot;compute&quot;: &quot;adjust&quot;,
+    &quot;context&quot;: &quot;&quot;,
+    &quot;objects&quot;: {
+      &quot;features&quot;: [
+        &quot;F3&quot;,
+        &quot;F4&quot;
+      ],
+      &quot;type&quot;: &quot;features&quot;
+    },
+    &quot;targets&quot;: [
+      {
+        &quot;point&quot;: {
+          &quot;point&quot;: &quot;p1&quot;,
+          &quot;sketch&quot;: &quot;F5&quot;
+        }
+      },
+      {
+        &quot;occurrence&quot;: &quot;O1/O2&quot;,
+        &quot;point&quot;: &quot;F6&quot;
+      }
+    ],
+    &quot;type&quot;: &quot;pattern_at_points&quot;
+  }
+}</code></pre>
+<h2 id="in-the-reference">In the reference</h2>
+<pre><code class="language-json">{&quot;type&quot;:&quot;pattern_at_points&quot;,
+ &quot;objects&quot;:{&quot;type&quot;:&quot;features&quot;,&quot;features&quot;:[&quot;F3&quot;,&quot;F4&quot;]},
+ &quot;targets&quot;:[{&quot;point&quot;:{&quot;sketch&quot;:&quot;F5&quot;,&quot;point&quot;:&quot;p1&quot;}},
+            {&quot;point&quot;:&quot;F6&quot;,&quot;occurrence&quot;:&quot;O1/O2&quot;}],
+ &quot;context&quot;:&quot;&quot;, &quot;compute&quot;:&quot;adjust&quot;}</code></pre>
+<p>Repeats bodies (<code>objects.type:&quot;bodies&quot;, bodies:[BodyUid]</code>), features (<code>features:[FeatureUid]</code>), or shared component occurrences (<code>objects.type:&quot;components&quot;, occurrences:[&quot;O1/O2&quot;,…]</code>). Body and feature sources belong to the feature's component; component sources may be elsewhere in the assembly, provided the new occurrence does not create a component cycle. Originals remain. Each target adds one translated copy of the entire source group, preserving relative positions and orientation. Features replay their tools and operations, including grouped fillets/chamfers, rather than duplicating the resulting cut body. An unreachable feature copy fails with its target number.</p>
+<p>The anchor is automatic unless <code>anchor:{point:GeomRef, occurrence?:&quot;O1&quot;}</code> is given. Remove <code>anchor</code> to restore Automatic. The deterministic policies are:</p>
+<ul>
+<li>Components: centre of the axis-aligned bounds of the selected occurrence origins; one component uses its local origin at its current placement.</li>
+<li>Feature groups containing holes: centre of the bounds of all selected holes' placement/start points. Other selected features, including fillets and chamfers, do not move this anchor. Hole depth never substitutes a tool midpoint.</li>
+<li>Feature groups of threads only: centre of the bounds of the middles of the faces they thread (<code>thread_faces</code>); the copies go on the faces at those faces' places moved to each target, as a pattern or mirror of a thread alone does.</li>
+<li>Other bodies/features: centre of the union of source body/tool bounds. A group consisting only of finishing features uses the bodies those features changed.</li></ul>
+<p><code>point</code> is the normal geometry reference: a sketch point, construction point, vertex, origin, fixed point, or a resolvable edge centre/midpoint. Keep references to retain associativity. <code>occurrence</code> names the point's frame by an absolute path from the root; an explicit empty path means the root. If omitted, coordinates belong to the feature's component. <code>context</code> identifies the feature component's displayed occurrence; if omitted, its first occurrence is used. Invalid explicit paths never fall back to the origin. Point and source edits recompute placements; missing or unavailable references produce a failed feature without stale copies.</p>
+<p>Duplicate references are rejected. Distinct references resolving to the same position, or to the source anchor, fail explicitly (distance below 1e-7 mm). Other geometric overlap follows normal pattern semantics: separate body or component instances remain separate; feature tools use their normal booleans. One to 10000 targets are supported. Reordering component targets preserves each instance's UID; removing a target removes its occurrence. Suppression, rollback and failure make generated occurrences unavailable, including to downstream moves and joints. Undo and design files preserve ownership and shared definitions.</p>
+<p>Preview adds <code>anchor:{point:[x,y,z],world:[x,y,z],mode,policy}</code> and the normal pattern <code>elements</code> (identity first). <code>mode</code> is <code>automatic</code> or <code>selected</code>; <code>policy</code> is <code>component_origins</code>, <code>hole_placements</code>, <code>thread_faces</code>, <code>source_bounds</code> or <code>selected_point</code>. <code>instances:[{body,occurrence,transform,visible}]</code> lists added occurrence/body pairs with 4×4 world-transform rows. <code>removed_instances:[{body,occurrence}]</code> removes existing pairs during an edit preview; unchanged shared body IDs stay in <code>bodies</code>.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

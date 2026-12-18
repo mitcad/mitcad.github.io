@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mirror and patterns in a 3D sketch – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="mirror-and-patterns-in-a-3d-sketch">Mirror and patterns in a 3D sketch</h1>
+<p>A 3D sketch has Mirror, Rectangular Pattern and Circular Pattern of its own points and curves, with the transforms of the body commands: a reflection across a plane; moves along one to three directions with a spacing or an extent and a count each; turns about an axis with a total angle and a count, and again about a second axis. The copies are editable points and curves of the sketch, which other relations, dimensions and features use like any other; every solve binds each copy to its original, so the copies follow every edit of the originals and of the pattern's distances and angles (parameters of the sketch) and add no degrees of freedom.</p>
+<pre><code>{&quot;cmd&quot;: &quot;sketch3d.mirror&quot;, &quot;sketch&quot;: &quot;F1&quot;, &quot;entities&quot;: [&quot;c1&quot;, &quot;c2&quot;, &quot;p7&quot;],
+ &quot;plane&quot;: {&quot;frame&quot;: &quot;x&quot;}}
+{&quot;cmd&quot;: &quot;sketch3d.rectangular_pattern&quot;, &quot;sketch&quot;: &quot;F1&quot;, &quot;entities&quot;: [&quot;c1&quot;],
+ &quot;directions&quot;: [{&quot;along&quot;: {&quot;reference&quot;: &quot;z&quot;}, &quot;count&quot;: 3, &quot;distance&quot;: &quot;10 mm&quot;},
+                {&quot;along&quot;: {&quot;frame&quot;: &quot;x&quot;}, &quot;count&quot;: 2, &quot;distance&quot;: &quot;40 mm&quot;, &quot;extent&quot;: true}]}
+{&quot;cmd&quot;: &quot;sketch3d.circular_pattern&quot;, &quot;sketch&quot;: &quot;F1&quot;, &quot;entities&quot;: [&quot;c3&quot;],
+ &quot;axes&quot;: [{&quot;axis&quot;: {&quot;reference&quot;: {&quot;body&quot;: &quot;F2.b0&quot;, &quot;edge&quot;: &quot;E{…}&quot;}}, &quot;count&quot;: 6, &quot;angle&quot;: &quot;360 deg&quot;},
+          {&quot;axis&quot;: {&quot;frame&quot;: &quot;x&quot;}, &quot;count&quot;: 3, &quot;angle&quot;: &quot;90 deg&quot;, &quot;symmetric&quot;: true}]}
+→ {&quot;pattern&quot;: &quot;k9&quot;, &quot;entities&quot;: [...], &quot;points&quot;: [...], &quot;curves&quot;: [...],
+   &quot;constraints&quot;: [&quot;k9&quot;], &quot;parameters&quot;: [...], &quot;status&quot;: {...}}
+{&quot;cmd&quot;: &quot;sketch3d.edit_pattern&quot;, &quot;sketch&quot;: &quot;F1&quot;, &quot;pattern&quot;: &quot;k9&quot;,
+ &quot;directions&quot;: [{&quot;along&quot;: {&quot;reference&quot;: &quot;z&quot;}, &quot;count&quot;: 5},
+                {&quot;along&quot;: {&quot;frame&quot;: &quot;x&quot;}, &quot;count&quot;: 2, &quot;distance&quot;: &quot;-25 mm&quot;}]}</code></pre>
+<div class="table"><table>
+<thead><tr><th>Command</th><th>Fields</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>sketch3d.mirror</code></td><td><code>sketch</code>; <code>entities</code> (points and lines, arcs, circles and splines, <code>p&lt;n&gt;</code>, <code>c&lt;n&gt;</code>: a curve's points go with it); <code>plane</code> (below; the sketch's YZ plane, <code>{&quot;frame&quot;: &quot;x&quot;}</code>, when left out)</td><td>one undo step <code>Mirror in 3DSketch1</code>; <code>pattern</code> (its id <code>k&lt;n&gt;</code>), and the edit's <code>entities</code>, <code>points</code>, <code>curves</code>, <code>constraints</code>, <code>dimensions</code>, <code>parameters</code> and <code>status</code></td></tr>
+<tr><td><code>sketch3d.rectangular_pattern</code></td><td><code>sketch</code>; <code>entities</code>; <code>directions</code>: one to three of {<code>along</code> (below; the sketch's X, Y and Z axis for the first, second and third when left out), <code>count</code> (instances along it, the originals' included), <code>distance</code> (value: the spacing, or with <code>extent</code> true the distance from the first instance to the last; negative against the direction), <code>extent</code>, <code>symmetric</code> (the originals in the middle of an odd count)}</td><td>as <code>sketch3d.mirror</code>'s, <code>Rectangular Pattern in 3DSketch1</code></td></tr>
+<tr><td><code>sketch3d.circular_pattern</code></td><td><code>sketch</code>; <code>entities</code>; <code>axes</code>: one or two of {<code>axis</code> (below; the sketch's Z axis for the first when left out; the second is needed), <code>count</code>, <code>angle</code> (value: the total angle; a full turn spreads the instances evenly, a smaller one puts the last at the angle; a full turn when left out), <code>symmetric</code>}</td><td>as <code>sketch3d.mirror</code>'s, <code>Circular Pattern in 3DSketch1</code></td></tr>
+<tr><td><code>sketch3d.edit_pattern</code></td><td><code>sketch</code>; <code>pattern</code> (<code>k&lt;n&gt;</code>); a Mirror's <code>plane</code>, or a rectangular pattern's <code>directions</code>, or a circular pattern's <code>axes</code>, as they are to be (a <code>distance</code> or <code>angle</code> left out keeps its parameter; nothing given changes nothing)</td><td>one undo step <code>Edit Pattern in 3DSketch1</code>: instances that stay keep their copies and ids, new ones get theirs, those gone take theirs with them</td></tr>
+</tbody></table></div>
+<p>A plane, direction or axis is <code>{&quot;frame&quot;: &quot;x&quot;}</code>, <code>&quot;y&quot;</code> or <code>&quot;z&quot;</code> (the sketch's own axis through its origin; for a mirror the plane through its origin square to that axis: <code>z</code> the sketch plane, <code>x</code> its YZ, <code>y</code> its ZX plane), or <code>{&quot;reference&quot;: …}</code>: a reference of the sketch's component as the body commands take it (&quot;References to geometry&quot;): an origin plane or axis (<code>&quot;yz&quot;</code>, <code>&quot;z&quot;</code>, the design's, which a tilted sketch's own are not), a construction plane or axis (<code>&quot;F5&quot;</code>), a planar face or an edge (<code>{&quot;body&quot;, &quot;face&quot;}</code>, <code>{&quot;body&quot;, &quot;edge&quot;}</code>: a straight edge, or a circular edge's axis), a face of revolution's axis, another sketch's line (<code>{&quot;sketch&quot;, &quot;curve&quot;}</code>). It is checked as the body patterns check theirs and found in the sketch's frame at every evaluation; a curve of the sketch itself is refused, since its solve moves it.</p>
+<ul>
+<li><strong>Copies.</strong> A reflection turns an arc's sense: its copy runs from the image of the original's end to the image of its start about the image of its normal. Copies of arcs and circles have free normals (the image of a frame axis is no frame axis in general); a circle's copy keeps its original's radius and the image of its normal; an open fit-point spline's copy has free ends held at the images of the original's end tangents, so a tangency or a dragged tangent of the original carries over. Points the originals share are shared in each copy. Ellipses, elliptical arcs, texts and reference curves are refused in words.</li>
+<li><strong>Bindings.</strong> The solver's <code>Image</code> (a copy point the image of its original under the instance's rigid map, three linear rows; an arc copy's end two, across its radius), <code>ImageNormal</code> and <code>ImageTangent</code> relations, owned by the pattern; each solve starts the copies at the images of their originals, so a copy stays on its original's branch.</li>
+<li><strong>Deleting.</strong> Deleting an original deletes its copies; deleting a copy takes it out of its instance, also when the pattern is edited later (below); <code>sketch3d.remove</code> of the pattern's <code>k&lt;n&gt;</code> removes the pattern and leaves its copies, unbound.</li>
+<li><strong>Convert to 2D.</strong> A 3D sketch in its sketch plane converts with its patterns' copies as geometry of the 2D sketch, no longer bound; a note says so for each.</li></ul>
+<p>The definition keeps them in <code>patterns</code> of the <code>spatial_sketch</code> (<code>{&quot;id&quot;: &quot;k9&quot;, &quot;type&quot;: &quot;rectangular_pattern&quot;, &quot;directions&quot;: [...], &quot;originals&quot;: [&quot;c1&quot;], &quot;copies&quot;: [...]}</code>); older files have none.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

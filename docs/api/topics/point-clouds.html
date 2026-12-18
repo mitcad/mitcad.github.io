@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Point clouds – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="point-clouds">Point clouds</h1>
+<p>A point cloud is the points of a scan kept in the design as a reference: to model from, and to check a made part against its design with <a href="../topics/point-clouds.html#point-cloud-deviation">Point Cloud Deviation</a>. It is not a body: no feature refers to it, and it is never exported; the <a href="../topics/point-cloud-tools.html">point cloud tools</a> align it, filter it into a new cloud and rebuild it as a mesh body (a base feature holding the triangles, which does not refer to the cloud). Inserting, moving, showing, hiding, renaming and deleting one is an undo step that recomputes nothing. The points are embedded in the design file (no path is kept), single precision relative to the cloud's own origin (double precision, the middle of the points' box when they came in), so a scan far from the design's origin keeps micrometre detail. A cloud is placed in a component (the occurrence it is in, from the root) and moved there by a rigid motion: a point's place in the design is the occurrence's transform after the cloud's placement, applied to the origin plus the point.</p>
+<p>Files:</p>
+<div class="table"><table>
+<thead><tr><th>File</th><th>Read</th></tr></thead>
+<tbody>
+<tr><td>PLY (any name starting <code>ply</code>)</td><td>ASCII, binary little-endian and binary big-endian: the <code>vertex</code> element's <code>x</code>, <code>y</code>, <code>z</code> (any numeric type) and its colour (<code>red</code>/<code>green</code>/<code>blue</code>, <code>r</code>/<code>g</code>/<code>b</code> or <code>diffuse_*</code>; bytes, 16-bit values or 0 to 1 floats); other properties and elements (faces, edges) passed over, also before the vertices</td></tr>
+<tr><td>XYZ, PTS, TXT</td><td>a point per line, <code>x y z</code>, then optionally <code>r g b</code> (six numbers) or an intensity and <code>r g b</code> (seven or more, as PTS writes it); spaces, tabs, commas or semicolons between; <code>#</code> and <code>//</code> comment lines, a PTS count line and a header line skipped</td></tr>
+<tr><td>CSV (by a <code>.csv</code> name)</td><td>a header naming the columns (<code>x</code>, <code>y</code>, <code>z</code>, and <code>r</code>, <code>g</code>, <code>b</code> or <code>red</code>, <code>green</code>, <code>blue</code>, any case and order), else as XYZ</td></tr>
+</tbody></table></div>
+<p>A point that is not three finite numbers is left out and counted in a warning. A file with more points than <code>max_points</code> is thinned evenly (every n-th point, starting with the first) with a warning; a file of more than 1 GB, no points or a damaged PLY header is refused in words, at once, also a PLY element up to the vertices that counts more items than the file has bytes or has items but no properties.</p>
+<div class="table"><table>
+<thead><tr><th>Command</th><th>Fields</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>insert_point_cloud</code></td><td><code>path</code> (a file) or <code>data</code> (its bytes, base64, with <code>file_name</code>, which also tells CSV from XYZ), <code>name</code> (the next free <code>PointCloud&lt;n&gt;</code>), <code>occurrence</code> (the component's occurrence path from the root, <code>&quot;O1/O4&quot;</code>; the active component's first occurrence when left out, the root while the root is active), <code>unit</code> (<code>mm</code> default, <code>cm</code>, <code>m</code>, <code>in</code>, <code>ft</code>: point cloud files say nothing of their unit), <code>max_points</code> (2 000 000; at most 20 000 000)</td><td><code>name</code>, <code>count</code> (points kept), <code>file_points</code> (points in the file), <code>warnings</code>. Undo step <code>Insert PointCloud1</code>. A name taken is refused</td></tr>
+<tr><td><code>move_point_cloud</code></td><td><code>name</code>, <code>rotate</code> ({<code>origin</code> (the component's origin), <code>axis</code>, <code>angle</code> (degrees)}), <code>translate</code> ([x, y, z] mm): turned, then moved, in its component, after its placement</td><td><code>{}</code>. Undo step <code>Move PointCloud1</code>; a motion that moves nothing is none</td></tr>
+<tr><td><code>place_point_cloud</code></td><td><code>name</code>, <code>occurrence</code> (another component's occurrence path; <code>&quot;&quot;</code> the root), <code>reset</code> (true: back where it came in, no placement)</td><td><code>{}</code></td></tr>
+<tr><td><code>set_point_cloud_visible</code></td><td><code>name</code>, <code>visible</code></td><td><code>{}</code>. Undo step <code>Show …</code>/<code>Hide …</code></td></tr>
+<tr><td><code>rename_point_cloud</code></td><td><code>name</code>, <code>new_name</code></td><td><code>{}</code>. The deviations of the cloud follow it</td></tr>
+<tr><td><code>delete_point_cloud</code></td><td><code>name</code></td><td><code>{}</code>. A deviation of it then says that it is gone</td></tr>
+</tbody></table></div>
+<div class="table"><table>
+<thead><tr><th>Query</th><th>Fields</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>point_clouds</code></td><td>—</td><td>per cloud, in the order inserted: <code>name</code>, <code>visible</code>, <code>occurrence</code>, <code>placement</code> ({<code>linear</code> row by row, <code>translation</code>}), <code>origin</code>, <code>file_name</code>, <code>file_points</code>, <code>count</code>, <code>colored</code>, <code>bounds</code> ([min, max] in design coordinates at the marker)</td></tr>
+<tr><td><code>point_cloud_points</code></td><td><code>name</code></td><td><code>name</code>, <code>count</code>, <code>points</code> (base64 of little-endian 32-bit floats, x, y, z per point from the origin), <code>linear</code> and <code>translation</code> (the transform into the design, the origin included), <code>colors</code> (base64 of r, g, b bytes per point, or null)</td></tr>
+<tr><td><code>point_cloud_deviation</code></td><td>as <a href="../topics/point-clouds.html#point-cloud-deviation">Point Cloud Deviation</a> below</td><td>the statistics</td></tr>
+</tbody></table></div>
+<p>In the design file: <code>point_clouds</code>. The <code>.serp</code> import brings a file's point clouds in as such items, and so does the <code>.solidcraft</code> import. A design turned by Reorient turns each cloud's placement with its component. When the cloud's occurrence, or one above it, is moved to another parent (<a href="../topics/moving-an-occurrence-to-another-parent.html">Moving an occurrence to another parent</a>), the cloud's <code>occurrence</code> follows it in the same undo step (<code>updated</code> names the cloud), so it stays where it is in the design and a deviation kept of it measures the same points.</p>
+<h2 id="point-cloud-deviation">Point Cloud Deviation</h2>
+<p>Each sampled point's distance from a body's faces (<code>body</code>, a uid; only the faces named in <code>faces</code>, when given), measured on the exact faces, their edges and vertices, never a tessellation (with <code>faces</code>), the cloud's points taken into the body's own coordinates where Print Analysis places the body (its first shown occurrence). With a sign (<code>signed</code>), a point inside the material is negative and one outside positive; a sign needs a body that encloses a volume (a closed solid): asked of an open surface or a mesh it is refused in words (&quot;the body encloses no volume … measure the deviation without a sign&quot;); left out, a closed solid is signed and anything else is not. A cloud larger than <code>max_samples</code> is sampled every n-th point. Run inside a model job, the query reports its progress between the kernel's calls (4096 points each) and stops when the job is cancelled. It changes nothing in the design.</p>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td><code>cloud</code></td><td>the point cloud's name</td></tr>
+<tr><td><code>body</code></td><td>a body uid</td></tr>
+<tr><td><code>faces</code></td><td>face names; every face of the body when left out</td></tr>
+<tr><td><code>tolerance</code></td><td>mm, greater than zero (0.1)</td></tr>
+<tr><td><code>max_samples</code></td><td>1 to 2 000 000 (100 000)</td></tr>
+<tr><td><code>signed</code></td><td>true, false, or left out (signed for a closed solid)</td></tr>
+<tr><td><code>worst</code></td><td>the query only: how many farthest points to list (10)</td></tr>
+<tr><td><code>distances</code></td><td>the query only: each sampled point's distance too (false)</td></tr>
+</tbody></table></div>
+<p>The answer: <code>cloud</code>, <code>body</code>, <code>body_name</code>, <code>signed</code>, <code>tolerance</code>, <code>points</code> (the cloud's), <code>step</code> (every <code>step</code>-th point was measured), <code>sampled</code>, <code>measured</code>, <code>failures</code>, <code>mean_abs_mm</code>, <code>mean_signed_mm</code> (the plain mean without a sign), <code>rms_mm</code>, <code>max_abs_mm</code>, <code>min_mm</code>, <code>max_mm</code>, <code>within_tolerance</code> (|d| ≤ tolerance), <code>within_tolerance_fraction</code>, <code>outside</code>, <code>inside</code>, <code>on_boundary</code> (|d| ≤ 1e-6 mm), <code>worst</code> (the farthest first: <code>index</code> in the cloud, <code>point</code> and <code>closest</code>, the nearest point of the faces, in design coordinates, and the signed <code>distance</code>), and with <code>distances</code> one number per sampled point in the cloud's order (the <code>i</code>-th is point <code>i * step</code>'s; <code>null</code> where it failed). A cloud or body that is gone is refused in words.</p>
+<p>A deviation is kept in the document as an analysis with <code>&quot;type&quot;: &quot;point_cloud_deviation&quot;</code> (default name <code>Deviation1</code>, …): the fields above but <code>worst</code> and <code>distances</code>, and <code>limit</code> (mm, the colour scale's; left out: the farthest distance measured):</p>
+<pre><code class="language-json">{&quot;type&quot;: &quot;point_cloud_deviation&quot;, &quot;cloud&quot;: &quot;PointCloud1&quot;, &quot;body&quot;: &quot;F2.b0&quot;,
+ &quot;tolerance&quot;: 0.1, &quot;max_samples&quot;: 100000, &quot;signed&quot;: true}</code></pre>
+<p>With <code>faces</code> only those faces are measured from, as the query does, and the analysis keeps them: <code>&quot;faces&quot;: [&quot;F2:end(r{c1})&quot;]</code>. A point's sign still comes from the whole body (inside or outside its material); a face name the body no longer has makes the measuring fail in words.</p>
+<p>The <code>analyses</code> query gives it <code>error</code> while its cloud or body is not there (&quot;the point cloud Scan is gone&quot;). In the application: Inspect › Point Cloud Deviation and Insert › Point Cloud (app/COMMANDS.md &quot;Point Clouds&quot;, &quot;Point Cloud Deviation&quot;).</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

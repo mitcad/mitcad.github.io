@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAM: LinuxCNC on a lathe with a remapped T word – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="cam-linuxcnc-on-a-lathe-with-a-remapped-t-word">CAM: LinuxCNC on a lathe with a remapped T word</h1>
+<p>GitHub mitcad/: a LinuxCNC lathe whose T word is remapped to load the tool and apply its geometry and wear offsets reads a bare <code>T3</code> as tool 3 without wear, and a G43 after the change applies the geometry alone. Two turning dialects write for such a lathe, listed by <code>cam_dialects</code> with <code>&quot;lathe&quot;: true</code> after <code>linuxcnc_turning</code>, taken as a lathe's <code>controller</code>, a setup's <code>dialect</code> and <code>cam_post</code>'s <code>dialect</code> (opt-in: nothing chooses them by itself):</p>
+<div class="table"><table>
+<thead><tr><th>Id</th><th>Label</th><th>Station 3, offset number 13</th></tr></thead>
+<tbody>
+<tr><td><code>linuxcnc_turning_t_station_offset</code></td><td>LinuxCNC (turning, T remap: station, offset)</td><td><code>T0313</code></td></tr>
+<tr><td><code>linuxcnc_turning_t_offset_station</code></td><td>LinuxCNC (turning, T remap: offset, station)</td><td><code>T1303</code> (the order of LinuxCNC's <code>lathe-fanucy</code> sample)</td></tr>
+</tbody></table></div>
+<ul>
+<li><strong><code>cam_post</code>:</strong> the <code>linuxcnc_turning</code> program line for line (<code>.ngc</code>, motion, G33 threads with K, <code>G30</code> alone before each change with <code>change_g30</code>, the spindle started again after each change, coolant), but each tool change is the T word alone with two digits each, no <code>M6</code> (the T word is the whole change, as on a Fanuc lathe) and no G43 whatever <code>post.tool_length_offset</code> says (the remap applies the offsets), and the program's list of tools names each tool by the same word (<code>(T0313 THREADING TOOL)</code>). A tool without an offset number of its own takes its station's (<code>T0303</code>); a design's machine tool takes its own as <code>offset</code> (<a href="../topics/cam-a-lathe-tools-own-offset-number.html">CAM: a lathe tool's own offset number</a>). Read back as LinuxCNC reads it.</li>
+<li><strong>Refused in words before posting:</strong> a station or offset number outside 1 to 99 (&quot;Thread: the tool's turret station and offset number must each be from 1 to 99 to fit the remapped T word.&quot;, after the tools' own check, &quot;A turret station must be from 1 to 99.&quot;); the rest as <code>linuxcnc_turning</code>, naming the dialect (&quot;LinuxCNC (turning, T remap: station, offset) has flood and mist coolant here, no air blast.&quot;).</li>
+<li><code>linuxcnc_turning</code> and <code>fanuc_turning</code> write as before.</li></ul>
+<p>The controller's expected configuration (the INI lines, the prolog and the remap's G-code for both orders) is in docs/cam.md, &quot;Turning&quot;.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

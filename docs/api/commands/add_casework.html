@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>add_casework – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="add_casework"><code>add_casework</code></h1>
+<p>Makes a cabinet, a box or a drawer of wooden panels in one undo step (Casework Cabinet, Box or Drawer): each panel a Box feature and a body named after the part (Left Side, Shelf 1, Back, Lid, Drawer Front, ...), joined by wood_joint features (dados, rabbets, box joints, dovetails) that grow each panel into the other part and cut the other part. Its sizes are parameters of its own in a parameter group (Cabinet1_Width, Cabinet1_Thickness, ...), which the panels and joints use: set_parameter of one updates every panel and joint. The width runs along x, the depth along y (the front at y = 0), the height along z from z = 0. Nothing stays when it is refused (in words: a size too small for the panels, a field the type does not use).</p>
+<p>A command of <a href="../topics/casework.html">Casework</a>. Run as <code>{&quot;cmd&quot;: &quot;add_casework&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>depth</code></td><td>number or string</td><td>mm or rad</td><td></td><td>yes</td><td>Outside, along y, front to back: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (&quot;40 mm&quot;, &quot;w / 2&quot;, &quot;90 deg&quot;)</td></tr>
+<tr><td><code>height</code></td><td>number or string</td><td>mm or rad</td><td></td><td>yes</td><td>Outside, along z: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (&quot;40 mm&quot;, &quot;w / 2&quot;, &quot;90 deg&quot;)</td></tr>
+<tr><td><code>type</code></td><td>one of <code>cabinet</code>, <code>box</code>, <code>drawer</code></td><td></td><td></td><td>yes</td><td>cabinet: sides, top, bottom, shelves, a back and doors; box: four sides on a bottom, with a lid; drawer: a box without a lid, with a front over it and room for its slides</td></tr>
+<tr><td><code>width</code></td><td>number or string</td><td>mm or rad</td><td></td><td>yes</td><td>Outside, along x: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (&quot;40 mm&quot;, &quot;w / 2&quot;, &quot;90 deg&quot;)</td></tr>
+<tr><td><code>back</code></td><td>one of <code>rabbet</code>, <code>none</code></td><td></td><td></td><td>no</td><td>cabinet: a back between the sides in rabbets (default) or none</td></tr>
+<tr><td><code>back_thickness</code></td><td>number or string</td><td>mm or rad</td><td></td><td>no</td><td>cabinet: the back's thickness (default 6 mm): a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (&quot;40 mm&quot;, &quot;w / 2&quot;, &quot;90 deg&quot;)</td></tr>
+<tr><td><code>bottom</code></td><td>one of <code>groove</code>, <code>rabbet</code></td><td></td><td></td><td>no</td><td>box or drawer: the bottom in a groove round the inside (default) or in a rabbet round the bottom edge</td></tr>
+<tr><td><code>bottom_offset</code></td><td>number or string</td><td>mm or rad</td><td></td><td>no</td><td>box or drawer with the bottom in a groove: the groove's distance above the bottom edge (default half the thickness): a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (&quot;40 mm&quot;, &quot;w / 2&quot;, &quot;90 deg&quot;)</td></tr>
+<tr><td><code>bottom_thickness</code></td><td>number or string</td><td>mm or rad</td><td></td><td>no</td><td>box or drawer: the bottom's thickness (default 6 mm): a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (&quot;40 mm&quot;, &quot;w / 2&quot;, &quot;90 deg&quot;)</td></tr>
+<tr><td><code>component</code></td><td>boolean</td><td></td><td><code>true</code></td><td>no</td><td>In a component of its own; false: in the active component</td></tr>
+<tr><td><code>corner</code></td><td>one of <code>box_joint</code>, <code>dovetail_through</code>, <code>dovetail_half_blind</code>, <code>rabbet</code>, <code>butt</code></td><td></td><td></td><td>no</td><td>box or drawer: how the front and the back meet the sides (default box_joint)</td></tr>
+<tr><td><code>door_gap</code></td><td>number or string</td><td>mm or rad</td><td></td><td>no</td><td>cabinet with doors or drawers: the gap round each door or drawer front (default 2 mm): a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (&quot;40 mm&quot;, &quot;w / 2&quot;, &quot;90 deg&quot;)</td></tr>
+<tr><td><code>doors</code></td><td>integer</td><td></td><td></td><td>no</td><td>cabinet: 0 (default), 1 or 2 doors over the front</td></tr>
+<tr><td><code>drawers</code></td><td>integer</td><td></td><td></td><td>no</td><td>cabinet: drawers stacked in the opening instead of shelves and doors (default 0, at most 20): each a drawer box between the sides less slide_clearance on each side, with a face over the front</td></tr>
+<tr><td><code>front_overlay</code></td><td>number or string</td><td>mm or rad</td><td></td><td>no</td><td>drawer: how far the front reaches past the box on each side, at the top and the bottom (default 10 mm): a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (&quot;40 mm&quot;, &quot;w / 2&quot;, &quot;90 deg&quot;)</td></tr>
+<tr><td><code>front_thickness</code></td><td>number or string</td><td>mm or rad</td><td></td><td>no</td><td>drawer: the front's thickness (default the panels' thickness): a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (&quot;40 mm&quot;, &quot;w / 2&quot;, &quot;90 deg&quot;)</td></tr>
+<tr><td><code>hinges</code></td><td>object</td><td></td><td></td><td>no</td><td>cabinet with doors: a library's hinge placed by its first mount frame on each door's back (insert_component's library: id, url, rev, component, config), two to four per door by its height</td></tr>
+<tr><td><code>joint_depth</code></td><td>number or string</td><td>mm or rad</td><td></td><td>no</td><td>The dados', rabbets' and grooves' depth (default a third of the thickness): a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (&quot;40 mm&quot;, &quot;w / 2&quot;, &quot;90 deg&quot;)</td></tr>
+<tr><td><code>lid</code></td><td>one of <code>none</code>, <code>lift_off</code>, <code>hinged</code>, <code>sliding</code></td><td></td><td></td><td>no</td><td>box: none (default), lift_off or hinged (a panel on top), sliding (in grooves of the sides and the back, sliding out over the lower front)</td></tr>
+<tr><td><code>lid_offset</code></td><td>number or string</td><td>mm or rad</td><td></td><td>no</td><td>box with a sliding lid: its groove's distance below the top edge (default half the thickness): a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (&quot;40 mm&quot;, &quot;w / 2&quot;, &quot;90 deg&quot;)</td></tr>
+<tr><td><code>lid_thickness</code></td><td>number or string</td><td>mm or rad</td><td></td><td>no</td><td>box with a lid: its thickness (default 6 mm sliding, else the panels' thickness): a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (&quot;40 mm&quot;, &quot;w / 2&quot;, &quot;90 deg&quot;)</td></tr>
+<tr><td><code>material</code></td><td>string</td><td></td><td></td><td>no</td><td>Every panel's material, as set_body_material takes it (wood_birch, plywood_birch, mdf_raw, ...)</td></tr>
+<tr><td><code>name</code></td><td>string</td><td></td><td></td><td>no</td><td>Its component's name (default Cabinet, Box or Drawer, made free)</td></tr>
+<tr><td><code>shelf_joint</code></td><td>one of <code>dado</code>, <code>pins</code></td><td>mm</td><td></td><td>no</td><td>cabinet: dado (fixed shelves, each end in a dado; default) or pins (loose shelves on pins in System 32 rows of 5 mm holes in the sides)</td></tr>
+<tr><td><code>shelves</code></td><td>integer</td><td></td><td></td><td>no</td><td>cabinet: how many shelves, spaced evenly between the bottom and the top (default 2, at most 50)</td></tr>
+<tr><td><code>slide_clearance</code></td><td>number or string</td><td>mm or rad</td><td></td><td>no</td><td>drawer, or cabinet with drawers: the room for a slide on each side (default 12.7 mm); a drawer's slides' outer faces are construction planes: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (&quot;40 mm&quot;, &quot;w / 2&quot;, &quot;90 deg&quot;)</td></tr>
+<tr><td><code>slides</code></td><td>object</td><td></td><td></td><td>no</td><td>drawer, or cabinet with drawers: a library's drawer slide placed by its first mount frame on each side of each drawer, at the front and halfway up the drawer (insert_component's library)</td></tr>
+<tr><td><code>thickness</code></td><td>number or string</td><td>mm or rad</td><td></td><td>no</td><td>The panels' (default 18 mm a cabinet's, 10 mm a box's, 12 mm a drawer's): a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (&quot;40 mm&quot;, &quot;w / 2&quot;, &quot;90 deg&quot;)</td></tr>
+</tbody></table></div>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;add_casework&quot;,
+  &quot;depth&quot;: 300,
+  &quot;height&quot;: 1200,
+  &quot;material&quot;: &quot;plywood_birch&quot;,
+  &quot;shelves&quot;: 3,
+  &quot;type&quot;: &quot;cabinet&quot;,
+  &quot;width&quot;: 800
+}</code></pre>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;add_casework&quot;,
+  &quot;depth&quot;: 120,
+  &quot;height&quot;: 80,
+  &quot;lid&quot;: &quot;sliding&quot;,
+  &quot;type&quot;: &quot;box&quot;,
+  &quot;width&quot;: 200
+}</code></pre>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;add_casework&quot;,
+  &quot;corner&quot;: &quot;dovetail_half_blind&quot;,
+  &quot;depth&quot;: 450,
+  &quot;height&quot;: 150,
+  &quot;type&quot;: &quot;drawer&quot;,
+  &quot;width&quot;: 400
+}</code></pre>
+<h2 id="result">Result</h2>
+<p>type, component, occurrence, name, group, parameters (field: parameter name), panels [{name, feature, body}], joints [{feature, kind, panel, into}], pins (a cabinet's shelf-pin pattern), slides (a drawer's slide planes), features. model_reference {&quot;section&quot;: &quot;Casework&quot;}.</p>
+<p><code>type</code>, <code>component</code>, <code>occurrence</code> (null without a component of its own), <code>name</code>, <code>group</code>, <code>parameters</code> (field: the parameter's name), <code>panels</code> (<code>[{name, feature, body}]</code>), <code>joints</code> (<code>[{feature, kind, panel, into}]</code>), <code>grooves</code> (<code>[{feature, name}]</code>), <code>pins</code> (a cabinet's shelf-pin pattern), <code>slides</code> (a drawer's slide planes), <code>features</code> (every feature made, in order); undo step <code>Casework Cabinet</code> (<code>Box</code>, <code>Drawer</code>)</p>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li>Nothing stays when it is refused (in words: a size too small for the panels, a field the type does not use).</li></ul>
+<h2 id="in-the-reference">In the reference</h2>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;add_casework&quot;, &quot;type&quot;: &quot;cabinet&quot;, &quot;width&quot;: 800, &quot;depth&quot;: 300, &quot;height&quot;: 1200,
+ &quot;shelves&quot;: 3, &quot;material&quot;: &quot;plywood_birch&quot;}
+{&quot;cmd&quot;: &quot;add_casework&quot;, &quot;type&quot;: &quot;box&quot;, &quot;width&quot;: 200, &quot;depth&quot;: 120, &quot;height&quot;: 80,
+ &quot;corner&quot;: &quot;box_joint&quot;, &quot;lid&quot;: &quot;sliding&quot;}
+{&quot;cmd&quot;: &quot;add_casework&quot;, &quot;type&quot;: &quot;drawer&quot;, &quot;width&quot;: 400, &quot;depth&quot;: 450, &quot;height&quot;: 150,
+ &quot;corner&quot;: &quot;dovetail_half_blind&quot;}</code></pre>
+<p>The panels lie with the width along x, the depth along y (the front at y = 0, the back at y = depth) and the height along z from z = 0, each a Box on the XY plane or on a hidden construction plane offset from it by the panel's height above it. Its body is named after the part (<code>Left Side</code>, <code>Shelf 2</code>, <code>Lid</code>; in the active component, a name taken there gets <code> (2)</code>). A Wood Joint names the panel's end face by the Box's faces (<code>side3</code> at its least x, <code>side1</code> at its most x).</p>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/casework.html">Casework</a></li>
+<li><a href="../topics/a-cabinets-drawers.html">A cabinet's drawers</a></li>
+<li><a href="../topics/caseworks-hinges-and-drawer-slides.html">Casework's hinges and drawer slides</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

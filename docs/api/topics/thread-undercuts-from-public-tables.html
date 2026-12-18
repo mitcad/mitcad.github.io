@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thread undercuts from public tables – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="thread-undercuts-from-public-tables">Thread undercuts from public tables</h1>
+<p><code>undercut</code> (optional) on a thread feature, or on a hole's <code>thread</code>: a groove at an end of the thread, so that a die or a tap can cut the thread up to there. It is cut into the geometry for a modelled and a cosmetic thread alike, after the thread; its faces are named <code>&lt;feature&gt;:thread_undercut(&lt;face&gt;)</code>, and drawings show it as any other geometry. Its dimensions come from the row for the thread's pitch of a published table:</p>
+<ul>
+<li>an external thread: ISO 4755:1983 (thread undercuts for external metric ISO threads; one form), as the Indian Standard IS 1369 (Part 2):1993 reproduces it unchanged, freely available from Public.Resource.Org (&lt;https://law.resource.org/pub/in/bis/S01/is.1369.2.1993.pdf&gt;);</li>
+<li>an internal thread (a blind tapped hole's recess): IS 1369 (Part 3):1995, Table 1, from the same place (&lt;https://law.resource.org/pub/in/bis/S01/is.1369.3.1995.pdf&gt;), forms C (<code>normal</code>) and D (<code>short</code>).</li></ul>
+<p>Fields, each optional:</p>
+<ul>
+<li><code>form</code>: <code>normal</code> (the default) or <code>short</code> (a hole's form D only: <code>the short undercut is for tapped holes: an external thread's undercut has one form</code>).</li>
+<li><code>width</code>: the groove's whole width along the axis, its transition included (the tables' g2 max: 3 mm for M6x1, 7.8 mm for an M10 hole's form C, 5.6 mm for form D).</li>
+<li><code>diameter</code>: the bottom's diameter (dg: d − 1.6 = 4.4 mm for M6x1, d + 0.5 = 10.5 mm for M10).</li>
+<li><code>radius</code>: the rounding of the bottom's corner at the groove's far end (r: 0.6 mm for M6x1, 0.8 mm for M10).</li>
+<li><code>angle</code>: the transition's angle to the axis on the thread's side, 30 degrees (the tables' minimum).</li>
+<li><code>ends</code>: <code>end</code> (the default), <code>start</code> or <code>both</code>, measured as a fade's: the start is the end <code>location</code> names; on a hole's thread from the hole's start, so that <code>end</code> is the thread's deep end.</li></ul>
+<p>A value left out follows the table and the size (a size change changes it); a value given is kept. A pitch the tables have no row for needs <code>width</code>, <code>diameter</code> and <code>radius</code> (<code>the undercut table has no row for this thread's pitch: …</code>). Only for a straight metric thread (ISO metric or custom; <code>the undercut tables are for metric threads</code>; <code>a tapered taper pipe thread has no undercut</code>), and not at an end that fades (<code>an end of a thread has a fade or an undercut, not both</code>).</p>
+<p>Where it lies: where the thread's part ends inside the face, the groove lies past that end, <code>width</code> long, and the face must go on that far (<code>the thread's undercut runs past the end of the face: narrow the undercut or shorten the thread</code>; a hole's says <code>wall</code>); where the part reaches the face's end (a thread over the whole face up to a shoulder, a tapped hole's full wall to its bottom) the groove takes the face's last <code>width</code> there, the thread running into it, and the thread must be longer than the groove (<code>the thread's undercut is wider than the thread is long: …</code>). Across the axis: from the face (or a modelled thread's crest, where that lies further into the material) at the thread's side, the transition at <code>angle</code> to <code>diameter</code>, the bottom to the far end, the corner there rounded by <code>radius</code>, and a wall back to the face. An undercut takes the place of Chamfer Ends' run-out at its end. Threads and holes without <code>undercut</code> (all saved before) are unchanged.</p>
+<p>The <code>thread_undercut</code> query gives a size's row for the panels:</p>
+<div class="table"><table>
+<thead><tr><th>Query</th><th>Fields</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>thread_undercut</code></td><td><code>designation</code>, <code>standard</code> (<code>iso_metric</code> when left out), <code>internal</code> (false when left out), <code>form</code> (<code>normal</code> when left out); for <code>custom</code> <code>major</code> and <code>pitch</code> instead of <code>designation</code></td><td>the size's undercut from the tables: <code>width</code>, <code>diameter</code>, <code>radius</code>, <code>clear_width</code> (g1 min, mm) and <code>angle</code> (30, degrees to the axis); refused for a pitch or form the tables have no row for</td></tr>
+</tbody></table></div>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

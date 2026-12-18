@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAM: the sub-spindle's body, its moving zones and a Z-only control – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="cam-the-sub-spindles-body-its-moving-zones-and-a-z-only-control">CAM: the sub-spindle's body, its moving zones and a Z-only control</h1>
+<p>The follow-up of &quot;CAM: live tools on the sub-spindle&quot;: the sub-spindle's body and the zones moving with it in the lathe check and the simulation, a control that mirrors only Z on the sub-spindle, and an operation on the main spindle after the sub-spindle's refused at Generate.</p>
+<ul>
+<li><strong>The lathe</strong> (<code>cam_machine_put</code>): <code>sub_spindle</code> adds, each left out at its default: <code>chuck_length</code> (how far its chuck reaches back from its jaws' face; 0: without end, as before), <code>housing_diameter</code> and <code>housing_length</code> (its housing, a cylinder from the chuck's back; a diameter of 0: none, a length of 0: without end), <code>park</code> (the machine Z of its jaws' face while the main spindle cuts alone; none: the highest end of its <code>travel</code>, and with neither those operations are not checked against it) and <code>zones</code> (<code>[{name, bounds: {min, max}}]</code>, as the machine's: boxes moving with it, X the machine's, Z measured from its jaws' face, positive away from the main spindle; their Y is kept, not checked). <code>mill_turn.sub_mirror_z_only</code> (false): the control mirrors only Z on the sub-spindle. Refused in words: &quot;The sub-spindle's chuck length and its housing's size must be zero or more.&quot;, &quot;Where the sub-spindle waits must be a machine Z of its jaws' face.&quot;, &quot;A zone that moves with the sub-spindle needs a name and bounds from a minimum up to a maximum.&quot;</li>
+<li><strong>The lathe check</strong> (<code>cam_generate</code>'s and <code>cam_toolpaths</code>' <code>findings</code> with the setup's <code>placement</code>): every operation's tool clear of the sub-spindle's chuck and housing and of its zones where the sub-spindle is as it cuts: where the hand-over left it for its own operations, gripping for the parting off it holds the part through, waiting for the main spindle's. &quot;Drill 1: the tool runs into the sub-spindle's chuck.&quot;, &quot;Drill 1: the tool runs into the sub-spindle's housing.&quot;, &quot;Turn Facing 2: the tool runs into Sub guard, which moves with the sub-spindle.&quot;; their places in <code>at</code> where the view draws the moves. The findings come by operation, the hand-over's before its operation's own.</li>
+<li><strong><code>cam_simulate</code>:</strong> <code>sub_spindle_hits</code>, the same findings (<code>message</code>, <code>operation</code>, <code>at</code>); without the setup's <code>placement</code> those of the main spindle's operations are left out (where the sub-spindle waits is a machine Z).</li>
+<li><strong><code>cam_post</code></strong> with <code>sub_mirror_z_only</code>: the live tools on the sub-spindle are written in the control's senses: their Y and C turned round (the C axis indexed or clamped at the angle turned round, polar and cylindrical interpolation's C, the planes' Y and C, the drilling cycles' places), their arcs across Y the other way (G2 for G3); the turning, X and Z and the hand-over as they are.</li>
+<li><strong>An operation on the main spindle after the sub-spindle's</strong> (its first not suppressed one): <code>cam_generate</code> refuses it (<code>state</code> <code>failed</code>, <code>error</code> &quot;It is on the main spindle after the sub-spindle's operations: move it before them.&quot;) and computes the others; <code>cam_setups</code> and <code>cam_operations</code> give it a <code>problem</code> with the same words; <code>cam_post</code> and <code>cam_simulate</code> refuse the setup with it (&quot;Turn Facing 3: It is on the main spindle after …&quot;).</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

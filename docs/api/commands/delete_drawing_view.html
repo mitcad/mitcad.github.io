@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>delete_drawing_view – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="delete_drawing_view"><code>delete_drawing_view</code></h1>
+<p>Deletes a view with the views that come from it (on a cut sheet: a part; a view of a linked design's drawing alone, its design untouched).</p>
+<p>A command of <a href="../topics/drawings-in-the-design.html">Drawings in the design</a>. Run as <code>{&quot;cmd&quot;: &quot;delete_drawing_view&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>drawing</code></td><td>string</td><td></td><td></td><td>yes</td><td>The drawing: its id (D1) or name</td></tr>
+<tr><td><code>view</code></td><td>integer</td><td></td><td></td><td>yes</td><td>The view by its id in the drawing (the drawing query lists them)</td></tr>
+</tbody></table></div>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;delete_drawing_view&quot;,
+  &quot;drawing&quot;: &quot;D1&quot;,
+  &quot;view&quot;: 3
+}</code></pre>
+<h2 id="result">Result</h2>
+<p>drawing, deleted (the views' ids).</p>
+<p><code>deleted</code>: the view and the views that come from it; undo step <code>Delete view 3 of Drawing1</code></p>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/drawing-views-oriented-in-their-component-and-linked-drawing-views.html#linked-drawing-views">Drawing views oriented in their component, and linked drawing views › Linked drawing views</a></li>
+<li><a href="../topics/cut-sheets.html">Cut sheets</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

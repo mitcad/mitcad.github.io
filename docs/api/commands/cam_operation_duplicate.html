@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cam_operation_duplicate – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="cam_operation_duplicate"><code>cam_operation_duplicate</code></h1>
+<p>Copies a CAM operation with its values and references right after it in its setup (or into another setup at index, checked as a move into it is: its tool on that machine, the flips), named with the next free number (&quot; (2)&quot;, &quot; (3)&quot;…) and not generated yet.</p>
+<p>A command of <a href="../topics/cam-setups-operations-and-machines.html">CAM: setups, operations and machines</a>. Run as <code>{&quot;cmd&quot;: &quot;cam_operation_duplicate&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>operation</code></td><td>integer</td><td></td><td></td><td>yes</td><td>The operation's id</td></tr>
+<tr><td><code>index</code></td><td>integer</td><td></td><td></td><td>no</td><td>The copy's place in that setup's order, from 0; last when past the end</td></tr>
+<tr><td><code>setup</code></td><td>integer or string</td><td></td><td></td><td>no</td><td>Another setup to put the copy in; right after the operation when left out: its id (a number) or its name</td></tr>
+</tbody></table></div>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;cam_operation_duplicate&quot;,
+  &quot;operation&quot;: 4
+}</code></pre>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;cam_operation_duplicate&quot;,
+  &quot;index&quot;: 0,
+  &quot;operation&quot;: 4,
+  &quot;setup&quot;: 2
+}</code></pre>
+<h2 id="result">Result</h2>
+<p>operation (the copy's id).</p>
+<p><code>{&quot;operation&quot;: id}</code>: a copy right after it (or in <code>setup</code> at <code>index</code>, checked as a move into it is: its tool on that machine, the flips; in no pattern there), named with the next free number, not generated yet; undo <code>Duplicate CAM Operation</code> (its section)</p>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/cam-duplicate-an-operation.html">CAM: Duplicate an operation</a></li>
+<li><a href="../topics/cam-toolpath-patterns-pt1.html">CAM: toolpath patterns (PT1)</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

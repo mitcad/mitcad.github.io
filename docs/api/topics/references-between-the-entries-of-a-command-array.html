@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>References between the entries of a command array – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="references-between-the-entries-of-a-command-array">References between the entries of a command array</h1>
+<p>MCP's <code>model_command</code> runs an array of commands in order as one undo step (&quot;Command arrays&quot;). A later entry uses what an earlier one made without predicting its ids:</p>
+<ul>
+<li>An entry names its result with <code>&quot;as&quot;: &quot;&lt;name&gt;&quot;</code>: a letter or <code>_</code>, then letters, digits, <code>_</code> or <code>-</code>, at most 64 characters, each name once in an array. The name is no field of the command: it is left out before the command runs. A single command may have one too; it changes nothing.</li>
+<li>A later entry takes a value of that result with <code>{&quot;ref&quot;: &quot;&lt;name&gt;.&lt;path&gt;&quot;}</code> wherever it takes a value: an id (a sketch's <code>&quot;sketch&quot;</code>, a curve, a feature's <code>uid</code>), a point input, an item of a list. The path is the result's keys and list indexes joined by dots: <code>sk.uid</code>, <code>l1.made.0</code> (the line), <code>rect.entities.4</code>, <code>body.uid</code>. The value takes the reference's place as it is (a text, a number, a list or an object).</li>
+<li><strong>Points at the inputs.</strong> A drawing command's result has <code>inputs</code>, the point at each point input as written (Sketch commands); a first key the result lacks is looked up there, so <code>l1.end</code> is <code>l1.inputs.end</code>, and <code>outline.points.0</code> is a spline's first point. They are the ends as the caller wrote them, whatever the stored orientation: arcs are stored counter-clockwise, so a clockwise arc's definition (<code>start</code>, <code>end</code>) and the <code>sketch</code> query's <code>geometry</code> run from the <code>end</code> written to the <code>start</code> written, but <code>a1.start</code> is still the point at the <code>start</code> written and <code>a1.end</code> the point at the <code>end</code> written. A centre-mode arc's <code>end</code> is a direction (a position only), and its <code>inputs.end</code> is the end point the arc made on that side, so <code>a1.end</code> is the arc's end in every mode and either turning direction. An open spline's <code>start</code> and <code>end</code> are the points at the curve's own two ends: <code>outline.start</code> and <code>outline.end</code> join a following curve to them, for a spline through fit points and for one by control points with a <code>degree</code> alike (its first and last control points, where the curve ends; the inner ones are not on it). A closed spline has no ends and records neither, so <code>outline.end</code> is refused as a path the result lacks. An input where the command makes no point of its own (an arc's <code>through</code>) is <code>null</code>.</li></ul>
+<p>What is checked:</p>
+<ul>
+<li><strong>Before any entry runs:</strong> a reference that is not <code>{&quot;ref&quot;: &quot;&lt;name&gt;.&lt;path&gt;&quot;}</code> alone with a path, a malformed name or one given twice, a reference to a name no entry has, to its own entry or to a later one, and a reference as <code>cmd</code>. The array is refused with nothing run: <code>applied</code> false, <code>entry</code> the entry, <code>undone</code> 0, the error naming the reference (<code>commands[5]: {&quot;ref&quot;: &quot;a1.end&quot;}: “a1” is entry 6, which runs after this one: …</code>). A print import takes no references: it reads its sources before the array runs.</li>
+<li><strong>Right before its entry:</strong> a path the result lacks (the error lists the keys it has and its <code>inputs</code>), <code>null</code>, and a value of the wrong kind: not a point (<code>&quot;p&lt;n&gt;&quot;</code> or <code>[x, y]</code>) in a drawing command's point input, not a text in a sketch command's <code>sketch</code>. The entry is refused, and as for any refused entry the entries before it are undone and nothing of the array stays (<code>applied</code> false, <code>entry</code>, <code>undone</code>). The command a reference makes is checked again as MCP checks every command, so a reference cannot make one that MCP refuses (a file read).</li>
+<li>Elsewhere the command checks the value as it checks any: a curve id where a constraint takes a point is refused by the constraint.</li></ul>
+<p><strong>Refused and failed entries.</strong> A refused entry (a reference, a field, a sketch that would no longer solve) undoes the whole array. An entry whose added or edited feature fails is applied: the array stops after it (<code>stopped_at</code>), and the entries before it and the failed feature stay in the timeline (edit it, or undo); <code>results</code> has the result of each entry that ran, <code>ran</code> how many. Ordinary arrays are as before: entries without <code>as</code> and references run unchanged, and ids written out (<code>&quot;F1&quot;</code>, <code>&quot;p3&quot;</code>) are taken as they are.</p>
+<p><strong>When one array is enough, and when a query is needed.</strong> One array holds a sketch, its curves joined by references, the constraints and dimensions on them (by <code>made</code>, <code>entities</code> and <code>inputs</code>) and features whose references are made in the array or picked by geometry: a profile by a point inside it (<code>{&quot;sketch&quot;: {&quot;ref&quot;: &quot;sk.uid&quot;}, &quot;point&quot;: [u, v]}</code>), a fillet's edges by a filter. A query is still needed for topology the array cannot name ahead: the faces and edges of a body built in it (their names come from the modelling history; query <code>faces</code> or <code>edges</code>, or pick them by a filter), a profile no point picks alone, and to check the result. Region keys and edge names from an earlier run are no plan for a design made the first time: they hold only where the same steps made the same geometry.</p>
+<p>A plate w × h (60 × 40) with its bottom left corner at the origin, a top side that sags 10 mm inwards (a clockwise arc of radius 50), fully constrained, extruded by t, in one array; changing w or h afterwards moves the corners they drive (<a href="../topics/point-coordinates-as-expressions.html">Point coordinates as expressions</a>):</p>
+<pre><code class="language-json">[{&quot;cmd&quot;: &quot;add_parameter&quot;, &quot;name&quot;: &quot;w&quot;, &quot;value&quot;: 60},
+ {&quot;cmd&quot;: &quot;add_parameter&quot;, &quot;name&quot;: &quot;h&quot;, &quot;value&quot;: 40},
+ {&quot;cmd&quot;: &quot;add_parameter&quot;, &quot;name&quot;: &quot;t&quot;, &quot;value&quot;: 5},
+ {&quot;cmd&quot;: &quot;sketch.create&quot;, &quot;as&quot;: &quot;sk&quot;},
+ {&quot;cmd&quot;: &quot;sketch.add_line&quot;, &quot;sketch&quot;: {&quot;ref&quot;: &quot;sk.uid&quot;}, &quot;as&quot;: &quot;l1&quot;,
+  &quot;start&quot;: [&quot;0&quot;, &quot;0&quot;], &quot;end&quot;: [&quot;w&quot;, 0]},
+ {&quot;cmd&quot;: &quot;sketch.add_line&quot;, &quot;sketch&quot;: {&quot;ref&quot;: &quot;sk.uid&quot;}, &quot;as&quot;: &quot;l2&quot;,
+  &quot;start&quot;: {&quot;ref&quot;: &quot;l1.end&quot;}, &quot;end&quot;: [&quot;w&quot;, &quot;h&quot;]},
+ {&quot;cmd&quot;: &quot;sketch.arc&quot;, &quot;sketch&quot;: {&quot;ref&quot;: &quot;sk.uid&quot;}, &quot;as&quot;: &quot;a1&quot;, &quot;mode&quot;: &quot;three_point&quot;,
+  &quot;start&quot;: {&quot;ref&quot;: &quot;l2.end&quot;}, &quot;through&quot;: [30, 30], &quot;end&quot;: [0, &quot;h&quot;]},
+ {&quot;cmd&quot;: &quot;sketch.add_line&quot;, &quot;sketch&quot;: {&quot;ref&quot;: &quot;sk.uid&quot;}, &quot;as&quot;: &quot;l3&quot;,
+  &quot;start&quot;: {&quot;ref&quot;: &quot;a1.end&quot;}, &quot;end&quot;: {&quot;ref&quot;: &quot;l1.start&quot;}},
+ {&quot;cmd&quot;: &quot;sketch.add_constraint&quot;, &quot;sketch&quot;: {&quot;ref&quot;: &quot;sk.uid&quot;},
+  &quot;constraint&quot;: {&quot;type&quot;: &quot;horizontal&quot;, &quot;line&quot;: {&quot;ref&quot;: &quot;l1.made.0&quot;}}},
+ {&quot;cmd&quot;: &quot;sketch.add_constraint&quot;, &quot;sketch&quot;: {&quot;ref&quot;: &quot;sk.uid&quot;},
+  &quot;constraint&quot;: {&quot;type&quot;: &quot;vertical&quot;, &quot;line&quot;: {&quot;ref&quot;: &quot;l3.made.0&quot;}}},
+ {&quot;cmd&quot;: &quot;sketch.add_dimension&quot;, &quot;sketch&quot;: {&quot;ref&quot;: &quot;sk.uid&quot;},
+  &quot;dimension&quot;: {&quot;type&quot;: &quot;radius&quot;, &quot;curve&quot;: {&quot;ref&quot;: &quot;a1.made.0&quot;}}},
+ {&quot;cmd&quot;: &quot;add_feature&quot;, &quot;as&quot;: &quot;body&quot;,
+  &quot;def&quot;: {&quot;type&quot;: &quot;extrude&quot;, &quot;profiles&quot;: [{&quot;sketch&quot;: {&quot;ref&quot;: &quot;sk.uid&quot;}, &quot;point&quot;: [30, 10]}],
+          &quot;extent&quot;: {&quot;type&quot;: &quot;distance&quot;, &quot;distance&quot;: &quot;t&quot;}, &quot;operation&quot;: &quot;new_body&quot;}}]</code></pre>
+<p>The arc's <code>end</code> is written before <code>l3</code> exists, so <code>l3</code> starts at <code>{&quot;ref&quot;: &quot;a1.end&quot;}</code>, the point at (0, h), although the arc is stored from there to (w, h); <code>l3</code> closes the outline on <code>{&quot;ref&quot;: &quot;l1.start&quot;}</code>. The dimension's result has <code>&quot;status&quot;: {&quot;dof&quot;: 0, …}</code>.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

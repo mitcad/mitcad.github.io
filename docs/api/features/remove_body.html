@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>remove_body – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="remove_body"><code>remove_body</code></h1>
+<p>Takes the bodies out of the design (<code>RemoveBody&lt;n&gt;</code>): the features before it keep their results, and a later feature that refers to a removed body fails.</p>
+<p>A feature definition of type <code>remove_body</code> is the <code>def</code> of <a href="../commands/add_feature.html">add_feature</a> and <a href="../commands/edit_feature.html">edit_feature</a>, and what the <code>feature</code> query gives; its section: <a href="../topics/feature-definitions.html#remove_body">Feature definitions › remove_body</a>.</p>
+<h2 id="fields">Fields</h2>
+<p>The section below describes its fields.</p>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;add_feature&quot;,
+  &quot;def&quot;: {
+    &quot;bodies&quot;: [
+      &quot;F4.b1&quot;
+    ],
+    &quot;type&quot;: &quot;remove_body&quot;
+  }
+}</code></pre>
+<h2 id="in-the-reference">In the reference</h2>
+<pre><code class="language-json">{&quot;type&quot;: &quot;remove_body&quot;, &quot;bodies&quot;: [&quot;F4.b1&quot;]}</code></pre>
+<p>Takes the bodies out of the design (<code>RemoveBody&lt;n&gt;</code>): the features before it keep their results, and a later feature that refers to a removed body fails. A body is listed once. A listed piece of a split that the split no longer makes after an upstream edit is passed by with a warning (<a href="../topics/feature-definitions.html#body-ids-of-a-splits-pieces">Body ids of a split's pieces</a>).</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

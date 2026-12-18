@@ -1,0 +1,12 @@
+# Arrows that slide on a view from an angle
+
+On a view that sees the model from an angle (an isometric or a given direction square to no planar face of the pick's body) only a dimension (linear, angle, radius, diameter, ordinate; a baseline and a chain series) takes its picks as points and measures their true distance. Every other annotation keeps the pick the view shows: a note's and a balloon's arrow, a datum label's triangle, a feature control frame's, a surface finish symbol's and a weld symbol's tip stay on the edge, so that `edit_drawing_annotation` with `slide` moves them along it each time, one undo step each (`Move balloon 6 of Drawing1`), as on a view square to the model (*Moving a note's or a balloon's arrow*). The same holds where they are placed (`add_drawing_annotation`, the placing preview), laid out on the sheet and edited with `at`, `shift`, `picks` or `reach`. An annotation placed before keeps its look: its tip was already on the edge. Dimensions' values, aligned dimensions' true lengths and the refusal of foreshortened ones (`the view looks at the model from an angle: …`) are unchanged.
+
+A slide that cannot move the tip is no longer silent: the edit succeeds, nothing changes and no undo step is added, and the result carries a `warning` in words: `the arrow is on a point and cannot slide` for a point pick (which keeps its point, as documented), `the arrow cannot slide further along its edge` when the drag ends where the tip already is (a note's or a balloon's arrow at its edge's end, dragged on past it). The application shows it as the sheet's hint after the drag.
+
+```json
+{"cmd": "edit_drawing_annotation", "drawing": "D1", "annotation": 7, "slide": [0, 5]}
+→ {"drawing": "D1", "annotation": 7, "warning": "the arrow is on a point and cannot slide"}
+```
+
+**model_export and its defaults.** `model_export` no longer refuses a field given at its schema's default, or null, where the export does not take it: `labels` false without `cut_sheet` (a drawing's PDF or SVG with `"labels": false`, as a client that fills the schema's defaults sends it), `points` true without `sketch`, and `on_bed` false, `center`, `drop` and `auto_orient` true, `spacing` 5, `print_colors` false, `effort` 100, `velocity` 1 for a format that does not take them; such a field is not passed on (the export takes the same default). A value that asks for something is refused as before: `labels` true without `cut_sheet` (`labels is only accepted with cut_sheet`), `points` false without `sketch`, a bed field other than its default for a PDF.

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Export Face as DXF of cylindrical and conical faces – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="export-face-as-dxf-of-cylindrical-and-conical-faces">Export Face as DXF of cylindrical and conical faces</h1>
+<p><code>export_face_dxf</code> (Export Face as DXF) also takes a face of the body that is not planar: a cylindrical or conical face (stored so, or as a spline within 1e-6 mm of one; also an oblique cone, straight lines from one apex over a circle) is laid flat at its own surface and written at its own size, with no material allowance:</p>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;export_face_dxf&quot;, &quot;body&quot;: &quot;F1.b0&quot;, &quot;face&quot;: &quot;F1:side0&quot;, &quot;path&quot;: &quot;tube.dxf&quot;}</code></pre>
+<ul>
+<li><strong>Planar faces</strong> go as before: the body's outline seen along the face (<code>face_plane</code> gives the face a plane). A face the body does not have is refused as before.</li>
+<li><strong>The development</strong> is the kernel's <code>face_development</code>: the chart of <code>sheet_face_development</code> (Convert to Sheet Metal's) with the neutral surface on the face itself. A cylinder's face lies flat as <code>(angle round the axis × radius, length along the axis)</code>, a cone's as the development about its own apex (its circles arcs about the apex as long as they are, its straight lines lines from the apex). A cone's face that reaches its apex is laid flat too (the apex at the sector's centre); one that meets the apex more than once is refused. Edges along the straight lines and round the axis are lines and arcs from their exact ends; other edges are B-splines through their exact development within 1e-8 mm, written to the file as those B-splines.</li>
+<li><strong>The seam:</strong> a face that runs all the way round its axis opens at its own seam (where the face's angle round the axis is least; the same place on every export), with no Corner Gap; a hole across the seam is a notch at each end of the outline.</li>
+<li><strong>Seen from outside the body:</strong> the outline shows the face as seen from the side its outward normal points to (a cylinder's chart turned over for a bore, a cone's for an outer face), turned over again where the occurrence mirrors the body (<code>developed_face_regions</code>).</li>
+<li><strong>The file</strong> is the planar face's: exteriors on <code>CUT_OUTER</code>, holes on <code>CUT_INNER</code>, 1:1 with the lower left corner of the box at the origin, in <code>units</code> (<code>developed_part_view</code>). The answer has <code>&quot;laid_flat&quot;: true</code> (false for a planar face) besides its other fields.</li>
+<li><strong>Refused before anything is written</strong>, in words: a face curved two ways (its Gaussian curvature times its size squared above 1e-6, by <code>face_bending</code>: &quot;The face is curved two ways, as a sphere or a torus is, so it cannot be laid flat without stretching: …&quot;), and a face the development cannot follow (&quot;The face cannot be laid flat: &lt;why&gt;. …&quot;). Each refusal has the face (with its body) as its place and the face's name and the kernel's reason as its detail, so the application's message paints the face on hover.</li></ul>
+<p>Convert to Sheet Metal of the same face, then Export Flat Pattern, is the rolled sheet's blank at its neutral surface with its Corner Gap; the face's own size is this command's.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

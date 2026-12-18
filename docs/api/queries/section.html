@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>section – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="section"><code>section</code></h1>
+<p>Cuts bodies with a plane, without changing them, and gives the section's edges, faces, lengths and areas per body.</p>
+<p>A query of <a href="../topics/queries.html#analysis-queries">Queries › Analysis queries</a>. Asked as <code>{&quot;query&quot;: &quot;section&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>plane</code></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td><code>bodies</code></td><td></td><td></td><td><code>all</code></td><td>no</td><td>(default all)</td></tr>
+<tr><td><code>world</code></td><td>boolean</td><td></td><td><code>false</code></td><td>no</td><td>(default false)</td></tr>
+</tbody></table></div>
+<p>The fields as the reference lists them; a blank Required means it does not say.</p>
+<h2 id="example">Example</h2>
+<p>The reference has no example of it.</p>
+<h2 id="result">Result</h2>
+<p><code>plane</code>, per body <code>edges</code>, <code>faces</code>, <code>length</code>, <code>area</code>, <code>clip</code>, and the totals with <code>cut</code>, <code>kept</code> and <code>removed</code> (<a href="../topics/queries.html#section-analysis-past-every-body">Section Analysis past every body</a>)</p>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li>A body that mixes mesh faces with faces on surfaces is an error.</li></ul>
+<h2 id="in-the-reference">In the reference</h2>
+<p><code>analysis_shape(request)</code> returns a shape handle for display, null when there is none:</p>
+<p>Mesh bodies (triangles without surfaces, from STL, OBJ and the meshes of imported models) are sectioned and clipped triangle by triangle: the <code>section</code> edges are one straight edge per triangle the plane crosses (an edge of triangles lying in the plane counts once), and it has faces and an area only when the mesh is closed. The <code>clip</code> shape keeps the triangles behind the plane, cut along it, with the section faces as planar caps when the mesh is closed; when the plane removes nothing it is the body itself. A body that mixes mesh faces with faces on surfaces is an error.</p>
+<p>By default, <code>section</code> queries and the <code>section</code>/<code>clip</code> shapes operate in component-local coordinates, preserving the original API. With <code>world:true</code>, the <code>section</code> query resolves its plane in design coordinates and measures each visible occurrence separately; entries also include <code>occurrence</code> (UID path) and <code>component</code>. Repeated bodies contribute once per visible occurrence. Resolve an ambiguous plane reference with <code>section_plane</code> first and pass its fixed <code>origin</code>/<code>normal</code> to this query.</p>
+<p>The <code>section</code> and <code>clip</code> shape requests accept an optional <code>occurrence</code> UID path for the <strong>body</strong>. When supplied, their input plane is in design coordinates and is transformed into that occurrence's local coordinates. The returned shape remains local: display it using the body's original placement. The path must own the body. This gives every displayed component the same physical cutting plane without applying placement twice.</p>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/feature-definitions.html#fillet">Feature definitions › fillet</a></li>
+<li><a href="../topics/feature-definitions.html#pipe">Feature definitions › pipe</a></li>
+<li><a href="../topics/feature-definitions.html#coil">Feature definitions › coil</a></li>
+<li><a href="../topics/commands.html#visibility-and-display">Commands › Visibility and display</a></li>
+<li><a href="../topics/commands.html#analyses">Commands › Analyses</a></li>
+<li><a href="../topics/queries.html#analysis-queries">Queries › Analysis queries</a></li>
+<li><a href="../topics/queries.html#section-analysis-of-many-bodies">Queries › Section Analysis of many bodies</a></li>
+<li><a href="../topics/queries.html#section-analysis-off-the-ui-thread">Queries › Section Analysis off the UI thread</a></li>
+<li><a href="../topics/queries.html#section-analysis-past-every-body">Queries › Section Analysis past every body</a></li>
+<li><a href="../topics/sketch-commands.html">Sketch commands</a></li>
+<li><a href="../topics/import-and-export.html#from-the-dump-ir">Import and export › .f3d import with the timeline › From the dump IR</a></li>
+<li><a href="../topics/projections-of-a-part-of-an-edge.html">Projections of a part of an edge</a></li>
+<li><a href="../topics/construction-planes-axes-and-points-as-sketch-references.html">Construction planes, axes and points as sketch references</a></li>
+<li><a href="../topics/positions-of-an-assembly.html">Positions of an assembly</a></li>
+<li><a href="../topics/a-sketchs-curves-in-an-iges-file.html">A sketch's curves in an IGES file</a></li>
+<li><a href="../topics/g2-fillet-cross-section-of-two-quartic-spans.html">G2 fillet cross-section of two quartic spans</a></li>
+<li><a href="../topics/project-and-blend-curve-take-open-edges-of-surface-bodies.html">Project and Blend Curve take open edges of surface bodies</a></li>
+<li><a href="../topics/a-projections-own-point-stays.html">A projection's own point stays</a></li>
+<li><a href="../topics/build-timber-construction.html#library-metadata-the-model-reads">BUILD: timber construction › Library metadata the model reads</a></li>
+<li><a href="../topics/build-timber-construction.html#edge_frame">BUILD: timber construction › edge_frame</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

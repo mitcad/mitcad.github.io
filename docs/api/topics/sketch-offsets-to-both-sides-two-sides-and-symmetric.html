@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sketch offsets to both sides: Two Sides and Symmetric – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="sketch-offsets-to-both-sides-two-sides-and-symmetric">Sketch offsets to both sides: Two Sides and Symmetric</h1>
+<p><code>sketch.offset</code> takes <code>direction</code>: <code>&quot;one_side&quot;</code> (the default, the offset as before), <code>&quot;two_sides&quot;</code> or <code>&quot;symmetric&quot;</code>. Two Sides makes the offset by <code>distance</code> (its sign picks its side, as before) and, in the same command, a second offset of the same chain on the other side by <code>distance2</code> (a value of its own, above zero; required with <code>two_sides</code> and refused otherwise). Symmetric makes the second offset by the first one's parameter, so that one value is the distance from the source to each side. The two records name each other in <code>pair</code> (<code>&quot;pair&quot;: &quot;k9&quot;</code>), and a Symmetric pair has <code>&quot;symmetric&quot;: true</code> on both and the same <code>distance</code> parameter. The answer's <code>made</code> lists the first side's curves, then the second's. A side that cannot be made fails the command, and nothing of either side is kept; the message says which side: <code>the first side cannot be offset: &lt;why&gt;</code> or <code>the second side cannot be offset: &lt;why&gt;</code> (the first is <code>distance</code>'s).</p>
+<p><code>sketch.edit_offset</code> of an offset with a pair edits both: <code>distance</code> is the picked offset's, <code>distance2</code> the other side's (Two Sides; refused for Symmetric), each left as it is when left out. A Symmetric pair's distance is set through either side and is both sides'. <code>direction</code> (<code>&quot;two_sides&quot;</code> or <code>&quot;symmetric&quot;</code>) changes the pair: Symmetric gives the other side the picked side's parameter, Two Sides gives it a parameter of its own (<code>distance2</code>, or the value it has). <code>flip</code> turns both sides round (each is made again on its other side), <code>corners</code> applies to both (<code>set_offset_corners</code>). The edit's <code>made</code> lists the picked side's curves, then the other side's. An offset without a pair refuses <code>distance2</code> without <code>direction</code> (<code>the offset runs to one side only</code>); <code>direction</code> turns an offset to one side into a pair and a pair into One Side (below). A record made again (<code>remake_offset</code>, <code>build_again</code>) keeps its <code>pair</code> and <code>symmetric</code>. When one side is removed or freed from its source (<code>sketch.remove</code> of it, Trim, Convert to Unlinked Sketch Geometry), the edit's finish unlinks the other: it is an offset to one side. Designs written before have no <code>pair</code> and open as they were.</p>
+<p>The Offset panel's <strong>Direction</strong> (One Side, Two Sides, Symmetric) sends these; Edit Offset shows Direction and Offset Position 2 for a pair.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

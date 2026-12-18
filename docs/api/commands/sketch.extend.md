@@ -1,0 +1,43 @@
+# `sketch.extend`
+
+Extends the end of a line or arc nearest a place to the next curve.
+
+A command of [Sketch commands](../topics/sketch-commands.md). Run as `{"cmd": "sketch.extend", …}`.
+
+## Fields
+
+| Field | Type | Unit | Default | Required | Description |
+|---|---|---|---|---|---|
+| `at` | array of number | mm |  | yes | Near the end to extend: [x, y] in mm, sketch coordinates (numbers only) |
+| `curve` | string |  |  | yes | The curve (c<n>) |
+| `sketch` | string |  |  | yes | The sketch (a planar sketch's uid) |
+
+## Example
+
+```json
+{
+  "at": [
+    9,
+    0
+  ],
+  "cmd": "sketch.extend",
+  "curve": "c3",
+  "sketch": "F1"
+}
+```
+
+## Result
+
+joined (the point reached).
+
+Notes: extends the end nearest `at` (a line or an arc) to the next curve; an arc extended all the way round becomes a circle; reaching an existing point joins it (a shared end; a projected or computed point holds the end with a point-to-point `coincident` instead), elsewhere the end lies on the curve; result `joined`: the point reached, when it joined one (see [Points that become one](../topics/sketch-commands.md#points-that-become-one)); a `symmetric` of the whole curve keeps holding the curve as it was (Trim and Extend keep a mirror's copy)
+
+## Also described in
+
+- [Feature definitions › sketch](../topics/feature-definitions.md#sketch)
+- [Sketch commands › Points that become one](../topics/sketch-commands.md#points-that-become-one)
+- [Trim, Extend and Break start from the sketch as shown](../topics/trim-extend-and-break-start-from-the-sketch-as-shown.md)
+- [Extend to Meet starts from the sketch as shown](../topics/extend-to-meet-starts-from-the-sketch-as-shown.md)
+- [Trim and Extend keep a mirror's copy](../topics/trim-and-extend-keep-a-mirrors-copy.md)
+- [The work steps of a sketch](../topics/the-work-steps-of-a-sketch.md)
+- [Extend to Meet in a sketch](../topics/extend-to-meet-in-a-sketch.md)

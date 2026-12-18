@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project and Blend Curve take open edges of surface bodies – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="project-and-blend-curve-take-open-edges-of-surface-bodies">Project and Blend Curve take open edges of surface bodies</h1>
+<p>Follow-up of <a href="../topics/blend-curve-from-open-edges-of-surface-bodies.html">Blend Curve from open edges of surface bodies</a>, GitHub mitcad/. An open edge of a surface body (an edge of one face only, a free edge) has no topological name, so a projection keeps it as a Blend Curve end does: by its opening and a point on it.</p>
+<p><strong><code>sketch.project</code> of an open edge.</strong> <code>source</code> may be the free edge in the form a Blend Curve end and a Composite Curve pick keep:</p>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;sketch.project&quot;, &quot;sketch&quot;: &quot;F3&quot;, &quot;linked&quot;: true,
+ &quot;source&quot;: {&quot;body&quot;: &quot;F2.b0&quot;,
+            &quot;free_edges&quot;: {&quot;opening&quot;: {&quot;faces&quot;: [&quot;F2:side(c1)&quot;]}, &quot;at&quot;: [[20, 0, 5]]}}}</code></pre>
+<ul>
+<li><code>free_edges</code>: <code>opening</code> (<code>faces</code>, <code>index</code>, as the surface features' openings) and exactly one point <code>at</code> (in the coordinates of the body's component; one point written bare, <code>[x, y, z]</code>, is taken too), which picks the opening's free edge nearest it. No <code>faces</code> narrowing; a whole opening (no point) is refused in words.</li>
+<li>The body is the source's <code>body</code> or the command's <code>body</code>; both given, they are the same body.</li>
+<li><code>linked</code>, <code>keep_source</code>, <code>construction</code>, <code>occurrence</code> and <code>context</code> as for a named edge. Not as a section (<code>section</code>), not in a saved Position (<code>position</code>) and not with Link to Assembly: refused in words.</li>
+<li>The projection is stored in the sketch's <code>projections</code> (or, unlinked with <code>keep_source</code>, <code>unlinked_projections</code>) with <code>&quot;body&quot;: &quot;F2.b0&quot;</code> and <code>&quot;source&quot;: {&quot;free_edges&quot;: {&quot;opening&quot;: {...}, &quot;at&quot;: [[x, y, z]]}}</code>. Each recompute of the sketch finds the opening again on the body (by its faces and index), and its free edge nearest the point, so the projection follows the surface when it changes. An opening or edge that is gone leaves the projection with a warning where the sketch's last edit left it (its stored definition), as a named source that is gone does. Copying the sketch with the surface renames the opening's faces; Reorient Design turns the point. A 3D sketch's Convert does not keep such a projection linked (refused in words).</li>
+<li><code>sketch_curve_ends</code> and the Blend Curve feature already take this form; <code>OpeningEdgesRef</code>'s <code>at</code> now also reads one bare point, as the application names a picked free edge.</li></ul>
+<p><strong><code>sketch.blend_curve</code> from a model edge.</strong> <code>curve1</code> and <code>curve2</code> are a curve of the sketch (<code>&quot;c3&quot;</code>) or a model edge: a named edge <code>{&quot;body&quot;, &quot;edge&quot;}</code> or an open edge <code>{&quot;body&quot;, &quot;free_edges&quot;: {&quot;opening&quot;, &quot;at&quot;}}</code>.</p>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;sketch.blend_curve&quot;, &quot;sketch&quot;: &quot;F3&quot;,
+ &quot;curve1&quot;: {&quot;body&quot;: &quot;F2.b0&quot;, &quot;free_edges&quot;: {&quot;opening&quot;: {&quot;faces&quot;: [&quot;F2:side(c1)&quot;]}, &quot;at&quot;: [[15, 0, 10]]}},
+ &quot;at1&quot;: [15, 0, 10],
+ &quot;curve2&quot;: &quot;c1&quot;, &quot;at2&quot;: [30, 10], &quot;continuity&quot;: &quot;tangent&quot;}</code></pre>
+<ul>
+<li>A model edge is projected into the sketch first, as <code>sketch.project</code> makes it: linked unless <code>linked</code> is false (then a fixed copy whose source is remembered); another component's edge through <code>occurrence1</code> / <code>occurrence2</code>, the occurrence path that shows it. An edge projected before gives the curve the sketch has already.</li>
+<li><code>at1</code> / <code>at2</code> of a model edge is where it was picked, <code>[x, y, z]</code> in its component's coordinates; it is moved into the sketch as the edge is, and the blend joins the projected curve's end nearer it. Of a sketch curve it stays <code>[x, y]</code> in sketch coordinates.</li>
+<li>The projections and the blend are one undo step, <code>Blend Curve in &lt;sketch&gt;</code>; a refusal of either (an edge that projects to a point, closed curves, ends that meet) leaves the design as it was. The answer is the blend's (<code>made</code>: the spline).</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

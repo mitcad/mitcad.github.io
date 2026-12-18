@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sketch.spline – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="sketchspline"><code>sketch.spline</code></h1>
+<p>A spline through its points, or with degree by its control points.</p>
+<p>A command of <a href="../topics/sketch-commands.html">Sketch commands</a>. Run as <code>{&quot;cmd&quot;: &quot;sketch.spline&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>points</code></td><td>array of string or array of number or string</td><td></td><td></td><td>yes</td><td>Its points in order</td></tr>
+<tr><td><code>sketch</code></td><td>string</td><td></td><td></td><td>yes</td><td>The sketch (a planar sketch's uid)</td></tr>
+<tr><td><code>closed</code></td><td>boolean</td><td></td><td><code>false</code></td><td>no</td><td>Fit points only: closed and smooth through the first point</td></tr>
+<tr><td><code>construction</code></td><td>boolean</td><td></td><td><code>false</code></td><td>no</td><td>A construction spline</td></tr>
+<tr><td><code>degree</code></td><td>integer</td><td></td><td></td><td>no</td><td>A B-spline by these control points; left out: a cubic through them</td></tr>
+<tr><td><code>tangents</code></td><td>array of array of number or null</td><td></td><td></td><td>no</td><td>Fit points only: each point's own tangent [dx, dy] (dC/ds in the chord length, 1 about the speed of an automatic one), or null for an automatic one</td></tr>
+</tbody></table></div>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;sketch.spline&quot;,
+  &quot;points&quot;: [
+    [
+      0,
+      0
+    ],
+    [
+      10,
+      5
+    ],
+    [
+      &quot;w&quot;,
+      0
+    ]
+  ],
+  &quot;sketch&quot;: &quot;F1&quot;
+}</code></pre>
+<h2 id="result">Result</h2>
+<p>Notes: without <code>degree</code> a cubic through the points; with it, a B-spline with these control points; <code>closed</code> (fit points only, at least three): the cubic runs on from the last point back to the first and is smooth through it; <code>tangents</code> (fit points only): each point's own tangent <code>[dx, dy]</code> or <code>null</code> (<a href="../topics/sketch-commands.html#tangent-handles-of-fit-point-splines">Tangent handles of fit point splines</a>); the result's <code>inputs</code> has <code>points</code> and, for an open spline, <code>start</code> and <code>end</code>: the points at the curve's own two ends (its first and last fit or control point), for a closed spline neither</p>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/sketch-commands.html#tangent-handles-of-fit-point-splines">Sketch commands › Tangent handles of fit point splines</a></li>
+<li><a href="../topics/point-coordinates-as-expressions.html">Point coordinates as expressions</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>

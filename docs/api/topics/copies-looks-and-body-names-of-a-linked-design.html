@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Copies' looks and body names of a linked design – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<main>
+<h1 id="copies-looks-and-body-names-of-a-linked-design">Copies' looks and body names of a linked design</h1>
+<p>A design inserted linked (<code>insert_component</code> with <code>link</code>, also with its components, in its options, or as chosen parts) gives each of its shown bodies what it shows there (materials of inserted components). The library parts and the derived parts of a design linked with options read their bodies' looks the same way. A later change of the design's source body reaches the copies through <code>update_link</code> and <code>update_links</code>, and an appearance or material set on a linked copy in this design stays, as for any linked body.</p>
+<p>Each linked body is named after its body in the design (written into <code>body_names</code> when the link is made): the <code>bodies</code> query and the Browser show <code>Shutter Outline</code>, not a generated <code>Body&lt;n&gt;</code>. A generated name of the design is not given. Names stay unique within a component as <code>rename_body</code> asks: a name another body of the component has gets the next numbered one (<code>Louver (2)</code>); two components, two links of one design among them, may have bodies of one name. When the link is read again, a body whose name is still the one the design gave it (or a numbered one of it), a generated one or none takes the design's name now; a name given with <code>rename_body</code> in this design stays. A file link whose bodies show a generated name, or none, where the design names them (a link saved before this) is read again once by <code>update_link</code> and <code>update_links</code> although its file is unchanged, with the line <code>&lt;component&gt; takes the body names of &lt;file&gt;</code>; it then takes its copies' looks too. Library parts (named after their designation) and linked boards (named after their layers) keep their naming.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.91.0.</footer>
+</body>
+</html>
