@@ -2,7 +2,7 @@
 
 Lists an occurrence in a folder of its parent component's occurrences in the browser (organization only; a folder is a name the occurrences in it share, gone when none has it), or in no folder. Refused inside a linked component.
 
-A command of [Folders of a component's occurrences](../topics/folders-of-a-components-occurrences.md). Run as `{"cmd": "set_occurrence_folder", …}`.
+A command of [Folders and order of occurrences › Folders of a component's occurrences](../topics/folders-and-order-of-occurrences.md#folders-of-a-components-occurrences). Run as `{"cmd": "set_occurrence_folder", …}`.
 
 ## Fields
 
@@ -32,7 +32,7 @@ A command of [Folders of a component's occurrences](../topics/folders-of-a-compo
 
 folder.
 
-Effect: undo step `Move Rail:1 to Frame` / `Take Rail:1 out of its Folder` unless nothing changes; nothing recomputed; result `folder`
+`folder` (the occurrence's folder after it, or null); undo step `Move Rail:1 to Frame` / `Take Rail:1 out of its Folder` unless nothing changes; nothing recomputed
 
 ## Refusals and errors
 

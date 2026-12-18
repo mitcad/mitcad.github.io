@@ -2,7 +2,7 @@
 
 Changes the given fields of the render settings, per section.
 
-A command of [Commands › Render settings](../topics/commands.md#render-settings). Run as `{"cmd": "set_render_settings", …}`.
+A command of [Render settings](../topics/render-settings.md). Run as `{"cmd": "set_render_settings", …}`.
 
 ## Fields
 
@@ -42,8 +42,12 @@ changed.
 
 `changed`; undo step `Change Render Settings` unless nothing changes
 
+## In the reference
+
+- The commands change no geometry and recompute nothing. `set_render_settings` is file IO when `environment.image` is a path (null clears it), else the model's own (Classes of commands and queries).
+
 ## Also described in
 
-- [Commands › Render lights](../topics/commands.md#render-lights)
-- [Commands › Render output](../topics/commands.md#render-output)
-- [Commands › Render shots](../topics/commands.md#render-shots)
+- [Render settings](../topics/render-settings.md)
+- [Render settings › Render output](../topics/render-settings.md#render-output)
+- [Render settings › Render shots](../topics/render-settings.md#render-shots)

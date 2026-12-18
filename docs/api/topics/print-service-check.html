@@ -7,14 +7,14 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="print-service-check">Print service check</h1>
 <p>A component library may say that its components, or some of them, are not for print services: their authors do not allow their parts to be printed as a service. The manifest's <code>non_printable</code> says it, on the library (every component) or on a component (over the library's, also <code>false</code> to allow one component of a non-printable library); it is set by hand only, never inferred (docs/libraries.md, &quot;Not for print services&quot;). Everything is printable by default.</p>
 <ul>
 <li><strong>The design keeps it.</strong> A part inserted from such a library (linked or a copy) records <code>&quot;non_printable&quot;: true</code> in its <code>library</code> record (<a href="../topics/component-libraries.html#library-parts">Library parts</a>), and so does a BUILD source's record in <code>library_sources</code>; a printable part's record leaves it out. It is copied when the part is inserted or updated (<code>update_library_parts</code>, another version or row takes the flag of that version), so that it holds when the design opens without the library, and it goes with the part when the part's design is copied out (an unlinked copy, Save Component as Design of a component that holds it), as the licence does. The <code>library_parts</code> query's <code>library</code> and <code>library_show</code>'s components (<code>non_printable</code>, the component's else the library's) give it.</li>
 <li><strong>It belongs to the component, not the design.</strong> The bodies of such a component and of every occurrence of it, also nested in a subassembly and also a BUILD part made of such a source, are not for print services; the design, its own bodies and the other components stay printable. A design is never non-printable as a whole.</li>
-<li><strong>It stops only print services.</strong> The user's own export and Send to Slicer are not affected. A future cloud print upload must ask <code>print_service_check</code> and send only the printable bodies: the non-printable parts' bodies are left out (the upload is refused when only such bodies were chosen), and the user is told in words which parts were left out (the answer's <code>message</code>).</li>
+<li><strong>It stops only print services.</strong> The user's own export and Send to Slicer are not affected. MitCad has no print service upload; one must ask <code>print_service_check</code> and send only the printable bodies: the non-printable parts' bodies are left out (the upload is refused when only such bodies were chosen), and the user is told in words which parts were left out (the answer's <code>message</code>; docs/print-service.md).</li>
 <li><strong>The component's properties</strong> show the read-only row <code>Library/Print service</code> = <code>Not for print services</code> for such a part (nothing for a printable one); Insert from Library and the Build tab's pickers say &quot;Not for print services&quot; in a component's details.</li></ul>
 <div class="table"><table>
 <thead><tr><th>Query</th><th>Result</th></tr></thead>
@@ -23,6 +23,6 @@
 </tbody></table></div>
 <p>A body is not printable at a place when its own component, or a component its occurrence path passes through, is a non-printable library part, or when a placed part of a non-printable source made it; a body counts as <code>not_printable</code> when any of its places is. The messages name the part, where it is placed and its library, without ids: <code>Square pin (TP 1 M4x16) at Bracket:1/TP 1 M4x16:1 from the library test-pins: not for print services</code>; the answer's <code>message</code> says how many bodies may go: <code>All 3 bodies may be sent to a print service.</code>, <code>1 body of 3 is not for print services and is left out: ... . The other 2 may be sent to a print service.</code>, or, when none may go, <code>The body may not be sent to a print service: ...</code> and <code>None of the 2 bodies may be sent to a print service: ...</code>.</p>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

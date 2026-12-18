@@ -7,11 +7,11 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="play_study"><code>play_study</code></h1>
 <p>Moves the joints to a study's values at a step.</p>
-<p>A command of <a href="../topics/motion-studies-and-contact-sets.html">Motion studies and contact sets</a>. Run as <code>{&quot;cmd&quot;: &quot;play_study&quot;, …}</code>.</p>
+<p>A command of <a href="../topics/motion-studies-and-contact-sets.html#motion-study-and-contact-set-commands-and-queries">Motion studies and contact sets › Motion study and contact set commands and queries</a>. Run as <code>{&quot;cmd&quot;: &quot;play_study&quot;, …}</code>.</p>
 <h2 id="fields">Fields</h2>
 <div class="table"><table>
 <thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
@@ -27,17 +27,14 @@
 }</code></pre>
 <h2 id="result">Result</h2>
 <p>the joints' values, study, step; contact when a contact set stopped it.</p>
-<p><code>values</code> (per joint uid, per motion), <code>flexible</code> (keys for flexible occurrences: per occurrence uid, joint uid and motion), <code>fraction</code>, <code>contact</code>; the keyed joints driven from where they are straight to their values at the step, stopping at the first contact, and kept: one undo step <code>Play Study1</code></p>
-<h2 id="in-the-reference">In the reference</h2>
-<ul>
-<li><strong>Motions that stop at contact:</strong> <code>drive_joint</code>, <code>drag_occurrence</code> and the <code>joint_drag</code> query, <code>play_study</code>, and the previews below. A motion is sampled from where it starts (Drive Joint and a study's straight path: every 5° of a turn and 1 mm of a slide, at most 64 samples; a drag: every 2 mm of the grabbed point, at most 16; a study's playback: every step), each sample the document's state with the joints driven there and recomputed (the joints solved as Drive Joint solves them, so constraints and other joints follow), and at the first sample with a contact the step before it is bisected 14 times: the motion stops at the last state without one. Values are held within the joints' limits. Without contact sets nothing is sampled.</li></ul>
+<p><code>values</code> (per joint uid, per motion), <code>flexible</code> (when keys for flexible occurrences are played: per occurrence uid, joint uid and motion), <code>fraction</code>, <code>contact</code> (when a contact stopped it), <code>study</code>, <code>step</code>; the keyed joints driven from where they are straight to their values at the step, stopping at the first contact, and kept: one undo step <code>Play Study1</code></p>
 <h2 id="also-described-in">Also described in</h2>
 <ul>
+<li><a href="../topics/motion-studies-and-contact-sets.html#motion-studies-contact-sets-and-contact">Motion studies and contact sets › Motion studies, contact sets and contact</a></li>
+<li><a href="../topics/motion-study-keys-for-a-flexible-occurrence.html">Motion study keys for a flexible occurrence</a></li>
 <li><a href="../topics/import-and-export.html#animated-usdz">Import and export › Animated USDZ</a></li>
-<li><a href="../topics/a-linked-designs-part-frames-and-study-keys-of-flexible-occurrences.html">A linked design's part frames and study keys of flexible occurrences</a></li>
-<li><a href="../topics/saving-an-assembly-as-a-single-body.html">Saving an assembly as a single body</a></li>
-<li><a href="../topics/motion-studies-and-contact-sets.html">Motion studies and contact sets</a></li></ul>
+<li><a href="../topics/import-and-export.html#saving-an-assembly-as-a-single-body">Import and export › Saving an assembly as a single body</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

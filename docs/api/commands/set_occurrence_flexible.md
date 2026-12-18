@@ -2,7 +2,7 @@
 
 Makes an occurrence flexible (its component's joints move in its parent for it alone) or rigid.
 
-A command of [Components and occurrences › Component commands and queries](../topics/components-and-occurrences.md#component-commands-and-queries). Run as `{"cmd": "set_occurrence_flexible", …}`.
+A command of [Flexible subassemblies › Making an occurrence flexible](../topics/flexible-subassemblies.md#making-an-occurrence-flexible). Run as `{"cmd": "set_occurrence_flexible", …}`.
 
 ## Fields
 
@@ -24,21 +24,20 @@ A command of [Components and occurrences › Component commands and queries](../
 
 flexible.
 
-`flexible`; its component's joints move in its parent for it alone, and its free parts are placed there by the parent's joints alone ([Flexible subassemblies](../topics/joints.md#flexible-subassemblies))
-
-`flexible`; one undo step `Make Hinge:1 Flexible` (`… Rigid`), none when nothing changes
+`flexible`; its component's joints move in its parent for it alone, and its free parts are placed there by the parent's joints alone; one undo step `Make Hinge:1 Flexible` (`Make Hinge:1 Rigid`), none when nothing changes
 
 ## In the reference
 
 ```json
 {"cmd": "set_occurrence_flexible", "occurrence": "Hinge:1"}
-{"cmd": "drive_joint", "joint": "Joint1", "occurrence": "Hinge:1", "values": {"rz": "90 deg"}}
-{"cmd": "drag_occurrence", "occurrence": "Hinge:1/Arm:1", "point": [50, 0, 0], "target": [0, 50, 0]}
 ```
+
+Driving and dragging inside it: `drive_joint` and `drag_occurrence` with `occurrence` ([Joint commands and queries](../topics/joints.md#joint-commands-and-queries), [Joint drags](../topics/joints.md#drags-start-where-the-components-are-shown)).
 
 ## Also described in
 
-- [Joints › Flexible subassemblies](../topics/joints.md#flexible-subassemblies)
-- [A new linked subassembly starts Flexible](../topics/a-new-linked-subassembly-starts-flexible.md)
+- [Components and occurrences](../topics/components-and-occurrences.md)
+- [Joints › Joints in library designs](../topics/joints.md#joints-in-library-designs)
+- [Flexible subassemblies › Making an occurrence flexible](../topics/flexible-subassemblies.md#making-an-occurrence-flexible)
 - [A whole design linked with its components](../topics/a-whole-design-linked-with-its-components.md)
-- [Joints inside a library design](../topics/joints-inside-a-library-design.md)
+- [A whole design linked with its components › A new linked subassembly starts Flexible](../topics/a-whole-design-linked-with-its-components.md#a-new-linked-subassembly-starts-flexible)

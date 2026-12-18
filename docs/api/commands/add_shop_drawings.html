@@ -7,11 +7,11 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="add_shop_drawings"><code>add_shop_drawings</code></h1>
 <p>Makes shop drawings of the wooden parts in one undo step (Shop Drawings Drawing1): a drawing with a sheet per part, named after it, with a base view looking at its largest face, the views right of it and above it (the dados, grooves and tongues on its edges), the drawing's automatic dimensions, and notes: its size (a Build panel's as cut, from the cut list), material, grain, edge banding and size before banding, and the joints it is in. The parts: the bodies given, else every Build panel and every body a Wood Joint joins (a casework's panels too). Refused in words without parts.</p>
-<p>A command of <a href="../topics/shop-drawings-of-the-wooden-parts.html">Shop drawings of the wooden parts</a>. Run as <code>{&quot;cmd&quot;: &quot;add_shop_drawings&quot;, …}</code>.</p>
+<p>A command of <a href="../topics/shop-drawings.html">Shop drawings</a>. Run as <code>{&quot;cmd&quot;: &quot;add_shop_drawings&quot;, …}</code>.</p>
 <h2 id="fields">Fields</h2>
 <div class="table"><table>
 <thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
@@ -32,12 +32,19 @@
   &quot;name&quot;: &quot;Bookshelf&quot;
 }</code></pre>
 <h2 id="result">Result</h2>
-<p>drawing, name, sheets [{sheet, body, name, views, notes}]. model_reference {&quot;section&quot;: &quot;Shop drawings of the wooden parts&quot;}.</p>
+<p>drawing, name, sheets [{sheet, body, name, views, notes}]. model_reference {&quot;section&quot;: &quot;Shop drawings&quot;}.</p>
 <p><code>drawing</code>, <code>name</code>, <code>sheets</code> <code>[{sheet, body, name, views, notes}]</code>; undo step <code>Shop Drawings &lt;name&gt;</code></p>
 <h2 id="refusals-and-errors">Refusals and errors</h2>
 <ul>
 <li>Refused in words without parts.</li></ul>
+<h2 id="in-the-reference">In the reference</h2>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;add_shop_drawings&quot;}
+{&quot;cmd&quot;: &quot;add_shop_drawings&quot;, &quot;bodies&quot;: [&quot;F2.b0&quot;, &quot;F5.b0&quot;], &quot;name&quot;: &quot;Bookshelf&quot;}</code></pre>
+<p>The drawing (of the root, its automatic dimensions on) has a sheet per part, named after it (a BUILD panel's component's name, else the body's):</p>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/shop-drawings.html">Shop drawings</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

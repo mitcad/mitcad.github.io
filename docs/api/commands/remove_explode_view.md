@@ -2,7 +2,7 @@
 
 Removes an explode view; the design stays as it is.
 
-A command of [Exploded views](../topics/exploded-views.md). Run as `{"cmd": "remove_explode_view", …}`.
+A command of [Exploded views › Explode view commands and queries](../topics/exploded-views.md#explode-view-commands-and-queries). Run as `{"cmd": "remove_explode_view", …}`.
 
 ## Fields
 
@@ -21,4 +21,4 @@ A command of [Exploded views](../topics/exploded-views.md). Run as `{"cmd": "rem
 
 ## Result
 
-Effect: the view alone, never the design; undo step `Delete Explode1`
+`{}`; the view alone, never the design; undo step `Delete Explode1`

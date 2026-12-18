@@ -2,7 +2,7 @@
 
 Moves the sketch to another plane or face and places it there.
 
-A command of [Sketch commands](../topics/sketch-commands.md). Run as `{"cmd": "sketch.redefine_plane", …}`.
+A command of [Sketch commands › Texts in exported files](../topics/sketch-commands.md#texts-in-exported-files). Run as `{"cmd": "sketch.redefine_plane", …}`.
 
 ## Fields
 
@@ -33,17 +33,17 @@ A command of [Sketch commands](../topics/sketch-commands.md). Run as `{"cmd": "s
 
 ## Result
 
-Notes: the sketch moved to another plane or face and placed there; a plane after the sketch is refused; undo step `Redefine Plane of Sketch1` (see Redefine Sketch Plane)
+Notes: the sketch moved to another plane or face and placed there, its 2D coordinates kept; a plane or origin made at or after the sketch, or one the sketch does not find, is refused and the document is unchanged; result `uid`, `name`, `plane`, `plane_link`, `placement`, `plane_changed`, `label`, `parameters`, `warnings`, `frame`, `origin`, and `failed_features`; one undo step `Redefine Plane of Sketch1` (see [Redefine Sketch Plane](../topics/sketch-commands.md#redefine-sketch-plane))
 
 ## Refusals and errors
 
-- the sketch moved to another plane or face and placed there; a plane after the sketch is refused; undo step `Redefine Plane of Sketch1` (see Redefine Sketch Plane)
+- the sketch moved to another plane or face and placed there, its 2D coordinates kept; a plane or origin made at or after the sketch, or one the sketch does not find, is refused and the document is unchanged; result `uid`, `name`, `plane`, `plane_link`, `placement`, `plane_changed`, `label`, `parameters`, `warnings`, `frame`, `origin`, and `failed_features`; one undo step `Redefine Plane of Sketch1` (see [Redefine Sketch Plane](../topics/sketch-commands.md#redefine-sketch-plane))
 
 ## Also described in
 
-- [Sketch commands › The face's outline in a sketch on a face](../topics/sketch-commands.md#the-faces-outline-in-a-sketch-on-a-face)
 - [Sketch commands › An upright sketch frame](../topics/sketch-commands.md#an-upright-sketch-frame)
+- [Sketch commands › A sketch's origin on its plane](../topics/sketch-commands.md#a-sketchs-origin-on-its-plane)
+- [Sketch commands › Redefine Sketch Plane](../topics/sketch-commands.md#redefine-sketch-plane)
 - [Sketch commands › Sketches on cylindrical and conical faces](../topics/sketch-commands.md#sketches-on-cylindrical-and-conical-faces)
-- [A sketch's origin on its plane](../topics/a-sketchs-origin-on-its-plane.md)
-- [Redefine Sketch Plane](../topics/redefine-sketch-plane.md)
-- [Paste a sketch as a new sketch](../topics/paste-a-sketch-as-a-new-sketch.md)
+- [Sketch commands › Paste a sketch as a new sketch](../topics/sketch-commands.md#paste-a-sketch-as-a-new-sketch)
+- [Projections › The face's outline in a sketch on a face](../topics/projections.md#the-faces-outline-in-a-sketch-on-a-face)

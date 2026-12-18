@@ -7,11 +7,11 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="mesh_smooth"><code>mesh_smooth</code></h1>
 <p>Taubin's two-step smoothing, <code>passes</code> times (a whole number, 1 to 1000): each vertex that may move goes <code>amount</code> (more than 0, at most 1) of the way to the middle of its neighbours, then back away…</p>
-<p>A feature definition of type <code>mesh_smooth</code> is the <code>def</code> of <a href="../commands/add_feature.html">add_feature</a> and <a href="../commands/edit_feature.html">edit_feature</a>, and what the <code>feature</code> query gives; its section: <a href="../topics/mesh-tools-smooth-combine-offset-and-shell-align-plane-cut.html#smooth">Mesh tools: Smooth, Combine, Offset and Shell, Align, Plane Cut › Smooth</a>.</p>
+<p>A feature definition of type <code>mesh_smooth</code> is the <code>def</code> of <a href="../commands/add_feature.html">add_feature</a> and <a href="../commands/edit_feature.html">edit_feature</a>, and what the <code>feature</code> query gives; its section: <a href="../topics/mesh-tools-for-reverse-engineering.html#smooth-mesh_smooth">Mesh tools for reverse engineering › Smooth: mesh_smooth</a>.</p>
 <h2 id="fields">Fields</h2>
 <div class="table"><table>
 <thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
@@ -48,11 +48,11 @@
 <p>Taubin's two-step smoothing, <code>passes</code> times (a whole number, 1 to 1000): each vertex that may move goes <code>amount</code> (more than 0, at most 1) of the way to the middle of its neighbours, then back away from it by a little more (<code>mu = 1 / (0.1 - 1 / amount)</code>), which takes out a scan's noise without shrinking the shape.</p>
 <ul>
 <li><code>sharp_angle</code> (radians, at most 180 degrees; left out: none): an edge whose triangles meet at more than it is sharp; a vertex on two sharp edges moves only along them (the middle of its two neighbours on them), one on one or on three or more stays (a box stays a box).</li>
-<li>A vertex on the rim of an open mesh or on an edge of more than two triangles stays; with <code>region</code> (<code>lassos</code>, <code>brush</code> with <code>radius</code>, <code>triangles</code>, <code>through</code>, as Remove Region picks them) only the vertices of picked triangles that lie on no other triangle move.</li>
+<li>A vertex on the rim of an open mesh or on an edge of more than two triangles stays; with <code>region</code> (<code>lassos</code>, <code>brush</code> with <code>radius</code>, <code>triangles</code>, <code>through</code>, as <a href="../topics/mesh-tools-for-reverse-engineering.html#remove-region-mesh_remove">Remove Region</a> picks them) only the vertices of picked triangles that lie on no other triangle move.</li>
 <li><code>keep_volume</code> (default true, written only when false): on a closed mesh the free vertices then move along their normals, all by one distance, until the mesh encloses the volume it had (to a billionth; within a millionth is stated as kept). An open mesh has no volume: a warning with its holes painted.</li>
 <li>Refused: nothing free to move (<code>no vertex of the mesh is free to move: each lies on a rim, a sharp corner or outside the region</code>), a region that picks nothing.</li>
-<li>Information, a line for each (each a whole message for one and for several): <code>Smoothed 1200 vertices (passes: 5); moved up to 0.08 mm</code>, <code>24 vertices were smoothed along sharp edges</code>, <code>The volume was kept at 4188.79 mm³</code> (or <code>The volume went from … to … mm³</code>). Default name <code>Smooth&lt;n&gt;</code>.</li></ul>
+<li>Information, a line for each: <code>Smoothed 1200 vertices (passes: 5); moved up to 0.08 mm</code>, <code>24 vertices were smoothed along sharp edges</code>, <code>The volume was kept at 4188.79 mm³</code> (or <code>The volume went from … to … mm³</code>). Default name <code>Smooth&lt;n&gt;</code>.</li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

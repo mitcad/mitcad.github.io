@@ -46,9 +46,8 @@ A command of [Line styles in drawing views](../topics/line-styles-in-drawing-vie
  "edge": "E{F2:end(r{…})|F2:side(c1[c4,c2])}", "width": "thick", "pattern": "phantom"}
 ```
 
-The application: Edit Line… in a projected edge's menu (app/COMMANDS.md, "Drawings").
+**The long dash double dotted pattern.** Every pattern choice takes `phantom` (ISO 128 type 05, the phantom line: 12, 1.5, 0.5, 1.5, 0.5, 1.5 mm), the lines and arcs drawn by hand too (`add_drawing_annotation`, `edit_drawing_annotation`; [Lines, arcs, texts, centre patterns and edge extensions](../topics/lines-arcs-texts-centre-patterns-and-edge-extensions.md)), written as `width` and `pattern` in files. Pens of the `drawing` query: `phantom`, `phantom_thick`, `phantom_extra_thick`.
 
 ## Also described in
 
-- [A thread's lines as a dimension's pick](../topics/a-threads-lines-as-a-dimensions-pick.md)
 - [Line styles in drawing views](../topics/line-styles-in-drawing-views.md)

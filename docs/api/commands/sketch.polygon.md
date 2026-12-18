@@ -2,7 +2,7 @@
 
 A regular polygon of joined lines on a construction circle.
 
-A command of [Sketch commands](../topics/sketch-commands.md). Run as `{"cmd": "sketch.polygon", …}`.
+A command of [Sketch commands › Texts in exported files](../topics/sketch-commands.md#texts-in-exported-files). Run as `{"cmd": "sketch.polygon", …}`.
 
 ## Fields
 
@@ -35,7 +35,11 @@ A command of [Sketch commands](../topics/sketch-commands.md). Run as `{"cmd": "s
 
 ## Result
 
-Notes: joined lines that stay a regular polygon (four degrees of freedom: placement, orientation, size): inscribed, equal sides with the corners on a construction circle; circumscribed, the sides tangent to a construction circle and the corners on a second construction circle around the same centre point (the first circle is the one through `vertex`). Polygons stored earlier keep their constraints
+Notes: joined lines that stay a regular polygon (four degrees of freedom: placement, orientation, size): inscribed, equal sides with the corners on a construction circle; circumscribed, the sides tangent to a construction circle and the corners on a second construction circle around the same centre point (the first circle is the one through `vertex`). A polygon in a stored design keeps the constraints it was stored with; `sides` outside 3–256 is refused
+
+## Refusals and errors
+
+- A polygon in a stored design keeps the constraints it was stored with; `sides` outside 3–256 is refused
 
 ## Also described in
 

@@ -2,7 +2,7 @@
 
 `surface`: `auto` (the default, written only otherwise), `plane`, `cylinder`, `cone`, `sphere` or `bspline`.
 
-A feature definition of type `mesh_fit_surface` is the `def` of [add_feature](../commands/add_feature.md) and [edit_feature](../commands/edit_feature.md), and what the `feature` query gives; its section: [Mesh tools for reverse engineering › Fit Surface](../topics/mesh-tools-for-reverse-engineering.md#fit-surface).
+A feature definition of type `mesh_fit_surface` is the `def` of [add_feature](../commands/add_feature.md) and [edit_feature](../commands/edit_feature.md), and what the `feature` query gives; its section: [Mesh tools for reverse engineering › Fit Surface: mesh_fit_surface](../topics/mesh-tools-for-reverse-engineering.md#fit-surface-mesh_fit_surface).
 
 ## Fields
 

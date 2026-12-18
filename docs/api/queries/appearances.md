@@ -2,11 +2,15 @@
 
 Lists the appearances of the library and of the document with their parameters.
 
-A query of [Queries](../topics/queries.md). Asked as `{"query": "appearances", …}`.
+A query of [Appearances](../topics/appearances.md). Asked as `{"query": "appearances", …}`.
 
 ## Fields
 
-No fields.
+| Field | Type | Unit | Default | Required | Description |
+|---|---|---|---|---|---|
+| `ids` |  |  |  | no | (optional: only these appearance ids) |
+
+The fields as the reference lists them; a blank Required means it does not say.
 
 ## Example
 
@@ -28,23 +32,30 @@ No fields.
 
 ## Result
 
-the library's and the document's appearances with their parameters ([Appearances](../topics/commands.md#appearances))
+the library's appearances in the application's order, then the document's, each: `id`, `name`, the parameters, `library` (true for the built-in ones), `display_color`, `class`, `bodies`, `faces`, `online_texture` (below)
+
+## In the reference
+
+```json
+{"query": "appearances", "ids": ["my_red", "steel_satin"]}
+```
 
 ## Also described in
 
-- [Commands › Appearances](../topics/commands.md#appearances)
-- [Commands › Textures](../topics/commands.md#textures)
-- [Commands › Texture map sets](../topics/commands.md#texture-map-sets)
-- [Commands › Built-in wood and panel textures](../topics/commands.md#built-in-wood-and-panel-textures)
-- [Import and export › .f3d import with the timeline](../topics/import-and-export.md#f3d-import-with-the-timeline)
-- [Import and export › .f3d import with the timeline › Appearances and materials of the file](../topics/import-and-export.md#appearances-and-materials-of-the-file)
-- [Import and export › FreeCAD import (.FCStd)](../topics/import-and-export.md#freecad-import-fcstd)
-- [Import and export › IFC import](../topics/import-and-export.md#ifc-import)
-- [Import and export › .rvt import](../topics/import-and-export.md#rvt-import)
-- [Import and export › .solidcraft import](../topics/import-and-export.md#solidcraft-import)
-- [Displacement maps and sets without a base colour image](../topics/displacement-maps-and-sets-without-a-base-colour-image.md)
-- [Library textures: CC0 texture sets fetched for library looks](../topics/library-textures-cc0-texture-sets-fetched-for-library-looks.md)
-- [The appearances query with ids](../topics/the-appearances-query-with-ids.md)
 - [Files and version history › Comparison of versions](../topics/files-and-version-history.md#comparison-of-versions)
-- [Materials](../topics/materials.md)
+- [Library textures](../topics/library-textures.md)
+- [Import and export › .f3d import with the timeline](../topics/import-and-export.md#f3d-import-with-the-timeline)
+- [Import and export › .f3d import with the timeline › Appearances and materials of an .f3d file](../topics/import-and-export.md#appearances-and-materials-of-an-f3d-file)
+- [Import and export › FreeCAD import (.FCStd) › FreeCAD components, bodies and colours](../topics/import-and-export.md#freecad-components-bodies-and-colours)
+- [Import and export › FreeCAD import (.FCStd) › The FreeCAD import's result](../topics/import-and-export.md#the-freecad-imports-result)
+- [Import and export › IFC import](../topics/import-and-export.md#ifc-import)
+- [Import and export › .rvt import › The .rvt import's result](../topics/import-and-export.md#the-rvt-imports-result)
+- [Import and export › .solidcraft import](../topics/import-and-export.md#solidcraft-import)
+- [A part's import of its stored bodies stage by stage; each offset checked once](../topics/a-parts-import-of-its-stored-bodies-stage-by-stage-each-offset-checked-once.md)
 - [A filament's colour is its appearance](../topics/a-filaments-colour-is-its-appearance.md)
+- [Appearances](../topics/appearances.md)
+- [Appearances › Textures](../topics/appearances.md#textures)
+- [Appearances › Texture map sets](../topics/appearances.md#texture-map-sets)
+- [Appearances › Built-in wood and panel textures](../topics/appearances.md#built-in-wood-and-panel-textures)
+- [Materials](../topics/materials.md)
+- [Materials › A body's appearance and its material](../topics/materials.md#a-bodys-appearance-and-its-material)

@@ -43,6 +43,10 @@ the editing commands' fields, added (by type), relations, joined, dof, summary.
 
 Notes: the editing commands' fields, and `added` (how many of each constraint and dimension type, `{"coincident": 4, "horizontal": 2, "length": 2}`), `relations` (constraints added plus ends joined), `joined` (curve ends that became one point), `dof` (the sketch's degrees of freedom afterwards) and `summary` (`"8 constraints, 4 dimensions; the sketch is fully constrained"`, or `"…; 4 degrees of freedom left"`)
 
+## Refusals and errors
+
+- Refused: `relations` and `dimensions` both false ("sketch.auto_constrain needs relations, dimensions or both"), a length tolerance not greater than zero, an angle tolerance not between zero and 45 degrees.
+
 ## In the reference
 
 `sketch.auto_constrain` makes a sketch that exists (an imported DXF, a sketch drawn without inference, one whose constraints were deleted) fully constrained in one edit: first the relations its geometry already has, then driving dimensions for the degrees of freedom still free. One undo step, `Auto Constrain <sketch>`.
@@ -52,9 +56,8 @@ Notes: the editing commands' fields, and `added` (how many of each constraint an
 {"cmd": "sketch.auto_constrain", "sketch": "F1", "entities": ["c3", "c4", "c5"], "dimensions": false, "length_tolerance": 0.05}
 ```
 
-**Phase 1, relations** (`relations`), in this order, the stronger first:
+Refused: `relations` and `dimensions` both false ("sketch.auto_constrain needs relations, dimensions or both"), a length tolerance not greater than zero, an angle tolerance not between zero and 45 degrees.
 
 ## Also described in
 
-- [Auto Constrain and the tangent handles of fit point splines](../topics/auto-constrain-and-the-tangent-handles-of-fit-point-splines.md)
 - [Auto Constrain of a sketch](../topics/auto-constrain-of-a-sketch.md)

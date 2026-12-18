@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cancelling long analyses – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
+<main>
+<h1 id="cancelling-long-analyses">Cancelling long analyses</h1>
+<p>The analyses that check exact geometry across many bodies or many positions run as model jobs (<a href="../topics/long-live-queries-as-model-jobs.html">Long live queries as model jobs</a>) and are bounded so that a Cancel ends them quickly:</p>
+<ul>
+<li><strong>An assembly path of a body flush against its neighbours.</strong> Its contacts (the bodies it touches at the start without overlap) are not halved for, and the search has a probe and a time limit after which it answers partially, with <code>stopped</code> (<a href="../topics/assembly-paths.html">Assembly paths</a>).</li>
+<li><strong>One distance measurement in a probe.</strong> The distance between two bodies stops inside its extrema on the job's cancel (<a href="../topics/minimum-distance.html">Minimum distance</a>), and the assembly path is then rejected as cancelled: a Cancel ends a running probe within a second.</li>
+<li><strong>Whole-design interference</strong> answers with a <code>warning</code> over more than 1000 pairs, and the application's Interference command runs as a model job (<a href="../topics/interference.html">Interference</a>).</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
+</body>
+</html>

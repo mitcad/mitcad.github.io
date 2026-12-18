@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analyses – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
+<main>
+<h1 id="analyses">Analyses</h1>
+<p>Analyses kept in the document: the browser's Analysis folder. Each is a <code>def</code> with a <code>type</code>:</p>
+<div class="table"><table>
+<thead><tr><th><code>type</code></th><th>Default names</th><th>What it is</th><th>The <code>analyses</code> query adds</th></tr></thead>
+<tbody>
+<tr><td><code>section</code></td><td><code>Section1</code>, …</td><td><a href="../topics/section-analysis.html">Section Analysis</a></td><td><code>section</code> {<code>origin</code>, <code>normal</code>}</td></tr>
+<tr><td><code>print</code></td><td><code>Print1</code>, …</td><td>a <a href="../topics/print-analysis.html">print analysis</a>: its bodies, bed face and settings</td><td><code>down</code> (the print direction at the marker)</td></tr>
+<tr><td><code>draft</code></td><td><code>Draft1</code>, …</td><td>a <a href="../topics/draft-analysis.html">draft analysis</a>: its bodies, pull direction, flip and angle</td><td><code>pull_direction</code> (the unit pull at the marker)</td></tr>
+<tr><td><code>point_cloud_deviation</code></td><td><code>Deviation1</code>, …</td><td>a <a href="../topics/point-clouds.html#point-cloud-deviation">point cloud deviation</a>: its cloud, body, faces, tolerance, sample count, sign and colour limit</td><td>—</td></tr>
+<tr><td><code>min_radius</code></td><td><code>MinRadius1</code>, …</td><td>a <a href="../topics/minimum-radius-analysis.html">minimum radius analysis</a></td><td>—</td></tr>
+<tr><td><code>minimum_distance</code></td><td><code>MinDistance1</code>, …</td><td>a <a href="../topics/minimum-distance.html">minimum distance</a>: its two selections' picks and its clearance</td><td>—</td></tr>
+<tr><td><code>zebra</code>, <code>curvature</code>, <code>isocurve</code>, <code>environment</code></td><td><code>Zebra1</code>, <code>Curvature1</code>, <code>Isocurves1</code>, <code>Environment1</code>, …</td><td>a <a href="../topics/surface-quality-analyses.html">surface quality analysis</a>: its bodies and faces and its settings</td><td>a Zebra's <code>stripe_direction</code></td></tr>
+<tr><td><code>accessibility</code></td><td><code>Accessibility1</code>, …</td><td>an <a href="../topics/accessibility-analysis.html">accessibility analysis</a>: its bodies, method, direction or plane, flip, tool radius and obstacles</td><td><code>approach</code> (where the tool comes from at the marker)</td></tr>
+<tr><td><code>interference</code></td><td><code>Interference1</code>, …</td><td>an <a href="../topics/interference.html">interference check</a></td><td>—</td></tr>
+<tr><td><code>thickness</code></td><td><code>Thickness1</code>, …</td><td>a <a href="../topics/thickness-analysis.html">thickness analysis</a></td><td><code>limits</code></td></tr>
+<tr><td><code>curvature_comb</code></td><td><code>CurvatureComb1</code>, …</td><td>a <a href="../topics/curvature-comb.html">curvature comb</a></td><td>—</td></tr>
+<tr><td><code>symmetry</code></td><td><code>Symmetry1</code>, …</td><td>a <a href="../topics/symmetry-check.html">symmetry check</a></td><td><code>plane</code> {<code>origin</code>, <code>normal</code>}</td></tr>
+</tbody></table></div>
+<p>Each analysis gets <code>error</code> in the <code>analyses</code> query instead, in words, while what it needs is not there at the marker (a body, a face, a reference, an obstacle, a cloud); the analysis stays and the application shows it red with the reason. Each kind's own section says which.</p>
+<div class="table"><table>
+<thead><tr><th>Command</th><th>Fields</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>add_analysis</code></td><td><code>def</code>, <code>name</code> (the next free one of the type's default names, above, when left out)</td><td><code>name</code>; undo step <code>Add Section1</code>. It is shown and the others are hidden; an interference check is never shown and leaves the others as they are</td></tr>
+<tr><td><code>edit_analysis</code></td><td><code>name</code>, <code>def</code>, <code>visible</code> (optional: true shows it and hides the others, false hides it; as it was when left out; true is refused for an interference check)</td><td>undo step <code>Edit Section1</code> unless nothing changes</td></tr>
+<tr><td><code>set_analysis_visible</code></td><td><code>name</code>, <code>visible</code></td><td>undo step <code>Show Section1</code> / <code>Hide Section1</code> unless nothing changes; showing hides the others. Showing an interference check is refused in words, hiding it changes nothing</td></tr>
+<tr><td><code>rename_analysis</code></td><td><code>name</code>, <code>new_name</code></td><td>undo step <code>Rename Section1</code></td></tr>
+<tr><td><code>delete_analysis</code></td><td><code>name</code></td><td>undo step <code>Delete Section1</code></td></tr>
+</tbody></table></div>
+<div class="table"><table>
+<thead><tr><th>Query</th><th>Fields</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>analyses</code></td><td></td><td>the analyses in the order added: <code>name</code>, <code>type</code>, <code>visible</code>, the <code>def</code>'s fields, and what its type adds (above) or <code>error</code></td></tr>
+</tbody></table></div>
+<ul>
+<li>At most one analysis is shown at a time: one section cuts the bodies. Showing one hides the others, also in a file read with several shown (the first shown stays). An interference check is never shown.</li>
+<li>Analyses change no geometry and recompute nothing. They are saved in the design file (<code>&quot;analyses&quot;: [...]</code>, each in its file form with <code>&quot;visible&quot;</code> only when false, left out when there are none; files without it have none), and the comparison of versions lists them by name.</li>
+<li>A reference of a definition (a face, an edge, a plane) follows the model by its topological name, as features' do. A reference's <code>occurrence</code> is a path from the root (<code>&quot;O1/O3&quot;</code>): a component's face, edge or datum is moved through it into design coordinates; left out for the root, or inferred when the component is placed once (a component placed more than once needs it). Assembly moves rewrite the paths.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
+</body>
+</html>

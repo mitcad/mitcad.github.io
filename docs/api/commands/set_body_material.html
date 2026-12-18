@@ -7,11 +7,11 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="set_body_material"><code>set_body_material</code></h1>
 <p>Sets a body's material, from the design or a library, with its appearance or keeping the body's.</p>
-<p>A command of <a href="../topics/commands.html#visibility-and-display">Commands › Visibility and display</a>. Run as <code>{&quot;cmd&quot;: &quot;set_body_material&quot;, …}</code>.</p>
+<p>A command of <a href="../topics/materials.html">Materials</a>. Run as <code>{&quot;cmd&quot;: &quot;set_body_material&quot;, …}</code>.</p>
 <h2 id="fields">Fields</h2>
 <div class="table"><table>
 <thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
@@ -37,32 +37,23 @@
   &quot;uid&quot;: &quot;F2.b0&quot;
 }</code></pre>
 <h2 id="result">Result</h2>
-<p>undo step <code>Set Material of Body1</code> (material and appearance together); nothing recomputed</p>
-<p>as <code>set_component_material</code> with a library; see Visibility and display</p>
-<p><code>expression</code>: a text: a material id, else the name of one material</p>
-<p>Undo step: <code>Set Material of Body1</code></p>
-<p><code>{}</code>; one undo step <code>Set Material of Body1</code> (with the material's list when it grows)</p>
+<p><code>{}</code>; undo step <code>Set Material of Body1</code> (material, appearance and the material's grown list together; a library's item copied in, or the design's copy of it reused, in the same step); nothing recomputed; the body must exist at the marker</p>
 <h2 id="refusals-and-errors">Refusals and errors</h2>
 <ul>
-<li><strong>A body's appearance.</strong> A body has a material and one of its appearances: <code>set_body_material</code> takes <code>appearance_id</code>, the appearance for the body (Material ▸ PLA Basic ▸ Black), in the place of <code>appearance</code> (<code>replace</code> or <code>keep</code>, refused together).</li>
-<li>A <em>default</em> that is none of these (a slicer import or an older version wrote the item without it) refuses only a change that names it (<code>appearance</code>): <code>edit_material</code> and <code>create_material</code> with a <code>library</code> (a rename, a density, print settings, a Duplicate of the item) and <code>merge_materials</code> go on.</li></ul>
-<h2 id="in-the-reference">In the reference</h2>
-<ul>
-<li><strong>A body's appearance.</strong> A body has a material and one of its appearances: <code>set_body_material</code> takes <code>appearance_id</code>, the appearance for the body (Material ▸ PLA Basic ▸ Black), in the place of <code>appearance</code> (<code>replace</code> or <code>keep</code>, refused together). Without it, <code>replace</code> (and the default unless the body's appearance was set by hand) keeps the body's appearance when the new material offers it, else gives the material's default. An appearance is set by hand when the material the body is made of does not offer it; <code>material_conflicts</code> lists the bodies whose appearance was set by hand and the new material does not offer.</li>
-<li><strong>Outside the list.</strong> An appearance a body gets outside the list of the design's material it is made of joins that list for the design, in the same undo step: <code>set_body_appearance</code> (the Appearance command; not an <code>expression</code>), <code>set_body_material</code> and <code>set_component_material</code> with an <code>appearance_id</code>. A built-in material cannot change in a design: its list stays, and the body's appearance counts as set by hand. The model's own <code>set_body_appearance</code> (imports) adds nothing.</li>
-<li><strong>A library's material</strong> keeps its whole list: its file carries every appearance of the list that is not the library's, the default's in <code>appearance</code> as before and the others in <code>appearances</code> (in the list's order; left out when there are none, so a material of one appearance is written as before). <code>save_to_print_library</code>, <code>create_material</code> and <code>edit_material</code> with a <code>library</code> carry them from the design (or from the item duplicated). Inserting the item into a design (<code>copy_from_print_library</code>, a <code>library</code> named by <code>set_body_material</code> or <code>set_component_material</code>, <code>update_from_print_library</code>, <code>create_material</code> based on it) brings the whole list: a carried appearance the design does not have is added; one the design has of the same id and look is used; one of the same id and another look comes under a free id (<code>translucent_blue_1</code>) in its place of the list, and counts as the same when a newer version is compared. Another of the list that is neither the library's nor carried nor the design's is left out. A <em>default</em> that is none of these (a slicer import or an older version wrote the item without it) refuses only a change that names it (<code>appearance</code>): <code>edit_material</code> and <code>create_material</code> with a <code>library</code> (a rename, a density, print settings, a Duplicate of the item) and <code>merge_materials</code> go on. When it is the material's own color, <code>&lt;id&gt;_colour</code> of its id or of the one it was copied from (<code>based_on</code>), its <code>-</code> and <code>/</code> as <code>_</code> (<code>generic-tpu-bbl-a1m</code> → <code>generic_tpu_bbl_a1m_colour</code>), it is made again as an import makes it (the library's white plastic in the material's filament color: its own <code>filament_colour</code>, else a slicer's <code>default_filament_colour</code> it keeps, else the neutral gray <code>#BFBFBF</code>; named <code>&lt;name&gt; color</code>, an FDM plastic's look) and the file carries it from then on (a design copy showing it gets it too); another id stays the default, carried by none, and the answer's <code>warnings</code> names it (<code>material generic-tpu: there is no appearance lost_look; kept as its default</code>). <code>library_items</code> gives a library material row's <code>carried_appearances</code> (<code>id</code>, <code>name</code>, <code>base_color</code>, <code>display_color</code>), so that its appearances are named and coloured before the design has them.</li></ul>
+<li><code>uid</code>, <code>material</code> (a built-in id below or one of the design's materials; with <code>library</code> that library's item; null: none of its own), <code>appearance</code> (<code>replace</code>: the material's appearance becomes the body's; <code>keep</code>: the body keeps its own; left out: replace unless the body's appearance was set by hand), or <code>appearance_id</code> (instead of <code>appearance</code>, refused together: the appearance for the body, one the material offers or one that joins its list), <code>library</code> (<code>base</code>, <code>user</code>, <code>project</code>), <code>project</code>, or <code>expression</code> (a text: a material id, else the name of one material; <a href="../topics/bindings-values-from-expressions.html">Bindings</a>)</li></ul>
 <h2 id="also-described-in">Also described in</h2>
 <ul>
-<li><a href="../topics/commands.html#appearances">Commands › Appearances</a></li>
-<li><a href="../topics/import-and-export.html#appearances-and-materials-of-the-file">Import and export › .f3d import with the timeline › Appearances and materials of the file</a></li>
-<li><a href="../topics/casework.html">Casework</a></li>
-<li><a href="../topics/new-bodies-take-their-sources-material-and-appearance.html">New bodies take their source's material and appearance</a></li>
-<li><a href="../topics/copies-of-patterned-features-take-their-sources-material.html">Copies of patterned features take their source's material</a></li>
-<li><a href="../topics/material-targets.html">Material targets</a></li>
+<li><a href="../topics/bindings-values-from-expressions.html">Bindings: values from expressions</a></li>
+<li><a href="../topics/bodies.html#new-bodies-take-their-sources-material-and-appearance">Bodies › New bodies take their source's material and appearance</a></li>
 <li><a href="../topics/component-libraries.html#materials-of-inserted-components">Component libraries › Materials of inserted components</a></li>
-<li><a href="../topics/print-profiles.html">Print profiles</a></li>
-<li><a href="../topics/a-filaments-colour-is-its-appearance.html">A filament's colour is its appearance</a></li></ul>
+<li><a href="../topics/import-and-export.html#appearances-and-materials-of-an-f3d-file">Import and export › .f3d import with the timeline › Appearances and materials of an .f3d file</a></li>
+<li><a href="../topics/a-filaments-colour-is-its-appearance.html">A filament's colour is its appearance</a></li>
+<li><a href="../topics/casework.html">Casework</a></li>
+<li><a href="../topics/appearances.html">Appearances</a></li>
+<li><a href="../topics/materials.html#what-a-body-is-made-of">Materials › What a body is made of</a></li>
+<li><a href="../topics/materials.html#a-bodys-appearance-and-its-material">Materials › A body's appearance and its material</a></li>
+<li><a href="../topics/materials.html#material-targets">Materials › Material targets</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

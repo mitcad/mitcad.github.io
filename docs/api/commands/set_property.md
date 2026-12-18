@@ -56,20 +56,25 @@ A command of [Properties](../topics/properties.md). Run as `{"cmd": "set_propert
 
 owner, set, key, type, value (as stored), edited.
 
-`owner`, `set`, `key`, `type`, `value` (as stored), `edited`; a value that refers to other values (`{Mass}`, `{param:Name}`) also `text` (filled in) and, where it names something that is not there, `missing` and `warning`. One undo step, nothing recomputed. An empty or blank text for a component's (not the root's) `Part number` or `Description` removes the stored property instead (its standing row shows again; no step when none is stored). A value that would refer back to itself is refused
+`owner`, `set`, `key`, `type`, `value` (as stored), `edited`, `decimals` when the property has them; a value that refers to other values ([Values that refer to other values](../topics/properties.md#values-that-refer-to-other-values)) also `text` (filled in) and, where it names something that is not there, `missing` and `warning`. One undo step `Set <key>` (`Decimals of <key>` for decimals alone), nothing recomputed
 
 ## Refusals and errors
 
-- A value that would refer back to itself is refused
+- A value that would refer back to itself is refused ([Values that refer to other values](../topics/properties.md#values-that-refer-to-other-values)).
+
+## In the reference
+
+- `set_property`: an empty or blank text for a component's (not the root's) `Part number` or `Description` removes the stored property instead (its standing row shows again; no undo step when none is stored). A value that would refer back to itself is refused ([Values that refer to other values](../topics/properties.md#values-that-refer-to-other-values)). A value set over a `linked` one is the user's ([Linked designs' properties](../topics/properties.md#linked-designs-properties)). The `Print` sets take MitCad's print keys ([Print profiles](../topics/print-profiles.md)).
 
 ## Also described in
 
-- [Property value formats](../topics/property-value-formats.md)
-- [Property forms](../topics/property-forms.md)
-- [Bill of Materials editing](../topics/bill-of-materials-editing.md)
 - [Discard History](../topics/discard-history.md)
-- [Property values that refer to other values, and linked designs' properties](../topics/property-values-that-refer-to-other-values-and-linked-designs-properties.md)
-- [Print profiles](../topics/print-profiles.md)
-- [A body's own print values from the Make tab](../topics/a-bodys-own-print-values-from-the-make-tab.md)
+- [Properties](../topics/properties.md)
+- [Properties › Values that refer to other values](../topics/properties.md#values-that-refer-to-other-values)
+- [Properties › Linked designs' properties](../topics/properties.md#linked-designs-properties)
+- [Properties › Property value formats](../topics/properties.md#property-value-formats)
+- [Properties › Property forms](../topics/properties.md#property-forms)
 - [Find Repeated Parts](../topics/find-repeated-parts.md)
-- [BOM Structure and the Bill of Materials' views](../topics/bom-structure-and-the-bill-of-materials-views.md)
+- [Component libraries › The parts list](../topics/component-libraries.md#the-parts-list)
+- [Bills of Materials](../topics/bills-of-materials.md)
+- [Print profiles › The Print property sets](../topics/print-profiles.md#the-print-property-sets)

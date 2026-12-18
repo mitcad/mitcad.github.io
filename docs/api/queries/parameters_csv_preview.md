@@ -2,7 +2,7 @@
 
 Tells what importing a CSV table of parameters would do, without changing anything.
 
-A query of [Parameters as CSV](../topics/parameters-as-csv.md). Asked as `{"query": "parameters_csv_preview", …}`.
+A query of [Parameter commands and queries › Parameters as CSV](../topics/parameter-commands-and-queries.md#parameters-as-csv). Asked as `{"query": "parameters_csv_preview", …}`.
 
 ## Fields
 
@@ -18,4 +18,4 @@ The reference has no example of it.
 
 ## Result
 
-what `import_parameters_csv` would do; nothing changes
+what `import_parameters_csv` would do (the answer below); nothing changes

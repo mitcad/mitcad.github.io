@@ -7,11 +7,11 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="thicken-hides-its-surfaces">Thicken hides its surfaces</h1>
-<p>The body stays in the design with its faces and their names; Undo shows it again, and <code>set_body_visible</code> shows it. Which Thicken thickens which body is compared before and after the command, so an edit that keeps them (another thickness, the operation), a recompute and a reopen leave a body shown by hand shown; another Thicken of the body hides it again. A body that is hidden already, or whose visibility follows a condition (<code>visible_when</code>), keeps it. Only <code>bodies</code> are hidden: the <code>participants</code>, and the bodies a join, cut or intersection without participants works on, keep their visibility; deleting or suppressing the Thicken later leaves the body's visibility as it is. The <code>.solidcraft</code> import shows a thickened surface again unless the file names it among its hidden bodies.</p>
+<p>A command that makes a <code>thicken</code> start to thicken a surface body (<code>add_feature</code> of a Thicken, or an <code>edit_feature</code> that gives one a body of <code>bodies</code> it did not thicken before) hides that body in the same undo step, so that the view shows the solid made of it, as a sketch hides when a feature first uses it: the body's <code>visible</code> becomes false (the <code>bodies</code> query lists it with <code>&quot;visible&quot;: false</code>). The body stays in the design with its faces and their names; Undo shows it again, and <code>set_body_visible</code> shows it. Which Thicken thickens which body is compared before and after the command, so an edit that keeps them (another thickness, the operation), a recompute and a reopen leave a body shown by hand shown; another Thicken of the body hides it again. A body that is hidden already, or whose visibility follows a condition (<code>visible_when</code>), keeps it. Only <code>bodies</code> are hidden: the <code>participants</code>, and the bodies a join, cut or intersection without participants works on, keep their visibility; deleting or suppressing the Thicken later leaves the body's visibility as it is. The <code>.solidcraft</code> import shows a thickened surface again unless the file names it among its hidden bodies.</p>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

@@ -7,13 +7,18 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="appearances"><code>appearances</code></h1>
 <p>Lists the appearances of the library and of the document with their parameters.</p>
-<p>A query of <a href="../topics/queries.html">Queries</a>. Asked as <code>{&quot;query&quot;: &quot;appearances&quot;, …}</code>.</p>
+<p>A query of <a href="../topics/appearances.html">Appearances</a>. Asked as <code>{&quot;query&quot;: &quot;appearances&quot;, …}</code>.</p>
 <h2 id="fields">Fields</h2>
-<p>No fields.</p>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>ids</code></td><td></td><td></td><td></td><td>no</td><td>(optional: only these appearance ids)</td></tr>
+</tbody></table></div>
+<p>The fields as the reference lists them; a blank Required means it does not say.</p>
 <h2 id="example">Example</h2>
 <pre><code class="language-json">{
   &quot;query&quot;: &quot;appearances&quot;
@@ -26,26 +31,29 @@
   &quot;query&quot;: &quot;appearances&quot;
 }</code></pre>
 <h2 id="result">Result</h2>
-<p>the library's and the document's appearances with their parameters (<a href="../topics/commands.html#appearances">Appearances</a>)</p>
+<p>the library's appearances in the application's order, then the document's, each: <code>id</code>, <code>name</code>, the parameters, <code>library</code> (true for the built-in ones), <code>display_color</code>, <code>class</code>, <code>bodies</code>, <code>faces</code>, <code>online_texture</code> (below)</p>
+<h2 id="in-the-reference">In the reference</h2>
+<pre><code class="language-json">{&quot;query&quot;: &quot;appearances&quot;, &quot;ids&quot;: [&quot;my_red&quot;, &quot;steel_satin&quot;]}</code></pre>
 <h2 id="also-described-in">Also described in</h2>
 <ul>
-<li><a href="../topics/commands.html#appearances">Commands › Appearances</a></li>
-<li><a href="../topics/commands.html#textures">Commands › Textures</a></li>
-<li><a href="../topics/commands.html#texture-map-sets">Commands › Texture map sets</a></li>
-<li><a href="../topics/commands.html#built-in-wood-and-panel-textures">Commands › Built-in wood and panel textures</a></li>
-<li><a href="../topics/import-and-export.html#f3d-import-with-the-timeline">Import and export › .f3d import with the timeline</a></li>
-<li><a href="../topics/import-and-export.html#appearances-and-materials-of-the-file">Import and export › .f3d import with the timeline › Appearances and materials of the file</a></li>
-<li><a href="../topics/import-and-export.html#freecad-import-fcstd">Import and export › FreeCAD import (.FCStd)</a></li>
-<li><a href="../topics/import-and-export.html#ifc-import">Import and export › IFC import</a></li>
-<li><a href="../topics/import-and-export.html#rvt-import">Import and export › .rvt import</a></li>
-<li><a href="../topics/import-and-export.html#solidcraft-import">Import and export › .solidcraft import</a></li>
-<li><a href="../topics/displacement-maps-and-sets-without-a-base-colour-image.html">Displacement maps and sets without a base colour image</a></li>
-<li><a href="../topics/library-textures-cc0-texture-sets-fetched-for-library-looks.html">Library textures: CC0 texture sets fetched for library looks</a></li>
-<li><a href="../topics/the-appearances-query-with-ids.html">The appearances query with ids</a></li>
 <li><a href="../topics/files-and-version-history.html#comparison-of-versions">Files and version history › Comparison of versions</a></li>
+<li><a href="../topics/library-textures.html">Library textures</a></li>
+<li><a href="../topics/import-and-export.html#f3d-import-with-the-timeline">Import and export › .f3d import with the timeline</a></li>
+<li><a href="../topics/import-and-export.html#appearances-and-materials-of-an-f3d-file">Import and export › .f3d import with the timeline › Appearances and materials of an .f3d file</a></li>
+<li><a href="../topics/import-and-export.html#freecad-components-bodies-and-colours">Import and export › FreeCAD import (.FCStd) › FreeCAD components, bodies and colours</a></li>
+<li><a href="../topics/import-and-export.html#the-freecad-imports-result">Import and export › FreeCAD import (.FCStd) › The FreeCAD import's result</a></li>
+<li><a href="../topics/import-and-export.html#ifc-import">Import and export › IFC import</a></li>
+<li><a href="../topics/import-and-export.html#the-rvt-imports-result">Import and export › .rvt import › The .rvt import's result</a></li>
+<li><a href="../topics/import-and-export.html#solidcraft-import">Import and export › .solidcraft import</a></li>
+<li><a href="../topics/a-parts-import-of-its-stored-bodies-stage-by-stage-each-offset-checked-once.html">A part's import of its stored bodies stage by stage; each offset checked once</a></li>
+<li><a href="../topics/a-filaments-colour-is-its-appearance.html">A filament's colour is its appearance</a></li>
+<li><a href="../topics/appearances.html">Appearances</a></li>
+<li><a href="../topics/appearances.html#textures">Appearances › Textures</a></li>
+<li><a href="../topics/appearances.html#texture-map-sets">Appearances › Texture map sets</a></li>
+<li><a href="../topics/appearances.html#built-in-wood-and-panel-textures">Appearances › Built-in wood and panel textures</a></li>
 <li><a href="../topics/materials.html">Materials</a></li>
-<li><a href="../topics/a-filaments-colour-is-its-appearance.html">A filament's colour is its appearance</a></li></ul>
+<li><a href="../topics/materials.html#a-bodys-appearance-and-its-material">Materials › A body's appearance and its material</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

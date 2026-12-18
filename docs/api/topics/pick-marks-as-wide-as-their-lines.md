@@ -1,3 +1,0 @@
-# Pick marks as wide as their lines
-
-The `drawing_pick` query's `items` of a line, a circle or an arc carry the `pen` (a name of the `drawing` query's `pens` table) of the lines the view draws there: of the projected lines that lie on it, the widest one's, with the view's chosen line styles; a line along a centre mark (`center_line`) is `chain` unless it lies on a line of the view. An item the view draws no line under has no `pen`; a `point` never has one. The application draws a hover's or a pick's mark that wide at the zoom (at least a pixel) and 2 pixels more on each side, never narrower than 2 pixels (the hover) or 2.5 (a pick), and see-through so that the line shows under it; a point keeps its own size.

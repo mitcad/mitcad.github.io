@@ -2,7 +2,7 @@
 
 Deletes cage faces; the cage opens there.
 
-A command of [Form: subdivision surfaces from a control cage: `form` and `form.*`](../topics/form-subdivision-surfaces-from-a-control-cage-form-and-form.md). Run as `{"cmd": "form.delete_faces", …}`.
+A command of [Feature definitions › form › Form commands](../topics/feature-definitions.md#form-commands). Run as `{"cmd": "form.delete_faces", …}`.
 
 ## Fields
 

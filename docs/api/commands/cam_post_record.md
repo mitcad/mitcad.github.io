@@ -1,8 +1,8 @@
 # `cam_post_record`
 
-Records the program a setup was posted to a file as: the next cam_post compares with it before writing (model_reference {"section": "CAM: posts of your own and the changed lines of a repeat post"}).
+Records the program a setup was posted to a file as: the next cam_post compares with it before writing (model_reference {"section": "CAM: posts of your own"}).
 
-A command of [CAM: posts of your own and the changed lines of a repeat post](../topics/cam-posts-of-your-own-and-the-changed-lines-of-a-repeat-post.md). Run as `{"cmd": "cam_post_record", …}`.
+A command of [CAM: posts, machines and tool libraries](../topics/cam-posts-machines-and-tool-libraries.md). Run as `{"cmd": "cam_post_record", …}`.
 
 ## Fields
 
@@ -32,12 +32,8 @@ A command of [CAM: posts of your own and the changed lines of a repeat post](../
 
 ## Result
 
-`{}`: the program the setup's next `cam_post` compares with, replacing the earlier one (a text over 2 MB is kept by its fingerprint only); undo `Record Posted Program`. No input of the toolpaths: they stay up to date
-
-## In the reference
-
-- **`cam_post`**'s `compare`, against the program last recorded for the setup: `{"state": "first"}` without one; else `state` (`same`: the same text; `post_changed`: the same program and choices, another text; `toolpaths_changed`; `choices_changed`), `posted` (its date), `mitcad`, `dialect`, `units`, `lines`, `toolpaths_changed`, `choices_changed`, and with `post_changed` the changed lines: `changed` (per run the longer side), `removed`, `added`, `changes: [{old_line, new_line, old, new}]` (lines 1-based; at most 2000 lines carried) and `complete`. `record` is what `cam_post_record` keeps once the text is written.
+`{}`: the program the setup's next `cam_post` compares with, replacing the earlier one (a text over 2 MB is kept by its fingerprint only); undo `Record Posted Program`. It writes no file and is no input of the toolpaths: they stay up to date
 
 ## Also described in
 
-- [CAM: posts of your own and the changed lines of a repeat post](../topics/cam-posts-of-your-own-and-the-changed-lines-of-a-repeat-post.md)
+- [CAM: posts, machines and tool libraries › CAM: a repeat post's changed lines](../topics/cam-posts-machines-and-tool-libraries.md#cam-a-repeat-posts-changed-lines)

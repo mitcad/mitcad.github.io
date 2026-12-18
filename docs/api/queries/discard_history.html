@@ -7,26 +7,22 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="discard_history"><code>discard_history</code></h1>
 <p>Tells what discard_history of a component or the design would remove, how much of that is suppressed or after the timeline marker, which bodies become base-feature bodies, what it leaves alone, and why it cannot run when that is so. Nothing changes.</p>
 <p>A query of <a href="../topics/discard-history.html">Discard History</a>. Asked as <code>{&quot;query&quot;: &quot;discard_history&quot;, …}</code>.</p>
 <h2 id="fields">Fields</h2>
-<p>The reference's text below describes its fields.</p>
+<p>as the command's</p>
 <h2 id="example">Example</h2>
 <pre><code class="language-json">{
   &quot;component&quot;: &quot;C3&quot;,
   &quot;flatten&quot;: false,
   &quot;query&quot;: &quot;discard_history&quot;
 }</code></pre>
-<h2 id="refusals-and-errors">Refusals and errors</h2>
-<ul>
-<li>The command answers the plan it carried out (the query's fields without <code>blocked</code>); the query changes nothing and answers <code>blocked</code> (why it cannot run, in words) instead of refusing.</li>
-<li><strong>Left alone:</strong> linked and library components (refused: <em>a linked component is left alone: …</em>), BUILD parts (a derived part, a bound length, an edge frame: <code>build_parts</code>) and sheet metal bodies (<code>sheet_bodies</code>), with every feature they need and every feature that sets them; <code>left_alone</code> says it in words.</li>
-<li><strong>Refused</strong> for a component made by combining bodies outside it, when features of it made bodies other components hold now (Create Components from Bodies, a new-component operation or a body transfer; Flatten takes in those placed inside it), when features of other components change its bodies, and when there is no history to discard.</li></ul>
+<h2 id="result">Result</h2>
+<p><code>component</code>, <code>name</code>, <code>features</code>, <code>sketches</code>, <code>construction</code>, <code>assembly_features</code>, <code>suppressed</code>, <code>after_marker</code>, <code>new_bodies</code>, <code>kept_bodies</code>, <code>components</code>, <code>occurrences</code>, <code>sheet_bodies</code>, <code>build_parts</code>, <code>kept_components</code> (counts), <code>lost</code> (what goes, in words), <code>left_alone</code> (in words, or null), <code>blocked</code> (why the command cannot run, in words, or null); changes nothing</p>
 <h2 id="in-the-reference">In the reference</h2>
-<p>A component's bodies as its timeline leaves them become bodies of one new base feature and the features that made them are removed, in one undo step (<code>Discard History of &lt;name&gt;</code>).</p>
 <pre><code class="language-json">{&quot;cmd&quot;: &quot;discard_history&quot;, &quot;component&quot;: &quot;Part&quot;}
 {&quot;cmd&quot;: &quot;discard_history&quot;, &quot;flatten&quot;: true, &quot;one_body_per_component&quot;: true}
 {&quot;query&quot;: &quot;discard_history&quot;, &quot;component&quot;: &quot;C3&quot;, &quot;flatten&quot;: false}
@@ -36,15 +32,11 @@
    &quot;build_parts&quot;: 0, &quot;kept_components&quot;: 0,
    &quot;lost&quot;: &quot;Removed: features (4), sketches (1) and construction planes, axes and points (2). Bodies without history: made now (6), kept as they are (1).&quot;,
    &quot;left_alone&quot;: null, &quot;blocked&quot;: null}</code></pre>
+<h2 id="also-described-in">Also described in</h2>
 <ul>
-<li><code>component</code>: by uid or name; left out or empty: the root (the design). The command answers the plan it carried out (the query's fields without <code>blocked</code>); the query changes nothing and answers <code>blocked</code> (why it cannot run, in words) instead of refusing.</li>
-<li><strong>Bodies.</strong> Every body the component has at the timeline marker (solid, surface, mesh; hidden ones stay hidden) becomes a body of the new base feature, its id new (<code>&lt;base&gt;.b&lt;n&gt;</code>, not <code>replaces</code>), with its name, colour, appearance, material, visibility, per-face appearances (renamed to the base feature's faces) and stored properties (<code>set_property</code> on the body, written as the new body's, the old body's entry removed; with Flatten every placement's new body gets the placed body's properties, and a compound body of several the first body's value where they hold the same set and key). A body of a base feature that no later feature changed (<code>body_last_features</code> is that base feature) keeps its base feature as it is (<code>kept_bodies</code>): an imported mesh is not copied. The base feature goes where the component's first removed feature was, before the marker.</li>
-<li><strong>Removed:</strong> the component's sketches, construction planes, axes and points and modelling features, those after the marker and suppressed ones too (counted in <code>suppressed</code> and <code>after_marker</code>: that work is lost). Its parameters stay as user parameters. A component made by another component's new-component operation loses that feature; one made by Create Components from Bodies has it take its bodies out of the design (as Replace with a Link does); bodies its body transfers moved in from outside leave the design where they came from.</li>
-<li><strong>Kept and re-pointed</strong> to the new bodies' faces, edges and vertices: the component's joints, as-built joints, joint origins, rigid groups, assembly constraints, motion links, patterns of components, Pattern at Points, Move/Copy and Capture Position of occurrences, with the sketches and construction geometry they stand on; other components' features (joints, sketches and construction geometry on its faces, body links re-keyed), annotations, comments, selection sets, decals, print plate items, contact sets and drawing picks.</li>
-<li><strong>Left alone:</strong> linked and library components (refused: <em>a linked component is left alone: …</em>), BUILD parts (a derived part, a bound length, an edge frame: <code>build_parts</code>) and sheet metal bodies (<code>sheet_bodies</code>), with every feature they need and every feature that sets them; <code>left_alone</code> says it in words.</li>
-<li><strong>Refused</strong> for a component made by combining bodies outside it, when features of it made bodies other components hold now (Create Components from Bodies, a new-component operation or a body transfer; Flatten takes in those placed inside it), when features of other components change its bodies, and when there is no history to discard.</li>
-<li><strong><code>flatten</code>:</strong> the bodies of every visible occurrence inside the component (at its first placement in the design), placed as they are now (the evaluated placements; rigid moves by location), become bodies of the new base feature, each named <code>&lt;occurrence&gt; &lt;body&gt;</code> (<code>Bolt:3 Body1</code>). The occurrences placed in it go, and the components only they placed with their features (<code>occurrences</code>, <code>components</code>); its joints, rigid groups and patterns of components go (<code>assembly_features</code>). Linked, library and BUILD components and those with sheet metal bodies stay placed where they are, directly in the component (re-parented from deeper down, out of their patterns: <code>kept_components</code>). A body's material that a component inside gave it is written as its own. References through a flattened placement follow that placement's new body: an occurrence path and the body, face, edge and vertex names held with it (in one JSON object or list, or a link's <code>source</code>) are read together; the path ends at the component's occurrence. <code>one_body_per_component</code>: each placement's bodies of one kind (solids, surfaces, meshes) become one compound body named after the placement.</li></ul>
+<li><a href="../topics/discard-history.html">Discard History</a></li>
+<li><a href="../topics/queries.html">Queries</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

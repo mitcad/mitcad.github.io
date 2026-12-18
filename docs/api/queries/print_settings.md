@@ -2,13 +2,14 @@
 
 Gives the print settings that apply to a body, an occurrence or a component, level by level, the nearest first, and the printer, process and filament that result.
 
-A query of [Print profiles](../topics/print-profiles.md). Asked as `{"query": "print_settings", …}`.
+A query of [Print profiles › The Print property sets](../topics/print-profiles.md#the-print-property-sets). Asked as `{"query": "print_settings", …}`.
 
 ## Fields
 
 | Field | Type | Unit | Default | Required | Description |
 |---|---|---|---|---|---|
 | `body` |  |  |  |  | (uid or name) with `occurrence` (the path that places it), or `occurrence` (a path), or `component`, the root's when none is given |
+| `plate` |  |  |  |  | (a [print plate](../topics/print-plates.md)'s id or name: the settings on that plate; left out, a body's or an occurrence's own plate) |
 
 The fields as the reference lists them; a blank Required means it does not say.
 
@@ -18,25 +19,21 @@ The reference has no example of it.
 
 ## Result
 
-`levels` (`owner`, `level`, `name`: nearest first), `printer` and `process`: `profile` (`id`, `name`, `owner`, `level`, `owner_name`: the nearest chosen) and `values`, `filament`: `material` (`id`, `name`) and `values`; each value `key`, `name`, `value`, `text`, `unit`, `from` (`property`: `owner`, `level`, `owner_name`; `profile`: `profile`, `profile_name`, `owner`, `level`, `owner_name`; `material`: `material`, `material_name`); `slicer`: each slicer key's `slicer`, `key`, `value` and where it comes from
-
-`filament` also gives `variant` (`{"printer", "nozzle", "label", "match"}`, `label` "Bench X, 0.4 mm nozzle", `match` `exact` or `printer`; null: the base) and `variants` (how many the material has); a value the variant gives is marked with its `variant` (its label)
-
-## Refusals and errors
-
-- A value out of the range a dialect takes (Bambu Studio's -1 for "automatic" in `raft_first_layer_expansion`, `tree_support_wall_count`, which OrcaSlicer refuses; the key map's `range` of the dialect key) is left out of that dialect's file, and the slicer keeps its default, with a warning.
+`levels` (`owner`, `level`, `name`: nearest first), `plate` (`{id, name}` of the plate it prints on, null without plates), `printer` and `process`: `profile` (`id`, `name`, `owner`, `level`, `owner_name`: the nearest chosen) and `values`, `filament`: `material` (`id`, `name`), `appearance` (the one it prints with: its own, else that of the component whose default material it is made of, else the material's default), `variant` (`{"printer", "nozzle", "label", "match"}`, `label` "Bench X, 0.4 mm nozzle", `match` `exact` or `printer`; null: the base), `variants` (how many the material has) and `values`; each value `key`, `name`, `value`, `text`, `unit`, `from` (`property`: `owner`, `level`, `owner_name`; `profile`: `profile`, `profile_name`, `owner`, `level`, `owner_name`; `material`: `material`, `material_name`; `plate`: `plate`, `level` `plate`, `owner_name`), and `variant` (its label) for a value the variant gives; `slicer`: each slicer key's `slicer`, `key`, `value` and where it comes from
 
 ## In the reference
 
-**Export.** `export` of a 3MF with `dialect` (`bambu_studio`, `orcaslicer`, `qidi_studio`, `prusaslicer`, `cura`; 3MF) writes each body's effective settings (`print_settings` of its placements written, a part per group that prints alike: below): the printer and process values every part shares as the project's, the others per part, a filament slot per distinct material in the order of first use (more materials than the printer's filament slots is a warning). The result adds `dialect`, `filaments` (each part's slot from 1) and `warnings` (values a slicer does not take). A value out of the range a dialect takes (Bambu Studio's -1 for "automatic" in `raft_first_layer_expansion`, `tree_support_wall_count`, which OrcaSlicer refuses; the key map's `range` of the dialect key) is left out of that dialect's file, and the slicer keeps its default, with a warning.
+**A body's own values from the Make tab.** The Make tab's body card adds and clears a body's own print values with the property commands; there is no command of its own:
 
-- **Resolution.** What a body prints with ([Print profiles](../topics/print-profiles.md), `print_settings`, the export) takes the material's values with the variant its printer picks over them: the variant of the printer and its nozzle (`match` `exact`), else one of the printer for any nozzle, else the printer's of the nearest nozzle (`printer`), else none (the base). The printer profile's names (its printer model, its name and its slicers' preset names, each also without the nozzle) and its `nozzle_diameter` (else the nozzle its name says) are what is matched, in any case and spacing.
+- **Add Print Value…** sets the chosen printer or process key on the body at the value the body prints with: `set_property` with the body's uid as `owner`, `set` `Print Process` (or `Print Printer`), the key and the `value` that `print_settings` gives for the body (its `values[].value`, as the profile or the nearer level holds it). One undo step, `Set perimeters`. A value typed on the card afterwards is another `set_property` (`Set perimeters` again).
+- These are the body-level properties of the `Print` property sets: `print_settings` gives them `from: property`, `level: body`, [`make_differences`](../topics/bodies.md#bodies-that-differ-from-their-component) lists their plain names, and the 3MF exports write them as the body's own (PrusaSlicer's object `perimeters`, Bambu Studio's part `wall_loops`, Cura's `wall_line_count`).
 
 ## Also described in
 
-- [Print profiles](../topics/print-profiles.md)
+- [Print profiles › The Print property sets](../topics/print-profiles.md#the-print-property-sets)
+- [Print profiles › Export to a slicer](../topics/print-profiles.md#export-to-a-slicer)
 - [A filament's variants per printer and nozzle](../topics/a-filaments-variants-per-printer-and-nozzle.md)
-- [Material and process notes](../topics/material-and-process-notes.md)
 - [A filament's colour is its appearance](../topics/a-filaments-colour-is-its-appearance.md)
-- [A body's own print values from the Make tab](../topics/a-bodys-own-print-values-from-the-make-tab.md)
 - [Print plates](../topics/print-plates.md)
+- [Materials](../topics/materials.md)
+- [Material and process notes](../topics/material-and-process-notes.md)

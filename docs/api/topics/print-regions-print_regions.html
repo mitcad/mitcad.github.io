@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Print Regions: print_regions – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
+<main>
+<h1 id="print-regions-print_regions">Print Regions: print_regions</h1>
+<p>A <code>print_regions</code> feature paints areas of a solid or mesh body for multicolour 3D printing, or splits the body into closed pieces printed on their own. A feature added with <code>add_feature</code>; it makes new mesh bodies of the body and leaves it as it was, hidden in the same undo step, as the mesh edits do (<a href="../topics/mesh-tools-for-reverse-engineering.html">Mesh tools for reverse engineering</a>).</p>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;add_feature&quot;, &quot;def&quot;: {&quot;type&quot;: &quot;print_regions&quot;, &quot;body&quot;: &quot;F3.b0&quot;,
+ &quot;regions&quot;: [
+   {&quot;color&quot;: [0.86, 0.16, 0.16], &quot;picks&quot;: [
+     {&quot;height&quot;: {&quot;from&quot;: 3, &quot;to&quot;: 7}},
+     {&quot;angle&quot;: {&quot;seed&quot;: [5, 5, 10], &quot;angle&quot;: 0.35}, &quot;remove&quot;: true}]},
+   {&quot;color&quot;: [0.16, 0.36, 0.86], &quot;picks&quot;: [
+     {&quot;lasso&quot;: {&quot;normal&quot;: [0, 0, 1], &quot;points&quot;: [[0, 0, 12], [5, 0, 12], [5, 10, 12]]}},
+     {&quot;brush&quot;: [[10, 5, 5], [10, 6, 5]]}]}],
+ &quot;radius&quot;: &quot;2 mm&quot;, &quot;split&quot;: false}}</code></pre>
+<ul>
+<li>Fields: <code>body</code> (a solid or mesh body; another kind is refused in words); <code>regions</code>, 1 to 100, each a <code>color</code> (sRGB, each part 0 to 1) and its <code>picks</code> in order; <code>radius</code> (a value, mm: the brush strokes' radius, needed when a pick is a brush stroke); <code>split</code> (bool, default false).</li>
+<li>The body's triangles: a mesh body's as stored, a solid's as the 3MF export's Medium refinement meshes it (0.03 mm, 15 degrees), their shared corners joined.</li>
+<li>A pick is exactly one of: <code>height</code> (<code>from</code> below <code>to</code>, mm along the component's Z axis: the triangles whose middles lie between them, the mesh first cut at both heights so that the band's borders are flat); <code>angle</code> (<code>seed</code>, a point on the body in the component's coordinates, and <code>angle</code>, radians, above 0 and at most 180 degrees: the triangles reached from the one nearest the seed across edges whose triangles' normals differ by at most the angle); <code>lasso</code> (as <a href="../topics/mesh-tools-for-reverse-engineering.html#remove-region-mesh_remove"><code>mesh_remove</code></a>'s: the triangles facing the viewer whose middles lie inside it); <code>brush</code> (points: the triangles whose middles lie within <code>radius</code> of one). With <code>remove: true</code> its triangles leave the region, else they join it.</li>
+<li>A later region paints over an earlier one where they overlap; the triangles no region takes are the rest. Merging two regions is joining their picks into one list. A region left with no triangles is refused (<code>Region 2 takes none of the body: pick more of the body for it, or remove it</code>), as are a seed that does not lie on the body and the checks' failures (<code>region 1: each pick is one of a height band, an angle growth, a lasso or a brush stroke</code>, <code>region 1: a height band's bottom must lie below its top</code>, <code>a brush stroke needs the brush's radius</code>).</li>
+<li>Colours (<code>split</code> false): one new mesh body, a face per region named <code>&lt;feature&gt;:import(&lt;k + 1&gt;)</code> for region k, and the rest's face <code>&lt;feature&gt;:import(0)</code>. Adding or editing the feature gives region k's face the appearance <code>Print color &lt;r&gt; &lt;g&gt; &lt;b&gt;</code> (its colour's sRGB bytes; one of the document of that name and colour is used again, else one is made) in the same undo step. The body is made from the body picked (<code>made_from</code>), whose look the rest shows. Info: <code>Colored 2 regions of the body</code>.</li>
+<li>Split (<code>split</code> true): the body's mesh must be closed. Each region, and the rest, is cut along its borders into its connected pieces; each border must lie in one plane (within 0.01 mm) and is closed by a flat cap, the borders in one plane capped together as a section is (an outline with holes), so that neighbouring pieces fit together. Each piece must come out closed, enclose a volume and not cross itself. The pieces are new closed mesh bodies: body k the first piece of region k (with the region's colour's appearance), then the regions' further pieces (made from their region's first piece, so that they show its colour), then the rest's pieces (made from the body picked). At most 1000 pieces. Info: <code>Split the body into 3 closed pieces; the smallest holds 300 mm³</code>. The refusals, in words: <code>The body's mesh is open …; Repair Mesh can close it first</code>, <code>A region's border does not lie in one plane, so its piece cannot be closed with a flat cut; …</code>, <code>A region is a flat area with nothing inside it, so it makes no piece to print; …</code>, <code>A region's border touches itself, …</code>, <code>Closing a region's border would make a piece that crosses itself, …</code>.</li>
+<li>An edit sets the colours again: the appearances of the feature's bodies and its faces <code>&lt;feature&gt;:import(…)</code> are replaced (an appearance set on them by hand too), and those of the other mode's bodies taken away.</li>
+<li>Exports: 3MF writes a face's appearance colour on its triangles; a print project of the Bambu Studio family or PrusaSlicer (the body with a material) also paints them, each colour a filament slot of its own (<a href="../topics/appearances.html#faces-coloured-on-their-own-as-a-slicers-filament-painting">the slicers' painting</a>); OBJ writes the faces with appearances of their own as materials of their own beside the body's, through the kernel and, split to the longest edge or on the print bed, as a mesh body of a face per colour; an OBJ file read gives the triangles of a material other than the body's as faces in their colours (face appearances, as STEP's face colours). A body without faces of their own colour is written with its own material alone.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
+</body>
+</html>

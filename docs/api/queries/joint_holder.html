@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="joint_holder"><code>joint_holder</code></h1>
 <p>Tells which component holds a set of picks for a joint, and how it relates to the active component.</p>
@@ -36,12 +36,12 @@
   &quot;query&quot;: &quot;joint_holder&quot;
 }</code></pre>
 <h2 id="result">Result</h2>
-<p><code>component</code> (the holder's uid) and <code>name</code>, <code>path</code> (the occurrence path from the root that places it, uids; <code>&quot;&quot;</code> for the root), <code>active</code> and <code>active_name</code> (the component compared), <code>relation</code>, <code>picks</code> (per pick, in order: <code>path</code> from the holder, <code>top</code> the holder's top-level occurrence it lies in, null for the holder's own geometry, <code>occurrence</code> its name, <code>name</code> its component's name, the holder's for its own geometry), with <code>inside</code> also <code>whole</code> (a component name) and <code>whole_occurrence</code>; <code>error</code> when no joint joins the picks even there; <code>editable</code>, <code>linked</code>, <code>linked_name</code> and <code>flexible</code> (&quot;The holder of a joint's picks in a linked design&quot;)</p>
+<p><code>component</code> (the holder's uid) and <code>name</code>, <code>path</code> (the occurrence path from the root that places it, uids; <code>&quot;&quot;</code> for the root), <code>active</code> and <code>active_name</code> (the component compared), <code>relation</code>, <code>picks</code> (per pick, in order: <code>path</code> from the holder, <code>top</code> the holder's top-level occurrence it lies in, null for the holder's own geometry, <code>occurrence</code> its name, <code>name</code> its component's name, the holder's for its own geometry), with <code>inside</code> also <code>whole</code> (a component name) and <code>whole_occurrence</code>; <code>error</code> when no joint joins the picks even there; <code>editable</code>, <code>linked</code>, <code>linked_name</code> and <code>flexible</code> (<a href="../topics/joints.html#the-holder-in-a-linked-design">The holder in a linked design</a>)</p>
 <h2 id="refusals-and-errors">Refusals and errors</h2>
 <ul>
 <li>Refused: fewer than two picks, a path that does not lead from the root (<code>no occurrence Frame:1/X</code>).</li></ul>
 <h2 id="in-the-reference">In the reference</h2>
-<p>A joint, an as-built joint, a rigid group or a constraint set moves, joins or holds only the units of its own component. Made in a sub-assembly, it cannot place that sub-assembly in its parent; made in the parent (<code>add_feature</code>'s or <code>add_joint</code>'s <code>component</code>), the same joint moves the sub-assembly's occurrence whole, its own joints and rigid groups kept. The <code>joint_holder</code> query finds the lowest component that holds every pick, so that the application can offer it (app/COMMANDS.md, &quot;The component that holds the picks&quot;):</p>
+<p>A joint, an as-built joint, a rigid group or a constraint set moves, joins or holds only the units of its own component. Made in a sub-assembly, it cannot place that sub-assembly in its parent; made in the parent (<code>add_feature</code>'s or <code>add_joint</code>'s <code>component</code>), the same joint moves the sub-assembly's occurrence whole, its own joints and rigid groups kept (<a href="../topics/joints.html#what-a-joint-moves-in-a-sub-assembly">What a joint moves in a sub-assembly</a>). The <code>joint_holder</code> query finds the lowest component that holds every pick, so that the application can offer it (app/COMMANDS.md and app/COMMANDS-2.md, &quot;The component that holds the picks&quot;):</p>
 <ul>
 <li><code>relation</code>: <code>same</code> (the compared component is the holder), <code>inside</code> (it is placed under the pick of <code>whole_occurrence</code>: a joint made in it moves only its own parts, one made in the holder moves <code>whole</code> as a whole), <code>above</code> (it holds the holder: every pick lies in one of its top-level occurrences, which a joint made in it moves only whole) or <code>apart</code>.</li>
 <li><code>error</code>, in words: every pick on one occurrence (<code>both picks are on Pin:1: a joint joins two different components</code>). A rigid group that joins both sides in the holder is not found here: the joint's recompute says so (<code>both sides move as one (a rigid group joins …)</code>).</li>
@@ -54,9 +54,9 @@
 <h2 id="also-described-in">Also described in</h2>
 <ul>
 <li><a href="../topics/joints.html#the-component-that-holds-the-picks">Joints › The component that holds the picks</a></li>
-<li><a href="../topics/the-holder-of-a-joints-picks-in-a-linked-design.html">The holder of a joint's picks in a linked design</a></li>
-<li><a href="../topics/rigid-groups-across-levels-act-as-one.html">Rigid groups across levels act as one</a></li></ul>
+<li><a href="../topics/joints.html#the-holder-in-a-linked-design">Joints › The component that holds the picks › The holder in a linked design</a></li>
+<li><a href="../topics/rigid-groups.html#rigid-group-command">Rigid groups › Rigid group command</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

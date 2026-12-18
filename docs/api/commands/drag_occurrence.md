@@ -2,7 +2,7 @@
 
 Drags an occurrence as far as its joints let it.
 
-A command of [Joints › Commands and queries](../topics/joints.md#commands-and-queries). Run as `{"cmd": "drag_occurrence", …}`.
+A command of [Joints › Joint drags](../topics/joints.md#joint-drags). Run as `{"cmd": "drag_occurrence", …}`.
 
 ## Fields
 
@@ -37,38 +37,36 @@ A command of [Joints › Commands and queries](../topics/joints.md#commands-and-
 
 what moved and the joints' values.
 
-as `joint_drag`; one undo step `Drag Pin:1`
-
-## Refusals and errors
-
-- An occurrence a `move_occurrence` or `capture_position` before the marker places keeps its own placement: the drag is kept when the joints, with their start values, put it where the drag left it, else refused (`capture the position instead`).
+as `joint_drag`; one undo step `Drag Pin:1`, none when nothing changes
 
 ## In the reference
 
 ```json
-{"cmd": "drive_joint", "joint": "Joint1", "values": {"rz": "crank_angle", "tz": null}}
 {"cmd": "drag_occurrence", "occurrence": "Rocker:1", "point": [130, 0, 0], "target": [140, -10, 0]}
+{"cmd": "drag_occurrence", "occurrence": "Hinge:1/Arm:1", "point": [50, 0, 0], "target": [0, 50, 0]}
 ```
 
-- `drive_joint` edits the joint's `position`: a parameter (`crank_angle`) makes the mechanism follow the parameter. With contact sets, `drive_joint`, `drag_occurrence` and `joint_drag` stop where bodies of a set touch (Motion studies and contact sets).
-- `drag_occurrence` keeps where `joint_drag` puts the occurrences: their own placements become the dragged ones, every driven motion that moved is driven to its new value (its `position` becomes the number), and a joint whose free motions moved keeps their new values as its `start`. The joints before the marker then reproduce the dragged placements. An occurrence a `move_occurrence` or `capture_position` before the marker places keeps its own placement: the drag is kept when the joints, with their start values, put it where the drag left it, else refused (`capture the position instead`). A drag after which a joint, as-built joint, rigid group, constraint set or motion link that held would fail, recomputed in timeline order, moves nothing: `Arm:1 was not moved: where the drag would leave it, AsBuiltJoint1 would no longer hold (AsBuiltJoint1: over-constrained: …)`. (An as-built joint whose motion origin is on another occurrence is one such: the drag cannot know that its axis moves with that occurrence.)
-- `joint_drag` pulls `point` toward `target` while every joint in effect at the marker in the occurrence's parent component holds (driven motions follow like free ones, limits hold), moving the other units as little as possible: as near as the joints let it. A grounded occurrence does not drag (`Crank:1 is grounded`). The joints BUILD placed its parts with keep their driven values, and a part BUILD placed does not drag (`Arm:1 stays where it was placed: move it with Placement`), but a carriage on its rail (*BUILD: drags and travel limits*). For a UI's drag preview: call it per pointer position, then `drag_occurrence` on release.
+- **`joint_drag`** pulls `point` toward `target` while every joint in effect at the marker in the occurrence's parent component holds (driven motions follow like free ones, limits hold), moving the other units as little as possible: as near as the joints let it. For a UI's drag preview: call it per pointer position, then `drag_occurrence` on release. The application's drag previews are `joint_drag` queries run off the UI thread ("Contact-checked drags").
 
 ## Also described in
 
-- [Joints › Feature definitions](../topics/joints.md#feature-definitions)
-- [Joints › Commands and queries](../topics/joints.md#commands-and-queries)
-- [Joints › Flexible subassemblies](../topics/joints.md#flexible-subassemblies)
-- [Joints › Placements kept rigid](../topics/joints.md#placements-kept-rigid)
-- [Assembly constraints](../topics/assembly-constraints.md)
-- [Contact-checked drags that stay responsive](../topics/contact-checked-drags-that-stay-responsive.md)
-- [Drags start where the components are shown](../topics/drags-start-where-the-components-are-shown.md)
-- [The release check covers flexible occurrences](../topics/the-release-check-covers-flexible-occurrences.md)
-- [Assembly Pose](../topics/assembly-pose.md)
-- [Drags of an occurrence whose sketch lies on another component](../topics/drags-of-an-occurrence-whose-sketch-lies-on-another-component.md)
-- [Constraint rows a later Move moves off](../topics/constraint-rows-a-later-move-moves-off.md)
-- [Joint drags that follow the pointer](../topics/joint-drags-that-follow-the-pointer.md)
-- [Motion studies and contact sets](../topics/motion-studies-and-contact-sets.md)
+- [Joints › Joint features › Joint feature: joint](../topics/joints.md#joint-feature-joint)
+- [Joints › Joint commands and queries](../topics/joints.md#joint-commands-and-queries)
+- [Joints › Joint drags](../topics/joints.md#joint-drags)
+- [Joints › Joint drags › What a drag keeps](../topics/joints.md#what-a-drag-keeps)
+- [Joints › Joint drags › Drags start where the components are shown](../topics/joints.md#drags-start-where-the-components-are-shown)
+- [Joints › Joint drags › Drags that follow the pointer](../topics/joints.md#drags-that-follow-the-pointer)
+- [Joints › Joint drags › Contact-checked drags](../topics/joints.md#contact-checked-drags)
+- [Joints › Joint drags › Return to the rest value on release](../topics/joints.md#return-to-the-rest-value-on-release)
+- [Assembly constraints › How constraint sets recompute](../topics/assembly-constraints.md#how-constraint-sets-recompute)
+- [Assembly constraints › Constraint rows a later feature moves off](../topics/assembly-constraints.md#constraint-rows-a-later-feature-moves-off)
+- [Flexible subassemblies › Making an occurrence flexible](../topics/flexible-subassemblies.md#making-an-occurrence-flexible)
+- [Flexible subassemblies › Free parts of a flexible occurrence](../topics/flexible-subassemblies.md#free-parts-of-a-flexible-occurrence)
+- [Flexible subassemblies › Driving, dragging and animating inside a flexible occurrence](../topics/flexible-subassemblies.md#driving-dragging-and-animating-inside-a-flexible-occurrence)
+- [Flexible subassemblies › The drag release check inside flexible occurrences](../topics/flexible-subassemblies.md#the-drag-release-check-inside-flexible-occurrences)
+- [Flexible subassemblies › Placements kept rigid](../topics/flexible-subassemblies.md#placements-kept-rigid)
+- [Assembly poses and positions › Assembly Pose](../topics/assembly-poses-and-positions.md#assembly-pose)
+- [Motion studies and contact sets › Motion studies, contact sets and contact](../topics/motion-studies-and-contact-sets.md#motion-studies-contact-sets-and-contact)
+- [Movement levels of components](../topics/movement-levels-of-components.md)
 - [Mount frames](../topics/mount-frames.md)
-- [BUILD: drags and travel limits](../topics/build-drags-and-travel-limits.md)
-- [Joints: return to the rest value on release](../topics/joints-return-to-the-rest-value-on-release.md)
+- [BUILD: profile assemblies › Drags and travel limits](../topics/build-profile-assemblies.md#drags-and-travel-limits)

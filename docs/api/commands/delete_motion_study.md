@@ -2,7 +2,7 @@
 
 Deletes a motion study.
 
-A command of [Motion studies and contact sets](../topics/motion-studies-and-contact-sets.md). Run as `{"cmd": "delete_motion_study", …}`.
+A command of [Motion studies and contact sets › Motion study and contact set commands and queries](../topics/motion-studies-and-contact-sets.md#motion-study-and-contact-set-commands-and-queries). Run as `{"cmd": "delete_motion_study", …}`.
 
 ## Fields
 
@@ -18,3 +18,7 @@ A command of [Motion studies and contact sets](../topics/motion-studies-and-cont
   "name": "Swing"
 }
 ```
+
+## Result
+
+`{}`; undo step `Delete Study1`

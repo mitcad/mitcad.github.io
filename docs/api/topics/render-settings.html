@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Render settings – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
+<main>
+<h1 id="render-settings">Render settings</h1>
+<p>How the rendered view lights and shows the design, kept per document so a design keeps its look. Sections of fields with defaults: the four below and <code>output</code>, the final render's (<a href="../topics/render-settings.html#render-output">Render output</a>); a file without a section has its defaults. The user's lights (<a href="../topics/render-settings.html#render-lights">Render lights</a>) and the Render workspace's cameras (<a href="../topics/render-settings.html#render-shots">Render shots</a>) are lists beside them.</p>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Values</th><th>Default</th><th></th></tr></thead>
+<tbody>
+<tr><td><code>environment.preset</code></td><td><code>studio</code>, <code>studio_white</code>, <code>studio_dark</code>, <code>outdoor</code>, <code>image</code></td><td><code>studio</code></td><td>built-in light setups (procedural, no image files): <code>studio</code> soft key, fill and top lights in light grey surroundings; <code>studio_white</code> bright white surroundings, very soft light; <code>studio_dark</code> dark surroundings, a key and two rim lights; <code>outdoor</code> a clear sky and the sun; <code>image</code> an HDR image all around</td></tr>
+<tr><td><code>environment.strength</code></td><td>0–100</td><td>1</td><td>a factor on all of the environment's light</td></tr>
+<tr><td><code>environment.rotation</code></td><td>rad, within two turns</td><td>0</td><td>turns the studio's lights or the image about Z (counter-clockwise from above)</td></tr>
+<tr><td><code>environment.sun_elevation</code></td><td>0–pi/2 rad</td><td>pi/4</td><td><code>outdoor</code>: the sun's height above the horizon</td></tr>
+<tr><td><code>environment.sun_azimuth</code></td><td>rad, within two turns</td><td>5/4 pi</td><td><code>outdoor</code>: where the sun is, counter-clockwise from X seen from above (5/4 pi: front left)</td></tr>
+<tr><td><code>environment.image</code></td><td>a path</td><td>none</td><td><code>image</code>: an equirectangular <code>.hdr</code> or <code>.exr</code> file, relative to the design file's folder or absolute; kept when another preset is chosen</td></tr>
+<tr><td><code>background.mode</code></td><td><code>view</code>, <code>color</code>, <code>environment</code></td><td><code>view</code></td><td>behind the bodies: the view's own background (View &gt; Environment), <code>background.color</code>, or the environment itself</td></tr>
+<tr><td><code>background.color</code></td><td>sRGB [r, g, b], 0–1</td><td>[1, 1, 1]</td><td></td></tr>
+<tr><td><code>ground.shadows</code></td><td>bool</td><td>true</td><td>a ground that shows only the bodies' shadows (a shadow catcher); without it there is no ground</td></tr>
+<tr><td><code>ground.reflections</code></td><td>bool</td><td>false</td><td>the ground is glossy and catches the bodies' reflections too (with <code>shadows</code>)</td></tr>
+<tr><td><code>ground.height</code></td><td>mm</td><td>none</td><td>the ground's Z; none: under the lowest body</td></tr>
+<tr><td><code>film.exposure</code></td><td>-10–10 stops</td><td>0</td><td>each stop doubles the light</td></tr>
+<tr><td><code>film.view_transform</code></td><td><code>standard</code>, <code>filmic</code>, <code>neutral</code></td><td><code>standard</code></td><td>from light to screen colours: <code>standard</code> sRGB, brighter than white clips; <code>filmic</code> a filmic curve (soft highlights, contrast in the darks); <code>neutral</code> base colours stay as they are under white light, only highlights are compressed</td></tr>
+</tbody></table></div>
+<div class="table"><table>
+<thead><tr><th>Command</th><th>Fields</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>set_render_settings</code></td><td>per section (<code>environment</code>, <code>background</code>, <code>ground</code>, <code>film</code>, <code>output</code>) an object of the fields that change; <code>null</code> gives a field its default (none for <code>image</code> and <code>height</code>); no <code>lights</code> and no <code>shots</code></td><td><code>changed</code>; undo step <code>Change Render Settings</code> unless nothing changes</td></tr>
+<tr><td><code>reset_render_settings</code></td><td></td><td><code>changed</code>; the defaults, and no lights, undo step <code>Reset Render Settings</code> unless they are already; the shots stay</td></tr>
+</tbody></table></div>
+<ul>
+<li>Values out of range, unknown fields and sections are refused with the section's name (<code></code>ground: unknown field <code>depth</code> <code></code>); nothing changes then.</li>
+<li>The commands change no geometry and recompute nothing. <code>set_render_settings</code> is file IO when <code>environment.image</code> is a path (null clears it), else the model's own (Classes of commands and queries).</li>
+<li>The <code>render_settings</code> query gives every section with every field (<code>image</code> and <code>height</code> only when set), <code>lights</code> and <code>shots</code> (<a href="../topics/queries.html">Queries</a>).</li>
+<li>The design file keeps them as <code>&quot;render&quot;: {&quot;environment&quot;: {...}, &quot;background&quot;: {...}, &quot;ground&quot;: {...}, &quot;film&quot;: {...}, &quot;output&quot;: {...}}</code> when they are not the defaults (fields left out of a file are the defaults); the comparison of versions lists each changed field as a document change (<code>render.environment.preset studio -&gt; outdoor</code>).</li></ul>
+<h2 id="render-lights">Render lights</h2>
+<p>Lights of the user's own, besides the environment's: the render settings' <code>lights</code>, a list in the <code>render_settings</code> query (<code>[]</code> without any), saved with the other sections (a file without it has no lights) and changed by commands of their own. Lengths in mm, angles in radians, Z up. Every light keeps every field; those of other kinds are ignored.</p>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Values</th><th>Default</th><th></th></tr></thead>
+<tbody>
+<tr><td><code>id</code></td><td>letters, digits, <code>_</code>, <code>-</code></td><td><code>light&lt;n&gt;</code></td><td>what the commands name it by; cannot change</td></tr>
+<tr><td><code>name</code></td><td>text</td><td><code>Light&lt;n&gt;</code></td><td></td></tr>
+<tr><td><code>type</code></td><td><code>point</code>, <code>spot</code>, <code>area</code>, <code>sun</code></td><td><code>point</code></td><td>a point (or small ball) shining all around; a point light in a cone; a glowing rectangle or disc (soft light); parallel light from far away (no position)</td></tr>
+<tr><td><code>enabled</code></td><td>bool</td><td>true</td><td>off: kept, lights nothing</td></tr>
+<tr><td><code>space</code></td><td><code>world</code>, <code>camera</code></td><td><code>world</code></td><td><code>camera</code>: <code>position</code> and <code>direction</code> are relative to the camera (x to the right, y up, z toward the viewer, from the eye): the light follows the view</td></tr>
+<tr><td><code>position</code></td><td>[x, y, z] mm, within 10⁷</td><td>[0, 0, 200]</td><td>where it is (not for <code>sun</code>)</td></tr>
+<tr><td><code>direction</code></td><td>[x, y, z], not zero</td><td>[0, 0, -1]</td><td>where it shines (spot, area, sun); kept as a unit vector</td></tr>
+<tr><td><code>color</code></td><td>sRGB [r, g, b], 0–1</td><td>[1, 1, 1]</td><td></td></tr>
+<tr><td><code>power</code></td><td>0–10⁶</td><td>5 (sun 2)</td><td>point, spot, area: watts (a 5 W point light 300 mm away gives 4.4 W/m² where it falls straight, about the default studio's key light); sun: its irradiance in W/m²</td></tr>
+<tr><td><code>size</code></td><td>0–10⁶ mm</td><td>20</td><td>point, spot: the ball's diameter (0: hard shadows); area: the width, or the disc's diameter</td></tr>
+<tr><td><code>size_y</code></td><td>0–10⁶ mm</td><td>20</td><td>area: the rectangle's height</td></tr>
+<tr><td><code>shape</code></td><td><code>rectangle</code>, <code>disc</code></td><td><code>rectangle</code></td><td>area</td></tr>
+<tr><td><code>spot_angle</code></td><td>more than 0, at most pi</td><td>pi/4</td><td>spot: the cone's full angle</td></tr>
+<tr><td><code>spot_blend</code></td><td>0–1</td><td>0.15</td><td>spot: how softly the cone's edge fades</td></tr>
+<tr><td><code>angle</code></td><td>0–pi/2</td><td>0.02</td><td>sun: its disc's angular diameter (0: hard shadows)</td></tr>
+</tbody></table></div>
+<div class="table"><table>
+<thead><tr><th>Command</th><th>Fields</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>add_render_light</code></td><td>the light's fields (<code>type</code> sets the default <code>power</code>), all optional; <code>id</code> when not the next free <code>light&lt;n&gt;</code></td><td><code>id</code>; undo step <code>Add Light &lt;name&gt;</code></td></tr>
+<tr><td><code>edit_render_light</code></td><td><code>id</code>, the fields that change (<code>null</code>: the field's default)</td><td><code>changed</code>; undo step <code>Change Light &lt;name&gt;</code> unless nothing changes</td></tr>
+<tr><td><code>delete_render_light</code></td><td><code>id</code></td><td>undo step <code>Delete Light &lt;name&gt;</code></td></tr>
+</tbody></table></div>
+<ul>
+<li>At most 64 lights; ids are unique. Values out of range, unknown fields or kinds and unknown ids are refused with the light's place (<code></code>lights.light1.power must be between 0 and 1000000, got -1<code></code>); nothing changes then.</li>
+<li>The comparison of versions lists a light added or removed (<code>render.lights.light1 (none) -&gt; Light1 (area)</code>) and its changed fields (<code>render.lights.light1.power 40 -&gt; 60</code>). Reorient Design turns the lights with the design (<code>turn_lights</code>).</li>
+<li>The model only keeps the lights; the rendered view and the final render light the design with them (&quot;Lights&quot;).</li></ul>
+<h2 id="render-output">Render output</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Values</th><th>Default</th><th></th></tr></thead>
+<tbody>
+<tr><td><code>output.width</code></td><td>16–16384 px</td><td>1920</td><td>the image's width</td></tr>
+<tr><td><code>output.height</code></td><td>16–16384 px</td><td>1080</td><td>the image's height with <code>aspect</code> <code>fixed</code></td></tr>
+<tr><td><code>output.aspect</code></td><td><code>view</code>, <code>fixed</code></td><td><code>view</code></td><td><code>view</code>: as high as the view is in proportion (the command line, without a view, takes width x height); <code>fixed</code>: width x height, and the view shows the image's frame</td></tr>
+<tr><td><code>output.samples</code></td><td>1–65536</td><td>128</td><td>samples per pixel (adaptive sampling can stop converged pixels earlier)</td></tr>
+<tr><td><code>output.time_limit</code></td><td>0–86400 s</td><td>0</td><td>stop after this long even before the samples are done; 0: no limit</td></tr>
+<tr><td><code>output.denoise</code></td><td>bool</td><td>true</td><td>denoise once the samples are done</td></tr>
+<tr><td><code>output.transparent</code></td><td>bool</td><td>false</td><td>an alpha channel instead of the background: only the bodies and their shadows (not for JPEG)</td></tr>
+<tr><td><code>output.format</code></td><td><code>png</code>, <code>png16</code>, <code>jpeg</code>, <code>exr</code></td><td><code>png</code></td><td>PNG (8 or 16 bits) and JPEG as the view shows the render (exposure and view transform, sRGB); OpenEXR (half floats) the render's linear light without exposure and view transform, alpha premultiplied</td></tr>
+<tr><td><code>output.quality</code></td><td>1–100</td><td>90</td><td>JPEG's quality</td></tr>
+</tbody></table></div>
+<ul>
+<li>Width, height, samples, time limit and quality out of range are refused with the field (<code></code>output.samples must be between 1 and 65536, got 0<code></code>).</li>
+<li>The model only keeps these settings; the application and <code>mitcad-cli</code> render with them.</li></ul>
+<h2 id="render-shots">Render shots</h2>
+<p>The cameras of the Render workspace's Frame stage: each shot a named camera that an image is rendered through, as a named view keeps one. The render settings' <code>shots</code>, a list in the <code>render_settings</code> query (<code>[]</code> without any), changed by commands of their own. Lengths in mm, Z up.</p>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Values</th><th>Default</th><th></th></tr></thead>
+<tbody>
+<tr><td><code>id</code></td><td>letters, digits, <code>_</code>, <code>-</code></td><td><code>shot&lt;n&gt;</code></td><td>what the commands name it by; cannot change</td></tr>
+<tr><td><code>name</code></td><td>text, unique among the shots</td><td><code>Shot&lt;n&gt;</code></td><td></td></tr>
+<tr><td><code>eye</code></td><td>[x, y, z] mm, within 10⁷</td><td>[0, -500, 0]</td><td>where the camera is</td></tr>
+<tr><td><code>target</code></td><td>[x, y, z] mm, within 10⁷</td><td>[0, 0, 0]</td><td>the point it looks at; not the eye</td></tr>
+<tr><td><code>up</code></td><td>[x, y, z], not zero</td><td>[0, 0, 1]</td><td>upwards in the image; not along the line of sight</td></tr>
+<tr><td><code>perspective</code></td><td>bool</td><td>true</td><td>a perspective projection; orthographic when false</td></tr>
+<tr><td><code>height</code></td><td>more than 0, within 10⁷ mm</td><td>200</td><td>how much of the design the image shows: its height at the target</td></tr>
+</tbody></table></div>
+<div class="table"><table>
+<thead><tr><th>Command</th><th>Fields</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>add_render_shot</code></td><td>the shot's fields, all optional (the workspace's Save Shot sends the view's camera); <code>id</code> when not the next free <code>shot&lt;n&gt;</code></td><td><code>id</code>; undo step <code>Add Shot &lt;name&gt;</code></td></tr>
+<tr><td><code>edit_render_shot</code></td><td><code>id</code>, the fields that change (<code>null</code>: the field's default): <code>name</code> renames, the camera's fields move it (the workspace's Update to View)</td><td><code>changed</code>; undo step <code>Rename Shot &lt;old&gt; to &lt;new&gt;</code> or <code>Change Shot &lt;name&gt;</code> unless nothing changes</td></tr>
+<tr><td><code>delete_render_shot</code></td><td><code>id</code></td><td>undo step <code>Delete Shot &lt;name&gt;</code></td></tr>
+</tbody></table></div>
+<ul>
+<li>At most 256 shots; ids and names are unique. Values out of range, unknown fields, a camera that looks nowhere and unknown ids are refused with the shot's place (<code></code>shots.shot1: up must not be along the line of sight<code></code>); nothing changes then. <code>set_render_settings</code> has no <code>shots</code>, and <code>reset_render_settings</code> keeps them: they are cameras, not settings.</li>
+<li>They change no geometry and recompute nothing. The design file keeps them in <code>&quot;render&quot;: {&quot;shots&quot;: [...]}</code>, left out when there are none; a MitCad that does not know shots refuses a design with them. The comparison of versions lists a shot added or removed (<code>render.shots.shot1 (none) -&gt; Hero</code>) and its changed fields (<code>render.shots.shot1.height 80 -&gt; 120</code>). Reorient Design turns their cameras with the design, as it turns named views.</li>
+<li>The application renders a shot as it renders a named view: the Render workspace's Output stage renders the current shot, and Render All Shots renders each one after the other.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
+</body>
+</html>

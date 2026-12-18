@@ -38,11 +38,11 @@ A command of [Filament changes at print heights](../topics/filament-changes-at-p
 
 changes (the schedule as kept, sorted upwards).
 
-`{"changes"}`, the schedule as kept (sorted upwards); undo step `Set Filament Changes`, `Set Filament Changes of Short`, or `Clear Filament Changes…`, which recomputes nothing; none when nothing changes. Refused: an unknown plate, material or appearance, a height out of range, two events at one height, a change without a material, a pause with one, a message on a change
+`{"changes"}`, the schedule as kept (events at heights first, upwards, then those at planes and faces in their order); undo step `Set Filament Changes`, `Set Filament Changes of Short`, or `Clear Filament Changes…`, which recomputes nothing; none when nothing changes. Refused: an unknown plate, material or appearance, a height out of range, two events at one height, a change without a material, a pause with one, a message on a change, and the refusals of events at planes and faces (below)
 
 ## Refusals and errors
 
-- Refused: an unknown plate, material or appearance, a height out of range, two events at one height, a change without a material, a pause with one, a message on a change
+- Refused: an unknown plate, material or appearance, a height out of range, two events at one height, a change without a material, a pause with one, a message on a change, and the refusals of events at planes and faces (below)
 
 ## In the reference
 
@@ -63,4 +63,3 @@ changes (the schedule as kept, sorted upwards).
 
 - [Filament changes at print heights](../topics/filament-changes-at-print-heights.md)
 - [Filament changes at print heights › Filament changes at planes and faces](../topics/filament-changes-at-print-heights.md#filament-changes-at-planes-and-faces)
-- [Filament changes at print heights › A trial event](../topics/filament-changes-at-print-heights.md#a-trial-event)

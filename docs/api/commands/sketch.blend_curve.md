@@ -2,7 +2,7 @@
 
 Blend Curve: a spline from the end of curve1 nearest at1 to the end of curve2 nearest at2 (both on one open curve allowed), its ends the curves' end points, with a tangent (degree 3) or smooth, curvature-continuous (degree 5) constraint at each end that keeps it attached. Lines, arcs, elliptical arcs and open splines; refused for closed curves, one end picked twice and ends that already meet. An end may be a model edge instead, named {"body", "edge"} or an open edge of a surface {"body", "free_edges": {"opening", "at"}}: projected into the sketch first as sketch.project makes it, its at [x, y, z] where it was picked; projection and blend are one undo step.
 
-A command of [Blend Curve in a sketch](../topics/blend-curve-in-a-sketch.md). Run as `{"cmd": "sketch.blend_curve", …}`.
+A command of [Sketch commands › Texts in exported files](../topics/sketch-commands.md#texts-in-exported-files). Run as `{"cmd": "sketch.blend_curve", …}`.
 
 ## Fields
 
@@ -42,22 +42,14 @@ A command of [Blend Curve in a sketch](../topics/blend-curve-in-a-sketch.md). Ru
 
 made (the spline), constraints.
 
-result: the editing commands' fields, `made` (the spline) and `constraints` (a `tangent` or `smooth` at each end, after a `coincident` for an end held at a projected point)
+Notes: Blend Curve: a spline from one curve end to the other, its ends the curves' end points, held by a `tangent` (degree 3) or `smooth` (degree 5) constraint at each end; a model edge is projected into the sketch first, as `sketch.project` makes it; refused for closed curves, a curve a derived offset computes, one end picked twice and ends that already meet; the editing commands' fields, `made` (the spline) and `constraints`; undo step `Blend Curve in <sketch>`; see [Blend Curve in a sketch](../topics/sketch-commands.md#blend-curve-in-a-sketch)
 
 ## Refusals and errors
 
+- Blend Curve: a spline from one curve end to the other, its ends the curves' end points, held by a `tangent` (degree 3) or `smooth` (degree 5) constraint at each end; a model edge is projected into the sketch first, as `sketch.project` makes it; refused for closed curves, a curve a derived offset computes, one end picked twice and ends that already meet; the editing commands' fields, `made` (the spline) and `constraints`; undo step `Blend Curve in <sketch>`; see [Blend Curve in a sketch](../topics/sketch-commands.md#blend-curve-in-a-sketch)
 - Lines, arcs, elliptical arcs and open splines; refused for closed curves, one end picked twice and ends that already meet.
-
-## In the reference
-
-`sketch.blend_curve` joins the ends of two curves with a smooth spline that stays attached to them. One undo step, `Blend Curve in <sketch>`; the work step's kind is `blend_curve`.
-
-```json
-{"cmd": "sketch.blend_curve", "sketch": "F1", "curve1": "c3", "at1": [9, 0],
- "curve2": "c4", "at2": [20, 11], "continuity": "curvature"}
-```
 
 ## Also described in
 
-- [Project and Blend Curve take open edges of surface bodies](../topics/project-and-blend-curve-take-open-edges-of-surface-bodies.md)
-- [Blend Curve in a sketch](../topics/blend-curve-in-a-sketch.md)
+- [Sketch commands › Blend Curve in a sketch](../topics/sketch-commands.md#blend-curve-in-a-sketch)
+- [Projections › Projecting an open edge of a surface body](../topics/projections.md#projecting-an-open-edge-of-a-surface-body)

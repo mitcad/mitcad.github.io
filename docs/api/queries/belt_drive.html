@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="belt_drive"><code>belt_drive</code></h1>
 <p>Designs a belt drive for a ratio between two placements (the pulleys' teeth, the center distance and the belt lengths that fit), without changing anything.</p>
@@ -22,7 +22,7 @@
 <tr><td><code>profile</code></td><td>value</td><td>mm</td><td></td><td>no</td><td>(<code>gt2_2mm</code>, <code>gt2_3mm</code>, <code>htd_3m</code>, <code>htd_5m</code>, <code>t5</code>, <code>xl</code>), optional <code>belt_lengths</code> (catalogue pitch lengths, mm)</td></tr>
 <tr><td><code>whole_teeth</code></td><td></td><td></td><td></td><td></td><td>(false)</td></tr>
 <tr><td><code>min_teeth</code></td><td></td><td></td><td></td><td></td><td>(the table above)</td></tr>
-<tr><td><code>max_teeth</code></td><td></td><td></td><td></td><td></td><td>(150; at most 1000, a larger one, meant as &quot;no limit&quot;, is refused with <code>max_teeth must be at most 1000 teeth, got …</code>; the search stops anyway at the first tooth count whose pulleys no longer fit between the axes)</td></tr>
+<tr><td><code>max_teeth</code></td><td></td><td></td><td></td><td></td><td>(150; at most 1000: a larger one, meant as &quot;no limit&quot;, is refused with <code>max_teeth must be at most 1000 teeth, got …</code>; the search stops anyway at the first tooth count whose pulleys no longer fit between the axes)</td></tr>
 <tr><td><code>min_teeth_in_mesh</code></td><td></td><td></td><td></td><td></td><td>(6)</td></tr>
 <tr><td><code>ratio_tolerance</code></td><td></td><td></td><td></td><td></td><td>(0.02)</td></tr>
 <tr><td><code>belts</code></td><td></td><td></td><td></td><td></td><td>(the nearest belts per candidate, 3)</td></tr>
@@ -35,17 +35,18 @@
 <p><code>center_distance</code> (<code>C</code>), <code>axial_offset</code>, <code>warning</code> (as <code>gear_pair</code>'s: the axes pointing opposite ways, else <code>… put the pulleys in one plane so that they run in one belt's plane</code>), <code>catalogue</code> (<code>given</code>, <code>library</code> or <code>whole_teeth</code>), <code>candidates</code>: <code>teeth</code> (<code>[z1, z2]</code>), <code>ratio</code>, <code>ratio_deviation</code>, <code>pitch_diameters</code>, <code>belt_length</code> (the pitch length at <code>C</code>), <code>teeth_in_mesh</code> (on the smaller pulley), <code>belts</code> (<code>length</code>, <code>teeth</code>, <code>center_distance</code>, <code>travel</code>, <code>fit</code>, and for a library belt <code>library</code>, <code>name</code>, <code>width</code>; the smallest travel first), <code>travel</code> and <code>fit</code> (the first belt's), <code>first</code> and <code>second</code> (<code>kind</code>: <code>toothed</code>, <code>profile</code>, <code>teeth</code>); an error when the axes are not parallel</p>
 <h2 id="refusals-and-errors">Refusals and errors</h2>
 <ul>
-<li><code>first</code>, <code>second</code> (<code>at</code> placements, or seats with their link as <code>gear_pair</code>'s), <code>ratio</code> (z2 / z1), <code>profile</code> (<code>gt2_2mm</code>, <code>gt2_3mm</code>, <code>htd_3m</code>, <code>htd_5m</code>, <code>t5</code>, <code>xl</code>); optional <code>belt_lengths</code> (catalogue pitch lengths, mm), <code>whole_teeth</code> (false), <code>min_teeth</code> (the table above), <code>max_teeth</code> (150; at most 1000, a larger one, meant as &quot;no limit&quot;, is refused with <code>max_teeth must be at most 1000 teeth, got …</code>; the search stops anyway at the first tooth count whose pulleys no longer fit between the axes), <code>min_teeth_in_mesh</code> (6), <code>ratio_tolerance</code> (0.02), <code>belts</code> (the nearest belts per candidate, 3), <code>limit</code> (20)</li></ul>
+<li><code>first</code>, <code>second</code> (<code>at</code> placements, or seats with their link as <code>gear_pair</code>'s), <code>ratio</code> (z2 / z1), <code>profile</code> (<code>gt2_2mm</code>, <code>gt2_3mm</code>, <code>htd_3m</code>, <code>htd_5m</code>, <code>t5</code>, <code>xl</code>); optional <code>belt_lengths</code> (catalogue pitch lengths, mm), <code>whole_teeth</code> (false), <code>min_teeth</code> (the table above), <code>max_teeth</code> (150; at most 1000: a larger one, meant as &quot;no limit&quot;, is refused with <code>max_teeth must be at most 1000 teeth, got …</code>; the search stops anyway at the first tooth count whose pulleys no longer fit between the axes), <code>min_teeth_in_mesh</code> (6), <code>ratio_tolerance</code> (0.02), <code>belts</code> (the nearest belts per candidate, 3), <code>limit</code> (20)</li></ul>
 <h2 id="in-the-reference">In the reference</h2>
-<p>The <code>belt_drive</code> query takes two placements (the pulleys' axes), a ratio and a belt profile and lists the tooth counts that fit, each with the catalogue belts that go round them and the tension travel each needs: the change of the centre distance from the axes' distance <code>C</code> to the distance at which that belt fits (positive: the axes must move apart). The belt's pitch length at a centre distance is the open belt's of <a href="../topics/pulleys.html">Pulleys</a>; the distance for a belt length is found from it. The catalogue (<code>catalogue</code> in the answer):</p>
+<p>The <code>belt_drive</code> query takes two placements (the pulleys' axes), a ratio and a belt profile and lists the tooth counts that fit, each with the catalogue belts that go round them and the tension travel each needs: the change of the centre distance from the axes' distance <code>C</code> to the distance at which that belt fits (positive: the axes must move apart). The belt's pitch length at a centre distance is the open belt's of <a href="../topics/pulleys.html#pulley">pulley</a>; the distance for a belt length is found from it. The catalogue (<code>catalogue</code> in the answer):</p>
 <ul>
 <li><code>given</code>: the pitch lengths of <code>belt_lengths</code>;</li>
 <li><code>library</code> (without <code>belt_lengths</code>): the closed belts of the parts library (each with its supplier's page there; the answer's belts name their part as <code>library</code>, with its <code>name</code> and the belt's <code>width</code> in mm): GT2 2 mm 200, 280, 400 and 852 mm; HTD 3M 225, 255 and 351 mm; HTD 5M 255, 355 and 575 mm. No other belt data is assumed;</li>
 <li><code>whole_teeth</code> (the profiles the library has no closed belts of, GT2 3 mm, T5 and XL, or with <code>whole_teeth</code>): every whole number of belt teeth, lengths <code>n * pitch</code>. The nearest is then at most one pitch of travel away (a pitch of belt length is about half a pitch of centre distance), so the travel says little: the size of the pulleys decides.</li></ul>
 <h2 id="also-described-in">Also described in</h2>
 <ul>
+<li><a href="../topics/pulleys.html#pulley">Pulleys › pulley</a></li>
 <li><a href="../topics/placement-by-picked-geometry.html#belt-drive">Placement by picked geometry › Belt Drive</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

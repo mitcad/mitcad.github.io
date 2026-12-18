@@ -2,7 +2,7 @@
 
 Adds a shot of the Render workspace: a named camera an image is rendered through.
 
-A command of [Commands › Render shots](../topics/commands.md#render-shots). Run as `{"cmd": "add_render_shot", …}`.
+A command of [Render settings › Render shots](../topics/render-settings.md#render-shots). Run as `{"cmd": "add_render_shot", …}`.
 
 ## Fields
 

@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="add_gear_pair"><code>add_gear_pair</code></h1>
 <p>Adds two gears in one undo step, the second meshing with the first; when either is refused, neither.</p>
@@ -49,12 +49,13 @@
 }</code></pre>
 <h2 id="result">Result</h2>
 <p>uids, names.</p>
-<p><code>uids</code>, <code>names</code>: both gears added in one undo step (<code>Add Gear Pair</code>), computed once, or, when either is refused, neither, the undo and redo steps staying as they were; the second gets <code>mesh_with: {&quot;gear&quot;: &lt;the first&gt;}</code>, which turns it to engage (it must not have a <code>mesh_with</code> of its own, and since a gear on a <code>seat</code> is not placed by a mesh too, it is placed by <code>at</code> on geometry of its own component); optional <code>mesh_angle</code> (a crown gear's pinion, without <code>at</code>, placed by the mesh in that direction from the crown, <code>mesh_with.angle</code>; refused when the first is not a crown gear)</p>
+<p><code>uids</code>, <code>names</code>: both gears added in one undo step (<code>Add Gear Pair</code>), computed once, or, when either is refused, neither, the undo and redo steps staying as they were; the second gets <code>mesh_with: {&quot;gear&quot;: &lt;the first&gt;}</code>, which turns it to engage (it must not have a <code>mesh_with</code> of its own, and since a gear on a <code>seat</code> is not placed by a mesh too, it is placed by <code>at</code> on geometry of its own component)</p>
 <h2 id="refusals-and-errors">Refusals and errors</h2>
 <ul>
-<li><code>uids</code>, <code>names</code>: both gears added in one undo step (<code>Add Gear Pair</code>), computed once, or, when either is refused, neither, the undo and redo steps staying as they were; the second gets <code>mesh_with: {&quot;gear&quot;: &lt;the first&gt;}</code>, which turns it to engage (it must not have a <code>mesh_with</code> of its own, and since a gear on a <code>seat</code> is not placed by a mesh too, it is placed by <code>at</code> on geometry of its own component); optional <code>mesh_angle</code> (a crown gear's pinion, without <code>at</code>, placed by the mesh in that direction from the crown, <code>mesh_with.angle</code>; refused when the first is not a crown gear)</li>
+<li><code>first</code>, <code>second</code> (gear definitions as <code>add_feature</code>'s <code>def</code> takes them, without <code>type</code>, usually each with its <code>at</code> and a candidate's fields; the first may sit on a shaft of another component's occurrence by its <code>seat</code> with the <code>link</code>), optional <code>component</code>, <code>names</code> (<code>[first, second]</code>), <code>mesh_angle</code> (a crown gear's pinion, without <code>at</code>, placed by the mesh in that direction from the crown, <code>mesh_with.angle</code>; refused when the first is not a crown gear)</li>
+<li><code>uids</code>, <code>names</code>: both gears added in one undo step (<code>Add Gear Pair</code>), computed once, or, when either is refused, neither, the undo and redo steps staying as they were; the second gets <code>mesh_with: {&quot;gear&quot;: &lt;the first&gt;}</code>, which turns it to engage (it must not have a <code>mesh_with</code> of its own, and since a gear on a <code>seat</code> is not placed by a mesh too, it is placed by <code>at</code> on geometry of its own component)</li>
 <li>Adds two gears in one undo step, the second meshing with the first; when either is refused, neither.</li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

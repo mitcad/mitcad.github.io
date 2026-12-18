@@ -2,7 +2,7 @@
 
 Makes constraints and dimensions inactive (kept, left out of the solve) or active again.
 
-A command of [Sketch commands](../topics/sketch-commands.md). Run as `{"cmd": "sketch.set_active", …}`.
+A command of [Sketch commands › Texts in exported files](../topics/sketch-commands.md#texts-in-exported-files). Run as `{"cmd": "sketch.set_active", …}`.
 
 ## Fields
 
@@ -28,13 +28,13 @@ A command of [Sketch commands](../topics/sketch-commands.md). Run as `{"cmd": "s
 
 ## Result
 
-Notes: inactive ones are kept but left out of the solve; activating is refused when the sketch then does not solve or is over-constrained; `made` lists the items whose state changed; undo step `Activate in Sketch1` / `Deactivate in Sketch1` (see Inactive constraints and dimensions)
+Notes: inactive ones are kept but left out of the solve; activating is refused, the sketch left as it was, when the sketch then does not solve ("the activated constraints can't hold with other constraints of the sketch (in conflict: 1)") or an activated one is implied by the others; an equal spacing and its spacing dimension go together (activating the dimension activates its equal spacing; deactivating the dimension alone leaves the equal spacing); `made` lists the items whose state changed; undo step `Activate in Sketch1` / `Deactivate in Sketch1` (see [Inactive constraints and dimensions](../topics/adding-constraints-and-dimensions-to-a-sketch.md#inactive-constraints-and-dimensions))
 
 ## Refusals and errors
 
-- inactive ones are kept but left out of the solve; activating is refused when the sketch then does not solve or is over-constrained; `made` lists the items whose state changed; undo step `Activate in Sketch1` / `Deactivate in Sketch1` (see Inactive constraints and dimensions)
+- inactive ones are kept but left out of the solve; activating is refused, the sketch left as it was, when the sketch then does not solve ("the activated constraints can't hold with other constraints of the sketch (in conflict: 1)") or an activated one is implied by the others; an equal spacing and its spacing dimension go together (activating the dimension activates its equal spacing; deactivating the dimension alone leaves the equal spacing); `made` lists the items whose state changed; undo step `Activate in Sketch1` / `Deactivate in Sketch1` (see [Inactive constraints and dimensions](../topics/adding-constraints-and-dimensions-to-a-sketch.md#inactive-constraints-and-dimensions))
 
 ## Also described in
 
-- [Sketch commands › Rounded corners of offsets and partly implied constraints](../topics/sketch-commands.md#rounded-corners-of-offsets-and-partly-implied-constraints)
-- [Inactive constraints and dimensions](../topics/inactive-constraints-and-dimensions.md)
+- [Sketch commands › Partly implied and redundant constraints](../topics/sketch-commands.md#partly-implied-and-redundant-constraints)
+- [Adding constraints and dimensions to a sketch › Inactive constraints and dimensions](../topics/adding-constraints-and-dimensions-to-a-sketch.md#inactive-constraints-and-dimensions)

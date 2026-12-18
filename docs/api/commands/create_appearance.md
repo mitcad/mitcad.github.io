@@ -2,7 +2,7 @@
 
 Adds an appearance to the document; the fields given set its parameters, the others are those of based_on or the defaults.
 
-A command of [Commands › Appearances](../topics/commands.md#appearances). Run as `{"cmd": "create_appearance", …}`.
+A command of [Appearances](../topics/appearances.md). Run as `{"cmd": "create_appearance", …}`.
 
 ## Fields
 
@@ -49,9 +49,13 @@ id.
 
 `id`; undo step `Create Appearance Red`
 
+## In the reference
+
+- **Classes:** `create_appearance` and `edit_appearance` are file IO when a texture reads a file (its base colour image or a map with neither `data` nor `"embedded": true`), else the model's own, which MCP runs (Classes of commands and queries).
+
 ## Also described in
 
-- [Commands › Textures](../topics/commands.md#textures)
-- [Commands › Texture map sets](../topics/commands.md#texture-map-sets)
-- [Commands › Built-in wood and panel textures](../topics/commands.md#built-in-wood-and-panel-textures)
-- [Library textures: CC0 texture sets fetched for library looks](../topics/library-textures-cc0-texture-sets-fetched-for-library-looks.md)
+- [Library textures](../topics/library-textures.md)
+- [Appearances](../topics/appearances.md)
+- [Appearances › Texture map sets](../topics/appearances.md#texture-map-sets)
+- [Appearances › Built-in wood and panel textures](../topics/appearances.md#built-in-wood-and-panel-textures)

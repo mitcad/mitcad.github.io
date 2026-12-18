@@ -2,7 +2,7 @@
 
 A new point.
 
-A command of [Sketch commands](../topics/sketch-commands.md). Run as `{"cmd": "sketch.add_point", …}`.
+A command of [Sketch commands › Texts in exported files](../topics/sketch-commands.md#texts-in-exported-files). Run as `{"cmd": "sketch.add_point", …}`.
 
 ## Fields
 
@@ -27,6 +27,6 @@ A command of [Sketch commands](../topics/sketch-commands.md). Run as `{"cmd": "s
 
 ## Also described in
 
-- [Commands › Undo, revisions and the saved state](../topics/commands.md#undo-revisions-and-the-saved-state)
-- [Signed point dimensions](../topics/signed-point-dimensions.md)
 - [Point coordinates as expressions](../topics/point-coordinates-as-expressions.md)
+- [Commands › Undo, revisions and the saved state](../topics/commands.md#undo-revisions-and-the-saved-state)
+- [Kinds of sketch dimensions › Signed point dimensions](../topics/kinds-of-sketch-dimensions.md#signed-point-dimensions)

@@ -2,7 +2,7 @@
 
 Gives the motion link command that links a gear to its mate, or the reason it cannot.
 
-A query of [Gears](../topics/gears.md). Asked as `{"query": "gear_link", …}`.
+A query of [Gears › gear](../topics/gears.md#gear). Asked as `{"query": "gear_link", …}`.
 
 ## Fields
 

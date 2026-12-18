@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="center-of-mass">Center of Mass</h1>
 <div class="table"><table>
@@ -20,12 +20,12 @@
 <div class="table"><table>
 <thead><tr><th>Query</th><th>Fields</th><th>Result</th></tr></thead>
 <tbody>
-<tr><td><code>center_of_mass</code></td><td></td><td><code>center_of_mass</code> (mm, design coordinates; null without bodies of a material), <code>mass</code> (kg), <code>volume</code> (mm³), <code>bodies</code> (counted, one per placement), <code>without_material</code> (how many placements of bodies without a material were left out), <code>marker</code>: <code>{&quot;visible&quot;: bool}</code>, or null without a marker</td></tr>
+<tr><td><code>center_of_mass</code></td><td></td><td><code>center_of_mass</code> (mm, design coordinates; null without bodies of a material), <code>mass</code> (kg), <code>volume</code> (mm³, of the bodies counted), <code>bodies</code> (counted, one per placement), <code>without_material</code> (how many placements of bodies without a material were left out), <code>marker</code>: <code>{&quot;visible&quot;: bool}</code>, or null without a marker</td></tr>
 </tbody></table></div>
 <ul>
-<li><strong>Display state</strong>, as the Origin folder is (Visibility and display): the commands recompute nothing, a project does not version them, and the design file keeps the marker in its display state, <code>&quot;display&quot;: {&quot;center_of_mass&quot;: {&quot;visible&quot;: false}}</code> (left out without a marker). The <code>document</code> query's <code>display</code> has <code>center_of_mass</code> (<code>{&quot;visible&quot;: bool}</code>) while there is a marker.</li>
-<li><strong>Placed bodies.</strong> The query counts the bodies the <code>properties</code> query counts, each once per occurrence that places it, at the occurrence's place in the design and with the material it has there: its own, else the nearest component default up the occurrence path, else the root's; a body with none has no mass and is left out, never steel. Each body's properties are computed once per density and their centers moved by the placements, so a component placed twice counts twice and moving a component moves the center. It is the <code>properties</code> query's total over every body when every body has a material: both walk the bodies' placements the same way and give each the same material (Physical Properties' extent, placed bodies); only a body that no occurrence places counts in <code>properties</code> and not here. A body the kernel cannot measure fails the query with its name.</li></ul>
+<li><strong>Display state</strong>, as the Origin folder is (<a href="../topics/visibility-and-display.html">Visibility and display</a>): the commands recompute nothing, a project does not version them, and the design file keeps the marker in its display state, <code>&quot;display&quot;: {&quot;center_of_mass&quot;: {&quot;visible&quot;: false}}</code> (left out without a marker). The <code>document</code> query's <code>display</code> has <code>center_of_mass</code> (<code>{&quot;visible&quot;: bool}</code>) while there is a marker.</li>
+<li><strong>Placed bodies.</strong> The query counts the bodies the <code>properties</code> query counts, each once per occurrence that places it, at the occurrence's place in the design and with the material it has there: its own, else the nearest component default up the occurrence path, else the root's; a body with none has no mass and is left out (its volume too), never steel. Each body's properties are computed once per density and their centers moved by the placements, so a component placed twice counts twice and moving a component moves the center. It is the <code>properties</code> query's total over every body when every body has a material: both walk the bodies' placements the same way and give each the same material (<a href="../topics/physical-properties.html#placed-bodies-boxes-and-topology">Placed bodies, boxes and topology</a>); only a body that no occurrence places counts in <code>properties</code> and not here. A body the kernel cannot measure fails the query with its name.</li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

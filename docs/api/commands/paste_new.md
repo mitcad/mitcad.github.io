@@ -26,16 +26,12 @@ component, occurrence, name.
 
 `component`, `occurrence`, `name`
 
-## In the reference
-
-- A `transform` is 3 or 4 rows of 4 numbers (a 4x4 matrix ends with `[0, 0, 0, 1]`), or `{"translation": [x, y, z], "rotation": {"axis": [x, y, z], "angle": a}}` (both optional; the rotation about the origin comes first). The same in `create_component`, `set_occurrence_transform`, `copy_occurrence`, `paste_new`, `insert_component`, `insert_board` and `pose_occurrence`'s `by`.
-
 ## Also described in
 
-- [Commands › Visibility and display](../topics/commands.md#visibility-and-display)
-- [Components and occurrences](../topics/components-and-occurrences.md)
-- [Components and occurrences › Component commands and queries](../topics/components-and-occurrences.md#component-commands-and-queries)
-- [Joints › Commands and queries](../topics/joints.md#commands-and-queries)
-- [Sketch profiles of other components through copies, moves, saves and replacements](../topics/sketch-profiles-of-other-components-through-copies-moves-saves-and-replacements.md)
 - [Copied features keep their names](../topics/copied-features-keep-their-names.md)
-- [New content under hidden parents is shown](../topics/new-content-under-hidden-parents-is-shown.md)
+- [Geometry of other components › Sketch profiles of another component › Profile links through copies, moves, saves and replacements](../topics/geometry-of-other-components.md#profile-links-through-copies-moves-saves-and-replacements)
+- [Components and occurrences](../topics/components-and-occurrences.md)
+- [Components and occurrences › Component commands and queries › Occurrences and placements in commands](../topics/components-and-occurrences.md#occurrences-and-placements-in-commands)
+- [Joints › Joint commands and queries](../topics/joints.md#joint-commands-and-queries)
+- [Visibility and display](../topics/visibility-and-display.md)
+- [Visibility and display › New content under hidden parents and in an isolation](../topics/visibility-and-display.md#new-content-under-hidden-parents-and-in-an-isolation)

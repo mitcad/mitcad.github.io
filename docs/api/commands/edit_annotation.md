@@ -2,7 +2,7 @@
 
 Changes one annotation (name) or several (names); null sets a field back to its default.
 
-A command of [Annotations](../topics/annotations.md). Run as `{"cmd": "edit_annotation", …}`.
+A command of [Annotations › `edit_annotation`](../topics/annotations.md#edit_annotation). Run as `{"cmd": "edit_annotation", …}`.
 
 ## Fields
 
@@ -60,4 +60,4 @@ changed.
 
 - [Annotations › Datums and feature control frames](../topics/annotations.md#datums-and-feature-control-frames)
 - [Annotations on drawing views](../topics/annotations-on-drawing-views.md)
-- [The eyes of a component's folders](../topics/the-eyes-of-a-components-folders.md)
+- [Visibility and display › The eyes of a component's folders](../topics/visibility-and-display.md#the-eyes-of-a-components-folders)

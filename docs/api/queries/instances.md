@@ -8,9 +8,9 @@ A query of [Components and occurrences › Component commands and queries](../to
 
 | Field | Type | Unit | Default | Required | Description |
 |---|---|---|---|---|---|
-| `properties` |  |  |  |  |  |
-| `hidden` | boolean |  | `false` | no | (default false) |
-| `shown` | boolean |  | `false` | no | (default false: only the placements the view shows, visible and, while something is isolated, in the isolation, not with `hidden`) |
+| `properties` | boolean |  | `false` | no | (default false) |
+| `hidden` | boolean |  | `false` | no | (default false: hidden placements are left out) |
+| `shown` | boolean |  | `false` | no | (default false: only the placements the view shows, visible and, while something is isolated, in the isolation; not with `hidden`) |
 
 The fields as the reference lists them; a blank Required means it does not say.
 
@@ -20,24 +20,26 @@ The reference has no example of it.
 
 ## Result
 
-the bodies as placed: `path` (occurrence uids), `occurrence` (path name, empty for the root's), `component`, `component_name`, `body`, `name`, `visible`, `transform` (4x4); with `properties` the placed body's `volume`, `area`, `center`, `bbox`
+the bodies as placed: `path` (occurrence uids), `occurrence` (path name, empty for the root's), `component`, `component_name`, `body`, `name`, `visible`, `transform` (4x4); a piece of a machined occurrence also `machined_from` ([Assembly cuts](../topics/assembly-cuts.md)); with `properties` the placed body's `volume`, `area`, `center`, `bbox` (`min`, `max`)
 
 ## Also described in
 
-- [Commands › Visibility and display › Transparent bodies and occurrences](../topics/commands.md#transparent-bodies-and-occurrences)
 - [Queries](../topics/queries.md)
 - [Preview](../topics/preview.md)
+- [Sketch commands › Sketch blocks](../topics/sketch-commands.md#sketch-blocks)
+- [Sketch queries](../topics/sketch-queries.md)
+- [Body geometry in a sketch's plane](../topics/body-geometry-in-a-sketchs-plane.md)
+- [Physical Properties › How volumes and areas are computed](../topics/physical-properties.md#how-volumes-and-areas-are-computed)
+- [Feature definitions › Patterns › pattern_at_points](../topics/feature-definitions.md#pattern_at_points)
 - [Components and occurrences](../topics/components-and-occurrences.md)
-- [Joints › Flexible subassemblies](../topics/joints.md#flexible-subassemblies)
+- [Folders and order of occurrences › The order of occurrences among their siblings](../topics/folders-and-order-of-occurrences.md#the-order-of-occurrences-among-their-siblings)
+- [Assembly cuts](../topics/assembly-cuts.md)
+- [Flexible subassemblies › Where the occurrences inside a flexible occurrence are](../topics/flexible-subassemblies.md#where-the-occurrences-inside-a-flexible-occurrence-are)
+- [Annotations › `annotations`](../topics/annotations.md#annotations-1)
 - [Import and export › STEP assemblies as components](../topics/import-and-export.md#step-assemblies-as-components)
 - [Import and export › Design files of other formats as components](../topics/import-and-export.md#design-files-of-other-formats-as-components)
+- [Import and export › Export of the visible bodies](../topics/import-and-export.md#export-of-the-visible-bodies)
 - [Import and export › IFC import](../topics/import-and-export.md#ifc-import)
+- [Visibility and display › The eyes of a component's folders](../topics/visibility-and-display.md#the-eyes-of-a-components-folders)
+- [Visibility and display › Transparent bodies and occurrences](../topics/visibility-and-display.md#transparent-bodies-and-occurrences)
 - [Surrounding bodies](../topics/surrounding-bodies.md)
-- [Export of the visible bodies](../topics/export-of-the-visible-bodies.md)
-- [Annotations scoped to the shown bodies and the edited feature](../topics/annotations-scoped-to-the-shown-bodies-and-the-edited-feature.md)
-- [Body geometry in a sketch's plane](../topics/body-geometry-in-a-sketchs-plane.md)
-- [How volumes and areas are computed](../topics/how-volumes-and-areas-are-computed.md)
-- [The eyes of a component's folders](../topics/the-eyes-of-a-components-folders.md)
-- [Sketch blocks](../topics/sketch-blocks.md)
-- [The order of occurrences among their siblings](../topics/the-order-of-occurrences-among-their-siblings.md)
-- [Assembly cuts](../topics/assembly-cuts.md)

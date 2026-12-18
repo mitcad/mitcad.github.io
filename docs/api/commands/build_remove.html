@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="build_remove"><code>build_remove</code></h1>
 <p>Removes a placed part and what it adds.</p>
@@ -26,7 +26,7 @@
 }</code></pre>
 <h2 id="result">Result</h2>
 <p>removed (components, features, detached, freed), notices. model_reference {&quot;section&quot;: &quot;BUILD: profile assemblies&quot;} (its Commands and Placement).</p>
-<p><code>removed</code>: <code>components</code> (it and what it <code>adds</code>), <code>features</code> (its bound lengths, its holes in other parts, and what depends on them), <code>detached</code> (the bound lengths of other parts that end on it or start from it, detached first, so those parts keep their lengths) and <code>freed</code> (the parts placed on it, not grounded, that stay where they are, freed of it: their joint to it goes, they keep their pose as a part placed without a joint, their bound lengths to it become typed lengths as <code>detached</code> says); the joints of what goes, also those of a part joined to it from outside (a shaft through its hole), go, and what they placed stays where it is, a move of it on the timeline taken into account; <code>notices</code>: one information per freed part in words (&quot;&lt;part&gt; stays where it was, no longer placed on &lt;removed&gt;.&quot;, its occurrence its place) and the cut-scope exclusions it dropped; the ends of profiles along sketch lines whose joints met a removed one's line are left square, one information each (<em>Joint conditions</em>); undo step <code>Remove &lt;name&gt;</code>, which brings all back</p>
+<p><code>removed</code>: <code>components</code> (it and what it <code>adds</code>), <code>features</code> (its bound lengths, its holes in other parts, and what depends on them), <code>detached</code> (the bound lengths of other parts that end on it or start from it, detached first, so those parts keep their lengths) and <code>freed</code> (the parts placed on it, not grounded, that stay where they are, freed of it: their joint to it goes, they keep their pose as a part placed without a joint, their bound lengths to it become typed lengths as <code>detached</code> says); the joints of what goes, also those of a part joined to it from outside (a shaft through its hole), go, and what they placed stays where it is, a move of it on the timeline taken into account; <code>notices</code>: one information per freed part in words (&quot;&lt;part&gt; stays where it was, no longer placed on &lt;removed&gt;.&quot;, its occurrence its place) and the cut-scope exclusions it dropped; the ends of profiles along sketch lines whose joints met a removed one's line are left square, one information each (<a href="../topics/build-profile-assemblies.html#joint-conditions">Joint conditions</a>); the cuts <code>with</code> it go out of the other members (<a href="../topics/build-timber-construction.html#joinery">Joinery</a>); an inward end cap removed alone gives its member its length back (<a href="../topics/build-profile-assemblies.html#end-caps">End caps</a>); undo step <code>Remove &lt;name&gt;</code>, which brings all back</p>
 <h2 id="refusals-and-errors">Refusals and errors</h2>
 <ul>
 <li>Nothing is refused and the gone profile's slide parameter goes with it.</li></ul>
@@ -36,13 +36,11 @@
 <li>When one of the two goes (<code>build_remove</code>, a delete, its joint deleted), the part keeps its place and is bound to the end of the side nearer its frame: from end A its slide as a number, from end B the target's length less its distance from there (<code>d12 - 242.5</code>); its record's <code>from</code> is then <code>a</code> or <code>b</code> and its <code>gap</code> goes. Nothing is refused and the gone profile's slide parameter goes with it.</li></ul>
 <h2 id="also-described-in">Also described in</h2>
 <ul>
-<li><a href="../topics/feature-definitions.html#assembly-scope-for-extrude-cut">Feature definitions › extrude › Assembly scope for Extrude Cut</a></li>
 <li><a href="../topics/commands.html#timeline-and-parameters">Commands › Timeline and parameters</a></li>
-<li><a href="../topics/joints.html#flexible-subassemblies">Joints › Flexible subassemblies</a></li>
-<li><a href="../topics/mount-component.html">Mount Component</a></li>
-<li><a href="../topics/mount-component-slot-nut-set-edit-replace-set-up-later.html">Mount Component: slot nut, set edit, Replace set up later</a></li>
-<li><a href="../topics/mount-component-a-mount-dissolved.html">Mount Component: a mount dissolved</a></li>
-<li><a href="../topics/mount-component-patterns-the-features-of-a-mount.html">Mount Component: patterns, the features of a mount</a></li>
+<li><a href="../topics/feature-definitions.html#assembly-scope-for-extrude-cut">Feature definitions › Assembly scope for Extrude Cut</a></li>
+<li><a href="../topics/flexible-subassemblies.html#free-parts-of-a-flexible-occurrence">Flexible subassemblies › Free parts of a flexible occurrence</a></li>
+<li><a href="../topics/mount-component.html#editing-and-keeping-a-mount-up-to-date">Mount Component › Editing and keeping a mount up to date</a></li>
+<li><a href="../topics/mount-component.html#a-mount-dissolved-or-removed">Mount Component › A mount dissolved or removed</a></li>
 <li><a href="../topics/build-profile-assemblies.html#commands">BUILD: profile assemblies › Commands</a></li>
 <li><a href="../topics/build-profile-assemblies.html#queries">BUILD: profile assemblies › Queries</a></li>
 <li><a href="../topics/build-profile-assemblies.html#classes">BUILD: profile assemblies › Classes</a></li>
@@ -56,6 +54,6 @@
 <li><a href="../topics/build-choosing-and-swapping-fasteners.html">BUILD: choosing and swapping fasteners</a></li>
 <li><a href="../topics/panel-joints.html">Panel joints</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

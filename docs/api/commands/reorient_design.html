@@ -7,11 +7,11 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="reorient_design"><code>reorient_design</code></h1>
 <p>Reorient Design: turns the whole design about an origin axis, or so that an origin plane's frame becomes XY's.</p>
-<p>A command of <a href="../topics/reorient-design.html">Reorient Design</a>. Run as <code>{&quot;cmd&quot;: &quot;reorient_design&quot;, …}</code>.</p>
+<p>A command of <a href="../topics/commands.html#reorient_design">Commands › reorient_design</a>. Run as <code>{&quot;cmd&quot;: &quot;reorient_design&quot;, …}</code>.</p>
 <h2 id="fields">Fields</h2>
 <div class="table"><table>
 <thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
@@ -37,13 +37,13 @@
 <h2 id="refusals-and-errors">Refusals and errors</h2>
 <ul>
 <li><code>xy</code> and other turns of nothing are refused.</li>
-<li>a Move's or a Move Component's x, y and z go with their axes; a value of an axis the turn reverses is negated (its own dimension parameter; one that other values or features use refuses the command);</li>
-<li>an imported body (a base feature) gets a Move right after it that turns its bodies about the origin, named by their own ids (a body kept after Find Repeated Parts took copies out keeps its number, <code>F1.b2</code> in the second place) (a base feature that joins, cuts or intersects is refused; one without bodies, which only removes the bodies it replaces, gets no Move); a body the kernel's checker finds invalid (an imported shell that is not connected) turns as it is;</li>
-<li><strong>Checked before it is taken:</strong> the command computes the turned design and refuses it, naming them, when a feature that built would fail (a Move it adds too), or a body (its bounding box and centre of mass) or an occurrence would not be where the turn takes it; the document is then as it was.</li>
+<li>A Move's or a Move Component's x, y and z go with their axes; a value of an axis the turn reverses is negated (its own dimension parameter; one that other values or features use refuses the command).</li>
+<li>A base feature that joins, cuts or intersects is refused; one without bodies, which only removes the bodies it replaces, gets no Move.</li>
+<li>The command computes the turned design and refuses it, naming them, when a feature that built would fail (a Move it adds too), or a body (its bounding box and centre of mass) or an occurrence would not be where the turn takes it; the document is then as it was.</li>
 <li>Rules of the model axes that a definition cannot carry (a cylinder's axis pointing along its largest component, a joint frame's default x axis) can make a design refuse a turn so.</li>
 <li>The refusal says where:</li></ul>
 <h2 id="in-the-reference">In the reference</h2>
-<p>The whole design turned by 90, 180 or 270 degrees about the origin's X, Y or Z axis, for a design started on the wrong origin plane. One undo step, <code>Reorient Design</code>:</p>
+<p>Reorient Design turns the whole design by 90, 180 or 270 degrees about the origin's X, Y or Z axis, for a design started on the wrong origin plane. One undo step, <code>Reorient Design</code>:</p>
 <pre><code class="language-json">{&quot;cmd&quot;: &quot;reorient_design&quot;, &quot;axis&quot;: &quot;x&quot;, &quot;degrees&quot;: 90}
 {&quot;cmd&quot;: &quot;reorient_design&quot;, &quot;plane&quot;: &quot;xz&quot;}
 → {&quot;turn&quot;: &quot;90 degrees about X&quot;, &quot;matrix&quot;: [[1, 0, 0], [0, 0, -1], [0, 1, 0]],
@@ -51,27 +51,30 @@
    &quot;occurrences&quot;: [], &quot;views&quot;: 1, &quot;analyses&quot;: 0, &quot;lights&quot;: 0}</code></pre>
 <ul>
 <li><code>axis</code> (<code>x</code>, <code>y</code>, <code>z</code>) with <code>degrees</code> (90, 180, 270; -90 is 270), counter-clockwise looking against the axis; or <code>plane</code> (<code>xz</code>, <code>yz</code>): the turn that takes that origin plane's frame onto XY's (XZ: 90 about X, YZ: 270 about Y). <code>xy</code> and other turns of nothing are refused.</li>
-<li><strong>A rewrite, not a move.</strong> Every component that is not linked from another file turns in its own coordinates, so that its origin planes are where the turned design wants them:<ul>
-<li>references to the origin's planes and axes become their turned counterparts: the origin datum the turn takes them onto, frame and sense included (XZ turned 90 about X is XY), else the fixed plane or axis there (XY turned 90 about X faces -Y: <code>{&quot;origin&quot;: [0, 0, 0], &quot;normal&quot;: [0, -1, 0], &quot;x_axis&quot;: [1, 0, 0]}</code>; the Z axis runs along -Y).</li>
-<li>a Move's or a Move Component's x, y and z go with their axes; a value of an axis the turn reverses is negated (its own dimension parameter; one that other values or features use refuses the command);</li>
-<li>an Emboss's Along Axis and Around count along its face's axis made to point towards +Z of the component (else +Y, else +X): where the turn takes that direction to the other sense (a rod along +Z turned to lie along -Y counts along +Y), both are negated as a Move's values are;</li>
-<li>a sketch on an origin plane goes onto the origin plane the turn takes its plane onto, with its own frame (<code>frame</code>) set so that its geometry turns with the design, not mirrored. A sketch on a face or a construction plane keeps its plane; where the plane's frame follows the model axes (a face's x axis is the model's X projected) its own frame is set from the turned design's evaluation so that it stays turned with the design. A sketch that only solves in its turned frame (a projected line that a constraint keeps vertical lies horizontal while its plane's frame is not yet corrected) gives no frame to correct by; its frame is then read from the turned design up to it with its constraints and dimensions left out;</li>
-<li>an imported body (a base feature) gets a Move right after it that turns its bodies about the origin, named by their own ids (a body kept after Find Repeated Parts took copies out keeps its number, <code>F1.b2</code> in the second place) (a base feature that joins, cuts or intersects is refused; one without bodies, which only removes the bodies it replaces, gets no Move); a body the kernel's checker finds invalid (an imported shell that is not connected) turns as it is;</li>
-<li>the pieces of split faces (<code>F2:side(c1[c4,c2])#1</code>) and the edges numbered between the same two faces (<code>E{…}#1</code>) are numbered by the kernel in a geometric order, which the turn changes: references to them (also inside other names, <code>F5:fillet(E{…#1…})</code>) are renamed after the turned design's numbers, each piece to the one where the turn takes it (its box; an edge's middle), feature by feature;</li>
-<li>occurrences' placements turn in both coordinates they join (<code>R · T · R⁻¹</code>; an occurrence of a linked component <code>R · T</code>), so a component placed at the identity stays there; joints, constraints and links between components follow from them;</li>
-<li>named views, section analyses' planes and the lights placed in the design (not those that follow the camera) turn; what split features remember of their pieces turns with them;</li>
-<li>image references' planes turn as section analyses' do, and comments' free points (<code>at</code>, in their components' coordinates) and last known places turn with the design; comments on faces, edges and bodies follow their targets by name.</li></ul>
-</li>
-<li>Faces, edges and bodies keep their names; nothing else is renamed.</li>
-<li><strong>Checked before it is taken:</strong> the command computes the turned design and refuses it, naming them, when a feature that built would fail (a Move it adds too), or a body (its bounding box and centre of mass) or an occurrence would not be where the turn takes it; the document is then as it was. Rules of the model axes that a definition cannot carry (a cylinder's axis pointing along its largest component, a joint frame's default x axis) can make a design refuse a turn so. The refusal says where:<ul>
+<li>The result: <code>turn</code> (in words), <code>matrix</code> (the rotation's rows), the <code>features</code> whose definitions it rewrote, the <code>moves</code> it added, <code>occurrences</code> whose placements it turned, and the counts of turned named <code>views</code> (with the Render workspace's shots), section <code>analyses</code> and <code>lights</code>.</li></ul>
+<h4 id="what-reorient-design-rewrites">What Reorient Design rewrites</h4>
+<p>The turn is a rewrite of the definitions, not a move. Every component that is not linked from another file turns in its own coordinates, so that its origin planes are where the turned design wants them:</p>
+<ul>
+<li>References to the origin's planes and axes become their turned counterparts: the origin datum the turn takes them onto, frame and sense included (XZ turned 90 about X is XY), else the fixed plane or axis there (XY turned 90 about X faces -Y: <code>{&quot;origin&quot;: [0, 0, 0], &quot;normal&quot;: [0, -1, 0], &quot;x_axis&quot;: [1, 0, 0]}</code>; the Z axis runs along -Y). Fixed planes, axes, points and paths turn, and so do the positions and directions definitions keep (a hole's points, a split's direction, picks of surface features, a Move's and a Move Face's matrix, construction geometry given by coordinates, joint frame overrides, an Isoparametric Curve's At Point point).</li>
+<li>A Move's or a Move Component's x, y and z go with their axes; a value of an axis the turn reverses is negated (its own dimension parameter; one that other values or features use refuses the command). A free move by values keeps its values and gets turned <code>axes</code> and pivot (<a href="../topics/feature-definitions.html#free-move-by-values-and-its-pivot">Free move by values and its pivot</a>).</li>
+<li>An Emboss's Along Axis and Around count along its face's axis made to point towards +Z of the component (else +Y, else +X): where the turn takes that direction to the other sense (a rod along +Z turned to lie along -Y counts along +Y), both are negated as a Move's values are.</li>
+<li>A sketch on an origin plane goes onto the origin plane the turn takes its plane onto, with its own frame (<code>frame</code>) set so that its geometry turns with the design, not mirrored. A sketch on a face or a construction plane keeps its plane; where the plane's frame follows the model axes (a face's x axis is the model's X projected) its own frame is set from the turned design's evaluation so that it stays turned with the design. A sketch that only solves in its turned frame (a projected line that a constraint keeps vertical lies horizontal while its plane's frame is not yet corrected) gives no frame to correct by; its frame is then read from the turned design up to it with its constraints and dimensions left out.</li>
+<li>A 3D sketch turns as a planar sketch does: on an origin plane it goes onto the plane the turn takes that one onto, with the own <code>frame</code> that turns its points (they keep their places in the sketch, <code>at</code>, and turn in the design, <code>position</code>); on another plane its own frame is corrected from the turned design. Its mirrors' and patterns' references (<code>{&quot;reference&quot;: …}</code>) are rewritten as the body features' are (an origin plane or axis becomes the one the turn takes it onto, <code>&quot;x&quot;</code> turned 90 degrees about Z is <code>&quot;y&quot;</code>, or the fixed plane or axis there with its sense; the sketch's own frame axes, <code>{&quot;frame&quot;: …}</code>, turn with it), so each copy stays with its original.</li>
+<li>An imported body (a base feature) gets a Move right after it that turns its bodies about the origin, named by their own ids (a body kept after Find Repeated Parts took copies out keeps its number, <code>F1.b2</code> in the second place). A base feature that joins, cuts or intersects is refused; one without bodies, which only removes the bodies it replaces, gets no Move. A body the kernel's checker finds invalid (an imported shell that is not connected) turns as it is.</li>
+<li>The pieces of split faces (<code>F2:side(c1[c4,c2])#1</code>) and the edges numbered between the same two faces (<code>E{…}#1</code>) are numbered by the kernel in a geometric order, which the turn changes: references to them (also inside other names, <code>F5:fillet(E{…#1…})</code>) are renamed after the turned design's numbers, each piece to the one where the turn takes it (its box; an edge's middle), feature by feature.</li>
+<li>Occurrences' placements turn in both coordinates they join (<code>R · T · R⁻¹</code>; an occurrence of a linked component <code>R · T</code>), so a component placed at the identity stays there; joints, constraints and links between components follow from them.</li>
+<li>Named views, section analyses' planes and the lights placed in the design (not those that follow the camera) turn; what split features remember of their pieces turns with them. Image references' planes turn as section analyses' do, and comments' free points (<code>at</code>, in their components' coordinates) and last known places turn with the design; comments on faces, edges and bodies follow their targets by name. Other topics' entries say how the turn treats their own objects.</li>
+<li>Faces, edges and bodies keep their names; nothing else is renamed.</li></ul>
+<h4 id="reorient-designs-check-and-refusals">Reorient Design's check and refusals</h4>
+<p>The command computes the turned design and refuses it, naming them, when a feature that built would fail (a Move it adds too), or a body (its bounding box and centre of mass) or an occurrence would not be where the turn takes it; the document is then as it was. Rules of the model axes that a definition cannot carry (a cylinder's axis pointing along its largest component, a joint frame's default x axis) can make a design refuse a turn so. The refusal says where:</p>
+<ul>
 <li>a feature with its component and error: <code>Reorient Design cannot turn the design: Fillet3 (in Part) would fail: …</code>, an added Move after the base feature it turns: <code>Move1 (after Base1, in leg) would fail: …</code>;</li>
 <li>a body with its component, the first feature after which it is not its old self turned (a Move added after a base feature counts with it) and how far: <code>Reorient Design cannot turn the design exactly: Body17 of leg (made by Base1) departs from the turn after Extrude2: its centre is 412.000 mm and its box up to 500.000 mm from where the turn takes it</code>.</li></ul>
-</li>
-<li>The application previews it on a command checkpoint (<code>begin_command</code>, <code>restore_command</code> for each choice, <code>discard_command</code> on OK) and logs the bodies' boxes afterwards (&quot;Reorient Design&quot;).</li></ul>
+<p>The application previews it on a command checkpoint (<code>begin_command</code>, <code>restore_command</code> for each choice, <code>discard_command</code> on OK) and logs the bodies' boxes afterwards (Reorient Design in the app).</p>
 <h2 id="also-described-in">Also described in</h2>
 <ul>
-<li><a href="../topics/a-3d-sketchs-patterns-reorient-design-deleted-copies-arcs-ending-at-one-point.html">A 3D sketch's patterns: Reorient Design, deleted copies, arcs ending at one point</a></li></ul>
+<li><a href="../topics/3d-sketch-commands.html#mirrors-and-patterns-in-a-3d-sketch">3D sketch commands › Mirrors and patterns in a 3D sketch</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

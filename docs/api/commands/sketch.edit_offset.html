@@ -7,11 +7,11 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="sketchedit_offset"><code>sketch.edit_offset</code></h1>
 <p>Changes an offset's distance, side or corners; of an offset to both sides, both sides; its direction turns an offset to one side into a pair and back.</p>
-<p>A command of <a href="../topics/sketch-commands.html">Sketch commands</a>. Run as <code>{&quot;cmd&quot;: &quot;sketch.edit_offset&quot;, …}</code>.</p>
+<p>A command of <a href="../topics/sketch-commands.html#texts-in-exported-files">Sketch commands › Texts in exported files</a>. Run as <code>{&quot;cmd&quot;: &quot;sketch.edit_offset&quot;, …}</code>.</p>
 <h2 id="fields">Fields</h2>
 <div class="table"><table>
 <thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
@@ -39,20 +39,24 @@
   &quot;sketch&quot;: &quot;F1&quot;
 }</code></pre>
 <h2 id="result">Result</h2>
-<p>Notes: the distance changes, <code>flip</code> moves it to the other side, other <code>corners</code> make it again with them; the curves keep their ids; when other curves vanish at the new distance the offset is made again, kept curves keeping their ids and a curve that comes back getting a new one</p>
+<p>Notes: the distance changes, <code>flip</code> moves the offset to the other side, other <code>corners</code> make it again with them; of an offset with a pair, both sides; <code>direction</code> turns an offset to one side into a pair and a pair into an offset to one side; the curves keep their ids; when curves vanish or come back at the new distance the offset is made again, kept curves keeping their ids and a curve that comes back getting a new one; result <code>made</code> (the picked side's curves, then the other side's); one undo step; see <a href="../topics/sketch-commands.html#sketch-offsets-to-both-sides">Sketch offsets to both sides</a> and <a href="../topics/sketch-commands.html#edit-offset-between-one-side-and-a-pair">Edit Offset between One Side and a pair</a></p>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li><code>offset</code> (<code>k8</code>), <code>distance</code> (value; a negative number is refused: flip the side instead), <code>flip</code>, <code>corners</code> (<code>&quot;sharp&quot;</code> or <code>&quot;round&quot;</code>; left out, as they are), <code>direction</code> (<code>&quot;one_side&quot;</code>, <code>&quot;two_sides&quot;</code> or <code>&quot;symmetric&quot;</code>; left out, as it is), <code>distance2</code> (the other side's distance, Two Sides)</li></ul>
 <h2 id="also-described-in">Also described in</h2>
 <ul>
-<li><a href="../topics/feature-definitions.html#sketch">Feature definitions › sketch</a></li>
-<li><a href="../topics/sketch-commands.html#rounded-corners-of-offsets-and-partly-implied-constraints">Sketch commands › Rounded corners of offsets and partly implied constraints</a></li>
-<li><a href="../topics/an-outward-offset-of-the-automatic-face-outline-bounds-a-band.html">An outward offset of the automatic face outline bounds a band</a></li>
-<li><a href="../topics/sketch-offsets-to-both-sides-two-sides-and-symmetric.html">Sketch offsets to both sides: Two Sides and Symmetric</a></li>
-<li><a href="../topics/edit-offset-between-one-side-and-a-pair.html">Edit Offset between One Side and a pair</a></li>
-<li><a href="../topics/one-sketch-dimension-label-per-offset-distance.html">One sketch dimension label per offset distance</a></li>
-<li><a href="../topics/offset-across-a-coincident-at-a-projected-end.html">Offset across a Coincident at a projected end</a></li>
-<li><a href="../topics/circles-tangent-to-derived-offsets.html">Circles tangent to derived offsets</a></li>
-<li><a href="../topics/offsets-maintain-source-construction-mode.html">Offset's Maintain Source Construction Mode</a></li>
-<li><a href="../topics/offsets-constrain-to-source-and-geometry-type.html">Offset's Constrain to Source and Geometry Type</a></li></ul>
+<li><a href="../topics/feature-definitions.html#offsets-of-a-sketch">Feature definitions › sketch › Offsets of a sketch</a></li>
+<li><a href="../topics/sketch-commands.html#sketch-offsets">Sketch commands › Sketch offsets</a></li>
+<li><a href="../topics/sketch-commands.html#offset-chains">Sketch commands › Sketch offsets › Offset chains</a></li>
+<li><a href="../topics/sketch-commands.html#rounded-corners-of-offsets">Sketch commands › Sketch offsets › Rounded corners of offsets</a></li>
+<li><a href="../topics/sketch-commands.html#sketch-offsets-to-both-sides">Sketch commands › Sketch offsets › Sketch offsets to both sides</a></li>
+<li><a href="../topics/sketch-commands.html#edit-offset-between-one-side-and-a-pair">Sketch commands › Sketch offsets › Edit Offset between One Side and a pair</a></li>
+<li><a href="../topics/sketch-commands.html#offsets-maintain-source-construction-mode">Sketch commands › Sketch offsets › Offset's Maintain Source Construction Mode</a></li>
+<li><a href="../topics/sketch-commands.html#offsets-constrain-to-source-and-geometry-type">Sketch commands › Sketch offsets › Offset's Constrain to Source and Geometry Type</a></li>
+<li><a href="../topics/sketch-commands.html#an-outward-offset-of-the-automatic-face-outline-bounds-a-band">Sketch commands › Sketch offsets › An outward offset of the automatic face outline bounds a band</a></li>
+<li><a href="../topics/sketch-commands.html#one-sketch-dimension-label-per-offset-distance">Sketch commands › Sketch offsets › One sketch dimension label per offset distance</a></li>
+<li><a href="../topics/sketch-commands.html#circles-tangent-to-derived-offsets">Sketch commands › Sketch offsets › Circles tangent to derived offsets</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

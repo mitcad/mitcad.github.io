@@ -2,7 +2,7 @@
 
 A plane-bound rectangle.
 
-A command of [3D sketches: `spatial_sketch` and `sketch3d` › Plane-bound shapes of 3D sketches](../topics/3d-sketches-spatial_sketch-and-sketch3d.md#plane-bound-shapes-of-3d-sketches). Run as `{"cmd": "sketch3d.add_rectangle", …}`.
+A command of [3D sketch commands › Drawing in a 3D sketch](../topics/3d-sketch-commands.md#drawing-in-a-3d-sketch). Run as `{"cmd": "sketch3d.add_rectangle", …}`.
 
 ## Fields
 
@@ -45,8 +45,8 @@ A command of [3D sketches: `spatial_sketch` and `sketch3d` › Plane-bound shape
 
 made, corners, center, construction, relations.
 
-`made` the four lines counter-clockwise about the plane's axis from the lower left corner (in the plane's own first and second axis), `corners` the four points, `center` (a centre rectangle's), `construction` (its diagonal), `relations`
+`made` the four lines counter-clockwise about the plane's axis from the lower left corner (in the plane's own first and second axis), `corners` the four points, `center` (a centre rectangle's), `construction` (its diagonal), `relations`; `Add Rectangle`
 
 ## Also described in
 
-- [Point coordinates as expressions in 3D sketches](../topics/point-coordinates-as-expressions-in-3d-sketches.md)
+- [3D sketch commands › Drawing in a 3D sketch › Coordinates written as expressions](../topics/3d-sketch-commands.md#coordinates-written-as-expressions)

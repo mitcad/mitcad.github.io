@@ -2,7 +2,7 @@
 
 Copies bodies and the visible bodies of occurrences as they are placed now, each with its shape data, name, material and appearances, for the paste_bodies command of this design or another. Nothing changes.
 
-A query of [Copy and Paste of bodies between designs](../topics/copy-and-paste-of-bodies-between-designs.md). Asked as `{"query": "copy_bodies", …}`.
+A query of [Queries › copy_bodies](../topics/queries.md#copy_bodies). Asked as `{"query": "copy_bodies", …}`.
 
 ## Fields
 
@@ -37,9 +37,9 @@ The fields as the reference lists them; a blank Required means it does not say.
 
 ```json
 {"query": "copy_bodies", "bodies": [{"body": "F1.b0"}], "occurrences": ["O1"]}
-{"cmd": "paste_bodies", "source": "Hardware", "bodies": [{"name": "Screw", "brep": {"format": "occt", "compression": "zlib", "size": 4211, "data": "eJ…"}}]}
 ```
 
 ## Also described in
 
-- [Copy and Paste of bodies between designs](../topics/copy-and-paste-of-bodies-between-designs.md)
+- [Commands › paste_bodies](../topics/commands.md#paste_bodies)
+- [Queries › copy_bodies](../topics/queries.md#copy_bodies)

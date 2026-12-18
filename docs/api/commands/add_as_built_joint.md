@@ -2,7 +2,7 @@
 
 Joins two occurrences where they are; an origin sets the frame of the free motions.
 
-A command of [Joints › Commands and queries](../topics/joints.md#commands-and-queries). Run as `{"cmd": "add_as_built_joint", …}`.
+A command of [Joints › Joint commands and queries](../topics/joints.md#joint-commands-and-queries). Run as `{"cmd": "add_as_built_joint", …}`.
 
 ## Fields
 
@@ -43,6 +43,5 @@ the same; `relative` recorded from the placements at the marker
 
 ## Also described in
 
-- [Joints › Feature definitions](../topics/joints.md#feature-definitions)
-- [A joint origin on a point aimed along a direction](../topics/a-joint-origin-on-a-point-aimed-along-a-direction.md)
-- [An as-built slider along a picked line](../topics/an-as-built-slider-along-a-picked-line.md)
+- [Joints › Joint origins › Origins on a point aimed along a direction](../topics/joints.md#origins-on-a-point-aimed-along-a-direction)
+- [Joints › Joint features › As-built joint feature: as_built_joint](../topics/joints.md#as-built-joint-feature-as_built_joint)

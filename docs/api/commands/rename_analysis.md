@@ -2,7 +2,7 @@
 
 Renames an analysis.
 
-A command of [Commands › Analyses](../topics/commands.md#analyses). Run as `{"cmd": "rename_analysis", …}`.
+A command of [Analyses](../topics/analyses.md). Run as `{"cmd": "rename_analysis", …}`.
 
 ## Fields
 

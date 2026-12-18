@@ -2,7 +2,7 @@
 
 Creates a table from CSV text, or replaces it whole.
 
-A command of [Tables as CSV](../topics/tables-as-csv.md). Run as `{"cmd": "import_table_csv", …}`.
+A command of [Tables › Tables as CSV](../topics/tables.md#tables-as-csv). Run as `{"cmd": "import_table_csv", …}`.
 
 ## Fields
 
@@ -25,11 +25,9 @@ A command of [Tables as CSV](../topics/tables-as-csv.md). Run as `{"cmd": "impor
 
 what it did (as the table_csv_preview query), moves.
 
-what it did, as the preview, and `moves`: the configuration options it moved, as `set_table`'s ([Configurations and tables](../topics/configurations-and-tables.md), empty when the table is already as the file has it); one undo step `Import Table <name>`, none when the table is already as the file has it
+what it did, as the preview, and `moves`: the configuration options it moved, as `set_table`'s ([Configurations and tables](../topics/configurations-options-rows-and-rules.md#configurations-and-tables); empty when the table is already as the file has it); creates the table `name` or replaces it whole (a table it replaces keeps its comment); one undo step `Import Table <name>`, none when the table is already as the file has it
 
 ## In the reference
-
-The preview and the import answer:
 
 ```json
 {"query": "table_csv", "name": "Screws"}
@@ -37,7 +35,9 @@ The preview and the import answer:
 {"cmd": "import_table_csv", "name": "Screws", "csv": "Size [Text],d [mm]\r\nM5,5\r\n"}
 ```
 
+The file is UTF-8 (a byte order mark is skipped) with RFC 4180 quoting and CRLF, read and written as the parameters CSV is; a header with semicolons and no comma is read with `;` between fields.
+
 ## Also described in
 
-- [Configurations and tables](../topics/configurations-and-tables.md)
-- [Tables as CSV](../topics/tables-as-csv.md)
+- [Tables › Tables as CSV](../topics/tables.md#tables-as-csv)
+- [Configurations: options, rows and rules › Configurations and tables](../topics/configurations-options-rows-and-rules.md#configurations-and-tables)

@@ -19,12 +19,11 @@ The reference has no example of it.
 
 ## Result
 
-an embedded image of an appearance's texture set: `data` (base64), `format`, `sha256` ([Textures](../topics/commands.md#textures), [Texture map sets](../topics/commands.md#texture-map-sets))
+an embedded image of an appearance's texture set: `data` (base64), `format`, `sha256` ([Textures](../topics/appearances.md#textures), [Texture map sets](../topics/appearances.md#texture-map-sets))
 
 ## Also described in
 
-- [Commands › Textures](../topics/commands.md#textures)
-- [Commands › Texture map sets](../topics/commands.md#texture-map-sets)
-- [Commands › Built-in wood and panel textures](../topics/commands.md#built-in-wood-and-panel-textures)
-- [Displacement maps and sets without a base colour image](../topics/displacement-maps-and-sets-without-a-base-colour-image.md)
-- [Library textures: CC0 texture sets fetched for library looks](../topics/library-textures-cc0-texture-sets-fetched-for-library-looks.md)
+- [Library textures](../topics/library-textures.md)
+- [Appearances › Textures](../topics/appearances.md#textures)
+- [Appearances › Texture map sets](../topics/appearances.md#texture-map-sets)
+- [Appearances › Built-in wood and panel textures](../topics/appearances.md#built-in-wood-and-panel-textures)

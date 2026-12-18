@@ -28,4 +28,21 @@ A command of [Equal spacing in sketches](../topics/equal-spacing-in-sketches.md)
 
 ## Result
 
-Notes: the members, their order, the mode or the direction; what is not given stays, a directional spacing is sorted again unless `keep_order`; its dimension stays and keeps driving; undo step `Edit Equal Spacing in Sketch1`
+Notes: the members, their order, the mode or the direction; what is not given stays (a mode other than `along` drops the direction), a directional spacing is sorted again unless `keep_order`; its dimension stays and keeps driving; undo step `Edit Equal Spacing in Sketch1`; `made` [the constraint's id]. Refused as `sketch.add_equal_spacing` is, and for a constraint that is no equal spacing (`k3 is not an equal spacing`)
+
+## Refusals and errors
+
+- Refused as `sketch.add_equal_spacing` is, and for a constraint that is no equal spacing (`k3 is not an equal spacing`)
+
+## In the reference
+
+```json
+{"cmd": "sketch.add_equal_spacing", "sketch": "F1", "anchors": ["p1", "p2", "p3"], "mode": "horizontal", "spacing": 10}
+{"cmd": "sketch.edit_equal_spacing", "sketch": "F1", "constraint": "k7", "mode": "vertical"}
+```
+
+In the definition:
+
+## Also described in
+
+- [Equal spacing in sketches](../topics/equal-spacing-in-sketches.md)

@@ -2,7 +2,7 @@
 
 Relief cuts at a body's inside corners, so that a router bit of the tool's diameter clears the sharp corner a square part fits into.
 
-A feature definition of type `dogbone` is the `def` of [add_feature](../commands/add_feature.md) and [edit_feature](../commands/edit_feature.md), and what the `feature` query gives; its section: [Dogbone](../topics/dogbone.md).
+A feature definition of type `dogbone` is the `def` of [add_feature](../commands/add_feature.md) and [edit_feature](../commands/edit_feature.md), and what the `feature` query gives; its section: [Dogbone: `dogbone`](../topics/dogbone-dogbone.md).
 
 ## Fields
 

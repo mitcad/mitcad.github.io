@@ -7,11 +7,11 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="explode_view"><code>explode_view</code></h1>
 <p>Gives an exploded view at a time of its animation: how far each step has gone and on request where the bodies are.</p>
-<p>A query of <a href="../topics/exploded-views.html">Exploded views</a>. Asked as <code>{&quot;query&quot;: &quot;explode_view&quot;, …}</code>.</p>
+<p>A query of <a href="../topics/exploded-views.html#explode-view-commands-and-queries">Exploded views › Explode view commands and queries</a>. Asked as <code>{&quot;query&quot;: &quot;explode_view&quot;, …}</code>.</p>
 <h2 id="fields">Fields</h2>
 <div class="table"><table>
 <thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
@@ -26,11 +26,12 @@
 <h2 id="result">Result</h2>
 <p><code>name</code>, <code>component</code>, <code>seconds</code>, <code>time</code>; <code>steps</code>: each with <code>fraction</code> (how far it has gone at the time), <code>distance</code> (mm), <code>direction</code>, <code>angle</code> (radians) and <code>angle_degrees</code>, <code>axis</code> (<code>point</code>, <code>direction</code>), <code>translation</code>, and <code>offsets</code> (each part it moves with the step's motion as a 4 x 4 <code>transform</code>); <code>parts</code>: each part the steps move with its whole offset (<code>translation</code>, <code>transform</code>), in the component's coordinates; <code>trails</code> (<code>step</code>, the part, <code>from</code>, <code>to</code>); <code>warnings</code>; with <code>placements</code>: <code>placements</code> (<code>path</code> from the root, <code>transform</code> in the design) of the occurrences that move, <code>body_placements</code> (<code>path</code>, <code>body</code>, <code>transform</code>) of the component's own bodies that move, and <code>design_trails</code> (<code>[from, to]</code> in the design), at each placement of the component</p>
 <h2 id="in-the-reference">In the reference</h2>
-<p>A step whose value or geometry cannot be read, or whose parts are all gone, moves nothing, and the <code>explode_view</code> query says why in its <code>warnings</code> (<code>Explode1, Step 2: its direction cannot be found (…)</code>).</p>
+<ul>
+<li><strong>A step that cannot be worked out:</strong> a step whose value or geometry cannot be read, or whose parts are all gone, moves nothing, and the <code>explode_view</code> query says why in its <code>warnings</code> (<code>Explode1, Step 2: its direction cannot be found (…)</code>).</li></ul>
 <h2 id="also-described-in">Also described in</h2>
 <ul>
-<li><a href="../topics/exploded-views.html">Exploded views</a></li></ul>
+<li><a href="../topics/exploded-views.html#explode-view-commands-and-queries">Exploded views › Explode view commands and queries</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

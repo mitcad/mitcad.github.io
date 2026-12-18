@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="suppress_feature"><code>suppress_feature</code></h1>
 <p>Suppresses a feature, takes the suppression away, or makes it follow a condition. With dependents, the result lists in suppressed the features whose suppression changed (uids in timeline order).</p>
@@ -37,23 +37,14 @@
   &quot;uid&quot;: &quot;F2&quot;
 }</code></pre>
 <h2 id="result">Result</h2>
-<p>with <code>dependents</code> <code>suppressed</code>: the uids whose suppression changed, in timeline order</p>
-<p><code>expression</code>: a condition: suppressed while it holds (<code>Holes = 'No'</code>)</p>
-<p>Undo step: <code>Suppress Extrude2 When</code></p>
-<h2 id="in-the-reference">In the reference</h2>
-<ul>
-<li><strong>Values follow.</strong> Every command settles the bound values after its edit, in the same undo step: changing <code>Color</code> in Change Parameters, a configuration row, a CSV import or undo all switch the look. The value is stored next to the expression, so readers that ignore bindings (the exports, older versions) see the value as if it were set by hand.<ul>
-<li>A changed suppression recomputes from that feature on, as <code>suppress_feature</code> does; the features before it keep their results.</li>
-<li>Appearance, material and visibility recompute nothing.</li>
-<li>A material that follows an expression gives the body the new material's appearance by the rule of <a href="../topics/materials.html">Materials</a>: unless the body's appearance was set by hand or follows an expression of its own.</li></ul>
-</li></ul>
+<p>with <code>dependents</code> <code>suppressed</code>: the uids whose suppression changed, in timeline order; undo step <code>Suppress Extrude2</code>, <code>Unsuppress Extrude2</code>, with an expression <code>Suppress Extrude2 When</code> (an empty one: <code>Clear Suppress When of Extrude2</code>)</p>
 <h2 id="also-described-in">Also described in</h2>
 <ul>
+<li><a href="../topics/bindings-values-from-expressions.html">Bindings: values from expressions</a></li>
 <li><a href="../topics/commands.html">Commands</a></li>
 <li><a href="../topics/commands.html#suppressing-with-the-dependents">Commands › Timeline and parameters › Suppressing with the dependents</a></li>
-<li><a href="../topics/failed-features-in-command-results.html">Failed features in command results</a></li>
-<li><a href="../topics/bindings-values-from-expressions.html">Bindings: values from expressions</a></li></ul>
+<li><a href="../topics/failed-features-in-command-results.html">Failed features in command results</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

@@ -24,8 +24,8 @@ The reference has no example of it.
 
 - [Feature definitions › hole](../topics/feature-definitions.md#hole)
 - [Feature definitions › thread](../topics/feature-definitions.md#thread)
-- [Inch clearance holes over 1 in](../topics/inch-clearance-holes-over-1-in.md)
-- [Custom threads with a basis, a designation and a class](../topics/custom-threads-with-a-basis-a-designation-and-a-class.md)
-- [Thread libraries of one's own](../topics/thread-libraries-of-ones-own.md)
+- [Feature definitions › thread › Custom threads with a basis, a designation and a class](../topics/feature-definitions.md#custom-threads-with-a-basis-a-designation-and-a-class)
+- [Feature definitions › thread › Thread libraries of one's own](../topics/feature-definitions.md#thread-libraries-of-ones-own)
 - [Clearance holes and recesses by screw size](../topics/clearance-holes-and-recesses-by-screw-size.md)
+- [Clearance holes and recesses by screw size › Inch sizes](../topics/clearance-holes-and-recesses-by-screw-size.md#inch-sizes)
 - [Turn Threading from the thread table and the picked face](../topics/turn-threading-from-the-thread-table-and-the-picked-face.md)

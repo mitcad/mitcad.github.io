@@ -2,7 +2,7 @@
 
 Replaces the cage whole (an editor's own edit, an import), keeping the earlier cage's next ids; undo step Edit Cage in <Form>.
 
-A command of [Form: subdivision surfaces from a control cage: `form` and `form.*`](../topics/form-subdivision-surfaces-from-a-control-cage-form-and-form.md). Run as `{"cmd": "form.set_cage", …}`.
+A command of [Feature definitions › form › Form commands](../topics/feature-definitions.md#form-commands). Run as `{"cmd": "form.set_cage", …}`.
 
 ## Fields
 
@@ -95,12 +95,6 @@ A command of [Form: subdivision surfaces from a control cage: `form` and `form.*
 
 the cage replaced whole (an editor's own edit, an import), undo step `Edit Cage in Form1`
 
-## In the reference
-
-**The definition** (`add_feature`, `edit_feature`, the design file):
-
-- `next_vertex`, `next_face` (in the cage, written once an edit gave or took out an id): the ids the next new vertex and face get at least, so that an id that went is never given again and a later feature's reference to a face that is gone finds no new one. `form.set_cage` keeps the earlier cage's.
-
 ## Also described in
 
-- [Form: subdivision surfaces from a control cage: `form` and `form.*`](../topics/form-subdivision-surfaces-from-a-control-cage-form-and-form.md)
+- [Feature definitions › form](../topics/feature-definitions.md#form)

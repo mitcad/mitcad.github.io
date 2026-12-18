@@ -7,11 +7,11 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="fair_surface"><code>fair_surface</code></h1>
-<p>The B-spline faces among <code>faces</code> (every face when left out) smoothed: each step moves the inner control points <code>strength</code> (more than 0, at most 1) of a damped bi-Laplacian step towards a net of less…</p>
-<p>A feature definition of type <code>fair_surface</code> is the <code>def</code> of <a href="../commands/add_feature.html">add_feature</a> and <a href="../commands/edit_feature.html">edit_feature</a>, and what the <code>feature</code> query gives; its section: <a href="../topics/surface-modelling.html#fair_surface">Surface modelling › fair_surface</a>.</p>
+<p>The B-spline faces among <code>faces</code> (every face when left out) smoothed: each step moves the inner control points <code>strength</code> (more than 0, at most 1; default 1) of a damped bi-Laplacian step towards a…</p>
+<p>A feature definition of type <code>fair_surface</code> is the <code>def</code> of <a href="../commands/add_feature.html">add_feature</a> and <a href="../commands/edit_feature.html">edit_feature</a>, and what the <code>feature</code> query gives; its section: <a href="../topics/feature-definitions.html#fair_surface">Feature definitions › fair_surface</a>.</p>
 <h2 id="fields">Fields</h2>
 <p>The section below describes its fields.</p>
 <h2 id="example">Example</h2>
@@ -32,9 +32,10 @@
 <h2 id="in-the-reference">In the reference</h2>
 <pre><code class="language-json">{&quot;type&quot;: &quot;fair_surface&quot;, &quot;body&quot;: &quot;F6.b0&quot;, &quot;faces&quot;: [&quot;F6:boundary&quot;], &quot;strength&quot;: 1, &quot;iterations&quot;: 1,
  &quot;keep_edges&quot;: true, &quot;tolerance&quot;: 0.1}</code></pre>
-<p>The B-spline faces among <code>faces</code> (every face when left out) smoothed: each step moves the inner control points <code>strength</code> (more than 0, at most 1) of a damped bi-Laplacian step towards a net of less bending, for <code>iterations</code> steps (1 to 1000), none farther than <code>tolerance</code> (a parameter, mm, more than 0) from where it was. The boundary row of control points stays, so the faces keep meeting their neighbours; with <code>keep_edges</code> (the default) the row next to it stays too, so they keep their tangents there. Faces of other surface types are fair already and stay as they are; a faired face must be bounded by its surface's parameter range alone. The body keeps its id and the faces their names. A solid is refused.</p>
-<p>The <code>.solidcraft</code> import maps SolidCraft's surface blend, boundary patch, network, match and fair to these (core/import-solidcraft/docs/solidcraft.md).</p>
+<p>The B-spline faces among <code>faces</code> (every face when left out) smoothed: each step moves the inner control points <code>strength</code> (more than 0, at most 1; default 1) of a damped bi-Laplacian step towards a net of less bending, for <code>iterations</code> steps (1 to 1000; default 1), none farther than <code>tolerance</code> (a parameter, mm, more than 0; no default) from where it was. The boundary row of control points stays, so the faces keep meeting their neighbours; with <code>keep_edges</code> (the default) the row next to it stays too, so they keep their tangents there. Faces of other surface types are fair already and stay as they are; a faired face must be bounded by its surface's parameter range alone. The body keeps its id and the faces their names. A solid is refused. Refused when added: <code>the fairing strength must be more than 0 and at most 1, got …</code>, <code>the fairing takes 1 to 1000 iterations, got …</code>, <code>the fairing tolerance must be greater than zero, got …</code>.</p>
+<h4 id="imports-and-tests-of-the-surface-features">Imports and tests of the surface features</h4>
+<p>The <code>.solidcraft</code> import maps SolidCraft's surface blend, boundary patch, network, match and fair to <a href="../topics/feature-definitions.html#blend_surface">blend_surface</a>, <a href="../topics/feature-definitions.html#boundary_surface">boundary_surface</a>, <a href="../topics/feature-definitions.html#match_surface">match_surface</a> and <a href="../topics/feature-definitions.html#fair_surface">fair_surface</a> (core/import-solidcraft/docs/solidcraft.md).</p>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

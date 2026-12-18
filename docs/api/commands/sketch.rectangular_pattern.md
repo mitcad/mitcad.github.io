@@ -2,7 +2,7 @@
 
 Copies in rows and columns.
 
-A command of [Sketch commands](../topics/sketch-commands.md). Run as `{"cmd": "sketch.rectangular_pattern", …}`.
+A command of [Sketch commands › Texts in exported files](../topics/sketch-commands.md#texts-in-exported-files). Run as `{"cmd": "sketch.rectangular_pattern", …}`.
 
 ## Fields
 
@@ -44,13 +44,10 @@ A command of [Sketch commands](../topics/sketch-commands.md). Run as `{"cmd": "s
 
 constraints (the pattern's id).
 
-Notes: as above
-
-## Refusals and errors
-
-- `entities`, `direction` (default [1, 0]), `direction2` (the second direction, at any angle to the first but parallel, refused then; left out: a quarter turn counter-clockwise from the first), `count` [n1, n2], `spacing` [s1, s2] (values, signed: a negative spacing goes against its direction, not zero), `symmetric` ([bool, bool], default none: per direction the originals are the middle instance, an odd count, and the copies lie on both sides), `guide` and `size_increment` (see "Guided copies and size increments of sketch rectangular patterns")
+Notes: a `patterns` record; 2 to 1000 instances in all; result `constraints` [the pattern's id]
 
 ## Also described in
 
-- [Guided copies and size increments of sketch rectangular patterns](../topics/guided-copies-and-size-increments-of-sketch-rectangular-patterns.md)
-- [Sketch Rectangular Pattern's Distance Type](../topics/sketch-rectangular-patterns-distance-type.md)
+- [Sketch commands › Sketch patterns](../topics/sketch-commands.md#sketch-patterns)
+- [Sketch commands › Sketch patterns › Guided copies and size increments of sketch rectangular patterns](../topics/sketch-commands.md#guided-copies-and-size-increments-of-sketch-rectangular-patterns)
+- [Sketch commands › Sketch patterns › Sketch Rectangular Pattern's Distance Type](../topics/sketch-commands.md#sketch-rectangular-patterns-distance-type)

@@ -27,11 +27,13 @@ deleted (features); notices for the cut-scope exclusions it dropped.
 
 ## Also described in
 
-- [Feature definitions › extrude › Assembly scope for Extrude Cut](../topics/feature-definitions.md#assembly-scope-for-extrude-cut)
 - [Commands › Timeline and parameters](../topics/commands.md#timeline-and-parameters)
+- [Feature definitions › Assembly scope for Extrude Cut](../topics/feature-definitions.md#assembly-scope-for-extrude-cut)
 - [Components and occurrences](../topics/components-and-occurrences.md)
-- [Joints › Commands and queries](../topics/joints.md#commands-and-queries)
-- [Joints › Flexible subassemblies](../topics/joints.md#flexible-subassemblies)
-- [Assembly constraints](../topics/assembly-constraints.md)
-- [An assembly's datums and patterns of components › Release a copy from its pattern](../topics/an-assemblys-datums-and-patterns-of-components.md#release-a-copy-from-its-pattern)
+- [Components and occurrences › Component commands and queries › Occurrences and placements in commands](../topics/components-and-occurrences.md#occurrences-and-placements-in-commands)
+- [Datums and patterns of components in an assembly › Release a copy from its pattern](../topics/datums-and-patterns-of-components-in-an-assembly.md#release-a-copy-from-its-pattern)
+- [Joints › Joint commands and queries](../topics/joints.md#joint-commands-and-queries)
+- [Assembly constraints › How constraint sets recompute](../topics/assembly-constraints.md#how-constraint-sets-recompute)
+- [Rigid groups › How rigid groups hold](../topics/rigid-groups.md#how-rigid-groups-hold)
+- [Flexible subassemblies › Free parts of a flexible occurrence](../topics/flexible-subassemblies.md#free-parts-of-a-flexible-occurrence)
 - [BUILD: profile assemblies › Joint conditions](../topics/build-profile-assemblies.md#joint-conditions)

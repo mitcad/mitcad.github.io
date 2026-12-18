@@ -2,7 +2,7 @@
 
 Tells where aligning a point cloud would move it, without moving it.
 
-A query of [Point cloud tools › Align](../topics/point-cloud-tools.md#align). Asked as `{"query": "point_cloud_alignment", …}`.
+A query of [Point clouds › Align a point cloud](../topics/point-clouds.md#align-a-point-cloud). Asked as `{"query": "point_cloud_alignment", …}`.
 
 ## Fields
 

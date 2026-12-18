@@ -2,7 +2,7 @@
 
 A line.
 
-A command of [3D sketches: `spatial_sketch` and `sketch3d`](../topics/3d-sketches-spatial_sketch-and-sketch3d.md). Run as `{"cmd": "sketch3d.add_line", …}`.
+A command of [3D sketch commands › Drawing in a 3D sketch](../topics/3d-sketch-commands.md#drawing-in-a-3d-sketch). Run as `{"cmd": "sketch3d.add_line", …}`.
 
 ## Fields
 
@@ -46,11 +46,10 @@ A command of [3D sketches: `spatial_sketch` and `sketch3d`](../topics/3d-sketche
 
 made, start, end.
 
-`made` the line, `start`, `end`; a new end starts where the axis and length or the offsets put it
+`made` the line, `start`, `end`; a new end starts where the axis and length or the offsets put it; `Add Line`
 
 ## Also described in
 
-- [3D sketches: `spatial_sketch` and `sketch3d` › Linked references of 3D sketches](../topics/3d-sketches-spatial_sketch-and-sketch3d.md#linked-references-of-3d-sketches)
-- [3D sketches: `spatial_sketch` and `sketch3d` › Points on faces of 3D sketches](../topics/3d-sketches-spatial_sketch-and-sketch3d.md#points-on-faces-of-3d-sketches)
-- [3D sketches: `spatial_sketch` and `sketch3d` › Shapes and lines on a rotated plane of 3D sketches](../topics/3d-sketches-spatial_sketch-and-sketch3d.md#shapes-and-lines-on-a-rotated-plane-of-3d-sketches)
-- [Point coordinates as expressions in 3D sketches](../topics/point-coordinates-as-expressions-in-3d-sketches.md)
+- [3D sketch commands › Drawing in a 3D sketch › Coordinates written as expressions](../topics/3d-sketch-commands.md#coordinates-written-as-expressions)
+- [3D sketch commands › Drawing in a 3D sketch › Shapes and lines on a rotated plane](../topics/3d-sketch-commands.md#shapes-and-lines-on-a-rotated-plane)
+- [3D sketch commands › Linked references of 3D sketches](../topics/3d-sketch-commands.md#linked-references-of-3d-sketches)

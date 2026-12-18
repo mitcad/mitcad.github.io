@@ -2,7 +2,7 @@
 
 The light bulb of a sketch or a construction feature.
 
-A command of [Commands › Visibility and display](../topics/commands.md#visibility-and-display). Run as `{"cmd": "set_feature_visible", …}`.
+A command of [Visibility and display](../topics/visibility-and-display.md). Run as `{"cmd": "set_feature_visible", …}`.
 
 ## Fields
 
@@ -23,20 +23,24 @@ A command of [Commands › Visibility and display](../topics/commands.md#visibil
 
 ## Result
 
-undo step `Show Sketch1` / `Hide Plane1` unless nothing changes; nothing recomputed
+undo step `Show Sketch1` / `Hide Plane1` / `Hide 3DSketch1`. Any other feature is refused (`Extrude1 has no visibility of its own; show or hide its bodies`)
+
+## Refusals and errors
+
+- Any other feature is refused (`Extrude1 has no visibility of its own; show or hide its bodies`)
 
 ## In the reference
 
-- Sketches and construction features: by default a sketch is hidden while a feature uses it (a profile, curves or points; suppressed features and those after the marker count too) and shown while none does; construction geometry is shown. A sketch or a 3D sketch that projects or intersects another sketch's curves or points (`sketch.project`, also with `section`, and a 3D sketch's linked projections) does not use that sketch: the source stays shown while more of its curves are picked. A light bulb set with `set_feature_visible` wins; it is kept and saved with the feature (`"visible": true` or `false`) only where it differs from the default, so showing a hidden sketch that no feature uses forgets it.
+- **Sketches and construction features.** By default a sketch is hidden while a feature uses it and shown while none does ([Sketches hidden while features use them](../topics/visibility-and-display.md#sketches-hidden-while-features-use-them)); construction geometry, curve features, coordinate systems and joint origins are shown. A light bulb set with `set_feature_visible` wins; it is kept and saved with the feature (`"visible": true` or `false`) only where it differs from the default, so showing a hidden sketch that no feature uses forgets it. The `timeline` query gives a sketch's or construction feature's `visible` and `visible_set` (its light bulb was set). Deleting a feature forgets its visibility; `paste_new` and copied designs start with the defaults.
 
 ## Also described in
 
-- [Commands › Visibility and display](../topics/commands.md#visibility-and-display)
-- [Commands › Visibility and display › A sketch that stays shown when a feature uses it](../topics/commands.md#a-sketch-that-stays-shown-when-a-feature-uses-it)
-- [A sketch shown again hides with its next consumer](../topics/a-sketch-shown-again-hides-with-its-next-consumer.md)
-- [Joints drawn in the view by their eyes](../topics/joints-drawn-in-the-view-by-their-eyes.md)
-- [View › Show of the whole design](../topics/view--show-of-the-whole-design.md)
-- [Intersection Curve](../topics/intersection-curve.md)
-- [3D sketches: `spatial_sketch` and `sketch3d`](../topics/3d-sketches-spatial_sketch-and-sketch3d.md)
-- [The eyes of a component's folders](../topics/the-eyes-of-a-components-folders.md)
-- [Coordinate System](../topics/coordinate-system.md)
+- [Feature definitions › spatial_sketch › A 3D sketch in the timeline and the browser](../topics/feature-definitions.md#a-3d-sketch-in-the-timeline-and-the-browser)
+- [Curve features](../topics/curve-features.md)
+- [Feature definitions › coordinate_system](../topics/feature-definitions.md#coordinate_system)
+- [Joints › Joint features › Joint origin feature: joint_origin](../topics/joints.md#joint-origin-feature-joint_origin)
+- [Joints › Joints drawn in the view](../topics/joints.md#joints-drawn-in-the-view)
+- [Visibility and display](../topics/visibility-and-display.md)
+- [Visibility and display › Sketches hidden while features use them](../topics/visibility-and-display.md#sketches-hidden-while-features-use-them)
+- [Visibility and display › View › Show of the whole design](../topics/visibility-and-display.md#view--show-of-the-whole-design)
+- [Visibility and display › The eyes of a component's folders](../topics/visibility-and-display.md#the-eyes-of-a-components-folders)

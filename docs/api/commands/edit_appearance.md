@@ -2,7 +2,7 @@
 
 Changes the given parameters of a document appearance (id).
 
-A command of [Commands › Appearances](../topics/commands.md#appearances). Run as `{"cmd": "edit_appearance", …}`.
+A command of [Appearances](../topics/appearances.md). Run as `{"cmd": "edit_appearance", …}`.
 
 ## Fields
 
@@ -47,7 +47,11 @@ undo step `Edit Appearance Red` unless nothing changes; the library's are refuse
 
 - undo step `Edit Appearance Red` unless nothing changes; the library's are refused (copy one with `based_on`)
 
+## In the reference
+
+- **Classes:** `create_appearance` and `edit_appearance` are file IO when a texture reads a file (its base colour image or a map with neither `data` nor `"embedded": true`), else the model's own, which MCP runs (Classes of commands and queries).
+
 ## Also described in
 
-- [Commands › Textures](../topics/commands.md#textures)
-- [Commands › Texture map sets](../topics/commands.md#texture-map-sets)
+- [Appearances](../topics/appearances.md)
+- [Appearances › Texture map sets](../topics/appearances.md#texture-map-sets)

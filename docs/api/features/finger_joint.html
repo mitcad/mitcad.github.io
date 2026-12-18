@@ -7,11 +7,11 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="finger_joint"><code>finger_joint</code></h1>
-<p>Laser-sheet plates that meet at an edge get alternating fingers along it.</p>
-<p>A feature definition of type <code>finger_joint</code> is the <code>def</code> of <a href="../commands/add_feature.html">add_feature</a> and <a href="../commands/edit_feature.html">edit_feature</a>, and what the <code>feature</code> query gives; its section: <a href="../topics/sheet-process-profiles.html#finger-joint">Sheet process profiles › Finger Joint</a>.</p>
+<p>Finger Joint: laser-sheet plates that meet at an edge get alternating fingers along it.</p>
+<p>A feature definition of type <code>finger_joint</code> is the <code>def</code> of <a href="../commands/add_feature.html">add_feature</a> and <a href="../commands/edit_feature.html">edit_feature</a>, and what the <code>feature</code> query gives; its section: <a href="../topics/feature-definitions.html#finger_joint">Feature definitions › finger_joint</a>.</p>
 <h2 id="fields">Fields</h2>
 <p>The section below describes its fields.</p>
 <h2 id="example">Example</h2>
@@ -31,10 +31,26 @@
   }
 }</code></pre>
 <h2 id="in-the-reference">In the reference</h2>
-<pre><code class="language-json">{&quot;cmd&quot;:&quot;add_feature&quot;,&quot;def&quot;:{&quot;type&quot;:&quot;finger_joint&quot;,&quot;bodies&quot;:[&quot;F1.b0&quot;,&quot;F2.b0&quot;],
+<p>Finger Joint: laser-sheet plates that meet at an edge get alternating fingers along it.</p>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;add_feature&quot;,&quot;def&quot;:{&quot;type&quot;:&quot;finger_joint&quot;,&quot;bodies&quot;:[&quot;F1.b0&quot;,&quot;F2.b0&quot;],
  &quot;finger_width&quot;:12,&quot;clearance&quot;:0.1}}</code></pre>
-<p>Laser-sheet plates that meet at an edge get alternating fingers along it. Plates whose faces lie along the component's axes are planned exactly from their boxes, as below; plates at any other angle from their slabs (each plate's largest planar face, its axes and its thickness behind it): where two plates' solids overlap, the overlap is divided along the line their planes meet on (the cross product of their normals), each segment's slab, wider by the clearance as below, kept to the overlap and cut from the plate that does not own it, a third plate's overlap at a joint's end kept by the first of the three. Plates at an angle that only touch, one's end on the other's face, are joined where the end meets the face: the end plate's slab carried on past its end runs into the other plate there, and the end plate grows its fingers into it as for touching plates below. Plates that neither overlap nor touch are refused in words (&quot;the plates do not meet: …&quot;). Two plates meet where their boxes overlap (a corner prism: each plate drawn to the outside of the joint) or touch (one plate's end against the other's face). The joint's region is the overlap, or for touching plates the end's footprint taken through the other plate's thickness, and runs along its longest side. Its length is divided into fingers of <code>finger_width</code> (default 2.5 times the joint's thickness): the odd count nearest to the length over the width (the larger on a tie), or <code>count</code> when given. The first plate in <code>bodies</code> (the second with <code>flip</code>) takes the fingers at both ends of an odd count; <code>end_margin</code> (default 0) keeps that much at each end whole for it. Each plate's fingers keep their size and the other plate's slots are wider by <code>clearance</code> (default 0.1 mm) on each side along the joint, so every finger has the clearance on both sides. Touching plates: the end's plate grows its fingers into the other plate, which loses them with the clearance. With more than two bodies every pair that meets is joined; where three plates meet (a box's corner) the part of the joint inside the third stays with the plate listed first of the three. Both bodies keep their ids. Refused in words: fewer than two plates, &quot;the two plates do not meet: …&quot;, a count that is not a whole number from 1 to 1000, &quot;the fingers (… mm) are too narrow for the clearance of … mm on each side&quot;, a plate its slots cut apart. Slots are <code>finger_width</code>, <code>count</code>, <code>clearance</code> and <code>end_margin</code> (the count unitless).</p>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>bodies</code></td><td>The plates, at least two. With more than two, every pair that meets is joined.</td></tr>
+<tr><td><code>finger_width</code></td><td>The fingers' width, mm; 2.5 times the joint's thickness when left out.</td></tr>
+<tr><td><code>count</code></td><td>The number of fingers, a whole number from 1 to 1000; left out, the odd count nearest to the joint's length over <code>finger_width</code> (the larger on a tie).</td></tr>
+<tr><td><code>flip</code></td><td>The second plate in <code>bodies</code> takes the end fingers in place of the first.</td></tr>
+<tr><td><code>end_margin</code></td><td>mm, default 0: kept whole at each end for the plate that takes the end fingers.</td></tr>
+<tr><td><code>clearance</code></td><td>mm, default 0.1: the other plate's slots are wider by it on each side along the joint.</td></tr>
+</tbody></table></div>
+<p>Slots are <code>finger_width</code>, <code>count</code>, <code>clearance</code> and <code>end_margin</code> (the count unitless).</p>
+<p><strong>Where plates meet.</strong> Plates whose faces lie along the component's axes are planned exactly from their boxes. Two such plates meet where their boxes overlap (a corner prism: each plate drawn to the outside of the joint) or touch (one plate's end against the other's face). The joint's region is the overlap, or for touching plates the end's footprint taken through the other plate's thickness, and runs along its longest side.</p>
+<p>Plates at any other angle are planned from their slabs (each plate's largest planar face, its axes and its thickness behind it): where two plates' solids overlap, the overlap is divided along the line their planes meet on (the cross product of their normals); each segment's slab, wider by the clearance, is kept to the overlap and cut from the plate that does not own it; a third plate's overlap at a joint's end is kept by the first of the three. Plates at an angle that only touch, one's end on the other's face, are joined where the end meets the face: the end plate's slab carried on past its end runs into the other plate there, and the end plate grows its fingers into it as for touching plates.</p>
+<p><strong>Fingers.</strong> The joint's length is divided into <code>count</code> fingers. The first plate in <code>bodies</code> (the second with <code>flip</code>) takes the fingers at both ends of an odd count; <code>end_margin</code> keeps that much at each end whole for it. Each plate's fingers keep their size and the other plate's slots are wider by <code>clearance</code> on each side along the joint, so every finger has the clearance on both sides. Touching plates: the end's plate grows its fingers into the other plate, which loses them with the clearance. Where three plates meet (a box's corner) the part of the joint inside the third stays with the plate listed first of the three. Both bodies keep their ids.</p>
+<p><strong>Refused</strong> in words: fewer than two plates; plates that neither overlap nor touch (&quot;the plates do not meet: …&quot;, &quot;the two plates do not meet: …&quot;); a count that is not a whole number from 1 to 1000; &quot;the fingers (… mm) are too narrow for the clearance of … mm on each side&quot;; a plate its slots cut apart.</p>
+<p>In the application, Finger Joint is offered for laser sheet only (<a href="../topics/queries.html#sheet_process">sheet_process</a>).</p>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

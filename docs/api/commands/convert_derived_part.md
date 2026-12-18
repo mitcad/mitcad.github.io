@@ -41,7 +41,7 @@ check, component, features (uid, name), history, bodies, rewritten.
 
 ## In the reference
 
-A placed library part (a [`derived_part`](../topics/build-profile-assemblies.md#derived_part), e.g. a BUILD timber member or profile) is made of its source evaluated with its configuration row and parameters; its section cannot be edited. `convert_derived_part` replaces it in its component with the source's own features, evaluated with the part's row and values, so that it can be edited like any other part, **with the assembly kept as it is**. One undo step, `Convert to Features`.
+A placed library part (a [`derived_part`](../topics/build-profile-assemblies.md#derived_part), e.g. a BUILD timber member or profile, or a part linked with options) is made of its source evaluated with its configuration row and parameters; its section cannot be edited. `convert_derived_part` replaces it in its component with the source's own features, evaluated with the part's row and values, so that it can be edited like any other part, **with the assembly kept as it is**. One undo step, `Convert to Features`.
 
 ```json
 {"cmd": "convert_derived_part", "component": "C3"}
@@ -55,5 +55,5 @@ A placed library part (a [`derived_part`](../topics/build-profile-assemblies.md#
 ## Also described in
 
 - [Copied features keep their names](../topics/copied-features-keep-their-names.md)
-- [BUILD: profile assemblies › derived_part](../topics/build-profile-assemblies.md#derived_part)
 - [Convert to Features](../topics/convert-to-features.md)
+- [BUILD: profile assemblies › derived_part](../topics/build-profile-assemblies.md#derived_part)

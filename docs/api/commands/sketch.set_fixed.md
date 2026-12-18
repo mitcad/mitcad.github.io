@@ -2,7 +2,7 @@
 
 Fixes points and curves where they are, or frees them.
 
-A command of [Sketch commands](../topics/sketch-commands.md). Run as `{"cmd": "sketch.set_fixed", …}`.
+A command of [Sketch commands › Texts in exported files](../topics/sketch-commands.md#texts-in-exported-files). Run as `{"cmd": "sketch.set_fixed", …}`.
 
 ## Fields
 
@@ -24,6 +24,10 @@ A command of [Sketch commands](../topics/sketch-commands.md). Run as `{"cmd": "s
 }
 ```
 
+## Result
+
+Notes: fixes them where they are, or frees them
+
 ## Also described in
 
-- [A line's or an arc's midpoint as a constraint's point](../topics/a-lines-or-an-arcs-midpoint-as-a-constraints-point.md)
+- [Kinds of sketch constraints › A line's or an arc's midpoint as a constraint's point](../topics/kinds-of-sketch-constraints.md#a-lines-or-an-arcs-midpoint-as-a-constraints-point)

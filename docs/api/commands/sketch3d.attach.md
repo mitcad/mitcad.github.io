@@ -2,7 +2,7 @@
 
 Attaches a point to a source point, or puts it on a source curve or face.
 
-A command of [3D sketches: `spatial_sketch` and `sketch3d` › Linked references of 3D sketches](../topics/3d-sketches-spatial_sketch-and-sketch3d.md#linked-references-of-3d-sketches). Run as `{"cmd": "sketch3d.attach", …}`.
+A command of [3D sketch commands › Linked references of 3D sketches](../topics/3d-sketch-commands.md#linked-references-of-3d-sketches). Run as `{"cmd": "sketch3d.attach", …}`.
 
 ## Fields
 
@@ -26,16 +26,14 @@ A command of [3D sketches: `spatial_sketch` and `sketch3d` › Linked references
 
 ## Result
 
-a source point: an attachment; a source curve: a Point on Curve relation on its reference curve, made or reused (`reference`); `made` the relation. A point attached already is refused (Detach first)
-
-an On Face relation; `made` the relation. The same face twice is refused, `projected` is refused for a face; a point may lie on several faces (on two it slides along where they meet). A point attached to a source point is refused (Detach first)
+a source point: an attachment; a source curve: a Point on Curve relation on its reference curve, made or reused (`reference`); a face: an On Face relation; `made` the relation; `Attach`. Refused: a point attached to a source point already (Detach first), whatever the new source; a point on a reference curve or a face attached to a source point; the same curve or the same face twice. A point may lie on several faces (on two it slides along where they meet)
 
 ## Refusals and errors
 
-- A point attached already is refused (Detach first)
-- The same face twice is refused, `projected` is refused for a face; a point may lie on several faces (on two it slides along where they meet).
-- A point attached to a source point is refused (Detach first)
+- `point`, `source`, `projected` (default false; refused for a face)
+- Refused: a point attached to a source point already (Detach first), whatever the new source; a point on a reference curve or a face attached to a source point; the same curve or the same face twice.
 
 ## Also described in
 
-- [3D sketches: `spatial_sketch` and `sketch3d`](../topics/3d-sketches-spatial_sketch-and-sketch3d.md)
+- [3D sketch commands › Drawing in a 3D sketch › The application's drawing tools](../topics/3d-sketch-commands.md#the-applications-drawing-tools)
+- [3D sketch commands › Editing 3D sketches › Editing in the application](../topics/3d-sketch-commands.md#editing-in-the-application)

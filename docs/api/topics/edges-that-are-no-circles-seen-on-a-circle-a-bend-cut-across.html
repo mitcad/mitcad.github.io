@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edges that are no circles seen on a circle: a bend cut across – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
+<main>
+<h1 id="edges-that-are-no-circles-seen-on-a-circle-a-bend-cut-across">Edges that are no circles seen on a circle: a bend cut across</h1>
+<p>A Sheet Cut wrapped over a bend (Across Bends) meets the bend's round faces in curves that are no circles: the kernel gives them as B-splines. Seen along the bend, such an edge is still a piece of the bend's circle, and a drawing picks it as that circle, not as the chord between its ends: a Dimension on a bend's inside arc reads the bend's radius whether the cut takes one end of the bend or both.</p>
+<ul>
+<li><strong>An edge on a round face seen end on.</strong> An edge that is no line and no circle, picked whole (no <code>point</code>), is the circle it lies on where the view sees it on one: when it bounds a round face whose axis lies along the view's eye and its points all lie within 0.01 mm (the geometric tolerance of imports) of that face's circle in the view, it is that circle, seen end on, with the face's own radius and the face's axis as its centre, its arc going round as the edge does from its first point to its last (whole where it closes or turns a whole turn). A Dimension's Auto on it is then the face's Radius (<code>R9</code> inside the bend, <code>R11</code> outside), its leader and arrow on the arc; its linear dimensions measure to the circle as to any arc.</li>
+<li><strong>Else its points fit a circle.</strong> An edge on no such face is seen as the circle that fits its points best when they all lie within 0.01 mm of it in the view and go round it 0.1 radians (about 6 degrees) at least; a flatter curve would fit a very large circle without being round. Any other edge that is no line and no circle is picked by its chord.</li>
+<li><strong>Its points.</strong> The points along each of a body's edges that are no lines and no circles are sampled by the kernel once, with the body's geometry for picks (every 0.01 mm of deflection and 0.1 radians of turn), in one call; an edge the kernel does not sample keeps its chord.</li>
+<li><strong>Where it applies.</strong> After a section's cut (which keeps such an edge whole when one of its ends lies behind the plane) and before a detail's circle, which then takes the piece of the circle it draws. A point of the edge (its start or end) is picked where it is. Edges stored as lines and circles, and round faces seen from the side, are not touched by it; a view line style draws <code>Other</code> edges by their ends.</li>
+<li><strong>A round face that no circle bounds, seen end on.</strong> A round face seen end on takes its arc from the widest circle bounding it; where its ends are all curves that are no circles (the bend cut at both ends), its arc is what the points along its edges cover round its axis in the view (all round but the widest gap between their angles), so the face, too, is its circle with its radius.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
+</body>
+</html>

@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="derived_part"><code>derived_part</code></h1>
 <p>The first body of a placed part's component (named <code>Part&lt;n&gt;</code>).</p>
@@ -43,9 +43,13 @@
  &quot;operation&quot;: &quot;new_body&quot;}</code></pre>
 <p>The first body of a placed part's component (named <code>Part&lt;n&gt;</code>). To make it, the model:</p>
 <ol>
-<li>evaluates the source's design with the configuration row <code>config</code> (the source's default when left out) and <code>parameters</code> set ({the source's user parameter: a value}; a cut-to-length part always lists its length parameter);</li>
-<li>copies its visible bodies in;</li>
-<li>cuts its ends.</li>
+<li>evaluates the source's design with the configuration row <code>config</code> (the source's default when left out) and <code>parameters</code> set ({the source's user parameter: a <a href="../topics/values.html">value</a>}; a cut-to-length part always lists its length parameter);</li>
+<li>copies its visible bodies in (with <code>bodies</code>, only those);</li>
+<li>cuts its ends.</li></ol>
+<p>A library part or a linked design inserted with options (<code>insert_component</code> with <code>parameters</code>) is a derived part too: its component is linked, <code>link.feature</code> the derived part, and the source's rules hold for its values (<a href="../topics/options-of-inserted-components.html">Options of inserted components</a>).</p>
+<ul>
+<li><strong>Values</strong> (<code>parameters</code>): each a number in the source parameter's unit (a length in mm, an angle in rad), a text (a text option's, <code>'Black'</code>) or any expression of the design's parameters. A value bound to the design's parameters is never moved by the source's rules; a constant the rules do not allow is moved, with a warning. A length outside the <code>build</code> block's limits is a warning of the feature (the BUILD commands refuse it).</li>
+<li><strong>Bodies</strong> (<code>bodies</code>): only the source's bodies of these names, in the source's order: one part of a library design of several parts (linked-designs.md, <em>Library designs of several parts</em>); every visible body when left out. A body it names that the design does not show in the options chosen is a warning; when it shows none of them, the feature fails with that reason. Such a part also gives the frames of its design's joints, <code>&lt;feature&gt;:mount(joint.F12.a)</code>, on which a joint between two of its parts joins them.</li>
 <li><strong>Ends</strong> (cut-to-length parts only):<ul>
 <li><code>angle</code> is the cut's angle from square, from 0 up to (not including) 90°.</li>
 <li><code>tilt</code> is the section axis the cut turns about: <code>x</code> or <code>y</code> of the source's section, the cut leaning towards +y or +x; <code>-x</code> and <code>-y</code> lean the other way.</li>
@@ -63,17 +67,16 @@
 </li>
 <li><strong>Frames.</strong><ul>
 <li>Every <code>mount:&lt;name&gt;</code> joint origin of the source becomes a frame of the feature, <code>&lt;feature&gt;:mount(&lt;name&gt;)</code>, moved with the part's parameters (<code>end_b</code> follows the length).</li>
-<li>A joint origin's <code>geometry</code> may name one: <code>{&quot;mount&quot;: &quot;F7:mount(slot_x+_1)&quot;}</code> (Kinds and frames). Its origin and axes are then the frame's, not a face's middle.</li></ul>
+<li>A joint origin's <code>geometry</code> may name one: <code>{&quot;mount&quot;: &quot;F7:mount(slot_x+_1)&quot;}</code> (<a href="../topics/joints.html#kinds-and-frames">Kinds and frames</a>). Its origin and axes are then the frame's, not a face's middle.</li></ul>
 </li>
 <li><strong>Editing.</strong><ul>
 <li>The component can be activated and given features like any other component: a sketch on <code>F7:part(...)</code> and a hole, a cut.</li>
 <li>Paste New copies the derived part with its own <code>parameters</code>. Move to Component, of its bodies and of its occurrence (another parent), keeps it.</li>
 <li>Convert to Features (<code>convert_derived_part</code>) replaces it with its source's own features, every reference to it rewritten (<a href="../topics/convert-to-features.html">Convert to Features</a>).</li>
-<li>Results are cached by the source's digest, the row, the parameters' values and the ends; they are not kept in the result store (the source is evaluated again when the design opens).</li>
-<li><code>parameters</code> take lengths (a number is millimetres). A length outside the <code>build</code> block's limits is a warning of the feature (the commands refuse it).</li></ul>
+<li>Results are cached by the source's digest, the row, the parameters' values and the ends; they are not kept in the result store (the source is evaluated again when the design opens).</li></ul>
 </li>
-<li><strong>Look and material</strong>. A part whose library's <code>build</code> block names a <code>material</code> takes, on its bodies, the appearance its source's bodies all show (the end grain on its ends) and its library's material: the one the source's bodies all name, else the block's species or product with its density for the part's row (planed spruce 28 x 45 x 1800 mm is <code>Spruce</code>, 0.45 g/cm³, 1.02 kg). See <a href="../topics/materials.html">Materials</a>, &quot;A part placed from a library&quot;. A part of a design saved without it gets it when the design opens.</li></ol>
+<li><strong>Look and material</strong>. A part whose library's <code>build</code> block names a <code>material</code> takes, on its bodies, the appearance its source's bodies all show (the end grain on its ends) and its library's material: the one the source's bodies all name, else the block's species or product with its density for the part's row (planed spruce 28 x 45 x 1800 mm is <code>Spruce</code>, 0.45 g/cm³, 1.02 kg). See <a href="../topics/materials.html">Materials</a>, &quot;A part placed from a library&quot;. A part without them gets them when the design opens.</li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

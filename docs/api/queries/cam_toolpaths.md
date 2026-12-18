@@ -2,7 +2,7 @@
 
 Gives the toolpaths of a CAM setup's operations: their moves, tools, spindle speeds and cut lengths.
 
-A query of [CAM: setups, operations and machines](../topics/cam-setups-operations-and-machines.md). Asked as `{"query": "cam_toolpaths", …}`.
+A query of [CAM: setups, operations and machines › CAM setup and operation queries](../topics/cam-setups-operations-and-machines.md#cam-setup-and-operation-queries). Asked as `{"query": "cam_toolpaths", …}`.
 
 ## Fields
 
@@ -19,22 +19,18 @@ The reference has no example of it.
 
 ## Result
 
-`{setup, work, operations: [{id, name, state, toolpath: {moves: [{kind: rapid | line | arc, to, feed, center, ccw}]}, tool, spindle_rpm, cut_length, duration, bounds, error}], findings, spatial_checks_skipped}`: computed now, in work coordinates (`work` places them in the model); `findings` the machine check's (`{message, operation, at}`) when every operation computed
-
-## In the reference
-
-- **Milling machine check:** An assigned machine's spindle and feed limits are checked for computed programs. With the optional `placement` (`[x, y, z]`, the machine position of work zero in mm), the check also covers travel and keep-out zones. Both `cam_generate` and `cam_toolpaths` report `spatial_checks_skipped` for milling setups; it is true when an assigned milling machine has no setup placement. `wcs` places the work frame in the design.
-
-Successful milling Contour and Drill entries in `cam_generate` and `cam_toolpaths` include `resolved_bottom` (work Z in mm) and `bottom_source` (`explicit`, `picked_floor`, `blind_hole`, `stock_cutout` or `legacy_stock_bottom`). A legacy fallback also returns `warnings` on that operation. Preview and posting use the same depth calculation.
+`{setup, work, operations: [{id, name, state, toolpath: {moves: [{kind: rapid | line | arc, to, feed, center, ccw}]}, tool, spindle_rpm, cut_length, duration, bounds, work_offset, resolved_bottom, bottom_source, warnings, error}], findings, spatial_checks_skipped, checks_partial, spindle_nose}`: computed when asked, in work coordinates (`work` places them in the model); `findings` the machine check's (`{message, operation, at}`) of the operations that computed, with `checks_partial: true` when an operation failed or the program cannot be built ([the machine check](../topics/cam-posts-machines-and-tool-libraries.md#cam-machines-and-the-machine-check)); the readouts Simulate shows in [Simulate's readouts](../topics/cam-stock-simulation.md#simulates-readouts)
 
 ## Also described in
 
-- [Simulate's moves and readouts in `cam_toolpaths`](../topics/simulates-moves-and-readouts-in-cam_toolpaths.md)
-- [2D Chamfer along a sloped edge chain](../topics/2d-chamfer-along-a-sloped-edge-chain.md)
-- [CAM: setups, operations and machines](../topics/cam-setups-operations-and-machines.md)
-- [CAM: turning on a lathe](../topics/cam-turning-on-a-lathe.md)
+- [CAM: an operation's fields › Automatic Bottom of a milling Contour and Drill](../topics/cam-an-operations-fields.md#automatic-bottom-of-a-milling-contour-and-drill)
+- [CAM: 2D Chamfer](../topics/cam-2d-chamfer.md)
+- [CAM: stock simulation › Simulate's readouts](../topics/cam-stock-simulation.md#simulates-readouts)
+- [CAM: posts, machines and tool libraries › CAM: machines and the machine check](../topics/cam-posts-machines-and-tool-libraries.md#cam-machines-and-the-machine-check)
+- [CAM: turning on a lathe › Lathe toolpaths, programs and simulation](../topics/cam-turning-on-a-lathe.md#lathe-toolpaths-programs-and-simulation)
+- [CAM: Reverse Z on a lathe setup](../topics/cam-reverse-z-on-a-lathe-setup.md)
 - [CAM: live tools on a lathe's C axis](../topics/cam-live-tools-on-a-lathes-c-axis.md)
-- [CAM: the Y axis, the B head and the sub-spindle](../topics/cam-the-y-axis-the-b-head-and-the-sub-spindle.md)
-- [CAM: live tools on the sub-spindle](../topics/cam-live-tools-on-the-sub-spindle.md)
-- [CAM: the sub-spindle's body, its moving zones and a Z-only control](../topics/cam-the-sub-spindles-body-its-moving-zones-and-a-z-only-control.md)
-- [Reverse Z on a lathe setup](../topics/reverse-z-on-a-lathe-setup.md)
+- [CAM: the Y axis and the B head on a lathe](../topics/cam-the-y-axis-and-the-b-head-on-a-lathe.md)
+- [CAM: the sub-spindle › Handing the part over to the sub-spindle](../topics/cam-the-sub-spindle.md#handing-the-part-over-to-the-sub-spindle)
+- [CAM: the sub-spindle › Live tools on the sub-spindle](../topics/cam-the-sub-spindle.md#live-tools-on-the-sub-spindle)
+- [CAM: the turret's body and the zones in the lathe check](../topics/cam-the-turrets-body-and-the-zones-in-the-lathe-check.md)

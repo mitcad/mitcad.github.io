@@ -2,7 +2,7 @@
 
 Moves an occurrence (with `with`, several of the same parent, in that order) to a place among the occurrences of its parent: the order the browser and the queries list them in, kept in the design. Nothing is recomputed; placements, joints and the timeline stay. Refused: an index past the end, a parent linked from another file.
 
-A command of [The order of occurrences among their siblings](../topics/the-order-of-occurrences-among-their-siblings.md). Run as `{"cmd": "reorder_occurrence", …}`.
+A command of [Folders and order of occurrences › The order of occurrences among their siblings](../topics/folders-and-order-of-occurrences.md#the-order-of-occurrences-among-their-siblings). Run as `{"cmd": "reorder_occurrence", …}`.
 
 ## Fields
 
@@ -37,7 +37,7 @@ A command of [The order of occurrences among their siblings](../topics/the-order
 
 index.
 
-Effect: undo step `Reorder Arm:2` (several: `Reorder 3 Components`) unless the order does not change; nothing recomputed; result `index` (its place now)
+`index` (its place after the move); undo step `Reorder Arm:2` (several: `Reorder 3 Components`) unless the order does not change; nothing recomputed
 
 ## Refusals and errors
 

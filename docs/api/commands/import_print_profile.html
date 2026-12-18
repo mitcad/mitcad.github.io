@@ -7,11 +7,11 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="import_print_profile"><code>import_print_profile</code></h1>
-<p><strong>Headless MCP import.</strong> <code>model_command</code> permits <code>import_print_profile</code> and <code>import_slicer_presets</code> into the design only (<code>into</code> omitted or <code>design</code>).</p>
-<p>A command of <a href="../topics/print-profiles.html">Print profiles</a>. Run as <code>{&quot;cmd&quot;: &quot;import_print_profile&quot;, …}</code>.</p>
+<p><code>import_print_profile</code> reads a slicer's settings, never its geometry:</p>
+<p>A command of <a href="../topics/print-profiles.html#import-from-a-slicer">Print profiles › Import from a slicer</a>. Run as <code>{&quot;cmd&quot;: &quot;import_print_profile&quot;, …}</code>.</p>
 <h2 id="fields">Fields</h2>
 <div class="table"><table>
 <thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
@@ -33,17 +33,17 @@
 <li>The live connection takes them by the same rules from the folders for designs (&quot;Folders for designs&quot;), its counterpart of the workspace: every source must lie in one of them with its links resolved, <code>..</code> is refused, and a relative path starts in the first folder; with no folder allowed, or a source outside them, the import is refused in words and reads nothing.</li>
 <li>A standalone inherited JSON file or a missing base is refused.</li></ul>
 <h2 id="in-the-reference">In the reference</h2>
-<p><strong>Headless MCP import.</strong> <code>model_command</code> permits <code>import_print_profile</code> and <code>import_slicer_presets</code> into the design only (<code>into</code> omitted or <code>design</code>). <code>project</code> paths and library targets are refused. Source paths, including <code>folder</code>, selected presets and every inherited preset, must stay inside the configured workspace; relative paths start there. The live connection takes them by the same rules from the folders for designs (&quot;Folders for designs&quot;), its counterpart of the workspace: every source must lie in one of them with its links resolved, <code>..</code> is refused, and a relative path starts in the first folder; with no folder allowed, or a source outside them, the import is refused in words and reads nothing. There it is one undo step labelled <code>(agent)</code>, and the root chooses the printer and process read as Import from Slicer does. MCP reads neither installed slicer folders nor print libraries. For inherited JSON use <code>import_slicer_presets</code> with a copied data folder containing <code>user/&lt;account&gt;/</code> and/or <code>system/</code>; <code>import_print_profile</code> can infer this folder when its preset lies in the same layout. A standalone inherited JSON file or a missing base is refused. All array sources are checked before any entry runs, under the command memory guard. A whole call shares a limit of 4,096 file reads, 4,096 directory entries and 64 MiB of input bytes plus expanded preset snapshots, including repeated sources in an array. The existing package reader also bounds unpacked entries and reads archives in memory without extracting files.</p>
-<p><strong>Import.</strong> <code>import_print_profile</code> reads a slicer's settings, never its geometry:</p>
+<p><code>import_print_profile</code> reads a slicer's settings, never its geometry:</p>
 <ul>
 <li>a 3MF project: the Bambu Studio family's <code>Metadata/project_settings.config</code> (the member by the model's <code>Application</code>: <code>BambuStudio-</code>, <code>OrcaSlicer-</code>, <code>QIDIStudio-</code>; <code>dialect</code> when the file does not say), PrusaSlicer's <code>Metadata/Slic3r_PE.config</code>, or Cura's stacks under <code>Cura/</code> (the global and extruder stacks' instance containers the file carries, the nearest first, and the materials' own files for the type, maker, colour and density; values Cura works out by formulas are left out);</li>
 <li>a Bambu-family preset (<code>.json</code>) or exported bundle (a zip of presets), a PrusaSlicer configuration (<code>.ini</code>) or config bundle (its <code>print</code>, <code>filament</code> and <code>printer</code> sections, <code>inherits</code> within the bundle; the presets only others inherit from are left out).</li></ul>
+<p><strong>Headless MCP import.</strong> <code>model_command</code> permits <code>import_print_profile</code> and <code>import_slicer_presets</code> into the design only (<code>into</code> omitted or <code>design</code>). <code>project</code> paths and library targets are refused. Source paths, including <code>folder</code>, selected presets and every inherited preset, must stay inside the configured workspace; relative paths start there. The live connection takes them by the same rules from the folders for designs (&quot;Folders for designs&quot;), its counterpart of the workspace: every source must lie in one of them with its links resolved, <code>..</code> is refused, and a relative path starts in the first folder; with no folder allowed, or a source outside them, the import is refused in words and reads nothing. There it is one undo step labelled <code>(agent)</code>, and the root chooses the printer and process read as Import from Slicer does. MCP reads neither installed slicer folders nor print libraries. For inherited JSON use <code>import_slicer_presets</code> with a copied data folder containing <code>user/&lt;account&gt;/</code> and/or <code>system/</code>; <code>import_print_profile</code> can infer this folder when its preset lies in the same layout. A standalone inherited JSON file or a missing base is refused. All array sources are checked before any entry runs, under the command memory guard. A whole call shares a limit of 4,096 file reads, 4,096 directory entries and 64 MiB of input bytes plus expanded preset snapshots, including repeated sources in an array. The package reader also bounds unpacked entries and reads archives in memory without extracting files.</p>
 <h2 id="also-described-in">Also described in</h2>
 <ul>
-<li><a href="../topics/print-profiles.html">Print profiles</a></li>
+<li><a href="../topics/print-profiles.html#import-from-a-slicer">Print profiles › Import from a slicer</a></li>
 <li><a href="../topics/purge-volumes.html">Purge volumes</a></li>
 <li><a href="../topics/a-filaments-variants-per-printer-and-nozzle.html">A filament's variants per printer and nozzle</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

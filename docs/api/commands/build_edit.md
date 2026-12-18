@@ -62,13 +62,13 @@ A command of [BUILD: profile assemblies › Commands](../topics/build-profile-as
 
 changed (offset, from, rotate, flip, slot, detached, length, bound, tilt, ends, config, parameters, machining, limits, joint, along). model_reference {"section": "BUILD: profile assemblies"} (its Commands and Placement).
 
-`changed` (`offset`, `from`, `rotate`, `flip`, `detached`, `length`, `bound`, `tilt`, `ends`, `config`, `parameters`, `machining`, `limits`, `grain`; a shared miter: `ends`, `length`, `moved`; a joint's condition: `joint`, `along`, `ends`); undo step `Edit <name>`, a shared miter's `Shared miter of <name> and <name>`, a joint's `Joint of <name> and <name>: <condition>`; a part's automatic name follows its new designation in the same step (*BUILD: a part's automatic name*)
+`changed` (`offset`, `from`, `rotate`, `flip`, `slot`, `detached`, `length`, `bound`, `tilt`, `ends`, `config`, `parameters`, `machining`, `limits`, `grain`, `along`, `lie`, `across`, `spacing`, `frame`; a shared miter: `ends`, `length`, `moved`; a joint's condition: `joint`, `along`, `ends`); a set's edit adds `set` and `count`, a frame's answers as `build_frame`; undo step `Edit <name>`, a shared miter's `Shared miter of <name> and <name>`, a joint's `Joint of <name> and <name>: <condition>`; a part's automatic name follows its new designation in the same step ([A part's automatic name](../topics/build-profile-assemblies.md#a-parts-automatic-name))
 
 ## Refusals and errors
 
 - A wall's `from` (*timber frames*) is never `gap` (refused).
 - It is from -80° up to 80°; more is refused (`the tilt is 85 degrees; it is from -80 up to 80`).
-- `component`, and any of `at.offset`, `at.from` (on a side or a rail, `a`, `b` or `middle`, on a side `gap`, an offset alone is from the part's reference, a `from` alone keeps the part where it is and recomputes its offset; on a plane or a face, `at.offset` is off it along its normal as `build_place` takes it, a bound length's ray moving with it, and a `from` is refused), `rotate` (quarter turns on a side or an end, any angle on a plane or a face), `flip` (true or false: which end meets), `length` (a value detaches, a `bind` binds), `ends` (`{"a": {"angle", "tilt"}, "b": ...}`; null squares an end; the length stays the long point), `tilt` (a part on a side, its tilt again, its ends recut; 0 squares it), `config`, `parameters`, `machining` (`[{"end": "a"/"b", "hole": {"diameter", "depth", "thread"}}]`: the part's own end machining, not a connector's; it replaces the whole list, an empty list takes it away), `shared_mitre` (`a` or `b`, on its own: the shared miter with the end this end meets, *Ends that meet*), `limits` (a part that slides on another, its travel limits again, as `build_place` takes them, each left out or null for its default; an offset outside the limits is refused), `joint` (`{"end", "condition", "through"}`, on its own: the condition of the joint an end of a profile along a sketch line is in, *Joint conditions*), `grain` (a panel's: `width`, `height` or null, commands.md *Panels in the cut list and wood grain*)
+- `component`, and any of `at.offset`, `at.from` (on a side or a rail: `a`, `b` or `middle`, on a side `gap`; an offset alone is from the part's reference, a `from` alone keeps the part where it is and recomputes its offset; on a plane or a face `at.offset` is off it along its normal as `build_place` takes it, a bound length's ray moving with it, and a `from` is refused), `at.across` (in parallel, [Profiles in parallel](../topics/build-profile-assemblies.md#profiles-in-parallel)), `rotate` (quarter turns on a side or an end, any angle on a plane or a face), `flip` (true or false: which end meets; a slot connector: its legs swapped, [A connector's side and slot: Flip and Slot](../topics/build-profile-assemblies.md#a-connectors-side-and-slot-flip-and-slot)), `slot` (a slot connector's slot, on its own with `flip`), `length` (a value detaches, a `bind` binds, `{"match": "target"}` in parallel), `ends` (`{"a": {"angle", "tilt"}, "b": ...}`; null squares an end; the length stays the long point), `tilt` (a part on a side: its tilt again, its ends recut; 0 squares it), `config`, `parameters`, `machining` (`[{"end": "a"/"b", "hole": {"diameter", "depth", "thread"}}]`: the part's own end machining, not a connector's; it replaces the whole list, an empty list takes it away), `shared_mitre` (`a` or `b`, on its own: the shared miter with the end this end meets, *Ends that meet* below), `limits` (a part that slides on another: its travel limits again, as `build_place` takes them, each left out or null for its default; an offset outside the limits is refused), `joint` (`{"end", "condition", "through"}`, on its own: the condition of the joint an end of a profile along a sketch line is in, [Joint conditions](../topics/build-profile-assemblies.md#joint-conditions)), `to`, `at.point` and `lie` (a member by two points, placed anew from them, [Members by two points](../topics/build-timber-construction.md#members-by-two-points)), `along` and `lie` (a member along an edge or a sketch line, [Members along an edge](../topics/build-timber-construction.md#members-along-an-edge), [Along sketch lines](../topics/build-profile-assemblies.md#along-sketch-lines)), `spacing` (a whole set laid out anew, [Spacing sets](../topics/build-timber-construction.md#spacing-sets)), `frame` (a whole timber frame laid out anew, [BUILD: timber frames](../topics/build-timber-frames.md)), `cuts` (`"refit"`: its joinery cut anew, [Joinery](../topics/build-timber-construction.md#joinery)), `grade` (text; null clears), `grain` (a panel's: `width`, `height` or null, [Panels in the cut list and wood grain](../topics/panels-in-the-cut-list-and-wood-grain.md)), `edge_banding` (a panel's, [A panel's grain in the view and edge banding](../topics/panels-in-the-cut-list-and-wood-grain.md#a-panels-grain-in-the-view-and-edge-banding))
 
 ## In the reference
 
@@ -83,7 +83,7 @@ changed (offset, from, rotate, flip, slot, detached, length, bound, tilt, ends, 
 
 - The cuts are ordinary end cuts (`ends`): the cut list shows them and `build_edit`'s `ends` changes them. `build_edit`'s `tilt` sets the tilt again and cuts both ends anew (0: square, square ends); a turn, a flip or a new length of a tilted part keeps its tilt and recuts its ends.
 - The cut's `tilt` comes from the two axes at the moment of placing and is stored in each part's `ends`: the target's end leans towards the new part's axis, the new part's end towards the target's. On a side the new part's end leans along the slot. Later rotations do not change it; `build_edit` does.
-- Every cut (`new`, `existing`, `shared`, the Ends command's and `build_edit`'s `ends`) keeps the part's length as its long point (*Ends* of the derived part): a mitred part never reaches past its length, and `build_cut_list`'s `length` is the length the body has on its long side. Designs made before simply rebuild with this rule.
+- Every cut (`new`, `existing`, `shared`, the Ends command's and `build_edit`'s `ends`) keeps the part's length as its long point (*Ends* of the derived part): a mitred part never reaches past its length, and `build_cut_list`'s `length` is the length the body has on its long side.
 
 **Ends that meet**. Two profiles placed apart (one on the other's side near its end, a square corner on an end face, two parts placed on planes) meet in a corner when an end of each touches, overlaps or comes within 5 mm (`near`) of the other's section, their axes at an angle and less than 0.5 mm apart across the corner's plane (`build_end_meets`). `build_edit`'s `shared_mitre` (`a` or `b`) makes there the shared miter a corner placement makes: both ends cut on the bisector, each by half the angle between the axes and leaning towards the other part, and each end moved to the outer corner, its length the long point:
 
@@ -94,10 +94,10 @@ changed (offset, from, rotate, flip, slot, detached, length, bound, tilt, ends, 
 
 ## Also described in
 
-- [A connector's side and slot: Flip and Slot](../topics/a-connectors-side-and-slot-flip-and-slot.md)
-- [Wood grain in the view and edge banding](../topics/wood-grain-in-the-view-and-edge-banding.md)
-- [Mount Component](../topics/mount-component.md)
 - [Options of inserted components](../topics/options-of-inserted-components.md)
+- [Convert to Features](../topics/convert-to-features.md)
+- [Mount Component › Mounting](../topics/mount-component.md#mounting)
+- [Mount Component › Editing and keeping a mount up to date](../topics/mount-component.md#editing-and-keeping-a-mount-up-to-date)
 - [BUILD: profile assemblies › Sources](../topics/build-profile-assemblies.md#sources)
 - [BUILD: profile assemblies › bound_length](../topics/build-profile-assemblies.md#bound_length)
 - [BUILD: profile assemblies › Placement](../topics/build-profile-assemblies.md#placement)
@@ -107,10 +107,10 @@ changed (offset, from, rotate, flip, slot, detached, length, bound, tilt, ends, 
 - [BUILD: profile assemblies › Length to a face](../topics/build-profile-assemblies.md#length-to-a-face)
 - [BUILD: profile assemblies › Along sketch lines](../topics/build-profile-assemblies.md#along-sketch-lines)
 - [BUILD: profile assemblies › Joint conditions](../topics/build-profile-assemblies.md#joint-conditions)
+- [BUILD: profile assemblies › Profiles in parallel](../topics/build-profile-assemblies.md#profiles-in-parallel)
+- [BUILD: profile assemblies › Drags and travel limits](../topics/build-profile-assemblies.md#drags-and-travel-limits)
+- [BUILD: profile assemblies › Carriages that move together](../topics/build-profile-assemblies.md#carriages-that-move-together)
+- [BUILD: profile assemblies › A part's automatic name](../topics/build-profile-assemblies.md#a-parts-automatic-name)
+- [BUILD: profile assemblies › A connector's side and slot: Flip and Slot](../topics/build-profile-assemblies.md#a-connectors-side-and-slot-flip-and-slot)
 - [BUILD: profile assemblies › End caps](../topics/build-profile-assemblies.md#end-caps)
 - [BUILD: timber construction › Face sides](../topics/build-timber-construction.md#face-sides)
-- [BUILD: timber construction › Members by two points](../topics/build-timber-construction.md#members-by-two-points)
-- [BUILD: timber construction › Members along an edge](../topics/build-timber-construction.md#members-along-an-edge)
-- [BUILD: timber construction › Spacing sets](../topics/build-timber-construction.md#spacing-sets)
-- [BUILD: timber construction › Joinery](../topics/build-timber-construction.md#joinery)
-- [BUILD: timber construction › Lists](../topics/build-timber-construction.md#lists)

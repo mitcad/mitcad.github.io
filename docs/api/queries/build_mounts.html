@@ -7,36 +7,27 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="build_mounts"><code>build_mounts</code></h1>
 <p>Lists the mounted components with how each is mounted and whether its holes are out of date because a later step moved it.</p>
-<p>A query of <a href="../topics/mount-component-a-mount-dissolved.html">Mount Component: a mount dissolved</a>. Asked as <code>{&quot;query&quot;: &quot;build_mounts&quot;, …}</code>.</p>
+<p>A query of <a href="../topics/mount-component.html">Mount Component</a>. Asked as <code>{&quot;query&quot;: &quot;build_mounts&quot;, …}</code>.</p>
 <h2 id="fields">Fields</h2>
-<p>The reference's text below describes its fields.</p>
+<p>none</p>
 <h2 id="example">Example</h2>
 <p>The reference has no example of it.</p>
-<h2 id="refusals-and-errors">Refusals and errors</h2>
-<ul>
-<li>Refused in words for a component that is not mounted (<code>Bracket is not mounted by Mount Component: there is no mount to dissolve</code>).</li>
-<li>Afterwards <code>build_mounts</code> no longer lists it and <code>build_mount_edit</code> refuses it (<code>Bracket is no mounted component</code>).</li>
-<li>Refused in words for a component that is not mounted (<code>Bracket is not mounted by Mount Component: there is no mount to remove</code>).</li></ul>
-<h2 id="in-the-reference">In the reference</h2>
-<p>Additions to <a href="../topics/mount-component.html">Mount Component</a>. The timeline shows a mount as one cell that Mount Component edits; a mount edit writes over its joint, points and holes and makes its screws again, so an application that edits one of them on its own dissolves the mount first.</p>
-<ul>
-<li><strong><code>build_mount_dissolve</code></strong> <code>{&quot;component&quot;: &quot;Bracket&quot;}</code> (uid or name): the mounted component's Build record (role <code>mounted</code>, its <code>adds</code> and <code>mount</code>) is dropped and everything the mount made is kept as it is: the component's occurrence and its joint, the linked points, the holes, and the screws, washers and nuts, each still a Build fastener of its own but no longer added by the mount (<code>added_by</code> cleared). Nothing in the timeline changes. One undo step, <code>Dissolve the mount of Bracket</code>. The mounts of a repeated set are edited as one set, so a mount of a set dissolves the whole set. Result: <code>component</code>, <code>dissolved</code> (the components whose mounts were dissolved), <code>features</code> (the features the mounts made, kept: joints, points, holes, the hardware's derived parts and joints) and <code>hardware</code>. Refused in words for a component that is not mounted (<code>Bracket is not mounted by Mount Component: there is no mount to dissolve</code>). Afterwards <code>build_mounts</code> no longer lists it and <code>build_mount_edit</code> refuses it (<code>Bracket is no mounted component</code>).</li>
-<li><strong><code>build_mounts</code></strong> lists with each mount, for the timeline's cell and its list, <code>hardware</code>: each part the mount added with its <code>component</code>, <code>name</code>, <code>part</code> (its derived part) and <code>joint</code> (the joint that places it), and <code>set</code>, the lead of the repeated set it is in (null for none).</li>
-<li>The timeline's cell is a container for what one mount did: <code>build_mounts</code> also lists with each mount <code>setup</code>, the mounted component's mount setup frames (its <code>mount:&lt;frame&gt;</code> joint origins, <code>build_mount_setup</code>'s or carried by a copy, in the component or a component placed in it, <code>F12</code>), and <code>component_features</code>, for a mount that made its component (<code>copied</code>: true for a copy <code>build_mount</code>'s <code>copy</code>, a repeat or a pattern pasted), the copy's own features: the run of its features right before the mount's own first feature in the timeline (its plate, its Base), without the setup frames; empty for a component mounted itself, whose own features are not the mount's. A setup is listed in one mount only, the component's earliest in the timeline (a setup several mounts share is in the first's), and none of these is one of a mount's own features; a setup with no mount is in no list. The record keeps <code>copied</code> (a Build record's field, written by the mount that pasted the copy, cleared when Replace moves the record to another component). Nothing here changes the design: <code>build_mount_remove</code> and <code>build_mount_dissolve</code> leave these features as they are (a removed copy's mount leaves the copy, its features and its setup in the design, unmounted), and they are in no list again.</li>
-<li><strong><code>build_mount_remove</code></strong> <code>{&quot;component&quot;: &quot;Bracket&quot;}</code> (uid or name), the timeline cell's Delete: the mount goes and its component stays. Its joint, its linked points, the holes it cut into the profile and its screws, washers and nuts (as <code>build_remove</code> takes a part: its derived part and joint) go, with the features that depend on them; the component stays where the mount put it (its occurrence held there), without a Build record. A mount of a repeated set is removed for the whole set. One undo step, <code>Remove the mount of Bracket</code>, which brings everything back. Result: <code>component</code>, <code>unmounted</code> (the components) and <code>removed</code>: <code>features</code>, <code>components</code> (the hardware). Refused in words for a component that is not mounted (<code>Bracket is not mounted by Mount Component: there is no mount to remove</code>).</li></ul>
+<h2 id="result">Result</h2>
+<p><code>mounts</code>: each mounted component with <code>component</code>, <code>name</code>, <code>occurrence</code>, <code>joint</code>, <code>adds</code>, <code>features</code>, <code>mount</code>, <code>out_of_date</code>, <code>message</code>, <code>hardware</code>, <code>set</code>, <code>setup</code>, <code>component_features</code>, <code>copied</code>; <code>count</code> (<a href="../topics/mount-component.html#the-mounts-listed">The mounts listed</a>)</p>
 <h2 id="also-described-in">Also described in</h2>
 <ul>
-<li><a href="../topics/mount-component-a-shaft-into-a-hole.html#build_mount_shaft">Mount Component: a shaft into a hole › <code>build_mount_shaft</code></a></li>
-<li><a href="../topics/mount-component.html">Mount Component</a></li>
-<li><a href="../topics/mount-component-rivet-nut-holes.html">Mount Component: Rivet nut holes</a></li>
-<li><a href="../topics/mount-component-slot-nut-set-edit-replace-set-up-later.html">Mount Component: slot nut, set edit, Replace set up later</a></li>
-<li><a href="../topics/mount-component-slots-hidden-frames-the-previews-move.html">Mount Component: slots, hidden frames, the preview's move</a></li>
-<li><a href="../topics/mount-component-patterns-the-features-of-a-mount.html">Mount Component: patterns, the features of a mount</a></li></ul>
+<li><a href="../topics/mount-component.html#mounting">Mount Component › Mounting</a></li>
+<li><a href="../topics/mount-component.html#hole-kinds-and-hardware">Mount Component › Hole kinds and hardware</a></li>
+<li><a href="../topics/mount-component.html#editing-and-keeping-a-mount-up-to-date">Mount Component › Editing and keeping a mount up to date</a></li>
+<li><a href="../topics/mount-component.html#a-mount-dissolved-or-removed">Mount Component › A mount dissolved or removed</a></li>
+<li><a href="../topics/mount-component.html#the-mounts-listed">Mount Component › The mounts listed</a></li>
+<li><a href="../topics/mount-component.html#replace-component-of-a-build-part-or-a-mounted-component">Mount Component › Replace Component of a Build part or a mounted component</a></li>
+<li><a href="../topics/mount-component-a-shaft-into-a-hole.html">Mount Component: a shaft into a hole</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

@@ -2,7 +2,7 @@
 
 Mirrored copies with symmetric constraints.
 
-A command of [Sketch commands](../topics/sketch-commands.md). Run as `{"cmd": "sketch.mirror", …}`.
+A command of [Sketch commands › Texts in exported files](../topics/sketch-commands.md#texts-in-exported-files). Run as `{"cmd": "sketch.mirror", …}`.
 
 ## Fields
 
@@ -28,13 +28,13 @@ A command of [Sketch commands](../topics/sketch-commands.md). Run as `{"cmd": "s
 
 ## Result
 
-Notes: copies with symmetric constraints (an ellipse copy also keeps an equal minor radius); points on the axis are shared; the axis line among `entities` is left out (refused only when nothing else is left), and a point whose curve is mirrored too (a circle's centre picked with the circle) gets no symmetry of its own, which would be redundant; lines, circles and arcs that share points hold each point once (see Mirror holds each point once)
+Notes: copies tied to their originals by symmetric constraints, each point of the copies held once (see [Mirror holds each point once](../topics/sketch-commands.md#mirror-holds-each-point-once)); an ellipse copy also keeps an equal minor radius; points on the axis are not copied and are held on it; the axis line among `entities` is left out (refused only when nothing else is left), and a point whose curve is mirrored too (a circle's centre picked with the circle) gets no symmetry of its own
 
 ## Refusals and errors
 
-- copies with symmetric constraints (an ellipse copy also keeps an equal minor radius); points on the axis are shared; the axis line among `entities` is left out (refused only when nothing else is left), and a point whose curve is mirrored too (a circle's centre picked with the circle) gets no symmetry of its own, which would be redundant; lines, circles and arcs that share points hold each point once (see Mirror holds each point once)
+- copies tied to their originals by symmetric constraints, each point of the copies held once (see [Mirror holds each point once](../topics/sketch-commands.md#mirror-holds-each-point-once)); an ellipse copy also keeps an equal minor radius; points on the axis are not copied and are held on it; the axis line among `entities` is left out (refused only when nothing else is left), and a point whose curve is mirrored too (a circle's centre picked with the circle) gets no symmetry of its own
 
 ## Also described in
 
-- [Mirror holds each point once](../topics/mirror-holds-each-point-once.md)
-- [The sketch's axes and origin as entities](../topics/the-sketchs-axes-and-origin-as-entities.md)
+- [Sketch-wide behaviour › The sketch's axes and origin as entities](../topics/sketch-wide-behaviour.md#the-sketchs-axes-and-origin-as-entities)
+- [Sketch commands › Mirror holds each point once](../topics/sketch-commands.md#mirror-holds-each-point-once)

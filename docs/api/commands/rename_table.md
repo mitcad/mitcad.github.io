@@ -23,4 +23,4 @@ A command of [Tables](../topics/tables.md). Run as `{"cmd": "rename_table", …}
 
 ## Result
 
-`{}`; the expressions, limits and configuration values that use it follow; undo step `Rename Table <name> to <new_name>`
+`{}`; the expressions, limits, configuration values and rules that use it follow; undo step `Rename Table <name> to <new_name>`

@@ -2,7 +2,7 @@
 
 Deletes a contact set.
 
-A command of [Motion studies and contact sets](../topics/motion-studies-and-contact-sets.md). Run as `{"cmd": "delete_contact_set", …}`.
+A command of [Motion studies and contact sets › Motion study and contact set commands and queries](../topics/motion-studies-and-contact-sets.md#motion-study-and-contact-set-commands-and-queries). Run as `{"cmd": "delete_contact_set", …}`.
 
 ## Fields
 
@@ -18,3 +18,7 @@ A command of [Motion studies and contact sets](../topics/motion-studies-and-cont
   "name": "Stops"
 }
 ```
+
+## Result
+
+`{}`; undo step `Delete Contact1`

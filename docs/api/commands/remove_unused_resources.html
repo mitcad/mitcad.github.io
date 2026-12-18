@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>remove_unused_resources – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
+<main>
+<h1 id="remove_unused_resources"><code>remove_unused_resources</code></h1>
+<p>Removes items the design keeps that nothing in it uses, as the unused_resources query lists them, in one undo step (Optimize Design) that recomputes nothing. Each item is checked again: one in use (other than by the items removed with it), an unknown kind or id, or no item at all is refused and nothing is removed. A material takes its hand-set purge volumes with it.</p>
+<p>A command of <a href="../topics/optimize-design-unused-resources.html">Optimize Design: unused resources</a>. Run as <code>{&quot;cmd&quot;: &quot;remove_unused_resources&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>items</code></td><td>array of object</td><td></td><td></td><td>yes</td><td>The items to remove</td></tr>
+</tbody></table></div>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;remove_unused_resources&quot;,
+  &quot;items&quot;: [
+    {
+      &quot;id&quot;: &quot;oak_copy&quot;,
+      &quot;kind&quot;: &quot;material&quot;
+    },
+    {
+      &quot;id&quot;: &quot;wood_walnut&quot;,
+      &quot;kind&quot;: &quot;library_texture&quot;
+    }
+  ]
+}</code></pre>
+<h2 id="result">Result</h2>
+<p>removed (kind, id) and bytes, what they added to the design file.</p>
+<p><code>removed</code> (<code>{&quot;kind&quot;, &quot;id&quot;}</code> in the kinds' order) and <code>bytes</code>, what they added to the file as the query counts it for these items; one undo step <code>Optimize Design</code> that recomputes nothing</p>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li>Each item is checked again: one in use (other than by the items removed with it), an unknown kind or id, or no item at all is refused and nothing is removed.</li></ul>
+<h2 id="in-the-reference">In the reference</h2>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;remove_unused_resources&quot;, &quot;items&quot;: [{&quot;kind&quot;: &quot;material&quot;, &quot;id&quot;: &quot;oak_copy&quot;},
+                                              {&quot;kind&quot;: &quot;library_texture&quot;, &quot;id&quot;: &quot;wood_walnut&quot;}]}</code></pre>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/sketch-commands.html#sketch-blocks">Sketch commands › Sketch blocks</a></li>
+<li><a href="../topics/library-textures.html">Library textures</a></li>
+<li><a href="../topics/optimize-design-unused-resources.html">Optimize Design: unused resources</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
+</body>
+</html>

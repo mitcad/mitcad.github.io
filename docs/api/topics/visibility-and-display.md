@@ -1,0 +1,117 @@
+# Visibility and display
+
+What the view shows of the design, and how. None of these commands changes geometry or recomputes anything; each is an undo step unless nothing changes.
+
+| Command | Fields | Result |
+|---|---|---|
+| `set_feature_visible` | `uid`: a feature the view draws that has no bodies of its own: a sketch (planar or 3D), a curve feature (Intersection Curve, Helix Curve, Equation Curve, Curve on Face, Offset Curve, Composite Curve, Curve through Points, Blend Curve, Isoparametric Curve, Reference Edges, a cosmetic weld, a Move of curves), a construction plane, axis or point, a coordinate system or a joint origin; `visible` | undo step `Show Sketch1` / `Hide Plane1` / `Hide 3DSketch1`. Any other feature is refused (`Extrude1 has no visibility of its own; show or hide its bodies`) |
+| `set_body_visible` | `uid`, `visible`, or `expression`: a condition of parameters, the body shown while it holds (Show When; [Bindings](../topics/bindings-values-from-expressions.md)) | undo step `Hide Body1` / `Show Body1`, `Show Body1 When` with `expression`; the body must exist at the marker |
+| `set_origin_visible` | `visible`, `opening` (default false: an undo step; true: as a new design opens, with no undo step and no new revision, so the document stays as modified as it was; the application shows the origin of every new design it opens so) | the root's Origin folder shown or hidden; undo step `Show Origin` / `Hide Origin` |
+| `set_isolation` | `items`: `{"body": "F3.b0", "occurrence": "O1"}` (a body, in the occurrence that places it, none for the root's) or `{"occurrence": "O1/O4"}` (an occurrence by its path); none: unisolate | undo step `Isolate 2 item(s)` / `Unisolate`; an occurrence that is not there is refused |
+
+- **Sketches and construction features.** By default a sketch is hidden while a feature uses it and shown while none does ([Sketches hidden while features use them](../topics/visibility-and-display.md#sketches-hidden-while-features-use-them)); construction geometry, curve features, coordinate systems and joint origins are shown. A light bulb set with `set_feature_visible` wins; it is kept and saved with the feature (`"visible": true` or `false`) only where it differs from the default, so showing a hidden sketch that no feature uses forgets it. The `timeline` query gives a sketch's or construction feature's `visible` and `visible_set` (its light bulb was set). Deleting a feature forgets its visibility; `paste_new` and copied designs start with the defaults.
+- **Bodies.** The `bodies` query and the design file list `"visible": false` for a hidden body. A command that makes a Thicken thicken a surface body hides that body ([Thicken hides its surfaces](../topics/thicken-hides-its-surfaces.md)).
+- **The display state** (the Origin folder, isolation, View › Show, the folders' eyes, Selectable) is per user: a single design file keeps it as `"display": {"origin": true, "isolated": [...], …}` (left out when nothing is set), and a project keeps it outside the design file, an undo step that the project's versions leave out ([Design files](../topics/files-and-version-history.md#design-files)). The `document` query's `display` gives it. Isolation lists only the items there at the marker; none left isolates nothing. What a command adds to a component that hidden occurrences or an isolation keep out of sight is shown ([New content under hidden parents and in an isolation](../topics/visibility-and-display.md#new-content-under-hidden-parents-and-in-an-isolation)).
+- Occurrences have `set_occurrence_visible` ([Components and occurrences](../topics/components-and-occurrences.md)), joints `set_joint_shown` ([Joints drawn in the view by their eyes](../topics/joints.md#joints-drawn-in-the-view)), annotations their own light bulbs ([Measurement objects](../topics/measurement-objects.md)).
+
+## Sketches hidden while features use them
+
+A planar sketch is hidden by default while a feature uses it (a profile, curves or points; suppressed features and those after the marker count too) and shown while none does. A sketch or a 3D sketch that projects or intersects another sketch's curves or points (`sketch.project`, also with `section`, and a 3D sketch's linked projections) does not use that sketch: the source stays shown while more of its curves are picked. 3D sketches stay shown with their consumers.
+
+- **The first and the last consumer.** The command that gives a sketch its first consumer, or takes its last one away, forgets the sketch's light bulb in its own undo step: the new extrusion's sketch hides, and shows again when that extrusion is deleted, even if it was hidden by hand meanwhile.
+- **A sketch shown again hides with its next consumer.** A planar sketch that a feature uses and that its light bulb shows again (`set_feature_visible`, the Browser's eye) hides again when a command gives it another consumer that hides it: a feature that did not use the sketch before the command and does after it, such as an `add_feature` of an Extrude of another of its regions, or an `edit_feature` that makes a feature use it. The command forgets the light bulb in its own undo step, so undo brings back the feature and the shown sketch together and redo both. Only a new pair of sketch and consumer counts: an edit that keeps which features use which sketches (another distance, another region of the same sketch, a reorder), a recompute, a parameter change, a timeline marker move, a preview and a refused command leave the light bulb as it was. Hiding a sketch by hand is never undone so.
+- **The preference** *Hide a sketch when a feature uses it* (Preferences › Sketch: All features, the default; Non-construction features; None) says which consumers hide a sketch: All features any feature, Non-construction features a feature outside the Browser's Construction folder (a Helix Curve or Plane Along Path that starts to use a shown sketch keeps it shown; [Sketches kept shown for construction features](../topics/sketch-wide-behaviour.md#sketches-kept-shown-for-construction-features)), None none.
+  - The application's bridge holds the preference for the whole process (`set_used_sketch_hiding`) and sets it on the document before each `command`; a file's import (`import_f3d` and the others, as a command or in an array) runs with the default. The CLI, scripts and the headless MCP server keep the default.
+  - With None, a command after which a planar sketch has its first consumer (`add_feature`, `edit_feature`, a reorder, a move into a component, any command that changes which features use it) sets its light bulb on (`visible: true`, `visible_set: true` in the `timeline` query) when the sketch was there and shown before the command, in the command's own undo step (`Add Extrude1`); undo takes it back with the feature. A sketch the command made, and one hidden before (by hand or as used already), follows the default and stays hidden. A shown sketch stays shown through every use.
+  - Light bulbs already set or hidden do not change when the preference changes. The losing of the last consumer works the same with every choice: the light bulb is forgotten and the sketch is shown by default. A light bulb set so is saved like one set by hand (`"visible": true` on the sketch), so the design opens the same with either preference.
+
+## View › Show of the whole design
+
+| Command | Fields | Result |
+|---|---|---|
+| `set_view_show` | `origins`, `construction`, `sketches` (each optional: true shows that kind, false hides it, left out keeps it; at least one) | undo step `Hide All Construction` / `Show All Sketches` (several joined by `, `) |
+
+- Display state as the Origin folder's light bulb is: kept in the design file as `"display": {"hidden": {"origins": true, "construction": true, "sketches": true}}` (each left out while shown, the whole object while nothing is hidden). The application allows it in read-only documents, as the Origin folder's light bulb.
+- A hidden kind is left out of the view in every component, linked ones included: `origins` the design's origin planes, axes and point and the joint origins, `construction` the construction planes, axes and points, `sketches` the sketches. No feature's own light bulb (`set_feature_visible`, `set_origin_visible`) changes: showing the kind again shows what the light bulbs show.
+- The `document` query's `display` has `"show": {"origins": bool, "construction": bool, "sketches": bool}` while a kind is hidden (left out while everything is shown).
+
+## The eyes of a component's folders
+
+| Command | Fields | Result |
+|---|---|---|
+| `set_folder_visible` | `component` (an id such as `C1` or a component's name; left out: the root, `C0`), `folder` (`bodies`, `sketches`, `construction`, `origins`, `joints`, or the root's `annotations`), `visible` | undo step `Hide Sketches` / `Show Bodies` / `Hide Construction` / `Hide Annotations` / `Show Origins` / `Hide Origins` / `Show Joints` / `Hide Joints`; a component that is not there is refused, and `annotations` of another component than the root (`only the root has an Annotations folder`) |
+
+- The eye of each folder of a component in the Browser: display state as [View › Show](../topics/visibility-and-display.md#view--show-of-the-whole-design)'s, kept in the design file as `"display": {"folders": {"C0": {"sketches": true}}}` (the folders hidden, by component; a component with none hidden left out, the whole object while every folder is shown). A design without it opens with every folder shown, the Joints folders hidden. The application allows it in read-only documents.
+- A hidden folder leaves everything in it out of the view: `bodies` the component's bodies (the `instances` query and what reads it, as an occurrence's light bulb does; the command previews too), `sketches` its sketches (planar and 3D), `construction` its construction planes, axes, points and Intersection Curves, `origins` the component's origin and joint origins. The component's folder is one for all its occurrences. No item's own light bulb (`set_feature_visible`, `set_body_visible`) and no body's Show When condition changes, and they can still be changed while the folder is hidden: showing the folder again shows what they show.
+- `origins`: hidden, the component's origin and joint origins are not drawn or picked in the view; placing by them, Joint and the queries work with them as with shown ones. `insert_component`'s `show_origins` sets it for the components an insert makes, in the insert's own undo step (a library component's hidden, a design file's shown when left out; [Systems on mount frames and grid boards edge to edge](../topics/mount-frames.md#systems)).
+- `joints`: the component's Joints folder. Unlike the other folders it is hidden until its eye shows it, so a design without it draws no joint; a joint is drawn while its own eye (`set_joint_shown`) is on or its component's Joints folder is shown. Kept in the file as `display.folders.<component>.joints_shown` (true while shown) ([Joints drawn in the view by their eyes](../topics/joints.md#joints-drawn-in-the-view)).
+- `annotations`: the root's Annotations folder in the Browser, which holds all the design's annotations (the `annotations` query's). Hidden, the application draws none of them in the view and none can be picked there; each one's own light bulb (`set_measurement_visible`, `edit_annotation`'s `visible`) stays as it is and can still be changed, and the `annotations` query lists them with their own `visible`. A drawing brings in the annotations by their own light bulbs (`drawing_model_items`), as a hidden Bodies folder leaves a drawing's bodies as they are. Kept in the file as `"display": {"folders": {"C0": {"annotations": true}}}`.
+- The `document` query's `display` has `"folders": {"C0": {"bodies": bool, "sketches": bool, "construction": bool, "annotations": bool, "origins": bool, "joints": true}}` (true: shown; `annotations` only in the root's; `joints` only while that Joints folder is shown) for each component whose folders are not all as by default (left out while every component's are).
+- **Copies.** A copy of a component with its history (Paste New, a copy of another design, the `.f3d` import's components of other documents and the copies it makes per arrangement) takes its source components' folder eyes: a copied component's Bodies, Sketches or Construction folder is hidden where its source's is, as its sketches' and construction features' light bulbs follow the source's. What the destination component hides already stays hidden; the Annotations folder stays the root's. No light bulb changes.
+- **The `.f3d` import** reads the light bulb of each component's Sketches, Construction and Bodies folder and closes the folder's eye where the file has it off: nothing in that folder shows, whatever the items' own light bulbs say, which stay as the file has them (the folder's eye opened shows what the file's light bulbs show). Where the file does not tell, the folder stays shown. The import report counts them (`light_bulbs.sketch_folders_hidden`, `construction_folders_hidden`, `body_folders_hidden`; the line `folders hidden as in the file: n Sketches, n Bodies, n Construction`).
+
+## Transparent bodies and occurrences
+
+| Command | Fields | Result |
+|---|---|---|
+| `set_body_transparent` | `uid`, `transparent` | undo step `Make Body1 Transparent` / `Make Body1 Opaque`; the body must exist at the marker |
+| `set_occurrence_transparent` | `occurrence` (uid, name or path, as for `set_occurrence_visible`), `transparent` | undo step `Make Bracket:1 Transparent` / `Make Bracket:1 Opaque` |
+
+- Transparency is kept like visibility: per body (in every occurrence that places it) and per occurrence, in the definition state, so it is saved with the design and undo restores it. It is independent of the light bulb: a hidden transparent body or occurrence is transparent again when it is shown. It changes no appearance or material.
+- An occurrence's transparency applies to its contents, the bodies of its component and of the occurrences inside it.
+- The `bodies` query lists `"transparent": true` for a body set so, the `components` query's occurrences `"transparent": true` for an occurrence set so, and the `instances` query `"transparent": true` for a placed body that is transparent itself or lies in a transparent occurrence (left out otherwise). The design file keeps `"transparent": true` on the body and on the occurrence (left out when false). A copy of an occurrence (Paste) starts opaque, as it starts shown; Paste New copies the transparency of the occurrences inside it. The design comparison lists a change as `transparent` or `opaque`.
+- The application draws a transparent body as a faint shaded surface with its edges in its own appearance's colour, and a click goes through it to what lies behind (app/COMMANDS.md, "Transparent bodies and components").
+
+## Display size of construction planes and axes
+
+| Command | Fields | Result |
+|---|---|---|
+| `set_datum_display_size` | `uid` (a construction plane or axis), `size` (mm, greater than 0 and at most 1 000 000; null or left out: drawn fitted to what it is made from, or at the default size) | undo step `Resize Plane1` / `Resize Axis1`; other features, construction points among them, are refused (`Point1 has no display size: …`) |
+
+- How large the application draws a construction plane (its square's side) or axis (its line's length): its resize handles in the 3D view send this command (app/COMMANDS.md, "Origin planes and the size of construction geometry"). Display only: the datum's plane or line, what sketches and features use, does not change.
+- The `datums` and `datum` queries list `"display_size"` for a datum that has one (left out otherwise); the design file keeps it on the feature (`"display_size": 40`, left out when not set), a design comparison lists it as a `display_size` change. Deleting the feature forgets it; a file with a size on another feature reads without it, a size that is not a positive number is refused.
+- **Where it is drawn:** without a `display_size` a construction plane or axis is drawn at the size and shape of what it is made from; the `datums` and `datum` queries give it as `drawn` ([Datum queries: datums and datum](../topics/datum-queries-datums-and-datum.md)).
+
+## Selectable bodies, sketches and occurrences
+
+| Command | Fields | Result |
+|---|---|---|
+| `set_selectable` | `body` (`F2.b0`) or `sketch` (`F4`, a 2D or 3D sketch), at most one; `occurrence` (the occurrence that places it, a path from the root, `O1/O4`; empty or left out for the root's; with neither `body` nor `sketch`: the occurrence itself); `selectable` | undo step `Make Body1 Unselectable` / `Make Body1 Selectable` (`Make Part:1 Unselectable` for an occurrence, by its name). Refused: both `body` and `sketch`, neither with an empty `occurrence`, a body that is not there at the marker, a feature that is no sketch, an occurrence path that is not placed |
+
+- A body's, a sketch's or a component row's **Selectable**: the application's view does not pick an unselectable item's geometry in that occurrence (its faces, edges, vertices and the body; a sketch's profiles, curves and points; for an occurrence, everything it places, the occurrences inside it too), whatever the filter, Shift or a command's input takes; the item stays shown as its light bulb says, and its definition and geometry stay as they are. Each entry is one occurrence's: of a component placed twice, the other occurrence stays selectable.
+- **A whole occurrence** (`{"cmd": "set_selectable", "occurrence": "O1", "selectable": false}`) turned unselectable adds only its own entry; the view then picks nothing it places, whatever the entries inside it say, and those entries stay. Turned selectable again, its own entry and every entry inside it go in the same undo step (a body's or a sketch's entry in that occurrence and any entry of an occurrence inside it), so that the view picks all it places again; nothing changes, and no undo step is made, while none of them is there.
+- The `document` query's `display` has `"unselectable"` with the same entries while there are any: only those that are there at the marker (a body that exists, a sketch in the design, an occurrence path that is placed), so a deleted body or occurrence leaves no entry, and Undo brings it back.
+- The body geometry in a sketch's plane (`plane_geometry`, [Body geometry in a sketch's plane](../topics/body-geometry-in-a-sketchs-plane.md)) leaves an unselectable body out at that occurrence (every body of an unselectable occurrence), as it leaves out what Isolate hides: the sketch tools neither pick nor snap to its edges; `plane_geometry_key` changes with it.
+
+## New content under hidden parents and in an isolation
+
+A component that only hidden occurrences place cannot be seen, whatever its own light bulb and its occurrence's say. A command that adds content to such a component, `add_feature` (a new body), `create_component`, `insert_component` (Insert Component, Insert from Library), `import_file` and `paste_new`, shows those occurrences again as part of its own undo step, so that what it added can be seen.
+
+- What the command added is told from the bodies and occurrences it did not have before: a new occurrence's component and a new body's.
+- A component is in sight when it is the root or one of its placements has every occurrence on its path from the root shown; then nothing changes. Out of sight, the hidden occurrences on the path of its first placement are shown, the outermost first.
+- Left as they are: an occurrence that follows a Show When condition (setting its value would drop the condition) and an occurrence the command made itself (an import's hidden part).
+- One undo step: the command's, with its label; undo hides the occurrences again with what it added.
+- The reply's `shown_parents` lists them: `occurrence` (uid), `name` (`Fairlead:1`) and `path` (the names from the root, `Fairlead:1/Post:1`). The application says it in the status bar ("Fairlead:1 was hidden; shown so the new component can be seen."; a new body for `add_feature`) and logs `Hidden parents shown: Fairlead:1 (by insert_component)`.
+
+**New content joins an active isolation.** An isolation (`set_isolation`, the document's `display.isolated`) hides the same way: the same commands add what they made to it when it would leave it out.
+
+- Only while something is isolated (the items there at the marker); without an isolation nothing changes.
+- A new occurrence is in the isolation when one of its paths from the root starts with an isolated occurrence's path; else it is added by its first path (`{"occurrence": "O3"}`, `O1/O4/O9` inside). Outer new occurrences go first, so an import's own parts, in the new occurrence, come with it.
+- A new body is in the isolation when the isolation shows it on one of its placements (the body isolated there, or the placement in an isolated occurrence); else it is added in the occurrence of its first placement (`{"body": "F7.b0", "occurrence": "O1"}`; none for the root's).
+- The isolation is joined, never removed: Unisolate stays the user's.
+- One undo step: the command's, with its label, together with the hidden parents shown; undo takes the isolation back with what was added.
+- The reply's `isolated_added` lists each added item: `occurrence` (the item's occurrence path of uids, empty for a root body), `body` (for a body), `name` (`Bracket:1`, or the body's name) and `path` (names from the root, `Fairlead:1/Bracket:1`, `Fairlead:1/Body2`). The application says it in the status bar ("Bracket:1 was outside the isolation; added to it so the new component can be seen."; Component from Web again as its Move starts and when it closes) and logs `Isolation joined: Bracket:1 (by create_component)`.
+- Component from Web makes the component that was active before the insert active again afterwards (app/COMMANDS.md).
+
+## Folders of the Bodies folder
+
+A body can be listed in a folder of its component's Bodies folder in the browser: organisation only, like its name, kept with the body in the design file (`"folder": "Glass"` on the body's entry) and restored by undo. The `.f3d` import puts the file's bodies into the folders the file keeps them in, and names them as the file does.
+
+| Command | Fields | Result |
+|---|---|---|
+| `set_body_folder` | `uid` (body), `folder` (a name; null or left out: the Bodies folder itself) | undo step `Move Body1 to Glass` / `Take Body1 out of its Folder`; the body must exist at the marker; an empty name is refused |
+
+- A folder is a name: the bodies of a component with the same `folder` share it, and a folder no body names any more is gone. Folders do not nest.
+- The `bodies` query lists `"folder"` for a body in one (left out otherwise).
+- Body names are unique within a component (`rename_body` refuses a name another body of the same component has); bodies of different components may share one, as an imported design's do. A command that takes a body by name finds the first body of that name at the marker; give the uid where names repeat.
+- The application's browser lists a component's folders under its Bodies folder, before the bodies in no folder, each with the bodies in it; a folder's eye shows whether a body in it is shown and shows or hides them all (their light bulbs, one undo step: `Hide Glass`; bodies that follow Show When stay as they are).

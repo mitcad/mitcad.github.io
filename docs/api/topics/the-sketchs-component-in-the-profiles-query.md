@@ -1,3 +1,0 @@
-# The sketch's component in the profiles query
-
-Each row of the `profiles` query names its sketch's `component` (`C0` for the root's), also when the query asks for one sketch's rows. The application's profile commands take a region by themselves only of the active component's sketches (GitHub mitcad/Extrude started without a selection took the newest sketch of the whole design, in another component, and the model refused it), and Extrude's Sketch row shows and replaces the sketch of its profiles (app/COMMANDS.md, "Extrude's Sketch and Manual Profile Selection"). Profile references and their links are unchanged.

@@ -9,7 +9,7 @@ A query of [Print analysis](../topics/print-analysis.md). Asked as `{"query": "p
 | Field | Type | Unit | Default | Required | Description |
 |---|---|---|---|---|---|
 | `bodies` |  |  |  |  |  |
-| `down` |  |  |  |  | ([x, y, z], any length) or `bed_face` (a face reference; not both; neither: the one body's print orientation when it is a direction, else [0, 0, −1]) |
+| `down` |  |  |  |  | ([x, y, z], any length) or `bed_face` (a face reference; not both; neither: the one analysed body's print orientation when it is a direction, in design coordinates, else [0, 0,… |
 | `angle` |  |  |  |  | (45) |
 | `deviation` | value | mm |  |  | (mm; the 3MF export's 0.03 when left out) |
 
@@ -25,10 +25,10 @@ The reference has no example of it.
 
 ## In the reference
 
-- **Cancellation:** run inside a model job (the job's `RecomputeMonitor`, Progress and cancellation), `print_overhangs` and `print_thickness` check the job between bodies and the rays check it every 256 triangles; a cancelled one is rejected with `the computation was cancelled` and keeps nothing. Without a job (`mitcad-cli`) they run to the end.
+- **Cancellation:** run inside a model job (the job's `RecomputeMonitor`, Progress and cancellation), `print_overhangs` and `print_thickness` check the job between bodies and the rays check it every 256 triangles; a canceled one is rejected with `the computation was canceled` and keeps nothing. Without a job (`mitcad-cli`) they run to the end.
 
 ## Also described in
 
-- [Print analysis](../topics/print-analysis.md)
 - [Long live queries as model jobs](../topics/long-live-queries-as-model-jobs.md)
+- [Print analysis](../topics/print-analysis.md)
 - [A body's print orientation](../topics/a-bodys-print-orientation.md)

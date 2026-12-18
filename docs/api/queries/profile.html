@@ -7,58 +7,50 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="profile"><code>profile</code></h1>
 <p>Gives the region a profile reference means now, also after its sketch changed, with the current keys of every region it means.</p>
-<p>A query of <a href="../topics/folded-sheet-features.html#a-flanges-profile-sketch">Folded sheet features › A flange's profile sketch</a>. Asked as <code>{&quot;query&quot;: &quot;profile&quot;, …}</code>.</p>
+<p>A query of <a href="../topics/profiles.html#profile-selections">Profiles › Profile selections</a>. Asked as <code>{&quot;query&quot;: &quot;profile&quot;, …}</code>.</p>
 <h2 id="fields">Fields</h2>
-<p>The reference's text below describes its fields.</p>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>sketch</code></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td><code>region</code></td><td></td><td></td><td></td><td></td><td>(a region key of it)</td></tr>
+</tbody></table></div>
+<p>The fields as the reference lists them; a blank Required means it does not say.</p>
 <h2 id="example">Example</h2>
 <p>The reference has no example of it.</p>
-<h2 id="refusals-and-errors">Refusals and errors</h2>
-<ul>
-<li>The flange keeps one bend: a <code>profile</code> takes no <code>offsets</code>, <code>width</code>, <code>hem</code> or <code>corner</code> (refused in words), and its <code>length</code> is not used.</li>
-<li>A region across the bend line, none or more than one with a side on it, a side on the line in more than one place, or one past the boundary's ends is refused in words without ids, as <code>The flange's profile crosses the bend line; the wall's outline must stay on the wall's side of it.</code> Editing the sketch updates the flange, Unfold and the Flat Pattern; the profile's 2D outline is used wherever the sketch lies.</li>
-<li>For a <code>def</code> that has a <code>profile</code> already, the command makes that profile's plane a <code>flange_wall</code> plane (a fixed plane of an earlier design) with its stored frame where the definition's angle, radius and position put the wall (<code>Move Plane1 onto the flange's wall</code>; nothing when it is such a plane there already; a sketch that is not on a fixed or <code>flange_wall</code> plane of its own is refused).</li></ul>
+<h2 id="result">Result</h2>
+<p>Answer: the region a profile reference means in the current state of the sketch: <code>sketch</code>, <code>region</code> (its current key: the same key, or the main region found when the sketch changed, <a href="../topics/profiles.html#profile-references-after-a-sketch-change">Profile references after a sketch change</a>), <code>regions</code> (the current keys of every region it means, the main one first: more than one when a change split it; a whole text's letters, <a href="../topics/profiles.html#a-whole-sketch-text-as-one-profile">A whole sketch text as one profile</a>), <code>exact</code> (the key is the region's own); null when no region shares a curve with it. <code>profile_shape</code> (the bridge) draws all of them</p>
 <h2 id="in-the-reference">In the reference</h2>
-<p>The sketch is read in the wall's own sketch frame: its origin on the wall's root line (the bend's moving tangent line) at the middle of the selected boundary, <code>x</code> along that line (against the boundary's canonical axial direction <code>e</code>) and <code>y</code> along the wall away from the bend, on the wall's front surface. Its <code>x</code> axis is the bend line:</p>
+<p>The <code>profiles</code> of extrude, revolve, sweep and helix select an area of their sketch, the same in a preview and in the feature:</p>
 <ul>
-<li>the wall is the one region of the sketch with a straight side on the bend line and its material above it (holes in it stay holes; regions away from the line are not used). That side, drawn by one line or by several in a row, is the bend's span: it lies within the boundary (from <code>-L/2</code> to <code>L/2</code> for a boundary <code>L</code> long), and the flange's <code>offsets</code> are where it leaves the boundary free, with the reliefs a flange with offsets gets;</li>
-<li>the rest of the outline may slant, taper, curve (lines, arcs, circles, ellipses and splines) or pass the boundary's ends beside the bend (an overhang, as a width from the middle makes one; it starts at the bend's moving tangent line);</li>
-<li>the outline's curves name the wall's edges (<code>{&quot;type&quot;:&quot;sketch&quot;, &quot;sketch&quot;:&quot;F5&quot;,&quot;segment&quot;:…}</code>), its side on the bend line is the flange's generated curve 53, as the rectangular wall's root.</li></ul>
-<p>The flange keeps one bend: a <code>profile</code> takes no <code>offsets</code>, <code>width</code>, <code>hem</code> or <code>corner</code> (refused in words), and its <code>length</code> is not used. A region across the bend line, none or more than one with a side on it, a side on the line in more than one place, or one past the boundary's ends is refused in words without ids, as <code>The flange's profile crosses the bend line; the wall's outline must stay on the wall's side of it.</code> Editing the sketch updates the flange, Unfold and the Flat Pattern; the profile's 2D outline is used wherever the sketch lies.</p>
-<p>After the sheet's edge moves (a base sketch's dimension changed) or the flange's angle, radius or position changes, the sketch lies on the wall when it is opened and shown; its curves stay where they are in the wall's frame. Until a flange names the sketch (while a new flange's profile is drawn) the plane is the frame stored with it. A design from an earlier version whose profile sketch lies on a fixed construction plane of its own (one no other feature refers to) gets the <code>flange_wall</code> plane when it is opened, with the same frame, so nothing moves in the wall's frame. A flange whose sketch the user put on another plane, and that no longer lies on its wall, warns <code>The flange's profile sketch no longer lies on its wall; Edit Profile in the Flange panel puts it back there.</code></p>
-<pre><code class="language-json">{&quot;cmd&quot;:&quot;sheet_flange_profile&quot;,
- &quot;def&quot;:{&quot;type&quot;:&quot;sheet_flange&quot;,&quot;body&quot;:&quot;F3.b0&quot;,
-        &quot;boundary&quot;:{&quot;panel&quot;:{&quot;feature&quot;:&quot;F3&quot;,&quot;slot&quot;:0},
-                    &quot;curve&quot;:{&quot;type&quot;:&quot;sketch&quot;,&quot;sketch&quot;:&quot;F2&quot;,&quot;segment&quot;:&quot;c2[c1,c3]&quot;}},
-        &quot;angle&quot;:1.5707963267948966,&quot;length&quot;:{&quot;mode&quot;:&quot;tangent&quot;,&quot;value&quot;:15},
-        &quot;position&quot;:&quot;inside&quot;}}</code></pre>
-<p><code>sheet_flange_profile</code> makes a flange's profile sketch from its definition <code>def</code> (as <code>add_feature</code> takes it; its values may be expressions), read against the sheet at the timeline marker (while a Flange is edited the marker stands just before it): a hidden <code>flange_wall</code> construction plane on the wall and a sketch on it (<code>Plane1</code>, <code>Sketch2</code>), both at the marker, before the flange, in one undo step <code>Add Sketch2 as a flange's profile</code>. The sketch holds the wall the flange's length and width give now: a rectangle over the part of the boundary the bend covers (an overhang past the boundary's ends is left to the sketch), its two corners on the bend line fixed there, its sides vertical, its far side horizontal and its length along the wall a dimension (a flange without a wall starts with 10 mm). For a <code>def</code> that has a <code>profile</code> already, the command makes that profile's plane a <code>flange_wall</code> plane (a fixed plane of an earlier design) with its stored frame where the definition's angle, radius and position put the wall (<code>Move Plane1 onto the flange's wall</code>; nothing when it is such a plane there already; a sketch that is not on a fixed or <code>flange_wall</code> plane of its own is refused). Once the flange is in the timeline, the plane follows the flange as it is there. It answers <code>{&quot;sketch&quot;:&quot;F5&quot;,&quot;plane&quot;:&quot;F4&quot;,&quot;added&quot;:2}</code> (<code>added</code>: the features it put before the flange, 0 when it moved the plane). The flange then names the sketch: <code>&quot;profile&quot;:&quot;F5&quot;</code>.</p>
+<li>Toggling is the application's: a click on a selected region takes its entry out (every entry that finds that region; a click on one piece of a region a sketch edit split takes out that piece, the reference's other pieces staying listed under their own keys), a click on another one adds it (app/COMMANDS.md, &quot;Selection inputs&quot;). The application tells by the <code>profile</code> query whether a click is on a selected region, whatever key the selection keeps for it:</li></ul>
 <h2 id="also-described-in">Also described in</h2>
 <ul>
-<li><a href="../topics/feature-definitions.html#profile-selections">Feature definitions › Profile selections</a></li>
-<li><a href="../topics/saving-a-component-as-a-design.html">Saving a component as a design</a></li>
-<li><a href="../topics/import-and-export.html#from-the-dump-ir">Import and export › .f3d import with the timeline › From the dump IR</a></li>
-<li><a href="../topics/sheet-parts-options-picked-flange-sizes-corner-shapes-double-bend-shapes-chamfer-by-angle.html">Sheet Parts options: picked flange sizes, corner shapes, double bend shapes, chamfer by angle</a></li>
-<li><a href="../topics/portions-of-sketch-curves-and-profiles-assembled-across-sketches.html">Portions of sketch curves and profiles assembled across sketches</a></li>
-<li><a href="../topics/router-edge-and-router-bits.html">Router Edge and router bits</a></li>
-<li><a href="../topics/sketch-profiles-of-another-component.html">Sketch profiles of another component</a></li>
-<li><a href="../topics/a-whole-sketch-text-as-one-profile.html">A whole sketch text as one profile</a></li>
-<li><a href="../topics/folded-sheet-features.html#a-flange-along-a-straight-run">Folded sheet features › A flange along a straight run</a></li>
-<li><a href="../topics/folded-sheet-features.html#a-flange-on-several-edges">Folded sheet features › A flange on several edges</a></li>
-<li><a href="../topics/sheet-unfold-refold-and-flat-pattern.html#a-lip-on-the-top-edge-of-a-wall">Sheet Unfold, Refold and Flat Pattern › A lip on the top edge of a wall</a></li>
-<li><a href="../topics/build-profile-assemblies.html#commands">BUILD: profile assemblies › Commands</a></li>
-<li><a href="../topics/build-timber-construction.html#lists">BUILD: timber construction › Lists</a></li>
-<li><a href="../topics/build-timber-construction.html#profiled-boards">BUILD: timber construction › Profiled boards</a></li>
-<li><a href="../topics/motion-links.html">Motion links</a></li>
-<li><a href="../topics/pulleys.html">Pulleys</a></li>
-<li><a href="../topics/print-profiles.html">Print profiles</a></li>
+<li><a href="../topics/properties.html">Properties</a></li>
+<li><a href="../topics/profiles.html#profile-selections">Profiles › Profile selections</a></li>
+<li><a href="../topics/profiles.html#a-whole-sketch-text-as-one-profile">Profiles › A whole sketch text as one profile</a></li>
+<li><a href="../topics/profiles.html#portions-of-sketch-curves-and-profiles-assembled-across-sketches">Profiles › Portions of sketch curves and profiles assembled across sketches</a></li>
+<li><a href="../topics/geometry-of-other-components.html#sketch-profiles-of-another-component">Geometry of other components › Sketch profiles of another component</a></li>
+<li><a href="../topics/feature-definitions.html#loft-sections">Feature definitions › loft › Loft sections</a></li>
+<li><a href="../topics/feature-definitions.html#loft-end-conditions">Feature definitions › loft › Loft end conditions</a></li>
+<li><a href="../topics/pulleys.html#pulley">Pulleys › pulley</a></li>
 <li><a href="../topics/placement-by-picked-geometry.html#belt-drive">Placement by picked geometry › Belt Drive</a></li>
-<li><a href="../topics/flex.html#the-flex-feature">Flex › The <code>flex</code> feature</a></li>
-<li><a href="../topics/flex.html#commands">Flex › Commands</a></li></ul>
+<li><a href="../topics/feature-definitions.html#sheet_flange">Feature definitions › sheet_flange</a></li>
+<li><a href="../topics/feature-definitions.html#flange-profile-sketch">Feature definitions › sheet_flange › Flange: profile sketch</a></li>
+<li><a href="../topics/feature-definitions.html#flange-a-straight-run-and-the-reliefs-at-the-edges-ends">Feature definitions › sheet_flange › Flange: a straight run and the reliefs at the edge's ends</a></li>
+<li><a href="../topics/feature-definitions.html#flange-several-edges">Feature definitions › sheet_flange › Flange: several edges</a></li>
+<li><a href="../topics/feature-definitions.html#flange-a-lip-against-a-wall-across-the-edges-end">Feature definitions › sheet_flange › Flange: a lip against a wall across the edge's end</a></li>
+<li><a href="../topics/feature-definitions.html#flange-sizes-from-picked-geometry">Feature definitions › sheet_flange › Flange: sizes from picked geometry</a></li>
+<li><a href="../topics/feature-definitions.html#sheet_bead">Feature definitions › sheet_bead</a></li>
+<li><a href="../topics/commands.html#sheet_flange_profile">Commands › sheet_flange_profile</a></li>
+<li><a href="../topics/commands.html#add_glue_flap">Commands › add_glue_flap</a></li>
+<li><a href="../topics/motion-links.html#motion-link-feature-motion_link">Motion links › Motion link feature: motion_link</a></li>
+<li><a href="../topics/motion-links.html#motion-link-cams">Motion links › Motion link feature: motion_link › Motion link cams</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

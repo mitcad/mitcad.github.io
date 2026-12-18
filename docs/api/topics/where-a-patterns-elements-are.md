@@ -1,8 +1,0 @@
-# Where a pattern's elements are
-
-The `preview` of a Rectangular, Circular, Path or Table Pattern lists `element_points` beside `elements`: a point `[x, y, z]` (mm, the pattern's component's coordinates) for each element, by the same numbers (element 0 the original's), suppressed elements too. The panel puts each element's dot, which suppresses and restores its copy, there; it no longer works the place out from the transforms itself. Its Direction arrows and Total Angle rings start at element 0's point (app/COMMANDS.md *A pattern's arrows at its original*).
-
-- **A copy that was made:** the middle of the box of the copies the pattern made at the element with Adjust, as they were built there: a tool rebuilt at its place (an extrusion up to an object or through all bodies, a Table Pattern row's copy with the row's values) ends where the copy ends, not where the original moved there would. A copy that reaches no body and is left out still has its point.
-- **Otherwise** (a suppressed element, copies moved as the original is with Identical or Optimized, copies of bodies or faces): the middle of the originals' box moved by the element's transform. The originals' box is that of the bodies, of the pattern's features' tools at their places, of the faces, or for a feature without a tool (a fillet or chamfer alone) of the faces that carry its names only: a face it shares with the body it joined (a joined extrusion's side lying on the body's side, its end on the body's top) is not its place.
-- `null` for an element the model has no place of (a pattern of components); the panel shows no dot there.
-- The points are kept with the result in the result store, so a warm open shows the dots where a build does.

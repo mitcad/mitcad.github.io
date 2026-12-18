@@ -2,17 +2,21 @@
 
 Gives the G-code of a CAM setup in a machine's dialect and units.
 
-A query of [CAM: setups, operations and machines](../topics/cam-setups-operations-and-machines.md). Asked as `{"query": "cam_post", …}`.
+A query of [CAM: posts, machines and tool libraries](../topics/cam-posts-machines-and-tool-libraries.md). Asked as `{"query": "cam_post", …}`.
 
 ## Fields
 
 | Field | Type | Unit | Default | Required | Description |
 |---|---|---|---|---|---|
 | `setup` |  |  |  |  |  |
-| `dialect` |  |  |  |  |  |
+| `dialect` |  |  |  |  | (another than the setup's) |
 | `units` | value | mm |  |  | (`millimetres`, `inches`) |
-| `operations` |  |  |  |  | (ids of the setup's operations; all when left out, Post Process of some of a setup's operations) |
-| `copies` |  |  |  |  | (idea B3: only these copies of the setup's toolpath patterns, numbered as Skipped Copies counts them; the others skipped for this post alone, the program named "<setup> - copy 3 only"; refused… |
+| `operations` |  |  |  |  | (ids of the setup's operations; all when left out: [CAM: Post Process of some of a setup's operations](../topics/cam-posts-machines-and-tool-libraries.md#cam-post-process-of-some-of-a-setups-operations)) |
+| `copies` |  |  |  |  | (only these copies of the setup's toolpath patterns, numbered as Skipped Copies counts them; the others skipped for this post alone, the program named "<setup> - copy 3 only"; refused without a… |
+| `check` |  |  |  |  |  |
+| `write_anyway` |  |  |  |  |  |
+| `resolution` |  |  |  |  |  |
+| `max_nodes` |  |  |  |  | ([CAM: the post gate](../topics/cam-posts-machines-and-tool-libraries.md#cam-the-post-gate)) |
 
 The fields as the reference lists them; a blank Required means it does not say.
 
@@ -22,31 +26,32 @@ The reference has no example of it.
 
 ## Result
 
-`{text, extension, dialect, label, units}`: the setup's G-code, starting (after a tape mark) with four comment lines saying that MitCad CAM is highly experimental and the code is to be checked in a simulator and run with care before cutting, written even when comments are off. Refused while an operation fails or the setup has no machine, or when MitCad does not write for the dialect (the setup's, else its machine's controller): "MitCad does not write G-code for that controller." ("lathe G-code" on a lathe)
+`{text, extension, dialect, label, units}`: the setup's G-code, starting (after a tape mark) with four comment lines saying that MitCad CAM is highly experimental and the code is to be checked in a simulator and run with care before cutting, written even when comments are off; with a post of your own also `my_post: {name, version, base}`; `compare` and `record` ([CAM: a repeat post's changed lines](../topics/cam-posts-machines-and-tool-libraries.md#cam-a-repeat-posts-changed-lines)); `selection` for some operations. Refused while an operation fails or the setup has no machine, or when MitCad does not write for the dialect (the setup's, else its machine's controller): "MitCad does not write G-code for that controller." ("lathe G-code" on a lathe); the refusals of a post of your own: [CAM: posts of your own](../topics/cam-posts-machines-and-tool-libraries.md#cam-posts-of-your-own)
 
 ## Refusals and errors
 
-- `setup`, `dialect`, `units` (`millimetres`, `inches`), `operations` (ids of the setup's operations; all when left out, Post Process of some of a setup's operations), `copies` (idea B3: only these copies of the setup's toolpath patterns, numbered as Skipped Copies counts them; the others skipped for this post alone, the program named "<setup> - copy 3 only"; refused without a pattern, with none named or a number no pattern has)
-- Refused while an operation fails or the setup has no machine, or when MitCad does not write for the dialect (the setup's, else its machine's controller): "MitCad does not write G-code for that controller." ("lathe G-code" on a lathe)
+- `setup`, `dialect` (another than the setup's), `units` (`millimetres`, `inches`), `operations` (ids of the setup's operations; all when left out: [CAM: Post Process of some of a setup's operations](../topics/cam-posts-machines-and-tool-libraries.md#cam-post-process-of-some-of-a-setups-operations)), `copies` (only these copies of the setup's toolpath patterns, numbered as Skipped Copies counts them; the others skipped for this post alone, the program named "<setup> - copy 3 only"; refused without a pattern, with none named or a number no pattern has), `check`, `write_anyway`, `resolution`, `max_nodes` ([CAM: the post gate](../topics/cam-posts-machines-and-tool-libraries.md#cam-the-post-gate))
+- Refused while an operation fails or the setup has no machine, or when MitCad does not write for the dialect (the setup's, else its machine's controller): "MitCad does not write G-code for that controller." ("lathe G-code" on a lathe); the refusals of a post of your own: [CAM: posts of your own](../topics/cam-posts-machines-and-tool-libraries.md#cam-posts-of-your-own)
 
 ## Also described in
 
-- [CAM: Post Process of some of a setup's operations](../topics/cam-post-process-of-some-of-a-setups-operations.md)
-- [2D Chamfer along a sloped edge chain](../topics/2d-chamfer-along-a-sloped-edge-chain.md)
-- [CAM: setups, operations and machines](../topics/cam-setups-operations-and-machines.md)
-- [CAM: turning on a lathe](../topics/cam-turning-on-a-lathe.md)
-- [CAM: live tools on a lathe's C axis](../topics/cam-live-tools-on-a-lathes-c-axis.md)
-- [CAM: the Y axis, the B head and the sub-spindle](../topics/cam-the-y-axis-the-b-head-and-the-sub-spindle.md)
-- [CAM: live tools on the sub-spindle](../topics/cam-live-tools-on-the-sub-spindle.md)
-- [CAM: the sub-spindle's body, its moving zones and a Z-only control](../topics/cam-the-sub-spindles-body-its-moving-zones-and-a-z-only-control.md)
-- [CAM: LinuxCNC on a lathe](../topics/cam-linuxcnc-on-a-lathe.md)
-- [CAM: manual G-code in a lathe setup](../topics/cam-manual-g-code-in-a-lathe-setup.md)
-- [CAM: Turn Finishing into undercuts](../topics/cam-turn-finishing-into-undercuts.md)
-- [CAM: Turn Roughing into undercuts](../topics/cam-turn-roughing-into-undercuts.md)
-- [CAM: LinuxCNC on a lathe with a remapped T word](../topics/cam-linuxcnc-on-a-lathe-with-a-remapped-t-word.md)
-- [CAM: A lathe job without a model end to end](../topics/cam-a-lathe-job-without-a-model-end-to-end.md)
-- [CAM: posts of your own and the changed lines of a repeat post](../topics/cam-posts-of-your-own-and-the-changed-lines-of-a-repeat-post.md)
+- [CAM: setups, operations and machines › CAM setup and operation commands](../topics/cam-setups-operations-and-machines.md#cam-setup-and-operation-commands)
+- [CAM: 2D Chamfer](../topics/cam-2d-chamfer.md)
+- [CAM: toolpath patterns and Sort by Tool › Toolpath patterns](../topics/cam-toolpath-patterns-and-sort-by-tool.md#toolpath-patterns)
+- [CAM: posts, machines and tool libraries](../topics/cam-posts-machines-and-tool-libraries.md)
+- [CAM: posts, machines and tool libraries › CAM: Post Process of some of a setup's operations](../topics/cam-posts-machines-and-tool-libraries.md#cam-post-process-of-some-of-a-setups-operations)
+- [CAM: posts, machines and tool libraries › CAM: the post gate](../topics/cam-posts-machines-and-tool-libraries.md#cam-the-post-gate)
+- [CAM: posts, machines and tool libraries › CAM: a repeat post's changed lines](../topics/cam-posts-machines-and-tool-libraries.md#cam-a-repeat-posts-changed-lines)
+- [CAM: posts, machines and tool libraries › CAM: posts of your own](../topics/cam-posts-machines-and-tool-libraries.md#cam-posts-of-your-own)
+- [CAM: posts, machines and tool libraries › CAM: Haas pre-NGC and the example machine](../topics/cam-posts-machines-and-tool-libraries.md#cam-haas-pre-ngc-and-the-example-machine)
+- [CAM: posts, machines and tool libraries › CAM: MASSO G3](../topics/cam-posts-machines-and-tool-libraries.md#cam-masso-g3)
+- [CAM: turning on a lathe › Lathe toolpaths, programs and simulation](../topics/cam-turning-on-a-lathe.md#lathe-toolpaths-programs-and-simulation)
+- [CAM: turning into undercuts › Turn Finishing into undercuts](../topics/cam-turning-into-undercuts.md#turn-finishing-into-undercuts)
+- [CAM: turning into undercuts › Turn Roughing into undercuts](../topics/cam-turning-into-undercuts.md#turn-roughing-into-undercuts)
+- [CAM: points profiles for turning › A lathe setup without bodies](../topics/cam-points-profiles-for-turning.md#a-lathe-setup-without-bodies)
 - [CAM: a lathe tool's own offset number](../topics/cam-a-lathe-tools-own-offset-number.md)
-- [CAM: machine libraries edited in place and tool tables](../topics/cam-machine-libraries-edited-in-place-and-tool-tables.md)
-- [CAM: Haas mills on the classic control and an example machine](../topics/cam-haas-mills-on-the-classic-control-and-an-example-machine.md)
-- [CAM: the post gate (H8)](../topics/cam-the-post-gate-h8.md)
+- [CAM: live tools on a lathe's C axis](../topics/cam-live-tools-on-a-lathes-c-axis.md)
+- [CAM: the Y axis and the B head on a lathe](../topics/cam-the-y-axis-and-the-b-head-on-a-lathe.md)
+- [CAM: the sub-spindle › Handing the part over to the sub-spindle](../topics/cam-the-sub-spindle.md#handing-the-part-over-to-the-sub-spindle)
+- [CAM: the sub-spindle › Live tools on the sub-spindle](../topics/cam-the-sub-spindle.md#live-tools-on-the-sub-spindle)
+- [CAM: the sub-spindle › A control that mirrors only Z on the sub-spindle](../topics/cam-the-sub-spindle.md#a-control-that-mirrors-only-z-on-the-sub-spindle)

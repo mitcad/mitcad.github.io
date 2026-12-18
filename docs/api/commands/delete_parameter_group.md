@@ -27,4 +27,4 @@ moved (the parameters that were in it).
 
 ## Also described in
 
-- [Parameter groups](../topics/parameter-groups.md)
+- [Parameters › Parameter groups](../topics/parameters.md#parameter-groups)

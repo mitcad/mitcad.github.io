@@ -2,7 +2,7 @@
 
 Edit Equation Curve: changes an equation curve's mode, formulas, range, tolerance or construction; each field left out stays as it is. Its points are placed again, as many as the tolerance needs; the start point, and the end point of an open curve, keep their ids, so geometry joined there stays joined. Refused as sketch.equation_curve refuses.
 
-A command of [Equation curves in a sketch](../topics/equation-curves-in-a-sketch.md). Run as `{"cmd": "sketch.edit_equation_curve", …}`.
+A command of [Sketch commands › Texts in exported files](../topics/sketch-commands.md#texts-in-exported-files). Run as `{"cmd": "sketch.edit_equation_curve", …}`.
 
 ## Fields
 
@@ -35,26 +35,15 @@ A command of [Equation curves in a sketch](../topics/equation-curves-in-a-sketch
 
 as sketch.equation_curve's.
 
-result: as `sketch.equation_curve`'s, without `made`
+Notes: one undo step `Edit Equation Curve in <sketch>`; result as `sketch.equation_curve`'s, without `made`; the start point keeps its id (an open curve's end point too); see [Equation curves in a sketch](../topics/sketch-commands.md#equation-curves-in-a-sketch)
 
 ## Refusals and errors
 
 - Refused as sketch.equation_curve refuses.
 
-## In the reference
-
-```json
-{"cmd": "sketch.equation_curve", "sketch": "F1", "mode": "parametric",
- "x": "r*(cos(t)+t*sin(t))", "y": "r*(sin(t)-t*cos(t))", "start": 0, "end": 2}
-{"cmd": "sketch.equation_curve", "sketch": "F1", "mode": "polar",
- "r": "a + b*t", "start": "0 deg", "end": "720 deg"}
-{"cmd": "sketch.edit_equation_curve", "sketch": "F1", "curve": "c9", "y": "x^2/10"}
-```
-
-- **Kept joined across an edit.** `sketch.edit_equation_curve` keeps the start point's id, and an open curve's end point's, so geometry joined there stays joined; points it no longer needs are deleted with the constraints on them, unless another curve uses them (they then stay, no longer fixed).
-
 ## Also described in
 
+- [Sketch-wide behaviour › The work steps of a sketch](../topics/sketch-wide-behaviour.md#the-work-steps-of-a-sketch)
 - [Sketch commands › Tangent handles of fit point splines](../topics/sketch-commands.md#tangent-handles-of-fit-point-splines)
-- [Equation curves in a sketch](../topics/equation-curves-in-a-sketch.md)
-- [Equation curves in a sketch › Equation curve variables with a unit](../topics/equation-curves-in-a-sketch.md#equation-curve-variables-with-a-unit)
+- [Sketch commands › Equation curves in a sketch](../topics/sketch-commands.md#equation-curves-in-a-sketch)
+- [Sketch commands › Equation curves in a sketch › Equation curve variables with a unit](../topics/sketch-commands.md#equation-curve-variables-with-a-unit)

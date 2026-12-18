@@ -7,10 +7,10 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="panel-joints">Panel joints</h1>
-<p>A dado, a rabbet or a tongue and groove between BUILD parts of two components (step 2): where a BUILD panel's edge lies on another BUILD part's face, the other part loses the joint's cut and the panel's size grows by the joint's depth, as Panel sizes a sheet into a frame's slots, so that the part in the joint is part of the panel's size (its width or height, the cut list and the bill of materials say it). A <a href="../topics/wood-joint.html">Wood Joint</a> feature joins bodies of one component; this command joins parts placed by the Build tab, which are components of their own. The application's Wood Joint command sends it for these three types when its end face is a BUILD panel's and its other part a BUILD part in another occurrence (other members in two occurrences get a <code>wood_joint</code> feature).</p>
+<p>A dado, a rabbet or a tongue and groove between BUILD parts of two components: where a BUILD panel's edge lies on another BUILD part's face, the other part loses the joint's cut and the panel's size grows by the joint's depth, as Panel sizes a sheet into a frame's slots, so that the part in the joint is part of the panel's size (its width or height, the cut list and the bill of materials say it). A <a href="../topics/wood-joint.html">Wood Joint</a> feature joins bodies of one component; this command joins parts placed by the Build tab, which are components of their own. The application's Wood Joint command sends it for these three types when its end face is a BUILD panel's and its other part a BUILD part in another occurrence (other members in two occurrences get a <code>wood_joint</code> feature).</p>
 <div class="table"><table>
 <thead><tr><th>Command</th><th>Fields</th><th>Result</th></tr></thead>
 <tbody>
@@ -27,6 +27,6 @@
 <li><strong>Once, where the parts are.</strong> The cuts and the growth are made where the parts are when the command runs, as a sheet on a face is sized (<a href="../topics/build-timber-construction.html#sheets-on-a-face">Sheets on a face</a>): moving either part later does not follow. <code>build_remove</code> of either part takes the cuts <code>with</code> it out of the other one; the panel keeps its size.</li>
 <li><strong>Refused, in words</strong>, nothing changed: the same part twice (&quot;the joint needs two different parts&quot;); a panel that is no BUILD panel placed as Panel places one (rigid on its frame, not flipped or turned: &quot;the panel is not placed as Panel places one: it cannot grow into the joint&quot;); a part not made from a library part; a depth not greater than zero, a negative clearance; a field the kind does not use (&quot;this kind of joint does not use the field thickness&quot;) or a thickness left out; an edge that does not meet the other part (&quot;the panel's edge does not meet the other part: place the edge on the other part's face&quot;); parts that do not meet square; a joint as deep as the other part is thick (&quot;the joint (18.1 mm deep with the clearance) goes through the other part (18 mm thick)&quot;); a fixed size along the joint (&quot;the panel's height is fixed: it cannot grow into the joint&quot;); a rabbet not at the other part's edge (&quot;a rabbet is cut at the other part's edge: the panel's face must be flush with that edge&quot;); a tongue as thick as the panel or thicker (&quot;the tongue (18 mm) must be thinner than the panel (18 mm)&quot;) or past its face.</li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

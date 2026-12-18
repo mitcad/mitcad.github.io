@@ -2,7 +2,7 @@
 
 A point on a spline where it is nearest a place.
 
-A command of [Sketch commands](../topics/sketch-commands.md). Run as `{"cmd": "sketch.insert_spline_point", …}`.
+A command of [Sketch commands › Texts in exported files](../topics/sketch-commands.md#texts-in-exported-files). Run as `{"cmd": "sketch.insert_spline_point", …}`.
 
 ## Fields
 
@@ -30,7 +30,7 @@ A command of [Sketch commands](../topics/sketch-commands.md). Run as `{"cmd": "s
 
 made (the point).
 
-Notes: a point on the spline where it is nearest `at`: a fit point between its neighbours, or a control point by knot insertion that keeps the shape exactly; result `made`: the new point; see [Insert Point on a spline](../topics/sketch-commands.md#insert-point-on-a-spline)
+Notes: a point on the spline where it is nearest `at`: a fit point between its neighbours, or a control point by knot insertion that keeps the shape exactly; one undo step `Insert Spline Point in <sketch>`; result `made`: the new point; see [Insert Point on a spline](../topics/sketch-commands.md#insert-point-on-a-spline)
 
 ## Also described in
 

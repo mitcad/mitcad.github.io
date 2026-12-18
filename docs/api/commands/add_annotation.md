@@ -2,7 +2,7 @@
 
 Adds an annotation: a dimension of one or two picks or a leader note (a note, datum label, feature control frame, hole callout, material or process note) on one, ISO 129 style in mm.
 
-A command of [Annotations](../topics/annotations.md). Run as `{"cmd": "add_annotation", …}`.
+A command of [Annotations › `add_annotation`](../topics/annotations.md#add_annotation). Run as `{"cmd": "add_annotation", …}`.
 
 ## Fields
 
@@ -72,23 +72,11 @@ A command of [Annotations](../topics/annotations.md). Run as `{"cmd": "add_annot
 
 name, kind; with preview the annotation it would add, nothing stored.
 
-`name`, `kind`; undo step `Add Distance1`; with `preview`, the annotation it would add (below), nothing stored
-
-## Refusals and errors
-
-- `add_annotation` with `"preview": true` checks and places the annotation as it would be added (the same checks, the same refusals, the same view's suggestion) and returns it as the `annotations` query will list it once added — its `name` (the next free one), `kind`, `label`, `drawing` laid out after the annotations there, its texts' height with it among them — with `"preview": true`, without storing anything: the document and the undo stack stay as they were (one that would be broken at once is refused with why).
-
-## In the reference
-
-Dimensions and leader notes kept in the design, grown from the [measurement objects](../topics/measurement-objects.md): every measurement object is an annotation and the measurement commands are short forms of these. ISO 129 style and millimetres. An annotation is a dimension (`kind` one of the measurement kinds) or a leader note (`kind` `note`); it has the measurement's `name`, `color`, `visible` and picks, and:
-
-- The other places are left to the defaults, in text heights, which follow the design's text height (none in the view's pixels frozen when an annotation is added).
-- **A preview**. `add_annotation` with `"preview": true` checks and places the annotation as it would be added (the same checks, the same refusals, the same view's suggestion) and returns it as the `annotations` query will list it once added — its `name` (the next free one), `kind`, `label`, `drawing` laid out after the annotations there, its texts' height with it among them — with `"preview": true`, without storing anything: the document and the undo stack stay as they were (one that would be broken at once is refused with why). The Make tab's Annotate panels draw it, dimmed, before Add, so the preview and the annotation added come from the same code (`a_preview_is_what_add_annotation_adds_and_changes_nothing`).
+`name`, `kind`; undo step `Add Distance1`; with `preview`, the annotation it would add, nothing stored
 
 ## Also described in
 
-- [Annotations](../topics/annotations.md)
 - [Annotations › Datums and feature control frames](../topics/annotations.md#datums-and-feature-control-frames)
-- [Annotations' look: text height, Auto colour and placement](../topics/annotations-look-text-height-auto-colour-and-placement.md)
 - [Hole callouts and the reference look](../topics/hole-callouts-and-the-reference-look.md)
+- [Annotations' look: text height, Auto colour and placement](../topics/annotations-look-text-height-auto-colour-and-placement.md)
 - [Material and process notes](../topics/material-and-process-notes.md)

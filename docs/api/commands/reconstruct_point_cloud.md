@@ -2,7 +2,7 @@
 
 Builds a closed mesh of a point cloud (normals estimated, a signed distance from their tangent planes meshed) as a new mesh body in the cloud's component.
 
-A command of [Point cloud tools › Reconstruct](../topics/point-cloud-tools.md#reconstruct). Run as `{"cmd": "reconstruct_point_cloud", …}`.
+A command of [Point clouds › Reconstruct a mesh from a point cloud](../topics/point-clouds.md#reconstruct-a-mesh-from-a-point-cloud). Run as `{"cmd": "reconstruct_point_cloud", …}`.
 
 ## Fields
 

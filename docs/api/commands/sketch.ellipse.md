@@ -2,7 +2,7 @@
 
 An ellipse, or with start and end an elliptical arc.
 
-A command of [Sketch commands](../topics/sketch-commands.md). Run as `{"cmd": "sketch.ellipse", …}`.
+A command of [Sketch commands › Texts in exported files](../topics/sketch-commands.md#texts-in-exported-files). Run as `{"cmd": "sketch.ellipse", …}`.
 
 ## Fields
 

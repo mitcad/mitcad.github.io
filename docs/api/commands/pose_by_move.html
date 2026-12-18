@@ -7,11 +7,11 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="pose_by_move"><code>pose_by_move</code></h1>
 <p>Poses the occurrences a move_occurrence definition moves where it would put them, for this session, without adding the Move (Pose Component). Its preview is the Move's.</p>
-<p>A command of <a href="../topics/assembly-pose.html">Assembly Pose</a>. Run as <code>{&quot;cmd&quot;: &quot;pose_by_move&quot;, …}</code>.</p>
+<p>A command of <a href="../topics/assembly-poses-and-positions.html#assembly-pose">Assembly poses and positions › Assembly Pose</a>. Run as <code>{&quot;cmd&quot;: &quot;pose_by_move&quot;, …}</code>.</p>
 <h2 id="fields">Fields</h2>
 <div class="table"><table>
 <thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
@@ -37,21 +37,24 @@
 }</code></pre>
 <h2 id="result">Result</h2>
 <p>posed (uids), names.</p>
+<p><code>posed</code> (uids), <code>names</code>; Pose Component: the occurrences the definition moves, each posed where its preview puts them (as <code>pose_occurrence</code> poses it), without adding the Move; an occurrence the definition does not move is not posed. Its preview (<code>preview</code> with this command) is the Move's <code>add_feature</code> preview</p>
 <h2 id="refusals-and-errors">Refusals and errors</h2>
 <ul>
-<li>Refused for a joined occurrence (<code>a component that joints or constraints hold is not posed: drag it to move it along them</code>), a grounded one, one a pattern places and one of a linked design.</li>
-<li>A definition that is not a <code>move_occurrence</code> is refused (<code>Pose Component moves components: pick a component, not a body</code>).</li></ul>
+<li><strong>Refusals.</strong> <code>pose_occurrence</code> and <code>pose_by_move</code> refuse a joined occurrence (<code>a component that joints or constraints hold is not posed: drag it to move it along them</code>), a grounded one (<code>a grounded component is not posed: unground it to pose it</code>), one of a linked design, and a <code>by</code> that is not a rotation and a translation (<code>a pose is a rotation and a translation</code>).</li>
+<li>Every command of this section refuses an occurrence a pattern places (<code>a component that a pattern places moves only with its pattern</code>).</li>
+<li><code>pose_by_move</code> refuses a definition that is not a <code>move_occurrence</code> (<code>Pose Component moves components: pick a component, not a body</code>).</li></ul>
 <h2 id="in-the-reference">In the reference</h2>
-<p>GitHub mitcad/. Components are posed for the session, apart from the design: to see and pick what one hides, or to stage it before a Joint or Constraint, without a Move in the timeline.</p>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;pose_occurrence&quot;, &quot;occurrence&quot;: &quot;Arm:1&quot;, &quot;by&quot;: {&quot;translation&quot;: [0, 40, 0]}}
+{&quot;cmd&quot;: &quot;set_assembly_pose&quot;, &quot;occurrence&quot;: &quot;Arm:1&quot;, &quot;on&quot;: true}
+{&quot;cmd&quot;: &quot;reset_assembly_pose&quot;, &quot;occurrence&quot;: &quot;Arm:1&quot;}
+{&quot;cmd&quot;: &quot;pose_by_move&quot;, &quot;def&quot;: {&quot;type&quot;: &quot;move_occurrence&quot;, &quot;occurrences&quot;: [&quot;O1&quot;], &quot;transform&quot;: {&quot;type&quot;: &quot;translate_xyz&quot;, &quot;x&quot;: 0, &quot;y&quot;: 40, &quot;z&quot;: 0}}}</code></pre>
 <ul>
-<li><strong>An occurrence's Assembly Pose</strong> is on or off for the session. An occurrence that no joint, constraint row or rigid group holds (unjoined) has it off by default and shows where it is built: its own placement, moved by the timeline's features. One they hold (joined) has it on by default and shows where they place it. A Joint or Constraint added to an occurrence turns its Assembly Pose on (one more joint, row or group holds it). The <code>components</code> query's tree gives each occurrence whose state is not an unjoined one's default <code>assembly_pose</code>: <code>{&quot;on&quot;, &quot;posed&quot;, &quot;joined&quot;}</code>.</li>
-<li><code>set_assembly_pose</code> <code>{occurrence, on}</code>: turned on or off. Off, a posed occurrence shows where it is built (its pose kept for the next on), and a joined one where it was before the first joint, constraint set or rigid group placed it; on, its pose or where the joints place it. Answer: <code>occurrence</code> (its path of names) and <code>assembly_pose</code>.</li>
-<li><code>pose_occurrence</code> <code>{occurrence, by}</code>: an unjoined occurrence moved by <code>by</code> (a transform in the design's coordinates, rows or <code>{translation, rotation}</code> as <code>create_component</code>'s) from where it is shown: its pose, its Assembly Pose on. The pose is where a recompute starts it, in place of its own placement: a Move of it in the timeline moves it on from there. Refused for a joined occurrence (<code>a component that joints or constraints hold is not posed: drag it to move it along them</code>), a grounded one, one a pattern places and one of a linked design.</li>
-<li><code>reset_assembly_pose</code> <code>{occurrence}</code>: the pose taken away, its Assembly Pose still on; <code>reset</code> false when it had none.</li>
-<li><code>pose_by_move</code> <code>{def, component?}</code> (Pose Component): the occurrences a <code>move_occurrence</code> definition moves, posed where its preview puts them, without adding the Move. Its preview (<code>preview</code> with this command) is the Move's <code>add_feature</code> preview. Answer: <code>posed</code> (uids) and <code>names</code>. A definition that is not a <code>move_occurrence</code> is refused (<code>Pose Component moves components: pick a component, not a body</code>).</li>
-<li><strong>Not the design:</strong> a pose is no undo step and no timeline feature, no file keeps it, and the design stays saved (<code>modified</code> false). Undo and Redo keep the poses as they are. The occurrence's own placement (<code>transform</code>, what the file keeps) stays. Each command recomputes the design from the start with the poses and gives it a new revision.</li>
-<li><strong>Joints and constraints take precedence:</strong> a pose is only where a recompute starts an occurrence. A joint or constraint placed on it moves it as always, its free motions staying where the pose put them (the solver's start); its limits hold. A drag of a joined occurrence (<code>drag_occurrence</code>) keeps where it leaves it as its own placement and takes its pose away.</li></ul>
+<li><strong>Refusals.</strong> <code>pose_occurrence</code> and <code>pose_by_move</code> refuse a joined occurrence (<code>a component that joints or constraints hold is not posed: drag it to move it along them</code>), a grounded one (<code>a grounded component is not posed: unground it to pose it</code>), one of a linked design, and a <code>by</code> that is not a rotation and a translation (<code>a pose is a rotation and a translation</code>). Every command of this section refuses an occurrence a pattern places (<code>a component that a pattern places moves only with its pattern</code>). <code>pose_by_move</code> refuses a definition that is not a <code>move_occurrence</code> (<code>Pose Component moves components: pick a component, not a body</code>).</li></ul>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/assembly-poses-and-positions.html#assembly-pose">Assembly poses and positions › Assembly Pose</a></li>
+<li><a href="../topics/movement-levels-of-components.html">Movement levels of components</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

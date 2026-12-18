@@ -2,7 +2,7 @@
 
 Moves a CAM setup in the order.
 
-A command of [CAM: setups, operations and machines](../topics/cam-setups-operations-and-machines.md). Run as `{"cmd": "cam_setup_move", …}`.
+A command of [CAM: setups, operations and machines › CAM setup and operation commands](../topics/cam-setups-operations-and-machines.md#cam-setup-and-operation-commands). Run as `{"cmd": "cam_setup_move", …}`.
 
 ## Fields
 

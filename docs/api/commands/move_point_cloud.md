@@ -40,4 +40,4 @@ A command of [Point clouds](../topics/point-clouds.md). Run as `{"cmd": "move_po
 
 ## Also described in
 
-- [Point cloud tools › Align](../topics/point-cloud-tools.md#align)
+- [Point clouds › Align a point cloud](../topics/point-clouds.md#align-a-point-cloud)

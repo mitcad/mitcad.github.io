@@ -7,28 +7,42 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="undo"><code>undo</code></h1>
 <p>Undoes the last undo step.</p>
 <p>A command of <a href="../topics/commands.html#undo-revisions-and-the-saved-state">Commands › Undo, revisions and the saved state</a>. Run as <code>{&quot;cmd&quot;: &quot;undo&quot;, …}</code>.</p>
 <h2 id="fields">Fields</h2>
-<p>No fields besides <code>cmd</code>.</p>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>keep_redo</code></td><td>boolean</td><td></td><td><code>true</code></td><td>no</td><td>False drops the step undone instead of keeping it for redo (an action taken back as if it had not been made); the redo steps already there stay</td></tr>
+</tbody></table></div>
 <ul>
 <li>Runs alone, not in a model_command array.</li></ul>
 <h2 id="example">Example</h2>
 <pre><code class="language-json">{
   &quot;cmd&quot;: &quot;undo&quot;
 }</code></pre>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;undo&quot;,
+  &quot;keep_redo&quot;: false
+}</code></pre>
 <h2 id="result">Result</h2>
 <p>label (null when there was none).</p>
-<p><code>label</code> of the step, or null</p>
+<p><code>label</code>: the label of the step taken back, or null when there is none. The state before the step becomes the state again and the step goes on the redo stack. With <code>keep_redo: false</code> the step is dropped instead of kept for <code>redo</code>, and the redo steps already there stay: an action taken back as if it had not been made (the Browser's eye swipe cancelled with Esc)</p>
+<h2 id="in-the-reference">In the reference</h2>
+<ul>
+<li>The <code>document</code> query (<a href="../topics/queries.html">Queries</a>) gives the labels of the steps <code>undo</code> and <code>redo</code> would take (<code>undo</code>, <code>redo</code>; null for none, and while a design is edited in place for a step made before the mode), <code>redo_revision</code> (the revision of the state <code>redo</code> brings back, which no other state had: it tells two redo steps with the same label apart) and <code>undo_depth</code> (the number of undo steps).</li>
+<li>Over MCP, <code>undo</code> and <code>redo</code> run alone, not in a <code>model_command</code> array.</li>
+<li>Classes (Classes of commands and queries): <code>undo</code>, <code>redo</code> and <code>merge_undo</code> are model commands; <code>undo</code> or <code>redo</code> is file IO when the state it restores has a sketch text whose font file is not stored in the design (computing it reads the font). <code>mark_saved</code> is file IO; <code>begin_command</code>, <code>restore_command</code> and <code>discard_command</code> are internal (the application's own).</li></ul>
 <h2 id="also-described-in">Also described in</h2>
 <ul>
 <li><a href="../topics/commands.html">Commands</a></li>
 <li><a href="../topics/queries.html">Queries</a></li>
-<li><a href="../topics/paste-a-sketch-as-a-new-sketch.html">Paste a sketch as a new sketch</a></li></ul>
+<li><a href="../topics/commands.html#undo-revisions-and-the-saved-state">Commands › Undo, revisions and the saved state</a></li>
+<li><a href="../topics/sketch-commands.html#paste-a-sketch-as-a-new-sketch">Sketch commands › Paste a sketch as a new sketch</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

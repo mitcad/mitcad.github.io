@@ -7,11 +7,11 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="sketchproject"><code>sketch.project</code></h1>
 <p>Projects edges, faces, vertices or another sketch's geometry into the sketch as fixed reference entities.</p>
-<p>A command of <a href="../topics/sketch-commands.html">Sketch commands</a>. Run as <code>{&quot;cmd&quot;: &quot;sketch.project&quot;, …}</code>.</p>
+<p>A command of <a href="../topics/sketch-commands.html#texts-in-exported-files">Sketch commands › Texts in exported files</a>. Run as <code>{&quot;cmd&quot;: &quot;sketch.project&quot;, …}</code>.</p>
 <h2 id="fields">Fields</h2>
 <div class="table"><table>
 <thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
@@ -38,29 +38,31 @@
     &quot;sketch&quot;: &quot;F1&quot;
   }
 }</code></pre>
+<h2 id="result">Result</h2>
+<p>Notes: fixed reference entities, a curve or point the same as another of the source once; a planar B-spline seen edge on is the line between its extreme points, as a conic is; a linked projection follows its source when the model changes, each entity the fresh curve of its kind most like it (<code>by_geometry</code> in its record); a projection without <code>by_geometry</code> (imports, files written before it was kept) follows only a source whose curves come back of the same kinds, in the same order and joined the same way, or the same curves listed in another order or from another start, only moved or resized (each pairs with one of its kind, none is left over and nothing tears), and otherwise keeps its geometry and warns; one that cannot follow is repaired by <a href="../topics/projections.html#project-again">Project Again</a>; joined to the projected geometry already in the sketch, see <a href="../topics/projections.html#projected-outlines-and-their-offsets">Projected outlines and their offsets</a></p>
 <h2 id="also-described-in">Also described in</h2>
 <ul>
-<li><a href="../topics/feature-definitions.html#sketch">Feature definitions › sketch</a></li>
-<li><a href="../topics/commands.html#visibility-and-display">Commands › Visibility and display</a></li>
-<li><a href="../topics/sketch-commands.html#project-again">Sketch commands › Project Again</a></li>
-<li><a href="../topics/sketch-commands.html#the-faces-outline-in-a-sketch-on-a-face">Sketch commands › The face's outline in a sketch on a face</a></li>
-<li><a href="../topics/sketch-commands.html#projected-outlines-and-their-offsets">Sketch commands › Projected outlines and their offsets</a></li>
-<li><a href="../topics/sketch-commands.html#projecting-a-curved-face">Sketch commands › Projecting a curved face</a></li>
+<li><a href="../topics/feature-definitions.html#projections-stored-in-a-sketch">Feature definitions › sketch › Projections stored in a sketch</a></li>
+<li><a href="../topics/sketch-wide-behaviour.html#the-work-steps-of-a-sketch">Sketch-wide behaviour › The work steps of a sketch</a></li>
+<li><a href="../topics/sketch-wide-behaviour.html#a-sketchs-curves-in-an-iges-file">Sketch-wide behaviour › A sketch's curves in an IGES file</a></li>
 <li><a href="../topics/sketch-commands.html#sketches-on-cylindrical-and-conical-faces">Sketch commands › Sketches on cylindrical and conical faces</a></li>
-<li><a href="../topics/the-faces-outline-as-construction-geometry.html">The face's outline as construction geometry</a></li>
-<li><a href="../topics/reference-geometry-curves-picked-a-lone-bodys-step-part.html">Reference Geometry: curves picked, a lone body's STEP part</a></li>
-<li><a href="../topics/construction-planes-axes-and-points-as-sketch-references.html">Construction planes, axes and points as sketch references</a></li>
-<li><a href="../topics/project-far-from-the-sketchs-origin.html">Project far from the sketch's origin</a></li>
-<li><a href="../topics/assembly-projections-and-freeze-projection.html">Assembly projections and Freeze Projection</a></li>
-<li><a href="../topics/assembly-projections-vertices-names-by-geometry-cycles-through-other-designs.html">Assembly projections: vertices, names by geometry, cycles through other designs</a></li>
-<li><a href="../topics/a-3d-equation-curve-through-a-move-or-a-projection-and-a-pipe-wider-than-its-near-pass.html">A 3D Equation Curve through a Move or a projection, and a Pipe wider than its near pass</a></li>
-<li><a href="../topics/designs-without-bodies-linked-for-their-sketches-and-construction-geometry.html">Designs without bodies linked for their sketches and construction geometry</a></li>
-<li><a href="../topics/positions-of-an-assembly.html">Positions of an assembly</a></li>
-<li><a href="../topics/a-sketchs-curves-in-an-iges-file.html">A sketch's curves in an IGES file</a></li>
-<li><a href="../topics/projection-link-of-projected-geometry-and-what-a-projection-reused.html">Projection Link of projected geometry, and what a projection reused</a></li>
-<li><a href="../topics/keep_source-for-a-pick-of-the-assembly-edited-in-place.html"><code>keep_source</code> for a pick of the assembly edited in place</a></li>
-<li><a href="../topics/project-and-blend-curve-take-open-edges-of-surface-bodies.html">Project and Blend Curve take open edges of surface bodies</a></li></ul>
+<li><a href="../topics/sketch-commands.html#blend-curve-in-a-sketch">Sketch commands › Blend Curve in a sketch</a></li>
+<li><a href="../topics/feature-definitions.html#names-of-a-references-curves">Feature definitions › reference_faces, reference_edges › Names of a reference's curves</a></li>
+<li><a href="../topics/projections.html">Projections</a></li>
+<li><a href="../topics/projections.html#projecting-a-curved-face">Projections › Projecting a curved face</a></li>
+<li><a href="../topics/projections.html#projected-outlines-and-their-offsets">Projections › Projected outlines and their offsets</a></li>
+<li><a href="../topics/projections.html#the-faces-outline-in-a-sketch-on-a-face">Projections › The face's outline in a sketch on a face</a></li>
+<li><a href="../topics/projections.html#the-faces-outline-as-construction-geometry">Projections › The face's outline as construction geometry</a></li>
+<li><a href="../topics/projections.html#projecting-another-sketchs-curves-and-points">Projections › Projecting another sketch's curves and points</a></li>
+<li><a href="../topics/projections.html#section-curves-in-sketches">Projections › Section curves in sketches</a></li>
+<li><a href="../topics/projections.html#projecting-an-open-edge-of-a-surface-body">Projections › Projecting an open edge of a surface body</a></li>
+<li><a href="../topics/projections.html#projected-curves-as-construction-geometry">Projections › Projected curves as construction geometry</a></li>
+<li><a href="../topics/projections.html#projection-link-of-projected-geometry-and-what-a-projection-reused">Projections › Projection Link of projected geometry, and what a projection reused</a></li>
+<li><a href="../topics/projections.html#project-again">Projections › Project Again</a></li>
+<li><a href="../topics/projections.html#project-sketch-again">Projections › Project Sketch Again</a></li>
+<li><a href="../topics/projections.html#project-far-from-the-sketchs-origin">Projections › Project far from the sketch's origin</a></li>
+<li><a href="../topics/geometry-of-other-components.html">Geometry of other components</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

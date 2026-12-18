@@ -19,13 +19,9 @@ The reference has no example of it.
 
 ## Result
 
-`bodies`: `{uid, name, appearance}` of those whose appearance was set by hand and would change
-
-## In the reference
-
-- **Appearance:** setting a body's material sets its appearance to the material's (`appearance: "replace"`), keeps the body's (`"keep"`), or, left out, replaces it unless the body's appearance was set by hand: it has one, and it is not the appearance of the material it is made of. The `bodies` query marks such a body `appearance_set_by_hand`; the application asks before replacing one (`material_conflicts`). A component's default material does not change its bodies' appearances.
+`bodies`: `{uid, name, appearance}` of those whose appearance was set by hand and would change: the new material does not offer it
 
 ## Also described in
 
-- [Materials](../topics/materials.md)
 - [A filament's colour is its appearance](../topics/a-filaments-colour-is-its-appearance.md)
+- [Materials › A body's appearance and its material](../topics/materials.md#a-bodys-appearance-and-its-material)

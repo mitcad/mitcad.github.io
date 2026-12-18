@@ -2,7 +2,7 @@
 
 Gives the frame a joint origin on some geometry gives at the timeline marker, in a component's coordinates: where a joint on that geometry would sit.
 
-A query of [Joints › Commands and queries](../topics/joints.md#commands-and-queries). Asked as `{"query": "joint_frame", …}`.
+A query of [Joints › Joint commands and queries](../topics/joints.md#joint-commands-and-queries). Asked as `{"query": "joint_frame", …}`.
 
 ## Fields
 
@@ -10,6 +10,7 @@ A query of [Joints › Commands and queries](../topics/joints.md#commands-and-qu
 |---|---|---|---|---|---|
 | `occurrence` |  |  |  |  | (a path from `component`, uids or names; empty: its own geometry) |
 | `geometry` |  |  |  |  |  |
+| `direction` |  |  |  |  |  |
 | `frame_override` |  |  |  |  |  |
 | `component` |  |  |  |  | (the root when left out) |
 
@@ -29,5 +30,5 @@ the frame the origin gives at the marker, placed by the path into `component`'s 
 
 ## Also described in
 
-- [Joints › Flexible subassemblies](../topics/joints.md#flexible-subassemblies)
-- [A joint origin on a point aimed along a direction](../topics/a-joint-origin-on-a-point-aimed-along-a-direction.md)
+- [Joints › Joint origins › Origins on a point aimed along a direction](../topics/joints.md#origins-on-a-point-aimed-along-a-direction)
+- [Flexible subassemblies › Where the occurrences inside a flexible occurrence are](../topics/flexible-subassemblies.md#where-the-occurrences-inside-a-flexible-occurrence-are)

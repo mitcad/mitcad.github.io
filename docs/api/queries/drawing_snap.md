@@ -2,13 +2,13 @@
 
 Tells where a drawing annotation being placed or dragged, a view being dragged, or a point clicked or dragged on the sheet would snap (to the spacing of the dimensions beside it, or to the drawing's grid while its Snap to Grid is on), without changing anything.
 
-A query of [Dimension spacing](../topics/dimension-spacing.md). Asked as `{"query": "drawing_snap", …}`.
+A query of [Drawing annotations' commands and queries › `drawing_snap`](../topics/drawing-annotations-commands-and-queries.md#drawing_snap). Asked as `{"query": "drawing_snap", …}`.
 
 ## Fields
 
 | Field | Type | Unit | Default | Required | Description |
 |---|---|---|---|---|---|
-| `command` |  |  |  |  | an `add_drawing_annotation` with its `at`, or an `edit_drawing_annotation` with its `move` |
+| `command` |  |  |  |  | an `add_drawing_annotation` with its `at`, an `edit_drawing_annotation` with its `move`, or an `edit_drawing_view` with its `move`, or `point`: `{"drawing", "at": [x, y], "view"?: id, "along"?: "x" \| "y"}` |
 | `free` |  |  |  |  | (false): placed as given, only the result's description |
 
 The fields as the reference lists them; a blank Required means it does not say.
@@ -19,34 +19,31 @@ The reference has no example of it.
 
 ## Result
 
-`at` (a new one) or `move` (a drag): the snapped place, or the one given; `snapped`; `line_offset` and `text_offset` that place gives; `family` and `beyond` (its distance as its family measures it, when it has one); when snapped `spacing`, `multiple` and `from` (the dimension the spacing came from). A note's, a datum label's or a frame's drag (*Leader angles*, below): `move`, `snapped`, `text_offset`, and when snapped `angle`. What else is no dimension (a table, a line drawn outside the model; a note's placing click) gets the place given and `"snapped": false`. Another command is refused
+`at` (a new one) or `move` (a drag): the snapped place, or the one given; `snapped`; what that place gives (below)
 
 ## Refusals and errors
 
-- Another command is refused
+- Both a `command` and a `point` are refused (`drawing_snap snaps a command or a point, not both`), as are another command, a point that is not two numbers and a view the drawing does not have.
 
 ## In the reference
 
-A dimension placed on a drawing's view, or dragged, snaps to the spacing of the dimension placed before it in the drawing and to multiples of it, so that dimensions stacked beside a view lie evenly apart; no grid and no setting. The `drawing_snap` query works it out; the commands still place exactly where they are told, so the application asks it with the command its click or drag would run and runs that command with the answer's place.
-
-**Leader angles**. A drag of a note's text, a datum label's square or a feature control frame (`edit_drawing_annotation` with `move`) snaps in `drawing_snap` so that its leader runs at a multiple of 45 degrees (0, 45, 90, … 315, counter-clockwise from the sheet's x) when it would run within 4 degrees of one, its length kept: a note's leader from its arrow to its shoulder, a frame's from its arrow to the side of the frame it leaves, a datum's from its triangle's apex to the side of its square it meets (*Annotations on drawing views*). `free`: as dragged. The answer's `angle` is the snapped one. A hole callout's drag also returns `preview` when the callout can be drawn. Its `group` has the same items as in the drawing's `groups` and its `box` gives the bounds in sheet millimetres. The group is laid out after applying the answer's `move`, with or without a snap.
+The commands place exactly where they are told; the application asks `drawing_snap` with the command its click or drag would run and runs that command with the answer's place. Both a `command` and a `point` are refused (`drawing_snap snaps a command or a point, not both`), as are another command, a point that is not two numbers and a view the drawing does not have. Class: the model's.
 
 ## Also described in
 
-- [Snap to Grid: labels, letters, Line, Arc, Break and Detail View](../topics/snap-to-grid-labels-letters-line-arc-break-and-detail-view.md)
-- [Breaks in line with the parent](../topics/breaks-in-line-with-the-parent.md)
-- [Drawing center line ends, section letters and Drawing settings](../topics/drawing-center-line-ends-section-letters-and-drawing-settings.md)
-- [An ordinate's placing preview](../topics/an-ordinates-placing-preview.md)
-- [A side-on radius's or diameter's value dragged along its line](../topics/a-side-on-radiuss-or-diameters-value-dragged-along-its-line.md)
-- [Snap to Grid on a drawing's sheets](../topics/snap-to-grid-on-a-drawings-sheets.md)
-- [Snap to Grid: a new linear dimension's text on its view's grid](../topics/snap-to-grid-a-new-linear-dimensions-text-on-its-views-grid.md)
-- [Auto on the two outlines of a round face: its diameter](../topics/auto-on-the-two-outlines-of-a-round-face-its-diameter.md)
-- [An angle's sector](../topics/an-angles-sector.md)
-- [Shaded views sent once, and a dragged balloon's preview](../topics/shaded-views-sent-once-and-a-dragged-balloons-preview.md)
-- [A balloon's drag preview as its drop](../topics/a-balloons-drag-preview-as-its-drop.md)
+- [Drawing settings › Labels and letters of views](../topics/drawing-settings.md#labels-and-letters-of-views)
+- [Shaded drawing views › A dragged balloon's preview](../topics/shaded-drawing-views.md#a-dragged-balloons-preview)
+- [Picks on drawing views › Where a Break's clicks snap](../topics/picks-on-drawing-views.md#where-a-breaks-clicks-snap)
+- [Snap to Grid › What `drawing_snap` snaps](../topics/snap-to-grid.md#what-drawing_snap-snaps)
+- [Snap to Grid › Labels and letters moved](../topics/snap-to-grid.md#labels-and-letters-moved)
 - [Annotations on drawing views](../topics/annotations-on-drawing-views.md)
-- [Dimension spacing](../topics/dimension-spacing.md)
-- [Dimensions chosen by their picks](../topics/dimensions-chosen-by-their-picks.md)
-- [A drawn line's own edge, the hovered body and the preview's value](../topics/a-drawn-lines-own-edge-the-hovered-body-and-the-previews-value.md)
-- [ASME values past a line's end dragged from where they are](../topics/asme-values-past-a-lines-end-dragged-from-where-they-are.md)
-- [A drawing's own hole callouts](../topics/a-drawings-own-hole-callouts.md)
+- [Annotations on drawing views › Dimensions › Dimensions chosen by their picks](../topics/annotations-on-drawing-views.md#dimensions-chosen-by-their-picks)
+- [Annotations on drawing views › Dimensions › Linear and ordinate dimensions](../topics/annotations-on-drawing-views.md#linear-and-ordinate-dimensions)
+- [Annotations on drawing views › Dimensions › Angles](../topics/annotations-on-drawing-views.md#angles)
+- [Annotations on drawing views › Dimensions › Radii and diameters](../topics/annotations-on-drawing-views.md#radii-and-diameters)
+- [Annotations on drawing views › Dimensions › ASME layout](../topics/annotations-on-drawing-views.md#asme-layout)
+- [Annotations on drawing views › Hole callouts on drawing views](../topics/annotations-on-drawing-views.md#hole-callouts-on-drawing-views)
+- [Edge break symbols on drawing views](../topics/edge-break-symbols-on-drawing-views.md)
+- [Drawing annotations' commands and queries › `edit_drawing_annotation`](../topics/drawing-annotations-commands-and-queries.md#edit_drawing_annotation)
+- [Drawing annotations' commands and queries › `drawing_snap`](../topics/drawing-annotations-commands-and-queries.md#drawing_snap)
+- [Linear dimensions parallel or perpendicular to an edge](../topics/linear-dimensions-parallel-or-perpendicular-to-an-edge.md)

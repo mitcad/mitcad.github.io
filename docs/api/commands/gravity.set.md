@@ -2,7 +2,7 @@
 
 Sets the design's direction of gravity, which Flex items hang toward: a vector, or a planar face or a plane (gravity pulls against its normal) or an axis (along it). An item that hangs goes on hanging toward the new direction.
 
-A command of [Gravity › Commands](../topics/gravity.md#commands). Run as `{"cmd": "gravity.set", …}`.
+A command of [Gravity › Gravity commands and query](../topics/gravity.md#gravity-commands-and-query). Run as `{"cmd": "gravity.set", …}`.
 
 ## Fields
 
@@ -38,9 +38,23 @@ A command of [Gravity › Commands](../topics/gravity.md#commands). Run as `{"cm
 
 as the gravity query (direction, source, source_direction, hanging). model_reference {"section": "Gravity"}.
 
-the `gravity` query's answer; undo step `Set Gravity`
+the `gravity` query's answer; undo step `Set Gravity`. Refused: both or neither of `direction` and `geometry` (`gravity.set takes a direction or a geometry`), `occurrence` or `reverse` with a `direction` (`occurrence and reverse go with a geometry, not a direction`), a zero or not finite vector (`the direction of gravity must be a finite vector that is not zero`)
+
+## Refusals and errors
+
+- Refused: both or neither of `direction` and `geometry` (`gravity.set takes a direction or a geometry`), `occurrence` or `reverse` with a `direction` (`occurrence and reverse go with a geometry, not a direction`), a zero or not finite vector (`the direction of gravity must be a finite vector that is not zero`)
+
+## In the reference
+
+```json
+{"cmd": "gravity.set", "direction": [0, 0, -1]}
+{"cmd": "gravity.set", "geometry": "xy", "reverse": true}
+```
+
+The app sets and clears the direction in the Let It Hang panel ("Hanging cables"); there is no tool of its own.
 
 ## Also described in
 
 - [Gravity › The direction of gravity](../topics/gravity.md#the-direction-of-gravity)
-- [Hanging cables](../topics/hanging-cables.md)
+- [Gravity › Gravity commands and query](../topics/gravity.md#gravity-commands-and-query)
+- [Hanging cables › The hanging session](../topics/hanging-cables.md#the-hanging-session)

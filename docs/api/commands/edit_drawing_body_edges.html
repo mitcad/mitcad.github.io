@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>edit_drawing_body_edges – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
+<main>
+<h1 id="edit_drawing_body_edges"><code>edit_drawing_body_edges</code></h1>
+<p>Hidden and tangent edges per body in a view: whether the hidden lines and the tangent lines of a body, or of every body an occurrence places, are drawn, whatever the view's Hidden Edges and Tangent Edges say. A body's choice wins over its occurrence's; an occurrence's replaces the same choices within it. A field given as null follows the view again; reset removes the choice (an occurrence's with those within it). Every body the view shows still hides the others' lines. A base view, or a view with a style of its own; projected, section and detail views that take their parent's style take its choices. A section draws no hidden lines. One undo step.</p>
+<p>A command of <a href="../topics/lines-of-a-view.html#hidden-and-tangent-edges-per-body">Lines of a view › Hidden and tangent edges per body</a>. Run as <code>{&quot;cmd&quot;: &quot;edit_drawing_body_edges&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>drawing</code></td><td>string</td><td></td><td></td><td>yes</td><td>The drawing: its id (D1) or name</td></tr>
+<tr><td><code>view</code></td><td>integer</td><td></td><td></td><td>yes</td><td>The view by its id in the drawing (the drawing query lists them)</td></tr>
+<tr><td><code>body</code></td><td>string</td><td></td><td></td><td>no</td><td>The body (F2.b0)</td></tr>
+<tr><td><code>hidden</code></td><td>boolean or null</td><td></td><td></td><td>no</td><td>True: its hidden lines drawn; false: not; null: as the view's Hidden Edges; null sets it back to its default</td></tr>
+<tr><td><code>occurrence</code></td><td>string</td><td></td><td></td><td>no</td><td>The occurrence path that places the body (O1/O4); alone, every body it places</td></tr>
+<tr><td><code>reset</code></td><td>boolean</td><td></td><td><code>false</code></td><td>no</td><td>The view's own Hidden Edges and Tangent Edges again: the choice removed</td></tr>
+<tr><td><code>tangent</code></td><td>boolean or null</td><td></td><td></td><td>no</td><td>True: its tangent lines drawn; false: not; null: as the view's Tangent Edges; null sets it back to its default</td></tr>
+</tbody></table></div>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;body&quot;: &quot;F6.b0&quot;,
+  &quot;cmd&quot;: &quot;edit_drawing_body_edges&quot;,
+  &quot;drawing&quot;: &quot;D1&quot;,
+  &quot;hidden&quot;: true,
+  &quot;occurrence&quot;: &quot;O2&quot;,
+  &quot;view&quot;: 1
+}</code></pre>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;edit_drawing_body_edges&quot;,
+  &quot;drawing&quot;: &quot;D1&quot;,
+  &quot;occurrence&quot;: &quot;O3&quot;,
+  &quot;tangent&quot;: false,
+  &quot;view&quot;: 1
+}</code></pre>
+<h2 id="result">Result</h2>
+<p>drawing, view, body_edges (the view's choices).</p>
+<p><code>drawing</code>, <code>view</code>, <code>body_edges</code> (the view's choices as kept); undo step <code>Edit hidden and tangent edges in view 1 of Drawing1</code> or <code>Use view style in view 1 of Drawing1</code>; nothing changed, no step</p>
+<h2 id="in-the-reference">In the reference</h2>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;edit_drawing_body_edges&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;view&quot;: 1, &quot;body&quot;: &quot;F6.b0&quot;, &quot;occurrence&quot;: &quot;O2&quot;, &quot;hidden&quot;: true}
+→ {&quot;drawing&quot;: &quot;D1&quot;, &quot;view&quot;: 1, &quot;body_edges&quot;: [{&quot;body&quot;: &quot;F6.b0&quot;, &quot;occurrence&quot;: &quot;O2&quot;, &quot;hidden&quot;: true}]}
+{&quot;cmd&quot;: &quot;edit_drawing_body_edges&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;view&quot;: 1, &quot;occurrence&quot;: &quot;O3&quot;, &quot;tangent&quot;: false}
+{&quot;cmd&quot;: &quot;edit_drawing_body_edges&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;view&quot;: 1, &quot;body&quot;: &quot;F6.b0&quot;, &quot;occurrence&quot;: &quot;O2&quot;, &quot;hidden&quot;: null}
+{&quot;cmd&quot;: &quot;edit_drawing_body_edges&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;view&quot;: 1, &quot;occurrence&quot;: &quot;O3&quot;, &quot;reset&quot;: true}</code></pre>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/lines-of-a-view.html#hidden-and-tangent-edges-per-body">Lines of a view › Hidden and tangent edges per body</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
+</body>
+</html>

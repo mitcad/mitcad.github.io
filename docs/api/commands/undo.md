@@ -6,7 +6,9 @@ A command of [Commands › Undo, revisions and the saved state](../topics/comman
 
 ## Fields
 
-No fields besides `cmd`.
+| Field | Type | Unit | Default | Required | Description |
+|---|---|---|---|---|---|
+| `keep_redo` | boolean |  | `true` | no | False drops the step undone instead of keeping it for redo (an action taken back as if it had not been made); the redo steps already there stay |
 
 - Runs alone, not in a model_command array.
 
@@ -18,14 +20,28 @@ No fields besides `cmd`.
 }
 ```
 
+```json
+{
+  "cmd": "undo",
+  "keep_redo": false
+}
+```
+
 ## Result
 
 label (null when there was none).
 
-`label` of the step, or null
+`label`: the label of the step taken back, or null when there is none. The state before the step becomes the state again and the step goes on the redo stack. With `keep_redo: false` the step is dropped instead of kept for `redo`, and the redo steps already there stay: an action taken back as if it had not been made (the Browser's eye swipe cancelled with Esc)
+
+## In the reference
+
+- The `document` query ([Queries](../topics/queries.md)) gives the labels of the steps `undo` and `redo` would take (`undo`, `redo`; null for none, and while a design is edited in place for a step made before the mode), `redo_revision` (the revision of the state `redo` brings back, which no other state had: it tells two redo steps with the same label apart) and `undo_depth` (the number of undo steps).
+- Over MCP, `undo` and `redo` run alone, not in a `model_command` array.
+- Classes (Classes of commands and queries): `undo`, `redo` and `merge_undo` are model commands; `undo` or `redo` is file IO when the state it restores has a sketch text whose font file is not stored in the design (computing it reads the font). `mark_saved` is file IO; `begin_command`, `restore_command` and `discard_command` are internal (the application's own).
 
 ## Also described in
 
 - [Commands](../topics/commands.md)
 - [Queries](../topics/queries.md)
-- [Paste a sketch as a new sketch](../topics/paste-a-sketch-as-a-new-sketch.md)
+- [Commands › Undo, revisions and the saved state](../topics/commands.md#undo-revisions-and-the-saved-state)
+- [Sketch commands › Paste a sketch as a new sketch](../topics/sketch-commands.md#paste-a-sketch-as-a-new-sketch)

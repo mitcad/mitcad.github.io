@@ -1,5 +1,0 @@
-# Near misses in a union of many, and cuts of bodies a micrometre apart
-
-Before a union of 8 or more bodies whose boxes meet (a Combine's join, a pattern's `combine`), the bodies are looked at pair by pair for near misses: a vertex of one lying near a face of the other but not on it (farther than their tolerances together, at most 1e-3 mm). Those pairs, and the bodies linked to them that way, are united first, with the fuzzy value of [Unions of many bodies](../topics/unions-of-many-bodies-and-empty-results.md) where their exact union is wrong, and the union of all is then made once. A Combine's cut or intersection whose result the geometry kernel left pieces of unused is made again the same way, with the smallest fuzzy value from 1e-4 mm up to 1e-3 mm (or the join tolerance) that leaves nothing unused; where none does, the exact result stands.
-
-A cut of one of its back plates by the other, whose side walls lie 1e-4 mm apart, gave the plate whole or nothing, and their intersection was empty.

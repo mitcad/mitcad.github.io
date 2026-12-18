@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="measurements"><code>measurements</code></h1>
 <p>Lists the measurements kept in the design with their definitions and their values measured at the timeline marker.</p>
@@ -19,9 +19,10 @@
 <h2 id="refusals-and-errors">Refusals and errors</h2>
 <ul>
 <li><strong>Kept.</strong> <code>add_measurement</code> measures the picks first and refuses those that are not there (<code>the measurement's picks: …</code>) and a kind they do not have (<code>the picks have no offset; they have distance, angle</code>).</li>
-<li><code>set_measurement_kind</code> refuses a kind the picks do not have now.</li></ul>
+<li><code>set_measurement_kind</code> refuses a kind the picks do not have now.</li>
+<li>The picks are placed and refused as the <code>measure</code> query's (<a href="../topics/measure.html#selections-by-names-and-as-entities">Selections by names and as entities</a>).</li></ul>
 <h2 id="in-the-reference">In the reference</h2>
-<p>Each has a <code>name</code> (<code>Distance1</code>, <code>Angle1</code>, …), a <code>color</code> (<code>#rrggbb</code>, or <code>auto</code>: <a href="../topics/annotations-look-text-height-auto-colour-and-placement.html">Annotations' look</a>), a light bulb (<code>visible</code>), the <code>kind</code> of value it shows and one or two picks <code>a</code> and <code>b</code>, given as the <code>measure</code> query's selections as fields (<em>Analysis queries</em>: <code>{&quot;body&quot;, &quot;face&quot; | &quot;edge&quot; | &quot;vertex&quot;, &quot;occurrence&quot;}</code> or <code>{&quot;datum&quot;, &quot;occurrence&quot;}</code>). The picks refer to geometry by topological names, so a measurement follows the model: it is measured at the timeline marker whenever it is asked for, as the <code>measure</code> query measures its picks (in the design's coordinates, <em>Measure in the design</em>, <em>Measure with axes</em>).</p>
+<p>Measurements kept in the design are <a href="../topics/annotations.html">Annotations</a>, and these commands are their short forms: the application's Annotations window. Each has a <code>name</code> (<code>Distance1</code>, <code>Angle1</code>, …), a <code>color</code> (<code>#rrggbb</code>, or <code>auto</code>: <a href="../topics/annotations-look-text-height-auto-colour-and-placement.html">Annotations' look</a>), a light bulb (<code>visible</code>), the <code>kind</code> of value it shows and one or two picks <code>a</code> and <code>b</code>, given as the <code>measure</code> query's selections as fields (<code>{&quot;body&quot;, &quot;face&quot; | &quot;edge&quot; | &quot;vertex&quot;, &quot;occurrence&quot;}</code> or <code>{&quot;datum&quot;, &quot;occurrence&quot;}</code>). The picks refer to geometry by topological names, so a measurement follows the model: it is measured at the timeline marker whenever it is asked for, as the <code>measure</code> query measures its picks (in the design's coordinates, <a href="../topics/measure.html#measure-in-the-design">Measure in the design</a>, <a href="../topics/measure.html#measure-with-axes">Measure with axes</a>).</p>
 <div class="table"><table>
 <thead><tr><th>Command</th><th>Fields</th><th>Result</th></tr></thead>
 <tbody>
@@ -45,8 +46,8 @@
 <tr><td><code>diameter</code></td><td>one with a circle</td><td>twice the radius, mm</td><td><code>Diameter&lt;n&gt;</code></td></tr>
 </tbody></table></div>
 <ul>
-<li><strong>Kept.</strong> <code>add_measurement</code> measures the picks first and refuses those that are not there (<code>the measurement's picks: …</code>) and a kind they do not have (<code>the picks have no offset; they have distance, angle</code>). Without a <code>kind</code> it takes the first the picks have of: a circle's <code>diameter</code> (an arc's <code>radius</code>); of two picks <code>offset</code>, then <code>axis_distance</code>, then <code>center_distance</code>, then <code>distance</code> (each when longer than 1e-6 mm), then <code>angle</code> (two picks that touch), else <code>distance</code>. One pick without a circle has nothing to keep. Names are the measurements' own (an analysis or a body may have the same). <code>set_measurement_kind</code> refuses a kind the picks do not have now.</li>
-<li><strong>Nothing recomputed.</strong> The commands are undo steps that change no geometry and recompute nothing. The measurements are saved in the design file (<code>&quot;measurements&quot;: [{&quot;name&quot;, &quot;kind&quot;, &quot;color&quot;, &quot;visible&quot; (only when false), &quot;a&quot;, &quot;b&quot;}]</code>, left out when there are none; as <code>&quot;annotations&quot;</code> once one has a field of the annotations, <em>Annotations</em> below; their values are not stored), the comparison of versions lists them by name, and Move to another parent rewrites their picks' occurrence paths.</li></ul>
+<li><strong>Kept.</strong> <code>add_measurement</code> measures the picks first and refuses those that are not there (<code>the measurement's picks: …</code>) and a kind they do not have (<code>the picks have no offset; they have distance, angle</code>). Without a <code>kind</code> it takes the first the picks have of: a circle's <code>diameter</code> (an arc's <code>radius</code>); of two picks <code>offset</code>, then <code>axis_distance</code>, then <code>center_distance</code>, then <code>distance</code> (each when longer than 1e-6 mm), then <code>angle</code> (two picks that touch), else <code>distance</code>. One pick without a circle has nothing to keep. Names are the measurements' own (an analysis or a body may have the same). <code>set_measurement_kind</code> refuses a kind the picks do not have now. The picks are placed and refused as the <code>measure</code> query's (<a href="../topics/measure.html#selections-by-names-and-as-entities">Selections by names and as entities</a>).</li>
+<li><strong>Nothing recomputed.</strong> The commands are undo steps that change no geometry and recompute nothing. The measurements are saved in the design file (<code>&quot;measurements&quot;: [{&quot;name&quot;, &quot;kind&quot;, &quot;color&quot;, &quot;visible&quot; (only when false), &quot;a&quot;, &quot;b&quot;}]</code>, left out when there are none; as <code>&quot;annotations&quot;</code> once one has a field of the annotations; their values are not stored), the comparison of versions lists them by name, and Move to another parent rewrites their picks' occurrence paths.</li></ul>
 <p>The <code>measurements</code> query (the same as <code>annotations</code>) lists them in the order added: the file form (<code>name</code>, <code>kind</code>, <code>color</code>, <code>visible</code>, <code>a</code>, <code>b</code>, and the annotations' fields) and, measured at the marker:</p>
 <ul>
 <li><code>values</code>: every value the picks have now, by kind (<code>{&quot;distance&quot;: 40, &quot;angle&quot;: 0, &quot;offset&quot;: 40}</code>);</li>
@@ -57,15 +58,14 @@
 <ul>
 <li><strong>Hidden ones only when asked.</strong> A hidden one (<code>&quot;visible&quot;: false</code>) is not drawn, so it is not measured: it is listed in its file form with <code>&quot;measured&quot;: false</code> and without <code>values</code>, <code>value</code>, the geometry, <code>label</code> (a leader's <code>label</code> stays) and <code>deviations</code>; <code>error</code> only when a pick's body or datum is not there at the marker (known without measuring). <code>{&quot;query&quot;: &quot;annotations&quot;, &quot;measure_hidden&quot;: true}</code> (or <code>measurements</code>) measures them too, answering every one as shown ones are answered; the application asks so for its Annotations window and the editor of one.</li>
 <li><strong>Measured again only when changed.</strong> The model keeps what each pair of picks gave, keyed by the picks as named, each picked body's shape version (the recompute's, which changes whenever the shape does: the <code>bodies</code> query's <code>version</code>), its component and placement, and each picked datum as placed. A command that changes none of these — a rename, a colour, a light bulb, a change to other bodies, an annotation hidden or shown — answers from what was kept; an undo back to a shape measured before as well. Failures are measured again each time. The last 256 kept are held, in memory only, or twice as many as there are annotations when that is more, so that every annotation's picks and plane's pick stay kept.</li>
-<li>Two planar faces in parallel planes are measured from a few points of each (a point inside it, its vertices) whose foot on the other's plane lies in the other face: the gap of the planes, with that point and its foot as the closest points, instead of the general distance of every edge and vertex of the two faces (seconds for two walls with rows of holes); when no such point is found, the general distance. The <code>measure</code> query's two faces take the same way.</li></ul>
+<li>Two planar faces in parallel planes are measured as the <code>measure</code> query measures them (a few points of each whose foot lies in the other face, else the general distance).</li></ul>
 <p>The application (<em>Measurement objects</em>, <em>Annotations</em>) keeps a measurement from the Measure panel, lists them in its Annotations window, draws the shown ones in the view and in its snapshots.</p>
 <h2 id="also-described-in">Also described in</h2>
 <ul>
 <li><a href="../topics/queries.html">Queries</a></li>
-<li><a href="../topics/annotations-scoped-to-the-shown-bodies-and-the-edited-feature.html">Annotations scoped to the shown bodies and the edited feature</a></li>
 <li><a href="../topics/annotations.html">Annotations</a></li>
-<li><a href="../topics/annotations.html#datums-and-feature-control-frames">Annotations › Datums and feature control frames</a></li></ul>
+<li><a href="../topics/annotations.html#annotations-1">Annotations › <code>annotations</code></a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

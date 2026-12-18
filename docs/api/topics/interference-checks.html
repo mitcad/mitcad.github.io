@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interference checks – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
+<main>
+<h1 id="interference-checks">Interference checks</h1>
+<p>The <code>interference</code> query, an interference check kept in the document as an <a href="../topics/analyses.html">analysis</a> and the <code>analysis_shape</code> request <code>interference</code> check bodies against each other for overlaps. Those names belong to the construction and measure topic (<code>construction-measure.md</code>); this section gives what they do in an assembly: where the bodies are placed, and the kept check.</p>
+<h2 id="interference-where-the-design-places-the-bodies">Interference where the design places the bodies</h2>
+<p>The <code>interference</code> query, a kept interference check and the <code>analysis_shape</code> request <code>interference</code> check each body where the design places it, as <code>measure</code> and <code>assembly_path</code> do: a body of a component is moved by its occurrence's transform (nested occurrences' translations and rotations, a flexed joint's position) before the pairs are checked, so moving an occurrence moves its bodies in the check. A component placed twice is two bodies to check, also against each other: two placements of one body can overlap, also in a design with a single body definition.</p>
+<p>What the check takes:</p>
+<ul>
+<li>no <code>bodies</code>: every placement of every body at the marker, each where it is placed (a machined occurrence's pieces in place of the bodies they stand for);</li>
+<li>a body uid (<code>&quot;F2.b0&quot;</code>): every placement of that body; a body of a component placed nowhere is checked where it is made;</li>
+<li><code>{&quot;body&quot;: &quot;F2.b0&quot;, &quot;occurrence&quot;: &quot;O1/O4&quot;}</code>: that one placement (the path by ids or names, as <code>measure</code> takes it); an occurrence that does not place the body's component is refused, naming where it is placed.</li></ul>
+<p>A placement given twice (also once by its uid and once at an occurrence) is checked once by the query; a kept check refuses such a list (<code>the interference check lists a body more than once</code>). <code>bodies</code> in the answer counts the placements checked. Each pair keeps <code>a</code>, <code>b</code> (body uids), <code>names</code> and <code>volume</code>; where a component places either body it adds <code>occurrences</code> (the two paths from the root by ids, <code>&quot;&quot;</code> for a root body) and <code>occurrence_names</code> (the same by names), which tell two placements of one body apart. A design with only root bodies answers without <code>occurrences</code> and <code>occurrence_names</code>. The minimum volume counts as for any check, and a Cancel of the model job rejects it; where one rigid motion places every body checked (a design whose bodies are all in one placed component, or all in the root) the bodies are checked where they are made, without moved copies.</p>
+<p><code>analysis_shape</code> <code>interference</code> takes <code>a</code> and <code>b</code> as uids or <code>{&quot;body&quot;, &quot;occurrence&quot;}</code> (a uid: its component's only placement) and gives their overlap in the design's coordinates, which the application draws as it is.</p>
+<p>The application's Inspect › Interference sends each picked body with its occurrence, keeps it so in the check, shows each side of a pair with its occurrence's names, and draws each pair's overlap where the two placements meet.</p>
+<h2 id="interference-checks-kept-as-analyses">Interference checks kept as analyses</h2>
+<p>An interference check is the <code>interference</code> query's check kept as an <a href="../topics/analyses.html">analysis</a>, so that the same check runs again while the design changes: <code>&quot;type&quot;: &quot;interference&quot;</code> (default names <code>Interference1</code>, <code>Interference2</code>, …) with <code>bodies</code>, the bodies checked against each other (each once: a plain body as its uid, a body picked at an occurrence as <code>{&quot;body&quot;, &quot;occurrence&quot;}</code> by ids, as <a href="../topics/interference-checks.html#interference-where-the-design-places-the-bodies">Interference where the design places the bodies</a> says). Without <code>bodies</code> (left out or empty) it checks every body at the timeline marker when it runs, so bodies added after it was kept are checked too. It changes no body and no feature. A design file whose check lists plain uids only reads as it is.</p>
+<pre><code class="language-json">{&quot;type&quot;: &quot;interference&quot;, &quot;bodies&quot;: [&quot;F2.b0&quot;, &quot;F4.b0&quot;]}
+{&quot;type&quot;: &quot;interference&quot;, &quot;bodies&quot;: [{&quot;body&quot;: &quot;F2.b0&quot;, &quot;occurrence&quot;: &quot;O1&quot;}, {&quot;body&quot;: &quot;F2.b0&quot;, &quot;occurrence&quot;: &quot;O2&quot;}]}</code></pre>
+<ul>
+<li><strong>Not drawn.</strong> It is not drawn in the view: <code>add_analysis</code> keeps it not shown and leaves the shown analysis shown; <code>edit_analysis</code> with <code>&quot;visible&quot;: true</code> and <code>set_analysis_visible</code> showing it are refused in words (<code>an interference check is not shown in the view: open it to run it</code>); hiding it changes nothing. Its file form always has <code>&quot;visible&quot;: false</code>; a file that leaves <code>visible</code> out loads it not shown, and a shown section after it stays shown.</li>
+<li><strong>Running it.</strong> The <code>interference</code> query with <code>name</code> runs a kept check on its bodies and answers as for <code>bodies</code> given; with both <code>name</code> and <code>bodies</code> it is refused, as is a name that is no interference check.</li>
+<li><strong>Refused definitions.</strong> Other fields of the definition, and a body listed twice, are refused in commands and in design files. <code>add_analysis</code> and <code>edit_analysis</code> refuse a body that is not there at the marker.</li>
+<li><strong>A body that is gone.</strong> While a kept check's body is gone (deleted, or past the marker) the <code>analyses</code> query gives its <code>error</code> in words without the body's id (<code>one of its bodies is not in the design at the timeline marker: edit the check to choose its bodies again</code>, <code>2 of its bodies are not in the design at the timeline marker: …</code>), the query by its name is refused with the same words, and the check stays until it is edited or the body comes back (an undo). A body kept with its occurrence counts as gone, in the same words and in the same count, also while that occurrence does not place the body's component (the occurrence deleted, or placing another component).</li>
+<li><strong>Reparenting.</strong> Moving an occurrence into another component (<code>reparent_occurrence</code>) rewrites the kept paths through it.</li></ul>
+<p>The application's Inspect › Interference (&quot;Interference checks kept in the Analysis folder&quot;) keeps the check on OK and opens it from the Analysis folder to run it again.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
+</body>
+</html>

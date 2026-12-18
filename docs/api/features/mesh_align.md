@@ -2,7 +2,7 @@
 
 The mesh `body` moved by a rigid move onto `target` (another body: a mesh body, or a solid or surface body by its faces' triangles within 0.01 mm), as a new mesh body:
 
-A feature definition of type `mesh_align` is the `def` of [add_feature](../commands/add_feature.md) and [edit_feature](../commands/edit_feature.md), and what the `feature` query gives; its section: [Mesh tools: Smooth, Combine, Offset and Shell, Align, Plane Cut › Align](../topics/mesh-tools-smooth-combine-offset-and-shell-align-plane-cut.md#align).
+A feature definition of type `mesh_align` is the `def` of [add_feature](../commands/add_feature.md) and [edit_feature](../commands/edit_feature.md), and what the `feature` query gives; its section: [Mesh tools for reverse engineering › Align: mesh_align](../topics/mesh-tools-for-reverse-engineering.md#align-mesh_align).
 
 ## Fields
 

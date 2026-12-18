@@ -7,13 +7,21 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="scale_pattern"><code>scale_pattern</code></h1>
-<p>Copies scaled where they are (FreeCAD's Scaled transformation alone or first in a MultiTransform): element e of <code>quantity</code> is the objects scaled by 1 + (scale − 1) · e / (quantity − 1) about the…</p>
-<p>A feature definition of type <code>scale_pattern</code> is the <code>def</code> of <a href="../commands/add_feature.html">add_feature</a> and <a href="../commands/edit_feature.html">edit_feature</a>, and what the <code>feature</code> query gives; its section: <a href="../topics/scale-pattern.html">Scale Pattern</a>.</p>
+<p>Copies scaled where they are: element e of <code>quantity</code> is the objects scaled by 1 + (scale − 1) · e / (quantity − 1) about the centre of mass of the first object (a feature's tool, the first body);…</p>
+<p>A feature definition of type <code>scale_pattern</code> is the <code>def</code> of <a href="../commands/add_feature.html">add_feature</a> and <a href="../commands/edit_feature.html">edit_feature</a>, and what the <code>feature</code> query gives; its section: <a href="../topics/feature-definitions.html#scale_pattern">Feature definitions › Patterns › scale_pattern</a>.</p>
 <h2 id="fields">Fields</h2>
-<p>The section below describes its fields.</p>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>objects</code></td><td></td><td></td><td></td><td></td><td>bodies or features; not faces, fillets, chamfers or sheet features.</td></tr>
+<tr><td><code>quantity</code>, <code>scale</code></td><td></td><td></td><td></td><td></td><td>(a factor; it must be positive).</td></tr>
+<tr><td><code>compute</code>, <code>original_bodies</code>, <code>combine</code>, <code>combine_any</code></td><td></td><td></td><td></td><td></td><td>(bodies) and <code>suppressed_elements</code> as for patterns; copies of bodies are new bodies <code>&lt;pattern&gt;.b&lt;k&gt;</code>, faces <code>&lt;pattern&gt;:inst&lt;e&gt;(&lt;face&gt;)</code>.</td></tr>
+<tr><td><code>scale_center</code>, <code>scales</code></td><td></td><td></td><td></td><td>no</td><td>(one run per element by default) and <code>skipped_copies</code> as for patterns.</td></tr>
+</tbody></table></div>
+<p>Lengths are in mm and angles in radians; every length, angle, count and factor is a value (a number or an expression). A blank Required means the reference does not say; <code>type</code> is always required.</p>
 <h2 id="example">Example</h2>
 <pre><code class="language-json">{&quot;type&quot;: &quot;scale_pattern&quot;, &quot;objects&quot;: {&quot;type&quot;: &quot;features&quot;, &quot;features&quot;: [&quot;F4&quot;]},
  &quot;quantity&quot;: 3, &quot;scale&quot;: 1.5, &quot;compute&quot;: &quot;identical&quot;}
@@ -24,9 +32,14 @@
  &quot;quantity&quot;: 3, &quot;scale&quot;: 1.5, &quot;compute&quot;: &quot;identical&quot;}
 {&quot;type&quot;: &quot;scale_pattern&quot;, &quot;objects&quot;: {&quot;type&quot;: &quot;bodies&quot;, &quot;bodies&quot;: [&quot;F2.b0&quot;]},
  &quot;quantity&quot;: 2, &quot;scale&quot;: 0.5, &quot;combine&quot;: false}</code></pre>
-<p>Copies scaled where they are (FreeCAD's Scaled transformation alone or first in a MultiTransform): element e of <code>quantity</code> is the objects scaled by 1 + (scale − 1) · e / (quantity − 1) about the centre of mass of the first object (a feature's tool, the first body); element 0 is the original. Otherwise a pattern whose elements do not move: <code>objects</code> (bodies, features; not faces, fillets, chamfers or sheet features), <code>compute</code>, <code>original_bodies</code>, <code>combine</code> (bodies) and <code>suppressed_elements</code> as there; copies of bodies are new bodies <code>&lt;pattern&gt;.b&lt;k&gt;</code>, faces <code>&lt;pattern&gt;:inst&lt;e&gt;(&lt;face&gt;)</code>. A pattern or mirror of it (patterns of patterns) places its scaled copies, so that a scale pattern and then a rectangular pattern of it give every scaled copy at every place. A factor must be positive. <code>scale_center</code>, <code>scales</code> (one run per element by default) and <code>skipped_copies</code> as for patterns.</p>
-<p>The patterns' and the mirror's <code>scale</code> scales the copies they make instead of adding scaled ones: each copy (of an inner pattern's copies too) about its own centre by its element's (or its run's, <code>scale_groups</code>, over <code>scale_copies</code>) factor; <code>scales</code> multiply.</p>
+<p>Copies scaled where they are: element e of <code>quantity</code> is the objects scaled by 1 + (scale − 1) · e / (quantity − 1) about the centre of mass of the first object (a feature's tool, the first body); element 0 is the original. Otherwise a <a href="../topics/feature-definitions.html#patterns">pattern</a> whose elements do not move:</p>
+<ul>
+<li><code>objects</code>: bodies or features; not faces, fillets, chamfers or sheet features.</li>
+<li><code>quantity</code>, <code>scale</code> (a factor; it must be positive).</li>
+<li><code>compute</code>, <code>original_bodies</code>, <code>combine</code> and <code>combine_any</code> (bodies) and <code>suppressed_elements</code> as for patterns; copies of bodies are new bodies <code>&lt;pattern&gt;.b&lt;k&gt;</code>, faces <code>&lt;pattern&gt;:inst&lt;e&gt;(&lt;face&gt;)</code>.</li>
+<li><code>scale_center</code>, <code>scales</code> (one run per element by default) and <code>skipped_copies</code> as for patterns.</li></ul>
+<p>A pattern or mirror of a scale pattern places its scaled copies, so a scale pattern and then a rectangular pattern of it give every scaled copy at every place. The <code>scale</code> of the other patterns and of a mirror scales the copies they make instead of adding scaled ones: each copy (of an inner pattern's copies too) about its own centre by its element's (or its run's) factor; <code>scales</code> multiply. A scale pattern keeps every copy.</p>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

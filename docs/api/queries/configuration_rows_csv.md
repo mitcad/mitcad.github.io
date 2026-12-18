@@ -2,7 +2,7 @@
 
 Gives the rows of a closed configuration table as CSV.
 
-A query of [Filling a closed table](../topics/filling-a-closed-table.md). Asked as `{"query": "configuration_rows_csv", …}`.
+A query of [Configurations: options, rows and rules › Filling a closed table](../topics/configurations-options-rows-and-rules.md#filling-a-closed-table). Asked as `{"query": "configuration_rows_csv", …}`.
 
 ## Fields
 
@@ -20,13 +20,7 @@ none
 
 `csv`: the rows as CSV, `rows`: their number
 
-## Refusals and errors
-
-- **Add Option on a closed table with rows** is `set_configurations` with the option in `options` and every row's value of it (the application gives each row the parameter's current value, a parameter column keeps its rows' values): a closed table refuses an option that a row has no value of (`M3: no value for Color`).
-
 ## In the reference
-
-The preview and the import answer:
 
 ```json
 {"query": "configuration_rows_csv"}
@@ -34,8 +28,8 @@ The preview and the import answer:
 {"cmd": "import_configuration_rows_csv", "csv": "size,d [mm],k [mm]\r\nM3,3,1.86\r\n"}
 ```
 
-**Add Option on a closed table with rows** is `set_configurations` with the option in `options` and every row's value of it (the application gives each row the parameter's current value, a parameter column keeps its rows' values): a closed table refuses an option that a row has no value of (`M3: no value for Color`).
+The file is read as a table CSV is ([Tables as CSV](../topics/tables.md#tables-as-csv): UTF-8, RFC 4180 quoting, semicolons, units in the header's brackets, decimal commas, inferred columns, free names, at most 10 000 rows and 100 columns).
 
 ## Also described in
 
-- [Filling a closed table](../topics/filling-a-closed-table.md)
+- [Configurations: options, rows and rules › Filling a closed table](../topics/configurations-options-rows-and-rules.md#filling-a-closed-table)

@@ -26,9 +26,11 @@ A command of [Components and occurrences › Component commands and queries](../
 
 components (feature, component, name each).
 
-`components`: `feature`, `component`, `name`
+`components`, one per body: `feature` (its `component_from_bodies`), `component`, `name`
 
 ## Also described in
 
-- [Components and occurrences](../topics/components-and-occurrences.md)
 - [Gear Drive](../topics/gear-drive.md)
+- [Components and occurrences](../topics/components-and-occurrences.md)
+- [Components and occurrences › Component features: component_from_bodies, capture_position](../topics/components-and-occurrences.md#component-features-component_from_bodies-capture_position)
+- [Moving features and occurrences between components](../topics/moving-features-and-occurrences-between-components.md)

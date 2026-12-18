@@ -2,7 +2,7 @@
 
 Copies of points and curves about an axis and a second one, bound to their originals.
 
-A command of [Mirror and patterns in a 3D sketch](../topics/mirror-and-patterns-in-a-3d-sketch.md). Run as `{"cmd": "sketch3d.circular_pattern", …}`.
+A command of [3D sketch commands › Mirrors and patterns in a 3D sketch](../topics/3d-sketch-commands.md#mirrors-and-patterns-in-a-3d-sketch). Run as `{"cmd": "sketch3d.circular_pattern", …}`.
 
 ## Fields
 
@@ -57,4 +57,4 @@ as `sketch3d.mirror`'s, `Circular Pattern in 3DSketch1`
 
 ## Also described in
 
-- [Mirror and patterns in a 3D sketch](../topics/mirror-and-patterns-in-a-3d-sketch.md)
+- [3D sketch commands › Mirrors and patterns in a 3D sketch](../topics/3d-sketch-commands.md#mirrors-and-patterns-in-a-3d-sketch)

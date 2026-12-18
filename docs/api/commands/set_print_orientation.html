@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="set_print_orientation"><code>set_print_orientation</code></h1>
 <p>Sets how a body lies on the print bed: a planar face of it that goes down, or a direction in the body's own coordinates that points down onto the bed (it needs no face, so it stays where an option of the design changes the body's faces). It replaces the body's print bed face or direction; neither takes it away. The 3MF, STL and OBJ exports on the bed, the print plates and Print Analysis lay the body so.</p>
@@ -41,7 +41,7 @@
 }</code></pre>
 <h2 id="result">Result</h2>
 <p>print_orientation (face and faces, or down; error when it cannot be used), null when taken away.</p>
-<p><code>print_orientation</code> as the <code>bodies</code> query gives it (null when taken away); undo step <code>Set Print Orientation of Body1</code> / <code>Clear Print Orientation of Body1</code> unless nothing changes; it recomputes nothing but print-shaped and print-bridged holes, as <code>set_print_bed_face</code></p>
+<p><code>print_orientation</code> as the <code>bodies</code> query gives it (null when taken away); undo step <code>Set Print Orientation of Body1</code> / <code>Clear Print Orientation of Body1</code> unless nothing changes; it recomputes what <code>set_print_bed_face</code> recomputes: print-shaped and print-bridged holes and splits for the print bed</p>
 <h2 id="in-the-reference">In the reference</h2>
 <pre><code class="language-json">{&quot;cmd&quot;: &quot;set_print_orientation&quot;, &quot;uid&quot;: &quot;F2.b0&quot;, &quot;down&quot;: [0, 0, 1]}
 → {&quot;print_orientation&quot;: {&quot;down&quot;: [0.0, 0.0, 1.0]}}
@@ -52,6 +52,6 @@
 <ul>
 <li><a href="../topics/a-bodys-print-orientation.html">A body's print orientation</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Optimize Design: unused resources – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
+<main>
+<h1 id="optimize-design-unused-resources">Optimize Design: unused resources</h1>
+<p>What a design keeps that nothing in it uses, with what each item adds to the design file, and their removal in one undo step. The application's Optimize Design… window shows them (app/COMMANDS.md, &quot;Optimize Design…&quot;).</p>
+<div class="table"><table>
+<thead><tr><th>Query</th><th>Fields</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>unused_resources</code></td><td></td><td><code>{&quot;kinds&quot;: [{&quot;kind&quot;, &quot;items&quot;: [{&quot;id&quot;, &quot;name&quot;, &quot;bytes&quot;, &quot;freed_by&quot;}], &quot;bytes&quot;}], &quot;bytes&quot;}</code>, the kinds in the order below, a kind without unused items left out</td></tr>
+</tbody></table></div>
+<div class="table"><table>
+<thead><tr><th>Command</th><th>Fields</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>remove_unused_resources</code></td><td><code>items</code>: <code>{&quot;kind&quot;, &quot;id&quot;}</code> as the query lists them</td><td><code>removed</code> (<code>{&quot;kind&quot;, &quot;id&quot;}</code> in the kinds' order) and <code>bytes</code>, what they added to the file as the query counts it for these items; one undo step <code>Optimize Design</code> that recomputes nothing</td></tr>
+</tbody></table></div>
+<pre><code class="language-json">{&quot;query&quot;: &quot;unused_resources&quot;}</code></pre>
+<div class="table"><table>
+<thead><tr><th><code>kind</code></th><th>Item</th><th><code>id</code></th></tr></thead>
+<tbody>
+<tr><td><code>library_texture</code></td><td>a texture set fetched for a library appearance (<code>embed_library_texture</code>)</td><td>the library appearance's id</td></tr>
+<tr><td><code>appearance</code></td><td>a design's own appearance</td><td>its id</td></tr>
+<tr><td><code>material</code></td><td>a design's own material</td><td>its id</td></tr>
+<tr><td><code>print_profile</code></td><td>a printer or process profile</td><td>its id</td></tr>
+<tr><td><code>sketch_block</code></td><td>a sketch block</td><td>its number</td></tr>
+<tr><td><code>property_type</code></td><td>an own property type (not those the print settings keep for their profiles and keys)</td><td>its name</td></tr>
+<tr><td><code>cam_machine</code></td><td>a CAM machine</td><td>its id</td></tr>
+<tr><td><code>cam_post</code></td><td>a CAM post of the user's own the design keeps</td><td>its id</td></tr>
+<tr><td><code>cam_holder</code></td><td>a tool holder of the user's own the design keeps</td><td>its id</td></tr>
+<tr><td><code>table</code></td><td>a table</td><td>its name</td></tr>
+<tr><td><code>parameter</code></td><td>a user parameter</td><td>its name</td></tr>
+</tbody></table></div>
+<ul>
+<li><code>name</code>: as the design shows it. <code>bytes</code>: what the item adds to the file as the design's file form writes it: its entry, pretty-printed, plus the images that only it uses, as base64; an image shared with an item that stays is not counted, one shared by several listed items counts with the first. A material's hand-set purge volumes count with it. A library look's set that the save leaves out because nothing uses its look is not listed: the file does not hold it, so removing it would free nothing (it stays in the open design for undo and is gone once the design is opened again). A set that only unused items use is in the file and is listed with them (<code>freed_by</code>). Each kind's <code>bytes</code> is its items' sum, the answer's <code>bytes</code> all of them.</li>
+<li><strong>Used</strong> is anything in the design that names the item, read from the design's file form (so every place counts, also one added later: a body's or a face's appearance, a component's, a material's list, an occurrence's look, a linked body's record, a Flex item, a filament change, a plastic rule's material, a property's value, a CAM setup's machine, a machine's post, a tool's holder, …) and from the model's own checks where the use is no name in the file (a sketch block's instances, a property type's properties, a user parameter's users as <code>delete_parameter</code> counts them, a table's readers). An appearance, a material and a library look are named by their id or their name, also as a quoted literal in an expression (<code>'Oak'</code>: a binding, a parameter, a table cell or a configuration value can evaluate to it); a table and a user parameter by their name as a word of an expression; a CAM post as its controller <code>my:&lt;id&gt;</code>; a holder by its name, case and spaces free. When unsure, an item counts as used: a text that only happens to match keeps it. A copy's <code>based_on</code> is no use. The default material (<code>steel</code>), whose look a body without a material shows, is always used: the design's own copy of it and its library look's set.</li>
+<li><code>freed_by</code> (only when not empty): the listed items that alone use this one (an appearance that only an unused material lists, a parameter only an unused parameter's formula refers to); it can be removed only with them. The listing repeats until nothing more is freed; items that only use each other in a cycle stay.</li></ul>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;remove_unused_resources&quot;, &quot;items&quot;: [{&quot;kind&quot;: &quot;material&quot;, &quot;id&quot;: &quot;oak_copy&quot;},
+                                              {&quot;kind&quot;: &quot;library_texture&quot;, &quot;id&quot;: &quot;wood_walnut&quot;}]}</code></pre>
+<ul>
+<li>Undo brings every item back as it was (images, purge volumes, a set's texture) and redo removes them again.</li>
+<li>Each item is checked again: one that something uses other than the items removed with it (<code>The material Oak copy is in use: nothing was removed.</code>), an unknown one (<code>The design has no material oak_copy.</code>), an unknown kind (<code>There is no kind of unused item called …: the kinds are …</code>) or no item at all (<code>Choose at least one unused item to remove.</code>) is refused, and nothing is removed.</li>
+<li>A material takes its hand-set purge volumes with it, as <code>delete_material</code> does (a copy of a built-in material leaves the built-in one in its place). A library look's set goes as <code>embed_library_texture</code> with null takes it away, but as this undo step. Parameters go after those that refer to them, tables after the parameters that read them.</li>
+<li>The single-item deletes (<code>delete_appearance</code>, <code>delete_material</code>, <code>delete_print_profile</code>, <code>remove_sketch_block</code>, <code>remove_property_type</code>, <code>cam_machine_delete</code>, <code>cam_my_post_delete</code>, <code>delete_parameter</code>, <code>delete_table</code>) keep their own refusals.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
+</body>
+</html>

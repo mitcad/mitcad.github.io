@@ -18,8 +18,8 @@ No fields.
 
 ## Result
 
-`groups`: every group of user parameters, a parent before its subgroups, in the order they were made: `path`, `name` (its own), `parent` (`""` at the top), `parameters` (the names in it, not in its subgroups), its form fields (Parameter groups); `order`: the top level's
+`groups`: every group of user parameters, a parent before its subgroups, in the order they were made: `path`, `name` (its own), `parent` (`""` at the top), `parameters` (the names in it, not in its subgroups), its form fields ([Parameter groups](../topics/parameters.md#parameter-groups)); `order`: the top level's
 
 ## Also described in
 
-- [Parameter groups](../topics/parameter-groups.md)
+- [Parameters › Parameter groups](../topics/parameters.md#parameter-groups)

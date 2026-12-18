@@ -26,10 +26,10 @@ The reference has no example of it.
 
 ## In the reference
 
-- **Cancellation:** run inside a model job (the job's `RecomputeMonitor`, Progress and cancellation), `print_overhangs` and `print_thickness` check the job between bodies and the rays check it every 256 triangles; a cancelled one is rejected with `the computation was cancelled` and keeps nothing. Without a job (`mitcad-cli`) they run to the end.
+- **Cancellation:** run inside a model job (the job's `RecomputeMonitor`, Progress and cancellation), `print_overhangs` and `print_thickness` check the job between bodies and the rays check it every 256 triangles; a canceled one is rejected with `the computation was canceled` and keeps nothing. Without a job (`mitcad-cli`) they run to the end.
 
 ## Also described in
 
-- [Print analysis](../topics/print-analysis.md)
 - [Long live queries as model jobs](../topics/long-live-queries-as-model-jobs.md)
 - [Thickness analysis](../topics/thickness-analysis.md)
+- [Print analysis](../topics/print-analysis.md)

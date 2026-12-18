@@ -7,13 +7,20 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="component_from_bodies"><code>component_from_bodies</code></h1>
-<p><code>move_occurrence</code> takes the motions of <code>move</code> (rigid ones only) and is named <code>Move&lt;n&gt;</code> like moves of bodies; its points and axes may be on other components with the occurrence they were picked in…</p>
-<p>A feature definition of type <code>component_from_bodies</code> is the <code>def</code> of <a href="../commands/add_feature.html">add_feature</a> and <a href="../commands/edit_feature.html">edit_feature</a>, and what the <code>feature</code> query gives; its section: <a href="../topics/feature-definitions.html#component-features">Feature definitions › Component features</a>.</p>
+<p>The feature type <code>component_from_bodies</code>.</p>
+<p>A feature definition of type <code>component_from_bodies</code> is the <code>def</code> of <a href="../commands/add_feature.html">add_feature</a> and <a href="../commands/edit_feature.html">edit_feature</a>, and what the <code>feature</code> query gives; its section: <a href="../topics/components-and-occurrences.html#component-features-component_from_bodies-capture_position">Components and occurrences › Component features: component_from_bodies, capture_position</a>.</p>
 <h2 id="fields">Fields</h2>
-<p>The section below describes its fields.</p>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>component_from_bodies</code></td><td></td><td></td><td></td><td></td><td><code>bodies</code> (body uids of its own component).</td></tr>
+<tr><td><code>capture_position</code></td><td></td><td></td><td></td><td></td><td><code>positions</code>, each <code>occurrence</code> (an occurrence of the feature's component) and <code>transform</code> (3 or 4 rows of 4 numbers, in the occurrence's parent's coordinates).</td></tr>
+<tr><td><code>move_occurrence</code></td><td></td><td></td><td></td><td>no</td><td>(a feature of move, align, scale, shown here as context) takes the motions of <code>move</code> (rigid ones only) and is named <code>Move&lt;n&gt;</code> like moves of bodies; its points and axes may be on other components with…</td></tr>
+</tbody></table></div>
+<p>Lengths are in mm and angles in radians; every length, angle, count and factor is a value (a number or an expression). A blank Required means the reference does not say; <code>type</code> is always required.</p>
 <h2 id="example">Example</h2>
 <pre><code class="language-json">{&quot;type&quot;: &quot;component_from_bodies&quot;, &quot;bodies&quot;: [&quot;F2.b0&quot;]}
 {&quot;type&quot;: &quot;move_occurrence&quot;, &quot;occurrences&quot;: [&quot;O2&quot;],
@@ -26,8 +33,11 @@
  &quot;transform&quot;: {&quot;type&quot;: &quot;translate_xyz&quot;, &quot;x&quot;: 0, &quot;y&quot;: 0, &quot;z&quot;: 30}}
 {&quot;type&quot;: &quot;capture_position&quot;, &quot;positions&quot;: [{&quot;occurrence&quot;: &quot;O2&quot;,
  &quot;transform&quot;: [[1, 0, 0, 0], [0, 1, 0, -50], [0, 0, 1, 0]]}]}</code></pre>
-<p><code>move_occurrence</code> takes the motions of <code>move</code> (rigid ones only) and is named <code>Move&lt;n&gt;</code> like moves of bodies; its points and axes may be on other components with the occurrence they were picked in (<code>from_occurrence</code> …, <a href="../topics/feature-definitions.html#move-align-scale">move, align, scale</a>), a point on a moved occurrence where it was before the move; its optional <code>parent_occurrence</code> is the occurrence of its component (the moved occurrences' parent) they were picked through, which root-level points are taken through; <code>capture_position</code> is <code>Position&lt;n&gt;</code>. See <a href="../topics/components-and-occurrences.html">Components and occurrences</a>.</p>
+<ul>
+<li><code>component_from_bodies</code>: <code>bodies</code> (body uids of its own component). It makes a new component, placed where the bodies are, and the bodies move into it with their ids and names; <code>components_from_bodies</code> adds one per body. Its name is <code>ComponentFromBodies&lt;n&gt;</code>; the component is named after the body.</li>
+<li><code>capture_position</code>: <code>positions</code>, each <code>occurrence</code> (an occurrence of the feature's component) and <code>transform</code> (3 or 4 rows of 4 numbers, in the occurrence's parent's coordinates). It puts each occurrence at its captured placement and is named <code>Position&lt;n&gt;</code>; <code>set_occurrence_transform</code> with <code>&quot;capture&quot;: true</code> adds one at the marker.</li>
+<li><code>move_occurrence</code> (a feature of <a href="../topics/feature-definitions.html#motions-of-a-move">move, align, scale</a>, shown here as context) takes the motions of <code>move</code> (rigid ones only) and is named <code>Move&lt;n&gt;</code> like moves of bodies; its points and axes may be on other components with the occurrence they were picked in (<code>from_occurrence</code> …), a point on a moved occurrence where it was before the move; its optional <code>parent_occurrence</code> is the occurrence of its component (the moved occurrences' parent) they were picked through, which root-level points are taken through. Its free move by values and its pivot: <a href="../topics/components-and-occurrences.html#free-move-by-values">Free Move by values</a>, <a href="../topics/components-and-occurrences.html#free-moves-pivot">Free Move's Pivot</a>.</li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

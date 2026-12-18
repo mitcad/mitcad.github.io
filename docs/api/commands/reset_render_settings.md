@@ -2,7 +2,7 @@
 
 Gives the render settings their defaults.
 
-A command of [Commands › Render settings](../topics/commands.md#render-settings). Run as `{"cmd": "reset_render_settings", …}`.
+A command of [Render settings](../topics/render-settings.md). Run as `{"cmd": "reset_render_settings", …}`.
 
 ## Fields
 
@@ -20,9 +20,8 @@ No fields besides `cmd`.
 
 changed.
 
-`changed`; the defaults, undo step `Reset Render Settings` unless they are already
+`changed`; the defaults, and no lights, undo step `Reset Render Settings` unless they are already; the shots stay
 
 ## Also described in
 
-- [Commands › Render lights](../topics/commands.md#render-lights)
-- [Commands › Render shots](../topics/commands.md#render-shots)
+- [Render settings › Render shots](../topics/render-settings.md#render-shots)

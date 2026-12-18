@@ -7,10 +7,10 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="surface-quality-analyses">Surface quality analyses</h1>
-<p>Zebra, Curvature Map, Isocurve Analysis and Environment Map: how smoothly faces join and how their surfaces bend. They are analyses only: no body, feature or export changes. Each is kept in the document as an analysis and works on <code>bodies</code> (all their faces) and on <code>faces</code> of other bodies (face references, <code>{&quot;body&quot;: &quot;F2.b0&quot;, &quot;face&quot;: &quot;F2:top&quot;}</code>, which follow the model by their topological names); one of the two is needed, and a body picked whole takes in its faces.</p>
+<p>Zebra, Curvature Map, Isocurve Analysis and Environment Map: how smoothly faces join and how their surfaces bend. They are analyses only: no body, feature or export changes. Each is kept in the document as an <a href="../topics/analyses.html">analysis</a> and works on <code>bodies</code> (all their faces) and on <code>faces</code> of other bodies (face references, <code>{&quot;body&quot;: &quot;F2.b0&quot;, &quot;face&quot;: &quot;F2:top&quot;}</code>, which follow the model by their topological names); one of the two is needed, and a body picked whole takes in its faces.</p>
 <pre><code class="language-json">{&quot;type&quot;: &quot;zebra&quot;, &quot;bodies&quot;: [&quot;F2.b0&quot;], &quot;direction&quot;: &quot;z&quot;, &quot;stripes&quot;: 12, &quot;width&quot;: 0.5}
 {&quot;type&quot;: &quot;curvature&quot;, &quot;faces&quot;: [{&quot;body&quot;: &quot;F2.b0&quot;, &quot;face&quot;: &quot;F2:top&quot;}], &quot;kind&quot;: &quot;mean&quot;, &quot;limit&quot;: 0.1}
 {&quot;type&quot;: &quot;isocurve&quot;, &quot;bodies&quot;: [&quot;F2.b0&quot;], &quot;count&quot;: 10, &quot;curvature&quot;: true}
@@ -40,6 +40,6 @@
 <p>As Draft Analysis' query: a body is analysed where Print Analysis analyses it (its first shown occurrence, else its first), so everything is in design coordinates; a body, a face or the direction that is gone, or faces the kernel cannot mesh, answer <code>{&quot;error&quot;: ...}</code>; settings out of range, a definition of another type or an unknown field are refused; run inside a model job, the query stops when the job is cancelled; results are kept by the body's shape, its placement, the mesh tolerance, the faces and the settings (the print cache).</p>
 <p>In the application: Inspect › Zebra, Curvature Map, Isocurve Analysis and Environment Map (app/COMMANDS.md &quot;Zebra, Curvature Map, Isocurve Analysis and Environment Map&quot;).</p>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

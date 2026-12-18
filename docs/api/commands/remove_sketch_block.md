@@ -2,7 +2,7 @@
 
 Deletes a sketch block; refused while it has instances in sketches or in other blocks.
 
-A command of [Sketch blocks](../topics/sketch-blocks.md). Run as `{"cmd": "remove_sketch_block", …}`.
+A command of [Sketch commands › Texts in exported files](../topics/sketch-commands.md#texts-in-exported-files). Run as `{"cmd": "remove_sketch_block", …}`.
 
 ## Fields
 
@@ -27,3 +27,8 @@ Notes: refused in words while it has instances in sketches or blocks
 
 - refused in words while it has instances in sketches or blocks
 - Deletes a sketch block; refused while it has instances in sketches or in other blocks.
+
+## Also described in
+
+- [Sketch commands › Sketch blocks](../topics/sketch-commands.md#sketch-blocks)
+- [Optimize Design: unused resources](../topics/optimize-design-unused-resources.md)

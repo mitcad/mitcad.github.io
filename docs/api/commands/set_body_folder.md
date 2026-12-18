@@ -2,7 +2,7 @@
 
 Puts a body in a folder of its component's Bodies folder, or back in the Bodies folder itself.
 
-A command of [Folders of the Bodies folder](../topics/folders-of-the-bodies-folder.md). Run as `{"cmd": "set_body_folder", …}`.
+A command of [Visibility and display › Folders of the Bodies folder](../topics/visibility-and-display.md#folders-of-the-bodies-folder). Run as `{"cmd": "set_body_folder", …}`.
 
 ## Fields
 
@@ -23,8 +23,8 @@ A command of [Folders of the Bodies folder](../topics/folders-of-the-bodies-fold
 
 ## Result
 
-Effect: undo step `Move Body1 to Glass` / `Take Body1 out of its Folder` unless nothing changes; nothing recomputed; the body must exist at the marker; an empty name is refused
+undo step `Move Body1 to Glass` / `Take Body1 out of its Folder`; the body must exist at the marker; an empty name is refused
 
 ## Refusals and errors
 
-- undo step `Move Body1 to Glass` / `Take Body1 out of its Folder` unless nothing changes; nothing recomputed; the body must exist at the marker; an empty name is refused
+- undo step `Move Body1 to Glass` / `Take Body1 out of its Folder`; the body must exist at the marker; an empty name is refused

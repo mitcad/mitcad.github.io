@@ -2,7 +2,7 @@
 
 Extend to Meet: two curves (line + line, line + arc, arc + arc) extended or shortened to a point where their whole lines and circles meet, the two ends becoming one shared point. Each curve keeps the part around its pick; of the meeting points the one nearest the picks is taken (result 0), and result counts round through the others (an arc can reach a point in its gap either way round). Constraints and dimensions on the curves stay: a length or an arc length takes the new value. Refused in words for parallel or collinear lines, circles that do not meet or share a centre, and projected curves.
 
-A command of [Sketch commands](../topics/sketch-commands.md). Run as `{"cmd": "sketch.extend_to_meet", …}`.
+A command of [Sketch commands › Texts in exported files](../topics/sketch-commands.md#texts-in-exported-files). Run as `{"cmd": "sketch.extend_to_meet", …}`.
 
 ## Fields
 
@@ -38,25 +38,16 @@ A command of [Sketch commands](../topics/sketch-commands.md). Run as `{"cmd": "s
 
 joined (the shared point), results (how many there are), result (the one taken).
 
-Notes: extends or shortens both curves to a point where their whole lines and circles meet, the two ends becoming one point; constraints and dimensions on the curves keep their meaning (a length or an arc length takes the new value); refused in words where they never meet; result `joined` (the shared point), `results`, `result`; see Extend to Meet
-
-result: the editing commands' fields, `joined` (the shared point), `results` (how many results there were), `result` (the one taken)
+Notes: extends or shortens both curves to a point where their whole lines and circles meet, the two ends becoming one point; constraints and dimensions on the curves keep their meaning (a length or an arc length takes the new value); refused in words where they never meet; result: the editing commands' fields, `joined` (the shared point), `results` (how many there were), `result` (the one taken); one undo step `Extend to Meet in <sketch>`; see [Extend to Meet in a sketch](../topics/sketch-commands.md#extend-to-meet-in-a-sketch)
 
 ## Refusals and errors
 
-- extends or shortens both curves to a point where their whole lines and circles meet, the two ends becoming one point; constraints and dimensions on the curves keep their meaning (a length or an arc length takes the new value); refused in words where they never meet; result `joined` (the shared point), `results`, `result`; see Extend to Meet
+- extends or shortens both curves to a point where their whole lines and circles meet, the two ends becoming one point; constraints and dimensions on the curves keep their meaning (a length or an arc length takes the new value); refused in words where they never meet; result: the editing commands' fields, `joined` (the shared point), `results` (how many there were), `result` (the one taken); one undo step `Extend to Meet in <sketch>`; see [Extend to Meet in a sketch](../topics/sketch-commands.md#extend-to-meet-in-a-sketch)
 - Refused in words for parallel or collinear lines, circles that do not meet or share a centre, and projected curves.
-
-## In the reference
-
-`sketch.extend_to_meet` extends or shortens two curves to a point where they meet, so that they end in one shared corner point: two lines, a line and an arc, or two arcs. One undo step, `Extend to Meet in <sketch>`; the work step's kind is `extend_to_meet`, with both curves as `changed`.
-
-```json
-{"cmd": "sketch.extend_to_meet", "sketch": "F1", "a": "c3", "at_a": [2, 0],
- "b": "c4", "at_b": [20, 12]}
-```
 
 ## Also described in
 
-- [Extend to Meet starts from the sketch as shown](../topics/extend-to-meet-starts-from-the-sketch-as-shown.md)
-- [Extend to Meet in a sketch](../topics/extend-to-meet-in-a-sketch.md)
+- [Sketch-wide behaviour › The work steps of a sketch](../topics/sketch-wide-behaviour.md#the-work-steps-of-a-sketch)
+- [Sketch commands › Trim, Extend and Break](../topics/sketch-commands.md#trim-extend-and-break)
+- [Sketch commands › Trim, Extend and Break › Starting from the sketch as shown](../topics/sketch-commands.md#starting-from-the-sketch-as-shown)
+- [Sketch commands › Extend to Meet in a sketch](../topics/sketch-commands.md#extend-to-meet-in-a-sketch)

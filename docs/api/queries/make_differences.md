@@ -2,11 +2,11 @@
 
 Lists the bodies whose material or print settings differ from their component's.
 
-A query of [A body's own print values from the Make tab](../topics/a-bodys-own-print-values-from-the-make-tab.md). Asked as `{"query": "make_differences", …}`.
+A query of [Bodies that differ from their component](../topics/bodies-that-differ-from-their-component.md). Asked as `{"query": "make_differences", …}`.
 
 ## Fields
 
-The reference's text below describes its fields.
+No fields.
 
 ## Example
 
@@ -16,10 +16,21 @@ The reference's text below describes its fields.
 }
 ```
 
+## Result
+
+the bodies that differ, each `{body, name, material, print}`: `material` the name of the body's own material when it is not the one its components give it in one of its placements (the nearest component's default up the occurrence path, else the root's, else the built-in default, as `body_material` takes it), null when it has none of its own or the same; `print` what the body itself sets of its print settings, in its property sets' order: a printer or process value by its plain name (`Walls`), a profile choice as `Printer profile` or `Process profile`, a slicer's own key with the slicer's name (`Print Filament` is the material's and is not listed). A body with neither is left out; a design without such bodies gives `[]`
+
 ## In the reference
 
-: the Make tab's body card adds and clears a body's own print values with the existing property commands; no command of its own.
+```json
+{"query": "make_differences"}
+→ [{"body": "F2.b0", "name": "Body1", "material": "ABS",
+    "print": ["Walls", "Process profile", "gcode_comments (PrusaSlicer)"]}]
+```
 
-- **Add Print Value…** sets the chosen printer or process key on the body at the value the body prints with now: `set_property` with the body's uid as `owner`, `set` `Print Process` (or `Print Printer`), the key and the `value` that `print_settings` gives for the body (its `values[].value`, as the profile or the nearer level holds it). One undo step, `Set perimeters`. A value typed on the card afterwards is another `set_property` (`Set perimeters` again).
-- **Remove** is `remove_property` with the same `owner`, `set` and `key`: one undo step, `Remove perimeters`; the body prints with the value it inherits again (an occurrence's, a component's or the profile's).
-- These are the body-level properties of [The `Print` property sets](../topics/print-profiles.md): `print_settings` gives them `from: property`, `level: body`, `make_differences` lists their plain names, and the 3MF exports write them as the body's own (PrusaSlicer's object `perimeters`, Bambu Studio's part `wall_loops`, Cura's `wall_line_count`).
+The values a body sets are those of [A body's own values from the Make tab](../topics/print-profiles.md).
+
+## Also described in
+
+- [Print profiles › The Print property sets](../topics/print-profiles.md#the-print-property-sets)
+- [Bodies that differ from their component](../topics/bodies-that-differ-from-their-component.md)

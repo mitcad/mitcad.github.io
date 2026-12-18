@@ -2,14 +2,16 @@
 
 A body's appearance and material, a face's appearance, a feature's suppression and the visibility of a body or an occurrence can follow an expression of parameters instead of a value set by hand (docs/configurations.md, "Bindings"). A configuration only sets parameters, and these follow; they work as well in a design without configurations.
 
-| Command | `expression` | Undo step |
+| Set by | `expression` | Undo step |
 |---|---|---|
 | `set_body_appearance` | a text: an appearance id, else the name of one appearance (`switch(Color; 'Black'; 'paint_black'; 'White'; 'Paint - White'; 'plastic_white')`) | `Set Appearance of Body1` |
 | `set_face_appearance` | as above, for the faces given | `Set Appearance of Face of Body1` |
 | `set_body_material` | a text: a material id, else the name of one material | `Set Material of Body1` |
-| `suppress_feature` | a condition: suppressed while it holds (`Holes = 'No'`) | `Suppress Extrude2 When` |
 | `set_body_visible` | a condition: shown while it holds | `Show Body1 When` |
-| `set_occurrence_visible` | a condition: shown while it holds | `Show Board:1 When` |
+
+An occurrence's visibility takes a condition the same way: [`set_occurrence_visible`](../topics/components-and-occurrences.md#component-commands-and-queries).
+
+A feature's suppression follows a condition the same way: `suppress_feature` with `expression` ([Timeline and parameters](../topics/commands.md#timeline-and-parameters)), undo step `Suppress Extrude2 When`.
 
 - **The value and the expression are alternatives.** A command gives one of them; both are refused. Setting the value by hand removes the expression in the same undo step (`Hide Body1`, `Unsuppress Extrude2`). An empty `expression` removes the expression and keeps the value it gave (`Clear Appearance Expression of Body1`, `Clear Show When of Board:1`, `Clear Suppress When of Extrude2`). The same expression again is no undo step.
 - **Checked when set.** The expression must evaluate with the design's parameters: an appearance's or a material's must give a text, a condition a number (true when it is not 0: `Color = 'Black'`, `Length > 1 m`, `and(Tables = 1; Power = 1)`). A text that names no appearance or material is accepted and gives the warning below.

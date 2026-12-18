@@ -1,5 +1,0 @@
-# A row holds as well as its solve has it
-
-The `joints` query's `constraints` rows and their `holds` are as before. A constraint row now holds, also at the marker and for later solves, within 1e-6 of the size of the largest converged solve that placed it (where its rows were before that solve; the diagonal of the box of their frames), as well as within 1e-6 of its own frames' scale. The joint solver takes redundant rows that agree within 1e-6 of its size as holding (Redundant rows that nearly agree), and leaves them as far apart as they agree.
-
-A frame assembly shows it: an inserted frame made flexible for a relationship that slides a threaded rod inside it brings the frame's own rows into the solve; they disagree by up to 2.5e-4 mm in the file and were left 5e-4 to 6e-4 mm off, more than 1e-6 of their frames' scale. The relationship's rows read as not holding, and two later relationships moved the second frame 66 m off. Now every row holds and those relationships place what they did before.

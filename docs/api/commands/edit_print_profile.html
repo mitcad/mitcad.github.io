@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="edit_print_profile"><code>edit_print_profile</code></h1>
 <p>Changes the given fields of the design's profile (or, with library, that library's item).</p>
@@ -40,19 +40,11 @@
 }</code></pre>
 <h2 id="result">Result</h2>
 <p>{} (with library: version, path).</p>
-<p>undo step <code>Edit Printer Bench printer</code> (<code>Edit Process ...</code>) unless nothing changes; the kind and id cannot change</p>
-<p><code>version</code> (the library's new one; the old one when nothing changed), <code>path</code>; one undo step for the file and the design's copies</p>
-<h2 id="refusals-and-errors">Refusals and errors</h2>
-<ul>
-<li><code>version</code> and <code>origin</code> are the library's own and refused.</li></ul>
-<h2 id="in-the-reference">In the reference</h2>
-<ul>
-<li><strong>Edited in its library.</strong> <code>edit_material</code> and <code>edit_print_profile</code> with <code>library</code> read that library's item, apply the change key by key on top of its newest version (so an older copy never overwrites newer keys) and write it as the next version. The design's copies of it take the same change; a copy that had the library's version is then at the new one, an older copy stays older. The file and the copies are one undo step (<code>Edit Material Acme PETG</code>, <code>Edit Process Draft</code>): undo and redo write the file back too, unless another design saved it since (then it stays as it is). An edit to the values the library's newest version has already (another design made them, this one kept its own) writes no file and keeps the version; the design's copies that differ still take it, as an undo step of its own. <code>version</code> and <code>origin</code> are the library's own and refused.</li></ul>
-<p><strong>An installed slicer's presets</strong>. The user presets of the Bambu-family slicers installed (Bambu Studio, OrcaSlicer, QIDI Studio), read straight from their data folders, never changed: <code>%APPDATA%\&lt;key&gt;</code> on Windows, <code>~/Library/Application Support/&lt;key&gt;</code> on macOS, <code>$XDG_CONFIG_HOME/&lt;key&gt;</code> (else <code>~/.config/&lt;key&gt;</code>) on Linux and a Flatpak's <code>~/.var/app/&lt;id&gt;/config/&lt;key&gt;</code>, <code>&lt;key&gt;</code> <code>BambuStudio</code>, <code>OrcaSlicer</code> or <code>QIDIStudio</code>; a slicer is installed when its folder has <code>user/</code>, or <code>system/</code> and an app config (below) whose <code>models</code> enables a printer. Its presets are <code>user/&lt;account&gt;/{machine,process,filament}/*.json</code> (<code>default</code> without an account). After them come the slicer's own presets the user enabled there (<code>system</code>), read from <code>system/&lt;vendor&gt;/{machine,process,filament}/</code> as the slicer's app config <code>&lt;key&gt;.conf</code> says: the printers whose model and nozzle are in its <code>models</code> (<code>{vendor, model, nozzle_diameter}</code>), the processes for one of them (<code>compatible_printers</code>), and the filaments named in its <code>filaments</code> (with a printer model's <code>default_materials</code> when none listed suits one of its printers) that suit one of them, each kind by name in any case; only presets meant to be chosen (<code>instantiation</code> not <code>false</code>), never the bases, and none without an app config. A preset's <code>inherits</code> is filled in from the user's own presets of its account and the slicer's <code>system/</code> presets (those of its vendor folder first), up the chain, the nearer value winning; a base that is missing stays named and the report says so (as for a preset file). The templates a preset includes (<code>include</code>, a two-extruder printer's machine G-code, a filament's values per nozzle variant) are filled in too, found by name as the bases are, each preset of the chain with its templates under its own values and over its base's, a later template's over an earlier one's, a template's own templates and base under its values; templates not found are reported as left out (&quot;the values … takes from its templates …&quot;), never as a complete import, and templates that include each other in a loop or nest deeper than 8 are the import's error. Every key comes through the chain, the filament's colour and temperatures as much as the rest. A ticked preset whose kind and name the target has (<code>same</code>) either overrides that item (<code>same_name: override</code>: into a library its next version, as <code>edit_print_profile</code> / <code>edit_material</code> with <code>library</code>; into the design the design's item of that name; a filament's appearance with it) or comes in as a copy under the next free name (<code>copy</code>, the default: <code>Fine 2</code>, <code>Fine 3</code>, ...); two of one name in one import make the second a copy. New items get ids no library has for their kind, version 1. Into the design the whole import is one undo step <code>Import Presets of Bambu Studio</code>, the overrides with it; it chooses nothing.</p>
+<p>undo step <code>Edit Printer Bench printer</code> (<code>Edit Process ...</code>) unless nothing changes; the kind and id cannot change. With <code>library</code>: <code>version</code> (the library's new one; the old one when nothing changed), <code>path</code>; one undo step for the file and the design's copies</p>
 <h2 id="also-described-in">Also described in</h2>
 <ul>
-<li><a href="../topics/print-profiles.html">Print profiles</a></li></ul>
+<li><a href="../topics/print-profiles.html#import-from-a-slicer">Print profiles › Import from a slicer</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

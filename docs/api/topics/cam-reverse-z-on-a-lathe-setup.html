@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAM: Reverse Z on a lathe setup – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
+<main>
+<h1 id="cam-reverse-z-on-a-lathe-setup">CAM: Reverse Z on a lathe setup</h1>
+<p>A part turned round in the chuck for its second operation is turned from its other end. A lathe setup's <code>lathe</code> takes <code>reverse_z</code> (true): the work Z points the other way along the spindle axis (<code>wcs.z</code>, or the design's Z when left out), whatever direction the picked axis, face or edge has of its own.</p>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;cam_setup_edit&quot;, &quot;setup&quot;: 2, &quot;changes&quot;: {
+  &quot;lathe&quot;: {&quot;program_number&quot;: 2002, &quot;reverse_z&quot;: true}}}</code></pre>
+<p>The direction is decided where the setup's frame is built, before anything is derived from it, so:</p>
+<ul>
+<li>the part's <strong>front</strong> is the end that was its back: the work zero's default place (<code>wcs.origin</code> a stock point) is there;</li>
+<li>a work zero picked on the part (<code>wcs.origin</code> a point) stays where it was picked, with Z the other way through it;</li>
+<li>the stock's <code>top</code> margin (or a bar's length, measured from its face) is in front of the new front, <code>bottom</code> behind the new back;</li>
+<li>the turned profile, the paths, the program, the lathe check and the simulation all read that frame (<code>cam_setups</code>, <code>cam_toolpaths</code> and <code>cam_simulate</code> give the same <code>work</code>).</li></ul>
+<p><code>reverse_z</code> is written only when set; a setup without it is turned with Z away from the chuck. It belongs to the setup's definition, so setting or clearing it puts the setup's operations out of date. On a milling machine's setup it changes nothing.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
+</body>
+</html>

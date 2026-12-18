@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="delete_drawing_view"><code>delete_drawing_view</code></h1>
 <p>Deletes a view with the views that come from it (on a cut sheet: a part; a view of a linked design's drawing alone, its design untouched).</p>
@@ -27,12 +27,19 @@
 }</code></pre>
 <h2 id="result">Result</h2>
 <p>drawing, deleted (the views' ids).</p>
-<p><code>deleted</code>: the view and the views that come from it; undo step <code>Delete view 3 of Drawing1</code></p>
+<p><code>drawing</code>, <code>deleted</code>: the view and the views that come from it; undo step <code>Delete view 3 of Drawing1</code></p>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li>On a cut sheet (<a href="../topics/cut-sheets.html">Cut sheets</a>) the generic commands work on its parts as on views: <code>edit_drawing_view</code> with <code>place</code>, <code>move</code> or <code>rotation</code> (any other field is refused), <code>delete_drawing_view</code>, <code>edit_drawing</code> (its name) and <code>delete_drawing</code>; <code>add_drawing_view</code> is refused.</li></ul>
+<h2 id="in-the-reference">In the reference</h2>
+<p>On a cut sheet (<a href="../topics/cut-sheets.html">Cut sheets</a>) the generic commands work on its parts as on views: <code>edit_drawing_view</code> with <code>place</code>, <code>move</code> or <code>rotation</code> (any other field is refused), <code>delete_drawing_view</code>, <code>edit_drawing</code> (its name) and <code>delete_drawing</code>; <code>add_drawing_view</code> is refused. <code>export_drawing</code> with the cut sheet as <code>drawing</code> writes it as <code>export_cut_sheet</code> does, without labels.</p>
 <h2 id="also-described-in">Also described in</h2>
 <ul>
-<li><a href="../topics/drawing-views-oriented-in-their-component-and-linked-drawing-views.html#linked-drawing-views">Drawing views oriented in their component, and linked drawing views › Linked drawing views</a></li>
-<li><a href="../topics/cut-sheets.html">Cut sheets</a></li></ul>
+<li><a href="../topics/drawings-in-the-design.html">Drawings in the design</a></li>
+<li><a href="../topics/views.html">Views</a></li>
+<li><a href="../topics/views.html#linked-drawing-views">Views › Linked drawing views</a></li>
+<li><a href="../topics/cut-sheets.html#cut-sheet-parts">Cut sheets › Cut sheet parts</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

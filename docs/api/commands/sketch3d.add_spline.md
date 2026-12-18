@@ -2,7 +2,7 @@
 
 A spline through its points, or with degree by its control points.
 
-A command of [3D sketches: `spatial_sketch` and `sketch3d`](../topics/3d-sketches-spatial_sketch-and-sketch3d.md). Run as `{"cmd": "sketch3d.add_spline", …}`.
+A command of [3D sketch commands › Drawing in a 3D sketch](../topics/3d-sketch-commands.md#drawing-in-a-3d-sketch). Run as `{"cmd": "sketch3d.add_spline", …}`.
 
 ## Fields
 
@@ -45,8 +45,8 @@ A command of [3D sketches: `spatial_sketch` and `sketch3d`](../topics/3d-sketche
 
 made, spline_points.
 
-`made` the spline, `spline_points` its points in order; a fit-point spline's hidden control points are the solver's, not addressable
+`made` the spline, `spline_points` its points in order; a fit-point spline's hidden control points are the solver's, not addressable; `Add Spline`
 
 ## Also described in
 
-- [Point coordinates as expressions in 3D sketches](../topics/point-coordinates-as-expressions-in-3d-sketches.md)
+- [3D sketch commands › Drawing in a 3D sketch › Coordinates written as expressions](../topics/3d-sketch-commands.md#coordinates-written-as-expressions)

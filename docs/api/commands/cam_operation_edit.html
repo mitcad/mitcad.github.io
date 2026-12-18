@@ -7,11 +7,11 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="cam_operation_edit"><code>cam_operation_edit</code></h1>
 <p>Changes a CAM operation's fields.</p>
-<p>A command of <a href="../topics/cam-setups-operations-and-machines.html">CAM: setups, operations and machines</a>. Run as <code>{&quot;cmd&quot;: &quot;cam_operation_edit&quot;, …}</code>.</p>
+<p>A command of <a href="../topics/cam-setups-operations-and-machines.html#cam-setup-and-operation-commands">CAM: setups, operations and machines › CAM setup and operation commands</a>. Run as <code>{&quot;cmd&quot;: &quot;cam_operation_edit&quot;, …}</code>.</p>
 <h2 id="fields">Fields</h2>
 <div class="table"><table>
 <thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
@@ -29,30 +29,23 @@
   &quot;operation&quot;: 4
 }</code></pre>
 <h2 id="result">Result</h2>
-<p><code>{}</code>; undo <code>Edit CAM Operation</code>. <code>{&quot;visible&quot;}</code> alone is the operation's eye (S4b; default true, the file writes it only when false): its toolpath drawn in the view, one undo step named as a body's eye (<code>Hide Adaptive 1</code>, <code>Show Adaptive 1</code>), nothing checked and no toolpath out of date; a hidden operation still posts and simulates; <code>cam_setups</code> reports it when false</p>
-<h2 id="in-the-reference">In the reference</h2>
-<ul>
-<li><strong>Automatic bottom for milling Contour and Drill:</strong> an explicit <code>depths.bottom</code> always takes precedence. For a new operation, an empty bottom uses a common selected floor for Contour or a common identifiable blind-hole depth for Drill. An Outside Contour of the stock outline or a body's exterior top outline cuts to stock bottom. An Inside or Outside Contour whose inputs are all edges forming closed outlines takes the depth of the opening beside them (see the section &quot;Auto Bottom of a contour on picked edges&quot; at the end). If the picks do not establish a single safe depth, set an explicit bottom. A saved operation without <code>auto_bottom_from_selection: true</code> keeps the legacy stock-bottom behavior. Set that field in <code>cam_operation_edit</code> to opt in. Leaving the field out of an edit preserves the saved setting.</li></ul>
+<p><code>{}</code>; undo <code>Edit CAM Operation</code>. <code>{&quot;visible&quot;}</code> alone is the operation's <a href="../topics/cam-setups-operations-and-machines.html#the-setups-and-an-operations-eye">eye</a>. A change of <code>inputs</code> without <code>flipped_outlines</code> carries the flips by outline (<a href="../topics/cam-contour.html#a-contours-outlines-and-their-sides">a Contour's outlines</a>)</p>
 <h2 id="also-described-in">Also described in</h2>
 <ul>
-<li><a href="../topics/cam-ramp-down-the-contour.html">CAM: ramp down the contour</a></li>
-<li><a href="../topics/a-contours-outlines-each-on-its-own-side.html">A Contour's outlines each on its own side</a></li>
-<li><a href="../topics/pocket-finishing-finishing-stepdowns-floor-stock-and-stock-contours.html">Pocket finishing, finishing stepdowns, floor stock and Stock Contours</a></li>
-<li><a href="../topics/adaptive-clearings-settings.html">Adaptive Clearing's settings</a></li>
-<li><a href="../topics/router-edge-milling.html">Router Edge milling</a></li>
-<li><a href="../topics/adaptive-clearings-both-ways-and-the-ramp-settings.html">Adaptive Clearing's Both Ways and the Ramp settings</a></li>
-<li><a href="../topics/cam-feed-height-lk4a.html">CAM: Feed Height (LK4a)</a></li>
-<li><a href="../topics/cam-setups-operations-and-machines.html">CAM: setups, operations and machines</a></li>
-<li><a href="../topics/cam-the-holes-of-a-setups-bodies-h1a.html">CAM: the holes of a setup's bodies (H1a)</a></li>
-<li><a href="../topics/cam-3-axis-operations.html">CAM: 3-axis operations</a></li>
-<li><a href="../topics/cam-live-tools-on-the-sub-spindle.html">CAM: live tools on the sub-spindle</a></li>
 <li><a href="../topics/turn-threading-from-the-thread-table-and-the-picked-face.html">Turn Threading from the thread table and the picked face</a></li>
-<li><a href="../topics/cam-the-auto-bottom-of-an-operation-before-it-is-kept.html">CAM: the Auto Bottom of an operation before it is kept</a></li>
-<li><a href="../topics/cam-the-values-of-a-milling-operations-empty-fields.html">CAM: the values of a milling operation's empty fields</a></li>
-<li><a href="../topics/cam-adaptive-clearings-maximum-engagement-no-stepover.html">CAM: Adaptive Clearing's maximum engagement, no stepover</a></li>
-<li><a href="../topics/cam-machine-libraries-edited-in-place-and-tool-tables.html">CAM: machine libraries edited in place and tool tables</a></li>
-<li><a href="../topics/cam-an-operations-notes-b4.html">CAM: an operation's notes (B4)</a></li></ul>
+<li><a href="../topics/cam-setups-operations-and-machines.html#the-setups-and-an-operations-eye">CAM: setups, operations and machines › The setup's and an operation's eye</a></li>
+<li><a href="../topics/cam-setups-operations-and-machines.html#cam-setup-and-operation-queries">CAM: setups, operations and machines › CAM setup and operation queries</a></li>
+<li><a href="../topics/cam-an-operations-fields.html">CAM: an operation's fields</a></li>
+<li><a href="../topics/cam-an-operations-fields.html#automatic-bottom-of-a-milling-contour-and-drill">CAM: an operation's fields › Automatic Bottom of a milling Contour and Drill</a></li>
+<li><a href="../topics/cam-contour.html#a-contours-outlines-and-their-sides">CAM: Contour › A Contour's outlines and their sides</a></li>
+<li><a href="../topics/cam-contour.html#ramp-down-the-contour">CAM: Contour › Ramp down the contour</a></li>
+<li><a href="../topics/cam-adaptive-clearing.html">CAM: Adaptive Clearing</a></li>
+<li><a href="../topics/cam-drill-and-holes.html#the-holes-of-a-setups-bodies">CAM: Drill and holes › The holes of a setup's bodies</a></li>
+<li><a href="../topics/cam-3-axis-operations.html">CAM: 3-axis operations</a></li>
+<li><a href="../topics/cam-posts-machines-and-tool-libraries.html">CAM: posts, machines and tool libraries</a></li>
+<li><a href="../topics/cam-the-sub-spindle.html#live-tools-on-the-sub-spindle">CAM: the sub-spindle › Live tools on the sub-spindle</a></li>
+<li><a href="../topics/router-edge-milling.html">Router Edge milling</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

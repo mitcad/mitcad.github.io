@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sheets – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
+<main>
+<h1 id="sheets">Sheets</h1>
+<p>A drawing's sheets are in an order of the user's, numbered from 0. The order is the one the sheet tabs, the Drawings card's sheet rows, the <code>drawing</code> and <code>drawings</code> queries, the title blocks' sheet numbers (<code>1/3</code>) and <code>export_drawing</code> of all the sheets (the PDF's pages, the numbered SVG and DXF files) follow. A sheet is added with <code>add_drawing_sheet</code>, changed with <code>edit_drawing_sheet</code> and deleted with <code>delete_drawing_sheet</code> (<a href="../topics/drawings-in-the-design.html">Drawings in the design</a>); these commands move, rename and copy whole sheets:</p>
+<div class="table"><table>
+<thead><tr><th>Command</th><th>Fields</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>move_drawing_sheet</code></td><td><code>drawing</code>, <code>sheet</code> (the sheet moved, from 0), <code>to</code> (its place after the move, from 0)</td><td><code>drawing</code>, <code>sheet</code> (its new place); undo step <code>Move Sheet3 of Drawing1</code></td></tr>
+<tr><td><code>renumber_drawing_sheets</code></td><td><code>drawing</code></td><td><code>drawing</code>, <code>renamed</code> (how many names changed); undo step <code>Renumber Sheets of Drawing1</code></td></tr>
+<tr><td><code>duplicate_drawing_sheet</code></td><td><code>drawing</code>, <code>sheet</code></td><td><code>drawing</code>, <code>sheet</code> (the copy's place), <code>name</code>; undo step <code>Duplicate Sheet1 of Drawing1</code></td></tr>
+</tbody></table></div>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;move_drawing_sheet&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;sheet&quot;: 2, &quot;to&quot;: 0}
+{&quot;cmd&quot;: &quot;renumber_drawing_sheets&quot;, &quot;drawing&quot;: &quot;D1&quot;}
+{&quot;cmd&quot;: &quot;duplicate_drawing_sheet&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;sheet&quot;: 0}</code></pre>
+<p>A cut sheet is neither duplicated, copied from nor pasted onto (<a href="../topics/copying-and-pasting-drawing-items.html">Copying and pasting drawing items</a>).</p>
+<h2 id="sheet-sizes">Sheet sizes</h2>
+<p>Wherever a sheet size is given (a sheet's <code>size</code> in <code>add_drawing</code>, <code>add_drawing_sheet</code>, <code>edit_drawing_sheet</code>, a template's <code>size</code>, <code>export_drawing</code>'s <code>sheet</code>, the design file) it is a name (<code>A4</code> … <code>A0</code>, <code>ANSI_A</code> … <code>ANSI_E</code>) or a size of its own, <code>{&quot;width&quot;: 500, &quot;height&quot;: 300}</code> in mm, each side 10 to 10 000 mm. A sheet of its own size lies as given: its <code>orientation</code> turns nothing. A template of such a size brings it to a new drawing as a named one does, and <code>save_drawing_template</code> keeps it. The <code>drawing</code> query's sheet <code>size</code> is the name, or <code>custom</code> with the sheet's <code>width</code> and <code>height</code>; the <code>drawings</code> query, the title block's <code>{size}</code> and the simple block's SHEET cell name it <code>500 x 300 mm</code>. Exports are written at that size (the PDF's page, the SVG's <code>width</code> and <code>height</code>, the DWG's paper). Refused: a side out of range (<code>a sheet of its own size is 10 to 10000 mm each way</code>), an object with other fields than <code>width</code> and <code>height</code>, an unknown name.</p>
+<h2 id="moving-a-sheet">Moving a sheet</h2>
+<p><code>move_drawing_sheet</code> moves the whole sheet: its views, annotations and text notes, its size, template and title block; the other sheets keep their order around it (moved from 2 to 0, the sheets 0 and 1 become 1 and 2). View and annotation ids are the drawing's, so nothing that refers to them changes. The same place is no change and no undo step; a sheet the drawing does not have (either field) is refused. Undo puts the sheet back in one step, and the order is saved with the design. In the drawing editor a sheet's tab is dragged along the bar to move it (app/COMMANDS.md, &quot;Moving a drawing sheet by its tab&quot;).</p>
+<h2 id="renumbering-sheets">Renumbering sheets</h2>
+<p>A default sheet name is <code>Sheet</code> followed by digits only (<code>Sheet3</code>, <code>Sheet12</code>); after sheets are moved such names may not follow the order (<code>Sheet3</code>, <code>Sheet1</code>, <code>Sheet2</code>). <code>renumber_drawing_sheets</code> renames each sheet with a default name <code>Sheet&lt;n&gt;</code>, <code>n</code> its place in the drawing from 1; a sheet with any other name keeps it, and its place still counts (<code>Sheet4</code>, <code>Assembly</code>, <code>Sheet1</code> become <code>Sheet1</code>, <code>Assembly</code>, <code>Sheet3</code>). Only names change: the order, the views, annotations, notes, templates and title blocks stay, and the title blocks' sheet numbers, which follow the places, are the same. One undo step; when every default name already matches, <code>renamed</code> is 0 and there is no change and no undo step. A drawing that is not there is refused. In the drawing editor: app/COMMANDS.md, &quot;Renumber Sheets&quot;.</p>
+<h2 id="duplicating-a-sheet">Duplicating a sheet</h2>
+<p><code>duplicate_drawing_sheet</code> inserts the copy right after the sheet, with its size, orientation, projection, units, template, title block, automatic annotations and hatching, and copies of its views, annotations, text notes and lines at the same places, with fresh ids and letters as a paste gives them (<a href="../topics/copying-and-pasting-drawing-items.html">Copying and pasting drawing items</a>). A sheet named <code>Sheet</code> and digits gives the copy the first free <code>Sheet&lt;n&gt;</code>; another name gives <code>&lt;name&gt; Copy</code> (<code>&lt;name&gt; Copy 2</code>, … when taken). The copy is edited and deleted without the source. In the drawing editor: app/COMMANDS.md, &quot;Duplicate Sheet, box selection, Copy and Paste on drawing sheets&quot;.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
+</body>
+</html>

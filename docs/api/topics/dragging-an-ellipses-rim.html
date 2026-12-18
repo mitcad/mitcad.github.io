@@ -7,18 +7,17 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="dragging-an-ellipses-rim">Dragging an ellipse's rim</h1>
-<p>GitHub mitcad/: an ellipse whose centre and major point the constraints held, with its minor radius as the one degree of freedom left, did not change when its rim was dragged: a curve's drag pulled only its points, and the radius goal was a circle's alone.</p>
-<p><code>sketch.drag</code> takes a curve with <code>from</code> (the point of it that was grabbed) and <code>to</code> (where the pointer is):</p>
+<p><code>sketch.drag</code> (<a href="../topics/sketch-commands.html">its entry</a>) takes a curve with <code>from</code> (the point of it that was grabbed) and <code>to</code> (where the pointer is), so that an ellipse whose centre and major point the constraints hold, with its minor radius as the degree of freedom left, changes as its rim is dragged:</p>
 <pre><code class="language-json">{&quot;cmd&quot;: &quot;sketch.drag&quot;, &quot;sketch&quot;: &quot;F4&quot;, &quot;entity&quot;: &quot;c3&quot;, &quot;from&quot;: [-6.05, 30], &quot;to&quot;: [-6.05, 35]}</code></pre>
 <ul>
 <li>Any curve: its points move by <code>to</code> - <code>from</code>, as with <code>by</code>.</li>
-<li>An ellipse or an elliptical arc dragged alone: after that pull, where its grabbed point stays short of <code>to</code> because its centre or major point is held, the same command solves again with its radii: the point at the grabbed ellipse parameter goes to <code>to</code> along each axis, the minor radius by its own goal, the major radius by the major point along its axis, the centre held where it is. A radius a driving dimension or the constraints hold stays; a grab near the end of one axis leaves the other axis's radius as it is. The radii may cross: the curve stays an ellipse (see Ellipse axes). An elliptical arc's ends keep their ellipse parameters as far as the constraints allow, so its sweep stays; when the first pull left the ellipse itself in place, that pull is dropped so its free ends do not slide along it.</li>
+<li>An ellipse or an elliptical arc dragged alone: after that pull, where its grabbed point stays short of <code>to</code> because its centre or major point is held, the same command solves again with its radii: the point at the grabbed ellipse parameter goes to <code>to</code> along each axis, the minor radius by its own goal, the major radius by the major point along its axis, the centre held where it is. A radius a driving dimension or the constraints hold stays; a grab near the end of one axis leaves the other axis's radius as it is. The radii may cross: the curve stays an ellipse. An elliptical arc's ends keep their ellipse parameters as far as the constraints allow, so its sweep stays; when the first pull left the ellipse itself in place, that pull is dropped so its free ends do not slide along it.</li>
 <li>No dimension or constraint is added; the drag is one undo step (<code>Drag in Sketch2</code>), as other drags.</li></ul>
-<p>Sketch mode sends <code>from</code> and <code>to</code> for an ellipse's or elliptical arc's rim; a circle's rim still sends <code>radius</code>, other curves <code>by</code>.</p>
+<p>Sketch mode sends <code>from</code> and <code>to</code> for an ellipse's or elliptical arc's rim; a circle's rim sends <code>radius</code>, other curves <code>by</code>.</p>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

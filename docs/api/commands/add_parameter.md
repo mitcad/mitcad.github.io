@@ -67,17 +67,17 @@ A command of [Commands › Timeline and parameters](../topics/commands.md#timeli
 
 ## In the reference
 
-- `add_parameter` and `set_parameter` reject commands containing both `value` and `expression`. `set_parameter` also accepts only `unit`, `comment`, `favorite` or `group`; a unit-only edit keeps the existing expression, so `10 mm` in `cm` is still 10 mm. A unit of another kind (a length to an angle or to no unit) keeps the number instead: an expression that is one number in the old unit (`0.2 mm`, as the `parameters` query's `shown_expression` gives `0.2`) becomes that number bare, read in the new unit (`0.2` without a unit, 0.2 deg), in the same undo step, and only when no other parameter's value changes with it (else refused: "gap cannot change to Number: rim would change from 0.12 cm to 0.3 cm"); any other expression stays and is refused when it does not fit the new unit.
+- `add_parameter` and `set_parameter` reject commands containing both `value` and `expression`. `set_parameter` also accepts only `unit`, `comment`, `favorite` or `group`; a unit-only edit keeps the existing expression, so `10 mm` in `cm` stays 10 mm. A unit of another kind (a length to an angle or to no unit) keeps the number instead: an expression that is one number in the old unit (`0.2 mm`, as the `parameters` query's `shown_expression` gives `0.2`) becomes that number bare, read in the new unit (`0.2` without a unit, 0.2 deg), in the same undo step, and only when no other parameter's value changes with it (else refused: "gap cannot change to Number: rim would change from 0.12 cm to 0.3 cm"); any other expression stays and is refused when it does not fit the new unit.
 
 ## Also described in
 
 - [Values › Formulas in the style of spreadsheets](../topics/values.md#formulas-in-the-style-of-spreadsheets)
+- [Values › Refused expressions in words](../topics/values.md#refused-expressions-in-words)
 - [Commands › Timeline and parameters](../topics/commands.md#timeline-and-parameters)
-- [Configurations: options, rows and rules › Allowed values](../topics/configurations-options-rows-and-rules.md#allowed-values)
-- [Configurations and tables](../topics/configurations-and-tables.md)
-- [Parameter limits](../topics/parameter-limits.md)
-- [Parameters as CSV](../topics/parameters-as-csv.md)
-- [Text parameters](../topics/text-parameters.md)
 - [References between the entries of a command array](../topics/references-between-the-entries-of-a-command-array.md)
-- [Parameter groups](../topics/parameter-groups.md)
-- [Refused expressions in words](../topics/refused-expressions-in-words.md)
+- [Parameters › Parameter limits](../topics/parameters.md#parameter-limits)
+- [Parameters › Allowed values](../topics/parameters.md#allowed-values)
+- [Parameters › Text parameters](../topics/parameters.md#text-parameters)
+- [Parameters › Parameter groups](../topics/parameters.md#parameter-groups)
+- [Parameter commands and queries › Parameters as CSV](../topics/parameter-commands-and-queries.md#parameters-as-csv)
+- [Configurations: options, rows and rules › Configurations and tables](../topics/configurations-options-rows-and-rules.md#configurations-and-tables)

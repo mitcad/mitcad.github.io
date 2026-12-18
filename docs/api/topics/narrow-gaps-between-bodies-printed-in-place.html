@@ -7,10 +7,10 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="narrow-gaps-between-bodies-printed-in-place">Narrow gaps between bodies printed in place</h1>
-<p>: parts printed in place (a hinge and its pin, a captive part) fuse when the gap between them is under about 0.3 mm. <code>interference</code> finds bodies that overlap; <code>print_min_gap</code> finds those that lie too close where they do not touch. It is an analysis only: no body, feature or export changes.</p>
+<p>Parts printed in place (a hinge and its pin, a captive part) fuse when the gap between them is under about 0.3 mm. <code>interference</code> finds bodies that overlap; <code>print_min_gap</code> finds those that lie too close where they do not touch. It is an analysis only: no body, feature or export changes.</p>
 <div class="table"><table>
 <thead><tr><th>Query</th><th>Fields</th><th>Result</th></tr></thead>
 <tbody>
@@ -18,12 +18,13 @@
 </tbody></table></div>
 <ul>
 <li><strong>Narrow:</strong> a pair whose smallest distance is more than 0.000 001 mm and less than the gap by more than 0.000 001 mm. A pair at the gap or farther is not reported.</li>
-<li><strong>Touching pairs</strong>: bodies that touch or overlap are counted in <code>touching</code>; a body inside the other's material is left at that. For the others the faces are measured pair by pair (only faces whose boxes lie within the gap of each other): a pair of faces that touch or cross is the contact and left out; any other pair narrow by the rule above whose faces face each other across air is a gap, and the smallest is reported with <code>touches: true</code>, its distance and closest points. Faces face each other when each one's outward normal at its closest point lies within 30° of the line to the other face. So a peg in its hole beside a face the bodies lie on together is found (the walls of the peg and the hole face each other), while a face that only meets the contact at its edge (the side of a block above the face it stands on, the top of a plate beside the peg at the hole's rim) is not a gap, and walls of bodies that overlap face away from each other and are not either. A face pair that touches anywhere is a contact as a whole: a peg leaning on one side of its hole has no gap reported on the other. A kernel that cannot measure the faces leaves the pair in <code>unmeasured</code>.</li>
+<li><strong>Touching pairs:</strong> bodies that touch or overlap are counted in <code>touching</code>; a body inside the other's material is left at that. For the others the faces are measured pair by pair (only faces whose boxes lie within the gap of each other): a pair of faces that touch or cross is the contact and left out; any other pair narrow by the rule above whose faces face each other across air is a gap, and the smallest is reported with <code>touches: true</code>, its distance and closest points. Faces face each other when each one's outward normal at its closest point lies within 30° of the line to the other face. So a peg in its hole beside a face the bodies lie on together is found (the walls of the peg and the hole face each other), while a face that only meets the contact at its edge (the side of a block above the face it stands on, the top of a plate beside the peg at the hole's rim) is not a gap, and walls of bodies that overlap face away from each other and are not either. A face pair that touches anywhere is a contact as a whole: a peg leaning on one side of its hole has no gap reported on the other. A kernel that cannot measure the faces leaves the pair in <code>unmeasured</code>.</li>
 <li><strong>Where:</strong> each body where it is shown in the design, as the other print queries place it (its first shown occurrence, else its first one), so a plate's occurrence item is measured as assembled. The 3MF export lays separate pieces of a plate apart; this query measures the bodies in place.</li>
 <li><strong>Cost:</strong> only pairs whose boxes lie within the gap of each other are measured; their distances are kept by the two bodies' shapes and placements, so asking again, with another gap too, measures nothing again. A touching pair's faces are kept by the two bodies and the gap asked for. Run inside a model job, the query checks the cancel request between pairs (<code>the computation was canceled</code>).</li>
 <li><strong>Errors:</strong> a body that is not there at the marker, or a distance the kernel cannot measure, answers <code>{&quot;error&quot;: &quot;...&quot;}</code>; an unknown plate, <code>bodies</code> with <code>plate</code>, a gap that is not greater than zero and unknown fields are refused.</li>
 <li><strong>Print Analysis:</strong> a print analysis' <code>min_gap</code> (<code>{&quot;enabled&quot;: true, &quot;gap&quot;: null}</code> by default, see <a href="../topics/print-analysis.html">Print analysis</a>) asks this query for its bodies when it has two or more. The application lists the pairs with their distances, draws each gap's closest points and a marker at the smallest one, and logs <code>narrow gaps under 0.3 mm: Body1-Body2 0.20 mm</code>. Without pairs it says no bodies are closer than the gap where they do not touch, or, when touching pairs were <code>unmeasured</code>, that none was found and how many touching pairs could not be checked (the log adds <code>(1 touching not checked)</code>).</li>
-<li><strong>Design review:</strong> the rule <code>min-gap</code> (<a href="../topics/design-review.html">Design review</a>) asks it for the checked bodies of each plate.</li></ul>
+<li><strong>Design review:</strong> the rule <code>min-gap</code> (<a href="../topics/design-review.html">Design review</a>) asks it for the checked bodies of each plate.</li>
+<li><strong>The gap's parameter:</strong> <code>print_in_place_gap</code> is one of the <a href="../topics/printed-fit-parameters.html">printed fit parameters</a>; the query reads it and creates nothing.</li></ul>
 <pre><code class="language-json">{&quot;query&quot;: &quot;print_min_gap&quot;}
 {&quot;query&quot;: &quot;print_min_gap&quot;, &quot;plate&quot;: &quot;Hinge&quot;, &quot;gap&quot;: 0.4}
 → {&quot;gap&quot;: 0.4, &quot;gap_from&quot;: &quot;query&quot;, &quot;bodies&quot;: 2, &quot;closest&quot;: 0.2, &quot;touching&quot;: 0, &quot;unmeasured&quot;: 0,
@@ -35,6 +36,6 @@
               &quot;on_a&quot;: [112.6, 10, -2.5], &quot;on_b&quot;: [112.5, 10, -2.5], &quot;touches&quot;: true}]}</code></pre>
 <p>The second is a wheel lying on a plate with its peg in the plate's hole, 0.1 mm wider all round: the bodies touch, and the gap is the peg's.</p>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

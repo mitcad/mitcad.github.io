@@ -7,11 +7,11 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="sketch3dattach"><code>sketch3d.attach</code></h1>
 <p>Attaches a point to a source point, or puts it on a source curve or face.</p>
-<p>A command of <a href="../topics/3d-sketches-spatial_sketch-and-sketch3d.html#linked-references-of-3d-sketches">3D sketches: <code>spatial_sketch</code> and <code>sketch3d</code> › Linked references of 3D sketches</a>. Run as <code>{&quot;cmd&quot;: &quot;sketch3d.attach&quot;, …}</code>.</p>
+<p>A command of <a href="../topics/3d-sketch-commands.html#linked-references-of-3d-sketches">3D sketch commands › Linked references of 3D sketches</a>. Run as <code>{&quot;cmd&quot;: &quot;sketch3d.attach&quot;, …}</code>.</p>
 <h2 id="fields">Fields</h2>
 <div class="table"><table>
 <thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
@@ -29,17 +29,16 @@
   &quot;source&quot;: &quot;origin&quot;
 }</code></pre>
 <h2 id="result">Result</h2>
-<p>a source point: an attachment; a source curve: a Point on Curve relation on its reference curve, made or reused (<code>reference</code>); <code>made</code> the relation. A point attached already is refused (Detach first)</p>
-<p>an On Face relation; <code>made</code> the relation. The same face twice is refused, <code>projected</code> is refused for a face; a point may lie on several faces (on two it slides along where they meet). A point attached to a source point is refused (Detach first)</p>
+<p>a source point: an attachment; a source curve: a Point on Curve relation on its reference curve, made or reused (<code>reference</code>); a face: an On Face relation; <code>made</code> the relation; <code>Attach</code>. Refused: a point attached to a source point already (Detach first), whatever the new source; a point on a reference curve or a face attached to a source point; the same curve or the same face twice. A point may lie on several faces (on two it slides along where they meet)</p>
 <h2 id="refusals-and-errors">Refusals and errors</h2>
 <ul>
-<li>A point attached already is refused (Detach first)</li>
-<li>The same face twice is refused, <code>projected</code> is refused for a face; a point may lie on several faces (on two it slides along where they meet).</li>
-<li>A point attached to a source point is refused (Detach first)</li></ul>
+<li><code>point</code>, <code>source</code>, <code>projected</code> (default false; refused for a face)</li>
+<li>Refused: a point attached to a source point already (Detach first), whatever the new source; a point on a reference curve or a face attached to a source point; the same curve or the same face twice.</li></ul>
 <h2 id="also-described-in">Also described in</h2>
 <ul>
-<li><a href="../topics/3d-sketches-spatial_sketch-and-sketch3d.html">3D sketches: <code>spatial_sketch</code> and <code>sketch3d</code></a></li></ul>
+<li><a href="../topics/3d-sketch-commands.html#the-applications-drawing-tools">3D sketch commands › Drawing in a 3D sketch › The application's drawing tools</a></li>
+<li><a href="../topics/3d-sketch-commands.html#editing-in-the-application">3D sketch commands › Editing 3D sketches › Editing in the application</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

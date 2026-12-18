@@ -2,7 +2,7 @@
 
 Adds a CAM setup: one clamping of the stock.
 
-A command of [CAM: setups, operations and machines](../topics/cam-setups-operations-and-machines.md). Run as `{"cmd": "cam_setup_add", …}`.
+A command of [CAM: setups, operations and machines › CAM setup and operation commands](../topics/cam-setups-operations-and-machines.md#cam-setup-and-operation-commands). Run as `{"cmd": "cam_setup_add", …}`.
 
 ## Fields
 
@@ -40,9 +40,9 @@ setup (its id).
 
 ## Also described in
 
-- [A setup's chosen program units](../topics/a-setups-chosen-program-units.md)
-- [CAM: the next tool selected ahead of its change](../topics/cam-the-next-tool-selected-ahead-of-its-change.md)
-- [CAM: setups, operations and machines](../topics/cam-setups-operations-and-machines.md)
-- [CAM: manual G-code in a lathe setup](../topics/cam-manual-g-code-in-a-lathe-setup.md)
-- [CAM: Points profiles for turning](../topics/cam-points-profiles-for-turning.md)
-- [CAM: A lathe job without a model end to end](../topics/cam-a-lathe-job-without-a-model-end-to-end.md)
+- [CAM: setups, operations and machines › Values, ids and messages](../topics/cam-setups-operations-and-machines.md#values-ids-and-messages)
+- [CAM: setups, operations and machines › CAM setup and operation queries](../topics/cam-setups-operations-and-machines.md#cam-setup-and-operation-queries)
+- [CAM: posts, machines and tool libraries › CAM: the next tool selected ahead of its change](../topics/cam-posts-machines-and-tool-libraries.md#cam-the-next-tool-selected-ahead-of-its-change)
+- [CAM: points profiles for turning](../topics/cam-points-profiles-for-turning.md)
+- [CAM: points profiles for turning › A lathe setup without bodies](../topics/cam-points-profiles-for-turning.md#a-lathe-setup-without-bodies)
+- [CAM: manual G-code › Manual G-code in a lathe setup](../topics/cam-manual-g-code.md#manual-g-code-in-a-lathe-setup)

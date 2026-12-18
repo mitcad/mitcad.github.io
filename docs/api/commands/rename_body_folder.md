@@ -2,7 +2,7 @@
 
 Renames a folder of a component's Bodies folder in the browser: every body of the component in it takes the new name. Refused when another of its folders has the name.
 
-A command of [Folders of a component's occurrences](../topics/folders-of-a-components-occurrences.md). Run as `{"cmd": "rename_body_folder", …}`.
+A command of [Folders and order of occurrences › Folders of a component's occurrences](../topics/folders-and-order-of-occurrences.md#folders-of-a-components-occurrences). Run as `{"cmd": "rename_body_folder", …}`.
 
 ## Fields
 
@@ -27,7 +27,7 @@ A command of [Folders of a component's occurrences](../topics/folders-of-a-compo
 
 folder.
 
-Effect: the same for a folder of the component's Bodies folder: every body of the component at the marker in it takes the name
+`folder` (the new name, trimmed); the same for a folder of the component's Bodies folder: every body of the component at the marker in it takes the name (`Rename Glass to Panes`)
 
 ## Refusals and errors
 
@@ -35,4 +35,4 @@ Effect: the same for a folder of the component's Bodies folder: every body of th
 
 ## Also described in
 
-- [Folders of a component's occurrences](../topics/folders-of-a-components-occurrences.md)
+- [Folders and order of occurrences › Folders of a component's occurrences](../topics/folders-and-order-of-occurrences.md#folders-of-a-components-occurrences)

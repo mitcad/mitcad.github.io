@@ -7,13 +7,20 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="terrain_volume"><code>terrain_volume</code></h1>
 <p>Measures the volumes of a point cloud's ground above and below a datum elevation inside a boundary, from every point the cloud keeps collected into a height grid of the given cell, with the area measured. Nothing changes.</p>
-<p>A query of <a href="../topics/survey-point-clouds-large-files-boundaries-and-cleanup.html">Survey point clouds: large files, boundaries and cleanup</a>. Asked as <code>{&quot;query&quot;: &quot;terrain_volume&quot;, …}</code>.</p>
+<p>A query of <a href="../topics/point-clouds.html#survey-point-clouds">Point clouds › Survey point clouds</a>. Asked as <code>{&quot;query&quot;: &quot;terrain_volume&quot;, …}</code>.</p>
 <h2 id="fields">Fields</h2>
-<p>The reference's text below describes its fields.</p>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>name</code></td><td></td><td></td><td></td><td></td><td>(the cloud)</td></tr>
+<tr><td><code>cell</code></td><td>value</td><td>mm</td><td></td><td></td><td>(mm)</td></tr>
+<tr><td><code>datum</code></td><td>value</td><td>mm</td><td></td><td></td><td>(mm, 0), <code>boundary</code> or <code>profiles</code> (as <code>extract_contours</code>'s)</td></tr>
+</tbody></table></div>
+<p>The fields as the reference lists them; a blank Required means it does not say.</p>
 <h2 id="example">Example</h2>
 <pre><code class="language-json">{
   &quot;cell&quot;: 500,
@@ -26,22 +33,12 @@
   ],
   &quot;query&quot;: &quot;terrain_volume&quot;
 }</code></pre>
-<h2 id="refusals-and-errors">Refusals and errors</h2>
-<ul>
-<li>Refused in words: a sketch that is not in the design or no sketch, a profile its sketch no longer has (or a sketch suppressed or after the marker: <code>the boundary's sketch profile is not found: …</code>), a profile that <code>encloses no area seen from above</code> (on an upright plane), one with a periodic spline (<code>the boundary's profile has a closed spline, which a boundary does not take: …</code>).</li>
-<li>The other refusals are the polygon's.</li></ul>
-<h2 id="in-the-reference">In the reference</h2>
-<p>Follow-up of &quot;Survey point clouds&quot; above.</p>
-<p><strong>Bounded memory.</strong> A full or sampled import streams its file; the memory it holds does not grow with the file: Most Points holds the points kept, All Points one chunk and the display sample (at most <code>display_points</code>). <code>insert_point_cloud</code>'s progress counts the megabytes read of the file's megabytes (a text file's twice) with the monitor's feature <code>Megabytes read</code>, so the application's progress shows &quot;Megabytes read (120 of 10240)&quot;; a test's job delay waits at each batch.</p>
-<p><strong>Boundaries of sketch profiles.</strong> <code>extract_contours</code> and <code>terrain_volume</code> take <code>&quot;profiles&quot;: [{&quot;sketch&quot;, &quot;region&quot;}]</code> (as Extrude's) instead of a <code>boundary</code> polygon (<code>give the boundary as points or as sketch profiles, not both</code>):</p>
-<pre><code class="language-json">{&quot;query&quot;:&quot;terrain_volume&quot;,&quot;name&quot;:&quot;Survey&quot;,&quot;cell&quot;:500,
- &quot;profiles&quot;:[{&quot;sketch&quot;:&quot;F4&quot;,&quot;region&quot;:&quot;r{c1[c4,c2],c2[c1,c3],c3[c2,c4],c4[c3,c1]}&quot;}]}</code></pre>
-<p>Each profile's loops go through its sketch's frame and its component's first placement into the design and are seen from above (Z left out), curves followed within a twentieth of the cell. A cell is inside when its middle lies in a profile, inside its outer loop and outside its holes; several profiles add up. Refused in words: a sketch that is not in the design or no sketch, a profile its sketch no longer has (or a sketch suppressed or after the marker: <code>the boundary's sketch profile is not found: …</code>), a profile that <code>encloses no area seen from above</code> (on an upright plane), one with a periodic spline (<code>the boundary's profile has a closed spline, which a boundary does not take: …</code>). The other refusals are the polygon's.</p>
-<p><strong>Files no design needs.</strong> Every copy of a cloud's <code>data</code> record (in the design, its undo steps, a job's copy) holds its point data file in the process; while held, the file in the point data folder is open with a shared lock. The application sweeps at its start, after a window's design is replaced or closed and at its end (<code>sweep_point_data</code> of the bridge, its recovery folder given), logging <code>Point data swept: 1 file(s), 3.6 MB removed</code>. The rest of the process (the CLI, the MCP server) leaves its released files to the application's next sweep, after the grace time.</p>
+<h2 id="result">Result</h2>
+<p><code>above_mm3</code> (cut: heights above the datum times the cell's area), <code>below_mm3</code> (fill), <code>net_mm3</code>, <code>area_mm2</code>, <code>cells</code>, <code>empty_cells</code> (inside the boundary without a height, left out), <code>filled_cells</code>, <code>low_mm</code>, <code>high_mm</code>, <code>points</code>, <code>name</code></p>
 <h2 id="also-described-in">Also described in</h2>
 <ul>
-<li><a href="../topics/survey-point-clouds.html">Survey point clouds</a></li></ul>
+<li><a href="../topics/point-clouds.html#boundaries-of-sketch-profiles">Point clouds › Survey point clouds › Boundaries of sketch profiles</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

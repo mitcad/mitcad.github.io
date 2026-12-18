@@ -2,7 +2,7 @@
 
 Copies turned about a centre.
 
-A command of [Sketch commands](../topics/sketch-commands.md). Run as `{"cmd": "sketch.circular_pattern", …}`.
+A command of [Sketch commands › Texts in exported files](../topics/sketch-commands.md#texts-in-exported-files). Run as `{"cmd": "sketch.circular_pattern", …}`.
 
 ## Fields
 
@@ -38,8 +38,9 @@ A command of [Sketch commands](../topics/sketch-commands.md). Run as `{"cmd": "s
 
 constraints (the pattern's id).
 
-Notes: a `patterns` record; result `constraints` [the pattern's id]
+Notes: a `patterns` record (see [Sketch patterns](../topics/sketch-commands.md#sketch-patterns)); 2 to 1000 instances in all (`count` times `radial_count`); radial rows need the originals' middle away from the centre; result `constraints` [the pattern's id]
 
 ## Also described in
 
 - [Point coordinates as expressions in 3D sketches](../topics/point-coordinates-as-expressions-in-3d-sketches.md)
+- [Sketch commands › Sketch patterns](../topics/sketch-commands.md#sketch-patterns)

@@ -7,11 +7,11 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="cam_setups"><code>cam_setups</code></h1>
 <p>Lists the CAM setups with their operations, work coordinates and stock.</p>
-<p>A query of <a href="../topics/cam-setups-operations-and-machines.html">CAM: setups, operations and machines</a>. Asked as <code>{&quot;query&quot;: &quot;cam_setups&quot;, …}</code>.</p>
+<p>A query of <a href="../topics/cam-setups-operations-and-machines.html#cam-setup-and-operation-queries">CAM: setups, operations and machines › CAM setup and operation queries</a>. Asked as <code>{&quot;query&quot;: &quot;cam_setups&quot;, …}</code>.</p>
 <h2 id="fields">Fields</h2>
 <p>No fields.</p>
 <h2 id="example">Example</h2>
@@ -19,27 +19,24 @@
   &quot;query&quot;: &quot;cam_setups&quot;
 }</code></pre>
 <h2 id="result">Result</h2>
-<p><code>setups</code>: each setup's fields (<code>visible</code> always) with <code>operations</code> (each with its <code>state</code>), <code>work</code> (<code>{origin, x, y, z}</code> in model coordinates, <code>stock_min</code>, <code>stock_max</code>, <code>bodies_top</code>, <code>safe_z</code> in work coordinates; or <code>{error}</code>), <code>effective_dialect</code> and, when the setup cannot be computed, its own <code>error</code> (its work's, or no machine while it has an operation to compute); <code>machines</code>: <code>[{id, name, controller, tools}]</code></p>
-<h2 id="in-the-reference">In the reference</h2>
-<ul>
-<li><strong>Eye</strong> (<code>visible</code>, default true; the file writes it only when false): the setup's toolpaths drawn in the view, the Browser's eye, kept in the design. <code>cam_setup_edit</code> with <code>{&quot;visible&quot;}</code> alone is one undo step named as a body's eye (<code>Hide Setup 1</code>, <code>Show Setup 1</code>), checks nothing else and marks no toolpath out of date; <code>cam_setups</code> reports it on every setup.</li></ul>
+<p><code>setups</code>: each setup's fields (<code>visible</code> always) with <code>operations</code> (each with its <code>state</code>, <code>tool_name</code>: the name of its tool in the setup's machine, left out where the machine has no such tool), <code>work</code> (<code>{origin, x, y, z}</code> in model coordinates, <code>stock_min</code>, <code>stock_max</code>, <code>model_min</code>, <code>model_max</code>, <code>bodies_top</code>, <code>safe_z</code> in work coordinates; or <code>{error}</code>), <code>effective_dialect</code>, the toolpath patterns' <code>count</code>, <code>spacings</code>, <code>copies</code> or <code>error</code> and <code>warning</code>, and, when the setup cannot be computed, its own <code>error</code>; <code>machines</code>: <code>[{id, name, controller, tools}]</code></p>
 <h2 id="also-described-in">Also described in</h2>
 <ul>
-<li><a href="../topics/a-setups-chosen-program-units.html">A setup's chosen program units</a></li>
-<li><a href="../topics/cam-a-setup-without-a-machine-gives-its-error.html">CAM: a setup without a machine gives its error</a></li>
-<li><a href="../topics/nest-parts.html">Nest Parts</a></li>
-<li><a href="../topics/cam-setups-operations-and-machines.html">CAM: setups, operations and machines</a></li>
-<li><a href="../topics/cam-toolpath-patterns-pt1.html">CAM: toolpath patterns (PT1)</a></li>
+<li><a href="../topics/cam-setups-operations-and-machines.html#values-ids-and-messages">CAM: setups, operations and machines › Values, ids and messages</a></li>
+<li><a href="../topics/cam-setups-operations-and-machines.html#work-coordinates">CAM: setups, operations and machines › Work coordinates</a></li>
+<li><a href="../topics/cam-setups-operations-and-machines.html#the-setups-and-an-operations-eye">CAM: setups, operations and machines › The setup's and an operation's eye</a></li>
+<li><a href="../topics/cam-setups-operations-and-machines.html#out-of-date-failed-operations-and-a-setups-error">CAM: setups, operations and machines › Out of date, failed operations and a setup's error</a></li>
+<li><a href="../topics/cam-setups-operations-and-machines.html#cam-setup-and-operation-commands">CAM: setups, operations and machines › CAM setup and operation commands</a></li>
+<li><a href="../topics/cam-toolpath-patterns-and-sort-by-tool.html#toolpath-patterns">CAM: toolpath patterns and Sort by Tool › Toolpath patterns</a></li>
 <li><a href="../topics/cam-turning-on-a-lathe.html">CAM: turning on a lathe</a></li>
-<li><a href="../topics/cam-the-sub-spindles-body-its-moving-zones-and-a-z-only-control.html">CAM: the sub-spindle's body, its moving zones and a Z-only control</a></li>
-<li><a href="../topics/cam-turning-limits-and-the-spun-target.html">CAM: Turning limits and the spun target</a></li>
-<li><a href="../topics/reverse-z-on-a-lathe-setup.html">Reverse Z on a lathe setup</a></li>
-<li><a href="../topics/cam-points-profiles-for-turning.html">CAM: Points profiles for turning</a></li>
-<li><a href="../topics/cam-a-lathe-job-without-a-model-end-to-end.html">CAM: A lathe job without a model end to end</a></li>
-<li><a href="../topics/cam-each-failed-operation-of-a-generate-marked.html">CAM: each failed operation of a Generate marked</a></li>
-<li><a href="../topics/cam-a-height-picked-in-the-model-2026-12-12.html">CAM: a height picked in the model (2026-12-12)</a></li>
-<li><a href="../topics/cam-work-zero-on-a-point-of-the-stocks-box-or-of-the-models-2026-12-12.html">CAM: work zero on a point of the stock's box or of the model's (2026-12-12)</a></li></ul>
+<li><a href="../topics/cam-turning-on-a-lathe.html#lathe-setups">CAM: turning on a lathe › Lathe setups</a></li>
+<li><a href="../topics/cam-turning-limits-and-the-spun-target.html#the-spun-target">CAM: turning limits and the spun target › The spun target</a></li>
+<li><a href="../topics/cam-points-profiles-for-turning.html#a-lathe-setup-without-bodies">CAM: points profiles for turning › A lathe setup without bodies</a></li>
+<li><a href="../topics/cam-reverse-z-on-a-lathe-setup.html">CAM: Reverse Z on a lathe setup</a></li>
+<li><a href="../topics/cam-the-sub-spindle.html">CAM: the sub-spindle</a></li>
+<li><a href="../topics/cam-the-sub-spindle.html#operations-on-the-main-spindle-after-the-sub-spindles">CAM: the sub-spindle › Operations on the main spindle after the sub-spindle's</a></li>
+<li><a href="../topics/nest-parts.html#the-setups-of-a-nests-sheets">Nest Parts › The setups of a nest's sheets</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="nest_parts"><code>nest_parts</code></h1>
 <p>Nests parts of the design on stock sheets for a CNC router and keeps the layout with the design: each part seen along its machined face, its outer outline packed on the stock with the spacing between parts and the clearance from the stock's edges, turned only along the stock's grain when it has one; one job thickness, parts of another thickness or without a flat top and underside listed. Each sheet (S01, S02, ...) gets a milling setup of its own named by the nest and the sheet; new setups copy the template setup's machine, post settings and operations. A new nest when nest is left out, else the nest given nested again with the fields given changed. One undo step.</p>
@@ -46,15 +46,11 @@
 }</code></pre>
 <h2 id="result">Result</h2>
 <p>nest, thickness, sheets, setups, copies, issues, warnings.</p>
-<p><code>{nest, thickness, sheets, setups, copies, issues, warnings}</code></p>
-<h2 id="in-the-reference">In the reference</h2>
-<p><code>nest_parts</code> works the layout out and keeps it as it is, one undo step (<code>Nest Parts</code>):</p>
+<p><code>{nest, thickness, sheets, setups, copies, issues, warnings}</code>; undo step <code>Nest Parts</code>. Refused: no part (&quot;A nest needs a part.&quot;), no stock (&quot;A nest needs a stock sheet or an offcut.&quot;), an unknown nest (&quot;There is no such nest.&quot;)</p>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
 <ul>
-<li>Each part is seen along its face as a cut sheet's part is (the body's silhouette along the face's normal), and its outer outline is packed: pockets and blind holes are machining of the blank, not cuts of the outline. Its thickness is its extent along the normal; it has one nominal thickness when a planar face faces up at its top and one down at its bottom (within 0.01 mm). The job has one thickness: <code>thickness</code>, else the parts' most common one.</li>
-<li>The packing: the parts largest first, each on the first sheet in use where it fits at its lowest, then leftmost place, <code>spacing</code> from every other part and <code>edge</code> from its stock's boundary, its material within the stock's contour (a concave offcut too). Offcuts are in use from the start, so they fill before new sheets are taken; a new sheet is the stock size left that the parts that follow fill best. A part with grain turns only so that its grain runs along its stock's; a free part takes any quarter turn. Stocks of both grains are packed one grain at a time, the offcuts' grain first.</li>
-<li><code>issues</code> lists what is not placed, one entry per part and reason, <code>{part, name, copies, kind, message}</code>: <code>thickness</code> (another thickness than the job's), <code>no_nominal_thickness</code>, <code>fits_no_stock</code> (larger than every stock, with its grain and the edge clearance), <code>no_stock_left</code> (the counted stock ran out) and <code>unreadable</code> (its body or outline cannot be worked out); <code>warnings</code> gives them in words.</li>
-<li>The sheets are <code>S01</code>, <code>S02</code>, … in the order taken (<code>S001</code> from 100 sheets on); they lie side by side right of the design, their undersides at Z 0, each copy's body there with its machined face up. A copy's key is its sheet's id and its number on the sheet in reading order (<code>S03-7</code>).</li>
-<li>Each sheet has a milling setup named by the nest and the sheet's id (<code>Nest 1 S03</code>, <code>nest</code> <code>{nest, sheet}</code> in <code>cam_setups</code>): nested again, a sheet's setup that is there keeps its operations, a new one copies <code>template</code>'s machine, post settings and operations (none: a new setup's defaults), and the setups of sheets no longer there are deleted. A nest setup's bodies are the copies on its sheet where the layout places them and its stock is the sheet's box, as thick as the job (its own <code>bodies</code> and <code>stock</code> are not used). An operation's face, edges, sketch or point is picked on a part's source in the design; on the sheet it machines every copy of that source there, and adds nothing on a sheet without one, so that one operation suits every sheet. Generate, Simulate and Post Process work on the setup as on any other; its work zero is the stock's top corner at the lowest X and Y unless it is changed.</li></ul>
+<li>Refused: no part (&quot;A nest needs a part.&quot;), no stock (&quot;A nest needs a stock sheet or an offcut.&quot;), an unknown nest (&quot;There is no such nest.&quot;)</li></ul>
+<h2 id="in-the-reference">In the reference</h2>
 <pre><code class="language-json">{&quot;cmd&quot;: &quot;nest_parts&quot;,
  &quot;parts&quot;: [{&quot;body&quot;: &quot;F2.b0&quot;, &quot;occurrence&quot;: &quot;O1&quot;, &quot;count&quot;: 2, &quot;grain&quot;: &quot;length&quot;},
            {&quot;body&quot;: &quot;F9.b0&quot;, &quot;count&quot;: 6}],
@@ -68,8 +64,10 @@
 → {&quot;path&quot;: &quot;/jobs/kitchen.pdf&quot;, &quot;nest&quot;: 1, &quot;pages&quot;: 2, &quot;copies&quot;: 8}</code></pre>
 <h2 id="also-described-in">Also described in</h2>
 <ul>
-<li><a href="../topics/nest-parts.html">Nest Parts</a></li></ul>
+<li><a href="../topics/commands.html#nest_cut_sheet">Commands › nest_cut_sheet</a></li>
+<li><a href="../topics/nest-parts.html">Nest Parts</a></li>
+<li><a href="../topics/nest-parts.html#a-nests-layout">Nest Parts › A nest's layout</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

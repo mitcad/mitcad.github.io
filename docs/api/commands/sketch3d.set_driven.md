@@ -2,7 +2,7 @@
 
 Makes a dimension driven or driving.
 
-A command of [3D sketches: `spatial_sketch` and `sketch3d`](../topics/3d-sketches-spatial_sketch-and-sketch3d.md). Run as `{"cmd": "sketch3d.set_driven", …}`.
+A command of [3D sketch commands › Relations and dimensions of 3D sketches](../topics/3d-sketch-commands.md#relations-and-dimensions-of-3d-sketches). Run as `{"cmd": "sketch3d.set_driven", …}`.
 
 ## Fields
 
@@ -24,13 +24,9 @@ A command of [3D sketches: `spatial_sketch` and `sketch3d`](../topics/3d-sketche
 
 ## Result
 
-driven: it only measures, its parameter goes when nothing else uses it; driving: at its measured value
-
-## In the reference
-
-**Editing** in the application (app/COMMANDS.md "3D sketch editing") sends these commands as an API client would: a relation or a dimension added from the selection (`sketch3d.add_constraint`, `sketch3d.add_dimension` without `value`: at what it measures; several alignments merged into one step), `sketch3d.set_dimension` and `sketch3d.set_driven` from the list, `sketch3d.remove` of a relation, a dimension or the selection (`dependents` once the user takes them), `sketch3d.fix`, `sketch3d.detach`, `sketch3d.attach` and `sketch3d.replace_reference` with a source picked in the view, and `sketch3d.drag` with `preview` while a point, a curve (its points by one offset) or a tangent handle is dragged, without it on release.
+driven: it only measures, its parameter goes when nothing else uses it; driving: at its measured value; `Make Driven` or `Make Driving`
 
 ## Also described in
 
-- [3D sketches: `spatial_sketch` and `sketch3d`](../topics/3d-sketches-spatial_sketch-and-sketch3d.md)
-- [Make Driven and Make Driving on a sketch dimension](../topics/make-driven-and-make-driving-on-a-sketch-dimension.md)
+- [Sketch commands › Make Driven and Make Driving on a sketch dimension](../topics/sketch-commands.md#make-driven-and-make-driving-on-a-sketch-dimension)
+- [3D sketch commands › Editing 3D sketches › Editing in the application](../topics/3d-sketch-commands.md#editing-in-the-application)

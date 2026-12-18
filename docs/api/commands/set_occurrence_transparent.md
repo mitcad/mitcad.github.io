@@ -2,7 +2,7 @@
 
 Draws an occurrence, with what it contains, see-through or opaque.
 
-A command of [Commands › Visibility and display › Transparent bodies and occurrences](../topics/commands.md#transparent-bodies-and-occurrences). Run as `{"cmd": "set_occurrence_transparent", …}`.
+A command of [Visibility and display › Transparent bodies and occurrences](../topics/visibility-and-display.md#transparent-bodies-and-occurrences). Run as `{"cmd": "set_occurrence_transparent", …}`.
 
 ## Fields
 
@@ -23,4 +23,4 @@ A command of [Commands › Visibility and display › Transparent bodies and occ
 
 ## Result
 
-undo step `Make Bracket:1 Transparent` / `Make Bracket:1 Opaque` unless nothing changes; nothing recomputed
+undo step `Make Bracket:1 Transparent` / `Make Bracket:1 Opaque`

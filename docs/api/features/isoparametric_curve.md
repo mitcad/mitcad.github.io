@@ -2,7 +2,7 @@
 
 `isoparametric_curve` makes the curves of a face along which one of its surface's two parameters keeps one value, as 3D curves that follow the face when it changes:
 
-A feature definition of type `isoparametric_curve` is the `def` of [add_feature](../commands/add_feature.md) and [edit_feature](../commands/edit_feature.md), and what the `feature` query gives; its section: [Isoparametric Curve](../topics/isoparametric-curve.md).
+A feature definition of type `isoparametric_curve` is the `def` of [add_feature](../commands/add_feature.md) and [edit_feature](../commands/edit_feature.md), and what the `feature` query gives; its section: [Feature definitions › isoparametric_curve](../topics/feature-definitions.md#isoparametric_curve).
 
 ## Fields
 
@@ -50,4 +50,4 @@ Lengths are in mm and angles in radians; every length, angle, count and factor i
 
 The geometry kernel takes the face's surface's own iso curve at that parameter (an exact line or circle on a cylinder, the face's own B-spline on a B-spline face, other curves as B-splines within 1e-6 mm) and cuts it to the face: where its parameter line meets the face's boundary, keeping the pieces whose middles lie on the face, so a hole or a notch cuts a curve into pieces. A face split into pieces under one name spans the range of all of them. A curve that runs nowhere on the face is refused (`the isoparametric curve there runs nowhere on the face`, the face painted).
 
-The pieces of all the curves, in order, are the feature's curve (`F5:curve1`, `F5:curve2`, ...), as an [Intersection Curve](../topics/intersection-curve.md)'s and a Helix Curve's are: the `feature_curves` query lists it and the view draws it in the Construction folder with a light bulb, Project and Intersect take its pieces, and one curve in one piece is a path as `{"feature": "F5"}`. Curves that do not join are drawn apart: the `feature_curves` query, and the preview report's `curve`, give besides `points` (all pieces as one polyline) `polylines`, one polyline for each run of pieces that join, when there is more than one.
+The pieces of all the curves, in order, are the feature's curve (`F5:curve1`, `F5:curve2`, ...), a [curve feature's](../topics/curve-features.md): Project and Intersect take its pieces, and one curve in one piece is a [path](../topics/references-to-geometry.md#paths) as `{"feature": "F5"}`. Curves that do not join are drawn apart: the `feature_curves` query, and the preview report's `curve`, give besides `points` (all pieces as one polyline) `polylines`, one polyline for each run of pieces that join, when there is more than one.

@@ -2,11 +2,11 @@
 
 Lists the library components the design uses, with their libraries and how many times each is placed.
 
-A query of [The library parts a design uses](../topics/the-library-parts-a-design-uses.md). Asked as `{"query": "library_usage", …}`.
+A query of [Component libraries › The library parts a design uses](../topics/component-libraries.md#the-library-parts-a-design-uses). Asked as `{"query": "library_usage", …}`.
 
 ## Fields
 
-The reference's text below describes its fields.
+none
 
 ## Example
 

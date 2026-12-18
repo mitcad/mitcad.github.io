@@ -2,7 +2,7 @@
 
 A text whose glyphs bound profiles.
 
-A command of [Sketch commands](../topics/sketch-commands.md). Run as `{"cmd": "sketch.add_text", …}`.
+A command of [Sketch commands › Texts in exported files](../topics/sketch-commands.md#texts-in-exported-files). Run as `{"cmd": "sketch.add_text", …}`.
 
 ## Fields
 
@@ -25,7 +25,7 @@ A command of [Sketch commands](../topics/sketch-commands.md). Run as `{"cmd": "s
 | `italic` | boolean |  | `false` | no | Italic |
 | `line_spacing` | number |  |  | no | Line spacing |
 | `no_kerning` | boolean |  | `false` | no | Without kerning |
-| `path` | object |  |  | no | Along a curve: {"curve", "above", "fit"} |
+| `path` | object |  |  | no | Along a curve |
 | `pen_align` | boolean |  | `false` | no | Aligned by the pen |
 | `spacing` | number or string | mm or rad |  | no | Extra letter spacing, percent (a plain number); a parameter or expression is followed: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters ("40 mm", "w / 2", "90 deg") |
 | `text` | string |  |  | no | The text; may be left out with value |
@@ -50,14 +50,16 @@ A command of [Sketch commands](../topics/sketch-commands.md). Run as `{"cmd": "s
 
 ## Result
 
-Notes: the glyphs bound profiles
+Notes: a text whose glyphs bound profiles; result `texts` [its id]; undo step `Add Text to Sketch1`; see [Sketch texts and QR codes](../topics/sketch-commands.md#sketch-texts-and-qr-codes)
 
 ## Refusals and errors
 
-- `text`, `at` (or `frame`; `at` is a position [x, y] only: a text has no point there; each coordinate, `height`, `angle` and `spacing` a number or a parameter or expression the text follows, Sketch text numbers as parameters), `height`, `angle`, `font`, `bold`, `italic`, `align`, `valign`, `spacing`, `frame` (three point ids, or `{"corner": [x, y], "diagonal": [x, y]}`: a new construction rectangle, turned by `angle`), `path`, `flip_x`, `flip_y`, `cap_height`, `wrap`, `line_spacing`, `pen_align`, `ink_top`, `no_kerning`, `glyphs` (stored outlines, see the sketch definition's `texts`), `font_file` (a font file's path instead of `font`, the file's family becomes `font`, its outlines of the text are stored; a file that cannot be read or is not a font is refused), `value` (a text parameter's name or a text expression the text follows, Text parameters; `text` may then be left out)
+- `text` (may be left out with `value`), `height` (required), `at` (or `frame`; `at` is a position [x, y] only: a text has no point there), `angle`, `spacing` (percent) — `height`, `angle`, `spacing` and each coordinate of `at` a number or a parameter's name or an expression the text follows (see [Text numbers as parameters](../topics/sketch-commands.md#text-numbers-as-parameters)) — `font`, `bold`, `italic`, `align` (`left`, `center`, `right`), `valign` (`baseline`, `bottom`, `middle`, `top`), `frame` (three point ids, or `{"corner": [x, y], "diagonal": [x, y]}`: a new construction rectangle, turned by `angle`), `path` (`{"curve", "valign", "above", "fit"}`, see [Text on a path across the curve](../topics/sketch-commands.md#text-on-a-path-across-the-curve)), `flip_x`, `flip_y`, `cap_height`, `wrap`, `line_spacing`, `pen_align`, `ink_top`, `no_kerning`, `glyphs` (stored outlines, see the sketch definition's `texts`), `font_file` (a font file's path instead of `font`: the file's family becomes `font`, its outlines of the text are stored; a file that cannot be read or is not a font is refused), `value` (a text parameter's name or a text expression the text follows, [Text parameters](../topics/parameters.md#text-parameters))
 
 ## Also described in
 
-- [Feature definitions › sketch](../topics/feature-definitions.md#sketch)
-- [Sketch text numbers as parameters](../topics/sketch-text-numbers-as-parameters.md)
-- [Text parameters](../topics/text-parameters.md)
+- [Parameters › Text parameters](../topics/parameters.md#text-parameters)
+- [Feature definitions › sketch › Texts of a sketch](../topics/feature-definitions.md#texts-of-a-sketch)
+- [Sketch commands › Sketch texts and QR codes](../topics/sketch-commands.md#sketch-texts-and-qr-codes)
+- [Sketch commands › Sketch texts and QR codes › Text numbers as parameters](../topics/sketch-commands.md#text-numbers-as-parameters)
+- [Sketch commands › Sketch texts and QR codes › Text on a path across the curve](../topics/sketch-commands.md#text-on-a-path-across-the-curve)

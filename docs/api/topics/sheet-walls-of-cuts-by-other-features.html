@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sheet Walls of cuts by other features – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
+<main>
+<h1 id="sheet-walls-of-cuts-by-other-features">Sheet Walls of cuts by other features</h1>
+<p>An <code>extrude</code>, a <code>revolve</code> or a <code>combine</code> with the operation <code>cut</code>, and a <code>hole</code> (which always cuts), take <code>sheet_walls</code>, the walls they leave in a folded sheet's material.</p>
+<pre><code class="language-json">{&quot;type&quot;: &quot;hole&quot;, &quot;placement&quot;: {&quot;type&quot;: &quot;plane&quot;, &quot;plane&quot;: &quot;xy&quot;, &quot;points&quot;: [[250, 2, 0]]},
+ &quot;flip&quot;: true, &quot;diameter&quot;: 12, &quot;extent&quot;: {&quot;type&quot;: &quot;through_all&quot;},
+ &quot;participants&quot;: [&quot;F3.b0&quot;], &quot;sheet_walls&quot;: &quot;square&quot;}
+{&quot;type&quot;: &quot;revolve&quot;, &quot;profiles&quot;: [...], &quot;axis&quot;: &quot;z&quot;, &quot;extent&quot;: {&quot;type&quot;: &quot;full&quot;},
+ &quot;operation&quot;: &quot;cut&quot;, &quot;participants&quot;: [&quot;F9.b0&quot;], &quot;sheet_walls&quot;: &quot;square&quot;}</code></pre>
+<ul>
+<li>The choice matters where the cut is not square to the sheet: a hole or a revolution across a bend or through an inclined face. A simple hole normal to one flat face is cut from that face's material domain as a <code>sheet_cut</code> is, whatever <code>sheet_walls</code> names (<a href="../topics/feature-definitions.html#hole">hole</a>).</li>
+<li><code>square</code>: the walls are rebuilt square to the local faces; the body is the rebuilt sheet and keeps its Flat Pattern. A cut that does not go through the material is refused in words.</li>
+<li><code>cutter</code>: the hole's or the revolution's own walls. Where they are not square, the body stops being sheet metal, with the warning <code>the cut keeps the cutter's walls, …</code>, which the preview and the Flat Pattern show.</li>
+<li>A Revolve with another operation and <code>sheet_walls</code> is refused (<code>only a cut chooses the walls it leaves in sheet metal</code>).</li></ul>
+<p><strong>In a bend</strong> (every cut that chooses its walls: Extrude, Combine, Hole, Revolve): <code>square</code> removes what the cutter took on either surface of the bend, as on a flat face: where one surface's loss holds the other's, that loss alone, else both. Both footprints are taken in the bend's developed coordinates (the angle times the neutral radius), so the rebuilt wall is radial through the thickness and no sliver of the bend's inner surface stays inside the cutter. Where the losses cannot be cut, the cut's warning gives the reason in the preview (<code>its walls cannot be made square to the sheet, so the body is no longer sheet metal: …</code>).</p>
+<p><strong>A cut without <code>sheet_walls</code></strong> (an <code>extrude</code> or <code>revolve</code> cut, a <code>combine</code> cut or a <code>hole</code> saved without the field) is cut square in the bends it crosses and keeps the cutter's walls elsewhere. When that leaves the sheet body without a valid sheet, the feature succeeds with a warning (status <code>warning</code>) that the panel's preview and the Timeline show: <code>the body is no longer sheet metal and has no Flat Pattern: &lt;reason&gt;</code>. Where the re-derived sheet is not the cut's result (the adapter's reason <code>the result is not the sheet's material changed through its thickness (…)</code>, with volumes), the reason is given in words in its place, in the warning and in the sheet's invalidation, and so in the Flat Pattern's diagnostic too: <code>the cut keeps the cutter's walls outside the bends, and they do not go through the sheet's thickness square to the material, so the sheet cannot be flattened; choose the Sheet Walls Square to Sheet to keep it sheet metal</code>. A reason the adapter already gives in words is kept as it is. Other features that replace a sheet body without <code>sheet_walls</code> (fillets, joins, moves, an import's stored bodies) say it in their own ways; a cut that keeps a valid sheet warns nothing.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
+</body>
+</html>

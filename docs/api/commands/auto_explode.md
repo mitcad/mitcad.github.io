@@ -2,7 +2,7 @@
 
 Auto Explode: steps that move the chosen occurrences (the component's top-level ones by default) out from the assembly's centre, each along a slider or cylindrical joint's axis where one lets it slide, else along the main axis of the line from the centre to it, by its size times factor, the outermost first. Replaces the named view's steps (after them with append), or makes a new view. One undo step.
 
-A command of [Exploded views](../topics/exploded-views.md). Run as `{"cmd": "auto_explode", …}`.
+A command of [Exploded views › Explode view commands and queries](../topics/exploded-views.md#explode-view-commands-and-queries). Run as `{"cmd": "auto_explode", …}`.
 
 ## Fields
 
@@ -27,12 +27,20 @@ A command of [Exploded views](../topics/exploded-views.md). Run as `{"cmd": "aut
 
 name, steps (the count).
 
-Effect: undo step `Auto Explode Explode1`; result `name`, `steps` (the count)
+`name`, `steps` (the count); undo step `Auto Explode Explode1`; see [Auto Explode](../topics/exploded-views.md#auto-explode)
 
 ## In the reference
 
-In the application: Explode (the Assemble group) and the Browser's Exploded Views folder (app/COMMANDS.md "Exploded views").
+```json
+{"cmd": "add_explode_view", "name": "Apart",
+ "steps": [{"occurrences": ["Lid:1"], "distance": 40, "direction": "z"},
+           {"occurrences": ["Lid:1"], "angle": 90, "axis": "x"}]}
+{"cmd": "edit_explode_view", "name": "Apart", "step": 0, "set": {"distance": "60 mm"}}
+{"cmd": "edit_explode_view", "name": "Apart", "move_step": 1, "to": 0}
+{"cmd": "auto_explode", "factor": 1.5}
+```
 
 ## Also described in
 
-- [Exploded views](../topics/exploded-views.md)
+- [Exploded views › Explode view commands and queries](../topics/exploded-views.md#explode-view-commands-and-queries)
+- [Exploded views › Exploded views in the design file and the application](../topics/exploded-views.md#exploded-views-in-the-design-file-and-the-application)

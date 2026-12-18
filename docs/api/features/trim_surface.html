@@ -7,13 +7,18 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="trim_surface"><code>trim_surface</code></h1>
 <p>A surface body cut by <code>tool</code> and only the pieces kept that the <code>keep</code> points (mm, the component's coordinates; at least one) pick, the piece nearest each.</p>
-<p>A feature definition of type <code>trim_surface</code> is the <code>def</code> of <a href="../commands/add_feature.html">add_feature</a> and <a href="../commands/edit_feature.html">edit_feature</a>, and what the <code>feature</code> query gives; its section: <a href="../topics/surface-modelling.html#trim_surface">Surface modelling › trim_surface</a>.</p>
+<p>A feature definition of type <code>trim_surface</code> is the <code>def</code> of <a href="../commands/add_feature.html">add_feature</a> and <a href="../commands/edit_feature.html">edit_feature</a>, and what the <code>feature</code> query gives; its section: <a href="../topics/feature-definitions.html#trim_surface">Feature definitions › trim_surface</a>.</p>
 <h2 id="fields">Fields</h2>
-<p>The section below describes its fields.</p>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>offset</code></td><td></td><td></td><td></td><td></td><td>(<code>only a plane can be offset, not a curve feature's curve</code>) and <code>direction</code> (<code>a direction applies to sketch curves, not a curve feature's curve</code>) are refused with a curve, and a feature that makes no…</td></tr>
+</tbody></table></div>
+<p>Lengths are in mm and angles in radians; every length, angle, count and factor is a value (a number or an expression). A blank Required means the reference does not say; <code>type</code> is always required.</p>
 <h2 id="example">Example</h2>
 <pre><code class="language-json">{&quot;type&quot;: &quot;trim_surface&quot;, &quot;body&quot;: &quot;F3.b0&quot;, &quot;tool&quot;: &quot;F4&quot;, &quot;offset&quot;: 2, &quot;extend&quot;: true,
  &quot;keep&quot;: [[50, -1, 4]]}
@@ -24,8 +29,15 @@
  &quot;keep&quot;: [[50, -1, 4]]}
 {&quot;type&quot;: &quot;trim_surface&quot;, &quot;body&quot;: &quot;F3.b0&quot;, &quot;tool&quot;: {&quot;sketch&quot;: &quot;F5&quot;, &quot;curves&quot;: [&quot;c1&quot;, &quot;c4&quot;]},
  &quot;direction&quot;: [0, 0, 1], &quot;keep&quot;: [[10, 5, 0]]}</code></pre>
-<p>A surface body cut by <code>tool</code> and only the pieces kept that the <code>keep</code> points (mm, the component's coordinates; at least one) pick, the piece nearest each. The tool is <code>split_face</code>'s (Face features): a plane (moved <code>offset</code> along its normal), a face of any body (continued along its surface with <code>extend</code>, the default), a body, or sketch curves, open or closed, swept both ways along <code>direction</code> (the sketch's normal when left out; with <code>extend</code>, open chains that do not reach across the body are lengthened first, as <code>split_body</code>'s). Pieces are the faces cut apart and joined again where their edges meet away from the tool. The body keeps its id and its faces their names (<code>#k</code> for the pieces of one face). Refused: a solid (<code>Split Body divides solids</code>), the body as its own tool, no keep point; the kernel fails a tool that does not cut the surface apart.</p>
+<p>A surface body cut by <code>tool</code> and only the pieces kept that the <code>keep</code> points (mm, the component's coordinates; at least one) pick, the piece nearest each. The tool is <code>split_face</code>'s (<a href="../topics/feature-definitions.html#face-features-in-common">Face features</a>): a plane (moved <code>offset</code> along its normal), a face of any body (continued along its surface with <code>extend</code>, the default), a body, or sketch curves, open or closed, swept both ways along <code>direction</code> (the sketch's normal when left out; with <code>extend</code>, open chains that do not reach across the body are lengthened first, as <code>split_body</code>'s: <a href="../topics/splits.html#extend-splitting-tool-lengthens-open-sketch-curves">Extend Splitting Tool lengthens open sketch curves</a>). Pieces are the faces cut apart and joined again where their edges meet away from the tool. The body keeps its id and its faces their names (<code>#k</code> for the pieces of one face). A preview shows the extended tool (<a href="../topics/splits.html#the-extended-tool-of-a-split-or-trim">The extended tool of a split or trim</a>).</p>
+<pre><code class="language-json">{&quot;type&quot;: &quot;trim_surface&quot;, &quot;body&quot;: &quot;F5.b0&quot;, &quot;tool&quot;: {&quot;feature&quot;: &quot;F6&quot;}, &quot;keep&quot;: [[45, 40, 5]]}</code></pre>
+<p>The curve's pieces are its runs that join end to end.</p>
+<ul>
+<li>With <code>extend</code>, an open curve is lengthened at each free end that lies inside a face: along its tangent there in the face's parameters, to the boundary of the face it ends on (a face's whole period, a cylinder's side, counts half a turn each way). An end on a face's edge stays.</li>
+<li>The curve must lie on the body within 0.01 mm (the import's geometric tolerance): its edges are measured at 25 places each and given that distance as their tolerance. Farther, the feature fails with <code>the curve does not lie on the surface: pick a curve drawn on it</code> (the place farthest off painted, the distance in the detail); a curve that does not part the surface with <code>the curve does not cut the surface apart: it must run across it from boundary to boundary or close on itself</code>.</li>
+<li><code>offset</code> (<code>only a plane can be offset, not a curve feature's curve</code>) and <code>direction</code> (<code>a direction applies to sketch curves, not a curve feature's curve</code>) are refused with a curve, and a feature that makes no curve as a surface extrusion's <code>curves</code> refuses it. The curve feature is a reference of the trim, read on every recompute: suppressed or failed, it has no curve and the trim says so. No extended tool preview is drawn for a curve.</li></ul>
+<p>Refused: a solid (<code>body … is a solid; Trim trims surface bodies (Split Body divides solids)</code>), the body as its own tool (<code>body … cannot trim itself</code>), no keep point (<code>no point picks the pieces to keep</code>), a keep point that is not finite; the kernel fails a tool that does not cut the surface apart. Inputs, code and tests: <a href="../topics/surface-modelling.html">Surface modelling</a>.</p>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

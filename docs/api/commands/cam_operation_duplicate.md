@@ -2,7 +2,7 @@
 
 Copies a CAM operation with its values and references right after it in its setup (or into another setup at index, checked as a move into it is: its tool on that machine, the flips), named with the next free number (" (2)", " (3)"…) and not generated yet.
 
-A command of [CAM: setups, operations and machines](../topics/cam-setups-operations-and-machines.md). Run as `{"cmd": "cam_operation_duplicate", …}`.
+A command of [CAM: setups, operations and machines › CAM setup and operation commands](../topics/cam-setups-operations-and-machines.md#cam-setup-and-operation-commands). Run as `{"cmd": "cam_operation_duplicate", …}`.
 
 ## Fields
 
@@ -34,9 +34,9 @@ A command of [CAM: setups, operations and machines](../topics/cam-setups-operati
 
 operation (the copy's id).
 
-`{"operation": id}`: a copy right after it (or in `setup` at `index`, checked as a move into it is: its tool on that machine, the flips; in no pattern there), named with the next free number, not generated yet; undo `Duplicate CAM Operation` (its section)
+`{"operation": id}`: [a copy](../topics/cam-setups-operations-and-machines.md#duplicating-an-operation) right after it, or in `setup` at `index`; undo `Duplicate CAM Operation`
 
 ## Also described in
 
-- [CAM: Duplicate an operation](../topics/cam-duplicate-an-operation.md)
-- [CAM: toolpath patterns (PT1)](../topics/cam-toolpath-patterns-pt1.md)
+- [CAM: setups, operations and machines › Duplicating an operation](../topics/cam-setups-operations-and-machines.md#duplicating-an-operation)
+- [CAM: toolpath patterns and Sort by Tool › Toolpath patterns](../topics/cam-toolpath-patterns-and-sort-by-tool.md#toolpath-patterns)

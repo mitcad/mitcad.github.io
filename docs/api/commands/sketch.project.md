@@ -2,7 +2,7 @@
 
 Projects edges, faces, vertices or another sketch's geometry into the sketch as fixed reference entities.
 
-A command of [Sketch commands](../topics/sketch-commands.md). Run as `{"cmd": "sketch.project", …}`.
+A command of [Sketch commands › Texts in exported files](../topics/sketch-commands.md#texts-in-exported-files). Run as `{"cmd": "sketch.project", …}`.
 
 ## Fields
 
@@ -34,25 +34,29 @@ A command of [Sketch commands](../topics/sketch-commands.md). Run as `{"cmd": "s
 }
 ```
 
+## Result
+
+Notes: fixed reference entities, a curve or point the same as another of the source once; a planar B-spline seen edge on is the line between its extreme points, as a conic is; a linked projection follows its source when the model changes, each entity the fresh curve of its kind most like it (`by_geometry` in its record); a projection without `by_geometry` (imports, files written before it was kept) follows only a source whose curves come back of the same kinds, in the same order and joined the same way, or the same curves listed in another order or from another start, only moved or resized (each pairs with one of its kind, none is left over and nothing tears), and otherwise keeps its geometry and warns; one that cannot follow is repaired by [Project Again](../topics/projections.md#project-again); joined to the projected geometry already in the sketch, see [Projected outlines and their offsets](../topics/projections.md#projected-outlines-and-their-offsets)
+
 ## Also described in
 
-- [Feature definitions › sketch](../topics/feature-definitions.md#sketch)
-- [Commands › Visibility and display](../topics/commands.md#visibility-and-display)
-- [Sketch commands › Project Again](../topics/sketch-commands.md#project-again)
-- [Sketch commands › The face's outline in a sketch on a face](../topics/sketch-commands.md#the-faces-outline-in-a-sketch-on-a-face)
-- [Sketch commands › Projected outlines and their offsets](../topics/sketch-commands.md#projected-outlines-and-their-offsets)
-- [Sketch commands › Projecting a curved face](../topics/sketch-commands.md#projecting-a-curved-face)
+- [Feature definitions › sketch › Projections stored in a sketch](../topics/feature-definitions.md#projections-stored-in-a-sketch)
+- [Sketch-wide behaviour › The work steps of a sketch](../topics/sketch-wide-behaviour.md#the-work-steps-of-a-sketch)
+- [Sketch-wide behaviour › A sketch's curves in an IGES file](../topics/sketch-wide-behaviour.md#a-sketchs-curves-in-an-iges-file)
 - [Sketch commands › Sketches on cylindrical and conical faces](../topics/sketch-commands.md#sketches-on-cylindrical-and-conical-faces)
-- [The face's outline as construction geometry](../topics/the-faces-outline-as-construction-geometry.md)
-- [Reference Geometry: curves picked, a lone body's STEP part](../topics/reference-geometry-curves-picked-a-lone-bodys-step-part.md)
-- [Construction planes, axes and points as sketch references](../topics/construction-planes-axes-and-points-as-sketch-references.md)
-- [Project far from the sketch's origin](../topics/project-far-from-the-sketchs-origin.md)
-- [Assembly projections and Freeze Projection](../topics/assembly-projections-and-freeze-projection.md)
-- [Assembly projections: vertices, names by geometry, cycles through other designs](../topics/assembly-projections-vertices-names-by-geometry-cycles-through-other-designs.md)
-- [A 3D Equation Curve through a Move or a projection, and a Pipe wider than its near pass](../topics/a-3d-equation-curve-through-a-move-or-a-projection-and-a-pipe-wider-than-its-near-pass.md)
-- [Designs without bodies linked for their sketches and construction geometry](../topics/designs-without-bodies-linked-for-their-sketches-and-construction-geometry.md)
-- [Positions of an assembly](../topics/positions-of-an-assembly.md)
-- [A sketch's curves in an IGES file](../topics/a-sketchs-curves-in-an-iges-file.md)
-- [Projection Link of projected geometry, and what a projection reused](../topics/projection-link-of-projected-geometry-and-what-a-projection-reused.md)
-- [`keep_source` for a pick of the assembly edited in place](../topics/keep_source-for-a-pick-of-the-assembly-edited-in-place.md)
-- [Project and Blend Curve take open edges of surface bodies](../topics/project-and-blend-curve-take-open-edges-of-surface-bodies.md)
+- [Sketch commands › Blend Curve in a sketch](../topics/sketch-commands.md#blend-curve-in-a-sketch)
+- [Feature definitions › reference_faces, reference_edges › Names of a reference's curves](../topics/feature-definitions.md#names-of-a-references-curves)
+- [Projections](../topics/projections.md)
+- [Projections › Projecting a curved face](../topics/projections.md#projecting-a-curved-face)
+- [Projections › Projected outlines and their offsets](../topics/projections.md#projected-outlines-and-their-offsets)
+- [Projections › The face's outline in a sketch on a face](../topics/projections.md#the-faces-outline-in-a-sketch-on-a-face)
+- [Projections › The face's outline as construction geometry](../topics/projections.md#the-faces-outline-as-construction-geometry)
+- [Projections › Projecting another sketch's curves and points](../topics/projections.md#projecting-another-sketchs-curves-and-points)
+- [Projections › Section curves in sketches](../topics/projections.md#section-curves-in-sketches)
+- [Projections › Projecting an open edge of a surface body](../topics/projections.md#projecting-an-open-edge-of-a-surface-body)
+- [Projections › Projected curves as construction geometry](../topics/projections.md#projected-curves-as-construction-geometry)
+- [Projections › Projection Link of projected geometry, and what a projection reused](../topics/projections.md#projection-link-of-projected-geometry-and-what-a-projection-reused)
+- [Projections › Project Again](../topics/projections.md#project-again)
+- [Projections › Project Sketch Again](../topics/projections.md#project-sketch-again)
+- [Projections › Project far from the sketch's origin](../topics/projections.md#project-far-from-the-sketchs-origin)
+- [Geometry of other components](../topics/geometry-of-other-components.md)

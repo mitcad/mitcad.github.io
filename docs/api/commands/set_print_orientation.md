@@ -45,7 +45,7 @@ A command of [A body's print orientation](../topics/a-bodys-print-orientation.md
 
 print_orientation (face and faces, or down; error when it cannot be used), null when taken away.
 
-`print_orientation` as the `bodies` query gives it (null when taken away); undo step `Set Print Orientation of Body1` / `Clear Print Orientation of Body1` unless nothing changes; it recomputes nothing but print-shaped and print-bridged holes, as `set_print_bed_face`
+`print_orientation` as the `bodies` query gives it (null when taken away); undo step `Set Print Orientation of Body1` / `Clear Print Orientation of Body1` unless nothing changes; it recomputes what `set_print_bed_face` recomputes: print-shaped and print-bridged holes and splits for the print bed
 
 ## In the reference
 

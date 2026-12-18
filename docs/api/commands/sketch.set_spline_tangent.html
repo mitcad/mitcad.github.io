@@ -7,11 +7,11 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="sketchset_spline_tangent"><code>sketch.set_spline_tangent</code></h1>
 <p>The tangent of a fit point of a spline through fit points: its own tangent (direction and length, dC/ds in the chord length: 1 is about the speed of an automatic tangent), the tip of its handle dragged to a place (the tip is a third of the neighbouring stretch's chord along the tangent), or automatic again. The point stays; an inner point's two sides stay aligned. At an end a tangency holds, only the length changes; an end a smooth join holds is refused. The sketch query lists each fit point spline's handles.</p>
-<p>A command of <a href="../topics/sketch-commands.html#tangent-handles-of-fit-point-splines">Sketch commands › Tangent handles of fit point splines</a>. Run as <code>{&quot;cmd&quot;: &quot;sketch.set_spline_tangent&quot;, …}</code>.</p>
+<p>A command of <a href="../topics/sketch-commands.html#texts-in-exported-files">Sketch commands › Texts in exported files</a>. Run as <code>{&quot;cmd&quot;: &quot;sketch.set_spline_tangent&quot;, …}</code>.</p>
 <h2 id="fields">Fields</h2>
 <div class="table"><table>
 <thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
@@ -35,24 +35,17 @@
     8
   ]
 }</code></pre>
+<h2 id="result">Result</h2>
+<p>Notes: one undo step <code>Change Spline Tangent in &lt;sketch&gt;</code>; the point stays; refused for an equation curve, a projected or derived offset's spline, a point that is no fit point of the curve, a side without a tip, a tangent of no length, an end a <code>smooth</code> constraint holds and a handle whose length and direction its dimensions or relations hold (its <code>drag</code> is <code>fixed</code>); a <code>turn</code> handle keeps its length, a <code>length</code> one its direction; see <a href="../topics/sketch-commands.html#tangent-handles-of-fit-point-splines">Tangent handles of fit point splines</a></p>
 <h2 id="refusals-and-errors">Refusals and errors</h2>
 <ul>
-<li>An equation curve is a <code>fitted_spline</code> its formulas shape: the query lists no <code>handles</code> for it, and <code>sketch.set_spline_tangent</code> refuses an own tangent on it (&quot;an equation curve follows its formulas and has no tangent handles: change its formulas&quot;); <code>sketch.edit_equation_curve</code> changes it.</li>
-<li>Where a tangent constraint holds the end, only the length along its direction counts (a tip dragged back over the point is refused).</li>
-<li>Refused, with the reason in words: another curve, a projected spline or one a derived offset computes, a point that is no fit point of it, a side without a tip, a tangent of no length, and an end a smooth constraint holds.</li>
+<li>one undo step <code>Change Spline Tangent in &lt;sketch&gt;</code>; the point stays; refused for an equation curve, a projected or derived offset's spline, a point that is no fit point of the curve, a side without a tip, a tangent of no length, an end a <code>smooth</code> constraint holds and a handle whose length and direction its dimensions or relations hold (its <code>drag</code> is <code>fixed</code>); a <code>turn</code> handle keeps its length, a <code>length</code> one its direction; see <a href="../topics/sketch-commands.html#tangent-handles-of-fit-point-splines">Tangent handles of fit point splines</a></li>
 <li>At an end a tangency holds, only the length changes; an end a smooth join holds is refused.</li></ul>
-<h2 id="in-the-reference">In the reference</h2>
-<p>Bezier-style handles of a <code>fitted_spline</code>. A fit point's tangent is automatic (the cubic through the points chooses it, as before) or its own: the entity's <code>tangents</code> lists those, <code>[{&quot;point&quot;: &quot;p3&quot;, &quot;tangent&quot;: [dx, dy]}]</code>, each point once (left out when empty; older designs have none and keep their shape). The value is <code>dC/ds</code> in the chord length <code>s</code> (millimetres along the chords between the fit points): its direction is the curve's there, its length the tangent's influence, 1 about the speed of an automatic tangent. It does not depend on the sketch's size, so it stays as points move or the sketch scales; a copy, a pattern copy or a Move turned or mirrored turns it with the spline.</p>
+<h2 id="also-described-in">Also described in</h2>
 <ul>
-<li>The solver keeps that tangent at its point. An inner point's knot is doubled: the curve is C1 there (both sides aligned on the one tangent, the curvature may change) and C2 elsewhere. An end takes it instead of its natural (no curvature) condition, a closed spline's first point instead of the periodic one. The curve still passes through every fit point.</li>
-<li>Constraints keep acting: at an end a <code>tangent</code> constraint holds, the direction is the constraint's and only the tangent's length is kept; at an end a <code>smooth</code> constraint holds, the own tangent gives way.</li>
-<li><code>sketch.spline</code> takes <code>tangents</code> (fit points only): one entry per point, <code>[dx, dy]</code> or <code>null</code> for an automatic one (Fit Point Spline sends the drags made while placing points).</li>
-<li>The <code>sketch</code> query adds <code>handles</code> to each solved fit point spline, one per fit point in its order: <code>point</code>, <code>at</code>, <code>tangent</code> (the solved <code>dC/ds</code>, own or automatic), <code>own</code>, <code>before</code> and <code>after</code> (the tips: the point minus or plus a third of the neighbouring stretch's chord times the tangent, its Bezier control point; an open spline's start has no <code>before</code>, its end no <code>after</code>) and <code>drag</code>: <code>free</code>, <code>length</code> (a tangent constraint holds the direction) or <code>held</code> (a smooth constraint holds the end).</li>
-<li>An equation curve is a <code>fitted_spline</code> its formulas shape: the query lists no <code>handles</code> for it, and <code>sketch.set_spline_tangent</code> refuses an own tangent on it (&quot;an equation curve follows its formulas and has no tangent handles: change its formulas&quot;); <code>sketch.edit_equation_curve</code> changes it.</li></ul>
-<p><code>sketch.set_spline_tangent</code>: <code>sketch</code>, <code>curve</code> (a <code>fitted_spline</code>), <code>point</code> (one of its fit points) and one of <code>tangent</code> [dx, dy] (its own tangent), <code>to</code> [x, y] with <code>side</code> (<code>after</code>, the default, or <code>before</code>: that tip dragged to the place; the tangent is three times the tip's offset over that side's chord, negated before the point) or <code>automatic</code>: true (automatic again). One undo step, <code>Change Spline Tangent in &lt;sketch&gt;</code>; the application's handle drag sends one per step and merges them into one. The point stays. Where a tangent constraint holds the end, only the length along its direction counts (a tip dragged back over the point is refused). Refused, with the reason in words: another curve, a projected spline or one a derived offset computes, a point that is no fit point of it, a side without a tip, a tangent of no length, and an end a smooth constraint holds.</p>
-<pre><code class="language-json">{&quot;cmd&quot;: &quot;sketch.set_spline_tangent&quot;, &quot;sketch&quot;: &quot;F1&quot;, &quot;curve&quot;: &quot;c1&quot;, &quot;point&quot;: &quot;p3&quot;, &quot;to&quot;: [10, 20]}</code></pre>
-<p>Converting the sketch to a 3D sketch keeps an own tangent at an open spline's start or end as a <code>free</code> end with that tangent; 3D sketch splines have tangents at their ends only, so inner fit points' own tangents become automatic there.</p>
+<li><a href="../topics/sketch-commands.html#tangent-handles-of-fit-point-splines">Sketch commands › Tangent handles of fit point splines</a></li>
+<li><a href="../topics/auto-constrain-of-a-sketch.html#auto-constrain-holds-every-fit-point-tangent">Auto Constrain of a sketch › Auto Constrain holds every fit point tangent</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

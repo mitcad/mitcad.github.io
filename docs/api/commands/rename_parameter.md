@@ -24,8 +24,7 @@ A command of [Commands › Timeline and parameters](../topics/commands.md#timeli
 ## Also described in
 
 - [Values › Formulas in the style of spreadsheets](../topics/values.md#formulas-in-the-style-of-spreadsheets)
-- [Properties in drawings' notes and texts](../topics/properties-in-drawings-notes-and-texts.md)
-- [Property values that refer to other values, and linked designs' properties](../topics/property-values-that-refer-to-other-values-and-linked-designs-properties.md)
+- [Properties › Values that refer to other values](../topics/properties.md#values-that-refer-to-other-values)
+- [Parameters and properties in drawings' texts › Parameters in drawings' texts](../topics/parameters-and-properties-in-drawings-texts.md#parameters-in-drawings-texts)
+- [CAM: setups, operations and machines › Values, ids and messages](../topics/cam-setups-operations-and-machines.md#values-ids-and-messages)
 - [Comments](../topics/comments.md)
-- [CAM: setups, operations and machines](../topics/cam-setups-operations-and-machines.md)
-- [Parameters in drawings' texts](../topics/parameters-in-drawings-texts.md)

@@ -51,4 +51,5 @@ The application: the Appearance tool's **Grain** and **Grain Direction** rows (a
 
 ## Also described in
 
+- [BUILD: profile assemblies › Classes](../topics/build-profile-assemblies.md#classes)
 - [A body's grain direction](../topics/a-bodys-grain-direction.md)

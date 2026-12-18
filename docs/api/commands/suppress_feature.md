@@ -40,22 +40,11 @@ A command of [Commands › Timeline and parameters](../topics/commands.md#timeli
 
 ## Result
 
-with `dependents` `suppressed`: the uids whose suppression changed, in timeline order
-
-`expression`: a condition: suppressed while it holds (`Holes = 'No'`)
-
-Undo step: `Suppress Extrude2 When`
-
-## In the reference
-
-- **Values follow.** Every command settles the bound values after its edit, in the same undo step: changing `Color` in Change Parameters, a configuration row, a CSV import or undo all switch the look. The value is stored next to the expression, so readers that ignore bindings (the exports, older versions) see the value as if it were set by hand.
-  - A changed suppression recomputes from that feature on, as `suppress_feature` does; the features before it keep their results.
-  - Appearance, material and visibility recompute nothing.
-  - A material that follows an expression gives the body the new material's appearance by the rule of [Materials](../topics/materials.md): unless the body's appearance was set by hand or follows an expression of its own.
+with `dependents` `suppressed`: the uids whose suppression changed, in timeline order; undo step `Suppress Extrude2`, `Unsuppress Extrude2`, with an expression `Suppress Extrude2 When` (an empty one: `Clear Suppress When of Extrude2`)
 
 ## Also described in
 
+- [Bindings: values from expressions](../topics/bindings-values-from-expressions.md)
 - [Commands](../topics/commands.md)
 - [Commands › Timeline and parameters › Suppressing with the dependents](../topics/commands.md#suppressing-with-the-dependents)
 - [Failed features in command results](../topics/failed-features-in-command-results.md)
-- [Bindings: values from expressions](../topics/bindings-values-from-expressions.md)

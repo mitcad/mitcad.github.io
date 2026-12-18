@@ -2,7 +2,7 @@
 
 Adds an operation to a CAM setup.
 
-A command of [CAM: setups, operations and machines](../topics/cam-setups-operations-and-machines.md). Run as `{"cmd": "cam_operation_add", …}`.
+A command of [CAM: setups, operations and machines › CAM setup and operation commands](../topics/cam-setups-operations-and-machines.md#cam-setup-and-operation-commands). Run as `{"cmd": "cam_operation_add", …}`.
 
 ## Fields
 
@@ -39,27 +39,22 @@ A command of [CAM: setups, operations and machines](../topics/cam-setups-operati
 
 operation (its id).
 
-`{"operation": id}`; named `Pocket 2` and the like unless `name`; undo `Add CAM Operation`. Refused: a tool the setup's machine lacks, an input whose body or sketch is not at the marker, tabs on another than a contour, a ramp or helix on facing or drilling
+`{"operation": id}`; named `Pocket 2` and the like unless `name`; undo `Add CAM Operation`. Refused: a tool the setup's machine lacks, an input whose body or sketch is not at the marker, a field on an operation it is not for (in the words of its section), a ramp or helix on facing or drilling
 
 ## Refusals and errors
 
-- Refused: a tool the setup's machine lacks, an input whose body or sketch is not at the marker, tabs on another than a contour, a ramp or helix on facing or drilling
+- Refused: a tool the setup's machine lacks, an input whose body or sketch is not at the marker, a field on an operation it is not for (in the words of its section), a ramp or helix on facing or drilling
 
 ## Also described in
 
-- [CAM: ramp down the contour](../topics/cam-ramp-down-the-contour.md)
-- [A Contour's outlines each on its own side](../topics/a-contours-outlines-each-on-its-own-side.md)
-- [Pocket finishing, finishing stepdowns, floor stock and Stock Contours](../topics/pocket-finishing-finishing-stepdowns-floor-stock-and-stock-contours.md)
-- [Adaptive Clearing's settings](../topics/adaptive-clearings-settings.md)
-- [Router Edge milling](../topics/router-edge-milling.md)
-- [Adaptive Clearing's Both Ways and the Ramp settings](../topics/adaptive-clearings-both-ways-and-the-ramp-settings.md)
-- [2D Chamfer along a sloped edge chain](../topics/2d-chamfer-along-a-sloped-edge-chain.md)
-- [CAM: Feed Height (LK4a)](../topics/cam-feed-height-lk4a.md)
-- [CAM: 3-axis operations](../topics/cam-3-axis-operations.md)
-- [CAM: live tools on the sub-spindle](../topics/cam-live-tools-on-the-sub-spindle.md)
 - [Turn Threading from the thread table and the picked face](../topics/turn-threading-from-the-thread-table-and-the-picked-face.md)
-- [CAM: Rest Machining from earlier operations](../topics/cam-rest-machining-from-earlier-operations.md)
-- [CAM: the Auto Bottom of an operation before it is kept](../topics/cam-the-auto-bottom-of-an-operation-before-it-is-kept.md)
-- [CAM: the values of a milling operation's empty fields](../topics/cam-the-values-of-a-milling-operations-empty-fields.md)
-- [CAM: Adaptive Clearing's maximum engagement, no stepover](../topics/cam-adaptive-clearings-maximum-engagement-no-stepover.md)
-- [CAM: an operation's notes (B4)](../topics/cam-an-operations-notes-b4.md)
+- [CAM: setups, operations and machines › CAM setup and operation queries](../topics/cam-setups-operations-and-machines.md#cam-setup-and-operation-queries)
+- [CAM: an operation's fields](../topics/cam-an-operations-fields.md)
+- [CAM: Contour › Ramp down the contour](../topics/cam-contour.md#ramp-down-the-contour)
+- [CAM: 2D Chamfer](../topics/cam-2d-chamfer.md)
+- [CAM: Adaptive Clearing](../topics/cam-adaptive-clearing.md)
+- [CAM: Rest Machining](../topics/cam-rest-machining.md)
+- [CAM: Drill and holes › Make Hole Operations](../topics/cam-drill-and-holes.md#make-hole-operations)
+- [CAM: 3-axis operations](../topics/cam-3-axis-operations.md)
+- [CAM: the sub-spindle › Live tools on the sub-spindle](../topics/cam-the-sub-spindle.md#live-tools-on-the-sub-spindle)
+- [Router Edge milling](../topics/router-edge-milling.md)

@@ -7,13 +7,19 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="flat_pack"><code>flat_pack</code></h1>
-<p><code>add_flat_pack</code> turns a box solid into the six plates of a laser-cut box: the <code>flat_pack</code> feature and a cut sheet with its plates nested (<code>add_cut_sheet</code> with <code>nest</code>), one undo step &quot;Flat Pack&quot;;…</p>
-<p>A feature definition of type <code>flat_pack</code> is the <code>def</code> of <a href="../commands/add_feature.html">add_feature</a> and <a href="../commands/edit_feature.html">edit_feature</a>, and what the <code>feature</code> query gives; its section: <a href="../topics/sheet-process-profiles.html#flat-pack">Sheet process profiles › Flat Pack</a>.</p>
+<p>The six plates of a laser-cut box made from a box solid; <a href="../topics/commands.html#add_flat_pack">add_flat_pack</a> adds it with a cut sheet of its plates.</p>
+<p>A feature definition of type <code>flat_pack</code> is the <code>def</code> of <a href="../commands/add_feature.html">add_feature</a> and <a href="../commands/edit_feature.html">edit_feature</a>, and what the <code>feature</code> query gives; its section: <a href="../topics/feature-definitions.html#flat_pack">Feature definitions › flat_pack</a>.</p>
 <h2 id="fields">Fields</h2>
-<p>The section below describes its fields.</p>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>body</code></td><td></td><td></td><td></td><td></td><td>must be a rectangular block along the component's axes (its volume that of its box); else it is refused (&quot;Flat Pack takes a box: …&quot;).</td></tr>
+<tr><td><code>finger_width</code></td><td>value</td><td>mm</td><td></td><td>no</td><td>defaults to 2.5 times the thickness, <code>clearance</code> to 0.1 mm.</td></tr>
+</tbody></table></div>
+<p>Lengths are in mm and angles in radians; every length, angle, count and factor is a value (a number or an expression). A blank Required means the reference does not say; <code>type</code> is always required.</p>
 <h2 id="example">Example</h2>
 <pre><code class="language-json">{
   &quot;cmd&quot;: &quot;add_feature&quot;,
@@ -26,11 +32,15 @@
   }
 }</code></pre>
 <h2 id="in-the-reference">In the reference</h2>
-<pre><code class="language-json">{&quot;cmd&quot;:&quot;add_flat_pack&quot;,&quot;body&quot;:&quot;F1.b0&quot;,&quot;thickness&quot;:6,&quot;finger_width&quot;:15,&quot;width&quot;:1000,&quot;height&quot;:600}</code></pre>
-<p><code>add_flat_pack</code> turns a box solid into the six plates of a laser-cut box: the <code>flat_pack</code> feature and a cut sheet with its plates nested (<code>add_cut_sheet</code> with <code>nest</code>), one undo step &quot;Flat Pack&quot;; refused, it leaves nothing. The answer has the feature's <code>uid</code>, its <code>bodies</code>, the cut sheet's <code>drawing</code> and its <code>warnings</code>. <code>width</code>, <code>height</code> and <code>kerf</code> are the cut sheet's.</p>
+<p>The six plates of a laser-cut box made from a box solid; <a href="../topics/commands.html#add_flat_pack">add_flat_pack</a> adds it with a cut sheet of its plates.</p>
 <pre><code class="language-json">{&quot;type&quot;:&quot;flat_pack&quot;,&quot;body&quot;:&quot;F1.b0&quot;,&quot;thickness&quot;:6,&quot;finger_width&quot;:15,&quot;clearance&quot;:0.1}</code></pre>
-<p>The body must be a rectangular block along the component's axes (its volume that of its box; else refused: &quot;Flat Pack takes a box: …&quot;). Its box is the outside of the flat pack, or with <code>inside</code> the room inside it. The plates are the bottom, the top, the front (smallest y), the back, the left (smallest x) and the right, the bodies <code>F&lt;feature&gt;.b0</code> to <code>.b5</code> in that order, each drawn to the outside of its edges, with Finger Joint's plan at every edge (a corner of three plates kept by the first in that order); the block is removed. <code>finger_width</code> defaults to 2.5 times the thickness, <code>clearance</code> to 0.1 mm. A side not longer than twice the thickness is refused.</p>
+<ul>
+<li><code>body</code> must be a rectangular block along the component's axes (its volume that of its box); else it is refused (&quot;Flat Pack takes a box: …&quot;). Its box is the outside of the flat pack, or with <code>inside</code> the room inside it.</li>
+<li>The plates are the bottom, the top, the front (smallest y), the back, the left (smallest x) and the right: the bodies <code>F&lt;feature&gt;.b0</code> to <code>.b5</code> in that order, each drawn to the outside of its edges, with <a href="../topics/feature-definitions.html#finger_joint">finger_joint</a>'s plan at every edge (a corner of three plates kept by the first in that order). The block is removed.</li>
+<li><code>finger_width</code> defaults to 2.5 times the thickness, <code>clearance</code> to 0.1 mm.</li>
+<li>A side not longer than twice the thickness is refused.</li></ul>
+<p>A Flat Pack is edited as any feature (<code>edit_feature</code>): its plates are made again, and its cut sheet keeps its parts.</p>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

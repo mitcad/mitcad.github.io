@@ -2,7 +2,7 @@
 
 Body Transfer: moves bodies into an existing component on the timeline.
 
-A command of [Body transfers](../topics/body-transfers.md). Run as `{"cmd": "transfer_bodies", …}`.
+A command of [Moving features and occurrences between components › Body transfers: body_transfer](../topics/moving-features-and-occurrences-between-components.md#body-transfers-body_transfer). Run as `{"cmd": "transfer_bodies", …}`.
 
 ## Fields
 
@@ -32,18 +32,18 @@ A command of [Body transfers](../topics/body-transfers.md). Run as `{"cmd": "tra
 
 uid, name (the transfer feature), component, component_name, bodies. The transfer_bodies query lists the components they can go into.
 
-`uid`, `name`, `component`, `component_name`, `bodies`
-
-## Refusals and errors
-
-- Refused, changing nothing, when the bodies are not of one component at the marker, the destination is their component, a linked component or a library part, the policy refuses it, or the transfer (or a feature that worked before) would fail.
-- Features after the marker are not computed: one of the source that works on a moved body later fails when the marker passes it, with the reason above.
+`uid`, `name` (the transfer feature's), `component`, `component_name`, `bodies`
 
 ## In the reference
 
-`transfer_bodies` adds the feature at the marker in the destination, one undo step `Move Body1 into Bracket` (`Move 2 bodies into Bracket`). Refused, changing nothing, when the bodies are not of one component at the marker, the destination is their component, a linked component or a library part, the policy refuses it, or the transfer (or a feature that worked before) would fail. Features after the marker are not computed: one of the source that works on a moved body later fails when the marker passes it, with the reason above.
+A `body_transfer` feature moves bodies of another component into its own component, an existing one, at its point of the timeline. [Moving features into components](../topics/moving-features-and-occurrences-between-components.md#moving-features-into-components) moves the features that made the bodies, as if they had been made in the destination; Create Components from Bodies makes a new component of each body. A body transfer moves only the bodies, from where it is on the timeline:
+
+```json
+{"cmd": "transfer_bodies", "bodies": ["F2.b0"], "destination": {"component": "C2", "occurrence": "O1"}}
+{"query": "transfer_bodies", "bodies": ["F2.b0"]}
+```
 
 ## Also described in
 
-- [Body transfers](../topics/body-transfers.md)
 - [Selection sets](../topics/selection-sets.md)
+- [Moving features and occurrences between components › Body transfers: body_transfer](../topics/moving-features-and-occurrences-between-components.md#body-transfers-body_transfer)

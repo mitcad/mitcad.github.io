@@ -7,15 +7,18 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="boundary_fill"><code>boundary_fill</code></h1>
-<p>A <code>boundary_fill</code> feature makes solids of the cells that tool bodies enclose, with <code>add_feature</code> and <code>edit_feature</code>, preview, Undo and persistence; the application's Boundary Fill command makes and…</p>
-<p>A feature definition of type <code>boundary_fill</code> is the <code>def</code> of <a href="../commands/add_feature.html">add_feature</a> and <a href="../commands/edit_feature.html">edit_feature</a>, and what the <code>feature</code> query gives; its section: <a href="../topics/boundary-fill.html">Boundary Fill</a>.</p>
+<p>Solids made of the cells that tool bodies (and planes) enclose, with <code>add_feature</code> and <code>edit_feature</code>, preview, Undo and persistence; the application's Boundary Fill command makes and edits it…</p>
+<p>A feature definition of type <code>boundary_fill</code> is the <code>def</code> of <a href="../commands/add_feature.html">add_feature</a> and <a href="../commands/edit_feature.html">edit_feature</a>, and what the <code>feature</code> query gives; its section: <a href="../topics/feature-definitions.html#boundary_fill">Feature definitions › boundary_fill</a>.</p>
 <h2 id="fields">Fields</h2>
 <div class="table"><table>
 <thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
 <tbody>
+<tr><td><code>tools</code></td><td></td><td></td><td></td><td></td><td>solids and surface bodies (untrimmed and overlapping); with <code>planes</code>, <code>tools</code> may be left out.</td></tr>
+<tr><td><code>planes</code></td><td></td><td></td><td></td><td></td><td>plane references written as Split Body's plane tool is (origin planes <code>&quot;xy&quot;</code>, construction planes <code>&quot;F9&quot;</code>, planar faces <code>{&quot;body&quot;, &quot;face&quot;}</code> as their whole plane, fixed planes <code>{&quot;origin&quot;, &quot;normal&quot;}</code>);…</td></tr>
+<tr><td><code>cells</code></td><td></td><td></td><td></td><td></td><td>a point inside each cell to fill, in the coordinates of the feature's component.</td></tr>
 <tr><td><code>operation</code></td><td></td><td></td><td></td><td></td><td><code>new_body</code> (a body per cell, in the order of the points, <code>&lt;feature&gt;.b&lt;i&gt;</code>), <code>new_component</code> (the same in a new component), or <code>join</code>, <code>cut</code> and <code>intersect</code>: the cells together are one tool that works…</td></tr>
 <tr><td><code>remove_tools</code></td><td></td><td></td><td></td><td></td><td>takes the tools out of the design before the operation; a removed tool cannot be a participant.</td></tr>
 </tbody></table></div>
@@ -26,24 +29,35 @@
 {&quot;type&quot;: &quot;boundary_fill&quot;, &quot;tools&quot;: [&quot;F2.b0&quot;, &quot;F4.b0&quot;, &quot;F6.b0&quot;, &quot;F8.b0&quot;], &quot;planes&quot;: [&quot;F9&quot;, &quot;xy&quot;],
  &quot;cells&quot;: [[10, 10, 15]], &quot;operation&quot;: &quot;new_body&quot;}</code></pre>
 <h2 id="in-the-reference">In the reference</h2>
-<p>A <code>boundary_fill</code> feature makes solids of the cells that tool bodies enclose, with <code>add_feature</code> and <code>edit_feature</code>, preview, Undo and persistence; the application's Boundary Fill command makes and edits it (app/COMMANDS.md, &quot;Boundary Fill&quot;):</p>
 <pre><code class="language-json">{&quot;type&quot;: &quot;boundary_fill&quot;, &quot;tools&quot;: [&quot;F2.b0&quot;, &quot;F4.b0&quot;], &quot;cells&quot;: [[15, 15, 15], [5, 5, 5]],
  &quot;operation&quot;: &quot;new_body&quot;, &quot;remove_tools&quot;: false}
 {&quot;type&quot;: &quot;boundary_fill&quot;, &quot;tools&quot;: [&quot;F2.b0&quot;, &quot;F4.b0&quot;, &quot;F6.b0&quot;, &quot;F8.b0&quot;], &quot;planes&quot;: [&quot;F9&quot;, &quot;xy&quot;],
  &quot;cells&quot;: [[10, 10, 15]], &quot;operation&quot;: &quot;new_body&quot;}</code></pre>
+<p>Solids made of the cells that tool bodies (and planes) enclose, with <code>add_feature</code> and <code>edit_feature</code>, preview, Undo and persistence; the application's Boundary Fill command makes and edits it (app/COMMANDS.md, &quot;Boundary Fill&quot;).</p>
 <ul>
-<li>With solid tools only, the tools' faces divide space into cells; a cell is all of the space inside every tool that holds its point and outside every other tool (several solids where that space falls apart). <code>cells</code> gives a point inside each cell to fill, in the coordinates of the feature's component. Two points in one cell fill it once, with a warning.</li>
-<li>Surface bodies and planes as tools: <code>tools</code> may hold surface bodies besides solids, untrimmed and overlapping, and <code>planes</code> plane references written as Split Body's plane tool is (origin planes <code>&quot;xy&quot;</code>, construction planes <code>&quot;F9&quot;</code>, planar faces <code>{&quot;body&quot;, &quot;face&quot;}</code> as their whole plane, fixed planes <code>{&quot;origin&quot;, &quot;normal&quot;}</code>; with planes <code>tools</code> may be left out, planes alone need four or more). A plane is cut to a square reaching past the box of the tools and the points (with planes alone, of the points where three planes cross); the pieces of the i-th plane are named <code>&lt;feature&gt;:plane&lt;i&gt;</code>. A point in a region the tools leave open fails in words, <code>the tools do not close off the region of a cell: it is open where the surfaces end; …</code>, its places the point and points along the tools' free edges where the region leaks out (found by dividing the faces again inside a box that closes the region off); a point on a face fails too. The preview's tool is every closed region, which the panel draws see-through.</li>
-<li><code>operation</code>: <code>new_body</code> (a body per cell, in the order of the points, <code>&lt;feature&gt;.b&lt;i&gt;</code>), <code>new_component</code> (the same in a new component), or <code>join</code>, <code>cut</code> and <code>intersect</code>: the cells together are one tool that works on <code>participants</code> as an extrusion's tool does (none: all bodies of the component, the tools that stay among them; a cut that splits a body makes bodies of the pieces, Body ids of a split's pieces).</li>
+<li><code>tools</code>: solids and surface bodies (untrimmed and overlapping); with <code>planes</code>, <code>tools</code> may be left out.</li>
+<li><code>planes</code>: plane references written as Split Body's plane tool is (origin planes <code>&quot;xy&quot;</code>, construction planes <code>&quot;F9&quot;</code>, planar faces <code>{&quot;body&quot;, &quot;face&quot;}</code> as their whole plane, fixed planes <code>{&quot;origin&quot;, &quot;normal&quot;}</code>); planes alone need four or more.</li>
+<li><code>cells</code>: a point inside each cell to fill, in the coordinates of the feature's component. Two points in one cell fill it once, with a warning.</li>
+<li>With solid tools only, the tools' faces divide space into cells; a cell is all of the space inside every tool that holds its point and outside every other tool (several solids where that space falls apart).</li>
+<li>A plane is cut to a square reaching past the box of the tools and the points (with planes alone, of the points where three planes cross); the pieces of the i-th plane are named <code>&lt;feature&gt;:plane&lt;i&gt;</code>. A point in a region the tools leave open fails in words, <code>the tools do not close off the region of a cell: it is open where the surfaces end; …</code>, its places the point and points along the tools' free edges where the region leaks out (found by dividing the faces again inside a box that closes the region off); a point on a face fails too (<code>a point of the cells lies on a face of the tools: pick it inside …</code>).</li>
+<li>The preview's tool is every closed region, which the panel draws see-through.</li>
+<li><code>operation</code>: <code>new_body</code> (a body per cell, in the order of the points, <code>&lt;feature&gt;.b&lt;i&gt;</code>), <code>new_component</code> (the same in a new component), or <code>join</code>, <code>cut</code> and <code>intersect</code>: the cells together are one tool that works on <code>participants</code> as an extrusion's tool does (none: all bodies of the component, the tools that stay among them; a cut that splits a body makes bodies of the pieces, <a href="../topics/splits.html#body-ids-of-a-splits-pieces">Body ids of a split's pieces</a>).</li>
 <li><code>remove_tools</code> takes the tools out of the design before the operation; a removed tool cannot be a participant. Without it the tools stay as they are.</li>
 <li>Names: a cell's faces are pieces of the tools' faces and keep their names (<code>F2:top</code>, pieces of one face side by side merged again, others numbered <code>#k</code>), as a boolean keeps them; the fill gives no names of its own.</li>
-<li>Refused: no tools and no planes, a tool or a plane listed twice, a plane reference that is not a plane, fewer than four planes alone, no points, participants of a new body. Failures: a point inside no tool (<code>the point (50, 50, 50) is inside no tool body: no enclosed cell there</code>) or on a tool's boundary, a point in an open region, a mesh body as a tool, a join, cut or intersection that reaches no participant.</li></ul>
-<p>The <code>boundary_regions</code> query lists the closed regions of tools and planes for the panel, at the timeline marker, and places points among them:</p>
+<li>Refused: no tools and no planes (<code>no tool bodies or planes selected</code>), a tool or a plane listed twice, a plane reference that is not a plane, fewer than four planes alone (<code>planes alone close off a region only with four or more</code>), no points (<code>no cells picked: a point inside each cell to fill</code>), participants of a new body. Failures: a point inside no tool (<code>the point (50, 50, 50) is inside no tool body: no enclosed cell there</code>) or on a tool's boundary, a point in an open region, a mesh body as a tool, a join, cut or intersection that reaches no participant (<code>the filled cells do not … any participant body</code>).</li>
+<li>The <code>.solidcraft</code> import maps the file's boundary fills onto it.</li></ul>
+<h4 id="boundary-regions-query">Boundary regions query</h4>
+<div class="table"><table>
+<thead><tr><th>Query</th><th>Fields</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>boundary_regions</code></td><td><code>tools</code>, <code>planes</code>, <code>points</code> (as the feature's)</td><td><code>regions</code> [{<code>point</code>, <code>min</code>, <code>max</code>}], <code>places</code> (one per point): <code>{&quot;region&quot;: i}</code>, <code>{&quot;on_face&quot;: true}</code> or <code>{&quot;open&quot;: true, &quot;gap&quot;: [...]}</code></td></tr>
+</tbody></table></div>
+<p>The closed regions of tools and planes for the panel, at the timeline marker, with points placed among them:</p>
 <pre><code class="language-json">{&quot;query&quot;: &quot;boundary_regions&quot;, &quot;tools&quot;: [&quot;F2.b0&quot;, &quot;F4.b0&quot;], &quot;planes&quot;: [&quot;F9&quot;], &quot;points&quot;: [[10, 10, 15]]}
 → {&quot;regions&quot;: [{&quot;point&quot;: [10, 10, 15], &quot;min&quot;: [0, 0, 5], &quot;max&quot;: [20, 20, 25]}],
    &quot;places&quot;: [{&quot;region&quot;: 0}]}</code></pre>
-<p>Each region has a point inside it (its centre of mass where that is inside), in the order of the points (x, then y, then z); a place is <code>{&quot;region&quot;: i}</code>, <code>{&quot;on_face&quot;: true}</code> or <code>{&quot;open&quot;: true, &quot;gap&quot;: [...]}</code>. The regions are those of the faces (as with a surface or a plane among the tools) also for solids alone, whose cell holding such a point may be larger.</p>
+<p>Each region has a point inside it (its centre of mass where that is inside), in the order of the points (x, then y, then z). The regions are those of the faces (as with a surface or a plane among the tools) also for solids alone, whose cell holding such a point may be larger.</p>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

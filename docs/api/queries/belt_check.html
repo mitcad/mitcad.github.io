@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="belt_check"><code>belt_check</code></h1>
 <p>Checks a belt for two pulleys already made: the center distance from their axes and the belt lengths that fit.</p>
@@ -27,12 +27,13 @@
 <p>the same check for a pair of pulleys already made, from their axes as built (their mount frames <code>bore</code>): <code>center_distance</code>, <code>axial_offset</code>, <code>warning</code> (as <code>belt_drive</code>'s, the opposite axes included), <code>belt_length</code>, <code>belt_teeth</code>, <code>wrap_angles</code>, <code>teeth_in_mesh</code>, <code>catalogue</code>, <code>belts</code> with their <code>travel</code> and <code>fit</code>, <code>fit</code> (the first belt's); an error when the pulleys share no belt (different profiles, overlapping pitch circles) or their axes are not parallel</p>
 <h2 id="in-the-reference">In the reference</h2>
 <p>Verdict. Each belt has a <code>fit</code> from its travel: <code>ok</code> within 0.5 mm either way (it goes on as the axes are; MitCad's default), <code>tensioner</code> when it fits further apart (longer than the path: the axes move apart by the travel, or a tensioner takes up the slack), <code>short</code> when it fits only closer (shorter than the path: the axes must move closer by the travel). A candidate's and <code>belt_check</code>'s <code>fit</code> is its first belt's.</p>
-<p><strong>A belt check kept with a pulley.</strong> A pulley may keep its belt with an earlier pulley feature checked: <code>&quot;belt_check&quot;: {&quot;pulley&quot;: &quot;F3&quot;}</code> in its definition. It places nothing and changes no geometry; it is a relation the design keeps (saved and loaded with the definition, a reference to the other pulley by its uid as <code>belt_with</code>'s, so a rename does not break it and the other pulley is not deleted under it). <code>pulley_values</code> of the pulley (by <code>uid</code>, as built) then has <code>belt_check</code>: <code>belt_check</code>'s answer for the two pulleys with <code>pulley</code>, or <code>{&quot;pulley&quot;, &quot;error&quot;}</code> when the check cannot be made (not built, other components, not parallel, no shared belt); its catalogue is <code>belt_lengths</code> of the query, else the library's or whole teeth as above.</p>
+<p><strong>A belt check kept with a pulley.</strong> A pulley may keep its belt with an earlier pulley feature checked: <code>&quot;belt_check&quot;: {&quot;pulley&quot;: &quot;F3&quot;}</code> in its definition. It places nothing and changes no geometry; it is a relation the design keeps (saved and loaded with the definition, a reference to the other pulley by its uid as <code>belt_with</code>'s, so a rename does not break it and the other pulley is not deleted under it). <code>pulley_values</code> of the pulley (by <code>uid</code>, as built) then has <code>belt_check</code> (<a href="../topics/pulleys.html#pulley">pulley</a>).</p>
 <h2 id="also-described-in">Also described in</h2>
 <ul>
+<li><a href="../topics/pulleys.html#pulley">Pulleys › pulley</a></li>
 <li><a href="../topics/placement-by-picked-geometry.html#meshes-and-belts-from-placed-parts">Placement by picked geometry › Meshes and belts from placed parts</a></li>
 <li><a href="../topics/placement-by-picked-geometry.html#belt-drive">Placement by picked geometry › Belt Drive</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

@@ -18,15 +18,15 @@ No fields.
 
 ## Result
 
-`center_of_mass` (mm, design coordinates; null without bodies of a material), `mass` (kg), `volume` (mm³), `bodies` (counted, one per placement), `without_material` (how many placements of bodies without a material were left out), `marker`: `{"visible": bool}`, or null without a marker
+`center_of_mass` (mm, design coordinates; null without bodies of a material), `mass` (kg), `volume` (mm³, of the bodies counted), `bodies` (counted, one per placement), `without_material` (how many placements of bodies without a material were left out), `marker`: `{"visible": bool}`, or null without a marker
 
 ## In the reference
 
-- **Display state**, as the Origin folder is (Visibility and display): the commands recompute nothing, a project does not version them, and the design file keeps the marker in its display state, `"display": {"center_of_mass": {"visible": false}}` (left out without a marker). The `document` query's `display` has `center_of_mass` (`{"visible": bool}`) while there is a marker.
+- **Display state**, as the Origin folder is ([Visibility and display](../topics/visibility-and-display.md)): the commands recompute nothing, a project does not version them, and the design file keeps the marker in its display state, `"display": {"center_of_mass": {"visible": false}}` (left out without a marker). The `document` query's `display` has `center_of_mass` (`{"visible": bool}`) while there is a marker.
 
 ## Also described in
 
-- [Queries › Analysis queries](../topics/queries.md#analysis-queries)
-- [Queries › Physical Properties' extent](../topics/queries.md#physical-properties-extent)
+- [Physical Properties](../topics/physical-properties.md)
+- [Physical Properties › Placed bodies, boxes and topology](../topics/physical-properties.md#placed-bodies-boxes-and-topology)
+- [Physical Properties › How volumes and areas are computed](../topics/physical-properties.md#how-volumes-and-areas-are-computed)
 - [Center of Mass](../topics/center-of-mass.md)
-- [How volumes and areas are computed](../topics/how-volumes-and-areas-are-computed.md)

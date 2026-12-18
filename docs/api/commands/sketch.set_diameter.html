@@ -7,11 +7,11 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="sketchset_diameter"><code>sketch.set_diameter</code></h1>
 <p>Makes a radius dimension a diameter or a diameter a radius, in place; what uses its parameter keeps its value.</p>
-<p>A command of <a href="../topics/sketch-commands.html">Sketch commands</a>. Run as <code>{&quot;cmd&quot;: &quot;sketch.set_diameter&quot;, …}</code>.</p>
+<p>A command of <a href="../topics/sketch-commands.html#texts-in-exported-files">Sketch commands › Texts in exported files</a>. Run as <code>{&quot;cmd&quot;: &quot;sketch.set_diameter&quot;, …}</code>.</p>
 <h2 id="fields">Fields</h2>
 <div class="table"><table>
 <thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
@@ -28,11 +28,15 @@
   &quot;sketch&quot;: &quot;F1&quot;
 }</code></pre>
 <h2 id="result">Result</h2>
-<p>Notes: in place, driving or driven as it is; what uses its parameter keeps its value; undo step <code>Make Diameter in Sketch1</code> / <code>Make Radius in Sketch1</code> (see Radius and diameter switched in place)</p>
+<p>Notes: in place: the dimension keeps its id, curve, <code>text</code> and whether it drives, the sketch keeps its size; what uses its parameter keeps its value; any other kind of dimension is refused (&quot;the dimension is not a radius or a diameter&quot;); switching to what it is changes nothing; undo step <code>Make Diameter in Sketch1</code> / <code>Make Radius in Sketch1</code> (see <a href="../topics/kinds-of-sketch-dimensions.html#radius-and-diameter-switched-in-place">Radius and diameter switched in place</a>)</p>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li>in place: the dimension keeps its id, curve, <code>text</code> and whether it drives, the sketch keeps its size; what uses its parameter keeps its value; any other kind of dimension is refused (&quot;the dimension is not a radius or a diameter&quot;); switching to what it is changes nothing; undo step <code>Make Diameter in Sketch1</code> / <code>Make Radius in Sketch1</code> (see <a href="../topics/kinds-of-sketch-dimensions.html#radius-and-diameter-switched-in-place">Radius and diameter switched in place</a>)</li></ul>
 <h2 id="also-described-in">Also described in</h2>
 <ul>
-<li><a href="../topics/radius-and-diameter-switched-in-place.html">Radius and diameter switched in place</a></li></ul>
+<li><a href="../topics/sketch-commands.html#constraint-commands-in-sketch-constraintsmd">Sketch commands › Constraint commands in sketch-constraints.md</a></li>
+<li><a href="../topics/kinds-of-sketch-dimensions.html#radius-and-diameter-switched-in-place">Kinds of sketch dimensions › Radius and diameter switched in place</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

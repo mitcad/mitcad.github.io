@@ -54,20 +54,26 @@ A command of [Drawings in the design](../topics/drawings-in-the-design.md). Run 
 
 drawing.
 
-undo step `Rename Drawing1`
+`drawing`; undo step `Rename Drawing1` (a name alone) or `Edit Drawing1`
+
+## Refusals and errors
+
+- On a cut sheet ([Cut sheets](../topics/cut-sheets.md)) the generic commands work on its parts as on views: `edit_drawing_view` with `place`, `move` or `rotation` (any other field is refused), `delete_drawing_view`, `edit_drawing` (its name) and `delete_drawing`; `add_drawing_view` is refused.
+
+## In the reference
+
+On a cut sheet ([Cut sheets](../topics/cut-sheets.md)) the generic commands work on its parts as on views: `edit_drawing_view` with `place`, `move` or `rotation` (any other field is refused), `delete_drawing_view`, `edit_drawing` (its name) and `delete_drawing`; `add_drawing_view` is refused. `export_drawing` with the cut sheet as `drawing` writes it as `export_cut_sheet` does, without labels.
 
 ## Also described in
 
-- [A thread's lines and Edit Line's pens; a drawing's Line Widths](../topics/a-threads-lines-and-edit-lines-pens-a-drawings-line-widths.md)
-- [Fractional inches, alternate units and architectural scales on drawings](../topics/fractional-inches-alternate-units-and-architectural-scales-on-drawings.md)
-- [Drawing center line ends, section letters and Drawing settings](../topics/drawing-center-line-ends-section-letters-and-drawing-settings.md)
-- [Edge break symbols on drawing views](../topics/edge-break-symbols-on-drawing-views.md)
-- [A drawing's Decimal Separator](../topics/a-drawings-decimal-separator.md)
-- [Snap to Grid on a drawing's sheets](../topics/snap-to-grid-on-a-drawings-sheets.md)
-- [A drawing's View Label Height](../topics/a-drawings-view-label-height.md)
-- [Extension Line Gap and extension lines from a marked center](../topics/extension-line-gap-and-extension-lines-from-a-marked-center.md)
-- [A drawing's Paper Units](../topics/a-drawings-paper-units.md)
-- [Drawing defaults, sketches, patterns and turned views](../topics/drawing-defaults-sketches-patterns-and-turned-views.md)
-- [Cut sheets](../topics/cut-sheets.md)
-- [Drawings: the dimensioning standard](../topics/drawings-the-dimensioning-standard.md)
+- [Drawings in the design](../topics/drawings-in-the-design.md)
+- [Drawing settings](../topics/drawing-settings.md)
+- [Drawing settings › The dimensioning standard](../topics/drawing-settings.md#the-dimensioning-standard)
+- [Drawing settings › Labels and letters of views](../topics/drawing-settings.md#labels-and-letters-of-views)
+- [Lines of a view › Pens](../topics/lines-of-a-view.md#pens)
+- [Snap to Grid](../topics/snap-to-grid.md)
+- [Snap to Grid › Labels and letters moved](../topics/snap-to-grid.md#labels-and-letters-moved)
+- [Annotations on drawing views › Dimensions › Linear and ordinate dimensions](../topics/annotations-on-drawing-views.md#linear-and-ordinate-dimensions)
 - [Weld symbols on drawing views](../topics/weld-symbols-on-drawing-views.md)
+- [Drawing settings that annotations follow](../topics/drawing-settings-that-annotations-follow.md)
+- [Cut sheets › Cut sheet parts](../topics/cut-sheets.md#cut-sheet-parts)

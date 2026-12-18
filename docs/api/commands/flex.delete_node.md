@@ -2,7 +2,7 @@
 
 Deletes a node; the route goes straight from the node before to the node after. Refused when two nodes would not be left.
 
-A command of [Flex › Commands](../topics/flex.md#commands). Run as `{"cmd": "flex.delete_node", …}`.
+A command of [Flex items › Flex commands and queries](../topics/flex-items.md#flex-commands-and-queries). Run as `{"cmd": "flex.delete_node", …}`.
 
 ## Fields
 
@@ -23,11 +23,11 @@ A command of [Flex › Commands](../topics/flex.md#commands). Run as `{"cmd": "f
 
 ## Result
 
-flex, node (the node made or changed), nodes (the ids in order), length, warnings. model_reference {"section": "Flex"}.
+flex, node (the node made or changed), nodes (the ids in order), length, warnings. model_reference {"section": "Flex items"}.
 
-the route goes straight from the node before to the node after; refused when two nodes would not be left
+the route goes straight from the node before to the node after; refused when two nodes would not be left (`the item needs at least two nodes; delete the item instead`); no `node` in the answer
 
 ## Refusals and errors
 
-- the route goes straight from the node before to the node after; refused when two nodes would not be left
+- the route goes straight from the node before to the node after; refused when two nodes would not be left (`the item needs at least two nodes; delete the item instead`); no `node` in the answer
 - Refused when two nodes would not be left.

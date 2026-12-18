@@ -1,8 +1,14 @@
 # Mount Component: a shaft into a hole
 
-Follow-up of Mount Component: a component mounted by a round face, a rod, a pin or an axle, goes coaxially into a hole of any body of the design (a profile's, a plate's, a bearing's bore in an imported component). Nothing is cut and the hole's component is not changed; the mount is one joint in the Build host.
+A component mounted by a round face, a rod, a pin or an axle, goes coaxially into a hole of any body of the design (a profile's, a plate's, a bearing's bore in an imported component). Nothing is cut and the hole's component is not changed; the mount is one joint in the Build host.
 
-## `build_mount_shaft`
+| Command | Fields | Result |
+|---|---|---|
+| `build_mount_shaft` | `component`, `shaft`, `hole`, `depth`, `joint`, `angle`, `clearance`, `flip` (below) | as `build_mount`'s: `component`, `occurrence`, `joint`, empty `points`, `holes` and `hardware`, `warnings`; one undo step `Mount <name>` (`Edit <name>` when it mounts a shaft mount again) |
+
+| Query | Fields | Result |
+|---|---|---|
+| `build_mount_shaft_preview` | `build_mount_shaft`'s fields, and `point` (top level: the pointer, in the Build host) | the shaft mount previewed without changing the design: `component`, `name`, `kind` `shaft`, `placed` (whether a hole places it), `placement` (`origin`, `x`, `y`, `z` in the design), `shaft_diameter`, `hole_diameter`, `hole_length`, `blind`, `depth`, `mouth` and `inward` (in the design), `joint`, `warnings`; `moved` (the move from where the component is drawn now, as rows) and `occurrence` (its path from the root) when it has an occurrence in the Build host. With no `hole` and a `point`, the shaft's ghost with its tip at the point, turned as it is now |
 
 ```json
 {"cmd": "build_mount_shaft", "component": "Rod",
@@ -24,12 +30,4 @@ The joint: side `a` on the shaft (the round edge at its tip, else a fixed frame 
 
 Warnings (answer `warnings`, in words; the mount is made): the shaft larger than the hole (`The shaft (Ø8 mm) is larger than the hole (Ø7.8 mm): it does not fit.`), smaller by more than the clearance (`The shaft (Ø8 mm) is 2 mm smaller than the hole (Ø10 mm), more than the clearance of 0.5 mm.`), deeper than a blind hole (`The shaft goes 5 mm deeper than the hole, which is 15 mm deep.`). With the shaft frame, its `diameter` (when it gives one) is the shaft's.
 
-Answer: as `build_mount`'s (`component`, `occurrence`, `joint`, empty `points`, `holes` and `hardware`, `warnings`).
-
-The record: the component's Build record (role `mounted`) keeps the joint and no `adds`, its `mount` the fields with `kind` `shaft` (`build_mounts`' `mount.kind`). `build_mounts` lists it, the timeline's mount cell holds its joint, `build_mount_dissolve` and `build_mount_remove` take it as any mount. `build_mount_edit` (and Build's edit of a mounted component) mounts it again with the fields given over its record's (`hole`, `flip`; a profile mount's field is refused in words: `a shaft mount is changed by its shaft, hole, depth, joint, angle, flip and clearance`). A repeat or a pattern of a shaft mount is refused in words. Replace Component of a shaft-mounted component needs no mount setup: the record goes to the replacement with its joint as Replace kept it, without the old component's round face (its edit then uses the replacement's shaft frame, or a face picked anew).
-
-The setup's refusal of a round face (`build_mount_setup`, Mount Face): `the face picked is round: a component picked by a round face is mounted as a shaft into a hole, without a mount setup; click the hole to put it in` instead of `the mount face is flat`.
-
-## `build_mount_shaft_preview` (query)
-
-The same fields; with no `hole` and a top-level `point` (the pointer, in the Build host), the shaft's ghost with its tip at the point, turned as it is now. Answer: `component`, `name`, `kind` `shaft`, `placed` (whether a hole places it), `placement` (`origin`, `x`, `y`, `z` in the design), `shaft_diameter`, `hole_diameter`, `hole_length`, `blind`, `depth`, `mouth` and `inward` (in the design), `joint`, `warnings`; `moved` (the move from where the component is drawn now, as rows) and `occurrence` (its path from the root) when it has an occurrence in the Build host.
+The record: the component's Build record (role `mounted`) keeps the joint and no `adds`, its `mount` the fields with `kind` `shaft` (`build_mounts`' `mount.kind`). `build_mounts` lists it, the timeline's mount cell holds its joint, `build_mount_dissolve` and `build_mount_remove` take it as any mount. `build_mount_edit` (and Build's edit of a mounted component) mounts it again with the fields given over its record's (`hole`, `flip`; a profile mount's field is refused in words: `a shaft mount is changed by its shaft, hole, depth, joint, angle, flip and clearance`). A repeat or a pattern of a shaft mount is refused in words. Replace Component of a shaft-mounted component needs no mount setup ([Replace Component of a Build part or a mounted component](../topics/mount-component.md#replace-component-of-a-build-part-or-a-mounted-component)). `build_mount_setup` refuses a round face, pointing here ([Mount setup](../topics/mount-component.md#mount-setup)).

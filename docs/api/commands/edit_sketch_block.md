@@ -2,7 +2,7 @@
 
 Edit Block: opens a block for an edit, in place at an instance (sketch and instance: its geometry free with the block's constraints and dimensions) or, without them, in a sketch made for the edit (its base point at the origin). What the sketch editing commands make there joins the block; finish_sketch_block ends the edit. One block is open at a time.
 
-A command of [Sketch blocks](../topics/sketch-blocks.md). Run as `{"cmd": "edit_sketch_block", …}`.
+A command of [Sketch commands › Texts in exported files](../topics/sketch-commands.md#texts-in-exported-files). Run as `{"cmd": "edit_sketch_block", …}`.
 
 ## Fields
 
@@ -35,3 +35,7 @@ A command of [Sketch blocks](../topics/sketch-blocks.md). Run as `{"cmd": "edit_
 sketch, instance.
 
 Notes: Edit Block: opens it; result with the `sketch` it is open in and the `instance`
+
+## Also described in
+
+- [Sketch commands › Sketch blocks](../topics/sketch-commands.md#sketch-blocks)

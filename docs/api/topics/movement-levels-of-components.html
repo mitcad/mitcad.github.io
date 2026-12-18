@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Movement levels of components – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
+<main>
+<h1 id="movement-levels-of-components">Movement levels of components</h1>
+<p>How kept changes may move components is limited from two sides: the design policy's <strong><code>movement</code></strong> of the component that holds the moved occurrence (<a href="../topics/design-policy.html">Design policy</a>), and the window's level that the application gives the document. Both take three values, strictest last:</p>
+<div class="table"><table>
+<thead><tr><th>Policy <code>movement</code></th><th>Window level</th><th>What is kept</th></tr></thead>
+<tbody>
+<tr><td><code>free</code> (the default)</td><td><code>full</code></td><td>every move</td></tr>
+<tr><td><code>joints</code></td><td><code>joints</code></td><td>moves along joints, assembly constraints and rigid groups</td></tr>
+<tr><td><code>play</code></td><td><code>play</code></td><td>no move of a component at all</td></tr>
+</tbody></table></div>
+<p><strong>The policy's setting.</strong> <code>movement</code> is a string beside the nine booleans (<code>set_policy</code>, <code>create_component</code>'s <code>policy</code>, own presets, a project's design policy): <code>{&quot;movement&quot;: &quot;joints&quot;}</code>; <code>full</code> is read as <code>free</code>, anything else is refused (&quot;<code>movement</code> must be free, joints or play&quot;). A policy's JSON leaves it out while <code>free</code>; the <code>policy</code> query always reports it (<code>&quot;policy&quot;: {&quot;movement&quot;: &quot;free&quot;, …}</code>). The built-in presets do not set it: <code>preset_name</code> ignores it (a Hybrid root with <code>joints</code> is still <code>hybrid</code>), and <code>set_policy</code> with a built-in <code>preset</code> keeps the component's movement; an own preset brings its own. A project's design policy holds it as the other settings: <code>within</code> and <code>beyond</code> order it (<code>free</code> allows more than <code>joints</code>, <code>joints</code> more than <code>play</code>), and an enforced project policy refuses a looser movement for the root in words (&quot;components in the root moved freely&quot;).</p>
+<p><strong>What is refused</strong> (a model check, not a policy violation, so <code>new_violations</code> does not list it):</p>
+<ul>
+<li>with <code>joints</code> or <code>play</code>: a new Move/Copy (<code>MoveOccurrence</code>) or Capture Position of a component that was placed before the step, an edit of an existing one (its definition or the values of its parameters), <code>set_occurrence_transform</code> of such a component (one at a time in <code>set_occurrence_transforms</code>), and a <code>drag_occurrence</code> that would write the placement of a component that no joint, assembly constraint or rigid group holds;</li>
+<li>with <code>play</code> also every drag and <code>drive_joint</code>, along joints too.</li></ul>
+<p>A component placed by the step just before (an insertion or a paste followed by its placement) is still being placed: its Move or placement is kept. The poses (<code>pose_occurrence</code>, <code>set_assembly_pose</code>, <code>reset_assembly_pose</code>, <code>pose_by_move</code>) change no design and are never refused by the movement; the application refuses posing at the <code>joints</code> level itself. Let It Hang writes no placement and is not limited.</p>
+<p>The component that holds the moved occurrence decides: a subassembly's own <code>joints</code> limits its components, the root's those placed in the root. The message says which limit refused, in words: &quot;The design's policy lets its components move only along their joints, assembly constraints and rigid groups. Its Movement setting in Design Policy… allows more.&quot;, &quot;The policy of the component that holds it …&quot;, or the window's level (&quot;The Mode is Joints: … Choose Full under Mode to move this component freely.&quot;). A drag adds &quot;The drag would move a component that no joint holds.&quot; first. Suspended policies (<code>policy_suspended</code>) refuse nothing.</p>
+<p><strong>Existing moves stay.</strong> Moves and Captured Positions that a component holds while its movement is not <code>free</code> are listed by the <code>policy</code> query under <code>&quot;movement&quot;: {&quot;value&quot;: &quot;joints&quot;, &quot;count&quot;: 1, &quot;items&quot;: [{&quot;type&quot;, &quot;uid&quot;, &quot;name&quot;, &quot;component&quot;, &quot;component_name&quot;, &quot;others&quot;}]}</code> and counted in <code>policies</code>' violation counts; nothing removes them, and they recompute unchanged.</p>
+<p><strong>The window's level.</strong> The application gives it with an Internal command, which an external client cannot send; the query reads it:</p>
+<div class="table"><table>
+<thead><tr><th>Command</th><th>Fields</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>set_movement_level</code></td><td><code>level</code>: <code>play</code>, <code>joints</code> or <code>full</code> (<code>free</code> an alias); another value is refused (&quot;unknown movement level <code>fast</code> (play, joints or full)&quot;)</td><td>the query's answer; no undo step, not saved</td></tr>
+</tbody></table></div>
+<div class="table"><table>
+<thead><tr><th>Query</th><th>Fields</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>movement_level</code></td><td>none</td><td><code>level</code> (the window's: <code>play</code>, <code>joints</code> or <code>full</code>; <code>full</code> in a new document), <code>movement</code> (the root's policy setting), <code>highest</code> (the highest level that setting allows)</td></tr>
+</tbody></table></div>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;set_movement_level&quot;, &quot;level&quot;: &quot;joints&quot;}
+{&quot;query&quot;: &quot;movement_level&quot;}
+→ {&quot;level&quot;: &quot;joints&quot;, &quot;movement&quot;: &quot;free&quot;, &quot;highest&quot;: &quot;full&quot;}</code></pre>
+<p>The application keeps the level at or below <code>highest</code> and a read-only window at <code>play</code>; the model checks only what it is given.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
+</body>
+</html>

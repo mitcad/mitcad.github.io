@@ -7,11 +7,11 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="sketch"><code>sketch</code></h1>
 <p>Gives a sketch: its plane and frame, its points, curves and texts, its constraints and dimensions, whether it is solved and its degrees of freedom.</p>
-<p>A query of <a href="../topics/queries.html">Queries</a>. Asked as <code>{&quot;query&quot;: &quot;sketch&quot;, …}</code>.</p>
+<p>A query of <a href="../topics/sketch-queries.html">Sketch queries</a>. Asked as <code>{&quot;query&quot;: &quot;sketch&quot;, …}</code>.</p>
 <h2 id="fields">Fields</h2>
 <div class="table"><table>
 <thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
@@ -25,36 +25,30 @@
   &quot;uid&quot;: &quot;F1&quot;
 }</code></pre>
 <h2 id="result">Result</h2>
-<p>see <a href="../topics/sketch-commands.html">Sketch commands</a></p>
-<p>Answer: <code>uid</code>, <code>name</code>, <code>open</code>, <code>plane</code> (as the sketch's definition has it), <code>origin</code> and <code>normal</code> (its frame in the design, null when it did not evaluate), <code>solved</code>, <code>error</code>, <code>dof</code>, <code>fully_constrained</code> (true when it solved with no degree of freedom left), <code>dimensions</code> (<code>id</code>, <code>type</code>, <code>value</code> in mm or radians, <code>driven</code>, <code>parameter</code>, <code>active</code> false for an inactive one), <code>curves</code> (the curves that make profiles, counted by type), <code>construction_curves</code>, <code>profiles</code> (each region's <code>area</code>, <code>centroid</code>, <code>perimeter</code>)</p>
-<h2 id="refusals-and-errors">Refusals and errors</h2>
-<ul>
-<li>Refused in words: a command (<code>cmd</code>), another query, a field the query does not take, another design, a sketch or feature the design does not have, and <code>sketch</code> without <code>name</code> while no sketch is open.</li></ul>
-<h2 id="in-the-reference">In the reference</h2>
-<p>Every query may name the design, <code>&quot;design&quot;: &quot;&lt;name&gt;&quot;</code>, which must be the window's (its file's name, as the bridge's <code>state</code> gives it). Refused in words: a command (<code>cmd</code>), another query, a field the query does not take, another design, a sketch or feature the design does not have, and <code>sketch</code> without <code>name</code> while no sketch is open.</p>
+<p>the sketch's definition with its last solve: <code>uid</code>, <code>name</code>, <code>plane</code>, <code>frame</code>, <code>solved</code>, <code>error</code>, <code>warnings</code>, <code>entities</code> with solved geometry, <code>constraints</code>, <code>dimensions</code>, <code>texts</code>, <code>patterns</code>, <code>offsets</code>, <code>regions</code>, <code>dof</code>, <code>fully_constrained</code>, <code>redundant</code>, <code>conflicts</code>, <code>order</code>, <code>steps</code> and more; see <a href="../topics/sketch-queries.html#the-sketch-query">The sketch query</a></p>
 <h2 id="also-described-in">Also described in</h2>
 <ul>
-<li><a href="../topics/feature-definitions.html#sketch">Feature definitions › sketch</a></li>
-<li><a href="../topics/feature-definitions.html#profile-selections">Feature definitions › Profile selections</a></li>
 <li><a href="../topics/commands.html#feature-names-are-not-unique">Commands › Timeline and parameters › Feature names are not unique</a></li>
+<li><a href="../topics/failed-features-in-command-results.html">Failed features in command results</a></li>
+<li><a href="../topics/queries.html">Queries</a></li>
 <li><a href="../topics/scripts.html">Scripts</a></li>
-<li><a href="../topics/sketch-commands.html">Sketch commands</a></li>
-<li><a href="../topics/sketch-commands.html#clean-up-stale-projections">Sketch commands › Clean Up Stale Projections</a></li>
-<li><a href="../topics/sketch-commands.html#a-source-edge-merged-or-split">Sketch commands › A source edge merged or split</a></li>
-<li><a href="../topics/sketch-commands.html#the-faces-outline-in-a-sketch-on-a-face">Sketch commands › The face's outline in a sketch on a face</a></li>
-<li><a href="../topics/sketch-commands.html#rounded-corners-of-offsets-and-partly-implied-constraints">Sketch commands › Rounded corners of offsets and partly implied constraints</a></li>
-<li><a href="../topics/sketch-commands.html#conflicting-constraints">Sketch commands › Conflicting constraints</a></li>
-<li><a href="../topics/sketch-commands.html#insert-point-on-a-spline">Sketch commands › Insert Point on a spline</a></li>
-<li><a href="../topics/sketch-commands.html#remove-point-on-a-spline">Sketch commands › Remove Point on a spline</a></li>
-<li><a href="../topics/sketch-commands.html#tangent-handles-of-fit-point-splines">Sketch commands › Tangent handles of fit point splines</a></li>
-<li><a href="../topics/sketch-commands.html#scaling-a-sketch">Sketch commands › Scaling a sketch</a></li>
-<li><a href="../topics/sketch-commands.html#sketches-on-cylindrical-and-conical-faces">Sketch commands › Sketches on cylindrical and conical faces</a></li>
-<li><a href="../topics/import-and-export.html#construction-geometry-in-a-sketchs-dxf">Import and export › Construction geometry in a sketch's DXF</a></li>
-<li><a href="../topics/import-and-export.html#points-in-a-sketchs-dxf">Import and export › Points in a sketch's DXF</a></li>
-<li><a href="../topics/import-and-export.html#point-files-into-sketches">Import and export › Point files into sketches</a></li>
-<li><a href="../topics/import-and-export.html#freecad-import-fcstd">Import and export › FreeCAD import (.FCStd)</a></li>
-<li><a href="../topics/a-holes-placement-sketch.html">A hole's placement sketch</a></li></ul>
+<li><a href="../topics/references-between-the-entries-of-a-command-array.html">References between the entries of a command array</a></li>
+<li><a href="../topics/errors.html">Errors</a></li>
+<li><a href="../topics/notices.html">Notices</a></li>
+<li><a href="../topics/design-policy.html">Design policy</a></li>
+<li><a href="../topics/files-and-version-history.html#comparison-of-versions">Files and version history › Comparison of versions</a></li>
+<li><a href="../topics/parameters.html#parameter-limits">Parameters › Parameter limits</a></li>
+<li><a href="../topics/parameters.html#text-parameters">Parameters › Text parameters</a></li>
+<li><a href="../topics/parameter-commands-and-queries.html#parameters-by-model-location">Parameter commands and queries › Parameters by model location</a></li>
+<li><a href="../topics/feature-definitions.html#projections-stored-in-a-sketch">Feature definitions › sketch › Projections stored in a sketch</a></li>
+<li><a href="../topics/feature-definitions.html#texts-of-a-sketch">Feature definitions › sketch › Texts of a sketch</a></li>
+<li><a href="../topics/feature-definitions.html#offsets-of-a-sketch">Feature definitions › sketch › Offsets of a sketch</a></li>
+<li><a href="../topics/sketch-wide-behaviour.html#the-sketchs-axes-and-origin-as-entities">Sketch-wide behaviour › The sketch's axes and origin as entities</a></li>
+<li><a href="../topics/sketch-wide-behaviour.html#the-order-of-a-sketchs-items">Sketch-wide behaviour › The order of a sketch's items</a></li>
+<li><a href="../topics/sketch-wide-behaviour.html#the-work-steps-of-a-sketch">Sketch-wide behaviour › The work steps of a sketch</a></li>
+<li><a href="../topics/sketch-wide-behaviour.html#the-closed-loop-of-a-sketch-curve">Sketch-wide behaviour › The closed loop of a sketch curve</a></li>
+<li><a href="../topics/sketch-wide-behaviour.html#a-sketchs-curves-in-an-iges-file">Sketch-wide behaviour › A sketch's curves in an IGES file</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

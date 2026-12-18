@@ -2,7 +2,7 @@
 
 Isolates the view to bodies and occurrences; none (an empty list) shows everything again.
 
-A command of [Commands › Visibility and display](../topics/commands.md#visibility-and-display). Run as `{"cmd": "set_isolation", …}`.
+A command of [Visibility and display](../topics/visibility-and-display.md). Run as `{"cmd": "set_isolation", …}`.
 
 ## Fields
 
@@ -43,7 +43,7 @@ undo step `Isolate 2 item(s)` / `Unisolate`; an occurrence that is not there is 
 
 ## Also described in
 
-- [Export of the visible bodies](../topics/export-of-the-visible-bodies.md)
-- [Where a sketch of a component placed several times was made](../topics/where-a-sketch-of-a-component-placed-several-times-was-made.md)
+- [Sketch commands › Where a sketch of a component placed several times was made](../topics/sketch-commands.md#where-a-sketch-of-a-component-placed-several-times-was-made)
 - [Body geometry in a sketch's plane › Out of the plane](../topics/body-geometry-in-a-sketchs-plane.md#out-of-the-plane)
-- [New content under hidden parents is shown](../topics/new-content-under-hidden-parents-is-shown.md)
+- [Import and export › Export of the visible bodies](../topics/import-and-export.md#export-of-the-visible-bodies)
+- [Visibility and display › New content under hidden parents and in an isolation](../topics/visibility-and-display.md#new-content-under-hidden-parents-and-in-an-isolation)

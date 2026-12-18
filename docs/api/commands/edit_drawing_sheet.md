@@ -2,7 +2,7 @@
 
 Changes a sheet's setup; what is given changes.
 
-A command of [Title block fields: align, label height, template properties](../topics/title-block-fields-align-label-height-template-properties.md). Run as `{"cmd": "edit_drawing_sheet", …}`.
+A command of [Sheets and title blocks › `edit_drawing_sheet`](../topics/sheets-and-title-blocks.md#edit_drawing_sheet). Run as `{"cmd": "edit_drawing_sheet", …}`.
 
 ## Fields
 
@@ -37,33 +37,23 @@ A command of [Title block fields: align, label height, template properties](../t
 
 drawing, sheet.
 
-as before
-
-undo step `Edit Sheet1 of Drawing1`
-
-as before
-
-## Refusals and errors
-
-- `edit_drawing_sheet`'s (and `add_drawing_sheet`'s) `title_block` takes `properties`: each name given is set, an empty value clears it, the names not given are kept; a name refused as above is refused.
+`drawing`, `sheet`; undo step `Edit Sheet1 of Drawing1`
 
 ## In the reference
 
-A sheet's values: the sheet's `title_block` has `properties`, an object of names and values (left out while empty). `edit_drawing_sheet`'s (and `add_drawing_sheet`'s) `title_block` takes `properties`: each name given is set, an empty value clears it, the names not given are kept; a name refused as above is refused. A new sheet starts with the last sheet's values, as with its title.
-
 ```json
-{"cmd": "edit_drawing_title_block", "drawing": "D1", "title_block": {"width": 180, "height": 36,
-  "fields": [{"label": "CHECKED BY", "text": "{Checked By}", "at": [0, 30], "size": [50, 6],
-              "align": "center", "label_height": 1.8}]},
- "properties": [{"name": "Checked By", "default": "QA"}]}
 {"cmd": "edit_drawing_sheet", "drawing": "D1", "title_block": {"properties": {"Checked By": "JD"}}}
+{"cmd": "edit_drawing_sheet", "drawing": "D1", "template": "blank"}
 ```
-
-**Projected once, inside the command**. A view added or edited is projected at the scale it keeps inside its command: `add_drawing_view`, `edit_drawing_view` (all but a move or a label's move) and `edit_drawing_sheet` (when its projection method turns views) work their sheet out before they keep it, so the `drawing` query after them takes every view from the cache, and the work is the command's job in the application (its progress after 400 ms, its Cancel). A base view's scale that fits the sheet (`"fit"`, left out, or `"parent"` on a base view) comes from the boxes of its bodies seen along it, not from a projection: the view is projected once, at that scale (only a kernel without bodies' boxes projects it first to measure it). For tests the job's delay (the application's `MITCAD_TEST_RECOMPUTE_DELAY_MS=add_drawing_view=3000`) holds each projection that long, ending early on a cancel.
 
 ## Also described in
 
-- [Import Template…: a drawing template read from a file](../topics/import-template-a-drawing-template-read-from-a-file.md)
-- [Title block fields: align, label height, template properties](../topics/title-block-fields-align-label-height-template-properties.md)
-- [Drawings in the design](../topics/drawings-in-the-design.md)
-- [Drawing templates of one's own: sizes, images and the title block](../topics/drawing-templates-of-ones-own-sizes-images-and-the-title-block.md)
+- [Drawings in the design › A sheet's setup](../topics/drawings-in-the-design.md#a-sheets-setup)
+- [Sheets](../topics/sheets.md)
+- [Sheets › Sheet sizes](../topics/sheets.md#sheet-sizes)
+- [Drawing templates and revisions](../topics/drawing-templates-and-revisions.md)
+- [Drawing templates and revisions › Templates without a frame or a title block](../topics/drawing-templates-and-revisions.md#templates-without-a-frame-or-a-title-block)
+- [Drawing templates and revisions › Import Template…: a template read from a file](../topics/drawing-templates-and-revisions.md#import-template-a-template-read-from-a-file)
+- [Drawing templates and revisions › Tests of templates and revisions](../topics/drawing-templates-and-revisions.md#tests-of-templates-and-revisions)
+- [How views are projected › Projected once, inside the command](../topics/how-views-are-projected.md#projected-once-inside-the-command)
+- [Sheets and title blocks › `edit_drawing_sheet`](../topics/sheets-and-title-blocks.md#edit_drawing_sheet)

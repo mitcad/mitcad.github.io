@@ -7,41 +7,53 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="datum"><code>datum</code></h1>
 <p>Gives the geometry of one construction plane, axis or point, or of a plane or axis of the origin.</p>
-<p>A query of <a href="../topics/queries.html#analysis-queries">Queries › Analysis queries</a>. Asked as <code>{&quot;query&quot;: &quot;datum&quot;, …}</code>.</p>
+<p>A query of <a href="../topics/datum-queries-datums-and-datum.html">Datum queries: datums and datum</a>. Asked as <code>{&quot;query&quot;: &quot;datum&quot;, …}</code>.</p>
 <h2 id="fields">Fields</h2>
 <div class="table"><table>
 <thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
 <tbody>
-<tr><td><code>uid</code></td><td></td><td></td><td></td><td></td><td>(<code>F3</code> or <code>xy</code>)</td></tr>
+<tr><td><code>uid</code></td><td></td><td></td><td></td><td></td><td>(<code>F3</code>, or an origin datum by id or name in any case: <code>&quot;xy&quot;</code>, <code>&quot;XY&quot;</code>, <code>&quot;xz&quot;</code>, <code>&quot;yz&quot;</code>, <code>&quot;x&quot;</code>, <code>&quot;y&quot;</code>, <code>&quot;z&quot;</code>, <code>&quot;origin&quot;</code>)</td></tr>
 </tbody></table></div>
 <p>The fields as the reference lists them; a blank Required means it does not say.</p>
 <h2 id="example">Example</h2>
 <p>The reference has no example of it.</p>
 <h2 id="result">Result</h2>
-<p><code>type</code> <code>plane</code>: <code>origin</code>, <code>normal</code>, <code>x_axis</code>, <code>y_axis</code>; <code>axis</code>: <code>origin</code>, <code>direction</code>; <code>point</code>: <code>point</code>; <code>display_size</code> and <code>drawn</code> as <code>datums</code> gives them</p>
+<p><code>type</code> <code>plane</code>: <code>origin</code>, <code>normal</code>, <code>x_axis</code>, <code>y_axis</code>; <code>axis</code>: <code>origin</code>, <code>direction</code>; <code>point</code>: <code>point</code>; <code>display_size</code>, <code>screen_size</code> and <code>drawn</code> as <code>datums</code> gives them</p>
 <h2 id="in-the-reference">In the reference</h2>
-<p><code>analysis_shape(request)</code> returns a shape handle for display, null when there is none:</p>
+<p><strong>Where a construction plane or axis is drawn (<code>drawn</code>).</strong> Without a <code>display_size</code> a construction plane or axis is drawn at the size and shape of what it is made from, worked out with the feature, so it follows the model. The <code>datums</code> and <code>datum</code> queries (and a construction feature's preview, under <code>datum</code>) give it as <code>drawn</code>:</p>
+<ul>
+<li>A plane through edges or points (and one on a face without an outline, and <code>perpendicular_at_point</code>, edge-on to its face): a square over where it cuts the boxes of the bodies its references are on, else over the referenced geometry.</li>
+<li>An axis: along its edge's, faces', planes' or points' extent, else where it passes through their bodies' boxes.</li>
+<li>The margin all round: 5 % of the larger side, at least 3 mm. Nothing to measure (a <code>fixed</code> or <code>flange_wall</code> plane, an offset of an origin plane, a <code>fixed</code> axis): <code>default</code>, 100 mm about the datum's origin.</li>
+<li>A <code>display_size</code> draws a square of that side (a line of that length) about the middle of the fitted extent (about the origin without one); null brings the fitted extent back. Origin datums, points, joint origins and coordinate systems have no <code>drawn</code>.</li>
+<li>With Keep Screen Size on, <code>drawn</code> is still the size in millimetres.</li></ul>
 <h2 id="also-described-in">Also described in</h2>
 <ul>
-<li><a href="../topics/feature-definitions.html#construction_plane-construction_axis-construction_point">Feature definitions › construction_plane, construction_axis, construction_point</a></li>
-<li><a href="../topics/commands.html#display-size-of-construction-planes-and-axes">Commands › Visibility and display › Display size of construction planes and axes</a></li>
-<li><a href="../topics/queries.html#analysis-queries">Queries › Analysis queries</a></li>
 <li><a href="../topics/preview.html">Preview</a></li>
-<li><a href="../topics/the-choices-of-a-press-held-still-on-a-view.html">The choices of a press held still on a view</a></li>
-<li><a href="../topics/drawing-picks-a-round-face-only-where-the-view-draws-it.html">Drawing picks: a round face only where the view draws it</a></li>
-<li><a href="../topics/plane-along-paths-path-limits-in-its-preview.html">Plane Along Path's path limits in its preview</a></li>
-<li><a href="../topics/plane-along-paths-distance-handle.html">Plane Along Path's Distance handle</a></li>
-<li><a href="../topics/a-construction-planes-or-axiss-display-size-with-its-feature-and-keep-screen-size.html">A construction plane's or axis's display size with its feature, and Keep Screen Size</a></li>
-<li><a href="../topics/selections-by-names-and-as-entities.html">Selections by names and as entities</a></li>
+<li><a href="../topics/feature-definitions.html#construction_plane-construction_axis-construction_point">Feature definitions › construction_plane, construction_axis, construction_point</a></li>
+<li><a href="../topics/feature-definitions.html#path-limits-in-the-preview">Feature definitions › construction_plane, construction_axis, construction_point › Path limits in the preview</a></li>
+<li><a href="../topics/feature-definitions.html#display-size-and-keep-screen-size">Feature definitions › construction_plane, construction_axis, construction_point › Display size and Keep Screen Size</a></li>
+<li><a href="../topics/feature-definitions.html#coordinate_system">Feature definitions › coordinate_system</a></li>
+<li><a href="../topics/datum-queries-datums-and-datum.html">Datum queries: datums and datum</a></li>
+<li><a href="../topics/measure.html#selections-by-names-and-as-entities">Measure › Selections by names and as entities</a></li>
+<li><a href="../topics/section-analysis.html#the-section-query-and-the-shapes">Section Analysis › The section query and the shapes</a></li>
+<li><a href="../topics/picks-on-drawing-views.html#what-a-click-takes">Picks on drawing views › What a click takes</a></li>
+<li><a href="../topics/picks-on-drawing-views.html#the-choices-of-a-press-held-still">Picks on drawing views › The choices of a press held still</a></li>
+<li><a href="../topics/annotations.html">Annotations</a></li>
+<li><a href="../topics/annotations.html#add_annotation">Annotations › <code>add_annotation</code></a></li>
 <li><a href="../topics/annotations.html#datums-and-feature-control-frames">Annotations › Datums and feature control frames</a></li>
 <li><a href="../topics/annotations-on-drawing-views.html">Annotations on drawing views</a></li>
-<li><a href="../topics/a-drawn-lines-own-edge-the-hovered-body-and-the-previews-value.html">A drawn line's own edge, the hovered body and the preview's value</a></li>
-<li><a href="../topics/coordinate-system.html">Coordinate System</a></li></ul>
+<li><a href="../topics/annotations-on-drawing-views.html#picks-on-drawing-views">Annotations on drawing views › Picks on drawing views</a></li>
+<li><a href="../topics/annotations-on-drawing-views.html#what-a-click-picks">Annotations on drawing views › Picks on drawing views › What a click picks</a></li>
+<li><a href="../topics/drawing-annotations-commands-and-queries.html#drawing_pick">Drawing annotations' commands and queries › <code>drawing_pick</code></a></li>
+<li><a href="../topics/drawing-annotations-commands-and-queries.html#drawing">Drawing annotations' commands and queries › <code>drawing</code></a></li>
+<li><a href="../topics/point-clouds.html#survey-point-clouds">Point clouds › Survey point clouds</a></li>
+<li><a href="../topics/visibility-and-display.html#display-size-of-construction-planes-and-axes">Visibility and display › Display size of construction planes and axes</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

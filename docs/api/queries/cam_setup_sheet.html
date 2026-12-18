@@ -7,16 +7,30 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="cam_setup_sheet"><code>cam_setup_sheet</code></h1>
 <p>Gives a setup's sheet for the operator as one HTML page to print: machine, work zero and offset, stock, the tools in load order with stick-out and holder, the operations with speeds, times and notes, and the totals, without changing the design.</p>
-<p>A query. Asked as <code>{&quot;query&quot;: &quot;cam_setup_sheet&quot;, …}</code>.</p>
+<p>A query of <a href="../topics/cam-setups-operations-and-machines.html#cam-setup-and-operation-queries">CAM: setups, operations and machines › CAM setup and operation queries</a>. Asked as <code>{&quot;query&quot;: &quot;cam_setup_sheet&quot;, …}</code>.</p>
 <h2 id="fields">Fields</h2>
-<p>The reference's text below describes its fields.</p>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>setup</code></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td><code>design</code></td><td></td><td></td><td></td><td></td><td>(the design's name, to head the page)</td></tr>
+</tbody></table></div>
+<p>The fields as the reference lists them; a blank Required means it does not say.</p>
 <h2 id="example">Example</h2>
 <p>The reference has no example of it.</p>
+<h2 id="result">Result</h2>
+<p><code>{title, html}</code>: the setup's sheet for the operator as one HTML page to print (<a href="../topics/cam-the-setup-sheet.html">setup sheet</a>). Refused for a setup without a machine (&quot;Choose a machine for the setup: the tools are in its tool library.&quot;)</p>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li>Refused for a setup without a machine (&quot;Choose a machine for the setup: the tools are in its tool library.&quot;)</li></ul>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/cam-the-setup-sheet.html">CAM: the setup sheet</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Named views – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
+<main>
+<h1 id="named-views">Named views</h1>
+<div class="table"><table>
+<thead><tr><th>Command</th><th>Fields</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>add_named_view</code></td><td><code>name</code> (the next free <code>NamedView&lt;n&gt;</code> when left out), <code>eye</code>, <code>target</code> (points, mm), <code>up</code>, <code>perspective</code> (default false), <code>orthographic_faces</code> (default false: Perspective with Orthographic Faces, perspective but orthographic while the view looks along one of the six face directions; <code>perspective</code> then says what the view was saved in), <code>height</code> (mm of the model the view shows at the target), <code>replace</code> (default false: a name in use is refused)</td><td><code>name</code>; undo step <code>Add Named View Detail</code> (<code>Change Named View Detail</code> when replaced) unless nothing changes</td></tr>
+<tr><td><code>rename_named_view</code></td><td><code>name</code>, <code>new_name</code></td><td>undo step</td></tr>
+<tr><td><code>delete_named_view</code></td><td><code>name</code></td><td>undo step</td></tr>
+</tbody></table></div>
+<p>Named views change no geometry and recompute nothing; they are saved in the design file (<code>&quot;views&quot;</code>, left out when there are none). The view named <code>Home</code> is the document's home view. Reorient Design turns them with the design.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
+</body>
+</html>

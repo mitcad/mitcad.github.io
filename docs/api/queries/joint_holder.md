@@ -37,7 +37,7 @@ The fields as the reference lists them; a blank Required means it does not say.
 
 ## Result
 
-`component` (the holder's uid) and `name`, `path` (the occurrence path from the root that places it, uids; `""` for the root), `active` and `active_name` (the component compared), `relation`, `picks` (per pick, in order: `path` from the holder, `top` the holder's top-level occurrence it lies in, null for the holder's own geometry, `occurrence` its name, `name` its component's name, the holder's for its own geometry), with `inside` also `whole` (a component name) and `whole_occurrence`; `error` when no joint joins the picks even there; `editable`, `linked`, `linked_name` and `flexible` ("The holder of a joint's picks in a linked design")
+`component` (the holder's uid) and `name`, `path` (the occurrence path from the root that places it, uids; `""` for the root), `active` and `active_name` (the component compared), `relation`, `picks` (per pick, in order: `path` from the holder, `top` the holder's top-level occurrence it lies in, null for the holder's own geometry, `occurrence` its name, `name` its component's name, the holder's for its own geometry), with `inside` also `whole` (a component name) and `whole_occurrence`; `error` when no joint joins the picks even there; `editable`, `linked`, `linked_name` and `flexible` ([The holder in a linked design](../topics/joints.md#the-holder-in-a-linked-design))
 
 ## Refusals and errors
 
@@ -45,7 +45,7 @@ The fields as the reference lists them; a blank Required means it does not say.
 
 ## In the reference
 
-A joint, an as-built joint, a rigid group or a constraint set moves, joins or holds only the units of its own component. Made in a sub-assembly, it cannot place that sub-assembly in its parent; made in the parent (`add_feature`'s or `add_joint`'s `component`), the same joint moves the sub-assembly's occurrence whole, its own joints and rigid groups kept. The `joint_holder` query finds the lowest component that holds every pick, so that the application can offer it (app/COMMANDS.md, "The component that holds the picks"):
+A joint, an as-built joint, a rigid group or a constraint set moves, joins or holds only the units of its own component. Made in a sub-assembly, it cannot place that sub-assembly in its parent; made in the parent (`add_feature`'s or `add_joint`'s `component`), the same joint moves the sub-assembly's occurrence whole, its own joints and rigid groups kept ([What a joint moves in a sub-assembly](../topics/joints.md#what-a-joint-moves-in-a-sub-assembly)). The `joint_holder` query finds the lowest component that holds every pick, so that the application can offer it (app/COMMANDS.md and app/COMMANDS-2.md, "The component that holds the picks"):
 
 - `relation`: `same` (the compared component is the holder), `inside` (it is placed under the pick of `whole_occurrence`: a joint made in it moves only its own parts, one made in the holder moves `whole` as a whole), `above` (it holds the holder: every pick lies in one of its top-level occurrences, which a joint made in it moves only whole) or `apart`.
 - `error`, in words: every pick on one occurrence (`both picks are on Pin:1: a joint joins two different components`). A rigid group that joins both sides in the holder is not found here: the joint's recompute says so (`both sides move as one (a rigid group joins …)`).
@@ -62,5 +62,5 @@ A joint, an as-built joint, a rigid group or a constraint set moves, joins or ho
 ## Also described in
 
 - [Joints › The component that holds the picks](../topics/joints.md#the-component-that-holds-the-picks)
-- [The holder of a joint's picks in a linked design](../topics/the-holder-of-a-joints-picks-in-a-linked-design.md)
-- [Rigid groups across levels act as one](../topics/rigid-groups-across-levels-act-as-one.md)
+- [Joints › The component that holds the picks › The holder in a linked design](../topics/joints.md#the-holder-in-a-linked-design)
+- [Rigid groups › Rigid group command](../topics/rigid-groups.md#rigid-group-command)

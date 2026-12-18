@@ -19,3 +19,4 @@ the statistics
 ## Also described in
 
 - [Long live queries as model jobs](../topics/long-live-queries-as-model-jobs.md)
+- [Analyses](../topics/analyses.md)

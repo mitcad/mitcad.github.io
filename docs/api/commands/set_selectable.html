@@ -7,11 +7,11 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="set_selectable"><code>set_selectable</code></h1>
 <p>Selectable of a body's or a sketch's row: whether the view picks the item's geometry in one occurrence; it stays shown as its light bulb says. With neither body nor sketch, a whole occurrence (a component row's Selectable): everything it places, the occurrences inside it too, in that occurrence alone. One undo step unless nothing changes.</p>
-<p>A command of <a href="../topics/selectable-bodies-and-sketches.html">Selectable bodies and sketches</a>. Run as <code>{&quot;cmd&quot;: &quot;set_selectable&quot;, …}</code>.</p>
+<p>A command of <a href="../topics/visibility-and-display.html#selectable-bodies-sketches-and-occurrences">Visibility and display › Selectable bodies, sketches and occurrences</a>. Run as <code>{&quot;cmd&quot;: &quot;set_selectable&quot;, …}</code>.</p>
 <h2 id="fields">Fields</h2>
 <div class="table"><table>
 <thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
@@ -39,14 +39,14 @@
   &quot;selectable&quot;: false
 }</code></pre>
 <h2 id="result">Result</h2>
-<p>undo step <code>Make Body1 Unselectable</code> / <code>Make Body1 Selectable</code> unless nothing changes; nothing recomputed; neither or both of <code>body</code> and <code>sketch</code>, a body that is not there at the marker, a feature that is no sketch and an occurrence path that is not there are refused</p>
+<p>undo step <code>Make Body1 Unselectable</code> / <code>Make Body1 Selectable</code> (<code>Make Part:1 Unselectable</code> for an occurrence, by its name). Refused: both <code>body</code> and <code>sketch</code>, neither with an empty <code>occurrence</code>, a body that is not there at the marker, a feature that is no sketch, an occurrence path that is not placed</p>
 <h2 id="refusals-and-errors">Refusals and errors</h2>
 <ul>
-<li>undo step <code>Make Body1 Unselectable</code> / <code>Make Body1 Selectable</code> unless nothing changes; nothing recomputed; neither or both of <code>body</code> and <code>sketch</code>, a body that is not there at the marker, a feature that is no sketch and an occurrence path that is not there are refused</li></ul>
+<li>Refused: both <code>body</code> and <code>sketch</code>, neither with an empty <code>occurrence</code>, a body that is not there at the marker, a feature that is no sketch, an occurrence path that is not placed</li></ul>
 <h2 id="also-described-in">Also described in</h2>
 <ul>
-<li><a href="../topics/selectable-of-a-whole-occurrence.html">Selectable of a whole occurrence</a></li></ul>
+<li><a href="../topics/components-and-occurrences.html#selectable-of-a-whole-occurrence">Components and occurrences › Selectable of a whole occurrence</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

@@ -7,11 +7,11 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="flexhang_step"><code>flex.hang_step</code></h1>
 <p>Simulates the hanging item for a time, optionally with a point of it held by the pointer; changes only the session (no undo step).</p>
-<p>A command of <a href="../topics/hanging-cables.html">Hanging cables</a>. Run as <code>{&quot;cmd&quot;: &quot;flex.hang_step&quot;, …}</code>.</p>
+<p>A command of <a href="../topics/hanging-cables.html#hanging-cable-commands-and-query">Hanging cables › Hanging cable commands and query</a>. Run as <code>{&quot;cmd&quot;: &quot;flex.hang_step&quot;, …}</code>.</p>
 <h2 id="fields">Fields</h2>
 <div class="table"><table>
 <thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
@@ -43,12 +43,15 @@
 <p>the hanging item (flex, length, segment, at_rest, time, taut, grabbed, damping, polyline, normals, touching, nodes). model_reference {&quot;section&quot;: &quot;Hanging cables&quot;}.</p>
 <p>the hanging item after the step. With <code>grab</code>, the chain's point nearest to <code>point</code> at the first step that has one is pulled to <code>target</code> (no faster than half the resting distance per substep, and not into a body) at this step and every step after that has a <code>grab</code>, whatever its <code>point</code>; a step without one lets it go. A pinned point that is dragged stays pinned where it is left</p>
 <h2 id="in-the-reference">In the reference</h2>
-<ul>
-<li><strong>The session.</strong> Runtime state of the document, as a preview is: the design does not change until the lock, and any change of it (an edit, an undo, another item let hang) ends the session, but <code>gravity.set</code>: with a new direction the item goes on hanging, awake, its gravity the new one and its obstacles the bodies as they are after the change, so that a panel can turn gravity while the item hangs; <code>gravity.clear</code> lets it go. No simulation ever runs in a recompute. <code>flex.hang_step</code>, <code>flex.hang_set</code> and <code>flex.hang_cancel</code> change only the session: they run without a design change's work (no policy, failures or warnings before and after, no comments' places, no <code>recomputed</code> or <code>error</code> in their answers), so that a step can run many times a second.</li></ul>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;flex.hang&quot;, &quot;flex&quot;: &quot;F7&quot;, &quot;pins&quot;: [&quot;n1&quot;, &quot;n4&quot;], &quot;damping&quot;: 0.6}
+{&quot;cmd&quot;: &quot;flex.hang_step&quot;, &quot;grab&quot;: {&quot;point&quot;: [40, 0, 10], &quot;target&quot;: [40, 20, 30]}}
+{&quot;cmd&quot;: &quot;flex.hang_set&quot;, &quot;length&quot;: 320}</code></pre>
+<p>The hanging item, points in the item's component's coordinates (as the <code>flex</code> query's):</p>
 <h2 id="also-described-in">Also described in</h2>
 <ul>
-<li><a href="../topics/hanging-cables.html">Hanging cables</a></li></ul>
+<li><a href="../topics/hanging-cables.html#the-hanging-session">Hanging cables › The hanging session</a></li>
+<li><a href="../topics/hanging-cables.html#hanging-cable-commands-and-query">Hanging cables › Hanging cable commands and query</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

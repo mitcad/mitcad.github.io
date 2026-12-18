@@ -22,7 +22,7 @@ No fields.
 
 ## In the reference
 
-The design file keeps the own types as `property_types` and the stored properties as `properties`, one entry per owner (`owner`, `sets`: `name`, `properties`: `key`, `type`, `value`, `source` unless `user`, `imported`, `unit`), only for owners the design has (a deleted component's are left out). Copies of components, and a design placed as a component, bring their components', occurrences' and bodies' properties (another design's root's become the new component's) with the own types they use.
+The design file keeps the own types as `property_types` and the stored properties as `properties`, one entry per owner (`owner`, `sets`: `name`, `properties`: `key`, `type`, `value`, `source` unless `user`, `imported`, `unit`, `decimals`), only for owners the design has (a deleted component's are left out). Copies of components, and a design placed as a component, bring their components', occurrences' and bodies' properties (another design's root's become the new component's) with the own types they use.
 
 ## Also described in
 

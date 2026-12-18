@@ -2,7 +2,7 @@
 
 Deletes one of the design's posts of your own; refused while a machine or a setup writes with it.
 
-A command of [CAM: posts of your own and the changed lines of a repeat post](../topics/cam-posts-of-your-own-and-the-changed-lines-of-a-repeat-post.md). Run as `{"cmd": "cam_my_post_delete", …}`.
+A command of [CAM: posts, machines and tool libraries](../topics/cam-posts-machines-and-tool-libraries.md). Run as `{"cmd": "cam_my_post_delete", …}`.
 
 ## Fields
 
@@ -27,3 +27,7 @@ A command of [CAM: posts of your own and the changed lines of a repeat post](../
 
 - Refused while a machine or a setup writes with it
 - Deletes one of the design's posts of your own; refused while a machine or a setup writes with it.
+
+## Also described in
+
+- [Optimize Design: unused resources](../topics/optimize-design-unused-resources.md)

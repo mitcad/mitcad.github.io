@@ -40,35 +40,35 @@ A command of [Options of inserted components](../topics/options-of-inserted-comp
 
 component, name, part, moves, refused and its options as the library_parts query gives them; with occurrence also occurrence, reused and removed.
 
-`component`, `name`, `part`, `moves`, `refused` and the component's options as `library_parts` gives them; undo step `Change Options of Shelf board`
-
-that occurrence moves to the component of the new values (one the design has, else a new one) and a component left without occurrences goes: also `occurrence`, `reused`, `removed`. Without it, variants change too
-
-a name the model gave follows the values (`Cable box 60 (A)` with Width 80: `Cable box 80 (A)`); a name typed stays. In a design not saved yet a linked file is read from the folder its insert's `base` gave
+`component`, `name`, `part`, `moves`, `refused` and the component's options as `library_parts` gives them; with `occurrence` also `occurrence`, `reused`, `removed`. Undo step `Change Options of Shelf board`
 
 ## Refusals and errors
 
 - When a bound value breaks a rule, the part fails with the rule (`the rule Black is short: …`): the component has the error status of a failed feature, the answers give it as `refused` (`rule`, `message`, `text`), and the design's own change (`set_parameter` of the bound parameter) goes through.
-- `component`, `name`, `part`, `moves`, `refused` and the component's options as `library_parts` gives them; undo step `Change Options of Shelf board`
+- **The `configure` query of a component.** With `component` (an inserted component, a BUILD part or a design linked with its components and options) and optional `parameters` (values to try, by option, as `set_component_parameters` takes them) and `config` (a row to try instead of its own; an unknown row is refused with the rows), the `configure` query answers as for the design ([Commands and queries](../topics/configurations-options-rows-and-rules.md#commands-and-queries): `options`, `row`, `rows_by_options`, `designation_values`, `moves`, `refused`, `problems`, `warnings`) for that component's source with its values, and `designation`, `parameters` (its values as written) and `error` (as `library_parts` gives them); its bound options are `driven` and have `bound` true and `parameter` (the expression).
+- `component`, `name`, `part`, `moves`, `refused` and the component's options as `library_parts` gives them; with `occurrence` also `occurrence`, `reused`, `removed`.
 - Result: component, name, part, moves, refused and its options as the library_parts query gives them; with occurrence also occurrence, reused and removed.
 
 ## In the reference
 
-- **The source's rules hold.** A **bound** value (its expression names this design's parameters, or it is one) is never moved; a **constant** is. The cascade runs when the options are set (insert, `set_component_parameters`, `update_library_parts`, `update_links`): the constants it moves are written into the part and listed in `moves` (`option`, `from`, `to`, `from_expression`, `to_expression`, `rule`, `text`: `Length 1500 mm → 1000 mm: Black is short`). When a bound value breaks a rule, the part fails with the rule (`the rule Black is short: …`): the component has the error status of a failed feature, the answers give it as `refused` (`rule`, `message`, `text`), and the design's own change (`set_parameter` of the bound parameter) goes through. A constant that a later change of a bound value no longer allows is moved in the evaluation, with a warning on the part.
+- **Options belong to the component.** All of its occurrences share them; a second configuration is a second component (both use one source). `set_component_parameters` with `occurrence` moves that occurrence to the component of the new values (one the design has, else a new one), and a component left without occurrences goes; without it, the component's variants change too. A source that keeps values per occurrence (`per_occurrence` user parameters) takes them with `set_occurrence_parameters`.
+- **The source's rules hold.** A **bound** value (its expression names this design's parameters, or it is one) is never moved; a **constant** is. The cascade runs when the options are set (insert, `set_component_parameters`, `update_library_parts`, `update_links`): the constants it moves are written into the part and listed in `moves` (`option`, `from`, `to`, `from_expression`, `to_expression`, `rule`, `text`: `Length 1500 mm → 1000 mm: Black is short`). When a bound value breaks a rule, the part fails with the rule (`the rule Black is short: …`): the component has the error status of a failed feature, the answers give it as `refused` (`rule`, `message`, `text`), and the design's own change (`set_parameter` of the bound parameter) goes through. A constant that a later change of a bound value does not allow is moved in the evaluation, with a warning on the part.
+- **A design with components.** A design with components inserted linked with `parameters` or `config` keeps its components, joints and motion links and is read in its options; `set_component_parameters` configures the kept source again and updates the tree in place ([A whole design linked with its components](../topics/a-whole-design-linked-with-its-components.md), "Options"). A design without components is a derived part as above.
 
-**A part's rows.** The `configure` query with `component` also gives the rows a derived part may take, for its edit panel: `rows` (the source's configuration rows' names, in the table's order; empty for a source without rows), `config` (the part's own row, null when it takes the source's default) and `default_row` (that default, null without rows). A BUILD part changes its row with `build_edit`'s `config`, another component with `set_component_parameters`' `config`. It also gives `closed`: whether the source's table is closed, so that the edit panel offers an open table's options beside its rows (a part cut to length's L beside its stock rows) and a closed table's by its rows only, but for its `open` options, which the answer lists and the panel offers beside the rows. `rows_by_options` tells that the options' values choose the row, as the design's `configure` answer does: Edit Options then offers no row chooser beside the options.
+**The `configure` query of a component.** With `component` (an inserted component, a BUILD part or a design linked with its components and options) and optional `parameters` (values to try, by option, as `set_component_parameters` takes them) and `config` (a row to try instead of its own; an unknown row is refused with the rows), the `configure` query answers as for the design ([Commands and queries](../topics/configurations-options-rows-and-rules.md#commands-and-queries): `options`, `row`, `rows_by_options`, `designation_values`, `moves`, `refused`, `problems`, `warnings`) for that component's source with its values, and `designation`, `parameters` (its values as written) and `error` (as `library_parts` gives them); its bound options are `driven` and have `bound` true and `parameter` (the expression). The tried constants may move; nothing changes. For the edit panel it also gives the rows a derived part may take: `rows` (the source's configuration rows' names, in the table's order; empty for a source without rows), `config` (the part's own row, null when it takes the source's default), `default_row` (that default, null without rows), `closed` (whether the source's table is closed, so that the panel offers an open table's options beside its rows, a part cut to length's L beside its stock rows, and a closed table's by its rows only) and `open` (a closed table's open options, which the panel offers beside the rows). With `rows_by_options` true Edit Options offers no row chooser beside the options. A BUILD part changes its row with `build_edit`'s `config`, another component with `set_component_parameters`' `config`.
 
 ## Also described in
 
-- [A design with components cut to length offers its length too](../topics/a-design-with-components-cut-to-length-offers-its-length-too.md)
-- [One part of a library design inserted alone](../topics/one-part-of-a-library-design-inserted-alone.md)
-- [Punch: forms of components and vertices as points](../topics/punch-forms-of-components-and-vertices-as-points.md)
-- [Lines of linked designs read again in an edit](../topics/lines-of-linked-designs-read-again-in-an-edit.md)
-- [Save targets with a shared source: tests and a bound parameter in Save Component as Design](../topics/save-targets-with-a-shared-source-tests-and-a-bound-parameter-in-save-component-as-design.md)
-- [A design without components linked in a row keeps its sketches](../topics/a-design-without-components-linked-in-a-row-keeps-its-sketches.md)
-- [Component libraries › Materials of inserted components](../topics/component-libraries.md#materials-of-inserted-components)
+- [Queries](../topics/queries.md)
+- [Save targets with a shared source](../topics/save-targets-with-a-shared-source.md)
 - [Options of inserted components](../topics/options-of-inserted-components.md)
-- [BUILD: a part's automatic name](../topics/build-a-parts-automatic-name.md)
-- [A whole design linked with its components](../topics/a-whole-design-linked-with-its-components.md)
-- [Library designs of several parts](../topics/library-designs-of-several-parts.md)
-- [Joints of library parts with options and between parts](../topics/joints-of-library-parts-with-options-and-between-parts.md)
+- [Feature definitions › sheet_punch](../topics/feature-definitions.md#sheet_punch)
+- [Components and occurrences › Component commands and queries › Inserting with options, and through MCP](../topics/components-and-occurrences.md#inserting-with-options-and-through-mcp)
+- [Joints › Joints in library designs › Joints of library designs with options](../topics/joints.md#joints-of-library-designs-with-options)
+- [Joints › Joints in library designs › Joints between the parts of a library design](../topics/joints.md#joints-between-the-parts-of-a-library-design)
+- [Sketches and construction geometry of linked designs](../topics/sketches-and-construction-geometry-of-linked-designs.md)
+- [Lines of linked designs read again in an edit](../topics/lines-of-linked-designs-read-again-in-an-edit.md)
+- [A whole design linked with its components › Options of a linked tree](../topics/a-whole-design-linked-with-its-components.md#options-of-a-linked-tree)
+- [Component libraries › Library designs of several parts](../topics/component-libraries.md#library-designs-of-several-parts)
+- [Component libraries › Materials of inserted components](../topics/component-libraries.md#materials-of-inserted-components)
+- [BUILD: profile assemblies › A part's automatic name](../topics/build-profile-assemblies.md#a-parts-automatic-name)

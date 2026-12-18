@@ -2,7 +2,7 @@
 
 Where a dimension's value is shown.
 
-A command of [Sketch commands](../topics/sketch-commands.md). Run as `{"cmd": "sketch.set_dimension_text", …}`.
+A command of [Sketch commands › Texts in exported files](../topics/sketch-commands.md#texts-in-exported-files). Run as `{"cmd": "sketch.set_dimension_text", …}`.
 
 ## Fields
 
@@ -28,8 +28,8 @@ A command of [Sketch commands](../topics/sketch-commands.md). Run as `{"cmd": "s
 
 ## Result
 
-Notes: where the value is shown; undo step `Move Dimension in Sketch1`
+Notes: where the value is shown; undo step `Move Dimension in Sketch1`. A placed value moves with its geometry in drags and moves (see [Placed dimension values follow translated geometry](../topics/kinds-of-sketch-dimensions.md#placed-dimension-values-follow-translated-geometry))
 
 ## Also described in
 
-- [Sketch commands › Placed dimension values follow translated geometry](../topics/sketch-commands.md#placed-dimension-values-follow-translated-geometry)
+- [Kinds of sketch dimensions › Placed dimension values follow translated geometry](../topics/kinds-of-sketch-dimensions.md#placed-dimension-values-follow-translated-geometry)

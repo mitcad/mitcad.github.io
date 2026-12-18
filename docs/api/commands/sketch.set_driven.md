@@ -2,7 +2,7 @@
 
 Makes a dimension driven or driving.
 
-A command of [Sketch commands](../topics/sketch-commands.md). Run as `{"cmd": "sketch.set_driven", …}`.
+A command of [Sketch commands › Texts in exported files](../topics/sketch-commands.md#texts-in-exported-files). Run as `{"cmd": "sketch.set_driven", …}`.
 
 ## Fields
 
@@ -24,11 +24,15 @@ A command of [Sketch commands](../topics/sketch-commands.md). Run as `{"cmd": "s
 
 ## Result
 
-Notes: driving again keeps the measured value; driven, its own parameter becomes its reference parameter
+Notes: driven: it only measures, and its own parameter becomes its reference parameter under the same name; driving again: it takes the value it measures, and a driving dimension that would over-constrain the sketch is refused in words and stays driven; asking for the state it has changes nothing; undo step `Make Driven in Sketch1` (with `driven` true) or `Make Driving in Sketch1` (see [Make Driven and Make Driving on a sketch dimension](../topics/sketch-commands.md#make-driven-and-make-driving-on-a-sketch-dimension))
+
+## Refusals and errors
+
+- driven: it only measures, and its own parameter becomes its reference parameter under the same name; driving again: it takes the value it measures, and a driving dimension that would over-constrain the sketch is refused in words and stays driven; asking for the state it has changes nothing; undo step `Make Driven in Sketch1` (with `driven` true) or `Make Driving in Sketch1` (see [Make Driven and Make Driving on a sketch dimension](../topics/sketch-commands.md#make-driven-and-make-driving-on-a-sketch-dimension))
 
 ## Also described in
 
 - [Values](../topics/values.md)
-- [Sketch commands › Rounded corners of offsets and partly implied constraints](../topics/sketch-commands.md#rounded-corners-of-offsets-and-partly-implied-constraints)
-- [Tangent distance from a line that cuts the circle](../topics/tangent-distance-from-a-line-that-cuts-the-circle.md)
-- [Make Driven and Make Driving on a sketch dimension](../topics/make-driven-and-make-driving-on-a-sketch-dimension.md)
+- [Sketch commands › Make Driven and Make Driving on a sketch dimension](../topics/sketch-commands.md#make-driven-and-make-driving-on-a-sketch-dimension)
+- [Sketch commands › Partly implied and redundant constraints](../topics/sketch-commands.md#partly-implied-and-redundant-constraints)
+- [Kinds of sketch dimensions › Tangent distance from a line that cuts the circle](../topics/kinds-of-sketch-dimensions.md#tangent-distance-from-a-line-that-cuts-the-circle)

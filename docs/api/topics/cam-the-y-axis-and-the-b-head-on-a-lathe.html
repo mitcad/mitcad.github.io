@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAM: the Y axis and the B head on a lathe – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
+<main>
+<h1 id="cam-the-y-axis-and-the-b-head-on-a-lathe">CAM: the Y axis and the B head on a lathe</h1>
+<p>A lathe whose turret moves in Y (<code>axes.y</code>) mills on planes; one with a milling head that tilts about Y (<code>axes.b</code>) also on tilted planes. Both need the C axis and live tools (<a href="../topics/cam-live-tools-on-a-lathes-c-axis.html">CAM: live tools on a lathe's C axis</a>). The design is docs/cam.md, &quot;The Y axis, the B head and the sub-spindle&quot;.</p>
+<ul>
+<li><strong>The lathe</strong> (<code>cam_machine_put</code>): the travel's Y minimum and maximum are the Y axis's. <code>mill_turn</code> adds, each its default when left out: <code>b_clamp</code> (<code>M107</code>), <code>b_unclamp</code> (<code>M108</code>).</li>
+<li><strong>Tools:</strong> a live tool's <code>mount</code> may be <code>&quot;head&quot;</code>: the B head, which cuts the face, the diameter, planes and tilted planes; refused in an operation on a lathe without <code>b</code>.</li>
+<li><strong>On a plane:</strong> a live operation's <code>live</code> <code>&quot;plane&quot;</code> with <code>plane</code> <code>{&quot;c&quot;, &quot;b&quot;}</code> (degrees, values or expressions; each from the inputs when left out: the first planar face's normal or hole's axis, turned away from the part's middle): the C axis's angle from the work X towards the work Y and the tool's tilt from the spindle axis (0 the face with the Y axis, 90 a flat along the axis, others a tilted plane that needs the tool in the head). The operation is a mill's in the plane's frame (the work frame turned by B about the machine's Y, then by C about the spindle axis; at B 90 x points towards the chuck, y is the Y axis, z the distance from the axis), the stock the bar's box seen in it; its <code>depths</code> and <code>heights</code> are along that z. A drilling's holes must be square to the plane; its bottom is the deepest hole's when its points are holes' faces. The holder must fit: radial at B 90, axial at B 0, the head for a tilted plane. Refused without the Y axis: &quot;A live tool cuts on a plane with the Y axis, which the lathe does not have.&quot;</li>
+<li><strong>Wrapped sketches:</strong> on the <code>&quot;diameter&quot;</code> a <code>contour</code>, <code>pocket</code> or <code>adaptive</code> also takes <code>region</code> and <code>curves</code> inputs of a sketch on a plane along the spindle axis, wrapped onto the cylinder of the plane's distance from the axis (the bar's radius for a plane through it); its <code>depths.bottom</code> (a diameter) must be given. Not with faces in the same operation.</li>
+<li><strong><code>cam_toolpaths</code>:</strong> a plane's <code>live.side</code> is <code>{&quot;kind&quot;: &quot;plane&quot;, &quot;c&quot;, &quot;b&quot;}</code>, its <code>path</code> in the plane's frame.</li>
+<li><strong><code>cam_post</code>:</strong> a plane: <code>G0 C</code> with <code>c_clamp</code>, then <code>G17</code> (B 0: X a diameter, Y, Z; arcs with I and J) or <code>G19</code> (B 90: Y, Z, X the depth as a diameter; arcs with J and K) with G0 to G3, <code>G18</code> after; a tilted plane: <code>b_unclamp</code>, <code>G68.2 X0. Y0. Z0. I90. J&lt;b&gt; K-90.</code>, <code>G53.1</code>, <code>b_clamp</code>, X, Y and Z in its frame, <code>G69</code>, <code>G18</code>; a tool in the head elsewhere first <code>G0 B</code> between the clamp codes. Drilling with <code>canned_cycles</code>: <code>G83 X Y Z R (Q) F</code> (<code>G87 Z Y X …</code> across). The program check reads them back (<code>live_moves</code> of <code>mode</code> <code>plane</code> with <code>y</code>, or <code>tilted</code>) and refuses a Y move while the main spindle turns, <code>G68.2</code> without its six words, <code>G53.1</code> without it, a tool change or the end in it, a cut from an unknown place, the sub-spindle's or the head's axis in a block with the tool's.</li>
+<li><strong><code>cam_simulate</code>:</strong> <code>live</code> has a group per plane (<code>side</code> as above, its map the turned stock seen along the tool), and <code>solid</code> the whole program cut out of the bar in 3D: <code>{step, cubes, initial, volume, milled, left, gouge (mm³), gouges [{at, model}], rapid_cuts [{message, operation (id), at, model}], mesh {vertices (x, y, z in the design), triangles (three vertex indices each)}}</code>.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
+</body>
+</html>

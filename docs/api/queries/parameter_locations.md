@@ -2,7 +2,7 @@
 
 Lists every parameter's direct uses with the model paths of each dimension and field use: the sketch, feature, body and component placements from child to parent, then the formulas and other uses. Nothing changes.
 
-A query of [Parameters by model location](../topics/parameters-by-model-location.md). Asked as `{"query": "parameter_locations", …}`.
+A query of [Parameter commands and queries › Parameters by model location](../topics/parameter-commands-and-queries.md#parameters-by-model-location). Asked as `{"query": "parameter_locations", …}`.
 
 ## Fields
 
@@ -18,11 +18,9 @@ No fields.
 
 ## Result
 
-`{parameters}`: one per parameter in the parameters' order, `{name, references}`
+`{parameters}`: one per parameter in the parameters' order, `{name, references}`. Read-only: no undo step, no recompute
 
 ## In the reference
-
-GitHub mitcad/: to follow shared parameters through a design, from a place of the model or from a parameter. The `parameter_locations` query gives every parameter's direct references at once, each dimension's and field's with the model paths it is in, so that Edit Parameters' two grouped views (app/COMMANDS.md, "Parameters grouped by model location or by name") are built from one answer. It only reads: no undo step, no recompute.
 
 ```json
 {"query": "parameter_locations"}
@@ -41,4 +39,4 @@ GitHub mitcad/: to follow shared parameters through a design, from a place of th
 
 ## Also described in
 
-- [Parameters by model location](../topics/parameters-by-model-location.md)
+- [Parameter commands and queries › Parameters by model location](../topics/parameter-commands-and-queries.md#parameters-by-model-location)

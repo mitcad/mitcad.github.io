@@ -2,7 +2,7 @@
 
 Makes lines centre lines or not.
 
-A command of [Sketch commands](../topics/sketch-commands.md). Run as `{"cmd": "sketch.set_centerline", …}`.
+A command of [Sketch commands › Texts in exported files](../topics/sketch-commands.md#texts-in-exported-files). Run as `{"cmd": "sketch.set_centerline", …}`.
 
 ## Fields
 
@@ -23,3 +23,7 @@ A command of [Sketch commands](../topics/sketch-commands.md). Run as `{"cmd": "s
   "sketch": "F1"
 }
 ```
+
+## Result
+
+Notes: makes the lines centre lines or not

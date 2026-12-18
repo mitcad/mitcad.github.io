@@ -1,12 +1,21 @@
 # `pattern_at_points`
 
-Repeats bodies (`objects.type:"bodies", bodies:[BodyUid]`), features (`features:[FeatureUid]`), or shared component occurrences (`objects.type:"components", occurrences:["O1/O2",…]`).
+Repeats a group at points: each target adds one translated copy of the whole group, keeping the sources' relative positions and orientation; the originals remain.
 
-A feature definition of type `pattern_at_points` is the `def` of [add_feature](../commands/add_feature.md) and [edit_feature](../commands/edit_feature.md), and what the `feature` query gives; its section: [Feature definitions › pattern_at_points](../topics/feature-definitions.md#pattern_at_points).
+A feature definition of type `pattern_at_points` is the `def` of [add_feature](../commands/add_feature.md) and [edit_feature](../commands/edit_feature.md), and what the `feature` query gives; its section: [Feature definitions › Patterns › pattern_at_points](../topics/feature-definitions.md#pattern_at_points).
 
 ## Fields
 
-The section below describes its fields.
+| Field | Type | Unit | Default | Required | Description |
+|---|---|---|---|---|---|
+| `objects` |  |  |  |  | bodies (`{"type": "bodies", "bodies": [...]}`), features (`{"type": "features", "features": [...]}`) or shared component occurrences (`{"type": "components", "occurrences": ["O1/O2", …]}`). |
+| `targets` |  |  |  |  | one to 10000 `{"point": <GeomRef>, "occurrence": "O1"}`. |
+| `anchor` |  |  |  | no | (optional, `{"point": <GeomRef>, "occurrence": "O1"}`): the point of the sources put on each target. |
+| `context` |  |  |  |  | the absolute path of the displayed occurrence of the feature's component; omitted: its first occurrence. |
+| `compute` |  |  |  |  | as for patterns. |
+| `released` |  |  |  |  | copies of components released from it ([Patterns of components](../topics/feature-definitions.md#patterns-of-components)). |
+
+Lengths are in mm and angles in radians; every length, angle, count and factor is a value (a number or an expression). A blank Required means the reference does not say; `type` is always required.
 
 ## Example
 
@@ -50,17 +59,21 @@ The section below describes its fields.
  "context":"", "compute":"adjust"}
 ```
 
-Repeats bodies (`objects.type:"bodies", bodies:[BodyUid]`), features (`features:[FeatureUid]`), or shared component occurrences (`objects.type:"components", occurrences:["O1/O2",…]`). Body and feature sources belong to the feature's component; component sources may be elsewhere in the assembly, provided the new occurrence does not create a component cycle. Originals remain. Each target adds one translated copy of the entire source group, preserving relative positions and orientation. Features replay their tools and operations, including grouped fillets/chamfers, rather than duplicating the resulting cut body. An unreachable feature copy fails with its target number.
+Repeats a group at points: each target adds one translated copy of the whole group, keeping the sources' relative positions and orientation; the originals remain.
 
-The anchor is automatic unless `anchor:{point:GeomRef, occurrence?:"O1"}` is given. Remove `anchor` to restore Automatic. The deterministic policies are:
+- `objects`: bodies (`{"type": "bodies", "bodies": [...]}`), features (`{"type": "features", "features": [...]}`) or shared component occurrences (`{"type": "components", "occurrences": ["O1/O2", …]}`). Body and feature sources belong to the feature's component; component sources may be elsewhere in the assembly, provided the new occurrence makes no component cycle. Features replay their tools and operations, fillets and chamfers among them included, rather than copying the result.
+- `targets`: one to 10000 `{"point": <GeomRef>, "occurrence": "O1"}`. `point` is a geometry reference: a sketch point, construction point, vertex, origin, fixed point, or an edge's centre or middle; keep references so the copies follow. `occurrence` names the point's frame by an absolute path from the root (an explicit empty path is the root; omitted: the feature's component).
+- `anchor` (optional, `{"point": <GeomRef>, "occurrence": "O1"}`): the point of the sources put on each target. Without it the anchor is automatic (remove `anchor` to restore Automatic), by these policies:
+  - components: the centre of the axis-aligned box of the selected occurrences' origins; one component its local origin at its current placement;
+  - feature groups with holes: the centre of the box of the holes' placement or start points; other features in the group (fillets and chamfers too) do not move it, and a hole's depth never stands in for a tool's middle;
+  - feature groups of threads only: the centre of the box of the middles of the faces they thread; the copies go on the faces at those faces' places moved to each target, as a pattern of a thread alone does;
+  - other bodies and features: the centre of the union of the source bodies' and tools' boxes; a group of finishing features only uses the bodies those features changed.
+- `context`: the absolute path of the displayed occurrence of the feature's component; omitted: its first occurrence. An invalid explicit path never falls back to the origin.
+- `compute`: as for patterns.
+- `released`: copies of components released from it ([Patterns of components](../topics/feature-definitions.md#patterns-of-components)).
 
-- Components: centre of the axis-aligned bounds of the selected occurrence origins; one component uses its local origin at its current placement.
-- Feature groups containing holes: centre of the bounds of all selected holes' placement/start points. Other selected features, including fillets and chamfers, do not move this anchor. Hole depth never substitutes a tool midpoint.
-- Feature groups of threads only: centre of the bounds of the middles of the faces they thread (`thread_faces`); the copies go on the faces at those faces' places moved to each target, as a pattern or mirror of a thread alone does.
-- Other bodies/features: centre of the union of source body/tool bounds. A group consisting only of finishing features uses the bodies those features changed.
+Edits of the points or the sources move the copies; a missing or unavailable reference fails the feature without stale copies. Refused: a target listed twice (`target point <n> is listed more than once`), a target that is not finite (`a target point is not finite`), and two references that resolve to the same position or a target at the source anchor (`target <n> coincides with the source anchor or another target`; closer than 1e-7 mm). Other overlap follows the patterns' rules: separate bodies or component copies stay separate, feature tools use their own booleans. A target where a feature's copy reaches no body fails the feature with its number (`target <n>: no copy of <feature> reaches a body`); a rounding whose copy at a target finds none of its edges fails so too (`target <n>: no copy of the edges of <fillet> is on a body`), unless the rounding rounds edges of faces the pattern copies with it, where that target is left out with the warning `<fillet> is not repeated where the copies lack its edges (element <n>)`. Pattern at Points keeps every copy ([Copies that add nothing](../topics/feature-definitions.md#copies-that-add-nothing)).
 
-`point` is the normal geometry reference: a sketch point, construction point, vertex, origin, fixed point, or a resolvable edge centre/midpoint. Keep references to retain associativity. `occurrence` names the point's frame by an absolute path from the root; an explicit empty path means the root. If omitted, coordinates belong to the feature's component. `context` identifies the feature component's displayed occurrence; if omitted, its first occurrence is used. Invalid explicit paths never fall back to the origin. Point and source edits recompute placements; missing or unavailable references produce a failed feature without stale copies.
+Component copies: reordering targets keeps each copy's uid; removing a target removes its occurrence. Suppression, rollback and failure make the copies unavailable, also to later moves and joints. Undo and design files keep their ownership and shared definitions.
 
-Duplicate references are rejected. Distinct references resolving to the same position, or to the source anchor, fail explicitly (distance below 1e-7 mm). Other geometric overlap follows normal pattern semantics: separate body or component instances remain separate; feature tools use their normal booleans. One to 10000 targets are supported. Reordering component targets preserves each instance's UID; removing a target removes its occurrence. Suppression, rollback and failure make generated occurrences unavailable, including to downstream moves and joints. Undo and design files preserve ownership and shared definitions.
-
-Preview adds `anchor:{point:[x,y,z],world:[x,y,z],mode,policy}` and the normal pattern `elements` (identity first). `mode` is `automatic` or `selected`; `policy` is `component_origins`, `hole_placements`, `thread_faces`, `source_bounds` or `selected_point`. `instances:[{body,occurrence,transform,visible}]` lists added occurrence/body pairs with 4×4 world-transform rows. `removed_instances:[{body,occurrence}]` removes existing pairs during an edit preview; unchanged shared body IDs stay in `bodies`.
+The preview adds `anchor`, `{"point": [x, y, z], "world": [x, y, z], "mode", "policy"}` (the point in the feature's coordinates, `world` in the context occurrence's; `mode` `automatic` or `selected`; `policy` `component_origins`, `hole_placements`, `thread_faces`, `source_bounds` or `selected_point`), and the patterns' `elements` (identity first). `instances` (`[{body, occurrence, transform, visible}]`) lists the added occurrence and body pairs with their 4×4 world transforms by rows; `removed_instances` (`[{body, occurrence}]`) the pairs an edit's preview removes; unchanged shared body ids stay in `bodies`.

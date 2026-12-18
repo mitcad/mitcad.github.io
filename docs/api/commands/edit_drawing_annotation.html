@@ -7,11 +7,11 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="edit_drawing_annotation"><code>edit_drawing_annotation</code></h1>
 <p>Changes an annotation; what is given changes, null sets a field back to its default.</p>
-<p>A command of <a href="../topics/edge-break-symbols-on-drawing-views.html">Edge break symbols on drawing views</a>. Run as <code>{&quot;cmd&quot;: &quot;edit_drawing_annotation&quot;, …}</code>.</p>
+<p>A command of <a href="../topics/drawing-annotations-commands-and-queries.html#edit_drawing_annotation">Drawing annotations' commands and queries › <code>edit_drawing_annotation</code></a>. Run as <code>{&quot;cmd&quot;: &quot;edit_drawing_annotation&quot;, …}</code>.</p>
 <h2 id="fields">Fields</h2>
 <div class="table"><table>
 <thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
@@ -19,7 +19,7 @@
 <tr><td><code>annotation</code></td><td>integer</td><td></td><td></td><td>yes</td><td>The annotation by its id</td></tr>
 <tr><td><code>drawing</code></td><td>string</td><td></td><td></td><td>yes</td><td>The drawing: its id (D1) or name</td></tr>
 <tr><td><code>add_missing_balloons</code></td><td>boolean</td><td></td><td><code>false</code></td><td>no</td><td>Given alone on a parts list: a balloon on each of its rows that no balloon of its view shows (hidden ones count), placed as its balloons are and clear of every balloon's circle, in one undo step; the result lists their ids (balloons) and the rows left without one (unfilled: item and reason, no_edge, other_list or no_room)</td></tr>
-<tr><td><code>along</code></td><td>one of <code>horizontal</code>, <code>vertical</code>, <code>aligned</code></td><td></td><td></td><td>no</td><td>A linear dimension's direction</td></tr>
+<tr><td><code>along</code></td><td>one of <code>horizontal</code>, <code>vertical</code>, <code>aligned</code>, <code>parallel_to_edge</code>, <code>perpendicular_to_edge</code></td><td></td><td></td><td>no</td><td>A linear dimension's direction; parallel_to_edge and perpendicular_to_edge measure the picks' distance projected along or square to the straight edge given as reference (an ordinate takes horizontal or vertical only)</td></tr>
 <tr><td><code>angle</code></td><td>one of <code>45</code>, <code>135</code></td><td>°</td><td></td><td>no</td><td>A hatch's angle, degrees</td></tr>
 <tr><td><code>arrows</code></td><td>one of <code>inside</code>, <code>outside</code>, <code>null</code></td><td></td><td></td><td>no</td><td>A linear, a diameter's or an angle's arrows inside pointing out or outside pointing in; null: Auto, outside where the line or the circle is too small for two arrows</td></tr>
 <tr><td><code>at</code></td><td>array of number</td><td>mm</td><td></td><td>no</td><td>Its dimension line or text through this point; a text note's new place: [x, y] in sheet mm</td></tr>
@@ -38,6 +38,8 @@
 <tr><td><code>picks</code></td><td>array of object or array</td><td>mm</td><td></td><td>no</td><td>What it is attached to: picks of model topology seen in the view ({&quot;body&quot;, &quot;occurrence&quot;, &quot;edge&quot; or &quot;face&quot;, &quot;point&quot;: start|end|center, ...}, as the drawing_pick query answers), or sheet points [x, y] (mm) where the nearest pick of the view is found</td></tr>
 <tr><td><code>points</code></td><td>array of array of number</td><td></td><td></td><td>no</td><td>A line's or an arc's points, as when it was added</td></tr>
 <tr><td><code>reach</code></td><td>object or null</td><td>mm</td><td></td><td>no</td><td>A center mark's or a centerline's ends, paper mm, signed (positive runs on, negative stops short, 0 where it always ended): a line's or an arc's start and end, a cross's left, right, top and bottom arms; each given changes; with linked (Link Ends) an end given moves its opposite by as much; null: all 0, not linked</td></tr>
+<tr><td><code>rectangle</code></td><td>array of array of number</td><td>mm</td><td></td><td>no</td><td>Given on any side of a rectangle drawn with type rectangle: its first and third corner on the sheet, mm; all four sides drawn anew along the sheet's axes in one step, each keeping its id and pen; with refs alone (four, one per corner, in a view)</td></tr>
+<tr><td><code>reference</code></td><td>object or array</td><td></td><td></td><td>no</td><td>A new reference edge with along parallel_to_edge or perpendicular_to_edge: a straight edge of the same view, picked whole ({&quot;body&quot;, &quot;edge&quot;}) or a sheet point [x, y] on it; along set to horizontal, vertical or aligned drops the one it has</td></tr>
 <tr><td><code>refs</code></td><td>array of object or null</td><td></td><td></td><td>no</td><td>With points: what a line's or an arc's points refer to, one per point (a pick or null); without it a point left where it was keeps its reference and one moved drops it</td></tr>
 <tr><td><code>reverse_a</code></td><td>boolean</td><td></td><td></td><td>no</td><td>An angle's sector: its first line's ray from the corner away from the pick's far end (along the line's extension)</td></tr>
 <tr><td><code>reverse_b</code></td><td>boolean</td><td></td><td></td><td>no</td><td>An angle's sector: its second line's ray from the corner away from the pick's far end</td></tr>
@@ -49,6 +51,8 @@
 <tr><td><code>text</code></td><td>string</td><td></td><td></td><td>no</td><td>Its words</td></tr>
 <tr><td><code>text_offset</code></td><td>array or null</td><td>mm</td><td></td><td>no</td><td>Its text's offset [x, y], mm; null sets it back</td></tr>
 <tr><td><code>tolerance</code></td><td>object or null</td><td></td><td></td><td>no</td><td>Its tolerance; null removes it (model_reference {&quot;section&quot;: &quot;Annotations on drawing views&quot;})</td></tr>
+<tr><td><code>type</code></td><td>one of <code>dimension</code>, <code>linear</code>, <code>angle</code>, <code>radius</code>, <code>diameter</code></td><td></td><td></td><td>no</td><td>With picks, re-attached: a linear, angle, radius or diameter dimension's new type; dimension lets its picks choose it as a new one's (one circle its diameter, one arc its radius, one straight edge its length, two edges not parallel an angle, any other two a linear one); the settings the new type has stay</td></tr>
+<tr><td><code>view</code></td><td>integer</td><td></td><td></td><td>no</td><td>With picks, re-attached: the view of its sheet the picks are on; another than its own moves the annotation to it in the same step (its id and settings kept)</td></tr>
 <tr><td><code>weld</code></td><td>object</td><td></td><td></td><td>no</td><td>A weld symbol's welds, sizes and tail as a whole (model_reference {&quot;section&quot;: &quot;Weld symbols on drawing views&quot;})</td></tr>
 <tr><td><code>width</code></td><td>one of <code>thin</code>, <code>thick</code>, <code>extra_thick</code></td><td></td><td></td><td>no</td><td>A line's or an arc's width</td></tr>
 </tbody></table></div>
@@ -76,41 +80,35 @@
   &quot;drawing&quot;: &quot;D1&quot;
 }</code></pre>
 <h2 id="result">Result</h2>
-<p><code>Edit edge break symbol 3 of Drawing1</code>, <code>Move edge break symbol 3 of Drawing1</code></p>
-<p>undo step <code>Move dimension 3 of Drawing1</code> (a move alone) or <code>Edit dimension 3 of Drawing1</code></p>
-<p><code>Edit weld symbol 3 of Drawing1</code>, <code>Move weld symbol 3 of Drawing1</code></p>
-<h2 id="refusals-and-errors">Refusals and errors</h2>
-<ul>
-<li><strong>Datum letters</strong> are one set for the model and its drawings: a datum label of a drawing takes the first letter that neither the model's nor any drawing's datum labels have and no frame refers to (the model's <code>next_datum_letter</code>, which counts the drawings' too), and a letter in use anywhere is refused (<code>datum A exists: DatumA</code>, <code>datum B exists: a datum label of Drawing1</code>), in the model as on a drawing.</li></ul>
+<p><code>drawing</code>, <code>annotation</code>, a slide's <code>warning</code>, <code>add_missing_balloons</code>' <code>balloons</code> and <code>unfilled</code>; undo step <code>Move dimension 3 of Drawing1</code> (a move alone) or <code>Edit dimension 3 of Drawing1</code></p>
 <h2 id="in-the-reference">In the reference</h2>
-<p><strong>Datum labels on an extension line and on a face</strong> (ISO 5459):</p>
-<ul>
-<li><code>terminator</code>: <code>&quot;triangle&quot;</code> or <code>&quot;dot&quot;</code> (a filled dot, 1 mm radius, the leader from its middle), given on <code>add_drawing_annotation</code> and <code>edit_drawing_annotation</code> (<code>null</code>: back to the default); left out, a dot on a face picked face on and a triangle on anything else. Only a datum label has one.</li>
-<li><code>arrows</code>: a linear's, a diameter's or an angle's arrows <code>&quot;inside&quot;</code> or <code>&quot;outside&quot;</code>, set by <code>edit_drawing_annotation</code> (<code>null</code>: Auto, outside where the line or a circle's diameter is too short for two arrows); see <em>Dimension arrows inside or outside</em> in commands.md.</li></ul>
-<p><strong>Datum letters</strong> are one set for the model and its drawings: a datum label of a drawing takes the first letter that neither the model's nor any drawing's datum labels have and no frame refers to (the model's <code>next_datum_letter</code>, which counts the drawings' too), and a letter in use anywhere is refused (<code>datum A exists: DatumA</code>, <code>datum B exists: a datum label of Drawing1</code>), in the model as on a drawing. An edit that keeps an annotation's letter is no new claim (a file where two drawings share a letter edits as before). A copy of a component (Paste New, Insert Component as a copy) gives its drawings' datum labels the next free letters where theirs are in use in the design, and their frames refer to the new letters. A datum's new letter reaches every frame that refers to its old one, in the same undo step: a model datum's (<code>edit_annotation</code> with <code>letter</code>) the model's frames and every drawing's, a drawing datum's (<code>edit_drawing_annotation</code> with <code>letter</code>) its own drawing's frames, the other drawings' and the model's. A frame, of the model or of a drawing, warns of a datum no label has only when neither the model nor any drawing has that label.</p>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;edit_drawing_annotation&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;annotation&quot;: 3,
+ &quot;type&quot;: &quot;dimension&quot;, &quot;picks&quot;: [{&quot;body&quot;: &quot;F2.b0&quot;, &quot;edge&quot;: &quot;E{F2:side0|F2:end}&quot;}]}
+{&quot;cmd&quot;: &quot;edit_drawing_annotation&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;annotation&quot;: 5, &quot;view&quot;: 2,
+ &quot;picks&quot;: [{&quot;body&quot;: &quot;F2.b0&quot;, &quot;edge&quot;: &quot;E{F2:side1|F2:end}&quot;}]}</code></pre>
 <h2 id="also-described-in">Also described in</h2>
 <ul>
-<li><a href="../topics/re-attach-for-every-annotation-on-a-view.html">Re-attach for every annotation on a view</a></li>
-<li><a href="../topics/a-drawn-line-on-a-holes-axis-its-end-handles-angles-and-dimensions-to-it.html">A drawn line on a hole's axis, its end handles, angles, and dimensions to it</a></li>
-<li><a href="../topics/fractional-inches-alternate-units-and-architectural-scales-on-drawings.html">Fractional inches, alternate units and architectural scales on drawings</a></li>
-<li><a href="../topics/moving-a-notes-or-a-balloons-arrow.html">Moving a note's or a balloon's arrow</a></li>
-<li><a href="../topics/drawing-annotation-colors.html">Drawing annotation colors</a></li>
-<li><a href="../topics/lines-and-arcs-that-follow-their-snaps-and-hatch.html">Lines and arcs that follow their snaps, and Hatch</a></li>
-<li><a href="../topics/drawing-center-line-ends-section-letters-and-drawing-settings.html">Drawing center line ends, section letters and Drawing settings</a></li>
-<li><a href="../topics/linked-sketched-local-section-boundaries.html">Linked sketched local-section boundaries</a></li>
-<li><a href="../topics/a-drawing-dimensions-text-on-several-lines.html">A drawing dimension's text on several lines</a></li>
-<li><a href="../topics/missing-balloons-of-a-parts-list.html">Missing balloons of a parts list</a></li>
-<li><a href="../topics/linked-faces-followed-by-their-names-in-the-design-update-links-preview-and-re-attach.html">Linked faces followed by their names in the design, Update Link's preview and Re-attach</a></li>
-<li><a href="../topics/a-side-on-radiuss-or-diameters-value-dragged-along-its-line.html">A side-on radius's or diameter's value dragged along its line</a></li>
-<li><a href="../topics/dimension-arrows-inside-or-outside.html">Dimension arrows inside or outside</a></li>
-<li><a href="../topics/surface-finish-symbols-on-an-edges-extension-line-square-to-their-edge-and-on-the-sheet.html">Surface finish symbols on an edge's extension line, square to their edge and on the sheet</a></li>
-<li><a href="../topics/snap-to-grid-on-a-drawings-sheets.html">Snap to Grid on a drawing's sheets</a></li>
-<li><a href="../topics/arrows-that-slide-on-a-view-from-an-angle.html">Arrows that slide on a view from an angle</a></li>
-<li><a href="../topics/an-angles-sector.html">An angle's sector</a></li>
-<li><a href="../topics/shaded-views-sent-once-and-a-dragged-balloons-preview.html">Shaded views sent once, and a dragged balloon's preview</a></li>
-<li><a href="../topics/a-balloons-drag-preview-as-its-drop.html">A balloon's drag preview as its drop</a></li>
-<li><a href="../topics/a-drawing-tables-column-widths-alignment-order-and-headers.html">A drawing table's column widths, alignment, order and headers</a></li></ul>
+<li><a href="../topics/update-links-preview-and-re-attach.html">Update Link's preview and Re-attach</a></li>
+<li><a href="../topics/drawing-settings.html">Drawing settings</a></li>
+<li><a href="../topics/views.html#hidden-views">Views › Hidden views</a></li>
+<li><a href="../topics/local-sections.html#linked-sketched-boundaries">Local sections › Linked sketched boundaries</a></li>
+<li><a href="../topics/line-styles-in-drawing-views.html">Line styles in drawing views</a></li>
+<li><a href="../topics/shaded-drawing-views.html#a-dragged-balloons-preview">Shaded drawing views › A dragged balloon's preview</a></li>
+<li><a href="../topics/lines-arcs-texts-centre-patterns-and-edge-extensions.html#lines-arcs-and-texts-outside-the-model">Lines, arcs, texts, centre patterns and edge extensions › Lines, arcs and texts outside the model</a></li>
+<li><a href="../topics/lines-arcs-texts-centre-patterns-and-edge-extensions.html#a-drawn-lines-width-and-pattern">Lines, arcs, texts, centre patterns and edge extensions › A drawn line's width and pattern</a></li>
+<li><a href="../topics/lines-arcs-texts-centre-patterns-and-edge-extensions.html#centre-marks-and-centrelines-ends-and-pattern">Lines, arcs, texts, centre patterns and edge extensions › Centre marks' and centrelines' ends and pattern</a></li>
+<li><a href="../topics/snap-to-grid.html#what-drawing_snap-snaps">Snap to Grid › What <code>drawing_snap</code> snaps</a></li>
+<li><a href="../topics/annotations-on-drawing-views.html">Annotations on drawing views</a></li>
+<li><a href="../topics/annotations-on-drawing-views.html#angles">Annotations on drawing views › Dimensions › Angles</a></li>
+<li><a href="../topics/annotations-on-drawing-views.html#arrows-inside-or-outside">Annotations on drawing views › Dimensions › Arrows inside or outside</a></li>
+<li><a href="../topics/annotations-on-drawing-views.html#leaders-and-symbols">Annotations on drawing views › Leaders and symbols</a></li>
+<li><a href="../topics/annotations-on-drawing-views.html#hole-callouts-on-drawing-views">Annotations on drawing views › Hole callouts on drawing views</a></li>
+<li><a href="../topics/annotations-on-drawing-views.html#centre-marks-centrelines-centre-patterns-and-edge-extensions">Annotations on drawing views › Centre marks, centrelines, centre patterns and edge extensions</a></li>
+<li><a href="../topics/annotations-on-drawing-views.html#lines-arcs-texts-rectangles-and-hatches">Annotations on drawing views › Lines, arcs, texts, rectangles and hatches</a></li>
+<li><a href="../topics/annotations-on-drawing-views.html#colours-letters-and-hidden-annotations">Annotations on drawing views › Colours, letters and hidden annotations</a></li>
+<li><a href="../topics/edge-break-symbols-on-drawing-views.html">Edge break symbols on drawing views</a></li>
+<li><a href="../topics/weld-symbols-on-drawing-views.html">Weld symbols on drawing views</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

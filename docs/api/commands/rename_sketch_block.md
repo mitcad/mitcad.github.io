@@ -2,7 +2,7 @@
 
 Renames a sketch block; a name another block has is refused.
 
-A command of [Sketch blocks](../topics/sketch-blocks.md). Run as `{"cmd": "rename_sketch_block", …}`.
+A command of [Sketch commands › Texts in exported files](../topics/sketch-commands.md#texts-in-exported-files). Run as `{"cmd": "rename_sketch_block", …}`.
 
 ## Fields
 
@@ -29,3 +29,7 @@ Notes: a name another block has is refused
 
 - a name another block has is refused
 - Renames a sketch block; a name another block has is refused.
+
+## Also described in
+
+- [Sketch commands › Sketch blocks](../topics/sketch-commands.md#sketch-blocks)

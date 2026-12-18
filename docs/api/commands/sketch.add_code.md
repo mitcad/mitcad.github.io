@@ -2,7 +2,7 @@
 
 A QR code of a text.
 
-A command of [Sketch commands](../topics/sketch-commands.md). Run as `{"cmd": "sketch.add_code", …}`.
+A command of [Sketch commands › Texts in exported files](../topics/sketch-commands.md#texts-in-exported-files). Run as `{"cmd": "sketch.add_code", …}`.
 
 ## Fields
 
@@ -29,13 +29,14 @@ A command of [Sketch commands](../topics/sketch-commands.md). Run as `{"cmd": "s
 
 ## Result
 
-Notes: a text with `code` (see the sketch definition's `texts`), `texts` [its id]; undo step `Add QR Code to Sketch1`; a content no QR code holds (too long for the level) or a module of no size is refused
+Notes: a text with `code` (see the sketch definition's `texts`), `texts` [its id]; undo step `Add QR Code to Sketch1`; a content no QR code holds (too long for the level) or a module size not greater than zero (with the values the expressions give) is refused in words; see [QR codes](../topics/sketch-commands.md#qr-codes)
 
 ## Refusals and errors
 
-- a text with `code` (see the sketch definition's `texts`), `texts` [its id]; undo step `Add QR Code to Sketch1`; a content no QR code holds (too long for the level) or a module of no size is refused
+- a text with `code` (see the sketch definition's `texts`), `texts` [its id]; undo step `Add QR Code to Sketch1`; a content no QR code holds (too long for the level) or a module size not greater than zero (with the values the expressions give) is refused in words; see [QR codes](../topics/sketch-commands.md#qr-codes)
 
 ## Also described in
 
-- [Sketch text numbers as parameters](../topics/sketch-text-numbers-as-parameters.md)
-- [QR code module size and corner as parameters](../topics/qr-code-module-size-and-corner-as-parameters.md)
+- [Sketch commands › Sketch texts and QR codes](../topics/sketch-commands.md#sketch-texts-and-qr-codes)
+- [Sketch commands › Sketch texts and QR codes › Text numbers as parameters](../topics/sketch-commands.md#text-numbers-as-parameters)
+- [Sketch commands › Sketch texts and QR codes › QR codes](../topics/sketch-commands.md#qr-codes)

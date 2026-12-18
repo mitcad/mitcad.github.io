@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="seats-on-shafts">Seats on shafts</h1>
 <pre><code class="language-json">{&quot;type&quot;: &quot;pulley&quot;, &quot;kind&quot;: &quot;toothed&quot;, &quot;profile&quot;: &quot;gt2_2mm&quot;, &quot;teeth&quot;: 20, &quot;belt_width&quot;: 6,
@@ -17,14 +17,14 @@
 <div class="table"><table>
 <thead><tr><th>Field</th><th>Value</th></tr></thead>
 <tbody>
-<tr><td><code>shaft</code></td><td>a circular edge (a shaft's end edge, a hole's rim) or a cylindrical face (a shaft's side, a hole's wall) of a body. An edge must end a cylindrical face of its radius on its axis; anything else is refused with its name</td></tr>
+<tr><td><code>shaft</code></td><td>a circular edge (a shaft's end edge, a hole's rim) or a cylindrical face (a shaft's side, a hole's wall) of a body. An edge must end a cylindrical face of its radius on its axis; another edge or face of a body is refused with its name. Or an axis on its own, with the rules of <code>at</code>'s <code>axis</code> (<a href="../topics/placement-by-picked-geometry.html#the-at-placement">The <code>at</code> placement</a>): an origin or construction axis, a sketch line, circle or arc, a fixed axis or a mount frame's axis; it has no diameter, so a pulley's or gear's bore stays its own and a plain <code>bore</code> is allowed, and it takes no <code>link</code> (<code>an axis of its own takes no link: only a body's shaft is another component's</code>)</td></tr>
 <tr><td><code>link</code></td><td>the shaft's body is another component's (a BUILD shaft, a library part): the occurrence link <code>{&quot;source&quot;: &lt;path to the shaft's component&gt;, &quot;target&quot;: &lt;path the feature's component is seen at&gt;}</code> as a sweep's <code>body_links</code> take it (<a href="../topics/geometry-of-other-components.html">Geometry of other components</a>); the shaft is read in its component and moved by the placements at the feature's point of the timeline, so the part follows when the shaft's occurrence moves</td></tr>
 <tr><td><code>offset</code></td><td>mm along the axis from the end measured from; 0 without it. A parameter</td></tr>
 <tr><td><code>flip</code></td><td>measured from the shaft's other end, the part facing back along the shaft</td></tr>
 <tr><td><code>near</code></td><td>where a face was picked (mm, in the coordinates of the shaft's component, as a pick gives it): the end of the face nearer it is the end measured from, wherever the shaft's occurrence moves; the face's low end along its axis without it. An edge is its own end</td></tr>
 </tbody></table></div>
 <ul>
-<li><strong>The seat:</strong> the end measured from (the picked edge, or the face's end nearer <code>near</code>; <code>flip</code> the other end of the cylindrical face), the axis from that end into the shaft (into the hole), the origin <code>offset</code> along it and the shaft's (hole's) diameter. The part's plane goes through the origin normal to the axis (its x axis as a plane's without one: References to geometry) and the part runs along the axis from it: a pulley at offset 0 starts at the shaft's end and runs along the shaft; flipped it starts at the other end and runs back. A hole picked at its rim gives the axis into the hole: a part at offset <code>depth</code> sits <code>depth</code> below the face, flush at 0.</li>
+<li><strong>The seat:</strong> the end measured from (the picked edge, or the face's end nearer <code>near</code>; <code>flip</code> the other end of the cylindrical face), the axis from that end into the shaft (into the hole), the origin <code>offset</code> along it and the shaft's (hole's) diameter. The part's plane goes through the origin normal to the axis (its x axis as a plane's without one: <a href="../topics/references-to-geometry.html">References to geometry</a>) and the part runs along the axis from it: a pulley at offset 0 starts at the shaft's end and runs along the shaft; flipped it starts at the other end and runs back. A hole picked at its rim gives the axis into the hole: a part at offset <code>depth</code> sits <code>depth</code> below the face, flush at 0.</li>
 <li><strong>Bores:</strong> a seated pulley or gear without <code>bore</code> has a plain bore of the shaft's diameter plus <code>bore_clearance</code> (a keyway goes into it); it follows the shaft's diameter. The wall rules of a too large bore apply to it (a pulley's 0.5 mm to the groove bottoms, a gear's module to its roots). A threaded bore stays its thread's tap drill.</li>
 <li><strong>Belts and meshes:</strong> a pulley or gear on a shaft can be the first of a belt pair (<code>belt_with</code>) or a mesh (<code>mesh_with</code>): the second lies in its plane. The second is not seated itself.</li>
 <li><strong>Recompute:</strong> the seat reads the shaft's body (and, with <code>link</code>, the occurrences' placements); a shaft made thicker, longer or moved rebuilds the part, and a shaft face or edge that no longer resolves fails it with the reason (<code>seat: …</code>).</li>
@@ -32,10 +32,10 @@
 <div class="table"><table>
 <thead><tr><th>Query</th><th>Fields</th><th>Result</th></tr></thead>
 <tbody>
-<tr><td><code>seat_frame</code></td><td><code>seat</code> (as a feature takes it), <code>component</code> (the seated feature's; the active one without it)</td><td>where the seat puts a part at the timeline marker, in that component's coordinates: <code>origin</code>, <code>axis</code> (unit, into the shaft or hole), <code>end</code> (the end measured from), <code>diameter</code>, <code>length</code> (the cylindrical face's along the axis), <code>hole</code> (a hole's wall); an error when the shaft is not round or does not resolve</td></tr>
+<tr><td><code>seat_frame</code></td><td><code>seat</code> (as a feature takes it), <code>component</code> (the seated feature's; the active one without it)</td><td>where the seat puts a part at the timeline marker, in that component's coordinates: <code>origin</code>, <code>axis</code> (unit, into the shaft or hole), <code>end</code> (the end measured from), <code>diameter</code> (null on an axis on its own), <code>length</code> (the cylindrical face's along the axis), <code>hole</code> (a hole's wall); an error when the shaft is not round or does not resolve</td></tr>
 </tbody></table></div>
 <p><code>pulley_values</code> and <code>gear_values</code> resolve a definition's seat the same way (<code>bore_diameter</code>, <code>shaft_diameter</code>, <code>seat</code>).</p>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

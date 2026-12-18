@@ -42,15 +42,14 @@ feature (the position captured on the timeline, or null).
 
 `feature`: the capture, or null
 
-## In the reference
-
-- A `transform` is 3 or 4 rows of 4 numbers (a 4x4 matrix ends with `[0, 0, 0, 1]`), or `{"translation": [x, y, z], "rotation": {"axis": [x, y, z], "angle": a}}` (both optional; the rotation about the origin comes first). The same in `create_component`, `set_occurrence_transform`, `copy_occurrence`, `paste_new`, `insert_component`, `insert_board` and `pose_occurrence`'s `by`.
-
 ## Also described in
 
 - [Components and occurrences](../topics/components-and-occurrences.md)
-- [Components and occurrences › Component commands and queries](../topics/components-and-occurrences.md#component-commands-and-queries)
-- [Joints › Placements kept rigid](../topics/joints.md#placements-kept-rigid)
-- [Import and export › Design files of other formats as components](../topics/import-and-export.md#design-files-of-other-formats-as-components)
+- [Components and occurrences › Component features: component_from_bodies, capture_position](../topics/components-and-occurrences.md#component-features-component_from_bodies-capture_position)
+- [Components and occurrences › Component commands and queries › Occurrences and placements in commands](../topics/components-and-occurrences.md#occurrences-and-placements-in-commands)
+- [Rigid groups](../topics/rigid-groups.md)
+- [Rigid groups › How rigid groups hold](../topics/rigid-groups.md#how-rigid-groups-hold)
+- [Flexible subassemblies › Placements kept rigid](../topics/flexible-subassemblies.md#placements-kept-rigid)
+- [Movement levels of components](../topics/movement-levels-of-components.md)
 - [A whole design linked with its components](../topics/a-whole-design-linked-with-its-components.md)
-- [Rigid Groups hold where they were made](../topics/rigid-groups-hold-where-they-were-made.md)
+- [Import and export › Design files of other formats as components](../topics/import-and-export.md#design-files-of-other-formats-as-components)

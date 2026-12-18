@@ -33,11 +33,12 @@ A command of [Drawings in the design](../topics/drawings-in-the-design.md). Run 
 
 drawing, sheet (its index).
 
-`sheet`; undo step `Add Sheet2 to Drawing1`
-
-as before
+`drawing`, `sheet`; undo step `Add Sheet2 to Drawing1`
 
 ## Also described in
 
-- [Title block fields: align, label height, template properties](../topics/title-block-fields-align-label-height-template-properties.md)
-- [Drawing templates of one's own: sizes, images and the title block](../topics/drawing-templates-of-ones-own-sizes-images-and-the-title-block.md)
+- [Drawings in the design › A sheet's setup](../topics/drawings-in-the-design.md#a-sheets-setup)
+- [Sheets](../topics/sheets.md)
+- [Sheets › Sheet sizes](../topics/sheets.md#sheet-sizes)
+- [Drawing templates and revisions](../topics/drawing-templates-and-revisions.md)
+- [Sheets and title blocks › `edit_drawing_sheet`](../topics/sheets-and-title-blocks.md#edit_drawing_sheet)

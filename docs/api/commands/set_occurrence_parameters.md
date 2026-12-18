@@ -27,10 +27,13 @@ A command of [Options of inserted components](../topics/options-of-inserted-comp
 
 as set_component_parameters' with occurrence.
 
-as `set_component_parameters` with `occurrence`; the occurrence moves to the variant of those values
+as `set_component_parameters` with `occurrence`: the occurrence moves to the variant of those values
 
-a name the model gave follows the values (`Cable box 60 (A)` with Width 80: `Cable box 80 (A)`); a name typed stays. In a design not saved yet a linked file is read from the folder its insert's `base` gave
+## In the reference
+
+- **Options belong to the component.** All of its occurrences share them; a second configuration is a second component (both use one source). `set_component_parameters` with `occurrence` moves that occurrence to the component of the new values (one the design has, else a new one), and a component left without occurrences goes; without it, the component's variants change too. A source that keeps values per occurrence (`per_occurrence` user parameters) takes them with `set_occurrence_parameters`.
 
 ## Also described in
 
-- [A design with components cut to length offers its length too](../topics/a-design-with-components-cut-to-length-offers-its-length-too.md)
+- [Options of inserted components](../topics/options-of-inserted-components.md)
+- [A whole design linked with its components › Options of a linked tree](../topics/a-whole-design-linked-with-its-components.md#options-of-a-linked-tree)

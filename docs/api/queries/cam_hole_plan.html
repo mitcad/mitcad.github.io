@@ -7,16 +7,38 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="cam_hole_plan"><code>cam_hole_plan</code></h1>
 <p>Gives Make Hole Operations' plan for a milling setup: its holes in groups within the asked diameters, each with the drill picked for it (a tapped group its tap drill) and the operations that drill them, one Spot then one Drill a group, ready to add, without changing the design.</p>
-<p>A query. Asked as <code>{&quot;query&quot;: &quot;cam_hole_plan&quot;, …}</code>.</p>
+<p>A query of <a href="../topics/cam-setups-operations-and-machines.html#cam-setup-and-operation-queries">CAM: setups, operations and machines › CAM setup and operation queries</a>. Asked as <code>{&quot;query&quot;: &quot;cam_hole_plan&quot;, …}</code>.</p>
 <h2 id="fields">Fields</h2>
-<p>The reference's text below describes its fields.</p>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>setup</code></td><td></td><td></td><td></td><td></td><td>(a milling setup)</td></tr>
+<tr><td><code>min</code></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td><code>max</code></td><td></td><td></td><td></td><td></td><td>(the diameters taken)</td></tr>
+<tr><td><code>tool_search</code></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td><code>spot</code></td><td></td><td></td><td></td><td></td><td>(Spot + Drill; on when left out)</td></tr>
+<tr><td><code>spot_diameter</code></td><td></td><td></td><td></td><td></td><td>(the smallest drill's when left out)</td></tr>
+<tr><td><code>skip_groups</code></td><td></td><td></td><td></td><td></td><td>(group indices unticked)</td></tr>
+<tr><td><code>tools</code></td><td></td><td></td><td></td><td></td><td>(<code>[{group, tool}]</code>: a group's tool chosen by its machine number)</td></tr>
+<tr><td><code>spot_tool</code></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td><code>material</code></td><td></td><td></td><td></td><td></td><td>(the material a made tool's speeds are for when the setup has none; the setup is not changed)</td></tr>
+</tbody></table></div>
+<p>The fields as the reference lists them; a blank Required means it does not say.</p>
 <h2 id="example">Example</h2>
 <p>The reference has no example of it.</p>
+<h2 id="result">Result</h2>
+<p><code>{rows, spot, tools, operations, message}</code>: Make Hole Operations' plan (<a href="../topics/cam-drill-and-holes.html#make-hole-operations">Make Hole Operations</a>); the design is unchanged. Refused on a lathe setup (&quot;Make Hole Operations is for a mill setup: a lathe setup drills on its axis.&quot;)</p>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li>Refused on a lathe setup (&quot;Make Hole Operations is for a mill setup: a lathe setup drills on its axis.&quot;)</li></ul>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/cam-drill-and-holes.html#make-hole-operations">CAM: Drill and holes › Make Hole Operations</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

@@ -2,7 +2,7 @@
 
 The eye of a component's Bodies, Sketches or Construction folder, of its origin and joint origins (origins), or of the root's Annotations folder: a hidden folder hides all it holds. The Joints folder (joints) is hidden until shown: shown, it draws the frames of every joint of the component.
 
-A command of [The eyes of a component's folders](../topics/the-eyes-of-a-components-folders.md). Run as `{"cmd": "set_folder_visible", …}`.
+A command of [Visibility and display › The eyes of a component's folders](../topics/visibility-and-display.md#the-eyes-of-a-components-folders). Run as `{"cmd": "set_folder_visible", …}`.
 
 ## Fields
 
@@ -24,13 +24,13 @@ A command of [The eyes of a component's folders](../topics/the-eyes-of-a-compone
 
 ## Result
 
-undo step `Hide Sketches` / `Show Bodies` / `Hide Construction` / `Hide Annotations` / `Show Origins` unless nothing changes; nothing recomputed; a component that is not there is refused, and `annotations` of another component than the root (`only the root has an Annotations folder`)
+undo step `Hide Sketches` / `Show Bodies` / `Hide Construction` / `Hide Annotations` / `Show Origins` / `Hide Origins` / `Show Joints` / `Hide Joints`; a component that is not there is refused, and `annotations` of another component than the root (`only the root has an Annotations folder`)
 
 ## Refusals and errors
 
-- undo step `Hide Sketches` / `Show Bodies` / `Hide Construction` / `Hide Annotations` / `Show Origins` unless nothing changes; nothing recomputed; a component that is not there is refused, and `annotations` of another component than the root (`only the root has an Annotations folder`)
+- undo step `Hide Sketches` / `Show Bodies` / `Hide Construction` / `Hide Annotations` / `Show Origins` / `Hide Origins` / `Show Joints` / `Hide Joints`; a component that is not there is refused, and `annotations` of another component than the root (`only the root has an Annotations folder`)
 
 ## Also described in
 
-- [Systems on mount frames and grid boards edge to edge](../topics/systems-on-mount-frames-and-grid-boards-edge-to-edge.md)
-- [Joints drawn in the view by their eyes](../topics/joints-drawn-in-the-view-by-their-eyes.md)
+- [Joints › Joints drawn in the view](../topics/joints.md#joints-drawn-in-the-view)
+- [Mount frames › Origins of inserted components](../topics/mount-frames.md#origins-of-inserted-components)

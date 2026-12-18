@@ -24,4 +24,4 @@ An error with nothing to place has `error` only. A result's keys are in alphabet
 
 For a bug report keep the whole result as it came: `isError`, `applied`, `entry` or `stopped_at`, `error`, `error_detail`, `places`, `failed_features`, warnings and notices. Tell the user the `error`; quote `error_detail` and `places` only where the exact reference matters.
 
-The model's own results are unchanged: a command's `error` and `error_notice`, `failed_features`, and the queries.
+**The exact text.** A client that reads names from an MCP result's error reads `error_detail` where there is one, else `error`: that is the model's exact text word for word. The model's own results keep their own form: a command's `error` and `error_notice`, `failed_features`, and the queries.

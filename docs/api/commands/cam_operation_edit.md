@@ -2,7 +2,7 @@
 
 Changes a CAM operation's fields.
 
-A command of [CAM: setups, operations and machines](../topics/cam-setups-operations-and-machines.md). Run as `{"cmd": "cam_operation_edit", …}`.
+A command of [CAM: setups, operations and machines › CAM setup and operation commands](../topics/cam-setups-operations-and-machines.md#cam-setup-and-operation-commands). Run as `{"cmd": "cam_operation_edit", …}`.
 
 ## Fields
 
@@ -26,28 +26,20 @@ A command of [CAM: setups, operations and machines](../topics/cam-setups-operati
 
 ## Result
 
-`{}`; undo `Edit CAM Operation`. `{"visible"}` alone is the operation's eye (S4b; default true, the file writes it only when false): its toolpath drawn in the view, one undo step named as a body's eye (`Hide Adaptive 1`, `Show Adaptive 1`), nothing checked and no toolpath out of date; a hidden operation still posts and simulates; `cam_setups` reports it when false
-
-## In the reference
-
-- **Automatic bottom for milling Contour and Drill:** an explicit `depths.bottom` always takes precedence. For a new operation, an empty bottom uses a common selected floor for Contour or a common identifiable blind-hole depth for Drill. An Outside Contour of the stock outline or a body's exterior top outline cuts to stock bottom. An Inside or Outside Contour whose inputs are all edges forming closed outlines takes the depth of the opening beside them (see the section "Auto Bottom of a contour on picked edges" at the end). If the picks do not establish a single safe depth, set an explicit bottom. A saved operation without `auto_bottom_from_selection: true` keeps the legacy stock-bottom behavior. Set that field in `cam_operation_edit` to opt in. Leaving the field out of an edit preserves the saved setting.
+`{}`; undo `Edit CAM Operation`. `{"visible"}` alone is the operation's [eye](../topics/cam-setups-operations-and-machines.md#the-setups-and-an-operations-eye). A change of `inputs` without `flipped_outlines` carries the flips by outline ([a Contour's outlines](../topics/cam-contour.md#a-contours-outlines-and-their-sides))
 
 ## Also described in
 
-- [CAM: ramp down the contour](../topics/cam-ramp-down-the-contour.md)
-- [A Contour's outlines each on its own side](../topics/a-contours-outlines-each-on-its-own-side.md)
-- [Pocket finishing, finishing stepdowns, floor stock and Stock Contours](../topics/pocket-finishing-finishing-stepdowns-floor-stock-and-stock-contours.md)
-- [Adaptive Clearing's settings](../topics/adaptive-clearings-settings.md)
-- [Router Edge milling](../topics/router-edge-milling.md)
-- [Adaptive Clearing's Both Ways and the Ramp settings](../topics/adaptive-clearings-both-ways-and-the-ramp-settings.md)
-- [CAM: Feed Height (LK4a)](../topics/cam-feed-height-lk4a.md)
-- [CAM: setups, operations and machines](../topics/cam-setups-operations-and-machines.md)
-- [CAM: the holes of a setup's bodies (H1a)](../topics/cam-the-holes-of-a-setups-bodies-h1a.md)
-- [CAM: 3-axis operations](../topics/cam-3-axis-operations.md)
-- [CAM: live tools on the sub-spindle](../topics/cam-live-tools-on-the-sub-spindle.md)
 - [Turn Threading from the thread table and the picked face](../topics/turn-threading-from-the-thread-table-and-the-picked-face.md)
-- [CAM: the Auto Bottom of an operation before it is kept](../topics/cam-the-auto-bottom-of-an-operation-before-it-is-kept.md)
-- [CAM: the values of a milling operation's empty fields](../topics/cam-the-values-of-a-milling-operations-empty-fields.md)
-- [CAM: Adaptive Clearing's maximum engagement, no stepover](../topics/cam-adaptive-clearings-maximum-engagement-no-stepover.md)
-- [CAM: machine libraries edited in place and tool tables](../topics/cam-machine-libraries-edited-in-place-and-tool-tables.md)
-- [CAM: an operation's notes (B4)](../topics/cam-an-operations-notes-b4.md)
+- [CAM: setups, operations and machines › The setup's and an operation's eye](../topics/cam-setups-operations-and-machines.md#the-setups-and-an-operations-eye)
+- [CAM: setups, operations and machines › CAM setup and operation queries](../topics/cam-setups-operations-and-machines.md#cam-setup-and-operation-queries)
+- [CAM: an operation's fields](../topics/cam-an-operations-fields.md)
+- [CAM: an operation's fields › Automatic Bottom of a milling Contour and Drill](../topics/cam-an-operations-fields.md#automatic-bottom-of-a-milling-contour-and-drill)
+- [CAM: Contour › A Contour's outlines and their sides](../topics/cam-contour.md#a-contours-outlines-and-their-sides)
+- [CAM: Contour › Ramp down the contour](../topics/cam-contour.md#ramp-down-the-contour)
+- [CAM: Adaptive Clearing](../topics/cam-adaptive-clearing.md)
+- [CAM: Drill and holes › The holes of a setup's bodies](../topics/cam-drill-and-holes.md#the-holes-of-a-setups-bodies)
+- [CAM: 3-axis operations](../topics/cam-3-axis-operations.md)
+- [CAM: posts, machines and tool libraries](../topics/cam-posts-machines-and-tool-libraries.md)
+- [CAM: the sub-spindle › Live tools on the sub-spindle](../topics/cam-the-sub-spindle.md#live-tools-on-the-sub-spindle)
+- [Router Edge milling](../topics/router-edge-milling.md)

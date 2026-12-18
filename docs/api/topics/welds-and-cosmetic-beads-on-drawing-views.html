@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Welds and cosmetic beads on drawing views – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
+<main>
+<h1 id="welds-and-cosmetic-beads-on-drawing-views">Welds and cosmetic beads on drawing views</h1>
+<p>The <a href="../topics/feature-definitions.html#weld">Weld</a> feature follows joint edges of any curve, drawing views draw its cosmetic beads, and it welds members of two components placed by occurrences.</p>
+<ul>
+<li><strong>Along curves.</strong> A joint edge neither straight nor circular (a spline, an ellipse, a curve the kernel stores another way) is welded as the others are: the weld reads the edge at points along its length, at most 1 mm apart (between 16 and 1000 of them; the kernel's points and tangents there), finds the parts' faces and their normals along it from them, and sweeps its section along the edge's own curve, keeping its angle to the edge without twisting about it (a solid bead; an intermittent weld's each weld is the section swept from its start along the curve for its length). Its <code>length</code> is the edge's as the kernel measures it; a solid bead's <code>volume</code> the kernel's, a cosmetic one's its section along the way its centroid goes. A cosmetic bead's curves are the edge's own curve for a weld along the whole edge, the lines between the points read for an intermittent weld's pieces. An edge whose points or curve the kernel cannot give is refused (&quot;the weld cannot follow the joint edge's curve&quot;); straight and circular edges are welded along their lines and circles.</li>
+<li><strong>Cosmetic beads on drawing views.</strong> A cosmetic bead has no body for the view to project, so the weld keeps its outline (<code>feature_inputs</code>' <code>weld.bead</code>: polylines in the first part's coordinates: each corner of a weld's section carried along it, but the corner on the joint edge, which is the part's own edge; the section at each end of a weld, not where a corner's wrap goes on or the weld closes round; the corners' wraps; the spots' circles), and every view that shows the first part draws it, placed as that part is: with the visible pen where it is seen, dashed where the parts hide it (only in a view that shows hidden lines), and not at all where a section view cuts it away. A piece of a line (1 mm on the sheet at most) is hidden when the segment from its middle towards the eye crosses a shown body's faces (a toe lying on a face that faces the eye is seen). A weld whose first part is of another component is drawn where the view shows that part through the occurrences its link names below the weld's component. Solid beads are drawn as the bodies they are.</li>
+<li><strong>Between occurrences.</strong> A weld in the root between members that are bodies of components placed by occurrences, read through <code>links</code>, welds where the occurrences place them and is made again when an occurrence moves (its welds' places follow; moved off the other member, it fails in words).</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
+</body>
+</html>

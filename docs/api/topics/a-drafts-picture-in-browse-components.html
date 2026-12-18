@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A draft's picture in Browse Components – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
+<main>
+<h1 id="a-drafts-picture-in-browse-components">A draft's picture in Browse Components</h1>
+<p>A <code>community_projects</code> item (Browse Components' MitCad Cloud tab, Drafts and Insert from Community) whose <code>thumbnail_url</code> is not its publication's file (a draft has no publication) but its project's own picture, the preview MitCad writes with each save (<code>…/projects/&lt;id&gt;/preview?v=…</code>) or a picture of its page (<code>…/projects/&lt;id&gt;/pictures/&lt;picture&gt;</code>), gives <code>thumbnail_picture</code>: <code>{&quot;project&quot;, &quot;picture&quot; (&quot;&quot; the preview), &quot;version&quot; (the preview's </code>v<code>, &quot;&quot; none)}</code>; <code>null</code> otherwise (and always beside a <code>thumbnail_ord</code>). The command <code>project_picture</code> (<code>service</code>, <code>project</code>, <code>picture</code> optional, <code>version</code> optional, <code>path</code>) writes that picture's 4:3 thumbnail (the service's <code>size=thumb</code>) to <code>path</code> whole, as <code>publication_file</code> writes a publication's, and answers <code>path</code> and <code>size</code>; nothing is written on a failure (<code>not_found</code> when the project has no such picture).</p>
+</main>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
+</body>
+</html>

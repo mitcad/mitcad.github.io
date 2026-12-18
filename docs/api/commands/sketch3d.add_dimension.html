@@ -7,11 +7,11 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="sketch3dadd_dimension"><code>sketch3d.add_dimension</code></h1>
 <p>Adds a dimension, driving or driven.</p>
-<p>A command of <a href="../topics/3d-sketches-spatial_sketch-and-sketch3d.html">3D sketches: <code>spatial_sketch</code> and <code>sketch3d</code></a>. Run as <code>{&quot;cmd&quot;: &quot;sketch3d.add_dimension&quot;, …}</code>.</p>
+<p>A command of <a href="../topics/3d-sketch-commands.html#relations-and-dimensions-of-3d-sketches">3D sketch commands › Relations and dimensions of 3D sketches</a>. Run as <code>{&quot;cmd&quot;: &quot;sketch3d.add_dimension&quot;, …}</code>.</p>
 <h2 id="fields">Fields</h2>
 <div class="table"><table>
 <thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
@@ -33,17 +33,14 @@
 }</code></pre>
 <h2 id="result">Result</h2>
 <p>made.</p>
-<p><code>made</code> the dimension; a driving one's value is a parameter owned by the sketch, or the named parameter given</p>
-<h2 id="in-the-reference">In the reference</h2>
-<p>Curves: <code>line</code> (<code>start</code>, <code>end</code>), <code>arc</code> (<code>center</code>, <code>start</code>, <code>end</code>, <code>normal</code>, <code>plane</code> {<code>axis</code>, <code>sense</code>} for a plane-bound one), <code>circle</code> (<code>center</code>, <code>radius</code>, <code>normal</code>, <code>plane</code>), <code>spline</code> (<code>degree</code>, <code>control</code>, <code>weights</code>, <code>knots</code>), <code>fitted_spline</code> (<code>points</code>, <code>closed</code>, <code>ends</code>, <code>tangents</code>: the end tangents C'(t) [start, end] the last solve left at a free or tangent end, null at another; the next solve starts from them, so a dragged handle stays), and a converted sketch's <code>ellipse</code>, <code>elliptical_arc</code> and <code>reference</code>; each with <code>construction</code> when it is one. Relations as <code>sketch3d.add_constraint</code> takes them, with <code>id</code> (and a Fix's <code>at</code>, a tangency's <code>sense</code>); a converted sketch's <code>in_plane</code> and <code>in_plane_fixed</code>. Dimensions as <code>sketch3d.add_dimension</code> takes them, with <code>id</code> and, when driving, <code>value</code> (the parameter's name); a driven one with <code>reference</code> (its reference parameter's name).</p>
-<p><strong>The drawing tools</strong> of the application (app/COMMANDS.md &quot;3D sketch drawing tools&quot;) send these commands as an API client would: a Line's typed Offsets as <code>offsets</code> (a field not typed <code>null</code>, a typed 0 kept as a driving 0), Axis and Length as <code>axis</code>, <code>sense</code> and <code>length</code>, Keep Axis as <code>axis</code> and <code>sense</code>, Keep Plane as <code>normal_axis</code> and <code>normal_sense</code>, a snap's source as <code>start_source</code>, <code>end_source</code> or <code>source</code>; what a curve's command does not take follows it in the same undo step, merged with <code>merge_undo</code> (<code>Add Line in 3DSketch1</code>): an attachment of a spline point or an arc's centre (<code>sketch3d.attach</code>), a relation of a new point with the sketch's own curve (<code>point_on</code>, <code>midpoint</code>), an offset typed for an arc's or a spline's point (<code>sketch3d.add_dimension</code> of type <code>offset</code> from the point before it). No command is only the tools'.</p>
-<p><strong>Editing</strong> in the application (app/COMMANDS.md &quot;3D sketch editing&quot;) sends these commands as an API client would: a relation or a dimension added from the selection (<code>sketch3d.add_constraint</code>, <code>sketch3d.add_dimension</code> without <code>value</code>: at what it measures; several alignments merged into one step), <code>sketch3d.set_dimension</code> and <code>sketch3d.set_driven</code> from the list, <code>sketch3d.remove</code> of a relation, a dimension or the selection (<code>dependents</code> once the user takes them), <code>sketch3d.fix</code>, <code>sketch3d.detach</code>, <code>sketch3d.attach</code> and <code>sketch3d.replace_reference</code> with a source picked in the view, and <code>sketch3d.drag</code> with <code>preview</code> while a point, a curve (its points by one offset) or a tangent handle is dragged, without it on release.</p>
+<p><code>made</code> the dimension; a driving one's value is a parameter owned by the sketch, or the named parameter given; <code>Add Dimension</code></p>
 <h2 id="also-described-in">Also described in</h2>
 <ul>
-<li><a href="../topics/constraints-and-dimensions-on-control-polygon-segments.html">Constraints and dimensions on control polygon segments</a></li>
-<li><a href="../topics/3d-sketches-spatial_sketch-and-sketch3d.html">3D sketches: <code>spatial_sketch</code> and <code>sketch3d</code></a></li>
-<li><a href="../topics/3d-sketches-spatial_sketch-and-sketch3d.html#3d-relations-and-dimensions">3D sketches: <code>spatial_sketch</code> and <code>sketch3d</code> › 3D relations and dimensions</a></li></ul>
+<li><a href="../topics/kinds-of-sketch-constraints.html#constraints-and-dimensions-on-control-polygon-segments">Kinds of sketch constraints › Constraints and dimensions on control polygon segments</a></li>
+<li><a href="../topics/feature-definitions.html#curves-relations-and-dimensions-of-a-3d-sketch">Feature definitions › spatial_sketch › Curves, relations and dimensions of a 3D sketch</a></li>
+<li><a href="../topics/3d-sketch-commands.html#the-applications-drawing-tools">3D sketch commands › Drawing in a 3D sketch › The application's drawing tools</a></li>
+<li><a href="../topics/3d-sketch-commands.html#editing-in-the-application">3D sketch commands › Editing 3D sketches › Editing in the application</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

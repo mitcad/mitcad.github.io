@@ -26,7 +26,7 @@ every set in the order added: `name`, `component`, `component_name`, `active`, `
 
 ## In the reference
 
-- **The design file** keeps the sets in `construction_sets` (`name`, `component` unless the root, `"active": true` on the active one, `members`), left out when there are none, so a design saved before has none and keeps its Browser as it was. A name listed twice and two active sets are refused; a set of a component the file does not have and a member whose item it does not have are left out when the design is read.
+- **The design file** keeps the sets in `construction_sets` (`name`, `component` unless the root, `"active": true` on the active one, `members`), left out when there are none; a design without them has none and keeps its Browser as it is. A name listed twice and two active sets are refused; a set of a component the file does not have and a member whose item it does not have are left out when the design is read.
 
 In the application: the sets' rows before each component's Bodies folder in the Browser, New Construction Set on a component's row and in the Surface tab's Construct group with Deactivate Construction Set (app/COMMANDS.md "Construction Sets").
 

@@ -2,7 +2,7 @@
 
 Lists the CAM machines with their tools and the setups that use them.
 
-A query of [CAM: setups, operations and machines](../topics/cam-setups-operations-and-machines.md). Asked as `{"query": "cam_machines", …}`.
+A query of [CAM: posts, machines and tool libraries](../topics/cam-posts-machines-and-tool-libraries.md). Asked as `{"query": "cam_machines", …}`.
 
 ## Fields
 
@@ -22,5 +22,5 @@ No fields.
 
 ## Also described in
 
-- [Router Edge's round inside corners, profiles drawn in a sketch and library bits](../topics/router-edges-round-inside-corners-profiles-drawn-in-a-sketch-and-library-bits.md)
 - [CAM: a lathe tool's own offset number](../topics/cam-a-lathe-tools-own-offset-number.md)
+- [Router Edge: `router_edge` › Router Edge's face names, preview and refusals](../topics/router-edge-router_edge.md#router-edges-face-names-preview-and-refusals)

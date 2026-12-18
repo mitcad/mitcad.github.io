@@ -2,7 +2,7 @@
 
 Printable Circle: the profile of a hole printed lying down, a circle with a pointed cap. One major circular arc around center and two straight flanks, each Tangent to the arc where they meet, joined at the cap's tip; a construction axis from the centre to the tip is Vertical, so the tip points along the sketch's +Y (orient the sketch so +Y is up from the print bed). The arc's Diameter and the Cap Angle (the angle between the flanks at the tip) are driving dimensions. Refused in words, nothing added, for a diameter of 0 or less and a cap angle of 0 or less, or of 180 degrees or more.
 
-A command of [Printable Circle](../topics/printable-circle.md). Run as `{"cmd": "sketch.printable_circle", …}`.
+A command of [Printable Circle: sketch.printable_circle](../topics/printable-circle-sketchprintable_circle.md). Run as `{"cmd": "sketch.printable_circle", …}`.
 
 ## Fields
 
@@ -39,6 +39,8 @@ made (the arc, then the flank on the right and the one on the left), dimensions 
 - Refused in words, nothing added, for a diameter of 0 or less and a cap angle of 0 or less, or of 180 degrees or more.
 
 ## In the reference
+
+`sketch.printable_circle` draws the profile of a hole printed lying down: a circle with a pointed cap, so that the hole's top needs no support.
 
 ```json
 {"cmd": "sketch.printable_circle", "sketch": "F1", "center": [0, 0],

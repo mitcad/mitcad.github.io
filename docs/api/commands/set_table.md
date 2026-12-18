@@ -46,20 +46,20 @@ A command of [Tables](../topics/tables.md). Run as `{"cmd": "set_table", …}`.
 
 changed (the parameters whose values changed), moves.
 
-`changed`: the parameters whose values changed; `moves`: the configuration options it moved ([Configurations and tables](../topics/configurations-and-tables.md)); creates the table or replaces it; one undo step `Edit Table <name>`, none for the same table
+`changed`: the parameters whose values changed; `moves`: the configuration options it moved ([Configurations and tables](../topics/configurations-options-rows-and-rules.md#configurations-and-tables)); creates the table or replaces it; one undo step `Edit Table <name>`, none for the same table
 
 ## Refusals and errors
 
-- When one of them would fail (a key no longer found, a column of another kind) the command is refused with that parameter and its error, and nothing changes; a column a parameter uses cannot be left out (`column Screws.dk is used by HeadDia`).
+- When one of them would fail (a key the table does not have, a column of another kind) the command is refused with that parameter and its error, and nothing changes; a column a parameter uses cannot be left out (`column Screws.dk is used by HeadDia`).
 
 ## In the reference
 
 A design keeps named tables of data (screw sizes, standard dimensions) that parameter expressions look values up in with `Table.Column` and the lookup functions `XLOOKUP`, `MATCH` and `INDEX` (the design is docs/table-lookups.md):
 
-- **Edits re-evaluate.** `set_table` re-evaluates every parameter that uses the table, and the parameters that depend on them, in one step. When one of them would fail (a key no longer found, a column of another kind) the command is refused with that parameter and its error, and nothing changes; a column a parameter uses cannot be left out (`column Screws.dk is used by HeadDia`). The features then recompute by the usual rule: only those whose parameters changed value, so an edit that changes no used value recomputes nothing.
+- **Edits re-evaluate.** `set_table` re-evaluates every parameter that uses the table, and the parameters that depend on them, in one step. When one of them would fail (a key the table does not have, a column of another kind) the command is refused with that parameter and its error, and nothing changes; a column a parameter uses cannot be left out (`column Screws.dk is used by HeadDia`). The features then recompute by the usual rule: only those whose parameters changed value, so an edit that changes no used value recomputes nothing. An edit that takes an option's value out of its column moves the option ([Configurations and tables](../topics/configurations-options-rows-and-rules.md#configurations-and-tables)).
 
 ## Also described in
 
-- [Configurations and tables](../topics/configurations-and-tables.md)
 - [Tables](../topics/tables.md)
-- [Tables as CSV](../topics/tables-as-csv.md)
+- [Tables › Tables as CSV](../topics/tables.md#tables-as-csv)
+- [Configurations: options, rows and rules › Configurations and tables](../topics/configurations-options-rows-and-rules.md#configurations-and-tables)

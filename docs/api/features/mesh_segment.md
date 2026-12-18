@@ -2,7 +2,7 @@
 
 The mesh split into regions by curvature, **one new mesh body per region** (`<feature>.b0`, `.b1`, …, largest first; faces `<feature>:import(<k>)`):
 
-A feature definition of type `mesh_segment` is the `def` of [add_feature](../commands/add_feature.md) and [edit_feature](../commands/edit_feature.md), and what the `feature` query gives; its section: [Mesh tools for reverse engineering › Segment](../topics/mesh-tools-for-reverse-engineering.md#segment).
+A feature definition of type `mesh_segment` is the `def` of [add_feature](../commands/add_feature.md) and [edit_feature](../commands/edit_feature.md), and what the `feature` query gives; its section: [Mesh tools for reverse engineering › Segment: mesh_segment](../topics/mesh-tools-for-reverse-engineering.md#segment-mesh_segment).
 
 ## Fields
 

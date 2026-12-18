@@ -2,7 +2,7 @@
 
 Sets how many decimals the design shows masses, areas and volumes with in Physical Properties and in drawing title blocks, rounded in the unit shown (1.2 kg with 2 decimals reads 1.20 kg). Saved with the design; values and calculations do not change, and a stored text such as a weighed mass is shown as written. One undo step that recomputes nothing.
 
-A command of [Decimals of physical properties](../topics/decimals-of-physical-properties.md). Run as `{"cmd": "set_physical_decimals", …}`.
+A command of [Properties › Property value formats](../topics/properties.md#property-value-formats). Run as `{"cmd": "set_physical_decimals", …}`.
 
 ## Fields
 
@@ -38,5 +38,4 @@ decimals, thousands_separator.
 
 ## Also described in
 
-- [Property value formats](../topics/property-value-formats.md)
-- [Property values that refer to other values, and linked designs' properties](../topics/property-values-that-refer-to-other-values-and-linked-designs-properties.md)
+- [Properties › Values that refer to other values](../topics/properties.md#values-that-refer-to-other-values)

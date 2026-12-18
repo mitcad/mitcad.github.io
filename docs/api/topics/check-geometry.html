@@ -7,10 +7,10 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="check-geometry">Check geometry</h1>
-<p>It is an analysis only: nothing in the design changes, nothing is kept. Each body is checked on its exact geometry:</p>
+<p>What is wrong with bodies' B-rep before Stitch, Shell or a boolean meets them, for Inspect › Check Geometry. It is an analysis only: nothing in the design changes, nothing is kept. Each body is checked on its exact geometry:</p>
 <div class="table"><table>
 <thead><tr><th><code>kind</code></th><th>What it is</th><th><code>severity</code></th></tr></thead>
 <tbody>
@@ -29,6 +29,11 @@
 <tr><td><code>invalid</code></td><td>what else the kernel's checker finds, <code>part</code> where (<code>vertex</code>, <code>edge</code>, <code>face</code> or <code>shell</code>), <code>detail</code> its status names</td><td><code>invalid</code></td></tr>
 </tbody></table></div>
 <p>A valid sharp edge is no finding. The checker's statuses that another finding already says (a shell not closed, free edges, a bad orientation, an edge of several faces) are left out.</p>
+<div class="table"><table>
+<thead><tr><th>Query</th><th>Fields</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>check_geometry</code></td><td><code>bodies</code>, <code>gap</code>, <code>small</code>, <code>intersections</code> (below)</td><td>the limits, <code>bodies</code>, <code>findings</code>, <code>counts</code>, <code>unlisted</code> and <code>gaps_between</code> (below)</td></tr>
+</tbody></table></div>
 <pre><code class="language-json">{&quot;query&quot;: &quot;check_geometry&quot;,
  &quot;bodies&quot;: [&quot;F2.b0&quot;, {&quot;body&quot;: &quot;F3.b0&quot;, &quot;occurrence&quot;: &quot;O1&quot;}],
  &quot;gap&quot;: 1, &quot;small&quot;: 0.01, &quot;intersections&quot;: true}</code></pre>
@@ -45,6 +50,6 @@
 <p>A box, a cylinder and a knife edge of 1.7° have no findings. A box's five faces as a surface body have one <code>opening</code> (<code>opening</code>, 40 mm round for a 10 mm cube); the same shell as a solid has it <code>invalid</code>.</p>
 <p>In the application: Inspect › Check Geometry (&quot;Check Geometry&quot;).</p>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

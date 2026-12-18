@@ -7,11 +7,11 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="set_occurrence_flexible"><code>set_occurrence_flexible</code></h1>
 <p>Makes an occurrence flexible (its component's joints move in its parent for it alone) or rigid.</p>
-<p>A command of <a href="../topics/components-and-occurrences.html#component-commands-and-queries">Components and occurrences › Component commands and queries</a>. Run as <code>{&quot;cmd&quot;: &quot;set_occurrence_flexible&quot;, …}</code>.</p>
+<p>A command of <a href="../topics/flexible-subassemblies.html#making-an-occurrence-flexible">Flexible subassemblies › Making an occurrence flexible</a>. Run as <code>{&quot;cmd&quot;: &quot;set_occurrence_flexible&quot;, …}</code>.</p>
 <h2 id="fields">Fields</h2>
 <div class="table"><table>
 <thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
@@ -26,19 +26,18 @@
 }</code></pre>
 <h2 id="result">Result</h2>
 <p>flexible.</p>
-<p><code>flexible</code>; its component's joints move in its parent for it alone, and its free parts are placed there by the parent's joints alone (<a href="../topics/joints.html#flexible-subassemblies">Flexible subassemblies</a>)</p>
-<p><code>flexible</code>; one undo step <code>Make Hinge:1 Flexible</code> (<code>… Rigid</code>), none when nothing changes</p>
+<p><code>flexible</code>; its component's joints move in its parent for it alone, and its free parts are placed there by the parent's joints alone; one undo step <code>Make Hinge:1 Flexible</code> (<code>Make Hinge:1 Rigid</code>), none when nothing changes</p>
 <h2 id="in-the-reference">In the reference</h2>
-<pre><code class="language-json">{&quot;cmd&quot;: &quot;set_occurrence_flexible&quot;, &quot;occurrence&quot;: &quot;Hinge:1&quot;}
-{&quot;cmd&quot;: &quot;drive_joint&quot;, &quot;joint&quot;: &quot;Joint1&quot;, &quot;occurrence&quot;: &quot;Hinge:1&quot;, &quot;values&quot;: {&quot;rz&quot;: &quot;90 deg&quot;}}
-{&quot;cmd&quot;: &quot;drag_occurrence&quot;, &quot;occurrence&quot;: &quot;Hinge:1/Arm:1&quot;, &quot;point&quot;: [50, 0, 0], &quot;target&quot;: [0, 50, 0]}</code></pre>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;set_occurrence_flexible&quot;, &quot;occurrence&quot;: &quot;Hinge:1&quot;}</code></pre>
+<p>Driving and dragging inside it: <code>drive_joint</code> and <code>drag_occurrence</code> with <code>occurrence</code> (<a href="../topics/joints.html#joint-commands-and-queries">Joint commands and queries</a>, <a href="../topics/joints.html#drags-start-where-the-components-are-shown">Joint drags</a>).</p>
 <h2 id="also-described-in">Also described in</h2>
 <ul>
-<li><a href="../topics/joints.html#flexible-subassemblies">Joints › Flexible subassemblies</a></li>
-<li><a href="../topics/a-new-linked-subassembly-starts-flexible.html">A new linked subassembly starts Flexible</a></li>
+<li><a href="../topics/components-and-occurrences.html">Components and occurrences</a></li>
+<li><a href="../topics/joints.html#joints-in-library-designs">Joints › Joints in library designs</a></li>
+<li><a href="../topics/flexible-subassemblies.html#making-an-occurrence-flexible">Flexible subassemblies › Making an occurrence flexible</a></li>
 <li><a href="../topics/a-whole-design-linked-with-its-components.html">A whole design linked with its components</a></li>
-<li><a href="../topics/joints-inside-a-library-design.html">Joints inside a library design</a></li></ul>
+<li><a href="../topics/a-whole-design-linked-with-its-components.html#a-new-linked-subassembly-starts-flexible">A whole design linked with its components › A new linked subassembly starts Flexible</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

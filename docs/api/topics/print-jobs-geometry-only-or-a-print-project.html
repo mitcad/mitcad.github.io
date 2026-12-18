@@ -7,13 +7,13 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="print-jobs-geometry-only-or-a-print-project">Print jobs: geometry only or a print project</h1>
 <p>A slicer's 3MF (<code>export</code> with <code>dialect</code>) is delivered in one of two ways, decided by what is chosen, not by a switch:</p>
 <ul>
 <li><strong>Geometry only</strong> (<code>&quot;delivery&quot;: &quot;geometry&quot;</code> in the result): nothing is chosen (every body's material None, which a body has when neither it nor a component up its path has one; no printer or process profile; no print value set on the design, a component, an occurrence, a body or a plate; no slicer key of the design's; no filament change at a print height). The file carries the geometry, the placements, the core 3MF colours and each part's filament slot, slot 1 (MitCad keeps no slot number of a body's own), in the Bambu family's <code>Metadata/model_settings.config</code> (with the print plates and their objects when the plates are sent) or PrusaSlicer's <code>Metadata/Slic3r_PE_model.config</code>, and no project settings: no <code>project_settings.config</code> or <code>Slic3r_PE.config</code>, no stand-in printer, process or filament, no machine G-code. The receiver keeps its own printer, process and filaments. Cura's parts carry <code>cura:extruder_nr</code> 0 and nothing else.</li>
-<li><strong>Print project</strong> (<code>&quot;delivery&quot;: &quot;project&quot;</code>): anything chosen sends the printer, process and materials chosen with their overrides, as the sections above describe. A project names every filament it uses: the slicer's project format has one list of filaments for the whole project and a slot number per object, so it cannot leave one body to the slicer's own filament while it sends materials for the others.</li></ul>
+<li><strong>Print project</strong> (<code>&quot;delivery&quot;: &quot;project&quot;</code>): anything chosen sends the printer, process and materials chosen with their overrides, as <a href="../topics/print-profiles.html#export-to-a-slicer">Export to a slicer</a> describes. A project names every filament it uses: the slicer's project format has one list of filaments for the whole project and a slot number per object, so it cannot leave one body to the slicer's own filament while it sends materials for the others.</li></ul>
 <p><code>export</code>'s <code>print_materials</code> is the print job's material per body (uid or name): a material id, or <code>null</code> for &quot;None (slicer's own)&quot;. A body not listed prints with the design's material. A map with some bodies <code>null</code> and others not is refused in plain words (<code>The slicer's project format cannot leave one body to the slicer's own filament while it sends materials for the others. …</code>). The job's choice changes nothing in the design.</p>
 <p>The <strong><code>print_job</code></strong> query answers what a job sends, before Send:</p>
 <div class="table"><table>
@@ -29,6 +29,6 @@
 <p>The export then takes the list as <code>&quot;print_materials&quot;: {&quot;Body1&quot;: &quot;pla&quot;, &quot;Body2&quot;: &quot;pla&quot;}</code>.</p>
 <p><strong>UltiMaker Cura</strong> gets no project stacks: <code>capabilities</code> are <code>sends</code> <code>[&quot;geometry&quot;, &quot;extruder_slots&quot;, &quot;process_values&quot;]</code> with <code>printer</code> and <code>materials</code> false and a <code>note</code> that Cura uses the printer and materials chosen in Cura. Each body's slot is its object's <code>cura:extruder_nr</code> (0-based) and its process values its per-model settings. A chosen printer, materials, or process values Cura has no per-model setting for are listed in <code>left_out</code> and in the export's <code>warnings</code>.</p>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

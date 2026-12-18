@@ -2,7 +2,7 @@
 
 A new point.
 
-A command of [3D sketches: `spatial_sketch` and `sketch3d`](../topics/3d-sketches-spatial_sketch-and-sketch3d.md). Run as `{"cmd": "sketch3d.add_point", …}`.
+A command of [3D sketch commands › Drawing in a 3D sketch](../topics/3d-sketch-commands.md#drawing-in-a-3d-sketch). Run as `{"cmd": "sketch3d.add_point", …}`.
 
 ## Fields
 
@@ -31,11 +31,13 @@ A command of [3D sketches: `spatial_sketch` and `sketch3d`](../topics/3d-sketche
 
 made.
 
-`made` the point
+`made` the point; `Add Point`
+
+## Refusals and errors
+
+- `at` [x, y, z] (its coordinates may be expressions; a point id is refused), `source` (optional: a [linked source](../topics/3d-sketch-commands.md#sources-of-linked-references): a source point the point is attached to, a source curve it is put on, a face of a body it lies on, a construction point), `fixed` (default false: a Fix where it is)
 
 ## Also described in
 
-- [Construction points offset from a face and at coordinates](../topics/construction-points-offset-from-a-face-and-at-coordinates.md)
-- [3D sketches: `spatial_sketch` and `sketch3d` › Linked references of 3D sketches](../topics/3d-sketches-spatial_sketch-and-sketch3d.md#linked-references-of-3d-sketches)
-- [3D sketches: `spatial_sketch` and `sketch3d` › Points on faces of 3D sketches](../topics/3d-sketches-spatial_sketch-and-sketch3d.md#points-on-faces-of-3d-sketches)
-- [Point coordinates as expressions in 3D sketches](../topics/point-coordinates-as-expressions-in-3d-sketches.md)
+- [3D sketch commands › Drawing in a 3D sketch › Coordinates written as expressions](../topics/3d-sketch-commands.md#coordinates-written-as-expressions)
+- [3D sketch commands › Linked references of 3D sketches](../topics/3d-sketch-commands.md#linked-references-of-3d-sketches)

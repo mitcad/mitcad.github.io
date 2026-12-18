@@ -2,7 +2,7 @@
 
 Gives the design policy of the project the design is in, soft or enforced with its allowed presets, and whether the design's Root matches it. Nothing changes.
 
-A query of [A project's design policy and own presets](../topics/a-projects-design-policy-and-own-presets.md). Asked as `{"query": "project_policy", …}`.
+A query of [Design policy › A project's design policy and own presets](../topics/design-policy.md#a-projects-design-policy-and-own-presets). Asked as `{"query": "project_policy", …}`.
 
 ## Fields
 
@@ -30,4 +30,5 @@ The `policy` query of the root under a project's policy adds `project_policy`: `
 
 ## Also described in
 
-- [A project's design policy and own presets](../topics/a-projects-design-policy-and-own-presets.md)
+- [Queries](../topics/queries.md)
+- [Design policy › A project's design policy and own presets](../topics/design-policy.md#a-projects-design-policy-and-own-presets)

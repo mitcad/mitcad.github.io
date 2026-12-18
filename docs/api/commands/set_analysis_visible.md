@@ -2,7 +2,7 @@
 
 Shows an analysis (hiding the others) or hides it; an interference check is never shown.
 
-A command of [Commands › Analyses](../topics/commands.md#analyses). Run as `{"cmd": "set_analysis_visible", …}`.
+A command of [Analyses](../topics/analyses.md). Run as `{"cmd": "set_analysis_visible", …}`.
 
 ## Fields
 
@@ -31,4 +31,5 @@ undo step `Show Section1` / `Hide Section1` unless nothing changes; showing hide
 
 ## Also described in
 
-- [Interference checks kept in the document](../topics/interference-checks-kept-in-the-document.md)
+- [Interference › Interference checks kept in the document](../topics/interference.md#interference-checks-kept-in-the-document)
+- [Interference checks › Interference checks kept as analyses](../topics/interference-checks.md#interference-checks-kept-as-analyses)

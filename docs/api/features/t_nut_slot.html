@@ -7,11 +7,11 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="t_nut_slot"><code>t_nut_slot</code></h1>
-<p>The screw-and-nut joint of laser sheet, beside Mortise and Tenon's tab and slot: a slot <code>screw_diameter</code> plus the <code>clearance</code> (default 0.1 mm) on each side wide and <code>slot_length</code> deep from the planar…</p>
-<p>A feature definition of type <code>t_nut_slot</code> is the <code>def</code> of <a href="../commands/add_feature.html">add_feature</a> and <a href="../commands/edit_feature.html">edit_feature</a>, and what the <code>feature</code> query gives; its section: <a href="../topics/sheet-process-profiles.html#t-nut-slot">Sheet process profiles › T-Nut Slot</a>.</p>
+<p>T-Nut Slot: the screw-and-nut joint of laser sheet, beside Mortise and Tenon's tab and slot.</p>
+<p>A feature definition of type <code>t_nut_slot</code> is the <code>def</code> of <a href="../commands/add_feature.html">add_feature</a> and <a href="../commands/edit_feature.html">edit_feature</a>, and what the <code>feature</code> query gives; its section: <a href="../topics/feature-definitions.html#t_nut_slot">Feature definitions › t_nut_slot</a>.</p>
 <h2 id="fields">Fields</h2>
 <p>The section below describes its fields.</p>
 <h2 id="example">Example</h2>
@@ -33,11 +33,19 @@
   }
 }</code></pre>
 <h2 id="in-the-reference">In the reference</h2>
-<pre><code class="language-json">{&quot;cmd&quot;:&quot;add_feature&quot;,&quot;def&quot;:{&quot;type&quot;:&quot;t_nut_slot&quot;,&quot;body&quot;:&quot;F7.b0&quot;,&quot;face&quot;:&quot;F7:side1&quot;,
+<p>T-Nut Slot: the screw-and-nut joint of laser sheet, beside Mortise and Tenon's tab and slot.</p>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;add_feature&quot;,&quot;def&quot;:{&quot;type&quot;:&quot;t_nut_slot&quot;,&quot;body&quot;:&quot;F7.b0&quot;,&quot;face&quot;:&quot;F7:side1&quot;,
  &quot;mating_body&quot;:&quot;F8.b0&quot;,&quot;screw_diameter&quot;:3,&quot;slot_length&quot;:12,&quot;nut_width&quot;:5.5,
  &quot;nut_thickness&quot;:2.4,&quot;nut_distance&quot;:6}}</code></pre>
-<p>The screw-and-nut joint of laser sheet, beside Mortise and Tenon's tab and slot: a slot <code>screw_diameter</code> plus the <code>clearance</code> (default 0.1 mm) on each side wide and <code>slot_length</code> deep from the planar end face, a pocket <code>nut_width</code> plus the clearance on each side across it and <code>nut_thickness</code> plus the clearance on each side deep, its near side <code>nut_distance</code> from the face, both through the plate's thickness; in <code>mating_body</code> (optional) the screw's hole, a cylinder of the slot's width along the face's normal through that plate. The face's axes are Mortise and Tenon's (x along its longest straight edge). <code>count</code> slots (default 1) lie in the middles of equal shares of the face's length. Refused in words: a face that is not planar, &quot;the nut must be wider than the screw&quot;, &quot;the nut's pocket reaches past the slot's end: make the slot longer&quot;, slots that do not fit along the face.</p>
+<p>From the planar end face <code>face</code> of <code>body</code>, both through the plate's thickness:</p>
+<ul>
+<li>a slot <code>screw_diameter</code> plus the <code>clearance</code> (default 0.1 mm) on each side wide and <code>slot_length</code> deep;</li>
+<li>a pocket across it, <code>nut_width</code> plus the clearance on each side wide and <code>nut_thickness</code> plus the clearance on each side deep, its near side <code>nut_distance</code> from the face;</li>
+<li>in <code>mating_body</code> (optional), the screw's hole: a cylinder of the slot's width along the face's normal through that plate.</li></ul>
+<p>The face's axes are Mortise and Tenon's (x along its longest straight edge). <code>count</code> slots (default 1) lie in the middles of equal shares of the face's length.</p>
+<p>Refused in words: a face that is not planar; &quot;the nut must be wider than the screw&quot;; &quot;the nut's pocket reaches past the slot's end: make the slot longer&quot;; slots that do not fit along the face.</p>
+<p>In the application, T-Nut Slot is offered for laser sheet only (<a href="../topics/queries.html#sheet_process">sheet_process</a>).</p>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

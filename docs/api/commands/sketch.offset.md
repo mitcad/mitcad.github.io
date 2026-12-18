@@ -2,7 +2,7 @@
 
 Offsets a chain of joined curves, or a closed curve, to its right (a closed curve: positive is out).
 
-A command of [Sketch commands](../topics/sketch-commands.md). Run as `{"cmd": "sketch.offset", …}`.
+A command of [Sketch commands › Texts in exported files](../topics/sketch-commands.md#texts-in-exported-files). Run as `{"cmd": "sketch.offset", …}`.
 
 ## Fields
 
@@ -63,18 +63,18 @@ A command of [Sketch commands](../topics/sketch-commands.md). Run as `{"cmd": "s
 
 ## Result
 
-Notes: to the right of the chain direction (a closed curve: positive is out); one parameter for the distance; an `offsets` record (derived with ellipses and splines); result `constraints` [the offset's id] and `warnings`; a curve the same as another counts once, see [Projected outlines and their offsets](../topics/sketch-commands.md#projected-outlines-and-their-offsets); curves that vanish at the distance are left out and their neighbors trimmed to meet, named in the record's `dropped` and the result's `notes` (see `offsets` in the sketch definition); lines on one line across them are one result (`merged`), and a closed chain may fall into several outlines in one record (`outlines`); `sketch.trim`, `sketch.extend`, `sketch.fillet`, `sketch.chamfer` or `sketch.convert_projected` on one of its curves, or `sketch.remove` of the offset, frees its curves from the source as plain sketch geometry
+Notes: offsets the chain to the right of its direction (a closed curve: a positive distance is out), held to the source by constraints on one parameter for the distance, as an `offsets` record of the sketch (derived, computed after every solve, when the chain has an ellipse, an elliptical arc or a spline); result `made` (the curves, the first side's then the second's), `constraints` [the offset's id; both sides' with `direction`], `warnings` and `notes`; a curve the same as another counts once; curves that vanish at the distance are left out and their neighbours trimmed to meet, named in the record's `dropped` and the result's `notes`; lines on one line across them are one result (`merged`), and a closed chain may fall into several outlines in one record (`outlines`); curves that are no chain are refused with the reason and its places; `constrained: false` makes the same curves as plain sketch geometry, `construction: true` makes them construction curves; `sketch.trim`, `sketch.extend`, `sketch.fillet`, `sketch.chamfer` or `sketch.convert_projected` on one of its curves, or `sketch.remove` of the offset, frees its curves from the source as plain sketch geometry; one undo step; see [Sketch offsets](../topics/sketch-commands.md#sketch-offsets)
+
+## Refusals and errors
+
+- offsets the chain to the right of its direction (a closed curve: a positive distance is out), held to the source by constraints on one parameter for the distance, as an `offsets` record of the sketch (derived, computed after every solve, when the chain has an ellipse, an elliptical arc or a spline); result `made` (the curves, the first side's then the second's), `constraints` [the offset's id; both sides' with `direction`], `warnings` and `notes`; a curve the same as another counts once; curves that vanish at the distance are left out and their neighbours trimmed to meet, named in the record's `dropped` and the result's `notes`; lines on one line across them are one result (`merged`), and a closed chain may fall into several outlines in one record (`outlines`); curves that are no chain are refused with the reason and its places; `constrained: false` makes the same curves as plain sketch geometry, `construction: true` makes them construction curves; `sketch.trim`, `sketch.extend`, `sketch.fillet`, `sketch.chamfer` or `sketch.convert_projected` on one of its curves, or `sketch.remove` of the offset, frees its curves from the source as plain sketch geometry; one undo step; see [Sketch offsets](../topics/sketch-commands.md#sketch-offsets)
 
 ## Also described in
 
-- [Sketch commands › Rounded corners of offsets and partly implied constraints](../topics/sketch-commands.md#rounded-corners-of-offsets-and-partly-implied-constraints)
-- [Sketch commands › Projected outlines and their offsets](../topics/sketch-commands.md#projected-outlines-and-their-offsets)
-- [An outward offset of the automatic face outline bounds a band](../topics/an-outward-offset-of-the-automatic-face-outline-bounds-a-band.md)
-- [Sketch offsets to both sides: Two Sides and Symmetric](../topics/sketch-offsets-to-both-sides-two-sides-and-symmetric.md)
-- [Edit Offset between One Side and a pair](../topics/edit-offset-between-one-side-and-a-pair.md)
-- [One sketch dimension label per offset distance](../topics/one-sketch-dimension-label-per-offset-distance.md)
-- [Offset across a Coincident at a projected end](../topics/offset-across-a-coincident-at-a-projected-end.md)
-- [Offset's refusal at an inactive Coincident](../topics/offsets-refusal-at-an-inactive-coincident.md)
-- [The places of Offset's chain refusal](../topics/the-places-of-offsets-chain-refusal.md)
-- [Offset's Maintain Source Construction Mode](../topics/offsets-maintain-source-construction-mode.md)
-- [Offset's Constrain to Source and Geometry Type](../topics/offsets-constrain-to-source-and-geometry-type.md)
+- [Sketch commands › Sketch offsets](../topics/sketch-commands.md#sketch-offsets)
+- [Sketch commands › Sketch offsets › Offset chains](../topics/sketch-commands.md#offset-chains)
+- [Sketch commands › Sketch offsets › Rounded corners of offsets](../topics/sketch-commands.md#rounded-corners-of-offsets)
+- [Sketch commands › Sketch offsets › Edit Offset between One Side and a pair](../topics/sketch-commands.md#edit-offset-between-one-side-and-a-pair)
+- [Sketch commands › Sketch offsets › Offset's Maintain Source Construction Mode](../topics/sketch-commands.md#offsets-maintain-source-construction-mode)
+- [Sketch commands › Sketch offsets › An outward offset of the automatic face outline bounds a band](../topics/sketch-commands.md#an-outward-offset-of-the-automatic-face-outline-bounds-a-band)
+- [Projections › Projected outlines and their offsets](../topics/projections.md#projected-outlines-and-their-offsets)

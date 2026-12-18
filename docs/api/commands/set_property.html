@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="set_property"><code>set_property</code></h1>
 <p>Sets a typed property of a component, occurrence or body.</p>
@@ -52,22 +52,26 @@
 }</code></pre>
 <h2 id="result">Result</h2>
 <p>owner, set, key, type, value (as stored), edited.</p>
-<p><code>owner</code>, <code>set</code>, <code>key</code>, <code>type</code>, <code>value</code> (as stored), <code>edited</code>; a value that refers to other values (<code>{Mass}</code>, <code>{param:Name}</code>) also <code>text</code> (filled in) and, where it names something that is not there, <code>missing</code> and <code>warning</code>. One undo step, nothing recomputed. An empty or blank text for a component's (not the root's) <code>Part number</code> or <code>Description</code> removes the stored property instead (its standing row shows again; no step when none is stored). A value that would refer back to itself is refused</p>
+<p><code>owner</code>, <code>set</code>, <code>key</code>, <code>type</code>, <code>value</code> (as stored), <code>edited</code>, <code>decimals</code> when the property has them; a value that refers to other values (<a href="../topics/properties.html#values-that-refer-to-other-values">Values that refer to other values</a>) also <code>text</code> (filled in) and, where it names something that is not there, <code>missing</code> and <code>warning</code>. One undo step <code>Set &lt;key&gt;</code> (<code>Decimals of &lt;key&gt;</code> for decimals alone), nothing recomputed</p>
 <h2 id="refusals-and-errors">Refusals and errors</h2>
 <ul>
-<li>A value that would refer back to itself is refused</li></ul>
+<li>A value that would refer back to itself is refused (<a href="../topics/properties.html#values-that-refer-to-other-values">Values that refer to other values</a>).</li></ul>
+<h2 id="in-the-reference">In the reference</h2>
+<ul>
+<li><code>set_property</code>: an empty or blank text for a component's (not the root's) <code>Part number</code> or <code>Description</code> removes the stored property instead (its standing row shows again; no undo step when none is stored). A value that would refer back to itself is refused (<a href="../topics/properties.html#values-that-refer-to-other-values">Values that refer to other values</a>). A value set over a <code>linked</code> one is the user's (<a href="../topics/properties.html#linked-designs-properties">Linked designs' properties</a>). The <code>Print</code> sets take MitCad's print keys (<a href="../topics/print-profiles.html">Print profiles</a>).</li></ul>
 <h2 id="also-described-in">Also described in</h2>
 <ul>
-<li><a href="../topics/property-value-formats.html">Property value formats</a></li>
-<li><a href="../topics/property-forms.html">Property forms</a></li>
-<li><a href="../topics/bill-of-materials-editing.html">Bill of Materials editing</a></li>
 <li><a href="../topics/discard-history.html">Discard History</a></li>
-<li><a href="../topics/property-values-that-refer-to-other-values-and-linked-designs-properties.html">Property values that refer to other values, and linked designs' properties</a></li>
-<li><a href="../topics/print-profiles.html">Print profiles</a></li>
-<li><a href="../topics/a-bodys-own-print-values-from-the-make-tab.html">A body's own print values from the Make tab</a></li>
+<li><a href="../topics/properties.html">Properties</a></li>
+<li><a href="../topics/properties.html#values-that-refer-to-other-values">Properties › Values that refer to other values</a></li>
+<li><a href="../topics/properties.html#linked-designs-properties">Properties › Linked designs' properties</a></li>
+<li><a href="../topics/properties.html#property-value-formats">Properties › Property value formats</a></li>
+<li><a href="../topics/properties.html#property-forms">Properties › Property forms</a></li>
 <li><a href="../topics/find-repeated-parts.html">Find Repeated Parts</a></li>
-<li><a href="../topics/bom-structure-and-the-bill-of-materials-views.html">BOM Structure and the Bill of Materials' views</a></li></ul>
+<li><a href="../topics/component-libraries.html#the-parts-list">Component libraries › The parts list</a></li>
+<li><a href="../topics/bills-of-materials.html">Bills of Materials</a></li>
+<li><a href="../topics/print-profiles.html#the-print-property-sets">Print profiles › The Print property sets</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linked designs – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
+<main>
+<h1 id="linked-designs">Linked designs</h1>
+<p>A component inserted with <code>insert_component</code> and <code>link</code> (its default) is a <strong>linked component</strong>: it shows a design file (or a library's design) and changes only with it. <code>insert_component</code> itself, its fields and the occurrences it places are in <a href="../topics/components-and-occurrences.html">Components and occurrences</a>. A link holds its design in one of these forms:</p>
+<ul>
+<li><strong>Flat</strong> (a plain link): the design's visible bodies as one base feature of the linked component, its faces <code>&lt;feature&gt;:import(&lt;j&gt;)</code>; for a design without components, a library part, and chosen parts.</li>
+<li><strong>With its sketches and construction geometry</strong> (<code>references</code>): a flat link of a design that shows sketches or construction features (<a href="../topics/sketches-and-construction-geometry-of-linked-designs.html">Sketches and construction geometry of linked designs</a>).</li>
+<li><strong>Chosen parts</strong> (<code>parts</code>): only chosen occurrences and root bodies of the design (Linked parts of a design).</li>
+<li><strong>With its components</strong> (<code>tree</code>): the design's components, occurrences and joints, read only, so that its occurrence can be made Flexible (<a href="../topics/a-whole-design-linked-with-its-components.html">A whole design linked with its components</a>).</li>
+<li><strong>With options</strong> (<code>parameters</code>, <code>config</code>): a derived part of the design, or the tree with options, read in a row and values (<a href="../topics/options-of-inserted-components.html">Options of inserted components</a>).</li>
+<li><strong>A circuit board</strong> (<code>insert_board</code>, <a href="../topics/circuit-boards.html">Circuit boards</a>) and <strong>an envelope</strong> (<code>set_link_envelope</code>, Show as Envelope).</li></ul>
+<p>A link follows its file only in the design's project, from the folder of the design file (Linked designs from outside the project). The file is read when the design opens (<code>update_links</code>) and on Update Link (<code>update_link</code>); what the reading keeps and follows is in the sections below.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
+</body>
+</html>

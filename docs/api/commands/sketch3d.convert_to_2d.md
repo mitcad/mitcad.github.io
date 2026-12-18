@@ -2,7 +2,7 @@
 
 Turns a 3D sketch whose geometry lies in its plane back into a planar sketch.
 
-A command of [3D sketches: `spatial_sketch` and `sketch3d` › Turning a 3D sketch back into 2D](../topics/3d-sketches-spatial_sketch-and-sketch3d.md#turning-a-3d-sketch-back-into-2d). Run as `{"cmd": "sketch3d.convert_to_2d", …}`.
+A command of [3D sketch commands › Turning a 3D sketch back into 2D](../topics/3d-sketch-commands.md#turning-a-3d-sketch-back-into-2d). Run as `{"cmd": "sketch3d.convert_to_2d", …}`.
 
 ## Fields
 
@@ -21,11 +21,11 @@ A command of [3D sketches: `spatial_sketch` and `sketch3d` › Turning a 3D sket
 
 ## Result
 
-the same feature as a planar sketch with its ids kept: `kept` {`points`, `curves`, `texts`, `constraints`, `dimensions`}, `dropped`, `projected`, `notes`, `rewritten` [{`uid`, `name`}] and `dof`; refused naming what lies out of the plane or the features in the way
+the same feature as a planar sketch with its ids kept: `uid`, `name`, `type` (`sketch`), `kept` {`points`, `curves`, `texts`, `constraints`, `dimensions`}, `dropped`, `projected`, `notes`, `rewritten` [{`uid`, `name`}] and `dof`; refused naming what lies out of the plane or the features in the way
 
 ## Refusals and errors
 
-- the same feature as a planar sketch with its ids kept: `kept` {`points`, `curves`, `texts`, `constraints`, `dimensions`}, `dropped`, `projected`, `notes`, `rewritten` [{`uid`, `name`}] and `dof`; refused naming what lies out of the plane or the features in the way
+- the same feature as a planar sketch with its ids kept: `uid`, `name`, `type` (`sketch`), `kept` {`points`, `curves`, `texts`, `constraints`, `dimensions`}, `dropped`, `projected`, `notes`, `rewritten` [{`uid`, `name`}] and `dof`; refused naming what lies out of the plane or the features in the way
 
 ## In the reference
 
@@ -37,8 +37,9 @@ the same feature as a planar sketch with its ids kept: `kept` {`points`, `curves
 
 ## Also described in
 
-- [Convert to 3D Sketch with dimensions from a midpoint](../topics/convert-to-3d-sketch-with-dimensions-from-a-midpoint.md)
-- [Symmetry about a center: imports, drags and 3D sketches](../topics/symmetry-about-a-center-imports-drags-and-3d-sketches.md)
-- [3D sketches: `spatial_sketch` and `sketch3d` › Turning a planar sketch into a 3D sketch](../topics/3d-sketches-spatial_sketch-and-sketch3d.md#turning-a-planar-sketch-into-a-3d-sketch)
-- [3D sketches: `spatial_sketch` and `sketch3d` › Turning a 3D sketch back into 2D](../topics/3d-sketches-spatial_sketch-and-sketch3d.md#turning-a-3d-sketch-back-into-2d)
-- [3D sketches: `spatial_sketch` and `sketch3d` › Curves of 3D sketches that grow walls and surfaces](../topics/3d-sketches-spatial_sketch-and-sketch3d.md#curves-of-3d-sketches-that-grow-walls-and-surfaces)
+- [Kinds of sketch constraints › Symmetry about a center point](../topics/kinds-of-sketch-constraints.md#symmetry-about-a-center-point)
+- [Feature definitions › spatial_sketch › Curves of a 3D sketch that grow walls and surfaces](../topics/feature-definitions.md#curves-of-a-3d-sketch-that-grow-walls-and-surfaces)
+- [3D sketch commands › Turning a planar sketch into a 3D sketch](../topics/3d-sketch-commands.md#turning-a-planar-sketch-into-a-3d-sketch)
+- [3D sketch commands › Turning a planar sketch into a 3D sketch › Dimensions from a midpoint in a conversion](../topics/3d-sketch-commands.md#dimensions-from-a-midpoint-in-a-conversion)
+- [3D sketch commands › Turning a 3D sketch back into 2D](../topics/3d-sketch-commands.md#turning-a-3d-sketch-back-into-2d)
+- [Queries › sketch3d](../topics/queries.md#sketch3d)

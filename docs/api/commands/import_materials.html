@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="import_materials"><code>import_materials</code></h1>
 <p>Imports materials from a JSON or CSV file's text as one undo step.</p>
@@ -34,7 +34,12 @@
 <h2 id="refusals-and-errors">Refusals and errors</h2>
 <ul>
 <li><code>added</code> and <code>replaced</code> (ids), <code>kept</code> (names), <code>conflicts</code> (with <code>ask</code>: the names that are there already, and nothing imported; none: imported as with <code>keep</code>), <code>errors</code> (<code>{row, name, message}</code>: a material of the file that is not valid, its line in a CSV, its place from 1 in a JSON file, imported without it); one undo step <code>Import Materials</code>; a file that cannot be read at all is refused</li></ul>
+<h2 id="in-the-reference">In the reference</h2>
+<p><code>import_materials</code> matches a name in any case: the design's own materials and the built-in ones it shows, or the library's items. <code>replace</code> gives the material the file's values, the ones the file does not give kept (a built-in one gets a material of the design in its place, named as it); <code>keep_both</code> adds the file's numbered (<code>Steel (2)</code>), past every name the design shows in any case (<code>steel</code> beside the built-in <code>Steel</code> is <code>steel (2)</code>). A material the import adds needs a density.</p>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/material-properties.html">Material properties</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

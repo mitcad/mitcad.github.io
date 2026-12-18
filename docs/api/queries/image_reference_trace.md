@@ -2,11 +2,11 @@
 
 Tells which lines, arcs, circles and splines tracing an image reference into a sketch would make, and the traced paths, without changing anything.
 
-A query of [Trace Image](../topics/trace-image.md). Asked as `{"query": "image_reference_trace", …}`.
+A query of [Image references › Trace Image](../topics/image-references.md#trace-image). Asked as `{"query": "image_reference_trace", …}`.
 
 ## Fields
 
-the same
+the command's
 
 ## Example
 
@@ -22,4 +22,4 @@ The sketch's **Trace Image** command (`sketch.trace_image`, app/COMMANDS.md "Tra
 
 ## Also described in
 
-- [Trace Image](../topics/trace-image.md)
+- [Image references › Trace Image](../topics/image-references.md#trace-image)

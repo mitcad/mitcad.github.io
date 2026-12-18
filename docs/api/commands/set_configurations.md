@@ -60,4 +60,4 @@ rows (count), options, added, warnings.
 - [Configurations: options, rows and rules › Rules](../topics/configurations-options-rows-and-rules.md#rules)
 - [Configurations: options, rows and rules › The cascade](../topics/configurations-options-rows-and-rules.md#the-cascade)
 - [Configurations: options, rows and rules › Commands and queries](../topics/configurations-options-rows-and-rules.md#commands-and-queries)
-- [Filling a closed table](../topics/filling-a-closed-table.md)
+- [Configurations: options, rows and rules › Filling a closed table](../topics/configurations-options-rows-and-rules.md#filling-a-closed-table)

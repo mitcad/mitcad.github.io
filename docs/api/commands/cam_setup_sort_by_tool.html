@@ -7,11 +7,11 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="cam_setup_sort_by_tool"><code>cam_setup_sort_by_tool</code></h1>
 <p>Sorts a mill setup's operations by tool, as one undo step, so the program changes tools fewer times: never one ahead of an operation it depends on (an earlier one cutting where it cuts with another tool, the one a rest machining follows, an earlier one of its tool). Nothing moves past an operation with manual G-code after it, a suppressed one or a rest machining of the previous operations; a pattern's operations move together. Needs the setup's toolpaths (refused when one fails).</p>
-<p>A command of <a href="../topics/cam-sort-by-tool-pt3.html">CAM: Sort by Tool (PT3)</a>. Run as <code>{&quot;cmd&quot;: &quot;cam_setup_sort_by_tool&quot;, …}</code>.</p>
+<p>A command of <a href="../topics/cam-setups-operations-and-machines.html#cam-setup-and-operation-commands">CAM: setups, operations and machines › CAM setup and operation commands</a>. Run as <code>{&quot;cmd&quot;: &quot;cam_setup_sort_by_tool&quot;, …}</code>.</p>
 <h2 id="fields">Fields</h2>
 <div class="table"><table>
 <thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
@@ -25,16 +25,15 @@
 }</code></pre>
 <h2 id="result">Result</h2>
 <p>changed, tool_changes, tool_changes_before, kept (each operation left apart from the others of its tool: operation, after (the operation it stays after) and why: cuts_there, rest, manual_code, suppressed or rest_previous).</p>
+<p><code>{changed, tool_changes, tool_changes_before, kept: [{operation, after, why}], seconds_before, seconds_after}</code> (<a href="../topics/cam-toolpath-patterns-and-sort-by-tool.html#sort-by-tool">Sort by Tool</a>); undo <code>Sort CAM Operations by Tool</code>, none when the order stays. Refused on a lathe setup (&quot;Sort by Tool sorts a mill setup's operations: a lathe setup keeps its order.&quot;) and when an operation's toolpath fails (&quot;Sort by Tool needs the setup's toolpaths: …&quot;)</p>
 <h2 id="refusals-and-errors">Refusals and errors</h2>
 <ul>
-<li>Needs the setup's toolpaths: refused when one fails, and on a lathe setup.</li>
+<li>Refused on a lathe setup (&quot;Sort by Tool sorts a mill setup's operations: a lathe setup keeps its order.&quot;) and when an operation's toolpath fails (&quot;Sort by Tool needs the setup's toolpaths: …&quot;)</li>
 <li>Needs the setup's toolpaths (refused when one fails).</li></ul>
-<h2 id="in-the-reference">In the reference</h2>
-<p><code>cam_setup_sort_by_tool</code> <code>{&quot;setup&quot;}</code> sorts a mill setup's operations by tool, as one undo step, so the program changes tools fewer times. It never moves an operation ahead of one it depends on: an earlier operation that cuts where it cuts with another tool (each operation's footprint: the cells of a grid its cutting moves pass over, widened by the tool's radius; rapids left out), the operation a rest machining follows, and an earlier operation of its own tool (their order is kept). Nothing moves past an operation with manual G-code after it, a suppressed operation (its toolpath is not known) or a rest machining of the previous operations (which those are would change). A pattern's operations move together, every copy's cuts in their footprint. Each next operation is the earliest free to go that starts with the tool in the spindle, else the earliest free one, so an order already by tool stays as it is (no undo step). Needs the setup's toolpaths: refused when one fails, and on a lathe setup. Result: <code>changed</code>, <code>seconds_before</code> and <code>seconds_after</code> (when it changed: the program's run time as <code>cam_timeline</code> gives it, before and after, idea A4), <code>tool_changes</code> and <code>tool_changes_before</code> (each time the tool is not the one before, the first counted), <code>kept</code>: each operation left apart from the others of its tool, with <code>after</code> (the operation it stays after) and <code>why</code> (<code>cuts_there</code>, <code>rest</code>, <code>manual_code</code>, <code>suppressed</code>, <code>rest_previous</code>).</p>
 <h2 id="also-described-in">Also described in</h2>
 <ul>
-<li><a href="../topics/cam-toolpath-patterns-pt1.html">CAM: toolpath patterns (PT1)</a></li></ul>
+<li><a href="../topics/cam-toolpath-patterns-and-sort-by-tool.html#sort-by-tool">CAM: toolpath patterns and Sort by Tool › Sort by Tool</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

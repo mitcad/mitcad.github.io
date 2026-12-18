@@ -7,11 +7,11 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="trace_image_reference"><code>trace_image_reference</code></h1>
 <p>Trace Image: an image reference that lies on the sketch's plane (or a plane parallel to it) traced into the sketch's own lines, arcs, circles and splines, one undo step; the image is not changed. mode whole: every outline of the image; region: only inside box, polygon or painted strokes (brush_width); magnetic: the path along the strongest edges through points (each moved to the strongest edge near it), back to the first when closed; corridor: the one edge, or the middle of one thin stroke, that runs inside the corridor brushed along the polyline, brush_width wide. detect (whole and region): outline (the ink's outlines, closed loops), centerline (the middle lines of thin strokes), edges (a photo's edges), auto (middle lines for a line drawing, else outlines). Every place is in the sketch's coordinates (mm). Refused in words when the image lies on another plane or nothing is found.</p>
-<p>A command of <a href="../topics/trace-image.html">Trace Image</a>. Run as <code>{&quot;cmd&quot;: &quot;trace_image_reference&quot;, …}</code>.</p>
+<p>A command of <a href="../topics/image-references.html#trace-image">Image references › Trace Image</a>. Run as <code>{&quot;cmd&quot;: &quot;trace_image_reference&quot;, …}</code>.</p>
 <h2 id="fields">Fields</h2>
 <div class="table"><table>
 <thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
@@ -77,8 +77,8 @@
 <p>The sketch's <strong>Trace Image</strong> command (<code>sketch.trace_image</code>, app/COMMANDS.md &quot;Trace Image&quot;) previews the command with its panel's settings and keeps it on OK; the live piece of its magnetic path, from the last point to the pointer, is <code>image_reference_trace</code> with two <code>points</code>, <code>least_size</code> 0 and <code>constraints</code> false, read at each move of the pointer. The image decoded last is kept by its format and its file's SHA-256, so that tracing the same image again does not decode it again.</p>
 <h2 id="also-described-in">Also described in</h2>
 <ul>
-<li><a href="../topics/trace-image.html">Trace Image</a></li></ul>
+<li><a href="../topics/image-references.html#trace-image">Image references › Trace Image</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

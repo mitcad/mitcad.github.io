@@ -23,8 +23,4 @@ A command of [Comments](../topics/comments.md). Run as `{"cmd": "remove_comment_
 
 ## Result
 
-the image goes from the comment or the reply it is on; undo step `Remove Image`; its id is not given again
-
-## Also described in
-
-- [Editing comments and replies](../topics/editing-comments-and-replies.md)
+the image goes from the comment or the reply it is on (the image viewer's Remove Image); undo step `Remove Image`; its id is not given again

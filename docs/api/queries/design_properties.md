@@ -2,7 +2,7 @@
 
 Gives the design's summary properties, such as its title, author and keywords, and its statistics, such as when it was created and last saved.
 
-A query of [Design properties](../topics/design-properties.md). Asked as `{"query": "design_properties", …}`.
+A query of [Properties › Design properties](../topics/properties.md#design-properties). Asked as `{"query": "design_properties", …}`.
 
 ## Fields
 
@@ -22,4 +22,4 @@ No fields.
 
 ## Also described in
 
-- [Property values that refer to other values, and linked designs' properties](../topics/property-values-that-refer-to-other-values-and-linked-designs-properties.md)
+- [Properties › Linked designs' properties](../topics/properties.md#linked-designs-properties)

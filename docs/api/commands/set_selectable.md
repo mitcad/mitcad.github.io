@@ -2,7 +2,7 @@
 
 Selectable of a body's or a sketch's row: whether the view picks the item's geometry in one occurrence; it stays shown as its light bulb says. With neither body nor sketch, a whole occurrence (a component row's Selectable): everything it places, the occurrences inside it too, in that occurrence alone. One undo step unless nothing changes.
 
-A command of [Selectable bodies and sketches](../topics/selectable-bodies-and-sketches.md). Run as `{"cmd": "set_selectable", …}`.
+A command of [Visibility and display › Selectable bodies, sketches and occurrences](../topics/visibility-and-display.md#selectable-bodies-sketches-and-occurrences). Run as `{"cmd": "set_selectable", …}`.
 
 ## Fields
 
@@ -42,12 +42,12 @@ A command of [Selectable bodies and sketches](../topics/selectable-bodies-and-sk
 
 ## Result
 
-undo step `Make Body1 Unselectable` / `Make Body1 Selectable` unless nothing changes; nothing recomputed; neither or both of `body` and `sketch`, a body that is not there at the marker, a feature that is no sketch and an occurrence path that is not there are refused
+undo step `Make Body1 Unselectable` / `Make Body1 Selectable` (`Make Part:1 Unselectable` for an occurrence, by its name). Refused: both `body` and `sketch`, neither with an empty `occurrence`, a body that is not there at the marker, a feature that is no sketch, an occurrence path that is not placed
 
 ## Refusals and errors
 
-- undo step `Make Body1 Unselectable` / `Make Body1 Selectable` unless nothing changes; nothing recomputed; neither or both of `body` and `sketch`, a body that is not there at the marker, a feature that is no sketch and an occurrence path that is not there are refused
+- Refused: both `body` and `sketch`, neither with an empty `occurrence`, a body that is not there at the marker, a feature that is no sketch, an occurrence path that is not placed
 
 ## Also described in
 
-- [Selectable of a whole occurrence](../topics/selectable-of-a-whole-occurrence.md)
+- [Components and occurrences › Selectable of a whole occurrence](../topics/components-and-occurrences.md#selectable-of-a-whole-occurrence)

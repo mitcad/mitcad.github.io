@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Folders and order of occurrences – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
+<main>
+<h1 id="folders-and-order-of-occurrences">Folders and order of occurrences</h1>
+<p>Organization in the browser only: nothing here changes a placement, a joint, the timeline or the geometry, and nothing is recomputed.</p>
+<h2 id="folders-of-a-components-occurrences">Folders of a component's occurrences</h2>
+<p>An occurrence can be listed in a folder of its parent component's occurrences in the browser, as a body can in a folder of its component's Bodies folder (<a href="../topics/visibility-and-display.html#folders-of-the-bodies-folder">Folders of the Bodies folder</a>): organization only, like a name. It changes no geometry, timeline, bill of materials, joint, drawing or export; it is kept with the occurrence in the design file (<code>&quot;folder&quot;: &quot;Frame&quot;</code> on its entry of <code>occurrences</code>, left out when in none; a file without it has none) and restored by undo.</p>
+<div class="table"><table>
+<thead><tr><th>Command</th><th>Fields</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>set_occurrence_folder</code></td><td><code>occurrence</code> (uid, name or path), <code>folder</code> (a name; null or left out: in no folder)</td><td><code>folder</code> (the occurrence's folder after it, or null); undo step <code>Move Rail:1 to Frame</code> / <code>Take Rail:1 out of its Folder</code> unless nothing changes; nothing recomputed</td></tr>
+<tr><td><code>rename_occurrence_folder</code></td><td><code>component</code> (uid or name), <code>folder</code>, <code>name</code></td><td><code>folder</code> (the new name, trimmed); every occurrence of the component in the folder takes the name; undo step <code>Rename Frame to Profiles</code>, none for the same name; nothing recomputed</td></tr>
+<tr><td><code>rename_body_folder</code></td><td><code>component</code> (uid or name), <code>folder</code>, <code>name</code></td><td><code>folder</code> (the new name, trimmed); the same for a folder of the component's Bodies folder: every body of the component at the marker in it takes the name (<code>Rename Glass to Panes</code>)</td></tr>
+</tbody></table></div>
+<ul>
+<li>A folder is a name: the occurrences of one parent with the same <code>folder</code> share it, and a folder no occurrence names is gone. Folders do not nest. Names are trimmed.</li>
+<li><strong>Refused:</strong> an empty name (<code>the folder name is empty</code>); an occurrence whose parent is linked from another file (its occurrences come from that file), and a rename of the folders of such a component's occurrences; a rename of a folder the component does not have (<code>Root has no folder Rails among its components</code>, <code>… among its bodies</code>), or to a name another of its folders of the same kind has (<code>… already has a folder named Profiles</code>).</li>
+<li><strong>Reparenting</strong> an occurrence (<code>reparent_occurrence</code>, Move to Component) leaves its folder: it comes into its new parent in none.</li>
+<li>The <code>components</code> query lists <code>&quot;folder&quot;</code> on an occurrence in one (left out otherwise).</li>
+<li>Several occurrences or bodies go into a folder by an array of these commands, one undo step (the application names it <code>Move 3 Components to Frame</code>; Ungroup on a folder's row is such an array with no <code>folder</code>, <code>Ungroup Frame</code>).</li>
+<li>The application's browser lists a component's folders among its occurrences, before the occurrences in no folder, in the order of their first occurrences, each with its occurrences under it in the model's order; a folder's eye shows whether an occurrence in it is shown and shows or hides them all (their light bulbs, one undo step: <code>Hide Frame</code>; occurrences that follow Show When stay as they are).</li></ul>
+<h2 id="the-order-of-occurrences-among-their-siblings">The order of occurrences among their siblings</h2>
+<p>A parent component's occurrences are kept in an order: the order the browser and the queries (<code>components</code>, <code>instances</code>) list them in, kept in the design file by the order of <code>occurrences</code> (a file opens in the order it lists them). A new occurrence comes last.</p>
+<div class="table"><table>
+<thead><tr><th>Command</th><th>Fields</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>reorder_occurrence</code></td><td><code>occurrence</code> (uid, name or path), <code>index</code> (its new place among the occurrences of its parent, counted without those moved; 0: first), <code>with</code> (other occurrences of the same parent that follow it, in this order; default none)</td><td><code>index</code> (its place after the move); undo step <code>Reorder Arm:2</code> (several: <code>Reorder 3 Components</code>) unless the order does not change; nothing recomputed</td></tr>
+</tbody></table></div>
+<ul>
+<li>Placements, joints, rigid groups and the timeline stay as they are; only the order changes. The occurrences of other parents keep their places in <code>occurrences</code>.</li>
+<li><strong>Refused:</strong> an <code>index</code> past the end (more than the number of the parent's other occurrences: <code>index 5 is out of range: Frame has 3 components, so the index is from 0 to 2</code>); occurrences of different parents (<code>Arm:1 and Pin:1 are not placed in the same component</code>); a parent linked from another file (its order is the file's).</li>
+<li>The browser's folders keep their places: the application moves a row within its folder by placing the folder's occurrences together where its first one is (<code>with</code>), so that the folders stay in the order of their first occurrences.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
+</body>
+</html>

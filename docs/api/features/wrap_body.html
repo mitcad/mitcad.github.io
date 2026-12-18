@@ -7,19 +7,20 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="wrap_body"><code>wrap_body</code></h1>
-<p><code>wrap_body</code> (Solid › Modify › Wrap Body, app/COMMANDS.md &quot;Wrap Body&quot;): bodies bent round an axis parallel to a neutral face, the neutral face's lengths kept.</p>
-<p>A feature definition of type <code>wrap_body</code> is the <code>def</code> of <a href="../commands/add_feature.html">add_feature</a> and <a href="../commands/edit_feature.html">edit_feature</a>, and what the <code>feature</code> query gives; its section: <a href="../topics/wrap-body.html">Wrap Body</a>.</p>
+<p>Bodies bent round an axis parallel to a neutral face, the neutral face's lengths kept (Solid › Modify › Wrap Body, app/COMMANDS.md &quot;Wrap Body&quot;).</p>
+<p>A feature definition of type <code>wrap_body</code> is the <code>def</code> of <a href="../commands/add_feature.html">add_feature</a> and <a href="../commands/edit_feature.html">edit_feature</a>, and what the <code>feature</code> query gives; its section: <a href="../topics/feature-definitions.html#wrap_body">Feature definitions › wrap_body</a>.</p>
 <h2 id="fields">Fields</h2>
 <div class="table"><table>
 <thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
 <tbody>
-<tr><td><code>bodies</code></td><td></td><td></td><td></td><td></td><td>solids and surface bodies of the feature's component, one or more (a mesh body is refused as other surface operations refuse it).</td></tr>
+<tr><td><code>bodies</code></td><td></td><td></td><td></td><td></td><td>solids and surface bodies of the feature's component, one or more (a mesh body is refused as other surface operations refuse it; an empty body: <code>the body is empty: there is nothing to wrap</code>).</td></tr>
 <tr><td><code>neutral</code></td><td></td><td></td><td></td><td></td><td>a plane reference: a planar face, an origin or construction plane or a fixed plane.</td></tr>
 <tr><td><code>axis</code></td><td>value</td><td>mm or rad</td><td></td><td></td><td>an axis reference: an origin or construction axis, a straight edge, a sketch line, a fixed axis or the axis of a round face, parallel to the neutral face (within 1e-6 rad) and off it (more than 1e-6 mm).</td></tr>
 <tr><td><code>flip</code></td><td>boolean</td><td></td><td><code>false</code></td><td>no</td><td>(default false, left out of the file): the bodies bend the other way, round the axis' mirror image in the neutral plane.</td></tr>
+<tr><td><code>angle</code></td><td>value</td><td>rad</td><td></td><td>no</td><td>(optional, left out of the file when not set; the panel's Bend By = Angle): the angle the bodies wrap through, a value (an expression such as <code>&quot;360 deg&quot;</code>, radians as a number), above 0 and at most…</td></tr>
 </tbody></table></div>
 <p>Lengths are in mm and angles in radians; every length, angle, count and factor is a value (a number or an expression). A blank Required means the reference does not say; <code>type</code> is always required.</p>
 <h2 id="example">Example</h2>
@@ -50,16 +51,17 @@
   }
 }</code></pre>
 <h2 id="in-the-reference">In the reference</h2>
-<p><code>wrap_body</code> (Solid › Modify › Wrap Body, app/COMMANDS.md &quot;Wrap Body&quot;): bodies bent round an axis parallel to a neutral face, the neutral face's lengths kept. Beside <a href="../topics/feature-definitions.html#emboss">emboss</a>, which wraps flat sketch profiles onto a cylinder, it bends whole bodies, whatever built them (lofts, mirrors, combines), so that a flat tile bent round a ring's axis and repeated by Circular Pattern about the same axis closes the ring.</p>
 <pre><code class="language-json">{&quot;type&quot;: &quot;wrap_body&quot;, &quot;bodies&quot;: [&quot;F1.b0&quot;],
  &quot;neutral&quot;: {&quot;body&quot;: &quot;F1.b0&quot;, &quot;face&quot;: &quot;F1:bottom&quot;},
  &quot;axis&quot;: {&quot;origin&quot;: [0, 0, -50], &quot;direction&quot;: [0, 1, 0]}, &quot;flip&quot;: false}</code></pre>
+<p>Bodies bent round an axis parallel to a neutral face, the neutral face's lengths kept (Solid › Modify › Wrap Body, app/COMMANDS.md &quot;Wrap Body&quot;). Beside <a href="../topics/feature-definitions.html#emboss">emboss</a>, which wraps flat sketch profiles onto a cylinder, it bends whole bodies, whatever built them (lofts, mirrors, combines), so that a flat tile bent round a ring's axis and repeated by Circular Pattern about the same axis closes the ring.</p>
 <ul>
-<li><code>bodies</code>: solids and surface bodies of the feature's component, one or more (a mesh body is refused as other surface operations refuse it).</li>
+<li><code>bodies</code>: solids and surface bodies of the feature's component, one or more (a mesh body is refused as other surface operations refuse it; an empty body: <code>the body is empty: there is nothing to wrap</code>).</li>
 <li><code>neutral</code>: a plane reference: a planar face, an origin or construction plane or a fixed plane. Its lengths are kept.</li>
-<li><code>axis</code>: an axis reference: an origin or construction axis, a straight edge, a sketch line, a fixed axis or the axis of a round face, parallel to the neutral face (within 1e-6 rad) and off it (more than 1e-6 mm). Its distance from the neutral plane is the radius R.</li>
-<li><code>flip</code> (default false, left out of the file): the bodies bend the other way, round the axis' mirror image in the neutral plane.</li></ul>
-<p>The map: a point at s across the axis in the neutral plane (from the line under the axis, along <code>along × away</code>), t along the axis and h from the plane away from the axis goes to the angle s / R about the axis at the radius R + h, t along the axis as before. Lengths on the neutral plane are the flat body's; a column of material along h is stretched by (R + h) / R. A 20 × 10 × 2 mm plate (20 across the axis) wrapped with its bottom as the neutral face at R = 50 mm is a 0.4 rad cylinder segment from radius 50 to 52, 408 mm³, its bottom 200 mm² as before.</p>
+<li><code>axis</code>: an axis reference: an origin or construction axis, a straight edge, a sketch line, a fixed axis or the axis of a round face, parallel to the neutral face (within 1e-6 rad) and off it (more than 1e-6 mm). Its distance from the neutral plane is the radius R, unless <code>angle</code> is given.</li>
+<li><code>flip</code> (default false, left out of the file): the bodies bend the other way, round the axis' mirror image in the neutral plane.</li>
+<li><code>angle</code> (optional, left out of the file when not set; the panel's Bend By = Angle): the angle the bodies wrap through, a value (an expression such as <code>&quot;360 deg&quot;</code>, radians as a number), above 0 and at most 360 degrees (a hair over, within 1e-9, is taken as 360). R is then the bodies' combined extent across the axis (from the least to the greatest s of them all, as the remark measures it) divided by the angle; the axis gives only the direction and the side: the line under it on the neutral plane stays where it is (s = 0 there) and the centre of the bend is R from the plane, on the axis' side (the other with <code>flip</code>). Without <code>angle</code> the axis' distance from the plane is R, as before.</li></ul>
+<p>The map: a point at s across the axis in the neutral plane (from the line under the axis, along <code>along × away</code>), t along the axis and h from the plane away from the axis goes to the angle s / R about the axis at the radius R + h, t along the axis unchanged. Lengths on the neutral plane are the flat body's; a column of material along h is stretched by (R + h) / R. A 20 × 10 × 2 mm plate (20 across the axis) wrapped with its bottom as the neutral face at R = 50 mm is a 0.4 rad cylinder segment from radius 50 to 52, 408 mm³, its bottom 200 mm² as in the flat plate.</p>
 <p>The result is checked a valid body. The bodies keep their ids, their faces their names (as a Move's do), so that later features find them through recomputes.</p>
 <p>Refusals, each saying which input to change:</p>
 <ul>
@@ -67,8 +69,10 @@
 <li><code>the axis lies on the neutral face: pick an axis off the face, as far from it as the radius to bend round</code>;</li>
 <li><code>the body reaches the axis: move the axis farther from the neutral face, or pick the neutral face on the axis' side of the body</code> (R + h &lt;= 0 somewhere in a body; the body's box is painted);</li>
 <li><code>the body would wrap past one full turn: move the axis farther from the neutral face</code> (a body wider across the axis than 2π R).</li></ul>
-<p>A remark of the feature (the panel's message while it previews, the status bar after OK) says through what angle the bodies wrap, from the least to the greatest s of them all, and how many copies close a full turn: <code>the bodies wrap through 60 degrees about the axis: 6 copies close a full turn</code>, or, when that is not a whole number, <code>the bodies wrap through 22.92 degrees about the axis: a full turn takes 15.708 copies; 16 copies close it with the axis 50.9296 mm from the neutral face</code> (N copies of the width w close a turn at R = N w / 2π). No Angle input: the axis sets the radius (an Angle input is a later step).</p>
+<p>With <code>angle</code> the second refusal reads <code>the axis lies on the neutral face: pick an axis off the face, on the side the bodies are to bend towards</code>, the third <code>the body reaches the axis at the radius this angle gives: bend through a smaller angle, or pick the neutral face on the axis' side of the body</code>, and two more come first: <code>the angle to bend through must be above 0 degrees and at most 360 degrees</code>, and <code>the bodies have no width across the axis: there is nothing to bend through the angle</code>.</p>
+<p>A full turn: a body whose width across the axis is 2π R (within 1e-9 of it: 360 degrees of one body, or the axis at exactly that distance) goes once round. The model tells the kernel so; the kernel takes R from its own measure of the body's width (within 1e-6 of the model's, else it refuses: <code>the body does not go once round the axis at this radius</code>), so that the two ends meet exactly, and makes a solid one closed ring: the body is cut across in two halves at the middle of its width (at 3/8, 5/8, 1/4 or 3/4 where a plane at the middle does not divide it), each half wrapped, and the halves joined where they meet, at the cut and at the body's two ends, with the join's merge of faces on one surface. The ring is one valid solid without its two end faces and without faces lying on each other; the faces the ends and the cut parted are one face again with their names (the bottom of a strip one whole cylinder). A surface body that goes once round meets edge to edge, as before. Several bodies through 360 degrees each wrap through their share: the first one's start and the last one's end meet without a gap.</p>
+<p>A remark of the feature (the panel's message while it previews, the status bar after OK) says through what angle the bodies wrap, from the least to the greatest s of them all, and how many copies close a full turn: <code>the bodies wrap through 60 degrees about the axis: 6 copies close a full turn</code>, or, when that is not a whole number, <code>the bodies wrap through 22.92 degrees about the axis: a full turn takes 15.708 copies; 16 copies close it with the axis 50.9296 mm from the neutral face</code> (N copies of the width w close a turn at R = N w / 2π). With <code>angle</code> it says the radius used instead: <code>the bodies wrap through 360 degrees about the axis at a radius of 31.831 mm</code> (a 200 mm row).</p>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

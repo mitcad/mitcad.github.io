@@ -2,7 +2,7 @@
 
 Sets the appearance of faces of a body.
 
-A command of [Commands › Appearances of faces](../topics/commands.md#appearances-of-faces). Run as `{"cmd": "set_face_appearance", …}`.
+A command of [Appearances › Appearances of faces](../topics/appearances.md#appearances-of-faces). Run as `{"cmd": "set_face_appearance", …}`.
 
 ## Fields
 
@@ -30,19 +30,16 @@ A command of [Commands › Appearances of faces](../topics/commands.md#appearanc
 
 undo step `Set Appearance of Face of Body1` / `Set Appearance of 2 Faces of Body1` / `Clear Appearance of Face of Body1` unless nothing changes; faces that are not there and names that are no face names are refused
 
-`expression`: as above, for the faces given
-
-Undo step: `Set Appearance of Face of Body1`
-
 ## Refusals and errors
 
 - undo step `Set Appearance of Face of Body1` / `Set Appearance of 2 Faces of Body1` / `Clear Appearance of Face of Body1` unless nothing changes; faces that are not there and names that are no face names are refused
 
 ## Also described in
 
-- [Import and export › .f3d import with the timeline › Appearances and materials of the file](../topics/import-and-export.md#appearances-and-materials-of-the-file)
-- [Import and export › FreeCAD import (.FCStd)](../topics/import-and-export.md#freecad-import-fcstd)
-- [Import and export › Faces coloured on their own in STEP and IGES files](../topics/import-and-export.md#faces-coloured-on-their-own-in-step-and-iges-files)
-- [Import and export › Faces coloured on their own in 3MF files](../topics/import-and-export.md#faces-coloured-on-their-own-in-3mf-files)
+- [Bindings: values from expressions](../topics/bindings-values-from-expressions.md)
 - [Component libraries › Materials of inserted components](../topics/component-libraries.md#materials-of-inserted-components)
+- [Import and export › Colours of STEP and IGES files › Body and face colours on import](../topics/import-and-export.md#body-and-face-colours-on-import)
+- [Import and export › 3MF › Faces coloured on their own in 3MF files](../topics/import-and-export.md#faces-coloured-on-their-own-in-3mf-files)
+- [Import and export › .f3d import with the timeline › Appearances and materials of an .f3d file](../topics/import-and-export.md#appearances-and-materials-of-an-f3d-file)
+- [Import and export › FreeCAD import (.FCStd) › FreeCAD components, bodies and colours](../topics/import-and-export.md#freecad-components-bodies-and-colours)
 - [BUILD: timber construction › Library metadata the model reads](../topics/build-timber-construction.md#library-metadata-the-model-reads)

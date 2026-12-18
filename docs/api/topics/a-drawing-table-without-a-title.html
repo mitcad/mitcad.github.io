@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A drawing table without a title – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
+<main>
+<h1 id="a-drawing-table-without-a-title">A drawing table without a title</h1>
+<p>A hole table's, a bend table's and a bill of materials' <code>table.title</code> (<code>add_drawing_annotation</code>, <code>edit_drawing_annotation</code>):</p>
+<ul>
+<li>left out, or set to <code>null</code>: the table's own title, <code>HOLES (mm)</code>, <code>BENDS (mm)</code> (the drawing's unit) or <code>BILL OF MATERIALS</code>;</li>
+<li><code>&quot;&quot;</code> (an empty text, or only spaces): <strong>no title</strong>. The sheet draws no title text over the table and keeps no room for one, and the SVG, PDF and DXF exports write none. The file keeps it as <code>&quot;title&quot;: &quot;&quot;</code>;</li>
+<li>any other text: trimmed and drawn over the table.</li></ul>
+<p>A table's <code>place</code> is its title's upper left corner, and the grid's when it has no title. An edit that clears the title moves <code>place</code> down by the title's height and the gap under it (5.5 mm at the drawing's 3.5 mm letters, scaled with the table's own letters), and one that sets a title again on a table without one moves it back up, so the grid stays where it is on the sheet. A table added with <code>&quot;title&quot;: &quot;&quot;</code> is placed by its grid's upper left corner. With <code>header_row</code> <code>&quot;bottom&quot;</code> (the section above) <code>place</code> is the grid's lower left corner, so clearing or setting the title moves nothing: the title only stands over the grid, or is not drawn. An edit that sets <code>header_row</code> and the title together places the table by the title it has after the edit. Designs saved before keep no <code>title</code> and draw as they did.</p>
+<p>The <code>drawing</code> query's entry of a table gives <code>shown_title</code> (the title the sheet draws, empty when it has none) and <code>default_title</code> (the table's own); the table's panel shows <code>shown_title</code> in its Title field.</p>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;edit_drawing_annotation&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;annotation&quot;: 6,
+ &quot;table&quot;: {&quot;title&quot;: &quot;&quot;}}
+{&quot;cmd&quot;: &quot;edit_drawing_annotation&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;annotation&quot;: 6,
+ &quot;table&quot;: {&quot;title&quot;: null}}</code></pre>
+<p>The application: app/COMMANDS.md.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
+</body>
+</html>

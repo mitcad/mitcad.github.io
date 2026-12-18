@@ -2,7 +2,7 @@
 
 Lists the design's print profiles with their fields and the owners that chose each.
 
-A query of [Print profiles](../topics/print-profiles.md). Asked as `{"query": "print_profiles", …}`.
+A query of [Print profiles › The Print property sets](../topics/print-profiles.md#the-print-property-sets). Asked as `{"query": "print_profiles", …}`.
 
 ## Fields
 

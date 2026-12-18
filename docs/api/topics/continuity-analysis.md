@@ -10,6 +10,10 @@ How smoothly a body's faces meet across its edges, for Inspect › Continuity An
 
 The worst value of each along the edge is kept, with where it is. An edge reaches the highest class whose tolerance it keeps together with every class before it: `g2` needs `g1` and `g0`, `g1` needs `g0`; `none` is a gap wider than its tolerance. A seam (where a closed face meets itself) is measured between its two sides. A free edge (one face) and an edge none of whose samples has a normal on both faces (a pole) are `unmeasured`. Degenerate edges are left out.
 
+| Query | Fields | Result |
+|---|---|---|
+| `edge_continuity` | `bodies`, `samples`, `gap`, `angle`, `curvature` (below) | the settings, `edges`, `counts` and `worst` (below) |
+
 ```json
 {"query": "edge_continuity",
  "bodies": [{"body": "F2.b0", "occurrence": "O1", "edges": ["E{…|…}"], "faces": ["F5:fillet(…)"]}],

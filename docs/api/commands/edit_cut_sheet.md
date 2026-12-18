@@ -31,5 +31,6 @@ undo step `Rename CutSheet1` or `Edit CutSheet1`
 
 ## Also described in
 
-- [Sheet process profiles › Cut sheets: kerf compensation and nesting](../topics/sheet-process-profiles.md#cut-sheets-kerf-compensation-and-nesting)
-- [Cutting a cut sheet with a plasma torch](../topics/cutting-a-cut-sheet-with-a-plasma-torch.md)
+- [Sheet process profiles › Kerf compensation of cut sheets](../topics/sheet-process-profiles.md#kerf-compensation-of-cut-sheets)
+- [Cut sheets › Kerf compensation on cut sheets](../topics/cut-sheets.md#kerf-compensation-on-cut-sheets)
+- [Cut sheets › Cutting a cut sheet with a plasma torch](../topics/cut-sheets.md#cutting-a-cut-sheet-with-a-plasma-torch)

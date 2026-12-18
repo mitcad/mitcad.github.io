@@ -7,11 +7,11 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="sketchcreate"><code>sketch.create</code></h1>
 <p>Adds a planar sketch at the timeline marker.</p>
-<p>A command of <a href="../topics/sketch-commands.html">Sketch commands</a>. Run as <code>{&quot;cmd&quot;: &quot;sketch.create&quot;, …}</code>.</p>
+<p>A command of <a href="../topics/sketch-commands.html#texts-in-exported-files">Sketch commands › Texts in exported files</a>. Run as <code>{&quot;cmd&quot;: &quot;sketch.create&quot;, …}</code>.</p>
 <h2 id="fields">Fields</h2>
 <div class="table"><table>
 <thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
@@ -37,29 +37,30 @@
 }</code></pre>
 <h2 id="result">Result</h2>
 <p>uid, name.</p>
-<p>Notes: result <code>uid</code>, <code>name</code>; with <code>project_face</code>, <code>projected</code> (the outline's entities) or <code>warnings</code> (why it was not projected)</p>
-<h2 id="in-the-reference">In the reference</h2>
-<p>Every <code>sketch.*</code> command but <code>sketch.create</code> names its sketch with <code>&quot;sketch&quot;: &quot;F1&quot;</code> and is one undo step (<code>Add Line to Sketch1</code>). An edit works on a copy of the definition: the sketch is solved from the edited positions with the current parameter values and the solution is stored. An edit after which the sketch no longer solves is rejected, naming the constraints in conflict, as is a constraint or driving dimension the others already imply (add the dimension driven instead).</p>
+<p>Notes: adds a planar sketch at the timeline marker; one undo step <code>Add Sketch2</code>; result <code>uid</code>, <code>name</code>; with <code>project_face</code>, <code>projected</code> (the outline's entities) or <code>warnings</code> (why it was not projected); refusals of a plane or an origin as in <a href="../topics/sketch-commands.html#a-sketchs-origin-on-its-plane">A sketch's origin on its plane</a> and <a href="../topics/sketch-commands.html#sketches-on-cylindrical-and-conical-faces">Sketches on cylindrical and conical faces</a></p>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li>adds a planar sketch at the timeline marker; one undo step <code>Add Sketch2</code>; result <code>uid</code>, <code>name</code>; with <code>project_face</code>, <code>projected</code> (the outline's entities) or <code>warnings</code> (why it was not projected); refusals of a plane or an origin as in <a href="../topics/sketch-commands.html#a-sketchs-origin-on-its-plane">A sketch's origin on its plane</a> and <a href="../topics/sketch-commands.html#sketches-on-cylindrical-and-conical-faces">Sketches on cylindrical and conical faces</a></li></ul>
 <h2 id="also-described-in">Also described in</h2>
 <ul>
 <li><a href="../topics/identities-and-names.html#a-face-sketch-keeps-its-place-when-the-face-tilts">Identities and names › A face sketch keeps its place when the face tilts</a></li>
-<li><a href="../topics/feature-definitions.html#sketch">Feature definitions › sketch</a></li>
-<li><a href="../topics/feature-definitions.html#profile-selections">Feature definitions › Profile selections</a></li>
 <li><a href="../topics/commands.html#feature-names-are-not-unique">Commands › Timeline and parameters › Feature names are not unique</a></li>
-<li><a href="../topics/sketch-commands.html">Sketch commands</a></li>
-<li><a href="../topics/sketch-commands.html#the-faces-outline-in-a-sketch-on-a-face">Sketch commands › The face's outline in a sketch on a face</a></li>
-<li><a href="../topics/sketch-commands.html#an-upright-sketch-frame">Sketch commands › An upright sketch frame</a></li>
-<li><a href="../topics/sketch-commands.html#sketches-on-cylindrical-and-conical-faces">Sketch commands › Sketches on cylindrical and conical faces</a></li>
-<li><a href="../topics/the-faces-outline-as-construction-geometry.html">The face's outline as construction geometry</a></li>
-<li><a href="../topics/a-sketchs-origin-on-its-plane.html">A sketch's origin on its plane</a></li>
-<li><a href="../topics/designs-without-bodies-linked-for-their-sketches-and-construction-geometry.html">Designs without bodies linked for their sketches and construction geometry</a></li>
-<li><a href="../topics/a-sketchs-curves-in-an-iges-file.html">A sketch's curves in an IGES file</a></li>
-<li><a href="../topics/geometry-of-other-components.html">Geometry of other components</a></li>
-<li><a href="../topics/redefine-sketch-plane.html">Redefine Sketch Plane</a></li>
-<li><a href="../topics/coordinate-system.html">Coordinate System</a></li>
 <li><a href="../topics/references-between-the-entries-of-a-command-array.html">References between the entries of a command array</a></li>
+<li><a href="../topics/feature-definitions.html#plane-origin-and-frame-of-a-sketch">Feature definitions › sketch › Plane, origin and frame of a sketch</a></li>
+<li><a href="../topics/sketch-wide-behaviour.html#a-sketchs-curves-in-an-iges-file">Sketch-wide behaviour › A sketch's curves in an IGES file</a></li>
+<li><a href="../topics/sketch-commands.html">Sketch commands</a></li>
+<li><a href="../topics/sketch-commands.html#an-upright-sketch-frame">Sketch commands › An upright sketch frame</a></li>
+<li><a href="../topics/sketch-commands.html#a-sketchs-origin-on-its-plane">Sketch commands › A sketch's origin on its plane</a></li>
+<li><a href="../topics/sketch-commands.html#redefine-sketch-plane">Sketch commands › Redefine Sketch Plane</a></li>
+<li><a href="../topics/sketch-commands.html#sketches-on-cylindrical-and-conical-faces">Sketch commands › Sketches on cylindrical and conical faces</a></li>
+<li><a href="../topics/profiles.html#profile-selections">Profiles › Profile selections</a></li>
+<li><a href="../topics/projections.html#the-faces-outline-in-a-sketch-on-a-face">Projections › The face's outline in a sketch on a face</a></li>
+<li><a href="../topics/projections.html#the-faces-outline-as-construction-geometry">Projections › The face's outline as construction geometry</a></li>
+<li><a href="../topics/geometry-of-other-components.html">Geometry of other components</a></li>
+<li><a href="../topics/feature-definitions.html#coordinate_system">Feature definitions › coordinate_system</a></li>
+<li><a href="../topics/bodies.html#designs-without-bodies-linked-for-their-sketches-and-construction-geometry">Bodies › Designs without bodies linked for their sketches and construction geometry</a></li>
 <li><a href="../topics/mesh-tools-for-reverse-engineering.html#mesh-sections-into-sketches">Mesh tools for reverse engineering › Mesh sections into sketches</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

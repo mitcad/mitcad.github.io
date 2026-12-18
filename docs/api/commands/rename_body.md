@@ -38,8 +38,8 @@ with `formula`: `name`, the name it gives
 
 ## Also described in
 
-- [Reference Faces and Reference Edges](../topics/reference-faces-and-reference-edges.md)
-- [Reference Geometry collections](../topics/reference-geometry-collections.md)
-- [Copies' looks and body names of a linked design](../topics/copies-looks-and-body-names-of-a-linked-design.md)
 - [Names by formulas](../topics/names-by-formulas.md)
-- [Folders of the Bodies folder](../topics/folders-of-the-bodies-folder.md)
+- [Feature definitions › reference_faces, reference_edges › What a reference makes](../topics/feature-definitions.md#what-a-reference-makes)
+- [Feature definitions › reference_faces, reference_edges › Reference Geometry in exported files](../topics/feature-definitions.md#reference-geometry-in-exported-files)
+- [Bodies › Looks and body names of a linked design's bodies](../topics/bodies.md#looks-and-body-names-of-a-linked-designs-bodies)
+- [Visibility and display › Folders of the Bodies folder](../topics/visibility-and-display.md#folders-of-the-bodies-folder)

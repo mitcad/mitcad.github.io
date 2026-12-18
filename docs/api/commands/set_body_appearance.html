@@ -7,11 +7,11 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="set_body_appearance"><code>set_body_appearance</code></h1>
 <p>Sets a body's appearance (an appearance outside its material's list joins it).</p>
-<p>A command of <a href="../topics/commands.html#visibility-and-display">Commands › Visibility and display</a>. Run as <code>{&quot;cmd&quot;: &quot;set_body_appearance&quot;, …}</code>.</p>
+<p>A command of <a href="../topics/appearances.html">Appearances</a>. Run as <code>{&quot;cmd&quot;: &quot;set_body_appearance&quot;, …}</code>.</p>
 <h2 id="fields">Fields</h2>
 <div class="table"><table>
 <thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
@@ -27,19 +27,16 @@
   &quot;uid&quot;: &quot;F2.b0&quot;
 }</code></pre>
 <h2 id="result">Result</h2>
-<p><code>expression</code>: a text: an appearance id, else the name of one appearance (<code>switch(Color; 'Black'; 'paint_black'; 'White'; 'Paint - White'; 'plastic_white')</code>)</p>
-<p>Undo step: <code>Set Appearance of Body1</code></p>
-<p><code>{}</code>; one undo step <code>Set Appearance of Body1</code>, with the material's list when the appearance joins it</p>
-<h2 id="in-the-reference">In the reference</h2>
-<ul>
-<li><strong>Outside the list.</strong> An appearance a body gets outside the list of the design's material it is made of joins that list for the design, in the same undo step: <code>set_body_appearance</code> (the Appearance command; not an <code>expression</code>), <code>set_body_material</code> and <code>set_component_material</code> with an <code>appearance_id</code>. A built-in material cannot change in a design: its list stays, and the body's appearance counts as set by hand. The model's own <code>set_body_appearance</code> (imports) adds nothing.</li></ul>
+<p><code>{}</code>; undo step <code>Set Appearance of Body1</code>; an appearance outside the list of the design's material the body is made of joins that list in the same step (<a href="../topics/materials.html#a-bodys-appearance-and-its-material">A body's appearance and its material</a>)</p>
 <h2 id="also-described-in">Also described in</h2>
 <ul>
-<li><a href="../topics/commands.html#appearances">Commands › Appearances</a></li>
-<li><a href="../topics/import-and-export.html#appearances-and-materials-of-the-file">Import and export › .f3d import with the timeline › Appearances and materials of the file</a></li>
-<li><a href="../topics/new-bodies-take-their-sources-material-and-appearance.html">New bodies take their source's material and appearance</a></li>
-<li><a href="../topics/a-filaments-colour-is-its-appearance.html">A filament's colour is its appearance</a></li></ul>
+<li><a href="../topics/bindings-values-from-expressions.html">Bindings: values from expressions</a></li>
+<li><a href="../topics/bodies.html#new-bodies-take-their-sources-material-and-appearance">Bodies › New bodies take their source's material and appearance</a></li>
+<li><a href="../topics/import-and-export.html#appearances-and-materials-of-an-f3d-file">Import and export › .f3d import with the timeline › Appearances and materials of an .f3d file</a></li>
+<li><a href="../topics/a-filaments-colour-is-its-appearance.html">A filament's colour is its appearance</a></li>
+<li><a href="../topics/appearances.html#appearances-of-faces">Appearances › Appearances of faces</a></li>
+<li><a href="../topics/materials.html#a-bodys-appearance-and-its-material">Materials › A body's appearance and its material</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

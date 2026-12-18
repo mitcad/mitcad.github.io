@@ -1,8 +1,8 @@
 # `shaft_spline`
 
-A `shaft_spline` feature cuts spline teeth into a cylindrical face: on a shaft an external spline, in a bore an internal one; involute by ISO 4156 or DIN 5480, straight-sided by ISO 14.
+**Sizes.** All diameters are of the basic profile; z teeth, module m.
 
-A feature definition of type `shaft_spline` is the `def` of [add_feature](../commands/add_feature.md) and [edit_feature](../commands/edit_feature.md), and what the `feature` query gives; its section: [Shaft splines](../topics/shaft-splines.md).
+A feature definition of type `shaft_spline` is the `def` of [add_feature](../commands/add_feature.md) and [edit_feature](../commands/edit_feature.md), and what the `feature` query gives; its section: [Shaft splines › shaft_spline](../topics/shaft-splines.md#shaft_spline).
 
 ## Fields
 
@@ -22,8 +22,6 @@ The section below describes its fields.
 ```
 
 ## In the reference
-
-A `shaft_spline` feature cuts spline teeth into a cylindrical face: on a shaft an external spline, in a bore an internal one; involute by ISO 4156 or DIN 5480, straight-sided by ISO 14. A bore's spline can take an external spline's sizes (`mate`), of its own component or of another one (`mate_link`). The command is Shaft Spline in Solid › Create › Machine Elements.
 
 ```json
 {"type": "shaft_spline", "body": "F1.b0", "face": "F1:side0", "standard": "iso_4156",
@@ -65,7 +63,7 @@ A `shaft_spline` feature cuts spline teeth into a cylindrical face: on a shaft a
 
 **Geometry.** Involute flanks are B-splines within 1e-7 mm of the base circle's involute, radial below the base circle; each root corner is a fillet of the standard's radius tangent to flank and root circle, or one full round where two do not fit. Tooth 1 (a bore's space 1) lies `angle` from the x axis a plane square to the axis has without one, the axis taken the way whose first non-zero coordinate is positive, so a mate's spaces lie on its shaft's teeth whichever end each starts from.
 
-**Mating another component's spline**. A hub and its shaft are usually two components. With `mate_link` the bore's spline takes the sizes of the shaft component's spline and its angle from where the two are assembled: every spline keeps the frame `spline` in its result (its `mounts`: on the axis where it starts, x through tooth 1, z along the axis); the mate's frame is moved into the hub's component by the placements at this point of the timeline (`placement(target)⁻¹ · placement(source)`, as linked geometry) and tooth 1's direction there is measured about the bore's axis, so the spaces lie on the shaft's teeth in the assembly. The hub's spline follows a change of the shaft's spline (its sizes, its tooth count, its angle) and a move of either occurrence. Deleting the shaft's spline takes the mating spline with it as any reference does (alone it is refused, naming it); a mate that is suppressed or failed, an occurrence that no longer leads to the mate's component, a mate of another component without `mate_link`, and a shaft whose axis lies across the bore where they are assembled fail the hub's spline on the timeline, in words. The link follows the occurrences when features move into a new component or a component is reparented, as other links do.
+**Mating another component's spline.** A hub and its shaft are usually two components. With `mate_link` the bore's spline takes the sizes of the shaft component's spline and its angle from where the two are assembled: every spline keeps the frame `spline` in its result (its `mounts`: on the axis where it starts, x through tooth 1, z along the axis); the mate's frame is moved into the hub's component by the placements at this point of the timeline (`placement(target)⁻¹ · placement(source)`, as linked geometry) and tooth 1's direction there is measured about the bore's axis, so the spaces lie on the shaft's teeth in the assembly. The hub's spline follows a change of the shaft's spline (its sizes, its tooth count, its angle) and a move of either occurrence. Deleting the shaft's spline takes the mating spline with it as any reference does (alone it is refused, naming it); a mate that is suppressed or failed, an occurrence that no longer leads to the mate's component, a mate of another component without `mate_link`, and a shaft whose axis lies across the bore where they are assembled fail the hub's spline on the timeline, in words. The link follows the occurrences when features move into a new component or a component is reparented, as other links do.
 
 - A shaft wider than the major diameter is turned down to it, a thinner one refused; a bore narrower than the internal minor diameter is turned out to it, a wider one refused.
 - The run-out's roots rise on a cone from the root circle to the shaft's surface (in a bore, fall from the major circle to the bore's).

@@ -2,7 +2,7 @@
 
 Makes curves construction curves or ordinary ones.
 
-A command of [3D sketches: `spatial_sketch` and `sketch3d`](../topics/3d-sketches-spatial_sketch-and-sketch3d.md). Run as `{"cmd": "sketch3d.set_construction", …}`.
+A command of [3D sketch commands › Relations and dimensions of 3D sketches](../topics/3d-sketch-commands.md#relations-and-dimensions-of-3d-sketches). Run as `{"cmd": "sketch3d.set_construction", …}`.
 
 ## Fields
 
@@ -23,3 +23,7 @@ A command of [3D sketches: `spatial_sketch` and `sketch3d`](../topics/3d-sketche
   "sketch": "F1"
 }
 ```
+
+## Result
+
+`Construction`

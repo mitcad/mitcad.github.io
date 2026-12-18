@@ -33,15 +33,11 @@ occurrence, name.
 
 `occurrence`, `name`
 
-## In the reference
-
-- A `transform` is 3 or 4 rows of 4 numbers (a 4x4 matrix ends with `[0, 0, 0, 1]`), or `{"translation": [x, y, z], "rotation": {"axis": [x, y, z], "angle": a}}` (both optional; the rotation about the origin comes first). The same in `create_component`, `set_occurrence_transform`, `copy_occurrence`, `paste_new`, `insert_component`, `insert_board` and `pose_occurrence`'s `by`.
-
 ## Also described in
 
-- [Components and occurrences](../topics/components-and-occurrences.md)
-- [Components and occurrences › Component commands and queries](../topics/components-and-occurrences.md#component-commands-and-queries)
-- [Joints › Flexible subassemblies](../topics/joints.md#flexible-subassemblies)
-- [One part of a library design inserted alone](../topics/one-part-of-a-library-design-inserted-alone.md)
-- [Constraint rows a later Move moves off](../topics/constraint-rows-a-later-move-moves-off.md)
 - [Copied features keep their names](../topics/copied-features-keep-their-names.md)
+- [Components and occurrences](../topics/components-and-occurrences.md)
+- [Components and occurrences › Component commands and queries › Occurrences and placements in commands](../topics/components-and-occurrences.md#occurrences-and-placements-in-commands)
+- [Assembly constraints › Constraint rows a later feature moves off](../topics/assembly-constraints.md#constraint-rows-a-later-feature-moves-off)
+- [Flexible subassemblies › Making an occurrence flexible](../topics/flexible-subassemblies.md#making-an-occurrence-flexible)
+- [Component libraries › Library designs of several parts](../topics/component-libraries.md#library-designs-of-several-parts)

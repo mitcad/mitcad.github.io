@@ -7,11 +7,11 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="cam_auto_bottom"><code>cam_auto_bottom</code></h1>
 <p>Gives the depth a milling contour or drilling operation cuts to with its Bottom left empty, and where that depth comes from, before the operation is added or changed.</p>
-<p>A query of <a href="../topics/cam-the-auto-bottom-of-an-operation-before-it-is-kept.html">CAM: the Auto Bottom of an operation before it is kept</a>. Asked as <code>{&quot;query&quot;: &quot;cam_auto_bottom&quot;, …}</code>.</p>
+<p>A query of <a href="../topics/cam-setups-operations-and-machines.html#cam-setup-and-operation-queries">CAM: setups, operations and machines › CAM setup and operation queries</a>. Asked as <code>{&quot;query&quot;: &quot;cam_auto_bottom&quot;, …}</code>.</p>
 <h2 id="fields">Fields</h2>
 <div class="table"><table>
 <thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
@@ -24,17 +24,15 @@
 <h2 id="example">Example</h2>
 <p>The reference has no example of it.</p>
 <h2 id="result">Result</h2>
-<p><code>{resolved_bottom, bottom_source}</code> (work Z in mm; <code>explicit</code>, <code>picked_floor</code>, <code>blind_hole</code>, <code>stock_cutout</code> or <code>legacy_stock_bottom</code>, the last with the saved operation's <code>warnings</code>); <code>{error}</code> when the picks do not establish a depth (the same words as Generate's); <code>{}</code> for other operations and on a lathe. Refused: an unknown setup or operation, a new operation without <code>kind</code></p>
+<p><code>{resolved_bottom, bottom_source}</code> (work Z in mm; <code>explicit</code>, <code>picked_floor</code>, <code>blind_hole</code>, <code>stock_cutout</code> or <code>legacy_stock_bottom</code>, the last with the saved operation's <code>warnings</code>); <code>{error}</code> when the picks do not establish a depth (the same words as Generate's); <code>{}</code> for other operations and on a lathe. Refused: an unknown setup or operation, a new operation without <code>kind</code> (<a href="../topics/cam-an-operations-fields.html#automatic-bottom-of-a-milling-contour-and-drill">Automatic Bottom</a>)</p>
 <h2 id="refusals-and-errors">Refusals and errors</h2>
 <ul>
-<li>Refused: an unknown setup or operation, a new operation without <code>kind</code></li></ul>
-<h2 id="in-the-reference">In the reference</h2>
-<p>The <code>cam_auto_bottom</code> query gives the depth a milling Contour or Drill cuts to with its Bottom left empty, as Generate, the toolpath preview and the post resolve it (see &quot;Automatic bottom for milling Contour and Drill&quot; in the CAM section), for an operation that is not added or changed yet: the operation panels show the same depth in the empty Bottom field, read with <code>cam_operation_auto</code> (below). Nothing is changed.</p>
+<li>Refused: an unknown setup or operation, a new operation without <code>kind</code> (<a href="../topics/cam-an-operations-fields.html#automatic-bottom-of-a-milling-contour-and-drill">Automatic Bottom</a>)</li></ul>
 <h2 id="also-described-in">Also described in</h2>
 <ul>
-<li><a href="../topics/auto-bottom-of-a-contour-on-picked-edges.html">Auto Bottom of a contour on picked edges</a></li>
-<li><a href="../topics/cam-the-auto-bottom-of-an-operation-before-it-is-kept.html">CAM: the Auto Bottom of an operation before it is kept</a></li></ul>
+<li><a href="../topics/cam-an-operations-fields.html#automatic-bottom-of-a-milling-contour-and-drill">CAM: an operation's fields › Automatic Bottom of a milling Contour and Drill</a></li>
+<li><a href="../topics/cam-an-operations-fields.html#auto-bottom-of-a-contour-on-picked-edges">CAM: an operation's fields › Automatic Bottom of a milling Contour and Drill › Auto Bottom of a contour on picked edges</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

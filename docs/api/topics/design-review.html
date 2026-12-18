@@ -7,10 +7,10 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="design-review">Design review</h1>
-<p>A read-only review of the current design (<code>design_review</code>). It returns modeling guidance from the existing definitions and computed results; it does not repair references, change geometry, recompute or add an undo step. The ordinary non-print checks do not request meshes.</p>
+<p>A read-only review of the current design. It returns modeling guidance from the existing definitions and computed results; it does not repair references, change geometry, recompute or add an undo step. The ordinary non-print checks do not request meshes.</p>
 <div class="table"><table>
 <thead><tr><th>Query</th><th>Fields</th><th>Result</th></tr></thead>
 <tbody>
@@ -44,8 +44,8 @@
 <tr><td><code>split-profile</code></td><td>warning</td><td>A feature whose profile region references a sketch change found as several regions (the region was split) or as fewer regions than the feature selected (selected regions merged). The feature builds with the regions found and otherwise keeps only its region warning; <code>auto_fix</code> writes them into the definition.</td></tr>
 </tbody></table></div>
 <p>With <code>print: auto</code>, only scoped final bodies with an assigned print bed face, a print plate or an effective printer profile are checked. Explicit <code>true</code> checks all scoped printable bodies; <code>false</code> runs no print checks. If <code>checks</code> selects no print rule, none runs regardless of <code>print</code>. <code>no-bed-face</code> and <code>no-print-profile</code> are print checks that apply only to a design with print plates; like <code>outside-build-volume</code> they request no meshes. A selected modifying feature includes the final bodies its output sets. The review uses the current body's first shown occurrence (else its first occurrence, else its own coordinates), as the underlying print queries do. Printer settings and the assigned plate are resolved through that same occurrence path, including body overrides. The build-volume check uses that placement's effective printer, which can differ from the root's printer used by the ordinary <code>build_volume</code> query. The <code>contexts</code> list identifies each checked body's occurrence path, assigned plate, effective printer, nozzle diameter and layer height, including defaults and body overrides. The build-volume check describes assembly placement, not the later export's automatic arrangement; inspect the exported plate layout too.</p>
-<p>Without an effective nozzle size the print checks use 0.4 mm, and the assumed layer height is 0.2 mm. These defaults do not invent a printer's bed dimensions: without a bed, build-volume fit is reported in <code>errors</code> as unchecked. A failed print query likewise appears there, not as an empty successful check. Findings link to the modeling guide topic and anchor: look it up with <code>model_reference {&quot;guide&quot;: &quot;&lt;topic&gt;&quot;}</code>.</p>
+<p>Without an effective nozzle size the print checks use 0.4 mm, and the assumed layer height is 0.2 mm. These defaults do not invent a printer's bed dimensions: without a bed, build-volume fit is reported in <code>errors</code> as unchecked. A failed print query likewise appears there, not as an empty successful check. Findings link to the modeling guide topic and anchor: look it up with <code>model_reference {&quot;guide&quot;: &quot;&lt;topic&gt;&quot;}</code>. The rules <code>sketch-underconstrained</code>, <code>fixed-placement</code> and <code>volatile-parent</code> also give the hints of MCP command results (<a href="../topics/modeling-hints-in-mcp-command-results.html">Modeling hints in MCP command results</a>).</p>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

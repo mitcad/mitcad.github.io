@@ -23,8 +23,17 @@ A command of [Drawings in the design](../topics/drawings-in-the-design.md). Run 
 
 drawing.
 
-undo step `Delete Drawing1`
+`drawing`; undo step `Delete Drawing1`
+
+## Refusals and errors
+
+- On a cut sheet ([Cut sheets](../topics/cut-sheets.md)) the generic commands work on its parts as on views: `edit_drawing_view` with `place`, `move` or `rotation` (any other field is refused), `delete_drawing_view`, `edit_drawing` (its name) and `delete_drawing`; `add_drawing_view` is refused.
+
+## In the reference
+
+On a cut sheet ([Cut sheets](../topics/cut-sheets.md)) the generic commands work on its parts as on views: `edit_drawing_view` with `place`, `move` or `rotation` (any other field is refused), `delete_drawing_view`, `edit_drawing` (its name) and `delete_drawing`; `add_drawing_view` is refused. `export_drawing` with the cut sheet as `drawing` writes it as `export_cut_sheet` does, without labels.
 
 ## Also described in
 
-- [Cut sheets](../topics/cut-sheets.md)
+- [Drawings in the design](../topics/drawings-in-the-design.md)
+- [Cut sheets › Cut sheet parts](../topics/cut-sheets.md#cut-sheet-parts)

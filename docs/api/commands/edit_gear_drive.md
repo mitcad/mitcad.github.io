@@ -32,7 +32,7 @@ A command of [Gear Drive](../topics/gear-drive.md). Run as `{"cmd": "edit_gear_d
 
 as add_gear_drive.
 
-as `add_gear_drive`; one undo step `Edit Gear Drive`
+as `add_gear_drive`; one undo step `Edit Gear Drive` ([Edit in place](../topics/gear-drive.md#edit-in-place))
 
 ## Refusals and errors
 
@@ -41,11 +41,10 @@ as `add_gear_drive`; one undo step `Edit Gear Drive`
 
 ## In the reference
 
-**Kept with the drive.** The drive's first gear (the sun, the first gear of a train, the pinion, the bevel pair) keeps the definition, the features made and the contact set's name as its `drive`. `gear_drive` gives them back for a component of the drive or of one of its members; `edit_gear_drive` changes the drive in place from the new definition, one undo step, keeping the ids of what it still makes ([Gear Drive: housing, lists, edit in place and the worm drive](../topics/gear-drive-housing-lists-edit-in-place-and-the-worm-drive.md)). A copy of a drive keeps the original's record and is refused by `edit_gear_drive`.
+**Kept with the drive.** The drive's first gear (the sun, the first gear of a train, the pinion, the bevel pair, the worm drive's and the crown drive's first gear) keeps the definition, the features made, their roles and the contact set's name as its `drive`. `gear_drive` gives them back for a component of the drive or of one of its members; `edit_gear_drive` changes the drive in place from the new definition, one undo step, keeping the ids of what it still makes ([Edit in place](../topics/gear-drive.md#edit-in-place)). A copy of a drive keeps the original's record and is refused by `edit_gear_drive`.
 
 ## Also described in
 
-- [Gears](../topics/gears.md)
+- [Gears › gear](../topics/gears.md#gear)
 - [Gear Drive](../topics/gear-drive.md)
-- [Gear Drive: housing, lists, edit in place and the worm drive](../topics/gear-drive-housing-lists-edit-in-place-and-the-worm-drive.md)
-- [Gear Drive: the crown drive and driven values kept by an edit](../topics/gear-drive-the-crown-drive-and-driven-values-kept-by-an-edit.md)
+- [Gear Drive › Edit in place](../topics/gear-drive.md#edit-in-place)

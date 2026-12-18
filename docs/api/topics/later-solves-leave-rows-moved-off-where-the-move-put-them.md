@@ -1,5 +1,0 @@
-# Later solves leave rows moved off where the Move put them
-
-A row that a later `move_occurrence` or `capture_position` moved off ([Constraint rows a later Move moves off](../topics/constraint-rows-a-later-move-moves-off.md)) is left out of every joint or constraint set solve after that feature in its component: a new joint or set no longer moves the occurrences back onto it (before, the solve took every row in effect that shared a moving occurrence, so a set placing one part pulled the occurrences of earlier, moved-off rows back by the Move's distance, or part of it). The row stays marked (`moved_off_by`) and its set keeps its warning; a feature after which it holds again takes the mark away as before, and the row is then solved again.
-
-Placing first in the joint solver: a constraint between two free sides no longer always moves `a`'s side. The side that a joint or constraint before it relates first stays and the other moves (`a`'s side when neither is related before it): a part not yet placed moves onto a frame that earlier rows place, not the frame off them.

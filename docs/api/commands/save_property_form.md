@@ -2,7 +2,7 @@
 
 Saves a property form: a new one, or the form of that name replaced in its place. Its fields are shown in order; each writes one typed property. One undo step that recomputes nothing, none when nothing changes.
 
-A command of [Property forms](../topics/property-forms.md). Run as `{"cmd": "save_property_form", …}`.
+A command of [Properties › Property forms](../topics/properties.md#property-forms). Run as `{"cmd": "save_property_form", …}`.
 
 ## Fields
 
@@ -77,4 +77,4 @@ The window: app/COMMANDS.md.
 
 ## Also described in
 
-- [Property forms](../topics/property-forms.md)
+- [Properties › Property forms](../topics/properties.md#property-forms)

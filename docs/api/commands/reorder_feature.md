@@ -34,7 +34,7 @@ A command of [Commands › Timeline and parameters](../topics/commands.md#timeli
 
 - [Values](../topics/values.md)
 - [Commands › Timeline and parameters](../topics/commands.md#timeline-and-parameters)
-- [Queries](../topics/queries.md)
-- [Mount Component: patterns, the features of a mount](../topics/mount-component-patterns-the-features-of-a-mount.md)
-- [Failed features in command results](../topics/failed-features-in-command-results.md)
 - [Adding a feature in the middle of the timeline](../topics/adding-a-feature-in-the-middle-of-the-timeline.md)
+- [Failed features in command results](../topics/failed-features-in-command-results.md)
+- [Queries](../topics/queries.md)
+- [Mount Component › The mounts listed](../topics/mount-component.md#the-mounts-listed)

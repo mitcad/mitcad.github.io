@@ -10,7 +10,7 @@ A draft check before molding: each face of bodies colored by its draft from the 
 
 A face exactly at the angle has enough; with `angle` 0 nothing is `under` and a face square to the pull is `positive`. Curved faces are classed where they are steep, triangle by triangle, not as a whole. A face hidden by another part of the body along the pull (an undercut) is not looked for.
 
-A draft analysis is kept in the document as an analysis with `"type": "draft"` (default name `Draft1`, `Draft2`, …):
+A draft analysis is kept in the document as an [analysis](../topics/analyses.md) with `"type": "draft"` (default name `Draft1`, `Draft2`, …):
 
 ```json
 {"type": "draft", "bodies": ["F2.b0"], "pull": {"body": "F2.b0", "face": "F2:end_a"},
@@ -20,7 +20,7 @@ A draft analysis is kept in the document as an analysis with `"type": "draft"` (
 | Field | Value |
 |---|---|
 | `bodies` | body uids, at least one |
-| `pull` | the pull direction: a plane's normal (an origin or construction plane, a planar face, a fixed plane) or a line's direction (an origin or construction axis, a straight edge, a sketch line, a fixed axis) as a reference; `null` (the default): the design's +Z. A face or edge follows the model by its topological name (found again after a sketch change renames it, as features' references are), and the direction is taken where the reference is at the marker |
+| `pull` | the pull direction: a plane's normal (an origin or construction plane, a planar face, a fixed plane) or a line's direction (an origin or construction axis, a straight edge, a sketch line, a fixed axis) as a [reference](../topics/references-to-geometry.md); `null` (the default): the design's +Z. A face or edge follows the model by its topological name (found again after a sketch change renames it, as features' references are), and the direction is taken where the reference is at the marker |
 | `occurrence` | the pull reference's occurrence, a path from the root (`"O1/O3"`), as a section's `occurrence`: a component's face, edge or datum is moved through it into design coordinates; left out for the root, or inferred when the component is placed once. Assembly moves rewrite it as a section's |
 | `flip` | the pull reversed (default false; written only when true) |
 | `angle` | the least draft a face needs, degrees, from 0 to less than 90 (default 1) |
@@ -31,6 +31,6 @@ Other fields are refused, in commands and in design files. `add_analysis` and `e
 |---|---|---|
 | `draft_analysis` | `bodies` (all at the marker when empty or left out), `pull`, `occurrence`, `flip`, `angle` (1) as above, `deviation` (mm; the 3MF export's 0.03 when left out), `triangles` (true; false: the areas only) | `pull` (unit, design coordinates), `angle`, `bodies`: [{`body`, `name`, `area`, `positive_area`, `under_area`, `negative_area` (mm²), `positive_share`, `under_share`, `negative_share` (0 to 1), `triangles`: {`positive`, `under`, `negative`: [[x, y, z, x, y, z, x, y, z], …]}}], and `area`, the three areas and the three shares of all of them |
 
-A body is analysed where Print Analysis analyses it (its first shown occurrence, else its first; a mirroring placement keeps its triangles facing out), so triangles are in design coordinates. A body that is gone, a pull reference that cannot be found or a mesh the kernel cannot make answers `{"error": ...}`; an angle out of range or an unknown field is refused. Run inside a model job, the query stops when the job is cancelled. Results are kept by the body's shape, its placement, the mesh tolerance, the pull and the angle (the print cache), so showing an analysis again computes nothing. `model_render`'s `draft` overlay (docs/mcp.md) draws the `under` class and reports the other two in numbers (`positive_area`, `negative_area`).
+A body is analysed where Print Analysis analyses it (its first shown occurrence, else its first; a mirroring placement keeps its triangles facing out), so triangles are in design coordinates. A body that is gone, a pull reference that cannot be found or a mesh the kernel cannot make answers `{"error": ...}`; an angle out of range or an unknown field is refused. It runs as a model job ([Long live queries as model jobs](../topics/long-live-queries-as-model-jobs.md)) and stops when the job is cancelled. Results are kept by the body's shape, its placement, the mesh tolerance, the pull and the angle (the print cache), so showing an analysis again computes nothing. `model_render`'s `draft` overlay (docs/mcp.md) draws the `under` class and reports the other two in numbers (`positive_area`, `negative_area`).
 
 In the application: Inspect › Draft Analysis (app/COMMANDS.md "Draft Analysis").

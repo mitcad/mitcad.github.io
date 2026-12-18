@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Update Link's preview and Re-attach – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
+<main>
+<h1 id="update-links-preview-and-re-attach">Update Link's preview and Re-attach</h1>
+<p><strong>Update Link's preview.</strong> <code>update_link</code> with <code>&quot;hold_if_breaking&quot;: true</code> does not make an update that would leave items broken: the answer says <code>&quot;held&quot;: true</code> with them in <code>broken</code>, found as the update itself finds them; the design and its undo history stay as they were. Either way the answer lists <code>broken</code>: each <code>{&quot;kind&quot;, &quot;name&quot;}</code>, <code>kind</code> one of <code>joint</code>, <code>as_built_joint</code>, <code>constraint</code>, <code>motion_link</code>, <code>feature</code> (with <code>feature</code>, its uid), <code>annotation</code> (the model's) or <code>drawing_annotation</code> (with <code>drawing</code>, <code>sheet</code>, <code>annotation</code> (its number) and <code>type</code>). An update asked to hold that breaks nothing is made.</p>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;update_link&quot;, &quot;component&quot;: &quot;Brace&quot;, &quot;hold_if_breaking&quot;: true}
+→ {&quot;updated&quot;: [&quot;C1&quot;], &quot;held&quot;: true, &quot;messages&quot;: [], &quot;layers_left_out&quot;: [],
+   &quot;broken&quot;: [{&quot;kind&quot;: &quot;drawing_annotation&quot;, &quot;name&quot;: &quot;Drawing1&quot;, &quot;drawing&quot;: &quot;D1&quot;,
+               &quot;sheet&quot;: &quot;Sheet1&quot;, &quot;annotation&quot;: 3, &quot;type&quot;: &quot;linear&quot;}]}</code></pre>
+<p><strong>Re-attach.</strong> A face gone with a proposal (<a href="../topics/faces-of-a-linked-design-followed-when-it-is-read-again.html">Faces of a linked design followed when it is read again</a>) is put into what used it only when asked:</p>
+<div class="table"><table>
+<thead><tr><th>Command</th><th>Fields</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>reattach_feature</code></td><td><code>uid</code> (a feature)</td><td>puts the proposed faces into the feature's definition, everything else of it (its parameters, offsets, limits) as it was; one undo step <code>Re-attach &lt;name&gt;</code>. Refused with nothing changed when none of its faces has a proposal (&quot;Joint1 uses no geometry of a linked design that another was proposed for; pick it again in its panel&quot;)</td></tr>
+</tbody></table></div>
+<div class="table"><table>
+<thead><tr><th>Query</th><th>Fields</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>reattach_proposal</code></td><td><code>pick</code> (any JSON: a drawing's pick, a joint's origin, a feature's definition, a face's name)</td><td><code>pick</code> with each face marked gone replaced by the face proposed for it, also inside edges' and vertices' names, or <code>null</code> when none is proposed</td></tr>
+<tr><td><code>link_update_preview</code></td><td><code>component</code> and <code>base</code>, as <code>update_link</code> takes them</td><td>what <code>update_link</code> would do, without changing anything, made or not: <code>updated</code> (the components it would update), <code>messages</code> (with the lines of the faces it would mark as gone), <code>layers_left_out</code> and <code>broken</code>. File IO, as <code>update_link</code></td></tr>
+</tbody></table></div>
+<pre><code class="language-json">{&quot;query&quot;: &quot;reattach_proposal&quot;, &quot;pick&quot;: {&quot;occurrence&quot;: &quot;Brace:1&quot;, &quot;geometry&quot;: &quot;F3:replaced(F3:import(4))&quot;}}
+{&quot;cmd&quot;: &quot;reattach_feature&quot;, &quot;uid&quot;: &quot;F12&quot;}</code></pre>
+<p>A drawing's annotation takes its new pick through <code>edit_drawing_annotation</code>'s <code>picks</code>, its format, tolerance, place and texts kept.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
+</body>
+</html>

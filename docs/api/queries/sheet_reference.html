@@ -7,11 +7,11 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="sheet_reference"><code>sheet_reference</code></h1>
 <p>Tells what a picked face or edge of a sheet-metal body stands for: the panel, bend or wall and the boundary it belongs to.</p>
-<p>A query of <a href="../topics/sheet-metal-command-ui-and-flat-pattern-dxf.html#picks-as-semantic-references">Sheet-metal command UI and Flat Pattern DXF › Picks as semantic references</a>. Asked as <code>{&quot;query&quot;: &quot;sheet_reference&quot;, …}</code>.</p>
+<p>A query of <a href="../topics/queries.html#sheet_reference">Queries › sheet_reference</a>. Asked as <code>{&quot;query&quot;: &quot;sheet_reference&quot;, …}</code>.</p>
 <h2 id="fields">Fields</h2>
 <p>The reference's text below describes its fields.</p>
 <h2 id="example">Example</h2>
@@ -30,28 +30,40 @@
   &quot;edge&quot;: &quot;E{F3:sheet_front(0)|F3:sheet_side0(F2:sheet_curve(c2[c1,c3]))}&quot;,
   &quot;query&quot;: &quot;sheet_reference&quot;
 }</code></pre>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li>With no point picked, a given <code>boundary</code> chooses the piece (the answer's <code>boundary</code> is the stored one) or the query refuses a stored piece that is gone (<code>the selected piece of the sheet's edge is no longer there: select the edge again</code>); without either, <code>piece</code> is left out, <code>straight</code> says whether the pieces are all straight (so the Flange's own refusal reaches the panel), and the feature reports the ambiguity.</li></ul>
 <h2 id="in-the-reference">In the reference</h2>
-<pre><code class="language-json">{&quot;query&quot;:&quot;sheet_reference&quot;,&quot;body&quot;:&quot;F3.b0&quot;,&quot;face&quot;:&quot;F3:sheet_side0(F2:sheet_curve(c2[c1,c3]))&quot;}
-{&quot;query&quot;:&quot;sheet_reference&quot;,&quot;body&quot;:&quot;F3.b0&quot;,&quot;edge&quot;:&quot;E{F3:sheet_front(0)|F3:sheet_side0(F2:sheet_curve(c2[c1,c3]))}&quot;,&quot;at&quot;:[5,10,0]}
-{&quot;query&quot;:&quot;sheet_seam&quot;,&quot;body&quot;:&quot;F3.b0&quot;,&quot;stationary&quot;:{&quot;feature&quot;:&quot;F3&quot;,&quot;slot&quot;:0},&quot;moving&quot;:{&quot;feature&quot;:&quot;F3&quot;,&quot;slot&quot;:1}}</code></pre>
-<p><code>sheet_reference</code> names what a face or edge of a sheet body picked in the view stands for. Sheet faces are named by their domains: <code>sheet_front(&lt;slot&gt;)</code> and <code>sheet_back</code> for a panel, <code>sheet_bend_front</code>/<code>sheet_bend_back</code> for a bend, and <code>sheet_side&lt;slot&gt;(&lt;curve&gt;)</code> (<code>sheet_bend_side</code> on a bend) for the wall along a boundary curve, whose key is <code>&lt;S&gt;:sheet_curve(&lt;segment&gt;)</code> for a sketch curve or <code>&lt;G&gt;:sheet_curve(&lt;slot&gt;)</code> for a generated one. The answer has <code>body</code> and <code>domain</code> (<code>{kind, id}</code>); a wall, or the edge between a wall and its own panel's surface, adds <code>boundary</code> (the Flange/Bend form <code>{panel, curve, piece?}</code>), <code>pieces</code> (how many pieces of the curve the panel has) and <code>straight</code>; the edge between two walls of one panel adds <code>corner</code> (the Corner Round/Chamfer form, incoming and outgoing in the contour's direction, with pieces when the curves have several) and <code>straight</code>. When a curve has several pieces, <code>at</code> (a point of the pick in the body's coordinates) chooses the nearest (and the answer's <code>boundary</code> carries the chart point <code>at</code> where the piece number alone leaves several, an edit sends the stored <code>boundary</code> with the query to keep its piece); without it <code>piece</code> is left out and the feature reports the ambiguity. The kernel joins the coplanar caps of panels that meet at a seam into one face named after one of them: on a panel's surface, an <code>at</code> outside the named panel's material that lies on another panel's surface picks that panel. A face of another kind, a domain the sheet does not have or a body that is no sheet at the marker fail. <code>sheet_seam</code> gives the two boundaries of the registered seam two panels share (a coplanar seam a Bend can fold), stationary first; none or several fail.</p>
+<pre><code class="language-json">{&quot;query&quot;: &quot;sheet_reference&quot;,&quot;body&quot;:&quot;F3.b0&quot;,&quot;face&quot;:&quot;F3:sheet_side0(F2:sheet_curve(c2[c1,c3]))&quot;}
+{&quot;query&quot;: &quot;sheet_reference&quot;,&quot;body&quot;:&quot;F3.b0&quot;,&quot;edge&quot;:&quot;E{F3:sheet_front(0)|F3:sheet_side0(F2:sheet_curve(c2[c1,c3]))}&quot;,&quot;at&quot;:[5,10,0]}</code></pre>
+<p>What a face or edge of a sheet body picked in the view stands for, in the form the sheet features store (faces named by their domains: <a href="../topics/sheet-metal-bodies.html">Sheet-metal bodies</a>; the boundary form: <a href="../topics/sheet-metal-bodies.html#boundary-references">Boundary references</a>). Arguments: <code>body</code>, <code>face</code> or <code>edge</code>, optional <code>at</code> (a point of the pick in the body's coordinates) and optional <code>boundary</code> (a stored reference on the same wall, which an edit loads).</p>
+<ul>
+<li>The answer has <code>body</code> and <code>domain</code> (<code>{kind, id}</code>).</li>
+<li>A wall, or the edge between a wall and its own panel's surface, adds <code>boundary</code> (the Flange/Bend form <code>{panel, curve, piece?}</code>), <code>pieces</code> (how many pieces of the curve the panel has) and <code>straight</code>. For a straight boundary the answer gives its <code>axial</code> start and end, from which a flange's <code>width</code> (<code>middle</code>, <code>before</code>, <code>after</code>) is measured.</li>
+<li>A wall picked with <code>at</code> (a point picked on a straight edge) also answers how far along the edge it lies as <code>along</code> (0 at its start, 1 at its end as the face's outline runs), and gives the straight boundary's ends in its own direction as <code>line</code> (<code>{&quot;start&quot;: [x, y, z], &quot;end&quot;: [x, y, z]}</code>, on the face's front surface). A Rip's <code>single_point</code> <code>at</code> takes <code>along</code> (<a href="../topics/feature-definitions.html#sheet_rip"><code>sheet_rip</code></a>).</li>
+<li>The edge between two walls of one panel adds <code>corner</code> (the Corner Round/Chamfer form, incoming and outgoing in the contour's direction, with pieces when the curves have several) and <code>straight</code>.</li>
+<li>The edge between a panel's wall and a bend's side (<code>E{F6:sheet_bend_side0(…)|F6:sheet_side0(…)}</code>) answers the panel's corner between that wall and its tangent line to the bend.</li>
+<li>The edge between the side walls of two different panels whose names give no corner (a wall's side named after another panel whose side lies in one plane with it, as the far corner of a channel's second flange) is found by where the edge runs, as an edge named after an ordinary feature is: the panel corner whose thickness edge it is.</li>
+<li><strong>An edge in several pieces.</strong> When a curve has several pieces, <code>at</code> chooses the nearest, and the answer's <code>boundary</code> carries <code>at</code> (the middle of the picked piece, a point of the panel's chart) only where the piece number alone leaves several pieces (a flange's edge in several pieces: <a href="../topics/feature-definitions.html#sheet_flange"><code>sheet_flange</code></a>). With no point picked, a given <code>boundary</code> chooses the piece (the answer's <code>boundary</code> is the stored one) or the query refuses a stored piece that is gone (<code>the selected piece of the sheet's edge is no longer there: select the edge again</code>); without either, <code>piece</code> is left out, <code>straight</code> says whether the pieces are all straight (so the Flange's own refusal reaches the panel), and the feature reports the ambiguity.</li>
+<li><strong>Joined caps.</strong> The kernel joins the coplanar caps of panels that meet at a seam into one face named after one of them (on a flat sheet of several panels in one plane the whole front is one face). On a panel's surface, an <code>at</code> outside the named panel's material that lies on another panel's surface picks that panel. The edge between a panel's wall and such a face answers the wall's boundary, as for the edge between the wall and its own panel's surface (the panel named by the cap and the wall's panel lie in one plane), <code>straight</code> for a straight one.</li>
+<li>An edge an ordinary feature named (a thickness edge at a panel corner) is named by where it runs: the corner whose vertex it joins on the front and back surfaces. A straight edge such a feature named on a panel's front or back surface (the outline of material a Join added to a panel in its plane) is the boundary it runs along: the answer of a picked wall (<code>boundary</code>, <code>pieces</code>, <code>straight</code>, <code>axial</code>) with its <code>domain</code> and the <code>surface</code> it lies on (<code>front</code>, <code>back</code>), when exactly one straight boundary piece of the panels' charts holds both its ends. A planar face such a feature named, with <code>at</code>, is the panel whose surface holds that point on its material (<code>domain</code>).</li>
+<li>A face of another kind, a domain the sheet does not have, or a body that is no sheet at the marker fail.</li></ul>
+<p>It is an MCP read-only query.</p>
 <h2 id="also-described-in">Also described in</h2>
 <ul>
-<li><a href="../topics/extend-and-joins-that-stay-sheet.html">Extend and Joins that stay sheet</a></li>
-<li><a href="../topics/contour-flange-on-an-edge.html">Contour Flange on an edge</a></li>
-<li><a href="../topics/corner-seam-and-rip.html">Corner Seam and Rip</a></li>
-<li><a href="../topics/fillet-and-chamfer-on-sheet-corners-away-from-bends.html">Fillet and Chamfer on sheet corners away from bends</a></li>
-<li><a href="../topics/diagonal-corners-corner-rounds-at-an-arc-sheet-corners-by-where-they-run.html">Diagonal corners, corner rounds at an arc, sheet corners by where they run</a></li>
-<li><a href="../topics/corner-seam-over-bends-and-rip-at-a-picked-point.html">Corner Seam over bends and Rip at a picked point</a></li>
-<li><a href="../topics/pieces-of-one-edge-beside-a-partial-flange.html">Pieces of one edge beside a partial flange</a></li>
-<li><a href="../topics/a-flange-on-edges-that-do-not-meet.html">A flange on edges that do not meet</a></li>
-<li><a href="../topics/sheet-rules-and-base-face.html">Sheet rules and base Face</a></li>
-<li><a href="../topics/folded-sheet-features.html">Folded sheet features</a></li>
-<li><a href="../topics/folded-sheet-features.html#a-flange-on-several-edges">Folded sheet features › A flange on several edges</a></li>
-<li><a href="../topics/sheet-metal-command-ui-and-flat-pattern-dxf.html#the-edges-of-stored-corners">Sheet-metal command UI and Flat Pattern DXF › The edges of stored corners</a></li>
-<li><a href="../topics/sheet-metal-command-ui-and-flat-pattern-dxf.html#dxf-export">Sheet-metal command UI and Flat Pattern DXF › DXF export</a></li>
-<li><a href="../topics/mirrors-and-patterns-of-sheet-metal-bodies.html">Mirrors and patterns of sheet metal bodies</a></li></ul>
+<li><a href="../topics/feature-definitions.html#mirrors-and-patterns-of-sheet-metal-bodies">Feature definitions › Mirrors and patterns of sheet metal bodies</a></li>
+<li><a href="../topics/feature-definitions.html#sheet-corners-away-from-bends">Feature definitions › Sheet corners away from bends</a></li>
+<li><a href="../topics/sheet-metal-bodies.html">Sheet-metal bodies</a></li>
+<li><a href="../topics/sheet-metal-bodies.html#boundary-references">Sheet-metal bodies › Boundary references</a></li>
+<li><a href="../topics/sheet-metal-bodies.html#the-sheet-metal-command-ui">Sheet-metal bodies › The sheet-metal command UI</a></li>
+<li><a href="../topics/feature-definitions.html#sheet_bend">Feature definitions › sheet_bend</a></li>
+<li><a href="../topics/feature-definitions.html#sheet_extend">Feature definitions › sheet_extend</a></li>
+<li><a href="../topics/feature-definitions.html#sheet_corner_chamfer">Feature definitions › sheet_corner_chamfer</a></li>
+<li><a href="../topics/feature-definitions.html#sheet_corner_seam">Feature definitions › sheet_corner_seam</a></li>
+<li><a href="../topics/feature-definitions.html#sheet_rip">Feature definitions › sheet_rip</a></li>
+<li><a href="../topics/feature-definitions.html#sheet_contour_flange">Feature definitions › sheet_contour_flange</a></li>
+<li><a href="../topics/queries.html#sheet_corner_edges">Queries › sheet_corner_edges</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

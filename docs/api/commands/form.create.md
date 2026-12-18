@@ -2,7 +2,7 @@
 
 Adds a Form at the timeline marker: a body whose surface is the Catmull-Clark limit surface of a control cage made from a primitive (a solid when the cage is closed, a surface body when open).
 
-A command of [Form: subdivision surfaces from a control cage: `form` and `form.*`](../topics/form-subdivision-surfaces-from-a-control-cage-form-and-form.md). Run as `{"cmd": "form.create", …}`.
+A command of [Feature definitions › form › Form commands](../topics/feature-definitions.md#form-commands). Run as `{"cmd": "form.create", …}`.
 
 ## Fields
 
@@ -61,9 +61,15 @@ uid, name, vertices, faces (the stored half's counts), closed, error when the Fo
 
 ## In the reference
 
+```json
+{"cmd": "form.create", "primitive": {"type": "box", "size": [40, 30, 20], "segments": [2, 2, 1]}}
+{"cmd": "form.extrude", "form": "F1", "faces": [3], "distance": 10}
+{"cmd": "form.fill_hole", "form": "F1", "edge": [5, 6], "quads": true}
+```
+
 Every edit but `form.create` names its Form (`"form": "F3"`) and the vertices, edges and faces by their ids in the whole cage. On a symmetric cage an edit keeps the halves equal: a mirrored vertex moves its stored one by the mirror image of the motion, a vertex on the plane moves along the plane only, and extrusions and edge loops are made on the whole cage with their mirror images and the stored half cut from the result. An edit is one undo step (`Extrude in Form1`, `Insert Edge Loop in Form1`, ...); one that is refused (an id the cage does not have, a cage the edit would leave invalid) or whose Form would then fail to evaluate leaves the document as it was. With `preview` nothing changes: the answer has `preview`, the edited `cage` (as `form_cage` gives it) and its `limit` mesh (as `form_limit` gives it, 3 steps), for an editor's drag.
 
 ## Also described in
 
-- [Forms from imported cages](../topics/forms-from-imported-cages.md)
-- [Form: subdivision surfaces from a control cage: `form` and `form.*`](../topics/form-subdivision-surfaces-from-a-control-cage-form-and-form.md)
+- [Feature definitions › form › Form commands](../topics/feature-definitions.md#form-commands)
+- [Feature definitions › form › Forms from kept control cages](../topics/feature-definitions.md#forms-from-kept-control-cages)

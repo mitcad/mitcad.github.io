@@ -2,7 +2,7 @@
 
 Creases cage edges and makes vertices corners, or smooths them again; undo step Crease in <Form>.
 
-A command of [Form: subdivision surfaces from a control cage: `form` and `form.*`](../topics/form-subdivision-surfaces-from-a-control-cage-form-and-form.md). Run as `{"cmd": "form.crease", …}`.
+A command of [Feature definitions › form › Form commands](../topics/feature-definitions.md#form-commands). Run as `{"cmd": "form.crease", …}`.
 
 ## Fields
 

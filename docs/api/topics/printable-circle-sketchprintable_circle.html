@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Printable Circle: sketch.printable_circle – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
+<main>
+<h1 id="printable-circle-sketchprintable_circle">Printable Circle: sketch.printable_circle</h1>
+<p><code>sketch.printable_circle</code> draws the profile of a hole printed lying down: a circle with a pointed cap, so that the hole's top needs no support.</p>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;sketch.printable_circle&quot;, &quot;sketch&quot;: &quot;F1&quot;, &quot;center&quot;: [0, 0],
+ &quot;diameter&quot;: 12, &quot;cap_angle&quot;: &quot;120 deg&quot;}</code></pre>
+<ul>
+<li>Fields: <code>sketch</code>; <code>center</code>, a point input (an existing point <code>&quot;p3&quot;</code> is the centre; <code>[x, y]</code> makes one, its coordinates may be expressions); <code>diameter</code> (a value: a number in mm, a parameter's name or an expression); <code>cap_angle</code> (a value: a number in radians, a text with a unit such as <code>&quot;120 deg&quot;</code>, a parameter's name or an expression; 90 degrees when left out); <code>construction</code> (bool, default false: the outline is construction geometry; the axis is construction either way).</li>
+<li>It makes normal sketch entities that share their points: one major circular arc around the centre, counter-clockwise from the left tangent point round the bottom to the right one; two lines from the tip, each to one end of the arc; and a construction line from the centre to the tip. Constraints: each line <code>tangent</code> to the arc, the construction line <code>vertical</code> (the tip along the sketch's +Y). The tangent points of two tangents from one tip are always mirror images about the line through the centre and the tip, so the shape stays symmetric without a <code>symmetric</code> constraint, which would be redundant.</li>
+<li>Dimensions, both driving, each its own parameter (<code>Sketch1 diameter</code>, <code>Sketch1 cap angle</code>): the arc's <code>diameter</code>, and the <code>angle</code> between the two lines with <code>reverse_a</code> and <code>reverse_b</code> false, the interior angle at the tip. With the centre placed, the shape has 2 degrees of freedom left (its position), as a dimensioned circle has.</li>
+<li>Refused in words before anything is added: a diameter that is not more than 0 mm (<code>the diameter must be more than 0 mm, got 0 mm</code>) and a cap angle that is not more than 0° and less than 180° (<code>the cap angle must be more than 0° and less than 180°, got 180°</code>).</li>
+<li>Result: the sketch edit's answer; <code>made</code> the arc, then the line to the arc's end (the right one) and the line to its start (the left one); <code>dimensions</code> the diameter's, then the cap angle's. One undo step, <code>Add Printable Circle to Sketch1</code>.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
+</body>
+</html>

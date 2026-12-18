@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Names and ids of a linked design's bodies – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
+<main>
+<h1 id="names-and-ids-of-a-linked-designs-bodies">Names and ids of a linked design's bodies</h1>
+<ul>
+<li><strong>Names.</strong> A linked design's bodies take its names on <code>insert_component</code> and follow its renames on <code>update_link</code> / <code>update_links</code>, a name given here staying; this holds for surface and solid bodies alike.</li>
+<li><strong>Ids of a whole design.</strong> When the whole design is read again (<code>update_link</code>, <code>update_links</code>, opening, a design linked with its components, and <code>set_link_parts</code> back to the whole design), each body of the linked base feature that comes from the same body of the design as one before keeps that body's number (<code>&lt;feature&gt;.b&lt;number&gt;</code>); a body the design gained takes a number after every number the feature had, so the id of a body that went is given to none and what used it fails with its error instead of taking another body. The bodies are listed by their numbers, the gained ones last; no <code>number</code> is written while the numbers are the places. A link whose bodies record no source keeps numbering by places. <code>set_link_parts</code> from the whole design to chosen parts takes each body's number by its source too (<code>keep_source_numbers</code>, <code>number_from</code>).</li>
+<li><strong>Ids of chosen parts</strong> (Linked parts of a design): each part's bodies keep their numbers in the base feature and their face names where they can, so that what uses one part keeps working when another part is taken out or added; a whole-design link switched to parts gives each part's bodies the ids they had in the whole design (while the file is unchanged). A chosen root body keeps its number by where it comes from in the design, so a row that hides or suppresses a root body before it, or a file that gained one, gives it no other id; a body chosen anew takes its place among the design's shown root bodies, after those kept.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
+</body>
+</html>

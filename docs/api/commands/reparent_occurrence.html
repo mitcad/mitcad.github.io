@@ -7,11 +7,11 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="reparent_occurrence"><code>reparent_occurrence</code></h1>
 <p>Moves an occurrence (and others of the same parent) under another parent, staying where it is in space.</p>
-<p>A command of <a href="../topics/components-and-occurrences.html#component-commands-and-queries">Components and occurrences › Component commands and queries</a>. Run as <code>{&quot;cmd&quot;: &quot;reparent_occurrence&quot;, …}</code>.</p>
+<p>A command of <a href="../topics/moving-features-and-occurrences-between-components.html#moving-an-occurrence-to-another-parent">Moving features and occurrences between components › Moving an occurrence to another parent</a>. Run as <code>{&quot;cmd&quot;: &quot;reparent_occurrence&quot;, …}</code>.</p>
 <h2 id="fields">Fields</h2>
 <div class="table"><table>
 <thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
@@ -35,18 +35,26 @@
 }</code></pre>
 <h2 id="result">Result</h2>
 <p>as model_reference {&quot;section&quot;: &quot;Moving an occurrence to another parent&quot;} says.</p>
-<p>see Moving an occurrence to another parent</p>
+<p><code>occurrence</code>, <code>component</code>, <code>path</code> (the new uid path), <code>path_name</code> (the names below the root), <code>parent</code> (the component), <code>updated</code> (the references that followed it), <code>features</code> (the features that place it and went with it), <code>moved</code> (each moved occurrence's <code>occurrence</code>, <code>component</code>, <code>path</code> and <code>path_name</code>, the first one first; the other fields are the first one's)</p>
+<h2 id="in-the-reference">In the reference</h2>
+<p><code>reparent_occurrence</code> moves one occurrence, with its component and everything placed in it, under another parent: the root or a placed component. It is a hierarchy move, not a copy: the occurrence keeps its uid, number, name, light bulb and grounding, its component keeps its uid, features, bodies, parameters and history. Only its parent changes, and its own placement, to <code>inverse(new_parent_world) * old_parent_world * placement</code> so that it stays where it is in the design at the timeline marker (through the parents the old and the new way do not share; translated and rotated parents alike).</p>
+<pre><code class="language-json">{&quot;cmd&quot;:&quot;reparent_occurrence&quot;,&quot;occurrence&quot;:&quot;O1/O2&quot;,&quot;parent&quot;:&quot;&quot;}
+{&quot;cmd&quot;:&quot;reparent_occurrence&quot;,&quot;occurrence&quot;:&quot;O2&quot;,&quot;with&quot;:[&quot;O3&quot;,&quot;O1&quot;],&quot;parent&quot;:&quot;O4&quot;}
+{&quot;query&quot;:&quot;reparent_occurrence&quot;,&quot;occurrence&quot;:&quot;O1/O2&quot;,&quot;parent&quot;:&quot;&quot;}</code></pre>
 <h2 id="also-described-in">Also described in</h2>
 <ul>
-<li><a href="../topics/curve-on-face-over-several-faces-through-copies-moves-saves-and-replacements.html">Curve on Face over several faces through copies, moves, saves and replacements</a></li>
-<li><a href="../topics/sketch-profiles-of-other-components-through-copies-moves-saves-and-replacements.html">Sketch profiles of other components through copies, moves, saves and replacements</a></li>
-<li><a href="../topics/free-move-by-values.html">Free Move by values</a></li>
-<li><a href="../topics/moving-an-occurrence-to-another-parent.html">Moving an occurrence to another parent</a></li>
-<li><a href="../topics/folders-of-a-components-occurrences.html">Folders of a component's occurrences</a></li>
-<li><a href="../topics/linked-parts-of-a-design.html">Linked parts of a design</a></li>
+<li><a href="../topics/geometry-of-other-components.html#profile-links-through-copies-moves-saves-and-replacements">Geometry of other components › Sketch profiles of another component › Profile links through copies, moves, saves and replacements</a></li>
+<li><a href="../topics/feature-definitions.html#curve-on-face-carried-through-copies-moves-saves-and-replacements">Feature definitions › curve_on_face › Curve on Face carried through copies, moves, saves and replacements</a></li>
 <li><a href="../topics/selection-sets.html">Selection sets</a></li>
-<li><a href="../topics/interference-checks-kept-in-the-document.html">Interference checks kept in the document</a></li></ul>
+<li><a href="../topics/interference.html#interference-checks-kept-in-the-document">Interference › Interference checks kept in the document</a></li>
+<li><a href="../topics/feature-definitions.html#free-move-by-values-and-its-pivot">Feature definitions › move › Free move by values and its pivot</a></li>
+<li><a href="../topics/components-and-occurrences.html">Components and occurrences</a></li>
+<li><a href="../topics/components-and-occurrences.html#free-move-by-values">Components and occurrences › Free Move by values</a></li>
+<li><a href="../topics/folders-and-order-of-occurrences.html#folders-of-a-components-occurrences">Folders and order of occurrences › Folders of a component's occurrences</a></li>
+<li><a href="../topics/moving-features-and-occurrences-between-components.html">Moving features and occurrences between components</a></li>
+<li><a href="../topics/moving-features-and-occurrences-between-components.html#moving-an-occurrence-to-another-parent">Moving features and occurrences between components › Moving an occurrence to another parent</a></li>
+<li><a href="../topics/interference-checks.html#interference-checks-kept-as-analyses">Interference checks › Interference checks kept as analyses</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

@@ -7,11 +7,11 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="transfer_bodies"><code>transfer_bodies</code></h1>
 <p>Body Transfer: moves bodies into an existing component on the timeline.</p>
-<p>A command of <a href="../topics/body-transfers.html">Body transfers</a>. Run as <code>{&quot;cmd&quot;: &quot;transfer_bodies&quot;, …}</code>.</p>
+<p>A command of <a href="../topics/moving-features-and-occurrences-between-components.html#body-transfers-body_transfer">Moving features and occurrences between components › Body transfers: body_transfer</a>. Run as <code>{&quot;cmd&quot;: &quot;transfer_bodies&quot;, …}</code>.</p>
 <h2 id="fields">Fields</h2>
 <div class="table"><table>
 <thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
@@ -34,18 +34,16 @@
 }</code></pre>
 <h2 id="result">Result</h2>
 <p>uid, name (the transfer feature), component, component_name, bodies. The transfer_bodies query lists the components they can go into.</p>
-<p><code>uid</code>, <code>name</code>, <code>component</code>, <code>component_name</code>, <code>bodies</code></p>
-<h2 id="refusals-and-errors">Refusals and errors</h2>
-<ul>
-<li>Refused, changing nothing, when the bodies are not of one component at the marker, the destination is their component, a linked component or a library part, the policy refuses it, or the transfer (or a feature that worked before) would fail.</li>
-<li>Features after the marker are not computed: one of the source that works on a moved body later fails when the marker passes it, with the reason above.</li></ul>
+<p><code>uid</code>, <code>name</code> (the transfer feature's), <code>component</code>, <code>component_name</code>, <code>bodies</code></p>
 <h2 id="in-the-reference">In the reference</h2>
-<p><code>transfer_bodies</code> adds the feature at the marker in the destination, one undo step <code>Move Body1 into Bracket</code> (<code>Move 2 bodies into Bracket</code>). Refused, changing nothing, when the bodies are not of one component at the marker, the destination is their component, a linked component or a library part, the policy refuses it, or the transfer (or a feature that worked before) would fail. Features after the marker are not computed: one of the source that works on a moved body later fails when the marker passes it, with the reason above.</p>
+<p>A <code>body_transfer</code> feature moves bodies of another component into its own component, an existing one, at its point of the timeline. <a href="../topics/moving-features-and-occurrences-between-components.html#moving-features-into-components">Moving features into components</a> moves the features that made the bodies, as if they had been made in the destination; Create Components from Bodies makes a new component of each body. A body transfer moves only the bodies, from where it is on the timeline:</p>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;transfer_bodies&quot;, &quot;bodies&quot;: [&quot;F2.b0&quot;], &quot;destination&quot;: {&quot;component&quot;: &quot;C2&quot;, &quot;occurrence&quot;: &quot;O1&quot;}}
+{&quot;query&quot;: &quot;transfer_bodies&quot;, &quot;bodies&quot;: [&quot;F2.b0&quot;]}</code></pre>
 <h2 id="also-described-in">Also described in</h2>
 <ul>
-<li><a href="../topics/body-transfers.html">Body transfers</a></li>
-<li><a href="../topics/selection-sets.html">Selection sets</a></li></ul>
+<li><a href="../topics/selection-sets.html">Selection sets</a></li>
+<li><a href="../topics/moving-features-and-occurrences-between-components.html#body-transfers-body_transfer">Moving features and occurrences between components › Body transfers: body_transfer</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

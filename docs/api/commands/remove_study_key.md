@@ -2,7 +2,7 @@
 
 Removes a joint motion's key at a step, or every key of the motion.
 
-A command of [Motion studies and contact sets](../topics/motion-studies-and-contact-sets.md). Run as `{"cmd": "remove_study_key", …}`.
+A command of [Motion studies and contact sets › Motion study and contact set commands and queries](../topics/motion-studies-and-contact-sets.md#motion-study-and-contact-set-commands-and-queries). Run as `{"cmd": "remove_study_key", …}`.
 
 ## Fields
 
@@ -26,7 +26,15 @@ A command of [Motion studies and contact sets](../topics/motion-studies-and-cont
 }
 ```
 
+## Result
+
+`{}`; a key left without points goes; a key or point that is not there is refused; undo step `Remove Key in Study1`
+
+## Refusals and errors
+
+- `{}`; a key left without points goes; a key or point that is not there is refused; undo step `Remove Key in Study1`
+
 ## Also described in
 
 - [Commands › Timeline and parameters › Feature names are not unique](../topics/commands.md#feature-names-are-not-unique)
-- [A linked design's part frames and study keys of flexible occurrences](../topics/a-linked-designs-part-frames-and-study-keys-of-flexible-occurrences.md)
+- [Motion study keys for a flexible occurrence](../topics/motion-study-keys-for-a-flexible-occurrence.md)

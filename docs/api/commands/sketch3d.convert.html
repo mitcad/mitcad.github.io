@@ -7,11 +7,11 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="sketch3dconvert"><code>sketch3d.convert</code></h1>
 <p>Turns a planar sketch into a 3D sketch in place.</p>
-<p>A command of <a href="../topics/3d-sketches-spatial_sketch-and-sketch3d.html#turning-a-planar-sketch-into-a-3d-sketch">3D sketches: <code>spatial_sketch</code> and <code>sketch3d</code> › Turning a planar sketch into a 3D sketch</a>. Run as <code>{&quot;cmd&quot;: &quot;sketch3d.convert&quot;, …}</code>.</p>
+<p>A command of <a href="../topics/3d-sketch-commands.html#turning-a-planar-sketch-into-a-3d-sketch">3D sketch commands › Turning a planar sketch into a 3D sketch</a>. Run as <code>{&quot;cmd&quot;: &quot;sketch3d.convert&quot;, …}</code>.</p>
 <h2 id="fields">Fields</h2>
 <div class="table"><table>
 <thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
@@ -24,23 +24,22 @@
   &quot;sketch&quot;: &quot;F1&quot;
 }</code></pre>
 <h2 id="result">Result</h2>
-<p>the same feature as a 3D sketch with its ids kept: <code>kept</code>, <code>in_plane</code>, <code>coincident</code>, <code>fixes</code>, <code>on_sketch_plane</code>, <code>attachments</code>, <code>references</code>, <code>dropped</code>, <code>rewritten</code>, <code>midpoints</code> (when a dimension measured from a midpoint) and <code>status</code> (below); refused as a whole, naming the features in the way</p>
+<p>the same feature as a 3D sketch with its ids kept: <code>uid</code>, <code>name</code>, <code>type</code> (<code>spatial_sketch</code>), <code>kept</code> {<code>points</code>, <code>curves</code>, <code>texts</code>, <code>constraints</code>, <code>dimensions</code>} (the planar ids kept), <code>in_plane</code> (the constraints and dimensions kept in plane), <code>coincident</code> (kept as 3D coincidences), <code>fixes</code> (the new in-plane fixes), <code>on_sketch_plane</code> {<code>relation</code>, <code>points</code>}, <code>attachments</code> (made for linked projections), <code>references</code> (projected curves made reference curves), <code>dropped</code> (points of those curves that nothing else used), <code>rewritten</code> [{<code>uid</code>, <code>name</code>}], <code>planar</code> (what it keeps in the plane, below), <code>midpoints</code> (points made at midpoints, below; left out when none) and <code>status</code> (as an edit's); refused as a whole, naming the features in the way</p>
 <h2 id="refusals-and-errors">Refusals and errors</h2>
 <ul>
-<li>the same feature as a 3D sketch with its ids kept: <code>kept</code>, <code>in_plane</code>, <code>coincident</code>, <code>fixes</code>, <code>on_sketch_plane</code>, <code>attachments</code>, <code>references</code>, <code>dropped</code>, <code>rewritten</code>, <code>midpoints</code> (when a dimension measured from a midpoint) and <code>status</code> (below); refused as a whole, naming the features in the way</li></ul>
+<li>the same feature as a 3D sketch with its ids kept: <code>uid</code>, <code>name</code>, <code>type</code> (<code>spatial_sketch</code>), <code>kept</code> {<code>points</code>, <code>curves</code>, <code>texts</code>, <code>constraints</code>, <code>dimensions</code>} (the planar ids kept), <code>in_plane</code> (the constraints and dimensions kept in plane), <code>coincident</code> (kept as 3D coincidences), <code>fixes</code> (the new in-plane fixes), <code>on_sketch_plane</code> {<code>relation</code>, <code>points</code>}, <code>attachments</code> (made for linked projections), <code>references</code> (projected curves made reference curves), <code>dropped</code> (points of those curves that nothing else used), <code>rewritten</code> [{<code>uid</code>, <code>name</code>}], <code>planar</code> (what it keeps in the plane, below), <code>midpoints</code> (points made at midpoints, below; left out when none) and <code>status</code> (as an edit's); refused as a whole, naming the features in the way</li></ul>
 <h2 id="in-the-reference">In the reference</h2>
 <pre><code class="language-json">{&quot;cmd&quot;: &quot;sketch3d.convert&quot;, &quot;sketch&quot;: &quot;F1&quot;}</code></pre>
 <p>→ <code>{&quot;uid&quot;: &quot;F1&quot;, &quot;name&quot;: &quot;Sketch1&quot;, &quot;type&quot;: &quot;spatial_sketch&quot;, &quot;kept&quot;: {&quot;points&quot;: [&quot;p5&quot;, &quot;p6&quot;, &quot;p7&quot;, &quot;p8&quot;], &quot;curves&quot;: [&quot;c1&quot;, &quot;c2&quot;, &quot;c3&quot;, &quot;c4&quot;], &quot;texts&quot;: [], &quot;constraints&quot;: [&quot;k1&quot;, &quot;k2&quot;, &quot;k3&quot;, &quot;k4&quot;], &quot;dimensions&quot;: [&quot;k5&quot;, &quot;k6&quot;]}, &quot;in_plane&quot;: [&quot;k1&quot;, &quot;k2&quot;, &quot;k3&quot;, &quot;k4&quot;, &quot;k5&quot;, &quot;k6&quot;], &quot;coincident&quot;: [], &quot;fixes&quot;: [&quot;k7&quot;], &quot;on_sketch_plane&quot;: {&quot;relation&quot;: &quot;k8&quot;, &quot;points&quot;: [&quot;p5&quot;, &quot;p6&quot;, &quot;p7&quot;, &quot;p8&quot;]}, &quot;attachments&quot;: [], &quot;references&quot;: [], &quot;dropped&quot;: [], &quot;rewritten&quot;: [], &quot;status&quot;: {&quot;dof&quot;: 0, &quot;fully_constrained&quot;: true, ...}}</code></p>
 <p>The app's Sketch Palette has a <code>3D Sketch</code> box for the open sketch, and the Browser's and timeline's menus of a planar sketch <code>Convert to 3D Sketch</code>; an agent's <code>sketch3d.convert</code> of the sketch it has open switches the editor the same way.</p>
 <h2 id="also-described-in">Also described in</h2>
 <ul>
-<li><a href="../topics/convert-to-3d-sketch-with-dimensions-from-a-midpoint.html">Convert to 3D Sketch with dimensions from a midpoint</a></li>
-<li><a href="../topics/symmetry-about-a-center-imports-drags-and-3d-sketches.html">Symmetry about a center: imports, drags and 3D sketches</a></li>
-<li><a href="../topics/a-3d-equation-curve-through-a-move-or-a-projection-and-a-pipe-wider-than-its-near-pass.html">A 3D Equation Curve through a Move or a projection, and a Pipe wider than its near pass</a></li>
-<li><a href="../topics/3d-sketches-spatial_sketch-and-sketch3d.html">3D sketches: <code>spatial_sketch</code> and <code>sketch3d</code></a></li>
-<li><a href="../topics/3d-sketches-spatial_sketch-and-sketch3d.html#turning-a-planar-sketch-into-a-3d-sketch">3D sketches: <code>spatial_sketch</code> and <code>sketch3d</code> › Turning a planar sketch into a 3D sketch</a></li>
-<li><a href="../topics/3d-sketches-spatial_sketch-and-sketch3d.html#curves-of-3d-sketches-that-grow-walls-and-surfaces">3D sketches: <code>spatial_sketch</code> and <code>sketch3d</code> › Curves of 3D sketches that grow walls and surfaces</a></li></ul>
+<li><a href="../topics/kinds-of-sketch-constraints.html#symmetry-about-a-center-point">Kinds of sketch constraints › Symmetry about a center point</a></li>
+<li><a href="../topics/feature-definitions.html#curves-of-a-3d-sketch-that-grow-walls-and-surfaces">Feature definitions › spatial_sketch › Curves of a 3D sketch that grow walls and surfaces</a></li>
+<li><a href="../topics/feature-definitions.html#an-equation-curve-through-a-move-or-a-projection-and-a-pipes-near-pass">Feature definitions › equation_curve › An equation curve through a Move or a projection, and a Pipe's near pass</a></li>
+<li><a href="../topics/3d-sketch-commands.html#turning-a-planar-sketch-into-a-3d-sketch">3D sketch commands › Turning a planar sketch into a 3D sketch</a></li>
+<li><a href="../topics/3d-sketch-commands.html#dimensions-from-a-midpoint-in-a-conversion">3D sketch commands › Turning a planar sketch into a 3D sketch › Dimensions from a midpoint in a conversion</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

@@ -19,12 +19,12 @@ The reference has no example of it.
 
 ## Result
 
-where the seat puts a part at the timeline marker, in that component's coordinates: `origin`, `axis` (unit, into the shaft or hole), `end` (the end measured from), `diameter`, `length` (the cylindrical face's along the axis), `hole` (a hole's wall); an error when the shaft is not round or does not resolve
+where the seat puts a part at the timeline marker, in that component's coordinates: `origin`, `axis` (unit, into the shaft or hole), `end` (the end measured from), `diameter` (null on an axis on its own), `length` (the cylindrical face's along the axis), `hole` (a hole's wall); an error when the shaft is not round or does not resolve
 
 ## Also described in
 
-- [Gears](../topics/gears.md)
-- [Pulleys](../topics/pulleys.md)
-- [Printable bearings](../topics/printable-bearings.md)
+- [Gears › gear](../topics/gears.md#gear)
+- [Pulleys › pulley](../topics/pulleys.md#pulley)
+- [Placement by picked geometry › The `at` placement](../topics/placement-by-picked-geometry.md#the-at-placement)
 - [Placement by picked geometry › Gear Pair](../topics/placement-by-picked-geometry.md#gear-pair)
-- [Placement by picked geometry › Belt Drive](../topics/placement-by-picked-geometry.md#belt-drive)
+- [Printable bearings](../topics/printable-bearings.md)

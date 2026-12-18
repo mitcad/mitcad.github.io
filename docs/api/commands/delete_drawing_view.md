@@ -25,9 +25,19 @@ A command of [Drawings in the design](../topics/drawings-in-the-design.md). Run 
 
 drawing, deleted (the views' ids).
 
-`deleted`: the view and the views that come from it; undo step `Delete view 3 of Drawing1`
+`drawing`, `deleted`: the view and the views that come from it; undo step `Delete view 3 of Drawing1`
+
+## Refusals and errors
+
+- On a cut sheet ([Cut sheets](../topics/cut-sheets.md)) the generic commands work on its parts as on views: `edit_drawing_view` with `place`, `move` or `rotation` (any other field is refused), `delete_drawing_view`, `edit_drawing` (its name) and `delete_drawing`; `add_drawing_view` is refused.
+
+## In the reference
+
+On a cut sheet ([Cut sheets](../topics/cut-sheets.md)) the generic commands work on its parts as on views: `edit_drawing_view` with `place`, `move` or `rotation` (any other field is refused), `delete_drawing_view`, `edit_drawing` (its name) and `delete_drawing`; `add_drawing_view` is refused. `export_drawing` with the cut sheet as `drawing` writes it as `export_cut_sheet` does, without labels.
 
 ## Also described in
 
-- [Drawing views oriented in their component, and linked drawing views › Linked drawing views](../topics/drawing-views-oriented-in-their-component-and-linked-drawing-views.md#linked-drawing-views)
-- [Cut sheets](../topics/cut-sheets.md)
+- [Drawings in the design](../topics/drawings-in-the-design.md)
+- [Views](../topics/views.md)
+- [Views › Linked drawing views](../topics/views.md#linked-drawing-views)
+- [Cut sheets › Cut sheet parts](../topics/cut-sheets.md#cut-sheet-parts)

@@ -2,7 +2,7 @@
 
 Deletes a CAM operation.
 
-A command of [CAM: setups, operations and machines](../topics/cam-setups-operations-and-machines.md). Run as `{"cmd": "cam_operation_delete", …}`.
+A command of [CAM: setups, operations and machines › CAM setup and operation commands](../topics/cam-setups-operations-and-machines.md#cam-setup-and-operation-commands). Run as `{"cmd": "cam_operation_delete", …}`.
 
 ## Fields
 
@@ -25,4 +25,4 @@ A command of [CAM: setups, operations and machines](../topics/cam-setups-operati
 
 ## Also described in
 
-- [CAM: manual G-code in a lathe setup](../topics/cam-manual-g-code-in-a-lathe-setup.md)
+- [CAM: manual G-code › Manual G-code in a lathe setup](../topics/cam-manual-g-code.md#manual-g-code-in-a-lathe-setup)

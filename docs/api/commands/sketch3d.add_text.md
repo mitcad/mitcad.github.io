@@ -2,7 +2,7 @@
 
 A plane-bound text.
 
-A command of [3D sketches: `spatial_sketch` and `sketch3d` › Plane-bound shapes of 3D sketches](../topics/3d-sketches-spatial_sketch-and-sketch3d.md#plane-bound-shapes-of-3d-sketches). Run as `{"cmd": "sketch3d.add_text", …}`.
+A command of [3D sketch commands › Drawing in a 3D sketch](../topics/3d-sketch-commands.md#drawing-in-a-3d-sketch). Run as `{"cmd": "sketch3d.add_text", …}`.
 
 ## Fields
 
@@ -40,8 +40,9 @@ A command of [3D sketches: `spatial_sketch` and `sketch3d` › Plane-bound shape
 
 ## Result
 
-`made` [`t5`], `texts`
+`made` [`t5`], `texts`; `Add Text`. A 3D sketch's text has no path, and no command edits it after it is made
 
 ## Also described in
 
-- [QR code module size and corner as parameters](../topics/qr-code-module-size-and-corner-as-parameters.md)
+- [Sketch commands › Sketch texts and QR codes › QR codes](../topics/sketch-commands.md#qr-codes)
+- [Sketch commands › Sketch texts and QR codes › Text on a path across the curve](../topics/sketch-commands.md#text-on-a-path-across-the-curve)

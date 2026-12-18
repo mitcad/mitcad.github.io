@@ -2,7 +2,7 @@
 
 Changes an explode view: renames it, replaces its steps, adds, changes, removes or moves one, or turns every step's trail lines on or off.
 
-A command of [Exploded views](../topics/exploded-views.md). Run as `{"cmd": "edit_explode_view", …}`.
+A command of [Exploded views › Explode view commands and queries](../topics/exploded-views.md#explode-view-commands-and-queries). Run as `{"cmd": "edit_explode_view", …}`.
 
 ## Fields
 
@@ -46,7 +46,7 @@ A command of [Exploded views](../topics/exploded-views.md). Run as `{"cmd": "edi
 
 name.
 
-Effect: one undo step `Edit Explode1` (`Rename Explode1` for a rename alone); nothing changed, no undo step; result `name`
+`name`; one undo step `Edit Explode1` (`Rename Explode1` for a rename alone); nothing changed, no undo step. One change of the steps a command: two of `steps`, `step`, `add_step`, `remove_step` and `move_step` together are refused in words, as is an index the view has no step for
 
 ## Refusals and errors
 
@@ -54,8 +54,16 @@ Effect: one undo step `Edit Explode1` (`Rename Explode1` for a rename alone); no
 
 ## In the reference
 
-In the application: Explode (the Assemble group) and the Browser's Exploded Views folder (app/COMMANDS.md "Exploded views").
+```json
+{"cmd": "add_explode_view", "name": "Apart",
+ "steps": [{"occurrences": ["Lid:1"], "distance": 40, "direction": "z"},
+           {"occurrences": ["Lid:1"], "angle": 90, "axis": "x"}]}
+{"cmd": "edit_explode_view", "name": "Apart", "step": 0, "set": {"distance": "60 mm"}}
+{"cmd": "edit_explode_view", "name": "Apart", "move_step": 1, "to": 0}
+{"cmd": "auto_explode", "factor": 1.5}
+```
 
 ## Also described in
 
-- [Exploded views](../topics/exploded-views.md)
+- [Exploded views › Explode view commands and queries](../topics/exploded-views.md#explode-view-commands-and-queries)
+- [Exploded views › Exploded views in the design file and the application](../topics/exploded-views.md#exploded-views-in-the-design-file-and-the-application)

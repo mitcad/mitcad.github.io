@@ -2,7 +2,7 @@
 
 Gives a property form's fields filled in for a component, occurrence or body: its values, else the defaults; with values, the problems that keep them from being applied, by field.
 
-A query of [Property forms](../topics/property-forms.md). Asked as `{"query": "property_form", …}`.
+A query of [Properties › Property forms](../topics/properties.md#property-forms). Asked as `{"query": "property_form", …}`.
 
 ## Fields
 

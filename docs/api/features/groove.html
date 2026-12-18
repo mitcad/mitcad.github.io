@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="groove"><code>groove</code></h1>
 <p>A band along a planar rim face: along its largest opening (an inner loop with no material over the face just inside it: the open end of a shelled body), or along its outer edge with <code>outside</code>.</p>
@@ -29,7 +29,7 @@
 {&quot;type&quot;: &quot;groove&quot;, &quot;body&quot;: &quot;F20.b0&quot;, &quot;face&quot;: &quot;F21:offset_cap(F20:top)&quot;, &quot;width&quot;: 1,
  &quot;depth&quot;: 2, &quot;gap&quot;: 0.1, &quot;outside&quot;: true, &quot;rule&quot;: &quot;F2&quot;}</code></pre>
 <p>A band along a planar rim face: along its largest opening (an inner loop with no material over the face just inside it: the open end of a shelled body), or along its outer edge with <code>outside</code>. A lip raises the band <code>width</code> into the face and <code>height</code> up. A groove cuts it <code>width + gap</code> into the face and <code>depth + gap</code> down, <code>gap</code> defaulting to the rule's clearance (else 0), the cutter reaching as far past the edge so that none of its walls lies on the body's. Corners stay sharp; lines and arcs stay lines and arcs. Faces: <code>band_side(&lt;edge&gt;)</code> along the offset into the face and <code>band_edge(&lt;edge&gt;)</code> along the face's edge they follow, <code>band_top</code> and <code>band_bottom</code>. Refused: a face that is not planar, one with no inner loop, one whose inner loops are the feet of features standing on it (&quot;not an opening&quot;), one with two openings alike in size (the second more than half the first's area), a band that does not fit.</p>
-<p>Its two walls (left out, both rise along the face's normal as before):</p>
+<p>Its two walls (left out, both rise along the face's normal):</p>
 <pre><code class="language-json">{&quot;type&quot;: &quot;lip&quot;, &quot;body&quot;: &quot;F34.b0&quot;, &quot;face&quot;: &quot;F37:offset_cap(F36:bottom)&quot;, &quot;width&quot;: 1,
  &quot;height&quot;: 2, &quot;tangent&quot;: true, &quot;draft_angle&quot;: &quot;3 deg&quot;}
 {&quot;type&quot;: &quot;groove&quot;, &quot;body&quot;: &quot;F42.b0&quot;, &quot;face&quot;: &quot;F43:offset_cap(F42:top)&quot;, &quot;width&quot;: 1,
@@ -39,6 +39,6 @@
 <li><code>draft_angle</code>: the other wall (<code>band_side</code>) leans by it about the rim face's plane, narrowing a lip towards its top and a groove towards its bottom, so that a groove of a lip's draft takes the lip (with the gap); <code>width</code> is measured at the rim face. <code>side_draft: true</code> without an angle takes the rule's draft (a lip names its rule in <code>rule</code> as a groove does).</li>
 <li>Refused in words, the rim face painted (and the face beside it where it is the cause): a draft that closes the lip before its top or the groove before its bottom, a band whose walls meet (a face beside it that leans into the band), a face beside the rim that runs along the rim face, a sharp corner where a curved edge's wall would have to be cut back, <code>side_draft</code> with neither an angle nor a rule.</li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

@@ -2,7 +2,7 @@
 
 Changes a pattern; the copies follow.
 
-A command of [Sketch commands](../topics/sketch-commands.md). Run as `{"cmd": "sketch.edit_pattern", …}`.
+A command of [Sketch commands › Texts in exported files](../topics/sketch-commands.md#texts-in-exported-files). Run as `{"cmd": "sketch.edit_pattern", …}`.
 
 ## Fields
 
@@ -38,13 +38,18 @@ A command of [Sketch commands](../topics/sketch-commands.md). Run as `{"cmd": "s
 
 ## Result
 
-Notes: the copies follow
+Notes: the copies follow (the stored record and what a new count keeps: [sketch](../topics/feature-definitions.md#sketch), `patterns`); see [Sketch patterns](../topics/sketch-commands.md#sketch-patterns)
+
+## Refusals and errors
+
+- `pattern` (`k5`), and any of `count` (n, or [n1, n2]), `angle`, `spacing`, `direction`, `direction2` (`null`: back to a quarter turn from the first; left out: kept), `center` (as `sketch.circular_pattern`'s), `entities` (the originals), `symmetric` (a circular pattern's bool, a rectangular one's [b1, b2]), `radial_count` and `radial_spacing` (a circular pattern's; a spacing stays stored when the rows go back to one), `guide` and `size_increment` (a rectangular pattern's, `null` takes one away, left out: kept; a circular pattern refuses them), `distance_type` and `gap` (a rectangular pattern's; left out: as stored)
 
 ## Also described in
 
 - [Values](../topics/values.md)
-- [Feature definitions › sketch](../topics/feature-definitions.md#sketch)
-- [Guided copies and size increments of sketch rectangular patterns](../topics/guided-copies-and-size-increments-of-sketch-rectangular-patterns.md)
-- [Sketch Rectangular Pattern's Distance Type](../topics/sketch-rectangular-patterns-distance-type.md)
-- [Equal spacing in sketches](../topics/equal-spacing-in-sketches.md)
 - [Point coordinates as expressions in 3D sketches](../topics/point-coordinates-as-expressions-in-3d-sketches.md)
+- [Feature definitions › sketch › Patterns of a sketch](../topics/feature-definitions.md#patterns-of-a-sketch)
+- [Sketch commands › Sketch patterns](../topics/sketch-commands.md#sketch-patterns)
+- [Sketch commands › Sketch patterns › Guided copies and size increments of sketch rectangular patterns](../topics/sketch-commands.md#guided-copies-and-size-increments-of-sketch-rectangular-patterns)
+- [Sketch commands › Sketch patterns › Sketch Rectangular Pattern's Distance Type](../topics/sketch-commands.md#sketch-rectangular-patterns-distance-type)
+- [Equal spacing in sketches](../topics/equal-spacing-in-sketches.md)

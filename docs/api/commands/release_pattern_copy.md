@@ -2,7 +2,7 @@
 
 Releases one copy made by a Rectangular, Circular or Path Pattern, a Mirror or a Pattern at Points of components: it becomes an ordinary occurrence at its current placement, which can be moved, jointed, deleted or made unique, and the pattern no longer makes it, also after its quantities change. One undo step; undo gives the copy back to the pattern.
 
-A command of [An assembly's datums and patterns of components › Release a copy from its pattern](../topics/an-assemblys-datums-and-patterns-of-components.md#release-a-copy-from-its-pattern). Run as `{"cmd": "release_pattern_copy", …}`.
+A command of [Datums and patterns of components in an assembly › Release a copy from its pattern](../topics/datums-and-patterns-of-components-in-an-assembly.md#release-a-copy-from-its-pattern). Run as `{"cmd": "release_pattern_copy", …}`.
 
 ## Fields
 
@@ -33,4 +33,4 @@ occurrence, name, pattern.
 
 ## Also described in
 
-- [An assembly's datums and patterns of components › Release a copy from its pattern](../topics/an-assemblys-datums-and-patterns-of-components.md#release-a-copy-from-its-pattern)
+- [Datums and patterns of components in an assembly › Release a copy from its pattern](../topics/datums-and-patterns-of-components-in-an-assembly.md#release-a-copy-from-its-pattern)

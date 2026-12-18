@@ -2,7 +2,7 @@
 
 Reads the forms of a forms file (the property_forms query's file) into the design: each one new, or replacing the form of its name. A form that cannot be kept refuses the file. One undo step, none when nothing changes.
 
-A command of [Property forms](../topics/property-forms.md). Run as `{"cmd": "import_property_forms", …}`.
+A command of [Properties › Property forms](../topics/properties.md#property-forms). Run as `{"cmd": "import_property_forms", …}`.
 
 ## Fields
 

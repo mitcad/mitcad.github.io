@@ -53,8 +53,6 @@ drawing, name, component, parts (their ids), warnings.
 
 ## In the reference
 
-Example:
-
 ```json
 [{"cmd": "add_cut_sheet", "width": 600, "height": 300,
   "bodies": ["Rib 3", "Spar"], "count": 2},
@@ -62,13 +60,14 @@ Example:
  {"cmd": "export_cut_sheet", "drawing": "CutSheet1", "path": "ribs.dxf", "labels": true}]
 ```
 
-Classes: the commands and the query are the model's, `export_cut_sheet` writes a file; MCP's `model_export` takes `cut_sheet` (and `labels`) to write one as DXF or SVG.
-
 ## Also described in
 
-- [Panelize's Sheet Parts](../topics/panelizes-sheet-parts.md)
+- [Commands › add_flat_pack](../topics/commands.md#add_flat_pack)
+- [Commands › nest_cut_sheet](../topics/commands.md#nest_cut_sheet)
+- [Sheet process profiles › Kerf compensation of cut sheets](../topics/sheet-process-profiles.md#kerf-compensation-of-cut-sheets)
+- [Bills of Materials](../topics/bills-of-materials.md)
 - [Cut sheets](../topics/cut-sheets.md)
-- [Bill of Materials kinds and the Sheet Metal list](../topics/bill-of-materials-kinds-and-the-sheet-metal-list.md)
-- [Sheet process profiles › Cut sheets: kerf compensation and nesting](../topics/sheet-process-profiles.md#cut-sheets-kerf-compensation-and-nesting)
-- [Sheet process profiles › Flat Pack](../topics/sheet-process-profiles.md#flat-pack)
-- [Cutting a cut sheet with a plasma torch](../topics/cutting-a-cut-sheet-with-a-plasma-torch.md)
+- [Cut sheets › Flat Pattern parts, marks and tears](../topics/cut-sheets.md#flat-pattern-parts-marks-and-tears)
+- [Cut sheets › Kerf compensation on cut sheets](../topics/cut-sheets.md#kerf-compensation-on-cut-sheets)
+- [Cut sheets › Cutting a cut sheet with a plasma torch](../topics/cut-sheets.md#cutting-a-cut-sheet-with-a-plasma-torch)
+- [Panelize › Panelize's Sheet Parts](../topics/panelize.md#panelizes-sheet-parts)

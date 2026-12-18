@@ -7,32 +7,32 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="sheet_bend_table"><code>sheet_bend_table</code></h1>
 <p>Lists the bend tables MitCad ships, and gives the rows and CSV text of the bend table of sheet rules, of an allowance as the rules take it, or of a shipped table.</p>
-<p>A query of <a href="../topics/bend-tables-and-unfold-equations.html#sheet_bend_table-query">Bend tables and unfold equations › <code>sheet_bend_table</code> query</a>. Asked as <code>{&quot;query&quot;: &quot;sheet_bend_table&quot;, …}</code>.</p>
+<p>A query of <a href="../topics/queries.html#sheet_bend_table">Queries › sheet_bend_table</a>. Asked as <code>{&quot;query&quot;: &quot;sheet_bend_table&quot;, …}</code>.</p>
 <h2 id="fields">Fields</h2>
 <p>The reference's text below describes its fields.</p>
 <h2 id="example">Example</h2>
-<pre><code class="language-json">{
-  &quot;query&quot;: &quot;sheet_bend_table&quot;
-}</code></pre>
 <pre><code class="language-json">{
   &quot;query&quot;: &quot;sheet_bend_table&quot;,
   &quot;rules&quot;: &quot;F1&quot;
 }</code></pre>
 <h2 id="refusals-and-errors">Refusals and errors</h2>
 <ul>
-<li>Rules of another method are refused (&quot;the allowance is a k factor, not a bend table&quot;).</li></ul>
+<li>Rules of another method are refused (<code>the allowance is a k factor, not a bend table</code>).</li></ul>
 <h2 id="in-the-reference">In the reference</h2>
-<p><code>{&quot;query&quot;:&quot;sheet_bend_table&quot;}</code> (MCP read-only) lists the shipped tables; with one of <code>rules</code> (sheet rules whose allowance is a bend table), <code>allowance</code> (an allowance as the rules take it, with <code>rows</code>, <code>preset</code> or <code>csv</code>: what a panel has) or <code>preset</code> (a shipped table's id) it also gives that table (the export), settled as a command would settle it:</p>
-<pre><code class="language-json">{&quot;query&quot;:&quot;sheet_bend_table&quot;,&quot;rules&quot;:&quot;F1&quot;}
+<p>The bend tables MitCad ships, and the table of a rules feature or an allowance, for the Bend Table allowance method of <a href="../topics/feature-definitions.html#sheet_rules">sheet_rules</a>. An MCP read-only query.</p>
+<pre><code class="language-json">{&quot;query&quot;: &quot;sheet_bend_table&quot;,&quot;rules&quot;:&quot;F1&quot;}
 {&quot;presets&quot;:[{&quot;id&quot;:&quot;steel&quot;,&quot;label&quot;:&quot;Steel&quot;,&quot;rows&quot;:264},…],
  &quot;values&quot;:&quot;allowance&quot;,&quot;preset&quot;:&quot;steel&quot;,&quot;rows&quot;:[{&quot;thickness&quot;:0.5,&quot;radius&quot;:0.5,&quot;angle_deg&quot;:5,&quot;value&quot;:0.058},…],
  &quot;csv&quot;:&quot;thickness_mm,radius_mm,angle_deg,allowance_mm\r\n0.5,0.5,5,0.058\r\n…&quot;}</code></pre>
-<p>Rules of another method are refused (&quot;the allowance is a k factor, not a bend table&quot;).</p>
+<p>Without arguments it lists the shipped tables (<code>presets</code>: <code>id</code>, <code>label</code>, <code>rows</code>). With one of <code>rules</code> (sheet rules whose allowance is a bend table), <code>allowance</code> (an allowance as the rules take it, with <code>rows</code>, <code>preset</code> or <code>csv</code>: what a panel has) or <code>preset</code> (a shipped table's id) it also gives that table (the export: <code>values</code>, <code>preset</code>, <code>rows</code>, <code>csv</code>), settled as a command would settle it. Rules of another method are refused (<code>the allowance is a k factor, not a bend table</code>).</p>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/feature-definitions.html#rules-bend-table-and-unfold-equation">Feature definitions › sheet_rules › Rules: bend table and unfold equation</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

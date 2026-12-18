@@ -4,7 +4,7 @@ The smallest radius of curvature of faces: where the faces of bodies, or faces p
 
 A face's radius of curvature at a point is one over its largest principal curvature there (its magnitude: convex and concave alike); a face's smallest radius is that of the point where it bends most. A face that does not bend (a plane, a mesh body's facets) has no radius.
 
-A minimum radius analysis is kept in the document as an analysis with `"type": "min_radius"` (default name `MinRadius1`, `MinRadius2`, …):
+A minimum radius analysis is kept in the document as an [analysis](../topics/analyses.md) with `"type": "min_radius"` (default name `MinRadius1`, `MinRadius2`, …):
 
 ```json
 {"type": "min_radius", "bodies": ["F2.b0"],
@@ -23,6 +23,6 @@ A body or a face is needed. Other fields are refused, in commands and in design 
 |---|---|---|
 | `min_radius_analysis` | `bodies`, `faces` as above (every body at the marker when both are empty or left out), `limit` (mm; none when left out), `deviation` (mm, the marked faces' mesh; the 3MF export's 0.03 when left out), `triangles` (true; false: the numbers only) | `smallest` (mm, the smallest radius of all, null when no face bends), `at` (where it is, design coordinates), `body`, `body_name`, `face` (its face's name), `limit`, `under_count` and `under_area` (the faces under the limit, their exact area in mm²), `bodies`: [{`body`, `name`, `faces` (how many were analysed), `smallest`, `at`, `face`, `under_count`, `under_faces` (their names), `under_area`, `triangles`: the marked faces' triangles [[x, y, z, x, y, z, x, y, z], …]}] |
 
-A radius equal to the limit is not under it. A body is analysed where Print Analysis analyses it (its first shown occurrence, else its first), so places and triangles are in design coordinates; the triangles are those of the body's mesh with their faces, made only when a face is under the limit. A body or face that is gone or a curvature the kernel cannot evaluate answers `{"error": ...}`; a limit of 0 or less, a reference that is not a face or an unknown field is refused. Run inside a model job, the query stops between bodies when the job is cancelled. Results are kept by the body's shape, its placement, the faces named and the limit (the print cache), so showing an analysis again computes nothing.
+A radius equal to the limit is not under it. A body is analysed where Print Analysis analyses it (its first shown occurrence, else its first), so places and triangles are in design coordinates; the triangles are those of the body's mesh with their faces, made only when a face is under the limit. A body or face that is gone or a curvature the kernel cannot evaluate answers `{"error": ...}`; a limit of 0 or less, a reference that is not a face or an unknown field is refused. It runs as a model job and stops between bodies when the job is cancelled. Results are kept by the body's shape, its placement, the faces named and the limit (the print cache), so showing an analysis again computes nothing.
 
 In the application: Inspect › Minimum Radius (app/COMMANDS.md "Minimum Radius").

@@ -7,13 +7,21 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="check_geometry"><code>check_geometry</code></h1>
 <p>Checks bodies for defects before stitching, shelling or booleans: openings, gaps between free edges, non-manifold edges and vertices, small or collapsed edges and faces, crossing or turned faces and invalid geometry, each with where it is. Nothing changes.</p>
 <p>A query of <a href="../topics/check-geometry.html">Check geometry</a>. Asked as <code>{&quot;query&quot;: &quot;check_geometry&quot;, …}</code>.</p>
 <h2 id="fields">Fields</h2>
-<p>The reference's text below describes its fields.</p>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>bodies</code></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td><code>gap</code></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td><code>small</code></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td><code>intersections</code></td><td></td><td></td><td></td><td></td><td>(below)</td></tr>
+</tbody></table></div>
+<p>The fields as the reference lists them; a blank Required means it does not say.</p>
 <h2 id="example">Example</h2>
 <pre><code class="language-json">{
   &quot;bodies&quot;: [
@@ -28,48 +36,17 @@
   &quot;query&quot;: &quot;check_geometry&quot;,
   &quot;small&quot;: 0.01
 }</code></pre>
-<h2 id="refusals-and-errors">Refusals and errors</h2>
-<ul>
-<li>A body that is not there, a mesh body (&quot;bodies[0] is a mesh body: it has no exact faces to check&quot;), an empty <code>bodies</code>, limits out of range and unknown fields are refused.</li></ul>
+<h2 id="result">Result</h2>
+<p>the limits, <code>bodies</code>, <code>findings</code>, <code>counts</code>, <code>unlisted</code> and <code>gaps_between</code> (below)</p>
 <h2 id="in-the-reference">In the reference</h2>
-<p>It is an analysis only: nothing in the design changes, nothing is kept. Each body is checked on its exact geometry:</p>
-<div class="table"><table>
-<thead><tr><th><code>kind</code></th><th>What it is</th><th><code>severity</code></th></tr></thead>
-<tbody>
-<tr><td><code>opening</code></td><td>a loop of free edges (edges of one face, not a seam), <code>value</code> its length, <code>closed</code> whether its edges close up</td><td><code>opening</code> in a surface body (its expected boundary), <code>invalid</code> in a solid</td></tr>
-<tr><td><code>gap</code></td><td>two free edges that share no vertex, come within <code>gap</code> of each other and run alongside (the points a quarter, half and three quarters along the shorter are within <code>gap</code> of the other too; edges crossing at a point are no gap): <code>value</code> the smallest distance, <code>largest</code> the largest along the shorter edge, <code>from</code> and <code>to</code> the closest points</td><td><code>warning</code></td></tr>
-<tr><td><code>non_manifold_edge</code></td><td>an edge of three or more faces</td><td><code>invalid</code></td></tr>
-<tr><td><code>non_manifold_vertex</code></td><td>a vertex whose faces fall into separate fans (faces meeting at a point only)</td><td><code>invalid</code> in a solid, <code>warning</code> in a surface body</td></tr>
-<tr><td><code>collapsed_edge</code></td><td>an edge no longer than its tolerance (not a pole's degenerate edge), <code>value</code> its length</td><td><code>invalid</code></td></tr>
-<tr><td><code>small_edge</code></td><td>an edge shorter than <code>small</code>, <code>value</code> its length</td><td><code>warning</code></td></tr>
-<tr><td><code>collapsed_face</code></td><td>a face no wider than its tolerance, <code>value</code> its width (twice its area over its perimeter)</td><td><code>invalid</code></td></tr>
-<tr><td><code>small_face</code></td><td>a face narrower than <code>small</code> (a sliver), <code>value</code> its width</td><td><code>warning</code></td></tr>
-<tr><td><code>self_intersecting_face</code></td><td>a face whose boundary crosses itself or whose boundaries cross (the checker's <code>BRepCheck_SelfIntersectingWire</code>, <code>BRepCheck_IntersectingWires</code>), or whose surface folds over itself inside its boundary (an own check, the kernel's checker has none: the surface's normals on a 24 x 24 grid of its parameter range, neighbours turned against each other followed to where the normal turns over; a fold where it still turns by more than about 154° there, inside the face; <code>detail</code> <code>the surface folds over itself</code>, <code>at</code> the fold)</td><td><code>invalid</code></td></tr>
-<tr><td><code>intersecting_faces</code></td><td>faces, edges or vertices of the body that cross where they share nothing, at least one a face (the kernel's non-destructive self-interference check; only with <code>intersections</code>); faces only touching along free edges, which the gaps report, are left out (edges crossing at a point do not count)</td><td><code>invalid</code></td></tr>
-<tr><td><code>orientation</code></td><td>faces whose normals disagree across their edge (the edge runs the same way in both): one face when every neighbour disagrees with it (the face turned over), else the two</td><td><code>invalid</code></td></tr>
-<tr><td><code>inside_out</code></td><td>a closed solid whose faces agree but point into it (negative volume), its faces</td><td><code>invalid</code></td></tr>
-<tr><td><code>invalid</code></td><td>what else the kernel's checker finds, <code>part</code> where (<code>vertex</code>, <code>edge</code>, <code>face</code> or <code>shell</code>), <code>detail</code> its status names</td><td><code>invalid</code></td></tr>
-</tbody></table></div>
-<p>A valid sharp edge is no finding. The checker's statuses that another finding already says (a shell not closed, free edges, a bad orientation, an edge of several faces) are left out.</p>
 <pre><code class="language-json">{&quot;query&quot;: &quot;check_geometry&quot;,
  &quot;bodies&quot;: [&quot;F2.b0&quot;, {&quot;body&quot;: &quot;F3.b0&quot;, &quot;occurrence&quot;: &quot;O1&quot;}],
  &quot;gap&quot;: 1, &quot;small&quot;: 0.01, &quot;intersections&quot;: true}</code></pre>
-<div class="table"><table>
-<thead><tr><th>Field</th><th>Value</th></tr></thead>
-<tbody>
-<tr><td><code>bodies</code></td><td>at least one: a uid or name, or <code>{&quot;body&quot;, &quot;occurrence&quot;}</code> for one placement (the path from the root, by ids or names)</td></tr>
-<tr><td><code>gap</code></td><td>mm, 0 or more (1): free edges this far apart are a candidate gap; 0 looks for touching ones</td></tr>
-<tr><td><code>small</code></td><td>mm, 0 or more (0.01): edges shorter and faces narrower are small; 0 looks for none</td></tr>
-<tr><td><code>intersections</code></td><td>whether faces are checked for crossing each other (true), the slowest part</td></tr>
-</tbody></table></div>
-<p>Result: the limits; <code>bodies</code> (each <code>body</code>, <code>name</code>, <code>occurrence</code> when placed by one, <code>kind</code> <code>solid</code> or <code>surface</code>, <code>valid</code> (the kernel's checker), <code>intersections_failed</code> (only when the crossing check could not finish), <code>faces</code>, <code>edges</code>, <code>vertices</code>, <code>counts</code> (every finding found per kind, also those not listed) and <code>listed</code>); <code>findings</code> (by body, then by kind in the table's order; at most 200 of a kind per body): <code>body</code>, <code>name</code>, <code>occurrence</code>, <code>kind</code>, <code>severity</code>, <code>part</code>, the <code>faces</code>, <code>edges</code> and <code>vertices</code> it is about by name (free edges have none), <code>opening</code> (an opening's name as Patch's <code>opening</code> takes it, <code>{&quot;faces&quot;: [...], &quot;index&quot;: k}</code>, the index left out when 0), the measures above, <code>detail</code>, <code>unnamed</code> (what it is about without a name), <code>at</code> (a point of it), <code>min</code> and <code>max</code> (its box) and <code>places</code> (as a notice's, in the body's coordinates: its faces, edges and vertices by name, an opening's loop as an edge named by the opening, a free edge as an edge named <code>{&quot;at&quot;: [x, y, z], &quot;opening&quot;: {...}}</code> as the application names a single free edge, a gap's <code>segment</code> between its closest points, a <code>point</code> where something has no name); <code>counts</code> (the findings listed per severity), <code>unlisted</code> and <code>gaps_between</code>. Points and boxes are in design coordinates. A body that is not there, a mesh body (&quot;bodies[0] is a mesh body: it has no exact faces to check&quot;), an empty <code>bodies</code>, limits out of range and unknown fields are refused. The application runs it as a model job with its Cancel; so do live MCP clients.</p>
-<p>Gaps between bodies: with two or more bodies (each placement once; the same body given twice in one placement counts once), the free edges of different bodies are measured too, each body where the design places it, by the same rule as the gaps within a body: the gaps a Stitch of the bodies meets. Each is a <code>gap</code> finding, a <code>warning</code>, after the bodies' own findings (at most 200; <code>gaps_between</code> counts every one found, <code>unlisted</code> those not listed): of the first body (<code>body</code>, <code>name</code>, <code>occurrence</code>, its edge in <code>edges</code>), the other body in <code>other</code> (<code>body</code>, <code>name</code>, <code>occurrence</code>, <code>edges</code>), <code>value</code>, <code>largest</code>, <code>from</code> (on the first body's edge), <code>to</code>, <code>at</code>, <code>min</code> and <code>max</code> in design coordinates, and <code>places</code>: first the <code>segment</code> between the closest points in the first body's coordinates, then each body's edge (by name, or a free edge by its opening as above, each with its own <code>body</code> and <code>occurrence</code>), so that the view paints both edges.</p>
-<p>A box, a cylinder and a knife edge of 1.7° have no findings. A box's five faces as a surface body have one <code>opening</code> (<code>opening</code>, 40 mm round for a 10 mm cube); the same shell as a solid has it <code>invalid</code>.</p>
-<p>In the application: Inspect › Check Geometry (&quot;Check Geometry&quot;).</p>
 <h2 id="also-described-in">Also described in</h2>
 <ul>
-<li><a href="../topics/a-roundings-end-on-smoothly-joined-swept-faces.html">A rounding's end on smoothly joined swept faces</a></li></ul>
+<li><a href="../topics/check-geometry.html">Check geometry</a></li>
+<li><a href="../topics/feature-definitions.html#ends-on-smoothly-joined-swept-faces">Feature definitions › Ends on smoothly joined swept faces</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

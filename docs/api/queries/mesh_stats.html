@@ -7,28 +7,35 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="mesh_stats"><code>mesh_stats</code></h1>
 <p>Gives the counts of a mesh body (vertices, triangles, open and non-manifold edges and holes), its area and whether it is closed.</p>
-<p>A query of <a href="../topics/mesh-tools-for-reverse-engineering.html#the-mesh_stats-query">Mesh tools for reverse engineering › The mesh_stats query</a>. Asked as <code>{&quot;query&quot;: &quot;mesh_stats&quot;, …}</code>.</p>
+<p>A query of <a href="../topics/mesh-tools-for-reverse-engineering.html#mesh-queries-mesh_stats-mesh_triangles">Mesh tools for reverse engineering › Mesh queries: mesh_stats, mesh_triangles</a>. Asked as <code>{&quot;query&quot;: &quot;mesh_stats&quot;, …}</code>.</p>
 <h2 id="fields">Fields</h2>
-<p>The reference's text below describes its fields.</p>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>body</code></td><td></td><td></td><td></td><td></td><td>a mesh body</td></tr>
+</tbody></table></div>
+<p>The fields as the reference lists them; a blank Required means it does not say.</p>
 <h2 id="example">Example</h2>
 <pre><code class="language-json">{
   &quot;body&quot;: &quot;F2.b0&quot;,
   &quot;query&quot;: &quot;mesh_stats&quot;
 }</code></pre>
+<h2 id="result">Result</h2>
+<p>its counts after its corners are joined: <code>vertices</code>, <code>triangles</code>, <code>open_edges</code> (edges of one triangle), <code>non_manifold_edges</code> (of more than two), <code>holes</code> (loops of open edges), <code>area</code> (mm²), <code>closed</code> (no open and no non-manifold edge); for a closed mesh also <code>volume</code> (mm³, the volume it encloses). Refused for a body that is no mesh body</p>
 <h2 id="refusals-and-errors">Refusals and errors</h2>
 <ul>
-<li>Refused for a body that is no mesh body.</li></ul>
+<li>Refused for a body that is no mesh body</li></ul>
 <h2 id="in-the-reference">In the reference</h2>
 <pre><code class="language-json">{&quot;query&quot;: &quot;mesh_stats&quot;, &quot;body&quot;: &quot;F2.b0&quot;}</code></pre>
-<p>A mesh body's counts after its corners are joined: <code>vertices</code>, <code>triangles</code>, <code>open_edges</code> (edges of one triangle), <code>non_manifold_edges</code> (of more than two), <code>holes</code> (loops of open edges), <code>area</code> (mm²) and <code>closed</code> (no open and no non-manifold edge); for a closed mesh also <code>volume</code> (mm³, the volume it encloses). Refused for a body that is no mesh body.</p>
 <h2 id="also-described-in">Also described in</h2>
 <ul>
-<li><a href="../topics/mesh-tools-for-reverse-engineering.html#decimate">Mesh tools for reverse engineering › Decimate</a></li></ul>
+<li><a href="../topics/mesh-tools-for-reverse-engineering.html#decimate-mesh_decimate">Mesh tools for reverse engineering › Decimate: mesh_decimate</a></li>
+<li><a href="../topics/mesh-tools-for-reverse-engineering.html#mesh-queries-mesh_stats-mesh_triangles">Mesh tools for reverse engineering › Mesh queries: mesh_stats, mesh_triangles</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

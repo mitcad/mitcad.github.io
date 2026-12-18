@@ -1,6 +1,6 @@
 # Check geometry
 
-It is an analysis only: nothing in the design changes, nothing is kept. Each body is checked on its exact geometry:
+What is wrong with bodies' B-rep before Stitch, Shell or a boolean meets them, for Inspect › Check Geometry. It is an analysis only: nothing in the design changes, nothing is kept. Each body is checked on its exact geometry:
 
 | `kind` | What it is | `severity` |
 |---|---|---|
@@ -19,6 +19,10 @@ It is an analysis only: nothing in the design changes, nothing is kept. Each bod
 | `invalid` | what else the kernel's checker finds, `part` where (`vertex`, `edge`, `face` or `shell`), `detail` its status names | `invalid` |
 
 A valid sharp edge is no finding. The checker's statuses that another finding already says (a shell not closed, free edges, a bad orientation, an edge of several faces) are left out.
+
+| Query | Fields | Result |
+|---|---|---|
+| `check_geometry` | `bodies`, `gap`, `small`, `intersections` (below) | the limits, `bodies`, `findings`, `counts`, `unlisted` and `gaps_between` (below) |
 
 ```json
 {"query": "check_geometry",

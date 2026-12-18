@@ -2,7 +2,7 @@
 
 Embeds a texture set in the design for a library appearance: the look then shows that texture in this design, which keeps it. Every image is embedded (data, or embedded with image_sha256 of an image the design has). No undo step: undo keeps it; the design is modified until saved. null takes it away.
 
-A command of [Library textures: CC0 texture sets fetched for library looks](../topics/library-textures-cc0-texture-sets-fetched-for-library-looks.md). Run as `{"cmd": "embed_library_texture", …}`.
+A command of [Library textures](../topics/library-textures.md). Run as `{"cmd": "embed_library_texture", …}`.
 
 ## Fields
 
@@ -29,7 +29,7 @@ changed.
 
 ## In the reference
 
-The model never uses the network: the application fetches a set when its look becomes used in the design and embeds it with `embed_library_texture`.
+Each library appearance whose surface shows names a CC0 texture set on the internet: every wood, plywood and panel, every metal, the black plastic and the rubber. The model never uses the network: the application fetches a set when its look becomes used in the design and embeds it with `embed_library_texture`.
 
 ```json
 {"query": "appearances"}
@@ -39,4 +39,6 @@ The model never uses the network: the application fetches a set when its look be
 
 ## Also described in
 
-- [Library textures: CC0 texture sets fetched for library looks](../topics/library-textures-cc0-texture-sets-fetched-for-library-looks.md)
+- [Library textures](../topics/library-textures.md)
+- [Appearances](../topics/appearances.md)
+- [Optimize Design: unused resources](../topics/optimize-design-unused-resources.md)

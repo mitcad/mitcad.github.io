@@ -2,7 +2,7 @@
 
 Fewer triangles, to `triangles` (a whole number, at least 4) or within `tolerance` (mm, more than 0 and at most 100), whichever comes first; one of them is needed.
 
-A feature definition of type `mesh_decimate` is the `def` of [add_feature](../commands/add_feature.md) and [edit_feature](../commands/edit_feature.md), and what the `feature` query gives; its section: [Mesh tools for reverse engineering › Decimate](../topics/mesh-tools-for-reverse-engineering.md#decimate).
+A feature definition of type `mesh_decimate` is the `def` of [add_feature](../commands/add_feature.md) and [edit_feature](../commands/edit_feature.md), and what the `feature` query gives; its section: [Mesh tools for reverse engineering › Decimate: mesh_decimate](../topics/mesh-tools-for-reverse-engineering.md#decimate-mesh_decimate).
 
 ## Fields
 

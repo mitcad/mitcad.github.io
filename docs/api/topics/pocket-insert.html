@@ -7,20 +7,31 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="pocket-insert">Pocket Insert</h1>
-<p><code>add_feature</code>, <code>edit_feature</code> and their previews take a <code>pocket_insert</code> definition. The command seats the picked part occurrence with a rigid joint, cuts its pocket into the target and opens a sideways insertion slot. All three are computed as one timeline feature and undo step.</p>
+<h2 id="pocket-insert-definition-pocket_insert">Pocket Insert definition: pocket_insert</h2>
+<p><code>add_feature</code>, <code>edit_feature</code> and their previews take a <code>pocket_insert</code> definition. The feature seats the picked part occurrence with a rigid joint, cuts its pocket into the target and opens a sideways insertion slot. All three are computed as one timeline feature and undo step.</p>
+<pre><code class="language-json">{&quot;type&quot;: &quot;pocket_insert&quot;,
+ &quot;context&quot;: {&quot;component&quot;: &quot;C0&quot;, &quot;occurrence&quot;: &quot;&quot;},
+ &quot;target&quot;: {&quot;component&quot;: &quot;C1&quot;, &quot;occurrence&quot;: &quot;O1&quot;, &quot;body&quot;: &quot;F2.b0&quot;},
+ &quot;target_axis&quot;: {&quot;origin&quot;: [4, 5, 0], &quot;direction&quot;: [0, 0, 1]},
+ &quot;target_face&quot;: {&quot;body&quot;: &quot;F2.b0&quot;, &quot;face&quot;: &quot;F2:end(r{c1})&quot;},
+ &quot;exit_face&quot;: {&quot;body&quot;: &quot;F2.b0&quot;, &quot;face&quot;: &quot;F2:side(c1)&quot;},
+ &quot;part_occurrence&quot;: &quot;O2&quot;,
+ &quot;part_face&quot;: {&quot;body&quot;: &quot;F5.b0&quot;, &quot;face&quot;: &quot;F5:start(r{c1})&quot;},
+ &quot;part_axis&quot;: &quot;z&quot;,
+ &quot;offset&quot;: 1, &quot;angle&quot;: 0.25, &quot;clearance&quot;: 0.2}</code></pre>
 <ul>
 <li><code>context</code>: the assembly that owns the feature, as a <code>component</code> and absolute <code>occurrence</code> path (an empty path denotes the root).</li>
 <li><code>target</code>: the selected <code>body</code>, <code>component</code> and absolute <code>occurrence</code> path, as an explicit Combine Cut target. The target's own component or selected machined occurrence keeps the cut.</li>
-<li><code>target_axis</code>: the target's circular hole rim, or an axis accompanied by <code>target_face</code>, the planar face that sets the zero of <code>offset</code>. Positive <code>offset</code> in millimetres goes into the hole or the picked face.</li>
+<li><code>target_axis</code>: the target's circular hole rim, or an axis accompanied by <code>target_face</code>, the planar face that sets the zero of <code>offset</code>. Positive <code>offset</code> in millimetres goes into the hole or the picked face (default zero).</li>
 <li><code>exit_face</code>: the planar face of the target the slot opens onto.</li>
 <li><code>part_occurrence</code>, <code>part_face</code>, <code>part_axis</code>: the absolute path and the seating face and axis in that component's coordinates. The seat follows those references and the part's solid bodies on recompute.</li>
 <li><code>angle</code>: about the target's inward axis, radians. <code>clearance</code>: the Combine Cut clearance in millimetres, applied to all sides of the tool. Both default to zero.</li>
 <li><code>sweep_from</code>: <code>axis</code> (default) or <code>back</code>. <code>axis</code> reports when its start section misses part of the insertion silhouette. <code>back</code> clears the full insertion path. The section travels out along the exit face's normal, opposite the part's insertion direction.</li></ul>
 <p>An evaluated preview includes <code>pocket_insert_frame</code> with its <code>origin</code>, <code>x_axis</code>, <code>y_axis</code> and <code>z_axis</code> in design coordinates. The origin includes the offset and the axes describe the zero-angle position of the tool.</p>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

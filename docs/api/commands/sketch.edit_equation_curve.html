@@ -7,11 +7,11 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="sketchedit_equation_curve"><code>sketch.edit_equation_curve</code></h1>
 <p>Edit Equation Curve: changes an equation curve's mode, formulas, range, tolerance or construction; each field left out stays as it is. Its points are placed again, as many as the tolerance needs; the start point, and the end point of an open curve, keep their ids, so geometry joined there stays joined. Refused as sketch.equation_curve refuses.</p>
-<p>A command of <a href="../topics/equation-curves-in-a-sketch.html">Equation curves in a sketch</a>. Run as <code>{&quot;cmd&quot;: &quot;sketch.edit_equation_curve&quot;, …}</code>.</p>
+<p>A command of <a href="../topics/sketch-commands.html#texts-in-exported-files">Sketch commands › Texts in exported files</a>. Run as <code>{&quot;cmd&quot;: &quot;sketch.edit_equation_curve&quot;, …}</code>.</p>
 <h2 id="fields">Fields</h2>
 <div class="table"><table>
 <thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
@@ -37,24 +37,17 @@
 }</code></pre>
 <h2 id="result">Result</h2>
 <p>as sketch.equation_curve's.</p>
-<p>result: as <code>sketch.equation_curve</code>'s, without <code>made</code></p>
+<p>Notes: one undo step <code>Edit Equation Curve in &lt;sketch&gt;</code>; result as <code>sketch.equation_curve</code>'s, without <code>made</code>; the start point keeps its id (an open curve's end point too); see <a href="../topics/sketch-commands.html#equation-curves-in-a-sketch">Equation curves in a sketch</a></p>
 <h2 id="refusals-and-errors">Refusals and errors</h2>
 <ul>
 <li>Refused as sketch.equation_curve refuses.</li></ul>
-<h2 id="in-the-reference">In the reference</h2>
-<pre><code class="language-json">{&quot;cmd&quot;: &quot;sketch.equation_curve&quot;, &quot;sketch&quot;: &quot;F1&quot;, &quot;mode&quot;: &quot;parametric&quot;,
- &quot;x&quot;: &quot;r*(cos(t)+t*sin(t))&quot;, &quot;y&quot;: &quot;r*(sin(t)-t*cos(t))&quot;, &quot;start&quot;: 0, &quot;end&quot;: 2}
-{&quot;cmd&quot;: &quot;sketch.equation_curve&quot;, &quot;sketch&quot;: &quot;F1&quot;, &quot;mode&quot;: &quot;polar&quot;,
- &quot;r&quot;: &quot;a + b*t&quot;, &quot;start&quot;: &quot;0 deg&quot;, &quot;end&quot;: &quot;720 deg&quot;}
-{&quot;cmd&quot;: &quot;sketch.edit_equation_curve&quot;, &quot;sketch&quot;: &quot;F1&quot;, &quot;curve&quot;: &quot;c9&quot;, &quot;y&quot;: &quot;x^2/10&quot;}</code></pre>
-<ul>
-<li><strong>Kept joined across an edit.</strong> <code>sketch.edit_equation_curve</code> keeps the start point's id, and an open curve's end point's, so geometry joined there stays joined; points it no longer needs are deleted with the constraints on them, unless another curve uses them (they then stay, no longer fixed).</li></ul>
 <h2 id="also-described-in">Also described in</h2>
 <ul>
+<li><a href="../topics/sketch-wide-behaviour.html#the-work-steps-of-a-sketch">Sketch-wide behaviour › The work steps of a sketch</a></li>
 <li><a href="../topics/sketch-commands.html#tangent-handles-of-fit-point-splines">Sketch commands › Tangent handles of fit point splines</a></li>
-<li><a href="../topics/equation-curves-in-a-sketch.html">Equation curves in a sketch</a></li>
-<li><a href="../topics/equation-curves-in-a-sketch.html#equation-curve-variables-with-a-unit">Equation curves in a sketch › Equation curve variables with a unit</a></li></ul>
+<li><a href="../topics/sketch-commands.html#equation-curves-in-a-sketch">Sketch commands › Equation curves in a sketch</a></li>
+<li><a href="../topics/sketch-commands.html#equation-curve-variables-with-a-unit">Sketch commands › Equation curves in a sketch › Equation curve variables with a unit</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

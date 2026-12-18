@@ -2,7 +2,7 @@
 
 Adds a relation.
 
-A command of [3D sketches: `spatial_sketch` and `sketch3d`](../topics/3d-sketches-spatial_sketch-and-sketch3d.md). Run as `{"cmd": "sketch3d.add_constraint", …}`.
+A command of [3D sketch commands › Relations and dimensions of 3D sketches](../topics/3d-sketch-commands.md#relations-and-dimensions-of-3d-sketches). Run as `{"cmd": "sketch3d.add_constraint", …}`.
 
 ## Fields
 
@@ -29,23 +29,16 @@ A command of [3D sketches: `spatial_sketch` and `sketch3d`](../topics/3d-sketche
 
 made.
 
-`made` the relation (the On Sketch Plane relation it joined); in-plane relations are a converted sketch's only and refused
+`made` the relation (the On Sketch Plane relation it joined); `in_plane` and `in_frame` relations are a converted sketch's and the shapes' only and refused; `Add Constraint`
 
 ## Refusals and errors
 
-- `made` the relation (the On Sketch Plane relation it joined); in-plane relations are a converted sketch's only and refused
-
-## In the reference
-
-Curves: `line` (`start`, `end`), `arc` (`center`, `start`, `end`, `normal`, `plane` {`axis`, `sense`} for a plane-bound one), `circle` (`center`, `radius`, `normal`, `plane`), `spline` (`degree`, `control`, `weights`, `knots`), `fitted_spline` (`points`, `closed`, `ends`, `tangents`: the end tangents C'(t) [start, end] the last solve left at a free or tangent end, null at another; the next solve starts from them, so a dragged handle stays), and a converted sketch's `ellipse`, `elliptical_arc` and `reference`; each with `construction` when it is one. Relations as `sketch3d.add_constraint` takes them, with `id` (and a Fix's `at`, a tangency's `sense`); a converted sketch's `in_plane` and `in_plane_fixed`. Dimensions as `sketch3d.add_dimension` takes them, with `id` and, when driving, `value` (the parameter's name); a driven one with `reference` (its reference parameter's name).
-
-**Editing** in the application (app/COMMANDS.md "3D sketch editing") sends these commands as an API client would: a relation or a dimension added from the selection (`sketch3d.add_constraint`, `sketch3d.add_dimension` without `value`: at what it measures; several alignments merged into one step), `sketch3d.set_dimension` and `sketch3d.set_driven` from the list, `sketch3d.remove` of a relation, a dimension or the selection (`dependents` once the user takes them), `sketch3d.fix`, `sketch3d.detach`, `sketch3d.attach` and `sketch3d.replace_reference` with a source picked in the view, and `sketch3d.drag` with `preview` while a point, a curve (its points by one offset) or a tangent handle is dragged, without it on release.
+- `made` the relation (the On Sketch Plane relation it joined); `in_plane` and `in_frame` relations are a converted sketch's and the shapes' only and refused; `Add Constraint`
 
 ## Also described in
 
-- [Constraints and dimensions on control polygon segments](../topics/constraints-and-dimensions-on-control-polygon-segments.md)
-- [3D sketches: `spatial_sketch` and `sketch3d`](../topics/3d-sketches-spatial_sketch-and-sketch3d.md)
-- [3D sketches: `spatial_sketch` and `sketch3d` › 3D relations and dimensions](../topics/3d-sketches-spatial_sketch-and-sketch3d.md#3d-relations-and-dimensions)
-- [3D sketches: `spatial_sketch` and `sketch3d` › Linked references of 3D sketches](../topics/3d-sketches-spatial_sketch-and-sketch3d.md#linked-references-of-3d-sketches)
-- [3D sketches: `spatial_sketch` and `sketch3d` › Points on faces of 3D sketches](../topics/3d-sketches-spatial_sketch-and-sketch3d.md#points-on-faces-of-3d-sketches)
-- [3D sketches: `spatial_sketch` and `sketch3d` › Shapes and lines on a rotated plane of 3D sketches](../topics/3d-sketches-spatial_sketch-and-sketch3d.md#shapes-and-lines-on-a-rotated-plane-of-3d-sketches)
+- [Kinds of sketch constraints › Constraints and dimensions on control polygon segments](../topics/kinds-of-sketch-constraints.md#constraints-and-dimensions-on-control-polygon-segments)
+- [Feature definitions › spatial_sketch › Curves, relations and dimensions of a 3D sketch](../topics/feature-definitions.md#curves-relations-and-dimensions-of-a-3d-sketch)
+- [3D sketch commands › Drawing in a 3D sketch › Shapes and lines on a rotated plane](../topics/3d-sketch-commands.md#shapes-and-lines-on-a-rotated-plane)
+- [3D sketch commands › Linked references of 3D sketches](../topics/3d-sketch-commands.md#linked-references-of-3d-sketches)
+- [3D sketch commands › Editing 3D sketches › Editing in the application](../topics/3d-sketch-commands.md#editing-in-the-application)

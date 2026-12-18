@@ -7,11 +7,11 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="build_place"><code>build_place</code></h1>
 <p>Places a part: a profile on a side or an end of another, a mate on a frame, or the first part on a plane, point or face.</p>
-<p>A command of <a href="../topics/options-of-inserted-components.html">Options of inserted components</a>. Run as <code>{&quot;cmd&quot;: &quot;build_place&quot;, …}</code>.</p>
+<p>A command of <a href="../topics/build-profile-assemblies.html#commands">BUILD: profile assemblies › Commands</a>. Run as <code>{&quot;cmd&quot;: &quot;build_place&quot;, …}</code>.</p>
 <h2 id="fields">Fields</h2>
 <div class="table"><table>
 <thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
@@ -65,13 +65,12 @@
 }</code></pre>
 <h2 id="result">Result</h2>
 <p>component, occurrence, name, features, joint, bound, adds, warnings, place. model_reference {&quot;section&quot;: &quot;BUILD: profile assemblies&quot;} (its Commands and Placement).</p>
-<p>as without</p>
-<p><code>component</code>, <code>occurrence</code>, <code>name</code>, <code>features</code> (everything it added), <code>joint</code>, <code>bound</code>, <code>adds</code>, <code>warnings</code>, <code>place</code> (<code>side</code>, <code>end</code>, <code>frame</code>, <code>geometry</code> or <code>grounded</code>); undo step <code>Place &lt;designation&gt;</code></p>
+<p><code>component</code>, <code>occurrence</code>, <code>name</code>, <code>features</code> (everything it added), <code>joint</code>, <code>bound</code>, <code>adds</code>, <code>warnings</code>, <code>place</code> (<code>side</code>, <code>end</code>, <code>frame</code>, <code>geometry</code>, <code>grounded</code>, <code>points</code>, <code>edge</code> or <code>lines</code>); a set adds <code>set</code>, <code>count</code> and <code>fasteners</code>, sketch lines <code>members</code> and <code>count</code>; undo step <code>Place &lt;designation&gt;</code> (a set's <code>Place &lt;designation&gt; x&lt;count&gt;</code>, sketch lines' <code>Place &lt;part&gt; along sketch lines: &lt;n&gt;</code>)</p>
 <h2 id="refusals-and-errors">Refusals and errors</h2>
 <ul>
 <li>It is from -80° up to 80°; more is refused (<code>the tilt is 85 degrees; it is from -80 up to 80</code>).</li>
 <li><strong>Refusals.</strong> The command changes nothing when:</li>
-<li><code>part</code> (<code>{&quot;library&quot;, &quot;url&quot;, &quot;rev&quot;, &quot;component&quot;, &quot;config&quot;}</code>, or <code>{&quot;source&quot;: &quot;S1&quot;, &quot;config&quot;}</code> to reuse a source), <code>at</code> (below), <code>rotate</code> (an angle: 0, 90, 180 or 270 deg on a part's side or end, any angle on a plane or a face, a number is radians), <code>flip</code> (true: the other end first), <code>length</code> (a value, or <code>{&quot;bind&quot;: {&quot;occurrence&quot;, &quot;geometry&quot;}, &quot;mode&quot;: &quot;face&quot;/&quot;centre&quot;/&quot;through&quot;, &quot;add&quot;}</code>, or to a picked face <code>{&quot;mode&quot;: &quot;to_face&quot;, &quot;face&quot;: {&quot;occurrence&quot;, &quot;geometry&quot;}, &quot;offset&quot;}</code>, <em>Length to a face</em>; left out: the source's default), <code>mitre</code> (<code>{&quot;angle&quot;, &quot;cut&quot;: &quot;new&quot;/&quot;existing&quot;/&quot;shared&quot;/&quot;none&quot;}</code>; left out: none, also on a square corner; <code>shared</code> on a corner at another angle at offset 0, every cut keeps the lengths as long points and a shared one makes the outer corners meet), <code>tilt</code> (on a side, an angle from -80 to 80 deg, positive towards the target's end B; <em>Tilt</em>), <code>parameters</code> (other source parameters), <code>name</code>, <code>limits</code> (a part that slides on another, a carriage on its rail, <code>{&quot;min&quot;, &quot;max&quot;}</code>, lengths from the target's end A to the part's frame, each left out or null for its default; refused for another part; <em>BUILD: drags and travel limits</em>)</li></ul>
+<li><code>part</code> (<code>{&quot;library&quot;, &quot;url&quot;, &quot;rev&quot;, &quot;component&quot;, &quot;config&quot;, &quot;parameters&quot;}</code>, or <code>{&quot;source&quot;: &quot;S1&quot;, &quot;config&quot;, &quot;parameters&quot;}</code> to reuse a source; <code>part.parameters</code>, {option: expression}, beside <code>part.config</code>: the command's own <code>parameters</code> win for a name in both, and the cut length is <code>length</code>'s), <code>at</code> (below: where it goes; <code>at.place</code> <code>parallel</code>: <a href="../topics/build-profile-assemblies.html#profiles-in-parallel">Profiles in parallel</a>), <code>rotate</code> (an angle: 0, 90, 180 or 270 deg on a part's side or end, any angle on a plane or a face; a number is radians), <code>flip</code> (true: the other end first), <code>length</code> (a value, or <code>{&quot;bind&quot;: {&quot;occurrence&quot;, &quot;geometry&quot;}, &quot;mode&quot;: &quot;face&quot;/&quot;centre&quot;/&quot;through&quot;, &quot;add&quot;}</code>, or to a picked face <code>{&quot;mode&quot;: &quot;to_face&quot;, &quot;face&quot;: {&quot;occurrence&quot;, &quot;geometry&quot;}, &quot;offset&quot;}</code>, <a href="../topics/build-profile-assemblies.html#length-to-a-face">Length to a face</a>, or <code>{&quot;match&quot;: &quot;target&quot;}</code> in parallel; left out: the source's default), <code>mitre</code> (<code>{&quot;angle&quot;, &quot;cut&quot;: &quot;new&quot;/&quot;existing&quot;/&quot;shared&quot;/&quot;none&quot;}</code>; left out: none on a square corner, <code>shared</code> on a corner at another angle at offset 0; every cut keeps the lengths as long points and a shared one makes the outer corners meet; <em>Mitres</em> below), <code>tilt</code> (on a side: an angle from -80 to 80 deg, positive towards the target's end B; <em>Tilt</em> below), <code>parameters</code> (other source parameters), <code>name</code>, <code>limits</code> (a part that slides on another, a carriage on its rail: <code>{&quot;min&quot;, &quot;max&quot;}</code>, lengths from the target's end A to the part's frame, each left out or null for its default; refused for another part; <a href="../topics/build-profile-assemblies.html#drags-and-travel-limits">Drags and travel limits</a>), <code>to</code> and <code>lie</code> (a member by two points, <a href="../topics/build-timber-construction.html#members-by-two-points">Members by two points</a>), <code>along</code> (a member along an edge, <a href="../topics/build-timber-construction.html#members-along-an-edge">Members along an edge</a>), <code>lines</code> (a member along each sketch line, <a href="../topics/build-profile-assemblies.html#along-sketch-lines">Along sketch lines</a>), <code>spacing</code> (a set of members, with <code>spacing.fastener</code> and <code>spacing.fastener_count</code>: <a href="../topics/build-timber-construction.html#spacing-sets">Spacing sets</a>, <a href="../topics/build-choosing-and-swapping-fasteners.html">BUILD: choosing and swapping fasteners</a>), <code>grade</code> (a member's own grade, <a href="../topics/build-timber-construction.html#lists">Lists</a>)</li></ul>
 <h2 id="in-the-reference">In the reference</h2>
 <p><strong>Tilt.</strong> A profile on a side can lean along its host: a brace. <code>tilt</code> (an angle, <code>build_place</code>, <code>build_preview</code>, <code>build_edit</code>; 0 or left out: square) leans it in the plane of the host's axis and the side's normal, positive towards the host's end B, negative towards end A, never across the slot. It is from -80° up to 80°; more is refused (<code>the tilt is 85 degrees; it is from -80 up to 80</code>). Only a part on a side tilts (a profile standing on the slot with an end); on an end its direction turns it, and a tilted part takes no <code>mitre</code>.</p>
 <p><strong>Refusals.</strong> The command changes nothing when:</p>
@@ -79,11 +78,15 @@
 <li>the role cannot go there (a panel, a connector or a fastener through <code>build_place</code>: they have <code>build_panel</code>, <code>build_connect</code> and their connector);</li></ul>
 <h2 id="also-described-in">Also described in</h2>
 <ul>
+<li><a href="../topics/options-of-inserted-components.html">Options of inserted components</a></li>
 <li><a href="../topics/build-profile-assemblies.html#commands">BUILD: profile assemblies › Commands</a></li>
 <li><a href="../topics/build-profile-assemblies.html#queries">BUILD: profile assemblies › Queries</a></li>
 <li><a href="../topics/build-profile-assemblies.html#classes">BUILD: profile assemblies › Classes</a></li>
 <li><a href="../topics/build-profile-assemblies.html#length-to-a-face">BUILD: profile assemblies › Length to a face</a></li>
 <li><a href="../topics/build-profile-assemblies.html#along-sketch-lines">BUILD: profile assemblies › Along sketch lines</a></li>
+<li><a href="../topics/build-profile-assemblies.html#profiles-in-parallel">BUILD: profile assemblies › Profiles in parallel</a></li>
+<li><a href="../topics/build-profile-assemblies.html#drags-and-travel-limits">BUILD: profile assemblies › Drags and travel limits</a></li>
+<li><a href="../topics/build-profile-assemblies.html#a-parts-automatic-name">BUILD: profile assemblies › A part's automatic name</a></li>
 <li><a href="../topics/build-timber-construction.html#face-sides">BUILD: timber construction › Face sides</a></li>
 <li><a href="../topics/build-timber-construction.html#members-by-two-points">BUILD: timber construction › Members by two points</a></li>
 <li><a href="../topics/build-timber-construction.html#members-along-an-edge">BUILD: timber construction › Members along an edge</a></li>
@@ -91,11 +94,8 @@
 <li><a href="../topics/build-timber-construction.html#lists">BUILD: timber construction › Lists</a></li>
 <li><a href="../topics/build-timber-construction.html#profiled-boards">BUILD: timber construction › Profiled boards</a></li>
 <li><a href="../topics/build-timber-construction.html#frames-of-members">BUILD: timber construction › Frames of members</a></li>
-<li><a href="../topics/build-choosing-and-swapping-fasteners.html">BUILD: choosing and swapping fasteners</a></li>
-<li><a href="../topics/build-a-parts-automatic-name.html">BUILD: a part's automatic name</a></li>
-<li><a href="../topics/build-drags-and-travel-limits.html">BUILD: drags and travel limits</a></li>
-<li><a href="../topics/build-profiles-in-parallel.html">BUILD: profiles in parallel</a></li></ul>
+<li><a href="../topics/build-choosing-and-swapping-fasteners.html">BUILD: choosing and swapping fasteners</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

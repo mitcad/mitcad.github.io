@@ -2,7 +2,7 @@
 
 Adds a constraint set: rows that hold occurrences against each other.
 
-A command of [Assembly constraints](../topics/assembly-constraints.md). Run as `{"cmd": "add_constraint_set", …}`.
+A command of [Assembly constraints › Constraint set commands and queries](../topics/assembly-constraints.md#constraint-set-commands-and-queries). Run as `{"cmd": "add_constraint_set", …}`.
 
 ## Fields
 
@@ -37,4 +37,4 @@ A command of [Assembly constraints](../topics/assembly-constraints.md). Run as `
 
 uid, name, parameters, state, solved.
 
-`uid`, `name`, `parameters`, `state`, `solved`
+`uid`, `name`, `parameters`, `state`, `solved`; a new warning of the set (a row a later feature moves off) with the result

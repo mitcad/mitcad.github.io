@@ -27,4 +27,4 @@ undo step `Show Distance1` / `Hide Distance1` unless nothing changes
 
 ## Also described in
 
-- [The eyes of a component's folders](../topics/the-eyes-of-a-components-folders.md)
+- [Visibility and display › The eyes of a component's folders](../topics/visibility-and-display.md#the-eyes-of-a-components-folders)

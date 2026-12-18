@@ -26,9 +26,10 @@ the same check for a pair of pulleys already made, from their axes as built (the
 
 Verdict. Each belt has a `fit` from its travel: `ok` within 0.5 mm either way (it goes on as the axes are; MitCad's default), `tensioner` when it fits further apart (longer than the path: the axes move apart by the travel, or a tensioner takes up the slack), `short` when it fits only closer (shorter than the path: the axes must move closer by the travel). A candidate's and `belt_check`'s `fit` is its first belt's.
 
-**A belt check kept with a pulley.** A pulley may keep its belt with an earlier pulley feature checked: `"belt_check": {"pulley": "F3"}` in its definition. It places nothing and changes no geometry; it is a relation the design keeps (saved and loaded with the definition, a reference to the other pulley by its uid as `belt_with`'s, so a rename does not break it and the other pulley is not deleted under it). `pulley_values` of the pulley (by `uid`, as built) then has `belt_check`: `belt_check`'s answer for the two pulleys with `pulley`, or `{"pulley", "error"}` when the check cannot be made (not built, other components, not parallel, no shared belt); its catalogue is `belt_lengths` of the query, else the library's or whole teeth as above.
+**A belt check kept with a pulley.** A pulley may keep its belt with an earlier pulley feature checked: `"belt_check": {"pulley": "F3"}` in its definition. It places nothing and changes no geometry; it is a relation the design keeps (saved and loaded with the definition, a reference to the other pulley by its uid as `belt_with`'s, so a rename does not break it and the other pulley is not deleted under it). `pulley_values` of the pulley (by `uid`, as built) then has `belt_check` ([pulley](../topics/pulleys.md#pulley)).
 
 ## Also described in
 
+- [Pulleys › pulley](../topics/pulleys.md#pulley)
 - [Placement by picked geometry › Meshes and belts from placed parts](../topics/placement-by-picked-geometry.md#meshes-and-belts-from-placed-parts)
 - [Placement by picked geometry › Belt Drive](../topics/placement-by-picked-geometry.md#belt-drive)

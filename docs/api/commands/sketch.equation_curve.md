@@ -2,7 +2,7 @@
 
 Equation Curve: a curve given by formulas in the design's expression language with its parameters, drawn as a fit point spline through fixed points the formulas place, as many as keep it within the tolerance (at most 200; a warning names the deviation reached). Inside a formula the variable (x of an explicit curve, t otherwise) is a plain number unless variable_unit makes it a length or an angle: x in the design's length unit, a polar curve's t in radians, and sin, cos and tan take plain numbers in radians; a formula gives a length or a plain number in the length unit. The points follow the parameters the formulas name before every solve; other curves may share its end points. A curve that returns to its start is closed and smooth there. Refused in words: a formula that does not read or names an unknown parameter, a value that is not finite inside the range, an empty or reversed range, a profile curve that crosses itself (a construction one gets a warning).
 
-A command of [Equation curves in a sketch](../topics/equation-curves-in-a-sketch.md). Run as `{"cmd": "sketch.equation_curve", …}`.
+A command of [Sketch commands › Texts in exported files](../topics/sketch-commands.md#texts-in-exported-files). Run as `{"cmd": "sketch.equation_curve", …}`.
 
 ## Fields
 
@@ -47,22 +47,12 @@ A command of [Equation curves in a sketch](../topics/equation-curves-in-a-sketch
 
 the editing commands' fields, made (the curve), curve, points, point_count, closed, deviation (mm), capped.
 
-result: the editing commands' fields, `made` (the curve), `curve`, `points` (its points in order), `point_count`, `closed`, `deviation` (the largest distance of the spline from the formulas found, mm), `capped` (the points reached the most a curve takes with the deviation still above the tolerance)
+Notes: a fit point spline through points the formulas place, following the parameters; one undo step `Add Equation Curve to <sketch>`; result: the editing commands' fields, `made` (the curve), `curve`, `points` (its points in order), `point_count`, `closed`, `deviation` (the largest distance of the spline from the formulas found, mm), `capped` (the points reached the most a curve takes with the deviation still above the tolerance); see [Equation curves in a sketch](../topics/sketch-commands.md#equation-curves-in-a-sketch)
 
 ## Refusals and errors
 
 - Refused in words: a formula that does not read or names an unknown parameter, a value that is not finite inside the range, an empty or reversed range, a profile curve that crosses itself (a construction one gets a warning).
 
-## In the reference
-
-```json
-{"cmd": "sketch.equation_curve", "sketch": "F1", "mode": "parametric",
- "x": "r*(cos(t)+t*sin(t))", "y": "r*(sin(t)-t*cos(t))", "start": 0, "end": 2}
-{"cmd": "sketch.equation_curve", "sketch": "F1", "mode": "polar",
- "r": "a + b*t", "start": "0 deg", "end": "720 deg"}
-{"cmd": "sketch.edit_equation_curve", "sketch": "F1", "curve": "c9", "y": "x^2/10"}
-```
-
 ## Also described in
 
-- [Equation curves in a sketch](../topics/equation-curves-in-a-sketch.md)
+- [Sketch commands › Equation curves in a sketch](../topics/sketch-commands.md#equation-curves-in-a-sketch)

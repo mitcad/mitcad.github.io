@@ -7,11 +7,11 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="sketchconvert_to_curve"><code>sketch.convert_to_curve</code></h1>
 <p>Convert to Curve: one path of two or more joined pieces (lines, arcs, elliptical arcs, open splines and conics in any mix, in any pick order; an open path or a simple closed loop) replaced by one smooth cubic spline that stays within the tolerance of every piece and joint. An open path keeps its two end points (what attaches to them keeps holding the spline); a closed loop becomes a closed spline, smooth at its join, that still bounds the profile. Constraints and driven dimensions among the pieces go with them. keep_originals keeps the pieces as construction geometry with their constraints and dimensions (a one-time fit). max_control_points (4 to 60) replaces the automatic budget. keep_corners (open paths) splits the path where it turns by more than corner_angle (degrees, default 30): each stretch of two or more pieces becomes its own spline, a single piece stays. endpoint_conditions sets position or tangent at the path's end points; tangent is the default where the end piece is Tangent or Smooth to an outside curve, and such a Tangent moves to the spline. Refused in words, the sketch unchanged, for a fork, pieces that do not join, a circle or closed spline, a fit that misses the tolerance, a projected, fixed, offset, patterned or block piece, and a later feature that uses its curves, points or a profile it bounds; without keep_originals also another curve on a joint, a constraint tying the path to other geometry and a driving dimension on it. One undo step.</p>
-<p>A command of <a href="../topics/convert-to-curve.html">Convert to Curve</a>. Run as <code>{&quot;cmd&quot;: &quot;sketch.convert_to_curve&quot;, …}</code>.</p>
+<p>A command of <a href="../topics/sketch-commands.html#texts-in-exported-files">Sketch commands › Texts in exported files</a>. Run as <code>{&quot;cmd&quot;: &quot;sketch.convert_to_curve&quot;, …}</code>.</p>
 <h2 id="fields">Fields</h2>
 <div class="table"><table>
 <thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
@@ -22,6 +22,7 @@
 <tr><td><code>endpoint_conditions</code></td><td>array of object</td><td></td><td></td><td>no</td><td>End conditions at the path's end points</td></tr>
 <tr><td><code>keep_corners</code></td><td>boolean</td><td></td><td><code>false</code></td><td>no</td><td>Keep joins that turn by more than corner_angle sharp (open paths)</td></tr>
 <tr><td><code>keep_originals</code></td><td>boolean</td><td></td><td><code>false</code></td><td>no</td><td>Keep the pieces as construction geometry</td></tr>
+<tr><td><code>linked</code></td><td>boolean</td><td></td><td><code>false</code></td><td>no</td><td>With keep_originals: the splines follow the kept pieces, fitted again after each change of them, as a record (k&lt;n&gt;, the result's fit) that sketch.edit_convert_to_curve changes</td></tr>
 <tr><td><code>max_control_points</code></td><td>number</td><td></td><td></td><td>no</td><td>The most control points a spline may have, a whole number from 4 to 60; default the pieces' need plus three</td></tr>
 <tr><td><code>tolerance</code></td><td>number</td><td>mm</td><td></td><td>no</td><td>How far the spline may be from the path, mm; default 5 % of the median piece length</td></tr>
 </tbody></table></div>
@@ -45,42 +46,29 @@
   &quot;max_control_points&quot;: 12,
   &quot;sketch&quot;: &quot;F1&quot;
 }</code></pre>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;sketch.convert_to_curve&quot;,
+  &quot;curves&quot;: [
+    &quot;c1&quot;,
+    &quot;c2&quot;,
+    &quot;c3&quot;
+  ],
+  &quot;keep_originals&quot;: true,
+  &quot;linked&quot;: true,
+  &quot;sketch&quot;: &quot;F1&quot;
+}</code></pre>
 <h2 id="result">Result</h2>
 <p>made (the splines), replaced (the pieces converted, in path order), removed_points, dropped (constraint and dimension ids), moved (Tangent relations now on a spline), closed, kept_originals, tolerance, deviation (mm, both ways, the largest), control_points (the most), end_conditions, stretches (per stretch: pieces, spline, deviation, control_points, or unchanged).</p>
+<p>Notes: Convert to Curve: one open path or simple closed loop of lines, arcs, elliptical arcs, open splines and conics replaced by (or, with Keep Originals, drawn beside) smooth cubic splines within the tolerance; refused with nothing changed when the path forks or does not join, a piece is kept or computed by something else, or the fit misses the tolerance; the editing commands' fields, <code>made</code>, <code>replaced</code>, <code>removed_points</code>, <code>dropped</code>, <code>moved</code>, <code>closed</code>, <code>tolerance</code>, <code>deviation</code>, <code>control_points</code>, <code>kept_originals</code>, <code>end_conditions</code>, <code>stretches</code> and <code>fit</code> (the linked record, else null); undo step <code>Convert to Curve in &lt;sketch&gt;</code>; see <a href="../topics/sketch-commands.html#convert-to-curve">Convert to Curve</a></p>
 <h2 id="refusals-and-errors">Refusals and errors</h2>
 <ul>
-<li>A joint where three or more of the pieces meet (&quot;the pieces fork&quot;), two or more separate groups or a single piece is refused, as are circles, closed splines and centerlines, two curves neither of which is a line, and a mix of construction and normal pieces.</li>
-<li>A closed loop is lines only; it closes at its one joint that something outside the path is attached to (two such joints are refused), else at its first joint.</li>
-<li>When it is over the tolerance the sketch keeps its pieces and the command fails: &quot;the closest smooth curve is X mm off the path, more than the tolerance of Y mm: raise the tolerance or convert fewer pieces&quot;.</li>
-<li><strong>What goes, and the refusals.</strong> The points between the pieces go.</li>
+<li>Convert to Curve: one open path or simple closed loop of lines, arcs, elliptical arcs, open splines and conics replaced by (or, with Keep Originals, drawn beside) smooth cubic splines within the tolerance; refused with nothing changed when the path forks or does not join, a piece is kept or computed by something else, or the fit misses the tolerance; the editing commands' fields, <code>made</code>, <code>replaced</code>, <code>removed_points</code>, <code>dropped</code>, <code>moved</code>, <code>closed</code>, <code>tolerance</code>, <code>deviation</code>, <code>control_points</code>, <code>kept_originals</code>, <code>end_conditions</code>, <code>stretches</code> and <code>fit</code> (the linked record, else null); undo step <code>Convert to Curve in &lt;sketch&gt;</code>; see <a href="../topics/sketch-commands.html#convert-to-curve">Convert to Curve</a></li>
 <li>Refused in words, the sketch unchanged, for a fork, pieces that do not join, a circle or closed spline, a fit that misses the tolerance, a projected, fixed, offset, patterned or block piece, and a later feature that uses its curves, points or a profile it bounds; without keep_originals also another curve on a joint, a constraint tying the path to other geometry and a driving dimension on it.</li></ul>
-<h2 id="in-the-reference">In the reference</h2>
-<p><code>sketch.convert_to_curve</code> replaces one path of joined sketch pieces with one smooth, editable cubic spline within a tolerance, as one undo step <code>Convert to Curve in &lt;sketch&gt;</code>.</p>
-<div class="table"><table>
-<thead><tr><th>Field</th><th>Type</th><th>Meaning</th></tr></thead>
-<tbody>
-<tr><td><code>sketch</code></td><td>feature uid</td><td>The sketch.</td></tr>
-<tr><td><code>curves</code></td><td>curve ids (<code>c11</code>, …)</td><td>The pieces, in any order: two or more joined lines, arcs, elliptical arcs, open splines, open fitted splines and conics in any mix, an open chain or a simple closed loop (of lines: three or more).</td></tr>
-<tr><td><code>tolerance</code></td><td>mm, optional</td><td>How far the spline may be from the path, both ways (the path's samples to the spline and the spline's to the path, along every piece and at the joins). Left out: 5% of the median nonzero piece length. Zero or less: &quot;the tolerance must be greater than zero&quot;.</td></tr>
-</tbody></table></div>
-<pre><code class="language-json">{&quot;cmd&quot;: &quot;sketch.convert_to_curve&quot;, &quot;sketch&quot;: &quot;F1&quot;, &quot;curves&quot;: [&quot;c11&quot;, &quot;c12&quot;, &quot;c13&quot;], &quot;tolerance&quot;: 0.2}</code></pre>
-<ul>
-<li><strong>The path.</strong> The pieces are ordered by how they join (shared points and point-to-point Coincidents), so the pick order does not matter. A joint where three or more of the pieces meet (&quot;the pieces fork&quot;), two or more separate groups or a single piece is refused, as are circles, closed splines and centerlines, two curves neither of which is a line, and a mix of construction and normal pieces. A closed loop is lines only; it closes at its one joint that something outside the path is attached to (two such joints are refused), else at its first joint.</li>
-<li>The deviation is measured both ways at 48 samples a piece. When it is over the tolerance the sketch keeps its pieces and the command fails: &quot;the closest smooth curve is X mm off the path, more than the tolerance of Y mm: raise the tolerance or convert fewer pieces&quot;.</li>
-<li><strong>What stays.</strong> The path's two end points keep their ids (an open path) and so every curve, constraint and dimension attached there; a closed spline starts and ends on its kept join point and is tangent-continuous there, and its region stays a profile. The spline is construction when every piece was.</li>
-<li><strong>What goes, and the refusals.</strong> The points between the pieces go. Nothing changes, with the reason in words, when:<ul>
-<li>another curve meets the path at such a point or uses it;</li>
-<li>a removed point is fixed or cannot be merged;</li>
-<li>a constraint ties a piece or a removed point to other geometry (&quot;a constraint ties the path to other geometry: delete it first, then convert&quot;);</li>
-<li>a dimension holds a piece: a driving one, or a driven one to other geometry (&quot;a dimension holds the path: delete it first, then convert&quot;);</li>
-<li>a piece is projected, an offset's source or result, a pattern's original or copy, part of a block instance, fixed, a text's path, an equation curve or a conic with rhos;</li>
-<li>a later feature of the timeline uses a profile the path bounds, or one of its curves or removed points (a sweep's path, a projection in a later sketch): &quot;&lt;feature&gt; uses a profile the path bounds: converting the path would break it&quot;. Constraints and driven dimensions among the pieces themselves (a Horizontal on one line, a Coincident at an inner joint) are dropped with them and listed in <code>dropped</code>.</li></ul>
-</li>
-<li><strong>Result.</strong> The editing commands' result plus <code>made</code> (<code>[&quot;c&lt;spline&gt;&quot;]</code>), <code>replaced</code> (the pieces in path order), <code>removed_points</code>, <code>dropped</code>, <code>closed</code>, <code>tolerance</code> (the one used), <code>deviation</code> (the fit's, at most the tolerance) and <code>control_points</code>.</li></ul>
 <h2 id="also-described-in">Also described in</h2>
 <ul>
-<li><a href="../topics/convert-to-curves-options.html">Convert to Curve's options</a></li></ul>
+<li><a href="../topics/sketch-commands.html#convert-to-curve">Sketch commands › Convert to Curve</a></li>
+<li><a href="../topics/sketch-commands.html#linked-convert-to-curve-and-edit-convert-to-curve">Sketch commands › Linked Convert to Curve and Edit Convert to Curve</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

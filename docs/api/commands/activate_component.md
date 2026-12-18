@@ -28,4 +28,5 @@ component; with opening also previous.
 
 ## Also described in
 
-- [Joints inside a library design](../topics/joints-inside-a-library-design.md)
+- [Components and occurrences › Component commands and queries › Activating and renaming components](../topics/components-and-occurrences.md#activating-and-renaming-components)
+- [Joints › Joints in library designs](../topics/joints.md#joints-in-library-designs)

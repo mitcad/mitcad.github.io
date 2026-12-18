@@ -36,7 +36,7 @@ id, warnings.
 
 ## In the reference
 
-- **Materials kept apart.** Designs and libraries from before have one material per preset ("Shop PLA @Bench X" and "Shop PLA @Bench Y"); they load unchanged, without variants. `slicer_presets`' `merge` lists the target's groups of them (two or more plastics of one filament and colour, one of them for a printer, that can be merged: `[{"name", "items": [{"id", "name"}]}]`), `import_slicer_presets` with `merge_separate` merges them first in the same undo step (`merged` in its answer; `presets` may then be empty), and `merge_materials` merges some by id.
+- **Materials kept apart.** A design or library may hold one material per preset of a filament ("Shop PLA @Bench X" and "Shop PLA @Bench Y"); they load as they are, without variants. `slicer_presets`' `merge` lists the target's groups of them (two or more plastics of one filament and colour, one of them for a printer, that can be merged), `import_slicer_presets` with `merge_separate` merges them first in the same undo step, and `merge_materials` merges some by id.
 
 ## Also described in
 

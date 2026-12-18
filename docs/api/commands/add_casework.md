@@ -98,6 +98,7 @@ The panels lie with the width along x, the depth along y (the front at y = 0, th
 
 ## Also described in
 
+- [BUILD: profile assemblies › Classes](../topics/build-profile-assemblies.md#classes)
 - [Casework](../topics/casework.md)
-- [A cabinet's drawers](../topics/a-cabinets-drawers.md)
-- [Casework's hinges and drawer slides](../topics/caseworks-hinges-and-drawer-slides.md)
+- [Casework › A cabinet's drawers](../topics/casework.md#a-cabinets-drawers)
+- [Casework › Hinges and drawer slides](../topics/casework.md#hinges-and-drawer-slides)

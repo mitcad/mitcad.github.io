@@ -7,11 +7,11 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="add_joint"><code>add_joint</code></h1>
 <p>Adds a joint: origin a on geometry of one occurrence joined to origin b on another's.</p>
-<p>A command of <a href="../topics/joints.html#commands-and-queries">Joints › Commands and queries</a>. Run as <code>{&quot;cmd&quot;: &quot;add_joint&quot;, …}</code>.</p>
+<p>A command of <a href="../topics/joints.html#joint-commands-and-queries">Joints › Joint commands and queries</a>. Run as <code>{&quot;cmd&quot;: &quot;add_joint&quot;, …}</code>.</p>
 <h2 id="fields">Fields</h2>
 <div class="table"><table>
 <thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
@@ -68,19 +68,25 @@
 <h2 id="result">Result</h2>
 <p>uid, name, parameters, state, solved.</p>
 <p><code>uid</code>, <code>name</code>, <code>parameters</code> (created), <code>state</code>, <code>solved</code></p>
+<h2 id="in-the-reference">In the reference</h2>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;drive_joint&quot;, &quot;joint&quot;: &quot;Joint1&quot;, &quot;values&quot;: {&quot;rz&quot;: &quot;crank_angle&quot;, &quot;tz&quot;: null}}
+{&quot;cmd&quot;: &quot;drive_joint&quot;, &quot;joint&quot;: &quot;Joint1&quot;, &quot;occurrence&quot;: &quot;Hinge:1&quot;, &quot;values&quot;: {&quot;rz&quot;: &quot;90 deg&quot;}}
+{&quot;cmd&quot;: &quot;add_joint&quot;, &quot;kind&quot;: &quot;rigid&quot;,
+ &quot;a&quot;: {&quot;occurrence&quot;: &quot;Rail:1&quot;, &quot;geometry&quot;: {&quot;body&quot;: &quot;F4.b0&quot;, &quot;edge&quot;: &quot;E{…|…}&quot;}},
+ &quot;b&quot;: {&quot;occurrence&quot;: &quot;Base:1&quot;, &quot;geometry&quot;: {&quot;body&quot;: &quot;F2.b0&quot;, &quot;edge&quot;: &quot;E{…|…}&quot;}},
+ &quot;x_offset&quot;: 6, &quot;y_offset&quot;: &quot;4 mm&quot;, &quot;offset&quot;: -30}</code></pre>
 <h2 id="also-described-in">Also described in</h2>
 <ul>
-<li><a href="../topics/joints.html#kinds-and-frames">Joints › Kinds and frames</a></li>
-<li><a href="../topics/joints.html#feature-definitions">Joints › Feature definitions</a></li>
+<li><a href="../topics/joints.html#joint-origins">Joints › Joint origins</a></li>
+<li><a href="../topics/joints.html#origins-on-a-point-aimed-along-a-direction">Joints › Joint origins › Origins on a point aimed along a direction</a></li>
+<li><a href="../topics/joints.html#joint-feature-joint">Joints › Joint features › Joint feature: joint</a></li>
+<li><a href="../topics/joints.html#joint-commands-and-queries">Joints › Joint commands and queries</a></li>
 <li><a href="../topics/joints.html#the-component-that-holds-the-picks">Joints › The component that holds the picks</a></li>
-<li><a href="../topics/a-linked-designs-part-frames-and-study-keys-of-flexible-occurrences.html">A linked design's part frames and study keys of flexible occurrences</a></li>
-<li><a href="../topics/a-joint-origin-on-a-point-aimed-along-a-direction.html">A joint origin on a point aimed along a direction</a></li>
-<li><a href="../topics/joints-keep-a-patterns-copies-in-line.html">Joints keep a pattern's copies in line</a></li>
-<li><a href="../topics/a-joints-x-offset-and-y-offset.html">A joint's X Offset and Y Offset</a></li>
-<li><a href="../topics/mount-frames.html">Mount frames</a></li>
-<li><a href="../topics/joints-return-to-the-rest-value-on-release.html">Joints: return to the rest value on release</a></li>
-<li><a href="../topics/joints-inside-a-library-design.html">Joints inside a library design</a></li></ul>
+<li><a href="../topics/joints.html#return-to-the-rest-value-on-release">Joints › Joint drags › Return to the rest value on release</a></li>
+<li><a href="../topics/joints.html#joints-in-library-designs">Joints › Joints in library designs</a></li>
+<li><a href="../topics/motion-study-keys-for-a-flexible-occurrence.html">Motion study keys for a flexible occurrence</a></li>
+<li><a href="../topics/mount-frames.html">Mount frames</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

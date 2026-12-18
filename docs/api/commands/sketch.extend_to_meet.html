@@ -7,11 +7,11 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="sketchextend_to_meet"><code>sketch.extend_to_meet</code></h1>
 <p>Extend to Meet: two curves (line + line, line + arc, arc + arc) extended or shortened to a point where their whole lines and circles meet, the two ends becoming one shared point. Each curve keeps the part around its pick; of the meeting points the one nearest the picks is taken (result 0), and result counts round through the others (an arc can reach a point in its gap either way round). Constraints and dimensions on the curves stay: a length or an arc length takes the new value. Refused in words for parallel or collinear lines, circles that do not meet or share a centre, and projected curves.</p>
-<p>A command of <a href="../topics/sketch-commands.html">Sketch commands</a>. Run as <code>{&quot;cmd&quot;: &quot;sketch.extend_to_meet&quot;, …}</code>.</p>
+<p>A command of <a href="../topics/sketch-commands.html#texts-in-exported-files">Sketch commands › Texts in exported files</a>. Run as <code>{&quot;cmd&quot;: &quot;sketch.extend_to_meet&quot;, …}</code>.</p>
 <h2 id="fields">Fields</h2>
 <div class="table"><table>
 <thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
@@ -40,21 +40,18 @@
 }</code></pre>
 <h2 id="result">Result</h2>
 <p>joined (the shared point), results (how many there are), result (the one taken).</p>
-<p>Notes: extends or shortens both curves to a point where their whole lines and circles meet, the two ends becoming one point; constraints and dimensions on the curves keep their meaning (a length or an arc length takes the new value); refused in words where they never meet; result <code>joined</code> (the shared point), <code>results</code>, <code>result</code>; see Extend to Meet</p>
-<p>result: the editing commands' fields, <code>joined</code> (the shared point), <code>results</code> (how many results there were), <code>result</code> (the one taken)</p>
+<p>Notes: extends or shortens both curves to a point where their whole lines and circles meet, the two ends becoming one point; constraints and dimensions on the curves keep their meaning (a length or an arc length takes the new value); refused in words where they never meet; result: the editing commands' fields, <code>joined</code> (the shared point), <code>results</code> (how many there were), <code>result</code> (the one taken); one undo step <code>Extend to Meet in &lt;sketch&gt;</code>; see <a href="../topics/sketch-commands.html#extend-to-meet-in-a-sketch">Extend to Meet in a sketch</a></p>
 <h2 id="refusals-and-errors">Refusals and errors</h2>
 <ul>
-<li>extends or shortens both curves to a point where their whole lines and circles meet, the two ends becoming one point; constraints and dimensions on the curves keep their meaning (a length or an arc length takes the new value); refused in words where they never meet; result <code>joined</code> (the shared point), <code>results</code>, <code>result</code>; see Extend to Meet</li>
+<li>extends or shortens both curves to a point where their whole lines and circles meet, the two ends becoming one point; constraints and dimensions on the curves keep their meaning (a length or an arc length takes the new value); refused in words where they never meet; result: the editing commands' fields, <code>joined</code> (the shared point), <code>results</code> (how many there were), <code>result</code> (the one taken); one undo step <code>Extend to Meet in &lt;sketch&gt;</code>; see <a href="../topics/sketch-commands.html#extend-to-meet-in-a-sketch">Extend to Meet in a sketch</a></li>
 <li>Refused in words for parallel or collinear lines, circles that do not meet or share a centre, and projected curves.</li></ul>
-<h2 id="in-the-reference">In the reference</h2>
-<p><code>sketch.extend_to_meet</code> extends or shortens two curves to a point where they meet, so that they end in one shared corner point: two lines, a line and an arc, or two arcs. One undo step, <code>Extend to Meet in &lt;sketch&gt;</code>; the work step's kind is <code>extend_to_meet</code>, with both curves as <code>changed</code>.</p>
-<pre><code class="language-json">{&quot;cmd&quot;: &quot;sketch.extend_to_meet&quot;, &quot;sketch&quot;: &quot;F1&quot;, &quot;a&quot;: &quot;c3&quot;, &quot;at_a&quot;: [2, 0],
- &quot;b&quot;: &quot;c4&quot;, &quot;at_b&quot;: [20, 12]}</code></pre>
 <h2 id="also-described-in">Also described in</h2>
 <ul>
-<li><a href="../topics/extend-to-meet-starts-from-the-sketch-as-shown.html">Extend to Meet starts from the sketch as shown</a></li>
-<li><a href="../topics/extend-to-meet-in-a-sketch.html">Extend to Meet in a sketch</a></li></ul>
+<li><a href="../topics/sketch-wide-behaviour.html#the-work-steps-of-a-sketch">Sketch-wide behaviour › The work steps of a sketch</a></li>
+<li><a href="../topics/sketch-commands.html#trim-extend-and-break">Sketch commands › Trim, Extend and Break</a></li>
+<li><a href="../topics/sketch-commands.html#starting-from-the-sketch-as-shown">Sketch commands › Trim, Extend and Break › Starting from the sketch as shown</a></li>
+<li><a href="../topics/sketch-commands.html#extend-to-meet-in-a-sketch">Sketch commands › Extend to Meet in a sketch</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

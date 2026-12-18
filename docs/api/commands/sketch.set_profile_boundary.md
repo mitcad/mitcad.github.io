@@ -2,7 +2,7 @@
 
 Profile Boundary: curves of the face outline a sketch got when it was made (a projection marked automatic) bound profiles as the user's own curves do, or no longer. A chosen circle of the outline inside an area the user's curves close (an inset of the outline) makes a hole in it; the curves stay linked to the face's edges. The choice is saved in the projection's boundaries. Refused in words for a curve that is not of the automatic outline.
 
-A command of [Profile Boundary](../topics/profile-boundary.md). Run as `{"cmd": "sketch.set_profile_boundary", …}`.
+A command of [Profiles › Profile Boundary](../topics/profiles.md#profile-boundary). Run as `{"cmd": "sketch.set_profile_boundary", …}`.
 
 ## Fields
 
@@ -36,5 +36,5 @@ the editing commands' fields; one undo step `Profile Boundary in Sketch3`; a cur
 
 ## Also described in
 
-- [Feature definitions › Profile selections](../topics/feature-definitions.md#profile-selections)
-- [An outward offset of the automatic face outline bounds a band](../topics/an-outward-offset-of-the-automatic-face-outline-bounds-a-band.md)
+- [Sketch commands › Sketch offsets › An outward offset of the automatic face outline bounds a band](../topics/sketch-commands.md#an-outward-offset-of-the-automatic-face-outline-bounds-a-band)
+- [Profiles › Profile selections](../topics/profiles.md#profile-selections)

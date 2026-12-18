@@ -2,7 +2,7 @@
 
 A slot: two end arcs, two tangent sides and a construction centre line or arc.
 
-A command of [Sketch commands](../topics/sketch-commands.md). Run as `{"cmd": "sketch.slot", …}`.
+A command of [Sketch commands › Texts in exported files](../topics/sketch-commands.md#texts-in-exported-files). Run as `{"cmd": "sketch.slot", …}`.
 
 ## Fields
 

@@ -7,31 +7,62 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="envelope"><code>envelope</code></h1>
-<p>An <code>envelope</code> feature makes a new body, a light outer skin of bodies, with <code>add_feature</code> and <code>edit_feature</code>, preview, Undo and persistence:</p>
-<p>A feature definition of type <code>envelope</code> is the <code>def</code> of <a href="../commands/add_feature.html">add_feature</a> and <a href="../commands/edit_feature.html">edit_feature</a>, and what the <code>feature</code> query gives; its section: <a href="../topics/envelope.html">Envelope</a>.</p>
+<p>A new body that stands for bodies: a light outer skin wrapped round them (<code>shape</code> <code>wrap</code>, the default) or the smallest box that holds them (<code>shape</code> <code>box</code>).</p>
+<p>A feature definition of type <code>envelope</code> is the <code>def</code> of <a href="../commands/add_feature.html">add_feature</a> and <a href="../commands/edit_feature.html">edit_feature</a>, and what the <code>feature</code> query gives; its section: <a href="../topics/feature-definitions.html#envelope">Feature definitions › envelope</a>.</p>
 <h2 id="fields">Fields</h2>
-<p>The section below describes its fields.</p>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>shape</code></td><td></td><td></td><td></td><td>no</td><td><code>wrap</code> (default, left out when written) or <code>box</code> (<a href="../topics/feature-definitions.html#envelopes-box-shape">Envelope's box shape</a>).</td></tr>
+<tr><td><code>occurrence</code></td><td></td><td></td><td></td><td></td><td>an occurrence path from the feature's component (<code>&quot;O1/O4&quot;</code>; left out: the feature's own component): the component whose bodies it holds, with the bodies of the occurrences placed in it (and in…</td></tr>
+<tr><td><code>bodies</code></td><td></td><td></td><td></td><td></td><td>only these bodies of that component (each listed once).</td></tr>
+<tr><td><code>detail</code></td><td>value</td><td>mm</td><td></td><td></td><td>(<code>wrap</code> only; mm, more than 0; left out: 1 % of the diagonal of the source's box, at least 5 mm): gaps, holes and features narrower than it are closed over; openings wider than it stay open; enclosed cavities fill.</td></tr>
+<tr><td><code>orientation</code>, <code>offset</code>, <code>offset_x_min</code>, <code>offset_x_max</code>, <code>offset_y_min</code>, <code>offset_y_max</code>, <code>offset_z_min</code>, <code>offset_z_max</code>, <code>round</code></td><td></td><td></td><td></td><td></td><td><code>box</code> only (<a href="../topics/feature-definitions.html#envelopes-box-shape">Envelope's box shape</a>).</td></tr>
+</tbody></table></div>
+<p>Lengths are in mm and angles in radians; every length, angle, count and factor is a value (a number or an expression). A blank Required means the reference does not say; <code>type</code> is always required.</p>
 <h2 id="example">Example</h2>
 <pre><code class="language-json">{&quot;type&quot;: &quot;envelope&quot;, &quot;occurrence&quot;: &quot;O1&quot;, &quot;detail&quot;: 20}
 {&quot;type&quot;: &quot;envelope&quot;, &quot;bodies&quot;: [&quot;F2.b0&quot;, &quot;F4.b0&quot;]}
-{&quot;type&quot;: &quot;envelope&quot;}</code></pre>
+{&quot;type&quot;: &quot;envelope&quot;}
+{&quot;type&quot;: &quot;envelope&quot;, &quot;shape&quot;: &quot;box&quot;, &quot;offset&quot;: 5}
+{&quot;type&quot;: &quot;envelope&quot;, &quot;shape&quot;: &quot;box&quot;, &quot;bodies&quot;: [&quot;F2.b0&quot;], &quot;orientation&quot;: &quot;F7&quot;,
+ &quot;offset&quot;: 5, &quot;offset_z_min&quot;: 0, &quot;round&quot;: 10}</code></pre>
 <h2 id="in-the-reference">In the reference</h2>
-<p>An <code>envelope</code> feature makes a new body, a light outer skin of bodies, with <code>add_feature</code> and <code>edit_feature</code>, preview, Undo and persistence:</p>
+<p>A new body that stands for bodies: a light outer skin wrapped round them (<code>shape</code> <code>wrap</code>, the default) or the smallest box that holds them (<code>shape</code> <code>box</code>). With <code>add_feature</code> and <code>edit_feature</code>, preview, Undo and persistence as any feature.</p>
 <pre><code class="language-json">{&quot;type&quot;: &quot;envelope&quot;, &quot;occurrence&quot;: &quot;O1&quot;, &quot;detail&quot;: 20}
 {&quot;type&quot;: &quot;envelope&quot;, &quot;bodies&quot;: [&quot;F2.b0&quot;, &quot;F4.b0&quot;]}
-{&quot;type&quot;: &quot;envelope&quot;}</code></pre>
-<p>This section is the default shape, <code>wrap</code>; the smallest box holding the source (<code>shape</code> <code>box</code>) is in commands.md, &quot;Envelope: the Box shape&quot;.</p>
+{&quot;type&quot;: &quot;envelope&quot;}
+{&quot;type&quot;: &quot;envelope&quot;, &quot;shape&quot;: &quot;box&quot;, &quot;offset&quot;: 5}
+{&quot;type&quot;: &quot;envelope&quot;, &quot;shape&quot;: &quot;box&quot;, &quot;bodies&quot;: [&quot;F2.b0&quot;], &quot;orientation&quot;: &quot;F7&quot;,
+ &quot;offset&quot;: 5, &quot;offset_z_min&quot;: 0, &quot;round&quot;: 10}</code></pre>
 <ul>
-<li><strong>Source.</strong> <code>occurrence</code> (an occurrence path from the feature's component, <code>&quot;O1/O4&quot;</code>; left out: the feature's own component) names the component whose bodies it wraps, with the bodies of the occurrences placed in it (and in those), each where its occurrences put it, at the feature's point of the timeline; a linked component's too. <code>bodies</code> (of that component) wraps only those. Hidden bodies and occurrences count: the source is what the timeline holds.</li>
-<li><strong><code>detail</code></strong> (mm, more than 0; left out: 1 % of the diagonal of the source's box, at least 5 mm): gaps, holes and features narrower than it are closed over; openings wider than it stay open; enclosed cavities fill.</li>
-<li><strong>How.</strong> The bodies are tessellated by the kernel within a quarter of the detail size and wrapped in plain Rust on a grid of cells half the detail size: the cells the triangles pass through are marked (a face on a cell boundary marks the cells inside it), grown by one cell, the outside flood-filled from the grid's border, the rest made solid and shrunk back by one cell (a morphological closing), then made well-composed (cells that touch only at an edge or a corner joined), and the cells' surface is taken in runs of flat faces. Convert Mesh's faceted solid (<code>faceted_solid</code>) merges it into planar faces, and the kernel builds them as a solid: faces <code>&lt;feature&gt;:import(&lt;n&gt;)</code>, square to the component's axes, outside the source by at most about one cell. No kernel method of its own. The body is <code>&lt;feature&gt;.b0</code>, a solid of each piece further apart than the detail size.</li>
-<li><strong>The new body</strong> is named after the feature (<code>Envelope1</code>) unless that name is taken, takes the appearance of the first source body that has one when the feature is added (the listed bodies in order, else the component's own bodies before its occurrences'), and is marked <code>&quot;envelope&quot;: true</code> in the <code>bodies</code> query. The feature's information (<code>infos</code>) tells the detail size, the faces and the grid (<code>detail size 20 mm: 10 faces wrapped on 27 × 27 × 27 cells of 10 mm</code>).</li>
-<li><strong>Follows its source</strong>: built again on every recompute from the bodies and placements it read; the bodies are only read.</li>
-<li><strong>Refused:</strong> a body listed twice, a detail size of 0 or less. <strong>Fails:</strong> no bodies to wrap (<code>there are no bodies to wrap</code>), an occurrence path that does not exist, a detail size so small for the source that the grid would have more than 16 777 216 cells (the message names the smallest size that fits) or the surface more than 500 000 triangles.</li></ul>
+<li><code>shape</code>: <code>wrap</code> (default, left out when written) or <code>box</code> (<a href="../topics/feature-definitions.html#envelopes-box-shape">Envelope's box shape</a>).</li>
+<li><code>occurrence</code>: an occurrence path from the feature's component (<code>&quot;O1/O4&quot;</code>; left out: the feature's own component): the component whose bodies it holds, with the bodies of the occurrences placed in it (and in those), each where its occurrences put it, at the feature's point of the timeline; a linked component's too. Hidden bodies and occurrences count: the source is what the timeline holds.</li>
+<li><code>bodies</code>: only these bodies of that component (each listed once).</li>
+<li><code>detail</code> (<code>wrap</code> only; mm, more than 0; left out: 1 % of the diagonal of the source's box, at least 5 mm): gaps, holes and features narrower than it are closed over; openings wider than it stay open; enclosed cavities fill.</li>
+<li><code>orientation</code>, <code>offset</code>, <code>offset_x_min</code>, <code>offset_x_max</code>, <code>offset_y_min</code>, <code>offset_y_max</code>, <code>offset_z_min</code>, <code>offset_z_max</code>, <code>round</code>: <code>box</code> only (<a href="../topics/feature-definitions.html#envelopes-box-shape">Envelope's box shape</a>).</li></ul>
+<p>The wrapped body is <code>&lt;feature&gt;.b0</code>, a solid of each piece further apart than the detail size, its faces <code>&lt;feature&gt;:import(&lt;n&gt;)</code>, square to the component's axes and outside the source by at most about half the detail size. Its faces come from a grid of cells half the detail size: the cells the source's surface passes through, closed over gaps narrower than a cell and filled inside, taken in runs of flat faces.</p>
+<ul>
+<li><strong>The new body</strong> is named after the feature (<code>Envelope1</code>) unless that name is taken, takes the appearance of the first source body that has one when the feature is added (the listed bodies in order, else the component's own bodies before its occurrences'; a copy's appearance is found through its source), and is marked <code>&quot;envelope&quot;: true</code> in the <code>bodies</code> query. The feature's information (<code>infos</code>) tells the detail size, the faces and the grid (<code>detail size 20 mm: 10 faces wrapped on 27 × 27 × 27 cells of 10 mm</code>).</li>
+<li><strong>Follows its source</strong>: built again on every recompute from the bodies and placements it reads; the bodies are only read.</li>
+<li><strong>Refused:</strong> a body listed twice, a detail size of 0 or less. <strong>Fails:</strong> no bodies to wrap (<code>there are no bodies to wrap</code>), an occurrence path that does not exist, a detail size so small for the source that the grid would have more than 16 777 216 cells (the message names the smallest size that fits) or the surface more than 500 000 triangles.</li>
+<li><strong>Copies, moves and reparenting:</strong> the <code>occurrence</code> path follows as other occurrence links do. Paste New of a component maps it to the copy's occurrences; Move to… of an occurrence rewrites it relative to the feature's component and is refused when the occurrence would leave that component (<code>Envelope1: Machine:1 would no longer be in the component it reads it in</code>); Move Features into a Component points an envelope of listed bodies that went at the new occurrence.</li>
+<li>Scripts (<code>mitcad-cli run</code>) can expect <code>&quot;max_triangles&quot;</code> of a body: the most triangles its mesh at 0.1 mm may have.</li></ul>
+<p>The application's command is Envelope in the SOLID tab's CREATE menu (<code>solid.envelope</code>, app/COMMANDS.md, &quot;Envelope&quot;).</p>
+<h4 id="envelopes-box-shape">Envelope's box shape</h4>
+<p>With <code>shape</code> <code>box</code> the envelope is the smallest box holding its source (the same <code>occurrence</code> and <code>bodies</code>) instead of the wrapped skin.</p>
+<ul>
+<li><strong>The box</strong> holds the source's bodies, each where its occurrences put it: the tight box of their trimmed faces, not a tessellation's or a loose one. Square to the feature's component's axes, or with <strong><code>orientation</code></strong> (a plane: an origin plane, a construction plane or coordinate system, a planar face or a fixed plane) to that plane's frame: its x and y axes and its normal. A body whose placement into that frame turns it is boxed as a turned copy, so a turned body still gets its tight box.</li>
+<li><strong><code>offset</code></strong> (mm, default 0; negative: inside the source) on every side; <code>offset_x_min</code>, <code>offset_x_max</code>, <code>offset_y_min</code>, <code>offset_y_max</code>, <code>offset_z_min</code>, <code>offset_z_max</code> (mm, in the box's frame) each override it on its side. Together the negative offsets must leave something across each axis: less than the source's size there.</li>
+<li><strong><code>round</code></strong> (mm, default 0: off): each size rounded up to a multiple of it, grown evenly on both sides (a size already a multiple, within rounding of its value, stays).</li>
+<li>All of them are values like other features' lengths: expressions, a parameter each, edited with <code>set_parameter</code>.</li>
+<li><strong>Result:</strong> one solid body <code>&lt;feature&gt;.b0</code>, named after the feature as a wrapped envelope is, with its source's appearance; a box whose faces are named by side: <code>&lt;feature&gt;:bottom</code> at the frame's lowest z, <code>top</code> at its highest, <code>side0</code> at the lowest y, <code>side1</code> at the highest x, <code>side2</code> at the highest y, <code>side3</code> at the lowest x. The feature's information (<code>infos</code>) tells its sizes along the frame's x, y and z (<code>box 116.603 × 94.641 × 70 mm</code>). Built again on every recompute, so it follows the source's edits.</li>
+<li><strong>Refused:</strong> <code>detail</code> with <code>box</code> (<code>a detail size is for the Wrap shape; a box holds the source whole and has none</code>); <code>orientation</code>, an offset or <code>round</code> with <code>wrap</code>; an orientation that is not a plane; a negative or infinite rounding, an infinite offset. <strong>Fails:</strong> no bodies to hold, negative offsets that leave no box (<code>the negative offsets leave no box: …</code>).</li>
+<li>The box is square to the component's axes or to the orientation's frame only; it is not turned to fit the source more tightly, its position is not rounded, and there is no cylinder shape.</li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

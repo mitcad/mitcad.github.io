@@ -7,49 +7,29 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="drawings"><code>drawings</code></h1>
 <p>Lists the design's drawings with their components and sheets.</p>
-<p>A query of <a href="../topics/the-drawing-book.html">The drawing book</a>. Asked as <code>{&quot;query&quot;: &quot;drawings&quot;, …}</code>.</p>
+<p>A query of <a href="../topics/drawings-in-the-design.html">Drawings in the design</a>. Asked as <code>{&quot;query&quot;: &quot;drawings&quot;, …}</code>.</p>
 <h2 id="fields">Fields</h2>
-<p>The reference's text below describes its fields.</p>
+<p>none</p>
 <h2 id="example">Example</h2>
 <p>The reference has no example of it.</p>
-<h2 id="refusals-and-errors">Refusals and errors</h2>
-<ul>
-<li>A drawing listed twice, or a <code>source</code> that is empty, is refused.</li>
-<li>Refused while the book is empty (&quot;the drawing book has no drawing; choose its drawings first&quot;) or names a drawing that cannot be printed (&quot;the drawing book cannot be printed: Drawing1 is no longer in b.mitcad&quot;).</li></ul>
-<h2 id="in-the-reference">In the reference</h2>
-<p>A design keeps a <strong>drawing book</strong>: a print set of drawings that already exist, of the design itself and of the designs it links (its linked components' files; library parts are not offered), in the book's order, with a title and an optional cover page. It keeps references, never copies: each drawing by <code>source</code>, the linked design's file as its link saves it (relative to the design's folder; left out for the design's own drawing), and <code>drawing</code>, its id there, with <code>name</code>, its name when it was chosen. Cut sheets are not offered. It is saved with the design (<code>drawing_book</code>, when anything of it is set).</p>
-<pre><code class="language-json">{&quot;cmd&quot;: &quot;set_drawing_book&quot;, &quot;title&quot;: &quot;Project&quot;, &quot;cover&quot;: true,
- &quot;drawings&quot;: [{&quot;source&quot;: &quot;b.mitcad&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;name&quot;: &quot;Drawing1&quot;},
-              {&quot;source&quot;: &quot;a.mitcad&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;name&quot;: &quot;Drawing1&quot;},
-              {&quot;drawing&quot;: &quot;D1&quot;}]}</code></pre>
-<p><code>set_drawing_book</code>: each field given replaces the book's (<code>drawings</code> all of them, in their order; a design's own drawing without <code>name</code> takes its name). One undo step, <code>Edit Drawing Book</code>, that recomputes nothing; a book as it was is no step. Result: <code>changed</code>, <code>drawings</code> (the count). A drawing listed twice, or a <code>source</code> that is empty, is refused. The drawings are not looked up here: a linked file may be unreadable for now.</p>
-<p><code>{&quot;query&quot;: &quot;drawing_book&quot;, &quot;base&quot;: &quot;&lt;the design file's folder&gt;&quot;}</code> (<code>base</code> left out: the folder the design was read from):</p>
-<div class="table"><table>
-<thead><tr><th>Field</th><th>Meaning</th></tr></thead>
-<tbody>
-<tr><td><code>title</code>, <code>cover</code></td><td>as kept</td></tr>
-<tr><td><code>drawings</code></td><td>the book's drawings in its order: <code>source</code>, <code>design</code> (the file's name; empty for the design itself), <code>drawing</code>, <code>name</code> (its name now, or as kept when it is gone), <code>sheets</code> (now; 0 when it is gone), <code>source_index</code> (its source in <code>sources</code>; null when its design is no longer linked), <code>problem</code> when it cannot be printed</td></tr>
-<tr><td><code>problems</code></td><td>the drawings' problems: <code>Drawing1 is no longer in b.mitcad</code>, <code>Drawing1 of b.mitcad: b.mitcad is no longer linked in this design</code>, <code>Drawing1 of a.mitcad: cannot read a.mitcad: …</code>, <code>Assembly is no longer in this design</code></td></tr>
-<tr><td><code>sources</code></td><td>what can go into the book: the design itself first (<code>source</code> null), then each linked design once, in the order of the components that link it (several components or placements linked to one file are one source): <code>source</code> (the first link's path), <code>design</code>, <code>file</code> (the file it is followed to), <code>components</code> (the linked components' names), <code>drawings</code> (<code>drawing</code>, <code>name</code>, <code>component_name</code>, <code>sheets</code>), <code>problem</code> when the file is not followed (outside the project) or cannot be read</td></tr>
-</tbody></table></div>
-<p>A linked design's drawings are read from its file as it is now (read only), so a drawing added, renamed or deleted there and saved shows in the next answer.</p>
-<p><code>{&quot;query&quot;: &quot;drawing_book_sheets&quot;, &quot;folder&quot;: &quot;&lt;folder&gt;&quot;, &quot;base&quot;: &quot;…&quot;, &quot;title&quot;: &quot;&lt;the design's name&gt;&quot;}</code> writes every sheet of the book's drawings as an SVG file into <code>folder</code> (made when missing), in the book's order and each drawing's sheets in theirs, drawn as <code>export_drawing</code> draws them: the design's own drawings on a copy of the design (<code>title</code>: their title where they have none of their own), a linked design's on the design read from its file and evaluated on a kernel of its own (its file's name as that title). No design changes. Result: <code>title</code>, <code>cover</code>, <code>drawings</code> (as the <code>drawing_book</code> query's, <code>sheets</code> the sheets written) and <code>files</code> (<code>file</code>, <code>source</code>, <code>design</code>, <code>drawing</code>, <code>name</code>, <code>sheet</code> from 1). Refused while the book is empty (&quot;the drawing book has no drawing; choose its drawings first&quot;) or names a drawing that cannot be printed (&quot;the drawing book cannot be printed: Drawing1 is no longer in b.mitcad&quot;).</p>
-<p>Both queries read other designs' files (API class file IO); the command is the model's own. The application's File › Drawing Book… (&quot;Drawing book&quot;) shows the first query, sets the book and prints the second's sheets with an optional cover page first.</p>
+<h2 id="result">Result</h2>
+<p>the design's drawings and cut sheets, each <code>drawing</code>, <code>name</code>, <code>kind</code> (<code>drawing</code> or <code>cut_sheet</code>), <code>component</code>, <code>component_name</code>, <code>exported</code>, <code>sheets</code>. A drawing's sheet: <code>name</code>, <code>size</code>, <code>views</code> (how many, its linked drawing views too), <code>frame</code> and <code>title_block</code> (whether its template draws them), <code>contents</code> (its views, each <code>view</code>, <code>type</code>, <code>parent</code>, <code>letter</code>, <code>label</code>, <code>hidden</code> and <code>annotations</code> (<code>annotation</code>, <code>type</code>, <code>hidden</code>), its linked drawing views with <code>&quot;type&quot;: &quot;linked&quot;</code>; a view out of date is marked, <a href="../topics/views.html#out-of-date-views">Out-of-date views</a>) and <code>out_of_date_views</code>; a cut sheet's one sheet: <code>name</code>, <code>size</code> (<code>600 x 300 mm</code>) and <code>views</code> (its parts)</p>
 <h2 id="also-described-in">Also described in</h2>
 <ul>
-<li><a href="../topics/moving-a-drawing-sheet.html">Moving a drawing sheet</a></li>
-<li><a href="../topics/export-drawing-pack.html">Export Drawing Pack</a></li>
-<li><a href="../topics/out-of-date-views.html">Out-of-date views</a></li>
-<li><a href="../topics/drawing-views-oriented-in-their-component-and-linked-drawing-views.html#linked-drawing-views">Drawing views oriented in their component, and linked drawing views › Linked drawing views</a></li>
-<li><a href="../topics/drawings-in-the-design.html">Drawings in the design</a></li>
-<li><a href="../topics/cut-sheets.html">Cut sheets</a></li>
-<li><a href="../topics/drawing-templates-of-ones-own-sizes-images-and-the-title-block.html">Drawing templates of one's own: sizes, images and the title block</a></li>
-<li><a href="../topics/hidden-views-and-annotations-and-the-sheets-contents.html">Hidden views and annotations, and the sheets' contents</a></li></ul>
+<li><a href="../topics/drawings-in-the-design.html#a-drawing-in-the-design-file">Drawings in the design › A drawing in the design file</a></li>
+<li><a href="../topics/sheets.html">Sheets</a></li>
+<li><a href="../topics/sheets.html#sheet-sizes">Sheets › Sheet sizes</a></li>
+<li><a href="../topics/the-drawing-book.html">The drawing book</a></li>
+<li><a href="../topics/views.html#linked-drawing-views">Views › Linked drawing views</a></li>
+<li><a href="../topics/views.html#out-of-date-views">Views › Out-of-date views</a></li>
+<li><a href="../topics/views.html#hidden-views">Views › Hidden views</a></li>
+<li><a href="../topics/import-and-export.html#what-a-design-offers-a-pack-pack_items">Import and export › Export Drawing Pack › What a design offers a pack: pack_items</a></li>
+<li><a href="../topics/cut-sheets.html">Cut sheets</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

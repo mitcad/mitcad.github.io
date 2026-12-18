@@ -7,52 +7,57 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="cam_post"><code>cam_post</code></h1>
 <p>Gives the G-code of a CAM setup in a machine's dialect and units.</p>
-<p>A query of <a href="../topics/cam-setups-operations-and-machines.html">CAM: setups, operations and machines</a>. Asked as <code>{&quot;query&quot;: &quot;cam_post&quot;, …}</code>.</p>
+<p>A query of <a href="../topics/cam-posts-machines-and-tool-libraries.html">CAM: posts, machines and tool libraries</a>. Asked as <code>{&quot;query&quot;: &quot;cam_post&quot;, …}</code>.</p>
 <h2 id="fields">Fields</h2>
 <div class="table"><table>
 <thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
 <tbody>
 <tr><td><code>setup</code></td><td></td><td></td><td></td><td></td><td></td></tr>
-<tr><td><code>dialect</code></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td><code>dialect</code></td><td></td><td></td><td></td><td></td><td>(another than the setup's)</td></tr>
 <tr><td><code>units</code></td><td>value</td><td>mm</td><td></td><td></td><td>(<code>millimetres</code>, <code>inches</code>)</td></tr>
-<tr><td><code>operations</code></td><td></td><td></td><td></td><td></td><td>(ids of the setup's operations; all when left out, Post Process of some of a setup's operations)</td></tr>
-<tr><td><code>copies</code></td><td></td><td></td><td></td><td></td><td>(idea B3: only these copies of the setup's toolpath patterns, numbered as Skipped Copies counts them; the others skipped for this post alone, the program named &quot;&lt;setup&gt; - copy 3 only&quot;; refused…</td></tr>
+<tr><td><code>operations</code></td><td></td><td></td><td></td><td></td><td>(ids of the setup's operations; all when left out: <a href="../topics/cam-posts-machines-and-tool-libraries.html#cam-post-process-of-some-of-a-setups-operations">CAM: Post Process of some of a setup's operations</a>)</td></tr>
+<tr><td><code>copies</code></td><td></td><td></td><td></td><td></td><td>(only these copies of the setup's toolpath patterns, numbered as Skipped Copies counts them; the others skipped for this post alone, the program named &quot;&lt;setup&gt; - copy 3 only&quot;; refused without a…</td></tr>
+<tr><td><code>check</code></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td><code>write_anyway</code></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td><code>resolution</code></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td><code>max_nodes</code></td><td></td><td></td><td></td><td></td><td>(<a href="../topics/cam-posts-machines-and-tool-libraries.html#cam-the-post-gate">CAM: the post gate</a>)</td></tr>
 </tbody></table></div>
 <p>The fields as the reference lists them; a blank Required means it does not say.</p>
 <h2 id="example">Example</h2>
 <p>The reference has no example of it.</p>
 <h2 id="result">Result</h2>
-<p><code>{text, extension, dialect, label, units}</code>: the setup's G-code, starting (after a tape mark) with four comment lines saying that MitCad CAM is highly experimental and the code is to be checked in a simulator and run with care before cutting, written even when comments are off. Refused while an operation fails or the setup has no machine, or when MitCad does not write for the dialect (the setup's, else its machine's controller): &quot;MitCad does not write G-code for that controller.&quot; (&quot;lathe G-code&quot; on a lathe)</p>
+<p><code>{text, extension, dialect, label, units}</code>: the setup's G-code, starting (after a tape mark) with four comment lines saying that MitCad CAM is highly experimental and the code is to be checked in a simulator and run with care before cutting, written even when comments are off; with a post of your own also <code>my_post: {name, version, base}</code>; <code>compare</code> and <code>record</code> (<a href="../topics/cam-posts-machines-and-tool-libraries.html#cam-a-repeat-posts-changed-lines">CAM: a repeat post's changed lines</a>); <code>selection</code> for some operations. Refused while an operation fails or the setup has no machine, or when MitCad does not write for the dialect (the setup's, else its machine's controller): &quot;MitCad does not write G-code for that controller.&quot; (&quot;lathe G-code&quot; on a lathe); the refusals of a post of your own: <a href="../topics/cam-posts-machines-and-tool-libraries.html#cam-posts-of-your-own">CAM: posts of your own</a></p>
 <h2 id="refusals-and-errors">Refusals and errors</h2>
 <ul>
-<li><code>setup</code>, <code>dialect</code>, <code>units</code> (<code>millimetres</code>, <code>inches</code>), <code>operations</code> (ids of the setup's operations; all when left out, Post Process of some of a setup's operations), <code>copies</code> (idea B3: only these copies of the setup's toolpath patterns, numbered as Skipped Copies counts them; the others skipped for this post alone, the program named &quot;&lt;setup&gt; - copy 3 only&quot;; refused without a pattern, with none named or a number no pattern has)</li>
-<li>Refused while an operation fails or the setup has no machine, or when MitCad does not write for the dialect (the setup's, else its machine's controller): &quot;MitCad does not write G-code for that controller.&quot; (&quot;lathe G-code&quot; on a lathe)</li></ul>
+<li><code>setup</code>, <code>dialect</code> (another than the setup's), <code>units</code> (<code>millimetres</code>, <code>inches</code>), <code>operations</code> (ids of the setup's operations; all when left out: <a href="../topics/cam-posts-machines-and-tool-libraries.html#cam-post-process-of-some-of-a-setups-operations">CAM: Post Process of some of a setup's operations</a>), <code>copies</code> (only these copies of the setup's toolpath patterns, numbered as Skipped Copies counts them; the others skipped for this post alone, the program named &quot;&lt;setup&gt; - copy 3 only&quot;; refused without a pattern, with none named or a number no pattern has), <code>check</code>, <code>write_anyway</code>, <code>resolution</code>, <code>max_nodes</code> (<a href="../topics/cam-posts-machines-and-tool-libraries.html#cam-the-post-gate">CAM: the post gate</a>)</li>
+<li>Refused while an operation fails or the setup has no machine, or when MitCad does not write for the dialect (the setup's, else its machine's controller): &quot;MitCad does not write G-code for that controller.&quot; (&quot;lathe G-code&quot; on a lathe); the refusals of a post of your own: <a href="../topics/cam-posts-machines-and-tool-libraries.html#cam-posts-of-your-own">CAM: posts of your own</a></li></ul>
 <h2 id="also-described-in">Also described in</h2>
 <ul>
-<li><a href="../topics/cam-post-process-of-some-of-a-setups-operations.html">CAM: Post Process of some of a setup's operations</a></li>
-<li><a href="../topics/2d-chamfer-along-a-sloped-edge-chain.html">2D Chamfer along a sloped edge chain</a></li>
-<li><a href="../topics/cam-setups-operations-and-machines.html">CAM: setups, operations and machines</a></li>
-<li><a href="../topics/cam-turning-on-a-lathe.html">CAM: turning on a lathe</a></li>
-<li><a href="../topics/cam-live-tools-on-a-lathes-c-axis.html">CAM: live tools on a lathe's C axis</a></li>
-<li><a href="../topics/cam-the-y-axis-the-b-head-and-the-sub-spindle.html">CAM: the Y axis, the B head and the sub-spindle</a></li>
-<li><a href="../topics/cam-live-tools-on-the-sub-spindle.html">CAM: live tools on the sub-spindle</a></li>
-<li><a href="../topics/cam-the-sub-spindles-body-its-moving-zones-and-a-z-only-control.html">CAM: the sub-spindle's body, its moving zones and a Z-only control</a></li>
-<li><a href="../topics/cam-linuxcnc-on-a-lathe.html">CAM: LinuxCNC on a lathe</a></li>
-<li><a href="../topics/cam-manual-g-code-in-a-lathe-setup.html">CAM: manual G-code in a lathe setup</a></li>
-<li><a href="../topics/cam-turn-finishing-into-undercuts.html">CAM: Turn Finishing into undercuts</a></li>
-<li><a href="../topics/cam-turn-roughing-into-undercuts.html">CAM: Turn Roughing into undercuts</a></li>
-<li><a href="../topics/cam-linuxcnc-on-a-lathe-with-a-remapped-t-word.html">CAM: LinuxCNC on a lathe with a remapped T word</a></li>
-<li><a href="../topics/cam-a-lathe-job-without-a-model-end-to-end.html">CAM: A lathe job without a model end to end</a></li>
-<li><a href="../topics/cam-posts-of-your-own-and-the-changed-lines-of-a-repeat-post.html">CAM: posts of your own and the changed lines of a repeat post</a></li>
+<li><a href="../topics/cam-setups-operations-and-machines.html#cam-setup-and-operation-commands">CAM: setups, operations and machines › CAM setup and operation commands</a></li>
+<li><a href="../topics/cam-2d-chamfer.html">CAM: 2D Chamfer</a></li>
+<li><a href="../topics/cam-toolpath-patterns-and-sort-by-tool.html#toolpath-patterns">CAM: toolpath patterns and Sort by Tool › Toolpath patterns</a></li>
+<li><a href="../topics/cam-posts-machines-and-tool-libraries.html">CAM: posts, machines and tool libraries</a></li>
+<li><a href="../topics/cam-posts-machines-and-tool-libraries.html#cam-post-process-of-some-of-a-setups-operations">CAM: posts, machines and tool libraries › CAM: Post Process of some of a setup's operations</a></li>
+<li><a href="../topics/cam-posts-machines-and-tool-libraries.html#cam-the-post-gate">CAM: posts, machines and tool libraries › CAM: the post gate</a></li>
+<li><a href="../topics/cam-posts-machines-and-tool-libraries.html#cam-a-repeat-posts-changed-lines">CAM: posts, machines and tool libraries › CAM: a repeat post's changed lines</a></li>
+<li><a href="../topics/cam-posts-machines-and-tool-libraries.html#cam-posts-of-your-own">CAM: posts, machines and tool libraries › CAM: posts of your own</a></li>
+<li><a href="../topics/cam-posts-machines-and-tool-libraries.html#cam-haas-pre-ngc-and-the-example-machine">CAM: posts, machines and tool libraries › CAM: Haas pre-NGC and the example machine</a></li>
+<li><a href="../topics/cam-posts-machines-and-tool-libraries.html#cam-masso-g3">CAM: posts, machines and tool libraries › CAM: MASSO G3</a></li>
+<li><a href="../topics/cam-turning-on-a-lathe.html#lathe-toolpaths-programs-and-simulation">CAM: turning on a lathe › Lathe toolpaths, programs and simulation</a></li>
+<li><a href="../topics/cam-turning-into-undercuts.html#turn-finishing-into-undercuts">CAM: turning into undercuts › Turn Finishing into undercuts</a></li>
+<li><a href="../topics/cam-turning-into-undercuts.html#turn-roughing-into-undercuts">CAM: turning into undercuts › Turn Roughing into undercuts</a></li>
+<li><a href="../topics/cam-points-profiles-for-turning.html#a-lathe-setup-without-bodies">CAM: points profiles for turning › A lathe setup without bodies</a></li>
 <li><a href="../topics/cam-a-lathe-tools-own-offset-number.html">CAM: a lathe tool's own offset number</a></li>
-<li><a href="../topics/cam-machine-libraries-edited-in-place-and-tool-tables.html">CAM: machine libraries edited in place and tool tables</a></li>
-<li><a href="../topics/cam-haas-mills-on-the-classic-control-and-an-example-machine.html">CAM: Haas mills on the classic control and an example machine</a></li>
-<li><a href="../topics/cam-the-post-gate-h8.html">CAM: the post gate (H8)</a></li></ul>
+<li><a href="../topics/cam-live-tools-on-a-lathes-c-axis.html">CAM: live tools on a lathe's C axis</a></li>
+<li><a href="../topics/cam-the-y-axis-and-the-b-head-on-a-lathe.html">CAM: the Y axis and the B head on a lathe</a></li>
+<li><a href="../topics/cam-the-sub-spindle.html#handing-the-part-over-to-the-sub-spindle">CAM: the sub-spindle › Handing the part over to the sub-spindle</a></li>
+<li><a href="../topics/cam-the-sub-spindle.html#live-tools-on-the-sub-spindle">CAM: the sub-spindle › Live tools on the sub-spindle</a></li>
+<li><a href="../topics/cam-the-sub-spindle.html#a-control-that-mirrors-only-z-on-the-sub-spindle">CAM: the sub-spindle › A control that mirrors only Z on the sub-spindle</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

@@ -9,6 +9,7 @@ A query of [BUILD: profile assemblies › Queries](../topics/build-profile-assem
 | Field | Type | Unit | Default | Required | Description |
 |---|---|---|---|---|---|
 | `kerf` | value | mm | `3 mm` | no | (optional, default 3 mm) |
+| `allowance` |  |  |  |  | `prices` and `welds` ([The cut list](../topics/build-profile-assemblies.md#the-cut-list)) |
 
 The fields as the reference lists them; a blank Required means it does not say.
 
@@ -42,15 +43,14 @@ The fields as the reference lists them; a blank Required means it does not say.
 
 ## Result
 
-`rows`, one per group of identical results (source, row, length, ends, machining and own features the same): `source`, `designation`, `supplier`, `part_number`, `config`, `length` (the part's length, its long point: the body's length on the long side of its angled ends), `ends` (`a`, `b`: `{angle, tilt}` or null), `machining` (`{at, diameter, depth, thread, connector}`: holes from connectors, and the part's own, `connector` null), `features` (how many own features the part has: holes, cuts), `quantity`, `mass` (each, kg; a section of a typed size, the value of its build block's `area_parameter`, the source's parameter of its area in the part's combination, times the density and the length), `components`, and for a section of a typed size `size` (its options' values but the length, `B 76.2, T 4.8`: its rows and stock apart from its source's other sizes). `stock`: per source and row (and typed size, whose `designation` is the source's name with its `size` in parentheses), cut from its longest stock length, `{"source", "designation", "stock_length", "pieces": [lengths in cutting order], "bars" (where each stock piece's cuts end in `pieces`), "needed", "offcut", "too_long"}`, longest pieces first into the first stock piece they fit (a kerf after each). `kerf`. `other`: the parts list's rows for everything else
+`rows`, one per group of identical results (source, row, length, ends, machining and own features the same): `source`, `designation`, `supplier`, `part_number`, `config`, `length` (the part's length, its long point: the body's length on the long side of its angled ends), `ends` (`a`, `b`: `{angle, tilt}` or null), `machining` (`{at, diameter, depth, thread, connector}`: holes from connectors, and the part's own, `connector` null), `features` (how many own features the part has: holes, cuts), `quantity`, `mass` (each, kg; a section of a typed size: the value of its build block's `area_parameter`, the source's parameter of its area in the part's combination, times the density and the length), `components`, and for a section of a typed size `size` (its options' values but the length, `B 76.2, T 4.8`: its rows and stock apart from its source's other sizes). `stock`: per source and row (and typed size, whose `designation` is the source's name with its `size` in parentheses), cut from its longest stock length, `{"source", "designation", "stock_length", "pieces": [lengths in cutting order], "bars" (where each stock piece's cuts end in `pieces`), "needed", "offcut", "too_long"}`, longest pieces first into the first stock piece they fit (a kerf after each). `kerf`. `sheets` and `sheet_totals` (the panels), `plates` (end caps' plates), and with timber, profiled boards, `allowance`, `prices` or `welds` the fields of [The cut list](../topics/build-profile-assemblies.md#the-cut-list). `other`: the parts list's rows of everything not in `rows`, `sheets` or `plates`
 
 ## Also described in
 
-- [Rough sizes and costs in the cut list](../topics/rough-sizes-and-costs-in-the-cut-list.md)
-- [Wood grain in the view and edge banding](../topics/wood-grain-in-the-view-and-edge-banding.md)
+- [Queries › welds](../topics/queries.md#welds)
+- [Gear Drive › The lists](../topics/gear-drive.md#the-lists)
 - [BUILD: profile assemblies › Commands](../topics/build-profile-assemblies.md#commands)
+- [BUILD: profile assemblies › The cut list](../topics/build-profile-assemblies.md#the-cut-list)
 - [BUILD: profile assemblies › End caps](../topics/build-profile-assemblies.md#end-caps)
-- [BUILD: timber construction › Lists](../topics/build-timber-construction.md#lists)
-- [Weld › The `welds` query](../topics/weld.md#the-welds-query)
 - [Panels in the cut list and wood grain](../topics/panels-in-the-cut-list-and-wood-grain.md)
-- [Gear Drive: housing, lists, edit in place and the worm drive](../topics/gear-drive-housing-lists-edit-in-place-and-the-worm-drive.md)
+- [Panels in the cut list and wood grain › A panel's grain in the view and edge banding](../topics/panels-in-the-cut-list-and-wood-grain.md#a-panels-grain-in-the-view-and-edge-banding)

@@ -2,7 +2,7 @@
 
 Moves a CAM operation in its setup's order, or into another setup.
 
-A command of [CAM: setups, operations and machines](../topics/cam-setups-operations-and-machines.md). Run as `{"cmd": "cam_operation_move", …}`.
+A command of [CAM: setups, operations and machines › CAM setup and operation commands](../topics/cam-setups-operations-and-machines.md#cam-setup-and-operation-commands). Run as `{"cmd": "cam_operation_move", …}`.
 
 ## Fields
 
@@ -33,8 +33,12 @@ A command of [CAM: setups, operations and machines](../topics/cam-setups-operati
 
 ## Result
 
-`{}`; undo `Move CAM Operation`
+`{}`; undo `Move CAM Operation`. Refused: a move that splits a toolpath pattern's run
+
+## Refusals and errors
+
+- Refused: a move that splits a toolpath pattern's run
 
 ## Also described in
 
-- [CAM: manual G-code in a lathe setup](../topics/cam-manual-g-code-in-a-lathe-setup.md)
+- [CAM: manual G-code › Manual G-code in a lathe setup](../topics/cam-manual-g-code.md#manual-g-code-in-a-lathe-setup)

@@ -26,5 +26,5 @@ the report below
 
 ## Also described in
 
-- [Component libraries › Configuration tables](../topics/component-libraries.md#configuration-tables)
 - [Configurations: options, rows and rules › Commands and queries](../topics/configurations-options-rows-and-rules.md#commands-and-queries)
+- [Component libraries › Configuration tables](../topics/component-libraries.md#configuration-tables)

@@ -2,7 +2,7 @@
 
 Renames a contact set, replaces its occurrences or suppresses it.
 
-A command of [Motion studies and contact sets](../topics/motion-studies-and-contact-sets.md). Run as `{"cmd": "edit_contact_set", …}`.
+A command of [Motion studies and contact sets › Motion study and contact set commands and queries](../topics/motion-studies-and-contact-sets.md#motion-study-and-contact-set-commands-and-queries). Run as `{"cmd": "edit_contact_set", …}`.
 
 ## Fields
 
@@ -25,4 +25,4 @@ A command of [Motion studies and contact sets](../topics/motion-studies-and-cont
 
 ## Result
 
-`name`; undo steps `Suppress Contact1`, `Unsuppress Contact1`, `Edit Contact1`
+`name` (the new one); undo steps `Suppress Contact1`, `Unsuppress Contact1`, `Edit Contact1`; a change that changes nothing is no undo step

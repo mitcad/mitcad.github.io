@@ -7,11 +7,11 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="add_explode_view"><code>add_explode_view</code></h1>
 <p>Adds an explode view of an assembly component: steps that move occurrences apart along directions and/or turn them about axes, each after the earlier ones, with trail lines back to where they were. A view state: changes no placement, joint or timeline; one undo step that recomputes nothing.</p>
-<p>A command of <a href="../topics/exploded-views.html">Exploded views</a>. Run as <code>{&quot;cmd&quot;: &quot;add_explode_view&quot;, …}</code>.</p>
+<p>A command of <a href="../topics/exploded-views.html#explode-view-commands-and-queries">Exploded views › Explode view commands and queries</a>. Run as <code>{&quot;cmd&quot;: &quot;add_explode_view&quot;, …}</code>.</p>
 <h2 id="fields">Fields</h2>
 <div class="table"><table>
 <thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
@@ -43,11 +43,21 @@
 }</code></pre>
 <h2 id="result">Result</h2>
 <p>name.</p>
-<p>Effect: undo step <code>Add Explode1</code>; result <code>name</code>; refused: a name another view has, a component that places no components, a path not from the component, a value that is not a length or an angle</p>
+<p><code>name</code>; undo step <code>Add Explode1</code>; refused: a name another view has, a component that places no components, a path not from the component, a value that is not a length or an angle</p>
 <h2 id="refusals-and-errors">Refusals and errors</h2>
 <ul>
-<li>undo step <code>Add Explode1</code>; result <code>name</code>; refused: a name another view has, a component that places no components, a path not from the component, a value that is not a length or an angle</li></ul>
+<li><code>name</code>; undo step <code>Add Explode1</code>; refused: a name another view has, a component that places no components, a path not from the component, a value that is not a length or an angle</li></ul>
+<h2 id="in-the-reference">In the reference</h2>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;add_explode_view&quot;, &quot;name&quot;: &quot;Apart&quot;,
+ &quot;steps&quot;: [{&quot;occurrences&quot;: [&quot;Lid:1&quot;], &quot;distance&quot;: 40, &quot;direction&quot;: &quot;z&quot;},
+           {&quot;occurrences&quot;: [&quot;Lid:1&quot;], &quot;angle&quot;: 90, &quot;axis&quot;: &quot;x&quot;}]}
+{&quot;cmd&quot;: &quot;edit_explode_view&quot;, &quot;name&quot;: &quot;Apart&quot;, &quot;step&quot;: 0, &quot;set&quot;: {&quot;distance&quot;: &quot;60 mm&quot;}}
+{&quot;cmd&quot;: &quot;edit_explode_view&quot;, &quot;name&quot;: &quot;Apart&quot;, &quot;move_step&quot;: 1, &quot;to&quot;: 0}
+{&quot;cmd&quot;: &quot;auto_explode&quot;, &quot;factor&quot;: 1.5}</code></pre>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/exploded-views.html#explode-view-commands-and-queries">Exploded views › Explode view commands and queries</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

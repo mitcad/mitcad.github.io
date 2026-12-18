@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="edit_drawing_view"><code>edit_drawing_view</code></h1>
 <p>Changes a view; what is given changes. On a cut sheet a part is moved and turned only (place, move, rotation); a view of a linked design's drawing is moved, scaled and hidden only (place, move, scale, hidden).</p>
@@ -19,9 +19,9 @@
 <tr><td><code>drawing</code></td><td>string</td><td></td><td></td><td>yes</td><td>The drawing: its id (D1) or name</td></tr>
 <tr><td><code>view</code></td><td>integer</td><td></td><td></td><td>yes</td><td>The view by its id in the drawing (the drawing query lists them)</td></tr>
 <tr><td><code>add_break</code></td><td>object</td><td></td><td></td><td>no</td><td>A break: two sheet points whose coordinates along direction bound the band taken out</td></tr>
-<tr><td><code>add_local_section</code></td><td>object</td><td></td><td></td><td>no</td><td>A local section of a base or projected view (an in-place cut): what lies inside the closed boundary and less than depth behind the front of what the view shows goes, the cut faces within the boundary hatched</td></tr>
+<tr><td><code>add_local_section</code></td><td>object</td><td></td><td></td><td>no</td><td>A local section of a base, projected or auxiliary view (an in-place cut): what lies inside the closed boundary and less than depth behind the front of what the view shows goes, the cut faces within the boundary hatched</td></tr>
 <tr><td><code>aligned</code></td><td>boolean</td><td></td><td></td><td>no</td><td>Kept in line with its parent</td></tr>
-<tr><td><code>arrow_move</code></td><td>object</td><td>mm</td><td></td><td>no</td><td>A section's arrow moved along its end leg by <code>by</code> (sheet mm, away from the view positive), its letter following; the cut stays. End 0 the one at the line's start, 1 at its end; an arrow comes no nearer than the cut's end</td></tr>
+<tr><td><code>arrow_move</code></td><td>object</td><td>mm</td><td></td><td>no</td><td>A section's arrow moved along its end leg by <code>by</code> (sheet mm, away from the view positive), its letter following; the cut stays. End 0 the one at the line's start, 1 at its end; an arrow comes no nearer than the cut's end. An auxiliary view's viewing arrow is end 0, moved along its line of sight (away from its edge positive)</td></tr>
 <tr><td><code>arrow_reset</code></td><td>one of <code>0</code>, <code>1</code></td><td></td><td></td><td>no</td><td>A section's arrow put back to its place: 0 the one at the line's start, 1 at its end</td></tr>
 <tr><td><code>bend_notes</code></td><td>boolean</td><td></td><td></td><td>no</td><td>A Flat Pattern view's bend notes (direction, angle and inside radius beside each bend line) on or off</td></tr>
 <tr><td><code>bounded</code></td><td>boolean</td><td></td><td></td><td>no</td><td>A section limited to its line, or of the whole plane (one with its line on a parent)</td></tr>
@@ -34,7 +34,7 @@
 <tr><td><code>edit_break</code></td><td>object</td><td>mm</td><td></td><td>no</td><td>One of its own breaks (by its index in breaks) edited in place: from and to in view mm along its direction (model mm from the component's origin), gap in paper mm; what is left out stays; an overlapping band is refused</td></tr>
 <tr><td><code>edit_local_section</code></td><td>object</td><td></td><td></td><td>no</td><td>A local section changed in place, by its index among the view's: its boundary drawn again (boundary with shape, sketch_at or sketch; its depth and pick kept), only its boundary's shape, its depth value, or its depth pick (null: back to the depth value)</td></tr>
 <tr><td><code>explode</code></td><td>string</td><td></td><td></td><td>no</td><td>A base view's explode view by name; &quot;&quot; shows the design assembled</td></tr>
-<tr><td><code>flip</code></td><td>boolean</td><td></td><td><code>false</code></td><td>no</td><td>A section seen the other way</td></tr>
+<tr><td><code>flip</code></td><td>boolean</td><td></td><td><code>false</code></td><td>no</td><td>A section seen the other way; an auxiliary view looking from the other side of its edge</td></tr>
 <tr><td><code>flipped</code></td><td>boolean</td><td></td><td></td><td>no</td><td>A Flat Pattern view's Flip: its blank seen from the other side of the body's Seen From (bend directions, notes and bend tables follow), or false to follow the body's Seen From again</td></tr>
 <tr><td><code>frame</code></td><td>one of <code>component</code>, <code>assembly</code></td><td></td><td></td><td>no</td><td>What a base view is oriented in: component (the shown occurrence's own origin and axes, so it keeps its orientation when the occurrence moves or turns; only for an occurrence subject) or assembly (the drawing's component's); the default is component for an occurrence subject and assembly otherwise. Its direction's axes are this frame's</td></tr>
 <tr><td><code>hatch</code></td><td>boolean</td><td></td><td></td><td>no</td><td>A section's cut faces hatched</td></tr>
@@ -43,12 +43,12 @@
 <tr><td><code>label</code></td><td>string</td><td></td><td></td><td>no</td><td>Its label; &quot;&quot; for the default</td></tr>
 <tr><td><code>label_move</code></td><td>array of number</td><td>mm</td><td></td><td>no</td><td>Its label moved by this on the sheet (a drag): [x, y] in sheet mm</td></tr>
 <tr><td><code>label_offset</code></td><td>array of number</td><td>mm</td><td></td><td>no</td><td>Where its label goes from under the middle of its box, sheet mm; [0, 0] puts it back: [x, y] in sheet mm</td></tr>
-<tr><td><code>letter</code></td><td>string</td><td></td><td></td><td>no</td><td>A section's or a detail's letter</td></tr>
-<tr><td><code>letter_move</code></td><td>object</td><td>mm</td><td></td><td>no</td><td>A section's letter on its parent's cutting line moved on the sheet by <code>by</code> (mm): end 0 the one at the line's start, 1 at its end; the other letter stays; a detail's one letter beside its circle is end 0</td></tr>
+<tr><td><code>letter</code></td><td>string</td><td></td><td></td><td>no</td><td>A section's, a detail's or an auxiliary view's letter</td></tr>
+<tr><td><code>letter_move</code></td><td>object</td><td>mm</td><td></td><td>no</td><td>A section's letter on its parent's cutting line moved on the sheet by <code>by</code> (mm): end 0 the one at the line's start, 1 at its end; the other letter stays; a detail's one letter beside its circle and an auxiliary view's behind its viewing arrow are end 0</td></tr>
 <tr><td><code>letter_reset</code></td><td>one of <code>0</code>, <code>1</code></td><td></td><td></td><td>no</td><td>A section's letter put back behind its arrow: 0 the one at the line's start, 1 at its end; a detail's letter 0, back beside its circle</td></tr>
 <tr><td><code>line</code></td><td>array of array of number</td><td></td><td></td><td>no</td><td>A section's cutting line drawn again on its parent: two sheet points [[x, y], [x, y]]; the section is then straight and keeps looking the way it looked</td></tr>
 <tr><td><code>local_section_depth</code></td><td>object</td><td>mm</td><td></td><td>no</td><td>A local section's new depth (model mm), by its index among the view's; a depth pick it had is dropped</td></tr>
-<tr><td><code>local_sections</code></td><td>array of object</td><td></td><td></td><td>no</td><td>A base or projected view's local sections, all of them (an empty list removes them)</td></tr>
+<tr><td><code>local_sections</code></td><td>array of object</td><td></td><td></td><td>no</td><td>A base, projected or auxiliary view's local sections, all of them (an empty list removes them)</td></tr>
 <tr><td><code>model_annotations</code></td><td>boolean</td><td></td><td></td><td>no</td><td>The model's annotations it sees square on</td></tr>
 <tr><td><code>move</code></td><td>array of number</td><td>mm</td><td></td><td>no</td><td>Moved by this (a drag): [x, y] in sheet mm</td></tr>
 <tr><td><code>path</code></td><td>array of array of number</td><td></td><td></td><td>no</td><td>A section's cutting line of more than one leg on its parent, in place of line: its corners, sheet points [[x, y], [x, y], ...]; an offset section's are squared into legs along the line and jogs across it, an angled section's are three (start, bend, end)</td></tr>
@@ -92,37 +92,35 @@
   &quot;view&quot;: 1
 }</code></pre>
 <h2 id="result">Result</h2>
-<p>undo step <code>Move view 3 of Drawing1</code> (a move alone) or <code>Edit view 3 of Drawing1</code></p>
+<p><code>drawing</code>; undo step <code>Move view 3 of Drawing1</code> (a move alone) or <code>Edit view 3 of Drawing1</code> (other steps are named where their fields are described)</p>
 <h2 id="refusals-and-errors">Refusals and errors</h2>
 <ul>
-<li><code>edit_drawing_view</code> with <code>&quot;subject&quot;: {&quot;type&quot;: &quot;design&quot;}</code> records what the 3D view shows then (the application's Update from Model; undo step <code>Update view 1 of Drawing1</code> when nothing else changes); with nothing of the component shown it is refused (<code>nothing of the design is shown in the 3D view: …</code>) and the view keeps its subject.</li></ul>
+<li>On a cut sheet (<a href="../topics/cut-sheets.html">Cut sheets</a>) the generic commands work on its parts as on views: <code>edit_drawing_view</code> with <code>place</code>, <code>move</code> or <code>rotation</code> (any other field is refused), <code>delete_drawing_view</code>, <code>edit_drawing</code> (its name) and <code>delete_drawing</code>; <code>add_drawing_view</code> is refused.</li></ul>
 <h2 id="in-the-reference">In the reference</h2>
-<p><strong>Projected once, inside the command</strong>. A view added or edited is projected at the scale it keeps inside its command: <code>add_drawing_view</code>, <code>edit_drawing_view</code> (all but a move or a label's move) and <code>edit_drawing_sheet</code> (when its projection method turns views) work their sheet out before they keep it, so the <code>drawing</code> query after them takes every view from the cache, and the work is the command's job in the application (its progress after 400 ms, its Cancel). A base view's scale that fits the sheet (<code>&quot;fit&quot;</code>, left out, or <code>&quot;parent&quot;</code> on a base view) comes from the boxes of its bodies seen along it, not from a projection: the view is projected once, at that scale (only a kernel without bodies' boxes projects it first to measure it). For tests the job's delay (the application's <code>MITCAD_TEST_RECOMPUTE_DELAY_MS=add_drawing_view=3000</code>) holds each projection that long, ending early on a cancel.</p>
-<p><strong>A drawing keeps what was put into it</strong>. Visibility in the 3D view decides nothing a view draws: a view placed with the whole component (<code>design</code>, the default) records the bodies shown at that moment, each with its occurrence (none for the component's own bodies), so that hiding or showing in the 3D view later does not change it and a component added later does not appear in it; more comes in only by editing the view (<code>edit_drawing_view</code> with <code>subject</code>: the application's Shows list). <code>edit_drawing_view</code> with <code>&quot;subject&quot;: {&quot;type&quot;: &quot;design&quot;}</code> records what the 3D view shows then (the application's Update from Model; undo step <code>Update view 1 of Drawing1</code> when nothing else changes); with nothing of the component shown it is refused (<code>nothing of the design is shown in the 3D view: …</code>) and the view keeps its subject. Its projected, section and detail views follow, as they show their parent's subject. A recorded body or occurrence that is deleted from the design leaves the view drawing the rest with a warning naming it (<code>warnings</code> of the view, <code>the occurrence O3 is gone</code>, <code>the body F9.b0 is gone</code>, and the sheet's <code>view 1: …</code>); only a view with nothing of its subject left is not drawn (<code>error</code>). The title block's material and mass are those of the bodies the drawing's views show (its component's shown bodies while it has no view). File › Export Drawing's layout records its bodies where the 3D view shows them (wherever the design places them when nowhere).</p>
-<p><code>edit_drawing_view</code> takes <code>place</code> (the anchor's new place) or <code>move</code> (<code>[dx, dy]</code>, a drag), <code>scale</code> (<code>&quot;parent&quot;</code>: the parent's again; a base view, which has no parent, takes the one that fits the sheet, as <code>&quot;fit&quot;</code> does), <code>style</code>, <code>label</code> (<code>&quot;&quot;</code>: the default), a base view's <code>direction</code> and <code>subject</code>, a projected view's <code>side</code>, a section's <code>letter</code>, <code>hatch</code> and <code>flip</code>, a detail's <code>center</code> and <code>radius</code> (on the sheet) and <code>letter</code>, <code>breaks</code> (all of them, <code>[]</code> none) or <code>add_break</code>, and <code>aligned</code>. A view that moves takes the views that come from it along. A projected or section view is kept in line with its parent (<code>aligned</code>, true): one beside its parent keeps its parent's y, one above or below its x (a section the axis its view shares with the parent's; a view of a detail lines up with the detail's centre); <code>&quot;aligned&quot;: false</code> lets it go. A break: <code>{&quot;direction&quot;: &quot;horizontal&quot; | &quot;vertical&quot;, &quot;from&quot;: [x, y], &quot;to&quot;: [x, y], &quot;gap&quot;: 6}</code>, two sheet points whose coordinates along the view's x (horizontal) or y (vertical) bound the band taken out; the two sides close up to <code>gap</code> millimetres of paper with a break line at each. A break is its own view's: the views in line with it keep their length.</p>
+<p>On a cut sheet (<a href="../topics/cut-sheets.html">Cut sheets</a>) the generic commands work on its parts as on views: <code>edit_drawing_view</code> with <code>place</code>, <code>move</code> or <code>rotation</code> (any other field is refused), <code>delete_drawing_view</code>, <code>edit_drawing</code> (its name) and <code>delete_drawing</code>; <code>add_drawing_view</code> is refused. <code>export_drawing</code> with the cut sheet as <code>drawing</code> writes it as <code>export_cut_sheet</code> does, without labels.</p>
 <h2 id="also-described-in">Also described in</h2>
 <ul>
-<li><a href="../topics/thread-symbols-each-drawing-views-own.html">Thread Symbols: each drawing view's own</a></li>
-<li><a href="../topics/snap-to-grid-labels-letters-line-arc-break-and-detail-view.html">Snap to Grid: labels, letters, Line, Arc, Break and Detail View</a></li>
-<li><a href="../topics/a-flat-pattern-view-turned-to-its-other-side.html">A Flat Pattern view turned to its other side</a></li>
-<li><a href="../topics/breaks-in-line-with-the-parent.html">Breaks in line with the parent</a></li>
-<li><a href="../topics/fractional-inches-alternate-units-and-architectural-scales-on-drawings.html">Fractional inches, alternate units and architectural scales on drawings</a></li>
+<li><a href="../topics/exploded-views.html#exploded-views-in-drawings-export-and-measure">Exploded views › Exploded views in drawings, export and Measure</a></li>
+<li><a href="../topics/drawings-in-the-design.html">Drawings in the design</a></li>
+<li><a href="../topics/drawing-settings.html#labels-and-letters-of-views">Drawing settings › Labels and letters of views</a></li>
+<li><a href="../topics/views.html">Views</a></li>
+<li><a href="../topics/views.html#base-views">Views › Base views</a></li>
+<li><a href="../topics/views.html#orient-in-a-base-views-frame">Views › Orient In: a base view's frame</a></li>
+<li><a href="../topics/views.html#auxiliary-views">Views › Auxiliary views</a></li>
+<li><a href="../topics/views.html#linked-drawing-views">Views › Linked drawing views</a></li>
+<li><a href="../topics/views.html#breaks">Views › Breaks</a></li>
+<li><a href="../topics/views.html#views-turned-on-the-sheet">Views › Views turned on the sheet</a></li>
+<li><a href="../topics/views.html#out-of-date-views">Views › Out-of-date views</a></li>
+<li><a href="../topics/views.html#hidden-views">Views › Hidden views</a></li>
+<li><a href="../topics/flat-pattern-views.html">Flat Pattern views</a></li>
+<li><a href="../topics/flat-pattern-views.html#flip-the-other-side-of-the-blank">Flat Pattern views › Flip: the other side of the blank</a></li>
+<li><a href="../topics/flat-pattern-views.html#what-a-view-keeps-follows-its-blank">Flat Pattern views › What a view keeps follows its blank</a></li>
+<li><a href="../topics/section-views.html#the-cutting-line">Section views › The cutting line</a></li>
+<li><a href="../topics/section-views.html#a-section-limited-to-its-line">Section views › A section limited to its line</a></li>
+<li><a href="../topics/section-views.html#cross-sections">Section views › Cross-sections</a></li>
 <li><a href="../topics/section-hatching-per-body.html">Section hatching per body</a></li>
-<li><a href="../topics/drawing-center-line-ends-section-letters-and-drawing-settings.html">Drawing center line ends, section letters and Drawing settings</a></li>
-<li><a href="../topics/local-sections-of-drawing-views.html">Local sections of drawing views</a></li>
-<li><a href="../topics/out-of-date-views.html">Out-of-date views</a></li>
-<li><a href="../topics/drawing-views-oriented-in-their-component-and-linked-drawing-views.html#orient-in-a-base-views-frame">Drawing views oriented in their component, and linked drawing views › Orient In: a base view's frame</a></li>
-<li><a href="../topics/drawing-views-oriented-in-their-component-and-linked-drawing-views.html#linked-drawing-views">Drawing views oriented in their component, and linked drawing views › Linked drawing views</a></li>
-<li><a href="../topics/a-local-sections-depth-picked-on-a-view-across-it.html">A local section's depth picked on a view across it</a></li>
-<li><a href="../topics/offset-and-angled-sections-section-lines-drawn-again-arrows-moved.html">Offset and angled sections, section lines drawn again, arrows moved</a></li>
-<li><a href="../topics/cross-sections-beside-section-views.html">Cross-sections beside section views</a></li>
-<li><a href="../topics/cross-sections-along-offset-and-angled-lines-revolved-ones-narrow.html">Cross-sections along offset and angled lines, revolved ones narrow</a></li>
-<li><a href="../topics/hidden-edges-in-isometric-views.html">Hidden edges in isometric views</a></li>
-<li><a href="../topics/snap-to-grid-on-a-drawings-sheets.html">Snap to Grid on a drawing's sheets</a></li>
-<li><a href="../topics/shaded-drawing-views-without-their-edges.html">Shaded drawing views without their edges</a></li>
-<li><a href="../topics/a-flat-pattern-views-flip.html">A Flat Pattern view's Flip</a></li>
-<li><a href="../topics/drawings-in-the-design.html">Drawings in the design</a></li></ul>
+<li><a href="../topics/local-sections.html#adding-and-editing-local-sections">Local sections › Adding and editing local sections</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

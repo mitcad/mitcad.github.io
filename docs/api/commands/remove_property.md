@@ -33,4 +33,4 @@ A command of [Properties](../topics/properties.md). Run as `{"cmd": "remove_prop
 
 ## Also described in
 
-- [A body's own print values from the Make tab](../topics/a-bodys-own-print-values-from-the-make-tab.md)
+- [Print profiles › The Print property sets](../topics/print-profiles.md#the-print-property-sets)

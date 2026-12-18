@@ -24,7 +24,7 @@ The reference has no example of it.
 
 ## In the reference
 
-GitHub mitcad/: the 3D view's Show Surrounding Bodies (app/COMMANDS.md, "Show Surrounding Bodies") shows for a while the hidden bodies around a right-clicked body. The `surrounding_bodies` query says which bodies those are.
+The 3D view's Show Surrounding Bodies (app/COMMANDS.md, "Show Surrounding Bodies") shows for a while the hidden bodies around a right-clicked body. The `surrounding_bodies` query says which bodies those are.
 
 ## Also described in
 

@@ -7,18 +7,18 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="mesh_remove"><code>mesh_remove</code></h1>
 <p>The triangles picked are removed; at least one of these picks them:</p>
-<p>A feature definition of type <code>mesh_remove</code> is the <code>def</code> of <a href="../commands/add_feature.html">add_feature</a> and <a href="../commands/edit_feature.html">edit_feature</a>, and what the <code>feature</code> query gives; its section: <a href="../topics/mesh-tools-for-reverse-engineering.html#remove-region">Mesh tools for reverse engineering › Remove Region</a>.</p>
+<p>A feature definition of type <code>mesh_remove</code> is the <code>def</code> of <a href="../commands/add_feature.html">add_feature</a> and <a href="../commands/edit_feature.html">edit_feature</a>, and what the <code>feature</code> query gives; its section: <a href="../topics/mesh-tools-for-reverse-engineering.html#remove-region-mesh_remove">Mesh tools for reverse engineering › Remove Region: mesh_remove</a>.</p>
 <h2 id="fields">Fields</h2>
 <div class="table"><table>
 <thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
 <tbody>
 <tr><td><code>lassos</code></td><td>value</td><td>°</td><td></td><td></td><td>polygons of at least 3 points drawn on a plane square to the view (in the component's coordinates), <code>normal</code> towards the viewer: the triangles whose centre, seen along the normal, lies inside…</td></tr>
 <tr><td><code>brush</code></td><td>value</td><td>mm</td><td></td><td></td><td>with <code>radius</code> (mm): the triangles whose centre lies within the radius of a point.</td></tr>
-<tr><td><code>triangles</code></td><td></td><td></td><td></td><td></td><td>numbers in the mesh after its corners are joined (the stored order, triangles without three corners left out).</td></tr>
+<tr><td><code>triangles</code></td><td></td><td></td><td></td><td></td><td>numbers in the mesh after its corners are joined (the stored order, triangles without three corners left out), as the mesh_triangles query gives them; the Remove Region panel's <strong>Select With</strong>…</td></tr>
 </tbody></table></div>
 <p>Lengths are in mm and angles in radians; every length, angle, count and factor is a value (a number or an expression). A blank Required means the reference does not say; <code>type</code> is always required.</p>
 <h2 id="example">Example</h2>
@@ -77,9 +77,9 @@
 <ul>
 <li><code>lassos</code>: polygons of at least 3 points drawn on a plane square to the view (in the component's coordinates), <code>normal</code> towards the viewer: the triangles whose centre, seen along the normal, lies inside (even-odd rule), of those facing the viewer (their normals within 85 degrees of <code>normal</code>), or all of them with <code>through</code>.</li>
 <li><code>brush</code> with <code>radius</code> (mm): the triangles whose centre lies within the radius of a point.</li>
-<li><code>triangles</code>: numbers in the mesh after its corners are joined (the stored order, triangles without three corners left out).</li></ul>
+<li><code>triangles</code>: numbers in the mesh after its corners are joined (the stored order, triangles without three corners left out), as the <a href="../topics/mesh-tools-for-reverse-engineering.html#mesh-queries-mesh_stats-mesh_triangles">mesh_triangles query</a> gives them; the Remove Region panel's <strong>Select With</strong> <strong>Triangles</strong> picks them.</li></ul>
 <p>With <code>fill</code> the holes the removed triangles leave are filled (any size; a hole the mesh had before stays). Refused: nothing picked (<code>the region picks no triangle of the mesh</code>), everything picked (<code>… nothing would be left</code>), a brush without radius, a lasso of fewer than 3 points. Information, a line for each count: <code>Removed 48 triangles from the mesh</code>, <code>Filled 1 hole in the mesh</code>. Default name <code>RemoveRegion&lt;n&gt;</code>.</p>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

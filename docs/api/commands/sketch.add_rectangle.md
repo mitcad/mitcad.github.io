@@ -2,7 +2,7 @@
 
 A dimensioned rectangle: a fixed first corner, horizontal and vertical sides, width and height dimensions.
 
-A command of [Sketch commands](../topics/sketch-commands.md). Run as `{"cmd": "sketch.add_rectangle", …}`.
+A command of [Sketch commands › Texts in exported files](../topics/sketch-commands.md#texts-in-exported-files). Run as `{"cmd": "sketch.add_rectangle", …}`.
 
 ## Fields
 

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Silhouettes of free-form faces – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
+<main>
+<h1 id="silhouettes-of-free-form-faces">Silhouettes of free-form faces</h1>
+<p>An outline the face hides in part is one curve, not its seen and hidden pieces.</p>
+<p>See also <a href="../topics/picks-on-drawing-views.html#picks-kept-between-picks">Drawing picks asked again</a>.</p>
+<h2 id="what-a-drawing-view-draws-near-a-click">What a drawing view draws near a click</h2>
+<p>A pick asked again on a view spends nearly all of its time in what the view draws near the click (the trace's <code>drawn</code>):</p>
+<ul>
+<li>Each edge and edge point near a click is asked whether it lies there on a hidden or tangent line the view does not draw. What is asked of an edge's point depends on that point alone, and the ends of the edges that meet at a corner are one point: each place is asked once per click, its answer kept for the others there (a round face's, which depends on its outlines, is asked for each). The trace's <code>pick's drawn lines</code> line gives the edges and the places.</li>
+<li>A plain click keeps only what the view draws: the lists that decide it (the edges seen end on, the rims, the seams on a drawn line, and those edges on a line not drawn, grouped so) are looked up by a pick's body, edge and face, so a candidate is compared only with the picks it can equal. The trace's <code>pick among</code> line gives that part of the <code>drawn</code> time.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
+</body>
+</html>

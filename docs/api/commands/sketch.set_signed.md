@@ -2,7 +2,7 @@
 
 Makes a horizontal or vertical distance signed (b - a) or not; the point stays.
 
-A command of [Sketch commands](../topics/sketch-commands.md). Run as `{"cmd": "sketch.set_signed", …}`.
+A command of [Sketch commands › Texts in exported files](../topics/sketch-commands.md#texts-in-exported-files). Run as `{"cmd": "sketch.set_signed", …}`.
 
 ## Fields
 
@@ -24,8 +24,8 @@ A command of [Sketch commands](../topics/sketch-commands.md). Run as `{"cmd": "s
 
 ## Result
 
-Notes: the point stays where it is: a driving value is negated where `b` lies on the negative side (see Signed point dimensions)
+Notes: signed measures `b - a` along the axis; the point stays where it is: a driving value is negated where `b` lies on the negative side (see [Signed point dimensions](../topics/kinds-of-sketch-dimensions.md#signed-point-dimensions)); undo step `Change Dimension in Sketch1`
 
 ## Also described in
 
-- [Signed point dimensions](../topics/signed-point-dimensions.md)
+- [Kinds of sketch dimensions › Signed point dimensions](../topics/kinds-of-sketch-dimensions.md#signed-point-dimensions)

@@ -7,13 +7,22 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="edge_continuity"><code>edge_continuity</code></h1>
 <p>Measures the continuity across edges of bodies (gaps, tangent angles and changes of curvature) at samples along each edge.</p>
 <p>A query of <a href="../topics/continuity-analysis.html">Continuity analysis</a>. Asked as <code>{&quot;query&quot;: &quot;edge_continuity&quot;, …}</code>.</p>
 <h2 id="fields">Fields</h2>
-<p>The reference's text below describes its fields.</p>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>bodies</code></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td><code>samples</code></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td><code>gap</code></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td><code>angle</code></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td><code>curvature</code></td><td></td><td></td><td></td><td></td><td>(below)</td></tr>
+</tbody></table></div>
+<p>The fields as the reference lists them; a blank Required means it does not say.</p>
 <h2 id="example">Example</h2>
 <pre><code class="language-json">{
   &quot;angle&quot;: 0.1,
@@ -34,38 +43,17 @@
   &quot;query&quot;: &quot;edge_continuity&quot;,
   &quot;samples&quot;: 16
 }</code></pre>
-<h2 id="refusals-and-errors">Refusals and errors</h2>
-<ul>
-<li>A body that is not there, an edge or face name that finds nothing on it (&quot;an edge asked about is not on the body&quot;), settings out of range and unknown fields are refused.</li></ul>
+<h2 id="result">Result</h2>
+<p>the settings, <code>edges</code>, <code>counts</code> and <code>worst</code> (below)</p>
 <h2 id="in-the-reference">In the reference</h2>
-<p>How smoothly a body's faces meet across its edges, for Inspect › Continuity Analysis. It is an analysis only: nothing in the design changes, nothing is kept. Each edge is sampled along its length, its ends included, between its two faces on the exact geometry: at each sample the edge's parameter is taken on both faces through their curves on the surfaces, and</p>
-<div class="table"><table>
-<thead><tr><th>Value</th><th>What it measures</th><th>Class</th></tr></thead>
-<tbody>
-<tr><td><code>gap</code></td><td>the distance between the two faces' points, mm</td><td>G0: the faces touch</td></tr>
-<tr><td><code>angle</code></td><td>the angle between the faces' normals out of the material, degrees</td><td>G1: tangent</td></tr>
-<tr><td><code>curvature</code></td><td>the difference of the faces' normal curvatures across the edge (square to it in the first face's tangent plane), 1/mm, compared only where the normals agree within the <code>angle</code> tolerance (elsewhere the edge is G0 at best; 0 when they agree nowhere); <code>curvature_percent</code> the same as a share of the larger of the two curvatures, or of 1 / the body's size (its box's diagonal) where both are flatter</td><td>G2: curvature continuous</td></tr>
-</tbody></table></div>
-<p>The worst value of each along the edge is kept, with where it is. An edge reaches the highest class whose tolerance it keeps together with every class before it: <code>g2</code> needs <code>g1</code> and <code>g0</code>, <code>g1</code> needs <code>g0</code>; <code>none</code> is a gap wider than its tolerance. A seam (where a closed face meets itself) is measured between its two sides. A free edge (one face) and an edge none of whose samples has a normal on both faces (a pole) are <code>unmeasured</code>. Degenerate edges are left out.</p>
 <pre><code class="language-json">{&quot;query&quot;: &quot;edge_continuity&quot;,
  &quot;bodies&quot;: [{&quot;body&quot;: &quot;F2.b0&quot;, &quot;occurrence&quot;: &quot;O1&quot;, &quot;edges&quot;: [&quot;E{…|…}&quot;], &quot;faces&quot;: [&quot;F5:fillet(…)&quot;]}],
  &quot;samples&quot;: 16, &quot;gap&quot;: 0.01, &quot;angle&quot;: 0.1, &quot;curvature&quot;: 2}</code></pre>
-<div class="table"><table>
-<thead><tr><th>Field</th><th>Value</th></tr></thead>
-<tbody>
-<tr><td><code>bodies</code></td><td>at least one: <code>body</code> (uid), <code>occurrence</code> (the path from the root that places it, by ids or names; left out, its only placement, none in the root), <code>edges</code> (edge names) and <code>faces</code> (face names: every edge of each, once); neither: every edge of the body</td></tr>
-<tr><td><code>samples</code></td><td>samples along each edge, 1 to 1000 (16): the points are one more</td></tr>
-<tr><td><code>gap</code></td><td>mm, 0 or more (0.01)</td></tr>
-<tr><td><code>angle</code></td><td>degrees, from 0 to less than 90 (0.1)</td></tr>
-<tr><td><code>curvature</code></td><td>percent, 0 or more (2)</td></tr>
-</tbody></table></div>
-<p>Result: the settings (<code>samples</code>, <code>gap</code>, <code>angle</code>, <code>curvature</code>), <code>edges</code> (each edge measured, in each body's edge order: <code>body</code>, <code>name</code> (the body's), <code>occurrence</code> (when placed by one), <code>edge</code> (its name), <code>sides</code> (<code>shared</code>, <code>seam</code> or <code>open</code>), <code>class</code> (<code>none</code>, <code>g0</code>, <code>g1</code>, <code>g2</code> or <code>unmeasured</code>), <code>samples</code> (those measured), <code>points</code> (the edge's points at the samples, in order along it); measured ones also <code>gap</code>, <code>angle</code>, <code>curvature</code>, <code>curvature_percent</code>, <code>gap_at</code>, <code>angle_at</code>, <code>curvature_at</code>), <code>counts</code> (edges per class) and <code>worst</code> (<code>gap</code>, <code>angle</code>, <code>curvature_percent</code> over the edges measured). Points are in design coordinates. A body that is not there, an edge or face name that finds nothing on it (&quot;an edge asked about is not on the body&quot;), settings out of range and unknown fields are refused.</p>
-<p>A box's edges are <code>g0</code> at 90°; a tangent rounding's edges along its faces <code>g1</code> (0°, the curvature jumping by 1 / its radius: 100 %); a curvature continuous rounding's <code>g2</code>; a cylinder's seam <code>g2</code>.</p>
-<p>In the application: Inspect › Continuity Analysis (&quot;Continuity Analysis&quot;).</p>
 <h2 id="also-described-in">Also described in</h2>
 <ul>
-<li><a href="../topics/patch-stitch-and-thicken.html#patch">Patch, Stitch and Thicken › patch</a></li></ul>
+<li><a href="../topics/continuity-analysis.html">Continuity analysis</a></li>
+<li><a href="../topics/feature-definitions.html#patch">Feature definitions › patch</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

@@ -7,11 +7,11 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="sheet_perforate"><code>sheet_perforate</code></h1>
-<p>Round holes of <code>diameter</code>, <code>pitch</code> apart on a <code>staggered</code> (default) or <code>square</code> grid, cut through the sheet as a developed cut with every bend open.</p>
-<p>A feature definition of type <code>sheet_perforate</code> is the <code>def</code> of <a href="../commands/add_feature.html">add_feature</a> and <a href="../commands/edit_feature.html">edit_feature</a>, and what the <code>feature</code> query gives; its section: <a href="../topics/contour-flange-convert-to-sheet-metal-and-perforate.html#perforate">Contour Flange, Convert to Sheet Metal and Perforate › Perforate</a>.</p>
+<p>Perforate cuts round holes on a grid through a sheet-metal body, as a developed cut with every bend open, with <code>add_feature</code> and <code>edit_feature</code>, ordinary parameters, preview, Undo and persistence.</p>
+<p>A feature definition of type <code>sheet_perforate</code> is the <code>def</code> of <a href="../commands/add_feature.html">add_feature</a> and <a href="../commands/edit_feature.html">edit_feature</a>, and what the <code>feature</code> query gives; its section: <a href="../topics/feature-definitions.html#sheet_perforate">Feature definitions › sheet_perforate</a>.</p>
 <h2 id="fields">Fields</h2>
 <p>The section below describes its fields.</p>
 <h2 id="example">Example</h2>
@@ -39,12 +39,24 @@
   }
 }</code></pre>
 <h2 id="in-the-reference">In the reference</h2>
+<p>Perforate cuts round holes on a grid through a sheet-metal body, as a developed cut with every bend open, with <code>add_feature</code> and <code>edit_feature</code>, ordinary parameters, preview, Undo and persistence. The geometry and its conventions are in docs/sheet-metal.md.</p>
 <pre><code class="language-json">{&quot;type&quot;:&quot;sheet_perforate&quot;,&quot;body&quot;:&quot;F3.b0&quot;,&quot;diameter&quot;:5,&quot;pitch&quot;:10,&quot;margin&quot;:5,
  &quot;pattern&quot;:&quot;square&quot;,&quot;stationary&quot;:{&quot;feature&quot;:&quot;F3&quot;,&quot;slot&quot;:0},
  &quot;outline&quot;:{&quot;profiles&quot;:[{&quot;sketch&quot;:&quot;F4&quot;,&quot;region&quot;:&quot;r{c1[c4,c2],c2[c1,c3],c3[c2,c4],c4[c3,c1]}&quot;}]}}</code></pre>
-<p>Round holes of <code>diameter</code>, <code>pitch</code> apart on a <code>staggered</code> (default) or <code>square</code> grid, cut through the sheet as a developed cut with every bend open. The grid lies in the chart of <code>stationary</code> (default: the sheet's lowest panel) developed with all bends, from the developed material's lower left corner; a hole is kept where it lies on a panel, on no bend, and <code>margin</code> (default: the diameter) or more from every edge, cut-out and bend. Optional <code>outline.profiles</code> selects closed regions of one sketch on a flat face of the sheet. The sketch profiles are clipped to the panels they lie on and follow those panels into the development. The grid starts at the clipped outline's lower left, with the same margin from its outer and inner loops. An open profile or outline outside the sheet's flat faces is refused. Without an outline the field covers the whole sheet.</p>
-<p>The holes are generated curves <code>g&lt;k&gt;</code> of the feature. The operation also refuses a pitch at most the diameter, a negative margin, a sheet with overlays that block development and more than 100000 holes.</p>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>body</code></td><td>the sheet-metal body</td></tr>
+<tr><td><code>diameter</code></td><td>the holes' diameter</td></tr>
+<tr><td><code>pitch</code></td><td>the distance between neighbouring holes' centres</td></tr>
+<tr><td><code>pattern</code></td><td><code>staggered</code> (default) or <code>square</code> grid</td></tr>
+<tr><td><code>margin</code></td><td>how far each hole's edge keeps from every edge, cut-out and bend tangent line (default: the diameter)</td></tr>
+<tr><td><code>stationary</code></td><td>the panel whose chart, developed with all bends, holds the grid (default: the sheet's lowest panel, as the Flat Pattern's)</td></tr>
+<tr><td><code>outline.profiles</code></td><td>optional: closed regions of one sketch on a flat face of the sheet, the field the holes fill; without it the whole sheet</td></tr>
+</tbody></table></div>
+<p>The grid starts at the developed material's lower left corner (with an outline, the clipped outline's lower left), a margin and a radius in; a hole is kept where it lies on a panel, on no bend, and <code>margin</code> or more from every edge, cut-out and bend tangent line (with an outline, from its outer and inner loops too). The outline's profiles are clipped to the panels they lie on and follow those panels into the development. The holes are generated curves <code>g&lt;k&gt;</code> of the feature. The feature tells how many holes it cuts (<code>The perforation cuts &lt;n&gt; holes.</code>).</p>
+<p>Refused: a diameter not above zero, a pitch at most the diameter or a negative margin (<code>a perforation needs a positive diameter, a pitch larger than it and a margin not below zero (diameter …, pitch …, margin …)</code>); an open profile; an outline outside the sheet's flat faces (<code>the perforation outline must overlap a flat face of the sheet</code>); a sheet whose overlays have no developed form (a Straight cut through a bend or an inclined panel, a fillet or chamfer the sheet keeps as an overlay: <code>Perforate needs the sheet's developed form, …</code>); more than 100000 holes (<code>the perforation would cut more than 100000 holes</code>, or <code>the perforation's pitch is too small for the sheet's size</code> when the grid alone is too large).</p>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

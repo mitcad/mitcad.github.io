@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="add_measurement"><code>add_measurement</code></h1>
 <p>Keeps a measurement (a dimension annotation) of one or two picks, measured at the timeline marker whenever asked.</p>
@@ -52,17 +52,19 @@
 <h2 id="refusals-and-errors">Refusals and errors</h2>
 <ul>
 <li><strong>Kept.</strong> <code>add_measurement</code> measures the picks first and refuses those that are not there (<code>the measurement's picks: …</code>) and a kind they do not have (<code>the picks have no offset; they have distance, angle</code>).</li>
-<li><code>set_measurement_kind</code> refuses a kind the picks do not have now.</li></ul>
+<li><code>set_measurement_kind</code> refuses a kind the picks do not have now.</li>
+<li>The picks are placed and refused as the <code>measure</code> query's (<a href="../topics/measure.html#selections-by-names-and-as-entities">Selections by names and as entities</a>).</li></ul>
 <h2 id="in-the-reference">In the reference</h2>
 <p>The kinds (<code>kind</code>) and the picks they take:</p>
 <ul>
-<li><strong>Kept.</strong> <code>add_measurement</code> measures the picks first and refuses those that are not there (<code>the measurement's picks: …</code>) and a kind they do not have (<code>the picks have no offset; they have distance, angle</code>). Without a <code>kind</code> it takes the first the picks have of: a circle's <code>diameter</code> (an arc's <code>radius</code>); of two picks <code>offset</code>, then <code>axis_distance</code>, then <code>center_distance</code>, then <code>distance</code> (each when longer than 1e-6 mm), then <code>angle</code> (two picks that touch), else <code>distance</code>. One pick without a circle has nothing to keep. Names are the measurements' own (an analysis or a body may have the same). <code>set_measurement_kind</code> refuses a kind the picks do not have now.</li></ul>
+<li><strong>Kept.</strong> <code>add_measurement</code> measures the picks first and refuses those that are not there (<code>the measurement's picks: …</code>) and a kind they do not have (<code>the picks have no offset; they have distance, angle</code>). Without a <code>kind</code> it takes the first the picks have of: a circle's <code>diameter</code> (an arc's <code>radius</code>); of two picks <code>offset</code>, then <code>axis_distance</code>, then <code>center_distance</code>, then <code>distance</code> (each when longer than 1e-6 mm), then <code>angle</code> (two picks that touch), else <code>distance</code>. One pick without a circle has nothing to keep. Names are the measurements' own (an analysis or a body may have the same). <code>set_measurement_kind</code> refuses a kind the picks do not have now. The picks are placed and refused as the <code>measure</code> query's (<a href="../topics/measure.html#selections-by-names-and-as-entities">Selections by names and as entities</a>).</li></ul>
 <h2 id="also-described-in">Also described in</h2>
 <ul>
 <li><a href="../topics/measurement-objects.html">Measurement objects</a></li>
 <li><a href="../topics/annotations.html">Annotations</a></li>
+<li><a href="../topics/annotations.html#add_annotation">Annotations › <code>add_annotation</code></a></li>
 <li><a href="../topics/annotations-look-text-height-auto-colour-and-placement.html">Annotations' look: text height, Auto colour and placement</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

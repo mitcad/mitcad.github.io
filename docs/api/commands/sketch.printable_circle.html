@@ -7,11 +7,11 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="sketchprintable_circle"><code>sketch.printable_circle</code></h1>
 <p>Printable Circle: the profile of a hole printed lying down, a circle with a pointed cap. One major circular arc around center and two straight flanks, each Tangent to the arc where they meet, joined at the cap's tip; a construction axis from the centre to the tip is Vertical, so the tip points along the sketch's +Y (orient the sketch so +Y is up from the print bed). The arc's Diameter and the Cap Angle (the angle between the flanks at the tip) are driving dimensions. Refused in words, nothing added, for a diameter of 0 or less and a cap angle of 0 or less, or of 180 degrees or more.</p>
-<p>A command of <a href="../topics/printable-circle.html">Printable Circle</a>. Run as <code>{&quot;cmd&quot;: &quot;sketch.printable_circle&quot;, …}</code>.</p>
+<p>A command of <a href="../topics/printable-circle-sketchprintable_circle.html">Printable Circle: sketch.printable_circle</a>. Run as <code>{&quot;cmd&quot;: &quot;sketch.printable_circle&quot;, …}</code>.</p>
 <h2 id="fields">Fields</h2>
 <div class="table"><table>
 <thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
@@ -40,6 +40,7 @@
 <li>Refused in words before anything is added: a diameter that is not more than 0 mm (<code>the diameter must be more than 0 mm, got 0 mm</code>) and a cap angle that is not more than 0° and less than 180° (<code>the cap angle must be more than 0° and less than 180°, got 180°</code>).</li>
 <li>Refused in words, nothing added, for a diameter of 0 or less and a cap angle of 0 or less, or of 180 degrees or more.</li></ul>
 <h2 id="in-the-reference">In the reference</h2>
+<p><code>sketch.printable_circle</code> draws the profile of a hole printed lying down: a circle with a pointed cap, so that the hole's top needs no support.</p>
 <pre><code class="language-json">{&quot;cmd&quot;: &quot;sketch.printable_circle&quot;, &quot;sketch&quot;: &quot;F1&quot;, &quot;center&quot;: [0, 0],
  &quot;diameter&quot;: 12, &quot;cap_angle&quot;: &quot;120 deg&quot;}</code></pre>
 <ul>
@@ -49,6 +50,6 @@
 <li>Refused in words before anything is added: a diameter that is not more than 0 mm (<code>the diameter must be more than 0 mm, got 0 mm</code>) and a cap angle that is not more than 0° and less than 180° (<code>the cap angle must be more than 0° and less than 180°, got 180°</code>).</li>
 <li>Result: the sketch edit's answer; <code>made</code> the arc, then the line to the arc's end (the right one) and the line to its start (the left one); <code>dimensions</code> the diameter's, then the cap angle's. One undo step, <code>Add Printable Circle to Sketch1</code>.</li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

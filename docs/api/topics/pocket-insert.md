@@ -1,10 +1,25 @@
 # Pocket Insert
 
-`add_feature`, `edit_feature` and their previews take a `pocket_insert` definition. The command seats the picked part occurrence with a rigid joint, cuts its pocket into the target and opens a sideways insertion slot. All three are computed as one timeline feature and undo step.
+## Pocket Insert definition: pocket_insert
+
+`add_feature`, `edit_feature` and their previews take a `pocket_insert` definition. The feature seats the picked part occurrence with a rigid joint, cuts its pocket into the target and opens a sideways insertion slot. All three are computed as one timeline feature and undo step.
+
+```json
+{"type": "pocket_insert",
+ "context": {"component": "C0", "occurrence": ""},
+ "target": {"component": "C1", "occurrence": "O1", "body": "F2.b0"},
+ "target_axis": {"origin": [4, 5, 0], "direction": [0, 0, 1]},
+ "target_face": {"body": "F2.b0", "face": "F2:end(r{c1})"},
+ "exit_face": {"body": "F2.b0", "face": "F2:side(c1)"},
+ "part_occurrence": "O2",
+ "part_face": {"body": "F5.b0", "face": "F5:start(r{c1})"},
+ "part_axis": "z",
+ "offset": 1, "angle": 0.25, "clearance": 0.2}
+```
 
 - `context`: the assembly that owns the feature, as a `component` and absolute `occurrence` path (an empty path denotes the root).
 - `target`: the selected `body`, `component` and absolute `occurrence` path, as an explicit Combine Cut target. The target's own component or selected machined occurrence keeps the cut.
-- `target_axis`: the target's circular hole rim, or an axis accompanied by `target_face`, the planar face that sets the zero of `offset`. Positive `offset` in millimetres goes into the hole or the picked face.
+- `target_axis`: the target's circular hole rim, or an axis accompanied by `target_face`, the planar face that sets the zero of `offset`. Positive `offset` in millimetres goes into the hole or the picked face (default zero).
 - `exit_face`: the planar face of the target the slot opens onto.
 - `part_occurrence`, `part_face`, `part_axis`: the absolute path and the seating face and axis in that component's coordinates. The seat follows those references and the part's solid bodies on recompute.
 - `angle`: about the target's inward axis, radians. `clearance`: the Combine Cut clearance in millimetres, applied to all sides of the tool. Both default to zero.

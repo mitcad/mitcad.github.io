@@ -16,10 +16,11 @@ The reference has no example of it.
 
 - **Kept.** `add_measurement` measures the picks first and refuses those that are not there (`the measurement's picks: …`) and a kind they do not have (`the picks have no offset; they have distance, angle`).
 - `set_measurement_kind` refuses a kind the picks do not have now.
+- The picks are placed and refused as the `measure` query's ([Selections by names and as entities](../topics/measure.md#selections-by-names-and-as-entities)).
 
 ## In the reference
 
-Each has a `name` (`Distance1`, `Angle1`, …), a `color` (`#rrggbb`, or `auto`: [Annotations' look](../topics/annotations-look-text-height-auto-colour-and-placement.md)), a light bulb (`visible`), the `kind` of value it shows and one or two picks `a` and `b`, given as the `measure` query's selections as fields (*Analysis queries*: `{"body", "face" | "edge" | "vertex", "occurrence"}` or `{"datum", "occurrence"}`). The picks refer to geometry by topological names, so a measurement follows the model: it is measured at the timeline marker whenever it is asked for, as the `measure` query measures its picks (in the design's coordinates, *Measure in the design*, *Measure with axes*).
+Measurements kept in the design are [Annotations](../topics/annotations.md), and these commands are their short forms: the application's Annotations window. Each has a `name` (`Distance1`, `Angle1`, …), a `color` (`#rrggbb`, or `auto`: [Annotations' look](../topics/annotations-look-text-height-auto-colour-and-placement.md)), a light bulb (`visible`), the `kind` of value it shows and one or two picks `a` and `b`, given as the `measure` query's selections as fields (`{"body", "face" | "edge" | "vertex", "occurrence"}` or `{"datum", "occurrence"}`). The picks refer to geometry by topological names, so a measurement follows the model: it is measured at the timeline marker whenever it is asked for, as the `measure` query measures its picks (in the design's coordinates, [Measure in the design](../topics/measure.md#measure-in-the-design), [Measure with axes](../topics/measure.md#measure-with-axes)).
 
 | Command | Fields | Result |
 |---|---|---|
@@ -42,8 +43,8 @@ The kinds (`kind`) and the picks they take:
 | `radius` | one with a circle (a round edge or face) | the circle's radius, mm | `Radius<n>` |
 | `diameter` | one with a circle | twice the radius, mm | `Diameter<n>` |
 
-- **Kept.** `add_measurement` measures the picks first and refuses those that are not there (`the measurement's picks: …`) and a kind they do not have (`the picks have no offset; they have distance, angle`). Without a `kind` it takes the first the picks have of: a circle's `diameter` (an arc's `radius`); of two picks `offset`, then `axis_distance`, then `center_distance`, then `distance` (each when longer than 1e-6 mm), then `angle` (two picks that touch), else `distance`. One pick without a circle has nothing to keep. Names are the measurements' own (an analysis or a body may have the same). `set_measurement_kind` refuses a kind the picks do not have now.
-- **Nothing recomputed.** The commands are undo steps that change no geometry and recompute nothing. The measurements are saved in the design file (`"measurements": [{"name", "kind", "color", "visible" (only when false), "a", "b"}]`, left out when there are none; as `"annotations"` once one has a field of the annotations, *Annotations* below; their values are not stored), the comparison of versions lists them by name, and Move to another parent rewrites their picks' occurrence paths.
+- **Kept.** `add_measurement` measures the picks first and refuses those that are not there (`the measurement's picks: …`) and a kind they do not have (`the picks have no offset; they have distance, angle`). Without a `kind` it takes the first the picks have of: a circle's `diameter` (an arc's `radius`); of two picks `offset`, then `axis_distance`, then `center_distance`, then `distance` (each when longer than 1e-6 mm), then `angle` (two picks that touch), else `distance`. One pick without a circle has nothing to keep. Names are the measurements' own (an analysis or a body may have the same). `set_measurement_kind` refuses a kind the picks do not have now. The picks are placed and refused as the `measure` query's ([Selections by names and as entities](../topics/measure.md#selections-by-names-and-as-entities)).
+- **Nothing recomputed.** The commands are undo steps that change no geometry and recompute nothing. The measurements are saved in the design file (`"measurements": [{"name", "kind", "color", "visible" (only when false), "a", "b"}]`, left out when there are none; as `"annotations"` once one has a field of the annotations; their values are not stored), the comparison of versions lists them by name, and Move to another parent rewrites their picks' occurrence paths.
 
 The `measurements` query (the same as `annotations`) lists them in the order added: the file form (`name`, `kind`, `color`, `visible`, `a`, `b`, and the annotations' fields) and, measured at the marker:
 
@@ -56,13 +57,12 @@ When the values are worked out:
 
 - **Hidden ones only when asked.** A hidden one (`"visible": false`) is not drawn, so it is not measured: it is listed in its file form with `"measured": false` and without `values`, `value`, the geometry, `label` (a leader's `label` stays) and `deviations`; `error` only when a pick's body or datum is not there at the marker (known without measuring). `{"query": "annotations", "measure_hidden": true}` (or `measurements`) measures them too, answering every one as shown ones are answered; the application asks so for its Annotations window and the editor of one.
 - **Measured again only when changed.** The model keeps what each pair of picks gave, keyed by the picks as named, each picked body's shape version (the recompute's, which changes whenever the shape does: the `bodies` query's `version`), its component and placement, and each picked datum as placed. A command that changes none of these — a rename, a colour, a light bulb, a change to other bodies, an annotation hidden or shown — answers from what was kept; an undo back to a shape measured before as well. Failures are measured again each time. The last 256 kept are held, in memory only, or twice as many as there are annotations when that is more, so that every annotation's picks and plane's pick stay kept.
-- Two planar faces in parallel planes are measured from a few points of each (a point inside it, its vertices) whose foot on the other's plane lies in the other face: the gap of the planes, with that point and its foot as the closest points, instead of the general distance of every edge and vertex of the two faces (seconds for two walls with rows of holes); when no such point is found, the general distance. The `measure` query's two faces take the same way.
+- Two planar faces in parallel planes are measured as the `measure` query measures them (a few points of each whose foot lies in the other face, else the general distance).
 
 The application (*Measurement objects*, *Annotations*) keeps a measurement from the Measure panel, lists them in its Annotations window, draws the shown ones in the view and in its snapshots.
 
 ## Also described in
 
 - [Queries](../topics/queries.md)
-- [Annotations scoped to the shown bodies and the edited feature](../topics/annotations-scoped-to-the-shown-bodies-and-the-edited-feature.md)
 - [Annotations](../topics/annotations.md)
-- [Annotations › Datums and feature control frames](../topics/annotations.md#datums-and-feature-control-frames)
+- [Annotations › `annotations`](../topics/annotations.md#annotations-1)

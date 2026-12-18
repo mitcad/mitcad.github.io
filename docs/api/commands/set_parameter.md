@@ -70,27 +70,27 @@ changed (the parameters whose values changed).
 
 ## In the reference
 
-- `add_parameter` and `set_parameter` reject commands containing both `value` and `expression`. `set_parameter` also accepts only `unit`, `comment`, `favorite` or `group`; a unit-only edit keeps the existing expression, so `10 mm` in `cm` is still 10 mm. A unit of another kind (a length to an angle or to no unit) keeps the number instead: an expression that is one number in the old unit (`0.2 mm`, as the `parameters` query's `shown_expression` gives `0.2`) becomes that number bare, read in the new unit (`0.2` without a unit, 0.2 deg), in the same undo step, and only when no other parameter's value changes with it (else refused: "gap cannot change to Number: rim would change from 0.12 cm to 0.3 cm"); any other expression stays and is refused when it does not fit the new unit.
+- `add_parameter` and `set_parameter` reject commands containing both `value` and `expression`. `set_parameter` also accepts only `unit`, `comment`, `favorite` or `group`; a unit-only edit keeps the existing expression, so `10 mm` in `cm` stays 10 mm. A unit of another kind (a length to an angle or to no unit) keeps the number instead: an expression that is one number in the old unit (`0.2 mm`, as the `parameters` query's `shown_expression` gives `0.2`) becomes that number bare, read in the new unit (`0.2` without a unit, 0.2 deg), in the same undo step, and only when no other parameter's value changes with it (else refused: "gap cannot change to Number: rim would change from 0.12 cm to 0.3 cm"); any other expression stays and is refused when it does not fit the new unit.
 
 ## Also described in
 
 - [Values](../topics/values.md)
+- [Values › Refused expressions in words](../topics/values.md#refused-expressions-in-words)
 - [Commands](../topics/commands.md)
 - [Commands › Timeline and parameters](../topics/commands.md#timeline-and-parameters)
-- [Envelope: the Box shape](../topics/envelope-the-box-shape.md)
-- [Casework](../topics/casework.md)
-- [Lines of linked designs read again in an edit](../topics/lines-of-linked-designs-read-again-in-an-edit.md)
-- [A whole sketch text as one profile](../topics/a-whole-sketch-text-as-one-profile.md)
+- [Parameters › Parameter limits](../topics/parameters.md#parameter-limits)
+- [Parameters › Allowed values](../topics/parameters.md#allowed-values)
+- [Parameters › Text parameters](../topics/parameters.md#text-parameters)
+- [Parameters › Parameter groups](../topics/parameters.md#parameter-groups)
+- [Parameters › Formula assistance](../topics/parameters.md#formula-assistance)
+- [Parameter commands and queries › A parameter's range tried on a copy](../topics/parameter-commands-and-queries.md#a-parameters-range-tried-on-a-copy)
 - [Configurations: options, rows and rules › The table](../topics/configurations-options-rows-and-rules.md#the-table)
-- [Configurations: options, rows and rules › Allowed values](../topics/configurations-options-rows-and-rules.md#allowed-values)
 - [Configurations: options, rows and rules › The cascade](../topics/configurations-options-rows-and-rules.md#the-cascade)
 - [Configurations: options, rows and rules › Commands and queries](../topics/configurations-options-rows-and-rules.md#commands-and-queries)
+- [Configurations: options, rows and rules › Configurations and tables](../topics/configurations-options-rows-and-rules.md#configurations-and-tables)
 - [Options of inserted components](../topics/options-of-inserted-components.md)
-- [Configurations and tables](../topics/configurations-and-tables.md)
-- [Parameter limits](../topics/parameter-limits.md)
-- [Text parameters](../topics/text-parameters.md)
-- [Formula assistance](../topics/formula-assistance.md)
-- [A parameter's range tried on a copy](../topics/a-parameters-range-tried-on-a-copy.md)
-- [BUILD: a part's automatic name](../topics/build-a-parts-automatic-name.md)
-- [Parameter groups](../topics/parameter-groups.md)
-- [Refused expressions in words](../topics/refused-expressions-in-words.md)
+- [Parameters and properties in drawings' texts › Parameters in drawings' texts](../topics/parameters-and-properties-in-drawings-texts.md#parameters-in-drawings-texts)
+- [Profiles › A whole sketch text as one profile](../topics/profiles.md#a-whole-sketch-text-as-one-profile)
+- [Feature definitions › envelope › Envelope's box shape](../topics/feature-definitions.md#envelopes-box-shape)
+- [Lines of linked designs read again in an edit](../topics/lines-of-linked-designs-read-again-in-an-edit.md)
+- [BUILD: profile assemblies › A part's automatic name](../topics/build-profile-assemblies.md#a-parts-automatic-name)

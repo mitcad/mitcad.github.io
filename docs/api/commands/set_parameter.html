@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="set_parameter"><code>set_parameter</code></h1>
 <p>Changes a parameter, all its fields in one undo step.</p>
@@ -64,30 +64,30 @@
 <li>A unit of another kind (a length to an angle or to no unit) keeps the number instead: an expression that is one number in the old unit (<code>0.2 mm</code>, as the <code>parameters</code> query's <code>shown_expression</code> gives <code>0.2</code>) becomes that number bare, read in the new unit (<code>0.2</code> without a unit, 0.2 deg), in the same undo step, and only when no other parameter's value changes with it (else refused: &quot;gap cannot change to Number: rim would change from 0.12 cm to 0.3 cm&quot;); any other expression stays and is refused when it does not fit the new unit.</li></ul>
 <h2 id="in-the-reference">In the reference</h2>
 <ul>
-<li><code>add_parameter</code> and <code>set_parameter</code> reject commands containing both <code>value</code> and <code>expression</code>. <code>set_parameter</code> also accepts only <code>unit</code>, <code>comment</code>, <code>favorite</code> or <code>group</code>; a unit-only edit keeps the existing expression, so <code>10 mm</code> in <code>cm</code> is still 10 mm. A unit of another kind (a length to an angle or to no unit) keeps the number instead: an expression that is one number in the old unit (<code>0.2 mm</code>, as the <code>parameters</code> query's <code>shown_expression</code> gives <code>0.2</code>) becomes that number bare, read in the new unit (<code>0.2</code> without a unit, 0.2 deg), in the same undo step, and only when no other parameter's value changes with it (else refused: &quot;gap cannot change to Number: rim would change from 0.12 cm to 0.3 cm&quot;); any other expression stays and is refused when it does not fit the new unit.</li></ul>
+<li><code>add_parameter</code> and <code>set_parameter</code> reject commands containing both <code>value</code> and <code>expression</code>. <code>set_parameter</code> also accepts only <code>unit</code>, <code>comment</code>, <code>favorite</code> or <code>group</code>; a unit-only edit keeps the existing expression, so <code>10 mm</code> in <code>cm</code> stays 10 mm. A unit of another kind (a length to an angle or to no unit) keeps the number instead: an expression that is one number in the old unit (<code>0.2 mm</code>, as the <code>parameters</code> query's <code>shown_expression</code> gives <code>0.2</code>) becomes that number bare, read in the new unit (<code>0.2</code> without a unit, 0.2 deg), in the same undo step, and only when no other parameter's value changes with it (else refused: &quot;gap cannot change to Number: rim would change from 0.12 cm to 0.3 cm&quot;); any other expression stays and is refused when it does not fit the new unit.</li></ul>
 <h2 id="also-described-in">Also described in</h2>
 <ul>
 <li><a href="../topics/values.html">Values</a></li>
+<li><a href="../topics/values.html#refused-expressions-in-words">Values › Refused expressions in words</a></li>
 <li><a href="../topics/commands.html">Commands</a></li>
 <li><a href="../topics/commands.html#timeline-and-parameters">Commands › Timeline and parameters</a></li>
-<li><a href="../topics/envelope-the-box-shape.html">Envelope: the Box shape</a></li>
-<li><a href="../topics/casework.html">Casework</a></li>
-<li><a href="../topics/lines-of-linked-designs-read-again-in-an-edit.html">Lines of linked designs read again in an edit</a></li>
-<li><a href="../topics/a-whole-sketch-text-as-one-profile.html">A whole sketch text as one profile</a></li>
+<li><a href="../topics/parameters.html#parameter-limits">Parameters › Parameter limits</a></li>
+<li><a href="../topics/parameters.html#allowed-values">Parameters › Allowed values</a></li>
+<li><a href="../topics/parameters.html#text-parameters">Parameters › Text parameters</a></li>
+<li><a href="../topics/parameters.html#parameter-groups">Parameters › Parameter groups</a></li>
+<li><a href="../topics/parameters.html#formula-assistance">Parameters › Formula assistance</a></li>
+<li><a href="../topics/parameter-commands-and-queries.html#a-parameters-range-tried-on-a-copy">Parameter commands and queries › A parameter's range tried on a copy</a></li>
 <li><a href="../topics/configurations-options-rows-and-rules.html#the-table">Configurations: options, rows and rules › The table</a></li>
-<li><a href="../topics/configurations-options-rows-and-rules.html#allowed-values">Configurations: options, rows and rules › Allowed values</a></li>
 <li><a href="../topics/configurations-options-rows-and-rules.html#the-cascade">Configurations: options, rows and rules › The cascade</a></li>
 <li><a href="../topics/configurations-options-rows-and-rules.html#commands-and-queries">Configurations: options, rows and rules › Commands and queries</a></li>
+<li><a href="../topics/configurations-options-rows-and-rules.html#configurations-and-tables">Configurations: options, rows and rules › Configurations and tables</a></li>
 <li><a href="../topics/options-of-inserted-components.html">Options of inserted components</a></li>
-<li><a href="../topics/configurations-and-tables.html">Configurations and tables</a></li>
-<li><a href="../topics/parameter-limits.html">Parameter limits</a></li>
-<li><a href="../topics/text-parameters.html">Text parameters</a></li>
-<li><a href="../topics/formula-assistance.html">Formula assistance</a></li>
-<li><a href="../topics/a-parameters-range-tried-on-a-copy.html">A parameter's range tried on a copy</a></li>
-<li><a href="../topics/build-a-parts-automatic-name.html">BUILD: a part's automatic name</a></li>
-<li><a href="../topics/parameter-groups.html">Parameter groups</a></li>
-<li><a href="../topics/refused-expressions-in-words.html">Refused expressions in words</a></li></ul>
+<li><a href="../topics/parameters-and-properties-in-drawings-texts.html#parameters-in-drawings-texts">Parameters and properties in drawings' texts › Parameters in drawings' texts</a></li>
+<li><a href="../topics/profiles.html#a-whole-sketch-text-as-one-profile">Profiles › A whole sketch text as one profile</a></li>
+<li><a href="../topics/feature-definitions.html#envelopes-box-shape">Feature definitions › envelope › Envelope's box shape</a></li>
+<li><a href="../topics/lines-of-linked-designs-read-again-in-an-edit.html">Lines of linked designs read again in an edit</a></li>
+<li><a href="../topics/build-profile-assemblies.html#a-parts-automatic-name">BUILD: profile assemblies › A part's automatic name</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

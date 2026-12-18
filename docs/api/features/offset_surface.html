@@ -7,11 +7,11 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="offset_surface"><code>offset_surface</code></h1>
 <p>A new surface body of the faces (every face of the body when <code>faces</code> is left out; with <code>chain</code> also the faces joined to them through smooth edges) moved <code>distance</code> along their normals (the faces'…</p>
-<p>A feature definition of type <code>offset_surface</code> is the <code>def</code> of <a href="../commands/add_feature.html">add_feature</a> and <a href="../commands/edit_feature.html">edit_feature</a>, and what the <code>feature</code> query gives; its section: <a href="../topics/surface-modelling.html#offset_surface">Surface modelling › offset_surface</a>.</p>
+<p>A feature definition of type <code>offset_surface</code> is the <code>def</code> of <a href="../commands/add_feature.html">add_feature</a> and <a href="../commands/edit_feature.html">edit_feature</a>, and what the <code>feature</code> query gives; its section: <a href="../topics/feature-definitions.html#offset_surface">Feature definitions › offset_surface</a>.</p>
 <h2 id="fields">Fields</h2>
 <p>The section below describes its fields.</p>
 <h2 id="example">Example</h2>
@@ -29,8 +29,8 @@
 }</code></pre>
 <h2 id="in-the-reference">In the reference</h2>
 <pre><code class="language-json">{&quot;type&quot;: &quot;offset_surface&quot;, &quot;body&quot;: &quot;F2.b0&quot;, &quot;faces&quot;: [&quot;F2:end(r{…})&quot;], &quot;distance&quot;: 2, &quot;chain&quot;: false}</code></pre>
-<p>A new surface body of the faces (every face of the body when <code>faces</code> is left out; with <code>chain</code> also the faces joined to them through smooth edges) moved <code>distance</code> along their normals (the faces' orientations applied; against them when negative; 0 copies them). Faces <code>&lt;feature&gt;:offset(&lt;face&gt;)</code>. The body is not changed.</p>
+<p>A new surface body of the faces (every face of the body when <code>faces</code> is left out; with <code>chain</code> also the faces joined to them through smooth edges) moved <code>distance</code> along their normals (the faces' orientations applied; against them when negative; 0 copies them; any other number than a finite one is refused: <code>the offset distance must be a number, got …</code>). Faces <code>&lt;feature&gt;:offset(&lt;face&gt;)</code>. The body is not changed. So does a result with a face reaching far past the faces' box (more than 23 times the distance: one left untrimmed) or one the shape checker finds not valid; no body of unbounded faces is made. Inputs, code and tests: <a href="../topics/surface-modelling.html">Surface modelling</a>.</p>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

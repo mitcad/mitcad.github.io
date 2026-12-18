@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A part's import of its stored bodies stage by stage; each offset checked once – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
+<main>
+<h1 id="a-parts-import-of-its-stored-bodies-stage-by-stage-each-offset-checked-once">A part's import of its stored bodies stage by stage; each offset checked once</h1>
+<p>The report of a part's import of its stored bodies gives the time of each stage, not only of the builds (each body's <code>steps</code>), and the conversion checks each offset once.</p>
+<ul>
+<li><code>import_ipt</code> of a part's stored bodies (no design, or <code>bodies_only</code>) has <code>stages</code>: the seconds of each stage, adding up to <code>total</code>, the time from opening the file to the report: <code>read</code> (the file and its B-rep records), <code>converted</code> (the ASM data parsed and converted to the neutral model), <code>history states counted</code>, <code>handed over</code> (each body's data handed to the builder), <code>built</code> (the builds; each body's <code>steps</code> break this down), <code>meshes</code>, <code>added</code> (the base features), <code>appearances</code>, <code>units, properties and material</code>, <code>hidden</code> and, with a <code>reference</code>, <code>reference compared</code>. <code>offsets</code> gives the offsets the conversion made from their definition: <code>surfaces</code> and <code>curves</code> made on them, <code>checks</code> (different offsets checked against their definition), <code>reused</code> (checks answered by the same offset's earlier check) and <code>seconds</code> (the checks' time, part of <code>converted</code>). <code>seconds</code> (<code>read</code>, <code>build</code>) is kept besides.</li>
+<li><code>import_iam</code>'s <code>part</code> has <code>stages</code>, the part's <code>stages</code> with <code>outside</code> (the part's <code>seconds</code> less their total: making the part's document and the report's text), and <code>offsets</code>; both null for a replayed part.</li>
+<li>The converter checks each offset against its definition once per body: a face's offset surface and the copies of it that the curves of its edges carry (an intcurve carries its own copy of the surface) share one check, which evaluates the approximation, the support and their normals at nine points; an extrusion support is searched along its profile at 512 samples per point, each sample's distance once. A check answered by an earlier one gives the same surface and the same map of parameters.</li>
+<li>The neutral model's B-spline curves and surfaces are evaluated from the points of the span at the parameter only: the same arithmetic on the same points as over all points, so the same values bit for bit, without making every point of a large approximation homogeneous at each evaluation.</li>
+<li>The stored-body build names its repairs after healing apart: <code>healed again: seams</code> (healing split a face across its seam; the body is built again with those seams where healing does not cut them, taken when that keeps the faces as built and is valid), <code>checked: touching or crowded</code> (wires touching at a vertex or edges of more than two faces before healing: the healed body is checked) and <code>healed again: touching or crowded</code> (it was not valid: built and healed again without those repairs, taken when valid and of the same volume). <code>healed again</code> keeps the rest (finding the split faces; the repairs of a body still invalid after orienting). Each runs only on its condition, and the body's <code>steps</code> show the time of each; a repair whose result is not taken (no note in the body's <code>messages</code>) is the one to look at.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
+</body>
+</html>

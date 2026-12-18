@@ -7,13 +7,18 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="remove_body"><code>remove_body</code></h1>
-<p>Takes the bodies out of the design (<code>RemoveBody&lt;n&gt;</code>): the features before it keep their results, and a later feature that refers to a removed body fails.</p>
+<p>Takes bodies out of the design (<code>RemoveBody&lt;n&gt;</code>): a split's unwanted piece, or a tool body not wanted any more, without hiding it.</p>
 <p>A feature definition of type <code>remove_body</code> is the <code>def</code> of <a href="../commands/add_feature.html">add_feature</a> and <a href="../commands/edit_feature.html">edit_feature</a>, and what the <code>feature</code> query gives; its section: <a href="../topics/feature-definitions.html#remove_body">Feature definitions › remove_body</a>.</p>
 <h2 id="fields">Fields</h2>
-<p>The section below describes its fields.</p>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>bodies</code></td><td></td><td></td><td></td><td></td><td>the bodies to remove, each listed once.</td></tr>
+</tbody></table></div>
+<p>Lengths are in mm and angles in radians; every length, angle, count and factor is a value (a number or an expression). A blank Required means the reference does not say; <code>type</code> is always required.</p>
 <h2 id="example">Example</h2>
 <pre><code class="language-json">{
   &quot;cmd&quot;: &quot;add_feature&quot;,
@@ -25,9 +30,13 @@
   }
 }</code></pre>
 <h2 id="in-the-reference">In the reference</h2>
+<p>Takes bodies out of the design (<code>RemoveBody&lt;n&gt;</code>): a split's unwanted piece, or a tool body not wanted any more, without hiding it.</p>
 <pre><code class="language-json">{&quot;type&quot;: &quot;remove_body&quot;, &quot;bodies&quot;: [&quot;F4.b1&quot;]}</code></pre>
-<p>Takes the bodies out of the design (<code>RemoveBody&lt;n&gt;</code>): the features before it keep their results, and a later feature that refers to a removed body fails. A body is listed once. A listed piece of a split that the split no longer makes after an upstream edit is passed by with a warning (<a href="../topics/feature-definitions.html#body-ids-of-a-splits-pieces">Body ids of a split's pieces</a>).</p>
+<ul>
+<li><code>bodies</code>: the bodies to remove, each listed once.</li></ul>
+<p>The features before it keep their results, and a later feature that refers to a removed body fails. A listed piece of a split that the split does not make any more after an upstream edit is passed by with a warning (<code>body F4.b1 is a piece Extrude2 no longer makes (its pieces changed): nothing to remove</code>; <a href="../topics/splits.html#body-ids-of-a-splits-pieces">Body ids of a split's pieces</a>). Mesh bodies are removed as any body. Save Component as Design and Create Components from Bodies write a <code>remove_body</code> where they take a component's bodies out of the design (<a href="../topics/saving-a-component-as-a-design.html">Saving a component as a design</a>).</p>
+<p>A <code>remove_body</code> of every piece below a volume (<code>{&quot;smaller_than&quot;: …}</code>) is not offered: a definition's values are lengths, angles or unitless numbers, and a size filter over a component's bodies would take small bodies that are no fragments as well; with the ids kept, the named pieces stay right.</p>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

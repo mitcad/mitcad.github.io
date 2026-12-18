@@ -1,0 +1,25 @@
+# Datum queries: datums and datum
+
+| Query | Fields | Result |
+|---|---|---|
+| `datums` | `origin` (also the origin datums) | per datum: `uid`, `name`, `type` and its geometry; `display_size` where set; `"screen_size": true` where Keep Screen Size is on; a construction plane's or axis's `drawn` (below) |
+| `datum` | `uid` (`F3`, or an origin datum by id or name in any case: `"xy"`, `"XY"`, `"xz"`, `"yz"`, `"x"`, `"y"`, `"z"`, `"origin"`) | `type` `plane`: `origin`, `normal`, `x_axis`, `y_axis`; `axis`: `origin`, `direction`; `point`: `point`; `display_size`, `screen_size` and `drawn` as `datums` gives them |
+
+A coordinate system's or a joint origin's datum is a plane with its frame. `display_size` is set by `set_datum_display_size` ([Display size of construction planes and axes](../topics/visibility-and-display.md#display-size-of-construction-planes-and-axes)) or with the feature, `screen_size` by `set_datum_screen_size` ([Display size and Keep Screen Size](../topics/feature-definitions.md#display-size-and-keep-screen-size)).
+
+**Where a construction plane or axis is drawn (`drawn`).** Without a `display_size` a construction plane or axis is drawn at the size and shape of what it is made from, worked out with the feature, so it follows the model. The `datums` and `datum` queries (and a construction feature's preview, under `datum`) give it as `drawn`:
+
+| Field | Meaning |
+|---|---|
+| `source` | `fitted` (what it is made from), `display_size` (its resize handles' size) or `default` (nothing to measure) |
+| `rect` | a plane's: `center`, `x_axis`, `y_axis` (unit, in the plane), `width`, `height` (mm, the margin included) |
+| `segment`, `length` | an axis's: `start`, `end` (along its direction), and the distance between them |
+| `size` | with `display_size` and `default`: the square's side or the line's length |
+
+- A plane through edges or points (and one on a face without an outline, and `perpendicular_at_point`, edge-on to its face): a square over where it cuts the boxes of the bodies its references are on, else over the referenced geometry.
+- An axis: along its edge's, faces', planes' or points' extent, else where it passes through their bodies' boxes.
+- The margin all round: 5 % of the larger side, at least 3 mm. Nothing to measure (a `fixed` or `flange_wall` plane, an offset of an origin plane, a `fixed` axis): `default`, 100 mm about the datum's origin.
+- A `display_size` draws a square of that side (a line of that length) about the middle of the fitted extent (about the origin without one); null brings the fitted extent back. Origin datums, points, joint origins and coordinate systems have no `drawn`.
+- With Keep Screen Size on, `drawn` is still the size in millimetres.
+
+`analysis_shape` with `{"shape": "datum", "uid": "F3", "size": 100}` gives a datum's shape for display: a square face, an edge or a vertex ([Section Analysis](../topics/section-analysis.md) lists the other shapes).

@@ -22,6 +22,7 @@ The reference has no example of it.
 
 ## Also described in
 
-- [Support Regions](../topics/support-regions.md)
-- [Weld](../topics/weld.md)
-- [Welds along curves, cosmetic beads on drawing views](../topics/welds-along-curves-cosmetic-beads-on-drawing-views.md)
+- [Queries](../topics/queries.md)
+- [Feature definitions › weld](../topics/feature-definitions.md#weld)
+- [Welds and cosmetic beads on drawing views](../topics/welds-and-cosmetic-beads-on-drawing-views.md)
+- [Support Regions: support_regions](../topics/support-regions-support_regions.md)

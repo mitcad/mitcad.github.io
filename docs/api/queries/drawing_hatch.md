@@ -30,7 +30,7 @@ The fields as the reference lists them; a blank Required means it does not say.
 
 ## Result
 
-`body` and `occurrence` found at the point as the command finds them, `body_choice` and `component_choice` (the sheet's choices for the body and for its occurrence, or null), `library_not_sectioned`, `sectioned` (whether the sheet's sections cut it)
+`body` and `occurrence` found at the point as `edit_drawing_hatch` finds them, `body_choice` and `component_choice` (the sheet's choices for the body and for its occurrence, or null), `library_not_sectioned`, `sectioned` (whether the sheet's sections cut it)
 
 ## Refusals and errors
 
@@ -50,4 +50,4 @@ Refused in words: a spacing out of range (`the hatch spacing is 0.5 to 20 mm on 
 ## Also described in
 
 - [Section hatching per body](../topics/section-hatching-per-body.md)
-- [Local sections of drawing views](../topics/local-sections-of-drawing-views.md)
+- [Local sections › Adding and editing local sections](../topics/local-sections.md#adding-and-editing-local-sections)

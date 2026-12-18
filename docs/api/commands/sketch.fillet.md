@@ -2,7 +2,7 @@
 
 A tangent arc with a radius dimension at a corner, or at several corners.
 
-A command of [Sketch commands](../topics/sketch-commands.md). Run as `{"cmd": "sketch.fillet", …}`.
+A command of [Sketch commands › Texts in exported files](../topics/sketch-commands.md#texts-in-exported-files). Run as `{"cmd": "sketch.fillet", …}`.
 
 ## Fields
 
@@ -29,13 +29,17 @@ A command of [Sketch commands](../topics/sketch-commands.md). Run as `{"cmd": "s
 
 ## Result
 
-Notes: a tangent arc with a radius dimension; lines and arcs keep the old corner as a point on their underlying curve (Fillets at corners of arcs), and a length dimension of either line becomes a distance to it, while its Midpoint, midpoint references and Equal length move to the line's full side between the kept corners (Sketch Chamfer and Fillet keep midpoints and equal lengths); a conic is trimmed to its exact piece with Coincident and Tangent at the join; several corners: one arc each, one radius dimension and the others Equal to the first (Rounded rectangles and fillets of several corners)
+Notes: a tangent arc with a radius dimension; the old corner stays as a point on both curves, a length dimension of either line becomes a distance to it, and its Midpoint, midpoint references and Equal length move to the line's full side between the kept corners; a conic or an elliptical arc is trimmed to its exact piece with Coincident and Tangent at the join; several corners: one arc each, one radius dimension and the others Equal to the first; one undo step `Fillet in <sketch>`; see [Sketch Fillet](../topics/sketch-commands.md#sketch-fillet)
 
 ## Also described in
 
-- [Feature definitions › sketch](../topics/feature-definitions.md#sketch)
-- [Sketch Fillet at elliptical arcs](../topics/sketch-fillet-at-elliptical-arcs.md)
-- [Sketch Chamfer at several corners at once](../topics/sketch-chamfer-at-several-corners-at-once.md)
-- [Sketch Chamfer and Fillet keep midpoints and equal lengths](../topics/sketch-chamfer-and-fillet-keep-midpoints-and-equal-lengths.md)
-- [Rounded rectangles and fillets of several corners](../topics/rounded-rectangles-and-fillets-of-several-corners.md)
-- [Fillets at corners of arcs](../topics/fillets-at-corners-of-arcs.md)
+- [Feature definitions › sketch › Patterns of a sketch](../topics/feature-definitions.md#patterns-of-a-sketch)
+- [Feature definitions › sketch › Offsets of a sketch](../topics/feature-definitions.md#offsets-of-a-sketch)
+- [Sketch commands › Trim, Extend and Break](../topics/sketch-commands.md#trim-extend-and-break)
+- [Sketch commands › Sketch Fillet](../topics/sketch-commands.md#sketch-fillet)
+- [Sketch commands › Sketch Fillet › Rounded rectangles and fillets of several corners](../topics/sketch-commands.md#rounded-rectangles-and-fillets-of-several-corners)
+- [Sketch commands › Sketch Fillet › Fillets at corners of arcs](../topics/sketch-commands.md#fillets-at-corners-of-arcs)
+- [Sketch commands › Sketch Fillet › Sketch Fillet at elliptical arcs](../topics/sketch-commands.md#sketch-fillet-at-elliptical-arcs)
+- [Sketch commands › Sketch Chamfer › Sketch Chamfer at several corners at once](../topics/sketch-commands.md#sketch-chamfer-at-several-corners-at-once)
+- [Sketch commands › Sketch Chamfer and Fillet keep midpoints and equal lengths](../topics/sketch-commands.md#sketch-chamfer-and-fillet-keep-midpoints-and-equal-lengths)
+- [Sketch commands › Sketch offsets › Deleting a derived offset's whole result](../topics/sketch-commands.md#deleting-a-derived-offsets-whole-result)

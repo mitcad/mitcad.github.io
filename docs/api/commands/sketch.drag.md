@@ -2,7 +2,7 @@
 
 Pulls geometry as far as the constraints allow.
 
-A command of [Sketch commands](../topics/sketch-commands.md). Run as `{"cmd": "sketch.drag", …}`.
+A command of [Sketch commands › Texts in exported files](../topics/sketch-commands.md#texts-in-exported-files). Run as `{"cmd": "sketch.drag", …}`.
 
 ## Fields
 
@@ -32,17 +32,17 @@ A command of [Sketch commands](../topics/sketch-commands.md). Run as `{"cmd": "s
 
 ## Result
 
-Notes: pulls as far as the constraints allow; a derived offset's curve or point pulls its source chain by as much; `entities` drags a selection together (see [Dragging a selection](../topics/sketch-commands.md#dragging-a-selection)); an ellipse's rim by `from` and `to` changes the radii its held points leave free (see Dragging an ellipse's rim)
+Notes: pulls as far as the constraints allow; a derived offset's curve or point pulls its source chain by as much; `entities` drags a selection together in one solve (see [Dragging a selection](../topics/sketch-commands.md#dragging-a-selection)); an ellipse's rim by `from` and `to` changes the radii its held points leave free (see [Dragging an ellipse's rim](../topics/dragging-an-ellipses-rim.md)); one undo step `Drag in Sketch1`
 
-## In the reference
+## Refusals and errors
 
-The positions, curves and status come from the sketch's last evaluation while it succeeded and was made from the definition and the parameter values the document has now (the definition the result cache keeps with the evaluation, and the values it read). A sketch with projections, one that failed, is rolled back or suppressed, or whose definition or values changed since is solved by the query, with the same result. The document also keeps the last answers, each with the sketch's definition, its evaluation, warnings and the parameters it was made from: asked again while none of them changed, the query answers at once. A drag's edit stores the drag's own solve instead of solving its result again, so one `sketch.drag` solves twice: the drag and the recompute.
+- `entity`: a point with `to` [x, y], or a curve with `by` [dx, dy], `radius` (a circle's or an arc's target radius, mm), or `from` [x, y] (the grabbed point of it) and `to`; or `entities` (points and curves) with `by` only, not together with `entity` (an empty list is refused)
 
 ## Also described in
 
-- [Feature definitions › sketch](../topics/feature-definitions.md#sketch)
 - [Commands › Undo, revisions and the saved state](../topics/commands.md#undo-revisions-and-the-saved-state)
-- [Sketch commands](../topics/sketch-commands.md)
+- [Feature definitions › sketch › Offsets of a sketch](../topics/feature-definitions.md#offsets-of-a-sketch)
 - [Sketch commands › Dragging a selection](../topics/sketch-commands.md#dragging-a-selection)
-- [Sketch commands › Placed dimension values follow translated geometry](../topics/sketch-commands.md#placed-dimension-values-follow-translated-geometry)
+- [Sketch queries › The sketch query](../topics/sketch-queries.md#the-sketch-query)
 - [Dragging an ellipse's rim](../topics/dragging-an-ellipses-rim.md)
+- [Kinds of sketch dimensions › Placed dimension values follow translated geometry](../topics/kinds-of-sketch-dimensions.md#placed-dimension-values-follow-translated-geometry)

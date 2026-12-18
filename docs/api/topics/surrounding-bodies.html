@@ -7,21 +7,21 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="surrounding-bodies">Surrounding bodies</h1>
-<p>GitHub mitcad/: the 3D view's Show Surrounding Bodies (app/COMMANDS.md, &quot;Show Surrounding Bodies&quot;) shows for a while the hidden bodies around a right-clicked body. The <code>surrounding_bodies</code> query says which bodies those are.</p>
+<p>The 3D view's Show Surrounding Bodies (app/COMMANDS.md, &quot;Show Surrounding Bodies&quot;) shows for a while the hidden bodies around a right-clicked body. The <code>surrounding_bodies</code> query says which bodies those are.</p>
 <div class="table"><table>
 <thead><tr><th>Query</th><th>Fields</th><th>Result</th></tr></thead>
 <tbody>
 <tr><td><code>surrounding_bodies</code></td><td><code>body</code> (uid), <code>occurrence</code> (the path from the root by ids, <code>&quot;O1/O4&quot;</code>, that places it; none or <code>&quot;&quot;</code> for a body of the root, and none for a component placed once), <code>within</code> (mm, default 1, 0 or more)</td><td><code>within</code>; <code>anchor</code> {<code>body</code>, <code>occurrence</code>, <code>name</code>}; <code>bodies</code>: every other placed body whose shortest distance to it is at most <code>within</code>, the nearest first (then by body and occurrence), each <code>body</code>, <code>occurrence</code> (ids, <code>&quot;&quot;</code> in the root), <code>name</code>, <code>visible</code> (as the <code>instances</code> query says: its own light bulb, its component's Bodies folder and every occurrence on its path), <code>distance</code> (mm, 0 for touching or overlapping bodies); <code>measured</code> (the pairs the kernel measured)</td></tr>
 </tbody></table></div>
 <ul>
-<li>Each pair is measured as Minimum Distance measures two picks (the kernel's exact distance between the shapes where their occurrences place them, in the design's coordinates); a body partly inside the other is at 0.</li>
-<li><strong>Boxes only leave pairs out</strong>: a body whose placed box is farther from the given body's box than <code>within</code> cannot be nearer, so it is not measured. A box never takes a body in: a long tilted part whose box reaches round the body is measured and listed only when the part itself comes that near.</li>
-<li><strong>Every placement</strong>: a component placed more than once gives one entry per placement near the body; the given body is measured where its <code>occurrence</code> places it, so each placement of it has surroundings of its own. Hidden bodies are listed too (<code>visible</code> false): the query changes no visibility.</li>
-<li><strong>Refused</strong>: a body that is not there at the marker (<code>body F9.b0 does not exist at the timeline marker</code>), a body placed more than once without its occurrence (<code>body F1.b0 is placed more than once: give its occurrence</code>), an occurrence that does not place it, a body whose component is placed nowhere, a negative or non-finite <code>within</code>.</li></ul>
+<li><strong>A body is surrounding</strong> when its true shortest distance to the given body is at most <code>within</code>, touching and overlapping included. Each pair is measured as Minimum Distance measures two picks (the kernel's exact distance between the shapes where their occurrences place them, in the design's coordinates); a body partly inside the other is at 0.</li>
+<li><strong>Boxes only leave pairs out:</strong> a body whose placed box is farther from the given body's box than <code>within</code> cannot be nearer, so it is not measured. A box never takes a body in: a long tilted part whose box reaches round the body is measured and listed only when the part itself comes that near.</li>
+<li><strong>Every placement:</strong> a component placed more than once gives one entry per placement near the body; the given body is measured where its <code>occurrence</code> places it, so each placement of it has surroundings of its own. Hidden bodies are listed too (<code>visible</code> false): the query changes no visibility.</li>
+<li><strong>Refused:</strong> a body that is not there at the marker (<code>body F9.b0 does not exist at the timeline marker</code>), a body placed more than once without its occurrence (<code>body F1.b0 is placed more than once: give its occurrence</code>), an occurrence that does not place it, a body whose component is placed nowhere, a negative or non-finite <code>within</code>.</li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="show-dimensions-of-a-sketch">Show Dimensions of a sketch</h1>
 <div class="table"><table>
@@ -15,10 +15,11 @@
 <tbody>
 <tr><td><code>set_sketch_dimensions_shown</code></td><td><code>sketch</code> (a planar sketch, <code>F3</code>), <code>shown</code></td><td>undo step <code>Show Dimensions of Sketch1</code> / <code>Hide Dimensions of Sketch1</code> unless nothing changes; nothing recomputed; a feature that is not there, or one that is not a planar sketch (a 3D sketch, a plane), is refused</td></tr>
 </tbody></table></div>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;set_sketch_dimensions_shown&quot;, &quot;sketch&quot;: &quot;F1&quot;, &quot;shown&quot;: true}</code></pre>
 <ul>
-<li>Display state as <a href="../topics/view--show-of-the-whole-design.html">View › Show</a>'s: the sketch's definition and light bulb stay as they are. Kept in the design file as <code>&quot;display&quot;: {&quot;sketch_dimensions&quot;: [&quot;F1&quot;, &quot;F4&quot;]}</code> (left out while none has it), per user in a project, an undo step that the project's versions leave out. A design saved before it opens with none. The application allows it in read-only documents.</li>
+<li>The sketch row's <strong>Show Dimensions</strong>: the application draws the sketch's dimensions in the view while the sketch is shown and not edited. Display state as View › Show's (&quot;View › Show of the whole design&quot; in app-and-agents.md): the sketch's definition and light bulb stay as they are. Kept in the design file as <code>&quot;display&quot;: {&quot;sketch_dimensions&quot;: [&quot;F1&quot;, &quot;F4&quot;]}</code> (left out while none has it), per user in a project, an undo step that the project's versions leave out. A design without the entry opens with none. The application allows it in read-only documents.</li>
 <li>The <code>document</code> query's <code>display</code> has <code>&quot;sketch_dimensions&quot;: [&quot;F1&quot;]</code>, the planar sketches in the design that have it on, in uid order (left out while there are none; a deleted sketch is left out, and back with its undo).</li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

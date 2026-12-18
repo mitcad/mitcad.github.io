@@ -2,7 +2,7 @@
 
 Applies a property form to a component, occurrence or body: every field is checked first, and a blank required field or a value that does not fit its editor refuses the whole form, naming the fields. Then each value that differs from the one shown is set as an ordinary typed property, and a blank field removes the owner's own value; all as one undo step, none when nothing changes.
 
-A command of [Property forms](../topics/property-forms.md). Run as `{"cmd": "apply_property_form", …}`.
+A command of [Properties › Property forms](../topics/properties.md#property-forms). Run as `{"cmd": "apply_property_form", …}`.
 
 ## Fields
 
@@ -57,4 +57,4 @@ The window: app/COMMANDS.md.
 
 ## Also described in
 
-- [Property forms](../topics/property-forms.md)
+- [Properties › Property forms](../topics/properties.md#property-forms)

@@ -7,11 +7,11 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="sketch3dedit_pattern"><code>sketch3d.edit_pattern</code></h1>
 <p>Changes a Mirror's plane, or a pattern's directions or axes, counts and values; what is left out stays.</p>
-<p>A command of <a href="../topics/mirror-and-patterns-in-a-3d-sketch.html">Mirror and patterns in a 3D sketch</a>. Run as <code>{&quot;cmd&quot;: &quot;sketch3d.edit_pattern&quot;, …}</code>.</p>
+<p>A command of <a href="../topics/3d-sketch-commands.html#mirrors-and-patterns-in-a-3d-sketch">3D sketch commands › Mirrors and patterns in a 3D sketch</a>. Run as <code>{&quot;cmd&quot;: &quot;sketch3d.edit_pattern&quot;, …}</code>.</p>
 <h2 id="fields">Fields</h2>
 <div class="table"><table>
 <thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
@@ -34,7 +34,7 @@
   &quot;sketch&quot;: &quot;F1&quot;
 }</code></pre>
 <h2 id="result">Result</h2>
-<p>one undo step <code>Edit Pattern in 3DSketch1</code>: instances that stay keep their copies and ids, new ones get theirs, those gone take theirs with them</p>
+<p>one undo step <code>Edit Pattern in 3DSketch1</code>: instances that stay keep their copies and ids (a deleted copy stays out, below), new ones get theirs, those gone take theirs with them</p>
 <h2 id="in-the-reference">In the reference</h2>
 <pre><code>{&quot;cmd&quot;: &quot;sketch3d.mirror&quot;, &quot;sketch&quot;: &quot;F1&quot;, &quot;entities&quot;: [&quot;c1&quot;, &quot;c2&quot;, &quot;p7&quot;],
  &quot;plane&quot;: {&quot;frame&quot;: &quot;x&quot;}}
@@ -49,11 +49,12 @@
 {&quot;cmd&quot;: &quot;sketch3d.edit_pattern&quot;, &quot;sketch&quot;: &quot;F1&quot;, &quot;pattern&quot;: &quot;k9&quot;,
  &quot;directions&quot;: [{&quot;along&quot;: {&quot;reference&quot;: &quot;z&quot;}, &quot;count&quot;: 5},
                 {&quot;along&quot;: {&quot;frame&quot;: &quot;x&quot;}, &quot;count&quot;: 2, &quot;distance&quot;: &quot;-25 mm&quot;}]}</code></pre>
+<ul>
+<li><strong>Deleting.</strong> Deleting an original deletes its copies; <code>sketch3d.remove</code> of the pattern's <code>k&lt;n&gt;</code> removes the pattern and leaves its copies, unbound. A copy deleted stays out of its instance: <code>copies[].deleted</code> lists the originals whose copy there was deleted, and <code>sketch3d.edit_pattern</code> does not make it again while the instance stays. An instance whose copies were all deleted is kept with <code>deleted</code> alone, and stays out after an edit too. An instance that the edit takes away goes with its list; one that it makes anew is whole.</li></ul>
 <h2 id="also-described-in">Also described in</h2>
 <ul>
-<li><a href="../topics/mirror-and-patterns-in-a-3d-sketch.html">Mirror and patterns in a 3D sketch</a></li>
-<li><a href="../topics/a-3d-sketchs-patterns-reorient-design-deleted-copies-arcs-ending-at-one-point.html">A 3D sketch's patterns: Reorient Design, deleted copies, arcs ending at one point</a></li></ul>
+<li><a href="../topics/3d-sketch-commands.html#mirrors-and-patterns-in-a-3d-sketch">3D sketch commands › Mirrors and patterns in a 3D sketch</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

@@ -7,11 +7,11 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="sketch3dcreate"><code>sketch3d.create</code></h1>
 <p>Adds a 3D sketch at the timeline marker.</p>
-<p>A command of <a href="../topics/3d-sketches-spatial_sketch-and-sketch3d.html">3D sketches: <code>spatial_sketch</code> and <code>sketch3d</code></a>. Run as <code>{&quot;cmd&quot;: &quot;sketch3d.create&quot;, …}</code>.</p>
+<p>A command of <a href="../topics/3d-sketch-commands.html#drawing-in-a-3d-sketch">3D sketch commands › Drawing in a 3D sketch</a>. Run as <code>{&quot;cmd&quot;: &quot;sketch3d.create&quot;, …}</code>.</p>
 <h2 id="fields">Fields</h2>
 <div class="table"><table>
 <thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
@@ -31,17 +31,11 @@
 <h2 id="result">Result</h2>
 <p>uid, name.</p>
 <p><code>uid</code>, <code>name</code> (<code>3DSketch1</code>)</p>
-<h2 id="refusals-and-errors">Refusals and errors</h2>
-<ul>
-<li><strong>One edit, one undo step.</strong> Every <code>sketch3d.*</code> command but <code>sketch3d.create</code> names its sketch (<code>&quot;sketch&quot;: &quot;F2&quot;</code>) and is one edit of the model: a segment or arc with its new points, attachments, axis or normal alignment, tangency and dimensions is solved with the support and the sources where they are now and taken whole, as one undo step (<code>Add Line in 3DSketch1</code>); one that does not solve, or whose input is invalid, is refused with nothing changed (definition, parameters, ids, history).</li>
-<li>Refused input: a coordinate that is not finite, a segment, radius or spacing of an arc's ends or of a spline's successive points at most 1e-6 mm, three Three-Point points on one line, a sense without an axis, a field of another mode, a driving spline length.</li></ul>
-<h2 id="in-the-reference">In the reference</h2>
-<p><strong>One edit, one undo step.</strong> Every <code>sketch3d.*</code> command but <code>sketch3d.create</code> names its sketch (<code>&quot;sketch&quot;: &quot;F2&quot;</code>) and is one edit of the model: a segment or arc with its new points, attachments, axis or normal alignment, tangency and dimensions is solved with the support and the sources where they are now and taken whole, as one undo step (<code>Add Line in 3DSketch1</code>); one that does not solve, or whose input is invalid, is refused with nothing changed (definition, parameters, ids, history). Refused input: a coordinate that is not finite, a segment, radius or spacing of an arc's ends or of a spline's successive points at most 1e-6 mm, three Three-Point points on one line, a sense without an axis, a field of another mode, a driving spline length. Consistent redundant relations are kept with one warning (<code>a relation is redundant: ...</code>, its detail <code>k7 is redundant: ...</code>) and take no freedom; the query marks them <code>redundant</code>.</p>
 <h2 id="also-described-in">Also described in</h2>
 <ul>
-<li><a href="../topics/identities-and-names.html#a-face-sketch-keeps-its-place-when-the-face-tilts">Identities and names › A face sketch keeps its place when the face tilts</a></li>
-<li><a href="../topics/3d-sketches-spatial_sketch-and-sketch3d.html">3D sketches: <code>spatial_sketch</code> and <code>sketch3d</code></a></li></ul>
+<li><a href="../topics/feature-definitions.html#support-frame-and-values-of-a-3d-sketch">Feature definitions › spatial_sketch › Support, frame and values of a 3D sketch</a></li>
+<li><a href="../topics/3d-sketch-commands.html">3D sketch commands</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sketch.edit_convert_to_curve – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
+<main>
+<h1 id="sketchedit_convert_to_curve"><code>sketch.edit_convert_to_curve</code></h1>
+<p>Edit Convert to Curve: changes the settings of a linked conversion (the record k&lt;n&gt; of sketch.convert_to_curve with linked) and fits its splines again from their pieces, keeping their ids; each setting left out stays as stored. Also brings an out-of-date record back to current when the new fit succeeds. Refused in words, the sketch unchanged, when the fit misses the tolerance with the control points allowed or a setting is out of range. One undo step.</p>
+<p>A command of <a href="../topics/sketch-commands.html#texts-in-exported-files">Sketch commands › Texts in exported files</a>. Run as <code>{&quot;cmd&quot;: &quot;sketch.edit_convert_to_curve&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>fit</code></td><td>string</td><td></td><td></td><td>yes</td><td>The record (k&lt;n&gt;)</td></tr>
+<tr><td><code>sketch</code></td><td>string</td><td></td><td></td><td>yes</td><td>The sketch (a planar sketch's uid)</td></tr>
+<tr><td><code>corner_angle</code></td><td>number or null</td><td>°</td><td></td><td>no</td><td>Keep Sharp Corners' angle in degrees, 0 to 180; null: the default 30</td></tr>
+<tr><td><code>end</code></td><td>one of <code>position</code>, <code>tangent</code></td><td></td><td></td><td>no</td><td>The end condition at the path's end</td></tr>
+<tr><td><code>keep_corners</code></td><td>boolean</td><td></td><td></td><td>no</td><td>Keep joins that turn by more than corner_angle sharp (open paths)</td></tr>
+<tr><td><code>max_control_points</code></td><td>number or string</td><td></td><td></td><td>no</td><td>The most control points a spline may have, a whole number from 4 to 60, or &quot;auto&quot; (the pieces' need plus three)</td></tr>
+<tr><td><code>start</code></td><td>one of <code>position</code>, <code>tangent</code></td><td></td><td></td><td>no</td><td>The end condition at the path's start</td></tr>
+<tr><td><code>tolerance</code></td><td>number or string</td><td>mm</td><td></td><td>no</td><td>How far the splines may be from their pieces, mm, or &quot;auto&quot; (5 % of the median piece length)</td></tr>
+</tbody></table></div>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;sketch.edit_convert_to_curve&quot;,
+  &quot;fit&quot;: &quot;k8&quot;,
+  &quot;sketch&quot;: &quot;F1&quot;,
+  &quot;tolerance&quot;: 0.5
+}</code></pre>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;sketch.edit_convert_to_curve&quot;,
+  &quot;fit&quot;: &quot;k8&quot;,
+  &quot;max_control_points&quot;: 20,
+  &quot;sketch&quot;: &quot;F1&quot;,
+  &quot;tolerance&quot;: &quot;auto&quot;
+}</code></pre>
+<h2 id="result">Result</h2>
+<p>fit, made (the splines), splines, tolerance, deviation (mm, the largest), control_points (the most), settings (as stored).</p>
+<p>Notes: Edit Convert to Curve: the record takes the settings given (the others as stored) and its splines are fitted again, keeping their ids; an out-of-date record becomes current; refused with nothing changed as <a href="../topics/sketch-commands.html#linked-convert-to-curve-and-edit-convert-to-curve">Linked Convert to Curve and Edit Convert to Curve</a> says; result <code>fit</code>, <code>made</code>, <code>splines</code>, <code>tolerance</code>, <code>deviation</code>, <code>control_points</code>, <code>settings</code>; undo step <code>Edit Convert to Curve in &lt;sketch&gt;</code></p>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li>Edit Convert to Curve: the record takes the settings given (the others as stored) and its splines are fitted again, keeping their ids; an out-of-date record becomes current; refused with nothing changed as <a href="../topics/sketch-commands.html#linked-convert-to-curve-and-edit-convert-to-curve">Linked Convert to Curve and Edit Convert to Curve</a> says; result <code>fit</code>, <code>made</code>, <code>splines</code>, <code>tolerance</code>, <code>deviation</code>, <code>control_points</code>, <code>settings</code>; undo step <code>Edit Convert to Curve in &lt;sketch&gt;</code></li>
+<li>Refused in words, the sketch unchanged, when the fit misses the tolerance with the control points allowed or a setting is out of range.</li></ul>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/sketch-commands.html#linked-convert-to-curve-and-edit-convert-to-curve">Sketch commands › Linked Convert to Curve and Edit Convert to Curve</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
+</body>
+</html>

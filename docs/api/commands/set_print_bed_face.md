@@ -23,7 +23,7 @@ A command of [Print bed faces](../topics/print-bed-faces.md). Run as `{"cmd": "s
 
 ## Result
 
-undo step `Set Print Bed Face of Body1` / `Clear Print Bed Face of Body1` unless nothing changes; it recomputes nothing but print-shaped holes (hole `print_shape`), whose roofs point away from it. A body that is not there or is no solid or mesh body (a surface body is not printed), a name that is no face name or names no face of the body, and a face that is not planar are refused
+undo step `Set Print Bed Face of Body1` / `Clear Print Bed Face of Body1` unless nothing changes; it recomputes nothing but print-shaped and print-bridged holes ([hole](../topics/feature-definitions.md#hole) `print_shape` and `print_bridging`, whose roofs point away from the bed and whose recesses that open toward it are bridged) and [splits for the print bed](../topics/split-for-the-print-bed-split_for_bed.md), which lay their bodies by it. A body that is not there or is no solid or mesh body (a surface body is not printed), a name that is no face name or names no face of the body, and a face that is not planar are refused
 
 ## Refusals and errors
 
@@ -36,7 +36,7 @@ undo step `Set Print Bed Face of Body1` / `Clear Print Bed Face of Body1` unless
 {"cmd": "export", "path": "print.3mf", "bodies": ["F2.b0"], "on_bed": true, "dialect": "bambu_studio"}
 ```
 
-Print Analysis starts from the bed face as the export does: the application's panel fills its Bed face with it when exactly one of the analysed bodies has a usable one ([Print analysis](../topics/print-analysis.md)); the analysis keeps its own `bed_face`.
+Print Analysis starts from the bed face as the export does ([Print analysis](../topics/print-analysis.md)).
 
 ## Also described in
 

@@ -37,5 +37,6 @@ parts (their ids), warnings.
 
 ## Also described in
 
-- [Bill of Materials kinds and the Sheet Metal list](../topics/bill-of-materials-kinds-and-the-sheet-metal-list.md)
-- [Sheet process profiles › Marks, profile layers and Flat Pack editing](../topics/sheet-process-profiles.md#marks-profile-layers-and-flat-pack-editing)
+- [Sheet process profiles › Marks and profile layers](../topics/sheet-process-profiles.md#marks-and-profile-layers)
+- [Bills of Materials](../topics/bills-of-materials.md)
+- [Cut sheets › Flat Pattern parts, marks and tears](../topics/cut-sheets.md#flat-pattern-parts-marks-and-tears)

@@ -7,11 +7,11 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="move_history_into_component"><code>move_history_into_component</code></h1>
 <p>Moves a base feature's history into the component its bodies are in.</p>
-<p>A command of <a href="../topics/moving-features-into-components.html">Moving features into components</a>. Run as <code>{&quot;cmd&quot;: &quot;move_history_into_component&quot;, …}</code>.</p>
+<p>A command of <a href="../topics/moving-features-and-occurrences-between-components.html#moving-features-into-components">Moving features and occurrences between components › Moving features into components</a>. Run as <code>{&quot;cmd&quot;: &quot;move_history_into_component&quot;, …}</code>.</p>
 <h2 id="fields">Fields</h2>
 <div class="table"><table>
 <thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
@@ -30,17 +30,16 @@
 <ul>
 <li>Refused when one of them also works on a body that stays.</li></ul>
 <h2 id="in-the-reference">In the reference</h2>
-<p>A design often starts in the root: sketches, extrudes and fillets made there, and components only later. The root then holds modelled bodies and components (a hybrid assembly), and Create Components from Bodies moves a body into a component without the features that made it. <code>move_to_component</code> moves the features themselves into new components placed where they were, as if they had been made there:</p>
 <ul>
-<li><strong>Cut scopes follow</strong>: a moved extrusion's <code>cut_scope</code> (also a saved one of an extrusion that does not cut) takes the destination as its <code>context</code> (the component and its occurrence path) and so do its targets in the component it left; any scope's <code>excluded_bodies</code> of the bodies that went name their new place. What the component keeps stays named where it is: an automatic scope's exclusion of it, and another component's cut into it, then name both places. The same holds for an explicit <code>destination</code> and for <code>move_history_into_component</code>.</li>
-<li><code>move_history_into_component</code> with <code>feature</code>, a <code>component_from_bodies</code>: the features that made its bodies go into the component it made, which then has their history (Paste New copies it), and the feature goes. Refused when one of them also works on a body that stays.</li></ul>
+<li><strong>Cut scopes follow.</strong> A moved extrusion's <code>cut_scope</code> (also a saved one of an extrusion that does not cut) takes the destination as its <code>context</code> (the component and its occurrence path) and so do its targets in the component it left; any scope's <code>excluded_bodies</code> of the bodies that went name their new place. What the component keeps stays named where it is: an automatic scope's exclusion of it, and another component's cut into it, then name both places. The same holds for an explicit <code>destination</code> and for <code>move_history_into_component</code>.</li>
+<li><strong><code>move_history_into_component</code></strong> with <code>feature</code>, a <code>component_from_bodies</code>: the features that made its bodies go into the component it made, which then has their history (Paste New copies it), and the feature goes. Refused when one of them also works on a body that stays.</li></ul>
 <h2 id="also-described-in">Also described in</h2>
 <ul>
-<li><a href="../topics/moving-features-into-components.html">Moving features into components</a></li>
+<li><a href="../topics/construction-sets.html">Construction sets</a></li>
 <li><a href="../topics/selection-sets.html">Selection sets</a></li>
-<li><a href="../topics/decals.html">Decals</a></li>
-<li><a href="../topics/construction-sets.html">Construction sets</a></li></ul>
+<li><a href="../topics/moving-features-and-occurrences-between-components.html#moving-features-into-components">Moving features and occurrences between components › Moving features into components</a></li>
+<li><a href="../topics/decals.html">Decals</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

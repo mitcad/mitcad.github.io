@@ -2,7 +2,7 @@
 
 Shows or hides the root's origin planes, axes and point.
 
-A command of [Commands › Visibility and display](../topics/commands.md#visibility-and-display). Run as `{"cmd": "set_origin_visible", …}`.
+A command of [Visibility and display](../topics/visibility-and-display.md). Run as `{"cmd": "set_origin_visible", …}`.
 
 ## Fields
 
@@ -22,8 +22,8 @@ A command of [Commands › Visibility and display](../topics/commands.md#visibil
 
 ## Result
 
-the root's Origin folder shown; undo step `Show Origin` / `Hide Origin` unless nothing changes; nothing recomputed
+the root's Origin folder shown or hidden; undo step `Show Origin` / `Hide Origin`
 
 ## Also described in
 
-- [View › Show of the whole design](../topics/view--show-of-the-whole-design.md)
+- [Visibility and display › View › Show of the whole design](../topics/visibility-and-display.md#view--show-of-the-whole-design)

@@ -29,4 +29,4 @@ A command of [Commands › Timeline and parameters](../topics/commands.md#timeli
 
 - [Commands](../topics/commands.md)
 - [Commands › Timeline and parameters](../topics/commands.md#timeline-and-parameters)
-- [A sketch edit's rolled-back results held](../topics/a-sketch-edits-rolled-back-results-held.md)
+- [Sketch-wide behaviour › A sketch edit's rolled-back results held](../topics/sketch-wide-behaviour.md#a-sketch-edits-rolled-back-results-held)

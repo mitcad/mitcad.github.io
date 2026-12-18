@@ -2,7 +2,7 @@
 
 Lists the operations of a CAM setup.
 
-A query of [CAM: setups, operations and machines](../topics/cam-setups-operations-and-machines.md). Asked as `{"query": "cam_operations", …}`.
+A query of [CAM: setups, operations and machines › CAM setup and operation queries](../topics/cam-setups-operations-and-machines.md#cam-setup-and-operation-queries). Asked as `{"query": "cam_operations", …}`.
 
 ## Fields
 
@@ -18,11 +18,11 @@ The reference has no example of it.
 
 ## Result
 
-`{setup, operations}` as above
+`{setup, operations}` as `cam_setups` gives them
 
 ## Also described in
 
-- [A setup's chosen program units](../topics/a-setups-chosen-program-units.md)
-- [A Contour's outlines each on its own side](../topics/a-contours-outlines-each-on-its-own-side.md)
-- [CAM: the sub-spindle's body, its moving zones and a Z-only control](../topics/cam-the-sub-spindles-body-its-moving-zones-and-a-z-only-control.md)
-- [CAM: each failed operation of a Generate marked](../topics/cam-each-failed-operation-of-a-generate-marked.md)
+- [CAM: setups, operations and machines › Values, ids and messages](../topics/cam-setups-operations-and-machines.md#values-ids-and-messages)
+- [CAM: setups, operations and machines › Out of date, failed operations and a setup's error](../topics/cam-setups-operations-and-machines.md#out-of-date-failed-operations-and-a-setups-error)
+- [CAM: Contour › A Contour's outlines and their sides](../topics/cam-contour.md#a-contours-outlines-and-their-sides)
+- [CAM: the sub-spindle › Operations on the main spindle after the sub-spindle's](../topics/cam-the-sub-spindle.md#operations-on-the-main-spindle-after-the-sub-spindles)

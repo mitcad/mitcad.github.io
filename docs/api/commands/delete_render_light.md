@@ -2,7 +2,7 @@
 
 Deletes a light of the render settings.
 
-A command of [Commands › Render lights](../topics/commands.md#render-lights). Run as `{"cmd": "delete_render_light", …}`.
+A command of [Render settings › Render lights](../topics/render-settings.md#render-lights). Run as `{"cmd": "delete_render_light", …}`.
 
 ## Fields
 

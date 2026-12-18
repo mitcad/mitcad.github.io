@@ -2,7 +2,7 @@
 
 Sets how the design shows lengths in sketch dimension values and Measure: decimals of its length unit (the default), fractional inches (122 1/2") or feet and fractional inches (10' 2 1/2"), rounded to 1/64 inch. Saved with the design; the length unit, stored lengths, expressions and values do not change. One undo step that recomputes nothing.
 
-A command of [Fractional inch display and input](../topics/fractional-inch-display-and-input.md). Run as `{"cmd": "set_length_display", …}`.
+A command of [Values › Fractional inch display and input](../topics/values.md#fractional-inch-display-and-input). Run as `{"cmd": "set_length_display", …}`.
 
 ## Fields
 
@@ -42,4 +42,4 @@ display.
 
 ## Also described in
 
-- [Fractional inch display and input](../topics/fractional-inch-display-and-input.md)
+- [Values › Fractional inch display and input](../topics/values.md#fractional-inch-display-and-input)

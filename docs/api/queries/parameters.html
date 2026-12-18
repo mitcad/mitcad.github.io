@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="parameters"><code>parameters</code></h1>
 <p>Lists the document's parameters (user parameters, the features' model parameters and the values of driven dimensions) with their expressions, values, units and comments.</p>
@@ -19,30 +19,30 @@
   &quot;query&quot;: &quot;parameters&quot;
 }</code></pre>
 <h2 id="result">Result</h2>
-<p><code>name</code>, <code>expression</code>, <code>unit</code> (<code>&quot;&quot;</code> for unitless), <code>value</code> (mm or rad), <code>text</code> (the value in its unit, <code>&quot;12.5 mm&quot;</code>), <code>number_text</code> (the same without the unit, <code>&quot;12.5&quot;</code>; a text parameter's text), <code>shown_expression</code> (the expression as the parameters table shows it: the number alone when the expression is one literal in the parameter's own unit, <code>&quot;10&quot;</code> for <code>10 mm</code> in a millimeter parameter, else the expression as written), <code>comment</code>, <code>kind</code> (<code>user</code>, <code>model</code>, <code>reference</code>: a driven dimension's, read-only), <code>owner</code> (the feature of a model or reference parameter), <code>dependencies</code> (names its expression and its limits use), <code>favorite</code> and <code>published</code>, <code>type</code>, and when set <code>published_own</code>, <code>type_set</code>, the form fields, <code>overridden</code> (Parameter forms), <code>group</code> (a user parameter's group, only when it is in one; Parameter groups); for a user parameter something uses <code>used_by</code> (what keeps <code>delete_parameter</code> from deleting it, in words: features, bindings, CAM setups and operations, <code>the rule &lt;name&gt;</code>, <code>the configurations</code>, and the parameters whose expressions use it, a feature's as <code>d1 of the feature Extrude1</code>); with limits also <code>limits</code>, <code>unclamped</code>, <code>unclamped_text</code>, <code>unclamped_number_text</code> (without the unit), <code>limited</code>, <code>limit_message</code>, <code>limit_references</code>, and <code>intrinsic</code> for a feature's own limits (Parameter limits)</p>
+<p><code>name</code>, <code>expression</code>, <code>unit</code> (<code>&quot;&quot;</code> for unitless), <code>value</code> (mm or rad), <code>text</code> (the value in its unit, <code>&quot;12.5 mm&quot;</code>), <code>number_text</code> (the same without the unit, <code>&quot;12.5&quot;</code>; a text parameter's text), <code>shown_expression</code> (the expression as the parameters table shows it: the number alone when the expression is one literal in the parameter's own unit, <code>&quot;10&quot;</code> for <code>10 mm</code> in a millimeter parameter, else the expression as written), <code>comment</code>, <code>kind</code> (<code>user</code>, <code>model</code>, <code>reference</code>: a driven dimension's, read-only), <code>owner</code> (the feature of a model or reference parameter), <code>dependencies</code> (names its expression and its limits use), <code>favorite</code> and <code>published</code>, <code>type</code>, and when set <code>published_own</code>, <code>type_set</code>, the form fields, <code>overridden</code> (<a href="../topics/parameters.html#typed-parameters-and-parameter-forms">Parameter forms</a>), <code>group</code> (a user parameter's group, only when it is in one; <a href="../topics/parameters.html#parameter-groups">Parameter groups</a>); for a user parameter something uses <code>used_by</code> (what keeps <code>delete_parameter</code> from deleting it, in words: features, bindings, CAM setups and operations, <code>the rule &lt;name&gt;</code>, <code>the configurations</code>, and the parameters whose expressions use it, a feature's as <code>d1 of the feature Extrude1</code>); with limits also <code>limits</code>, <code>unclamped</code>, <code>unclamped_text</code>, <code>unclamped_number_text</code> (without the unit), <code>limited</code>, <code>limit_message</code>, <code>limit_references</code>, and <code>intrinsic</code> for a feature's own limits (<a href="../topics/parameters.html#parameter-limits">Parameter limits</a>)</p>
 <h2 id="also-described-in">Also described in</h2>
 <ul>
 <li><a href="../topics/values.html">Values</a></li>
 <li><a href="../topics/commands.html#timeline-and-parameters">Commands › Timeline and parameters</a></li>
-<li><a href="../topics/sketch-commands.html">Sketch commands</a></li>
-<li><a href="../topics/components-and-occurrences.html#component-commands-and-queries">Components and occurrences › Component commands and queries</a></li>
-<li><a href="../topics/joints.html#commands-and-queries">Joints › Commands and queries</a></li>
-<li><a href="../topics/assembly-constraints.html">Assembly constraints</a></li>
-<li><a href="../topics/import-and-export.html#f3d-import-with-the-timeline">Import and export › .f3d import with the timeline</a></li>
-<li><a href="../topics/import-and-export.html#freecad-import-fcstd">Import and export › FreeCAD import (.FCStd)</a></li>
-<li><a href="../topics/import-and-export.html#ipt-import">Import and export › .ipt import</a></li>
-<li><a href="../topics/import-and-export.html#iam-import">Import and export › .iam import</a></li>
-<li><a href="../topics/move-to-user-parameters-a-model-parameter-of-a-feature-or-a-sketch.html#move_to_user_parameters">Move to User Parameters: a model parameter of a feature or a sketch › <code>move_to_user_parameters</code></a></li>
-<li><a href="../topics/which-components-have-options.html">Which components have options</a></li>
-<li><a href="../topics/mirror-and-patterns-in-a-3d-sketch.html">Mirror and patterns in a 3D sketch</a></li>
-<li><a href="../topics/a-part-cut-to-length-offers-its-length-at-every-library-version.html">A part cut to length offers its length at every library version</a></li>
-<li><a href="../topics/a-design-with-components-cut-to-length-offers-its-length-too.html">A design with components cut to length offers its length too</a></li>
-<li><a href="../topics/casework.html">Casework</a></li>
-<li><a href="../topics/radius-and-diameter-switched-in-place.html">Radius and diameter switched in place</a></li>
-<li><a href="../topics/designs-without-bodies-linked-for-their-sketches-and-construction-geometry.html">Designs without bodies linked for their sketches and construction geometry</a></li>
-<li><a href="../topics/a-cabinets-drawers.html">A cabinet's drawers</a></li>
-<li><a href="../topics/a-new-linked-subassembly-starts-flexible.html">A new linked subassembly starts Flexible</a></li></ul>
+<li><a href="../topics/point-coordinates-as-expressions.html">Point coordinates as expressions</a></li>
+<li><a href="../topics/files-and-version-history.html#comparison-of-versions">Files and version history › Comparison of versions</a></li>
+<li><a href="../topics/parameters.html#parameter-limits">Parameters › Parameter limits</a></li>
+<li><a href="../topics/parameters.html#allowed-values">Parameters › Allowed values</a></li>
+<li><a href="../topics/parameters.html#text-parameters">Parameters › Text parameters</a></li>
+<li><a href="../topics/parameters.html#parameter-groups">Parameters › Parameter groups</a></li>
+<li><a href="../topics/parameter-commands-and-queries.html#move-to-user-parameters">Parameter commands and queries › Move to User Parameters</a></li>
+<li><a href="../topics/parameter-commands-and-queries.html#parameters-as-csv">Parameter commands and queries › Parameters as CSV</a></li>
+<li><a href="../topics/tables.html">Tables</a></li>
+<li><a href="../topics/configurations-options-rows-and-rules.html#the-table">Configurations: options, rows and rules › The table</a></li>
+<li><a href="../topics/configurations-options-rows-and-rules.html#rules">Configurations: options, rows and rules › Rules</a></li>
+<li><a href="../topics/configurations-options-rows-and-rules.html#commands-and-queries">Configurations: options, rows and rules › Commands and queries</a></li>
+<li><a href="../topics/configurations-options-rows-and-rules.html#configurations-and-tables">Configurations: options, rows and rules › Configurations and tables</a></li>
+<li><a href="../topics/configurations-options-rows-and-rules.html#filling-a-closed-table">Configurations: options, rows and rules › Filling a closed table</a></li>
+<li><a href="../topics/options-of-inserted-components.html">Options of inserted components</a></li>
+<li><a href="../topics/options-of-inserted-components.html#which-components-have-options">Options of inserted components › Which components have options</a></li>
+<li><a href="../topics/parameters-and-properties-in-drawings-texts.html#parameters-in-drawings-texts">Parameters and properties in drawings' texts › Parameters in drawings' texts</a></li>
+<li><a href="../topics/sketch-commands.html">Sketch commands</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

@@ -2,7 +2,7 @@
 
 Renames a named view.
 
-A command of [Commands › Named views](../topics/commands.md#named-views). Run as `{"cmd": "rename_named_view", …}`.
+A command of [Named views](../topics/named-views.md). Run as `{"cmd": "rename_named_view", …}`.
 
 ## Fields
 
@@ -20,3 +20,7 @@ A command of [Commands › Named views](../topics/commands.md#named-views). Run 
   "new_name": "Front view"
 }
 ```
+
+## Result
+
+undo step

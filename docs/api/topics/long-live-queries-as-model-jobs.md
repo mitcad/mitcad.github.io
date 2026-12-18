@@ -4,4 +4,4 @@ A live `model_query` (docs/mcp.md) reads the window's document on its UI thread.
 
 In a job the query stops on the job's cancel and is rejected as cancelled:
 
-- `assembly_path`: between probes as before, and inside a probe's overlap boolean; for tests the job's delay makes each probe that much longer.
+- `assembly_path`: between probes, and inside a probe's overlap boolean; for tests the job's delay makes each probe that much longer.

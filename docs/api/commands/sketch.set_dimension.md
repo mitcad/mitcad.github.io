@@ -2,7 +2,7 @@
 
 Changes a dimension's value; a driven one becomes driving.
 
-A command of [Sketch commands](../topics/sketch-commands.md). Run as `{"cmd": "sketch.set_dimension", …}`.
+A command of [Sketch commands › Texts in exported files](../topics/sketch-commands.md#texts-in-exported-files). Run as `{"cmd": "sketch.set_dimension", …}`.
 
 ## Fields
 
@@ -25,16 +25,19 @@ A command of [Sketch commands](../topics/sketch-commands.md). Run as `{"cmd": "s
 
 ## Result
 
-Notes: a number or an expression changes the dimension's own parameter; a parameter name makes the dimension use that parameter; `name = expression` renames its parameter and sets it (see [Values](../topics/values.md)); a value that uses the dimension's own parameter keeps that parameter as a user parameter, and its bare name only moves it there (result `user_parameters`, see [Values](../topics/values.md)); a driven dimension becomes driving (its reference parameter becomes its parameter, under the same name)
+Notes: a number or an expression changes the dimension's own parameter; a parameter name makes the dimension use that parameter; `name = expression` renames its parameter and sets it (see [Values](../topics/values.md)); a value that uses the dimension's own parameter keeps that parameter as a user parameter, and its bare name only moves it there (result `user_parameters`; see [Values](../topics/values.md)); a driven dimension becomes driving (its reference parameter becomes its parameter, under the same name); a radius or diameter's `switched` mark is cleared (see [Radius and diameter switched in place](../topics/kinds-of-sketch-dimensions.md#radius-and-diameter-switched-in-place)); an offset's distance label sets that offset's distance (see [One sketch dimension label per offset distance](../topics/sketch-commands.md#one-sketch-dimension-label-per-offset-distance)); a value the others already fix is refused ("the new value would over-constrain the sketch: …"); undo step `Change Dimension in Sketch1`
+
+## Refusals and errors
+
+- a number or an expression changes the dimension's own parameter; a parameter name makes the dimension use that parameter; `name = expression` renames its parameter and sets it (see [Values](../topics/values.md)); a value that uses the dimension's own parameter keeps that parameter as a user parameter, and its bare name only moves it there (result `user_parameters`; see [Values](../topics/values.md)); a driven dimension becomes driving (its reference parameter becomes its parameter, under the same name); a radius or diameter's `switched` mark is cleared (see [Radius and diameter switched in place](../topics/kinds-of-sketch-dimensions.md#radius-and-diameter-switched-in-place)); an offset's distance label sets that offset's distance (see [One sketch dimension label per offset distance](../topics/sketch-commands.md#one-sketch-dimension-label-per-offset-distance)); a value the others already fix is refused ("the new value would over-constrain the sketch: …"); undo step `Change Dimension in Sketch1`
 
 ## Also described in
 
 - [Values](../topics/values.md)
-- [Move to User Parameters: a model parameter of a feature or a sketch](../topics/move-to-user-parameters-a-model-parameter-of-a-feature-or-a-sketch.md)
-- [Move to User Parameters: a model parameter of a feature or a sketch › `move_to_user_parameters`](../topics/move-to-user-parameters-a-model-parameter-of-a-feature-or-a-sketch.md#move_to_user_parameters)
-- [Radius and diameter switched in place](../topics/radius-and-diameter-switched-in-place.md)
-- [One sketch dimension label per offset distance](../topics/one-sketch-dimension-label-per-offset-distance.md)
-- [Tangent distance from a line that cuts the circle](../topics/tangent-distance-from-a-line-that-cuts-the-circle.md)
-- [A full circle keeps its cap past the radius](../topics/a-full-circle-keeps-its-cap-past-the-radius.md)
+- [Parameter commands and queries › Move to User Parameters](../topics/parameter-commands-and-queries.md#move-to-user-parameters)
+- [Sketch commands › Sketch offsets › One sketch dimension label per offset distance](../topics/sketch-commands.md#one-sketch-dimension-label-per-offset-distance)
+- [Kinds of sketch dimensions › Tangent distance from a line that cuts the circle](../topics/kinds-of-sketch-dimensions.md#tangent-distance-from-a-line-that-cuts-the-circle)
+- [Kinds of sketch dimensions › A full circle keeps its cap past the radius](../topics/kinds-of-sketch-dimensions.md#a-full-circle-keeps-its-cap-past-the-radius)
+- [Kinds of sketch dimensions › Radius and diameter switched in place](../topics/kinds-of-sketch-dimensions.md#radius-and-diameter-switched-in-place)
 - [Equal spacing in sketches](../topics/equal-spacing-in-sketches.md)
-- [3D sketches: `spatial_sketch` and `sketch3d`](../topics/3d-sketches-spatial_sketch-and-sketch3d.md)
+- [3D sketch commands › Relations and dimensions of 3D sketches](../topics/3d-sketch-commands.md#relations-and-dimensions-of-3d-sketches)

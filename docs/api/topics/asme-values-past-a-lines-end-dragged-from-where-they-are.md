@@ -1,3 +1,0 @@
-# ASME values past a line's end dragged from where they are
-
-Under ASME a linear (or aligned) dimension's value that does not fit between the feet of its line is drawn beyond the line's end, past an arrow (above). A drag of such a dimension without a `text_offset` (`edit_drawing_annotation`'s `move`, and the `drawing_snap` query's answer for it) starts from where the value is drawn, as far beyond the end as the value's width in its own letters (`height`, else the drawing's) takes it: a drag of nothing leaves the value where it is, and the value follows the pointer from there (its `text_offset` gets the along part that keeps it in place, plus the drag's along part). A value that fits, a short upright line's elbow and every ISO dimension start their drag as before.

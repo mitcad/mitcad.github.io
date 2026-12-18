@@ -1,0 +1,5 @@
+# Tear slits in Flat Pattern views
+
+A Tear bend relief's slit (the type `slit`, "Tear bend relief, and Contour Flange's sizes in the view") is one cut line in every output of a Flat Pattern, as in its `tears` and its DXF; the Flat Pattern's `regions` and `area` keep the slit's notch as the body has it. On a cut sheet it is a cut line ([Flat Pattern parts, marks and tears](../topics/cut-sheets.md#flat-pattern-parts-marks-and-tears)).
+
+A Flat Pattern drawing view leaves out the projected edges of each slit's notch, visible and hidden: an edge all inside the slit (its bottom, its shorter side, the thickness's edges seen end on) and the part of a side that runs on past the mouth between the mouth and the bottom (within 0.000001 mm of the slit's band). The tear's line is drawn in their place as a visible edge, cut by a detail's circle and breaks as the view's edges are. The `drawing` query's `flat_pattern` adds `tears` (`[{"line": [a, b], "length"}]`, its ends on the sheet, its length in model mm). Only a notch the clearance wide is a tear; other reliefs are drawn as their edges are.

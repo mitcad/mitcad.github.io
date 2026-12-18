@@ -2,7 +2,7 @@
 
 Marks features' warnings as seen (the timeline's acknowledged), or shows them again; lapses when a warning changes. Failed features are refused.
 
-A command of [Commands › Visibility and display › Acknowledged warnings](../topics/commands.md#acknowledged-warnings). Run as `{"cmd": "acknowledge_warnings", …}`.
+A command of [Acknowledged warnings](../topics/acknowledged-warnings.md). Run as `{"cmd": "acknowledge_warnings", …}`.
 
 ## Fields
 
@@ -42,4 +42,4 @@ undo step `Acknowledge Fillet1` / `Acknowledge 3 Warnings` (`Unacknowledge …` 
 
 ## Also described in
 
-- [A sketch's own warnings in the sketch query](../topics/a-sketchs-own-warnings-in-the-sketch-query.md)
+- [Sketch queries › The sketch query › A sketch's own warnings](../topics/sketch-queries.md#a-sketchs-own-warnings)

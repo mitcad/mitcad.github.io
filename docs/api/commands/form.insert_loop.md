@@ -2,7 +2,7 @@
 
 Inserts an edge loop across the quads on either side of an edge.
 
-A command of [Form: subdivision surfaces from a control cage: `form` and `form.*`](../topics/form-subdivision-surfaces-from-a-control-cage-form-and-form.md). Run as `{"cmd": "form.insert_loop", …}`.
+A command of [Feature definitions › form › Form commands](../topics/feature-definitions.md#form-commands). Run as `{"cmd": "form.insert_loop", …}`.
 
 ## Fields
 

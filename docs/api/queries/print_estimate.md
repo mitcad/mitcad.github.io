@@ -22,4 +22,4 @@ The reference has no example of it.
 
 ## Also described in
 
-- [Materials](../topics/materials.md)
+- [Materials › What a body is made of](../topics/materials.md#what-a-body-is-made-of)

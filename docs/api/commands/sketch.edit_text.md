@@ -2,7 +2,7 @@
 
 Changes a text; the fields left out stay.
 
-A command of [Sketch commands](../topics/sketch-commands.md). Run as `{"cmd": "sketch.edit_text", …}`.
+A command of [Sketch commands › Texts in exported files](../topics/sketch-commands.md#texts-in-exported-files). Run as `{"cmd": "sketch.edit_text", …}`.
 
 ## Fields
 
@@ -24,7 +24,7 @@ A command of [Sketch commands](../topics/sketch-commands.md). Run as `{"cmd": "s
 | `italic` | boolean |  |  | no |  |
 | `line_spacing` | number |  |  | no | Line spacing |
 | `no_kerning` | boolean |  |  | no |  |
-| `path` | object |  |  | no | Along a curve: {"curve", "above", "fit"} |
+| `path` | object |  |  | no | Along a curve |
 | `pen_align` | boolean |  |  | no |  |
 | `spacing` | number or string | mm or rad |  | no | Extra letter spacing, percent (a plain number); a parameter or expression is followed, a number replaces one: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters ("40 mm", "w / 2", "90 deg") |
 | `text` | string |  |  | no | Its new text |
@@ -46,14 +46,16 @@ A command of [Sketch commands](../topics/sketch-commands.md). Run as `{"cmd": "s
 
 ## Result
 
-Notes: a new `text`, `font`, `bold` or `italic` drops the text's stored `glyphs`; for a text in a font file it stores the file's outlines again (refused when the file is not there, or when its path came with the design and no `font_file` is given), and another `font` leaves the file
+Notes: the fields left out stay; a new `text`, `font`, `bold` or `italic` drops the text's stored `glyphs`; for a text in a font file it stores the file's outlines again (refused when the file is not there, or when its path came with the design and no `font_file` is given), and another `font` leaves the file; see [Sketch texts and QR codes](../topics/sketch-commands.md#sketch-texts-and-qr-codes)
 
 ## Refusals and errors
 
-- a new `text`, `font`, `bold` or `italic` drops the text's stored `glyphs`; for a text in a font file it stores the file's outlines again (refused when the file is not there, or when its path came with the design and no `font_file` is given), and another `font` leaves the file
+- the fields left out stay; a new `text`, `font`, `bold` or `italic` drops the text's stored `glyphs`; for a text in a font file it stores the file's outlines again (refused when the file is not there, or when its path came with the design and no `font_file` is given), and another `font` leaves the file; see [Sketch texts and QR codes](../topics/sketch-commands.md#sketch-texts-and-qr-codes)
 
 ## Also described in
 
-- [Feature definitions › sketch](../topics/feature-definitions.md#sketch)
-- [Sketch text numbers as parameters](../topics/sketch-text-numbers-as-parameters.md)
-- [Text parameters](../topics/text-parameters.md)
+- [Parameters › Text parameters](../topics/parameters.md#text-parameters)
+- [Feature definitions › sketch › Texts of a sketch](../topics/feature-definitions.md#texts-of-a-sketch)
+- [Sketch commands › Sketch texts and QR codes](../topics/sketch-commands.md#sketch-texts-and-qr-codes)
+- [Sketch commands › Sketch texts and QR codes › Text numbers as parameters](../topics/sketch-commands.md#text-numbers-as-parameters)
+- [Sketch commands › Sketch texts and QR codes › Text on a path across the curve](../topics/sketch-commands.md#text-on-a-path-across-the-curve)

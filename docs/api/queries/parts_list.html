@@ -7,22 +7,27 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="parts_list"><code>parts_list</code></h1>
 <p>Lists the components with their designations, quantities and library details: the rows of the Parts List.</p>
-<p>A query of <a href="../topics/component-libraries.html#library-parts">Component libraries › Library parts</a>. Asked as <code>{&quot;query&quot;: &quot;parts_list&quot;, …}</code>.</p>
+<p>A query of <a href="../topics/component-libraries.html#the-parts-list">Component libraries › The parts list</a>. Asked as <code>{&quot;query&quot;: &quot;parts_list&quot;, …}</code>.</p>
 <h2 id="fields">Fields</h2>
-<p>No fields.</p>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>properties</code></td><td></td><td></td><td></td><td></td><td>(a list of keys <code>Key</code> or <code>Set/Key</code>, <a href="../topics/properties.html">Properties</a>)</td></tr>
+<tr><td><code>view</code></td><td></td><td></td><td></td><td>no</td><td>(<code>list</code>, the default: every component; <code>structured</code>: as the assembly nests them; <code>parts</code>: the parts the design is made of; another is refused: <code>there is no view tree; ...</code>)</td></tr>
+<tr><td><code>kind</code></td><td></td><td></td><td></td><td></td><td>(kinds, any case, <code>Sheet metal</code> read as <code>Sheet part</code>: only rows of these; every kind when empty or left out; a kind that is none is refused: <code>there is no kind Gadget; the kinds are Sheet part, ...</code>)</td></tr>
+<tr><td><code>bom_structure</code></td><td></td><td></td><td></td><td></td><td>(structures, any case: only rows of these; every one when empty or left out; one that is none is refused: <code>there is no BOM Structure Ghost; the structures are Normal, ...</code>)</td></tr>
+<tr><td><code>group_identical</code></td><td>boolean</td><td></td><td><code>false</code></td><td>no</td><td>(default false; true: equal measured parts combined)</td></tr>
+<tr><td><code>welds</code></td><td></td><td></td><td></td><td></td><td>(true: the <code>welds</code> query's rows beside)</td></tr>
+</tbody></table></div>
+<p>The fields as the reference lists them; a blank Required means it does not say.</p>
 <h2 id="example">Example</h2>
 <pre><code class="language-json">{
   &quot;group_identical&quot;: true,
   &quot;query&quot;: &quot;parts_list&quot;
-}</code></pre>
-<pre><code class="language-json">{
-  &quot;group_identical&quot;: true,
-  &quot;query&quot;: &quot;parts_list&quot;,
-  &quot;view&quot;: &quot;parts&quot;
 }</code></pre>
 <pre><code class="language-json">[
   {
@@ -35,48 +40,65 @@
     &quot;query&quot;: &quot;parts_list&quot;
   },
   {
-    &quot;query&quot;: &quot;sheet_metal_list&quot;
+    &quot;group_identical&quot;: true,
+    &quot;query&quot;: &quot;parts_list&quot;,
+    &quot;view&quot;: &quot;parts&quot;
+  }
+]</code></pre>
+<pre><code class="language-json">[
+  {
+    &quot;cmd&quot;: &quot;set_property&quot;,
+    &quot;key&quot;: &quot;BOM Structure&quot;,
+    &quot;owner&quot;: &quot;C2&quot;,
+    &quot;set&quot;: &quot;Bill of Materials&quot;,
+    &quot;value&quot;: &quot;Phantom&quot;
   },
   {
-    &quot;bodies&quot;: [
-      {
-        &quot;body&quot;: &quot;F3.b0&quot;,
-        &quot;count&quot;: 1
-      },
-      {
-        &quot;body&quot;: &quot;F6.b0&quot;,
-        &quot;count&quot;: 2
-      }
+    &quot;properties&quot;: [
+      &quot;BOM Structure&quot;
     ],
-    &quot;cmd&quot;: &quot;add_cut_sheet&quot;,
-    &quot;flat&quot;: true
+    &quot;query&quot;: &quot;parts_list&quot;,
+    &quot;view&quot;: &quot;structured&quot;
+  },
+  {
+    &quot;bom_structure&quot;: [
+      &quot;Purchased&quot;
+    ],
+    &quot;query&quot;: &quot;parts_list&quot;,
+    &quot;view&quot;: &quot;parts&quot;
   }
 ]</code></pre>
 <h2 id="result">Result</h2>
-<p><code>rows</code>, one per component other than the root in the order they were made: <code>component</code>, <code>name</code>, <code>designation</code> (a library part's, else the name), <code>quantity</code> (how many times the design places it, through every occurrence of the components it is in), <code>linked</code>, <code>library</code>, <code>version</code>, <code>config</code>, <code>license</code>, <code>authors</code>, <code>url</code> (with <code>properties</code>, a list of keys <code>Key</code> or <code>Set/Key</code>: each row's <code>properties</code>, the text of each key's value or null; <a href="../topics/properties.html">Properties</a>)</p>
-<p>components with options count in one row by source, values (per-occurrence ones left out) and designation</p>
-<p>a component with options has <code>options</code>: <code>part</code>, <code>source</code>, <code>config</code>, <code>parameters</code> (its values as written: the part's own expression, or the name of the design's parameter), <code>row</code>, <code>designation</code>, <code>error</code> (the rule a bound value breaks, or why the source cannot be made; null) and <code>options</code> (as the <code>configure</code> query's)</p>
+<p><code>rows</code>, one per component other than the root in the order they were made, each with <code>component</code>, <code>name</code>, <code>designation</code> (a library part's, else the name), <code>quantity</code> (how many times the design places it, through every occurrence of the components it is in), <code>linked</code>, <code>library</code>, <code>version</code>, <code>config</code>, <code>license</code>, <code>authors</code>, <code>url</code>, <code>supplier</code>, <code>part_number</code>, <code>supplier_url</code>, <code>supplier_parts</code> and <code>supplier_parts_text</code>, <code>kind</code>, <code>bom_structure</code>, <code>owner</code> with <code>edit</code> (or <code>owners</code>), a component with options its <code>options</code> (as <code>library_parts</code>' gives them), a gear drive's parts <code>gear_drive</code>, and with <code>properties</code> each row's <code>properties</code> (the text of each key's value or null) and, while the digit group separator is on, <code>properties_plain</code>; then the purchased rows; <code>group_identical</code> as read; with <code>view</code> <code>structured</code> or <code>parts</code> the view's rows and <code>view</code>, <code>totals</code>; a filtered answer <code>kinds</code> and <code>bom_structures</code>; with <code>welds</code>, <code>welds</code></p>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li><code>properties</code> (a list of keys <code>Key</code> or <code>Set/Key</code>, <a href="../topics/properties.html">Properties</a>); <code>view</code> (<code>list</code>, the default: every component; <code>structured</code>: as the assembly nests them; <code>parts</code>: the parts the design is made of; another is refused: <code>there is no view tree; ...</code>); <code>kind</code> (kinds, any case, <code>Sheet metal</code> read as <code>Sheet part</code>: only rows of these; every kind when empty or left out; a kind that is none is refused: <code>there is no kind Gadget; the kinds are Sheet part, ...</code>); <code>bom_structure</code> (structures, any case: only rows of these; every one when empty or left out; one that is none is refused: <code>there is no BOM Structure Ghost; the structures are Normal, ...</code>); <code>group_identical</code> (default false; true: equal measured parts combined); <code>welds</code> (true: the <code>welds</code> query's rows beside)</li></ul>
+<h2 id="in-the-reference">In the reference</h2>
+<pre><code class="language-json">[{&quot;query&quot;: &quot;parts_list&quot;, &quot;properties&quot;: [&quot;Kind&quot;], &quot;kind&quot;: [&quot;Sheet part&quot;]},
+ {&quot;query&quot;: &quot;parts_list&quot;, &quot;view&quot;: &quot;parts&quot;, &quot;group_identical&quot;: true}]</code></pre>
 <h2 id="also-described-in">Also described in</h2>
 <ul>
-<li><a href="../topics/property-value-formats.html">Property value formats</a></li>
-<li><a href="../topics/an-assemblys-volume-area-and-mass-as-totals-of-its-components.html">An assembly's Volume, Area and Mass as totals of its components</a></li>
-<li><a href="../topics/decimals-of-physical-properties.html">Decimals of physical properties</a></li>
-<li><a href="../topics/bill-of-materials-editing.html">Bill of Materials editing</a></li>
-<li><a href="../topics/snap-to-grid-on-a-drawings-sheets.html">Snap to Grid on a drawing's sheets</a></li>
-<li><a href="../topics/property-values-that-refer-to-other-values-and-linked-designs-properties.html">Property values that refer to other values, and linked designs' properties</a></li>
+<li><a href="../topics/options-of-inserted-components.html">Options of inserted components</a></li>
+<li><a href="../topics/properties.html">Properties</a></li>
+<li><a href="../topics/properties.html#values-that-refer-to-other-values">Properties › Values that refer to other values</a></li>
+<li><a href="../topics/properties.html#linked-designs-properties">Properties › Linked designs' properties</a></li>
+<li><a href="../topics/properties.html#property-value-formats">Properties › Property value formats</a></li>
+<li><a href="../topics/physical-properties.html#volume-area-and-mass-of-a-component">Physical Properties › Volume, Area and Mass of a component</a></li>
+<li><a href="../topics/queries.html#welds">Queries › welds</a></li>
+<li><a href="../topics/gear-drive.html#the-lists">Gear Drive › The lists</a></li>
+<li><a href="../topics/flex-items.html#flex-commands-and-queries">Flex items › Flex commands and queries</a></li>
+<li><a href="../topics/a-whole-design-linked-with-its-components.html#options-of-a-linked-tree">A whole design linked with its components › Options of a linked tree</a></li>
+<li><a href="../topics/component-libraries.html#the-parts-list">Component libraries › The parts list</a></li>
 <li><a href="../topics/component-libraries.html#standards-and-suppliers-of-library-rows">Component libraries › Standards and suppliers of library rows</a></li>
-<li><a href="../topics/build-profile-assemblies.html#sources">BUILD: profile assemblies › Sources</a></li>
-<li><a href="../topics/build-profile-assemblies.html#end-caps">BUILD: profile assemblies › End caps</a></li>
-<li><a href="../topics/printable-bearings.html">Printable bearings</a></li>
+<li><a href="../topics/purchased-items-of-a-design.html">Purchased items of a design</a></li>
+<li><a href="../topics/snap-to-grid.html#what-drawing_snap-snaps">Snap to Grid › What <code>drawing_snap</code> snaps</a></li>
+<li><a href="../topics/annotations-on-drawing-views.html">Annotations on drawing views</a></li>
 <li><a href="../topics/tables-on-drawing-views.html">Tables on drawing views</a></li>
-<li><a href="../topics/flex.html#queries">Flex › Queries</a></li>
-<li><a href="../topics/bill-of-materials-kinds-and-the-sheet-metal-list.html">Bill of Materials kinds and the Sheet Metal list</a></li>
-<li><a href="../topics/bom-structure-and-the-bill-of-materials-views.html">BOM Structure and the Bill of Materials' views</a></li>
-<li><a href="../topics/a-whole-design-linked-with-its-components.html">A whole design linked with its components</a></li>
-<li><a href="../topics/weld.html#the-welds-query">Weld › The <code>welds</code> query</a></li>
-<li><a href="../topics/gear-drive-housing-lists-edit-in-place-and-the-worm-drive.html">Gear Drive: housing, lists, edit in place and the worm drive</a></li>
-<li><a href="../topics/purchased-items-of-a-design.html">Purchased items of a design</a></li></ul>
+<li><a href="../topics/drawing-annotations-commands-and-queries.html#snap-to-grid">Drawing annotations' commands and queries › <code>drawing_snap</code> › Snap to Grid</a></li>
+<li><a href="../topics/bills-of-materials.html">Bills of Materials</a></li>
+<li><a href="../topics/printable-bearings.html">Printable bearings</a></li>
+<li><a href="../topics/build-profile-assemblies.html#sources">BUILD: profile assemblies › Sources</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

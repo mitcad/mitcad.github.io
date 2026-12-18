@@ -32,7 +32,7 @@ A command of [Find Repeated Parts](../topics/find-repeated-parts.md). Run as `{"
 
 components (component, name, feature, body, occurrences, copies each), kept.
 
-`components`: `component`, `name`, `feature`, `body`, `occurrences`, `copies`; `kept`
+`components`: `component`, `name`, `feature`, `body`, `occurrences`, `copies`; `kept`; `combines`
 
 ## In the reference
 

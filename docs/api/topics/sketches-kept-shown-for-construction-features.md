@@ -1,5 +1,0 @@
-# Sketches kept shown for construction features
-
-- `All` (the default, and what a file's import, the CLI and scripts use): a planar sketch hides when its first consumer comes.
-- `None`: a shown sketch that gets its first consumer keeps its light bulb on, set in the command's undo step.
-- `NonConstruction`: the same while every feature that uses the sketch is construction geometry as the Browser's Construction folder has it: construction planes, axes and points (`construction_*`), coordinate systems and the curve features (Intersection Curve, Helix Curve, Isoparametric Curve, Blend Curve, Reference Edges, 3D Equation Curve). The command that gives the sketch its first other consumer (an Extrude, a Revolve, ...) forgets its light bulb, so it hides in that command's undo step, even when construction features used it before. A sketch hidden before, by hand or as used already, stays hidden; losing the last consumer of any kind shows it by default as before. Which features use a sketch, the dependency checks and the Browser's grouping are unchanged; a preference change rewrites no light bulb.

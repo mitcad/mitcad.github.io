@@ -1,8 +1,8 @@
 # `kerf_cuts`
 
-The layout is blocklayer.com's kerf spacing calculator's (its `Kerf_V18.js`); the board is not bent.
+A row of parallel kerfs cut into the side of a flat board that ends up inside a bend, so that the board bends to a radius when they close.
 
-A feature definition of type `kerf_cuts` is the `def` of [add_feature](../commands/add_feature.md) and [edit_feature](../commands/edit_feature.md), and what the `feature` query gives; its section: [Kerf Cuts](../topics/kerf-cuts.md).
+A feature definition of type `kerf_cuts` is the `def` of [add_feature](../commands/add_feature.md) and [edit_feature](../commands/edit_feature.md), and what the `feature` query gives; its section: [Kerf Cuts: `kerf_cuts`](../topics/kerf-cuts-kerf_cuts.md).
 
 ## Fields
 
@@ -43,7 +43,7 @@ Lengths are in mm and angles in radians; every length, angle, count and factor i
  "min_thickness": 2}
 ```
 
-The layout is blocklayer.com's kerf spacing calculator's (its `Kerf_V18.js`); the board is not bent. The kerfs are cut from `body`, which keeps its id, and its faces keep their names.
+A row of parallel kerfs cut into the side of a flat board that ends up inside a bend, so that the board bends to a radius when they close. The layout is blocklayer.com's kerf spacing calculator's (its `Kerf_V18.js`); the board is not bent. The kerfs are cut from `body`, which keeps its id, and its faces keep their names.
 
 **The board.**
 
@@ -82,4 +82,10 @@ The count `n` is the angle over that, rounded up (at least one). In Longer Board
 
 Each kerf is its tool's profile, continued straight up 1 mm above the face and 1 mm past the board's sides, all extruded together and cut from the board; their faces are named after the extrusion's curves (`<feature>:side(c…)`, eight curve numbers a kerf). The preview's tool is the kerfs.
 
-**The `kerf_cuts` query.** `{"query": "kerf_cuts", "uid": "F2"}`, or `{"query": "kerf_cuts", "preview": true}` for the previewed `add_feature` or `edit_feature` (`no Kerf Cuts feature is being previewed`): `uid`, `name`, `status` and `error` (not with `preview`), and from the last evaluation, also of one whose cut failed after the layout: `count`, `kerf_width` (at the face), `included_angle_deg`, `per_side_deg`, `spacing` and `wood_between` (null for one kerf), `centers` (from the end), `gap_at_target` (how open each kerf still is at the target), `outside_radius`, `inside_radius`, `angle_deg`, `arc_length`, `thickness`, `depth`, `board_length` and `warnings`. The layout is not kept in the result store.
+**The layout as a query.**
+
+| Query | Fields | Result |
+|---|---|---|
+| `kerf_cuts` | `uid` (a Kerf Cuts feature), or `preview: true` for the previewed `add_feature` or `edit_feature` | `uid`, `name`, `status` and `error` (not with `preview`), and from the last evaluation, also of one whose cut failed after the layout: `count`, `kerf_width` (at the face), `included_angle_deg`, `per_side_deg`, `spacing` and `wood_between` (null for one kerf), `centers` (from the end), `gap_at_target` (how open each kerf still is at the target), `outside_radius`, `inside_radius`, `angle_deg`, `arc_length`, `thickness`, `depth`, `board_length` and `warnings`. Refused: `preview` with no Kerf Cuts being previewed (`no Kerf Cuts feature is being previewed`), a `uid` that is no Kerf Cuts (`F2 is not a Kerf Cuts feature`) |
+
+`{"query": "kerf_cuts", "uid": "F2"}`, `{"query": "kerf_cuts", "preview": true}`. The layout is not kept in the result store.

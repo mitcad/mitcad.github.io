@@ -2,7 +2,7 @@
 
 Keys a joint's motion at a step of a study (Add Key).
 
-A command of [Motion studies and contact sets](../topics/motion-studies-and-contact-sets.md). Run as `{"cmd": "set_study_key", …}`.
+A command of [Motion studies and contact sets › Motion study and contact set commands and queries](../topics/motion-studies-and-contact-sets.md#motion-study-and-contact-set-commands-and-queries). Run as `{"cmd": "set_study_key", …}`.
 
 ## Fields
 
@@ -32,9 +32,9 @@ A command of [Motion studies and contact sets](../topics/motion-studies-and-cont
 
 joint, motion, step, value; occurrence for a flexible occurrence's key.
 
-`joint`, `motion`, `step`, `value`, `occurrence`; a point at the same step is replaced; undo step `Key Joint1 in Study1`
+`joint`, `motion`, `step`, `value`, `occurrence` (when given); a point at the same step is replaced; undo step `Key Joint1 in Study1` (`Key Joint1 of Hinge:1 in Study1` for an occurrence)
 
 ## Also described in
 
 - [Commands › Timeline and parameters › Feature names are not unique](../topics/commands.md#feature-names-are-not-unique)
-- [A linked design's part frames and study keys of flexible occurrences](../topics/a-linked-designs-part-frames-and-study-keys-of-flexible-occurrences.md)
+- [Motion study keys for a flexible occurrence](../topics/motion-study-keys-for-a-flexible-occurrence.md)

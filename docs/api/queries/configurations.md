@@ -18,13 +18,13 @@ The reference has no example of it.
 
 ## Result
 
-`configurations` (the table or null), `selector_values` ({option: the rows' values as texts in natural order: `M2.5`, `M3`, `M10`}), `current` (the row the parameters have, or null), `problems`, `rule_problems` (each rule problem with its place, below)
+`configurations` (the table or null), `selector_values` ({option: the rows' values as texts in natural order: `M2.5`, `M3`, `M10`}), `current` (the row the parameters have, or null), `problems`, `rule_problems` (each rule problem with its place, [Rules](../topics/configurations-options-rows-and-rules.md#rules))
 
 ## Also described in
 
-- [A part cut to length offers its length at every library version](../topics/a-part-cut-to-length-offers-its-length-at-every-library-version.md)
-- [.sldprt and .sldasm import](../topics/sldprt-and-sldasm-import.md)
-- [Component libraries › Configuration tables](../topics/component-libraries.md#configuration-tables)
 - [Configurations: options, rows and rules › The table](../topics/configurations-options-rows-and-rules.md#the-table)
 - [Configurations: options, rows and rules › Rules](../topics/configurations-options-rows-and-rules.md#rules)
 - [Configurations: options, rows and rules › Commands and queries](../topics/configurations-options-rows-and-rules.md#commands-and-queries)
+- [Component libraries › Configuration tables](../topics/component-libraries.md#configuration-tables)
+- [Component libraries › Parts cut to length](../topics/component-libraries.md#parts-cut-to-length)
+- [Import and export › .sldprt and .sldasm import](../topics/import-and-export.md#sldprt-and-sldasm-import)

@@ -18,7 +18,7 @@ The reference has no example of it.
 
 ## Result
 
-`multiplier`; `slots`: `{material, name, color, purge_into, purge_out, bodies}` (the values used: the material's own or its colour's); `volumes[from][to]`: `{computed, volume, edited}` (`volume` the one used, `edited` set by hand)
+`multiplier`; `slots`: `{material, name, color, appearance, purge_into, purge_out, bodies}` (the export's slots, above; the values used: the material's own or its colour's); `volumes[from][to]`: `{computed, volume, edited}` (`volume` the one used, `edited` set by hand)
 
 ## Also described in
 

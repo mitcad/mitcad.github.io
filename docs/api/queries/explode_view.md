@@ -2,7 +2,7 @@
 
 Gives an exploded view at a time of its animation: how far each step has gone and on request where the bodies are.
 
-A query of [Exploded views](../topics/exploded-views.md). Asked as `{"query": "explode_view", …}`.
+A query of [Exploded views › Explode view commands and queries](../topics/exploded-views.md#explode-view-commands-and-queries). Asked as `{"query": "explode_view", …}`.
 
 ## Fields
 
@@ -24,8 +24,8 @@ The reference has no example of it.
 
 ## In the reference
 
-A step whose value or geometry cannot be read, or whose parts are all gone, moves nothing, and the `explode_view` query says why in its `warnings` (`Explode1, Step 2: its direction cannot be found (…)`).
+- **A step that cannot be worked out:** a step whose value or geometry cannot be read, or whose parts are all gone, moves nothing, and the `explode_view` query says why in its `warnings` (`Explode1, Step 2: its direction cannot be found (…)`).
 
 ## Also described in
 
-- [Exploded views](../topics/exploded-views.md)
+- [Exploded views › Explode view commands and queries](../topics/exploded-views.md#explode-view-commands-and-queries)

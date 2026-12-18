@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="set_print_bed_face"><code>set_print_bed_face</code></h1>
 <p>Sets the planar face of a body that lies on the print bed, or takes it away.</p>
@@ -26,20 +26,20 @@
   &quot;uid&quot;: &quot;F2.b0&quot;
 }</code></pre>
 <h2 id="result">Result</h2>
-<p>undo step <code>Set Print Bed Face of Body1</code> / <code>Clear Print Bed Face of Body1</code> unless nothing changes; it recomputes nothing but print-shaped holes (hole <code>print_shape</code>), whose roofs point away from it. A body that is not there or is no solid or mesh body (a surface body is not printed), a name that is no face name or names no face of the body, and a face that is not planar are refused</p>
+<p>undo step <code>Set Print Bed Face of Body1</code> / <code>Clear Print Bed Face of Body1</code> unless nothing changes; it recomputes nothing but print-shaped and print-bridged holes (<a href="../topics/feature-definitions.html#hole">hole</a> <code>print_shape</code> and <code>print_bridging</code>, whose roofs point away from the bed and whose recesses that open toward it are bridged) and <a href="../topics/split-for-the-print-bed-split_for_bed.html">splits for the print bed</a>, which lay their bodies by it. A body that is not there or is no solid or mesh body (a surface body is not printed), a name that is no face name or names no face of the body, and a face that is not planar are refused</p>
 <h2 id="refusals-and-errors">Refusals and errors</h2>
 <ul>
 <li>A body that is not there or is no solid or mesh body (a surface body is not printed), a name that is no face name or names no face of the body, and a face that is not planar are refused</li></ul>
 <h2 id="in-the-reference">In the reference</h2>
 <pre><code class="language-json">{&quot;cmd&quot;: &quot;set_print_bed_face&quot;, &quot;uid&quot;: &quot;F2.b0&quot;, &quot;face&quot;: &quot;F2:end(r{c1[c4,c2],c2[c1,c3],c3[c2,c4],c4[c3,c1]})&quot;}
 {&quot;cmd&quot;: &quot;export&quot;, &quot;path&quot;: &quot;print.3mf&quot;, &quot;bodies&quot;: [&quot;F2.b0&quot;], &quot;on_bed&quot;: true, &quot;dialect&quot;: &quot;bambu_studio&quot;}</code></pre>
-<p>Print Analysis starts from the bed face as the export does: the application's panel fills its Bed face with it when exactly one of the analysed bodies has a usable one (<a href="../topics/print-analysis.html">Print analysis</a>); the analysis keeps its own <code>bed_face</code>.</p>
+<p>Print Analysis starts from the bed face as the export does (<a href="../topics/print-analysis.html">Print analysis</a>).</p>
 <h2 id="also-described-in">Also described in</h2>
 <ul>
 <li><a href="../topics/feature-definitions.html#hole">Feature definitions › hole</a></li>
 <li><a href="../topics/print-bed-faces.html">Print bed faces</a></li>
 <li><a href="../topics/a-bodys-print-orientation.html">A body's print orientation</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

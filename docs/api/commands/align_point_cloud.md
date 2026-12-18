@@ -2,7 +2,7 @@
 
 Moves a point cloud onto a body (its faces, or some of them), a mesh body or another cloud: from where it is, from picked point pairs or from its shape, refined by the best fit (iterative closest points); answers the motion and the remaining deviation. The point_cloud_alignment query takes the same fields and moves nothing.
 
-A command of [Point cloud tools › Align](../topics/point-cloud-tools.md#align). Run as `{"cmd": "align_point_cloud", …}`.
+A command of [Point clouds › Align a point cloud](../topics/point-clouds.md#align-a-point-cloud). Run as `{"cmd": "align_point_cloud", …}`.
 
 ## Fields
 
@@ -37,4 +37,4 @@ A command of [Point cloud tools › Align](../topics/point-cloud-tools.md#align)
 
 ## Also described in
 
-- [Point cloud tools › Align](../topics/point-cloud-tools.md#align)
+- [Point clouds › Align a point cloud](../topics/point-clouds.md#align-a-point-cloud)

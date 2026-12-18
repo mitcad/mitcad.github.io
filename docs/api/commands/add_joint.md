@@ -2,7 +2,7 @@
 
 Adds a joint: origin a on geometry of one occurrence joined to origin b on another's.
 
-A command of [Joints › Commands and queries](../topics/joints.md#commands-and-queries). Run as `{"cmd": "add_joint", …}`.
+A command of [Joints › Joint commands and queries](../topics/joints.md#joint-commands-and-queries). Run as `{"cmd": "add_joint", …}`.
 
 ## Fields
 
@@ -70,15 +70,25 @@ uid, name, parameters, state, solved.
 
 `uid`, `name`, `parameters` (created), `state`, `solved`
 
+## In the reference
+
+```json
+{"cmd": "drive_joint", "joint": "Joint1", "values": {"rz": "crank_angle", "tz": null}}
+{"cmd": "drive_joint", "joint": "Joint1", "occurrence": "Hinge:1", "values": {"rz": "90 deg"}}
+{"cmd": "add_joint", "kind": "rigid",
+ "a": {"occurrence": "Rail:1", "geometry": {"body": "F4.b0", "edge": "E{…|…}"}},
+ "b": {"occurrence": "Base:1", "geometry": {"body": "F2.b0", "edge": "E{…|…}"}},
+ "x_offset": 6, "y_offset": "4 mm", "offset": -30}
+```
+
 ## Also described in
 
-- [Joints › Kinds and frames](../topics/joints.md#kinds-and-frames)
-- [Joints › Feature definitions](../topics/joints.md#feature-definitions)
+- [Joints › Joint origins](../topics/joints.md#joint-origins)
+- [Joints › Joint origins › Origins on a point aimed along a direction](../topics/joints.md#origins-on-a-point-aimed-along-a-direction)
+- [Joints › Joint features › Joint feature: joint](../topics/joints.md#joint-feature-joint)
+- [Joints › Joint commands and queries](../topics/joints.md#joint-commands-and-queries)
 - [Joints › The component that holds the picks](../topics/joints.md#the-component-that-holds-the-picks)
-- [A linked design's part frames and study keys of flexible occurrences](../topics/a-linked-designs-part-frames-and-study-keys-of-flexible-occurrences.md)
-- [A joint origin on a point aimed along a direction](../topics/a-joint-origin-on-a-point-aimed-along-a-direction.md)
-- [Joints keep a pattern's copies in line](../topics/joints-keep-a-patterns-copies-in-line.md)
-- [A joint's X Offset and Y Offset](../topics/a-joints-x-offset-and-y-offset.md)
+- [Joints › Joint drags › Return to the rest value on release](../topics/joints.md#return-to-the-rest-value-on-release)
+- [Joints › Joints in library designs](../topics/joints.md#joints-in-library-designs)
+- [Motion study keys for a flexible occurrence](../topics/motion-study-keys-for-a-flexible-occurrence.md)
 - [Mount frames](../topics/mount-frames.md)
-- [Joints: return to the rest value on release](../topics/joints-return-to-the-rest-value-on-release.md)
-- [Joints inside a library design](../topics/joints-inside-a-library-design.md)

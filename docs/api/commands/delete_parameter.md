@@ -22,5 +22,6 @@ A command of [Commands › Timeline and parameters](../topics/commands.md#timeli
 ## Also described in
 
 - [Queries](../topics/queries.md)
-- [3D Equation Curve](../topics/3d-equation-curve.md)
-- [CAM: setups, operations and machines](../topics/cam-setups-operations-and-machines.md)
+- [Feature definitions › equation_curve](../topics/feature-definitions.md#equation_curve)
+- [CAM: setups, operations and machines › Values, ids and messages](../topics/cam-setups-operations-and-machines.md#values-ids-and-messages)
+- [Optimize Design: unused resources](../topics/optimize-design-unused-resources.md)

@@ -7,11 +7,11 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="sketch3dremove"><code>sketch3d.remove</code></h1>
 <p>Removes relations, dimensions, curves and points.</p>
-<p>A command of <a href="../topics/3d-sketches-spatial_sketch-and-sketch3d.html">3D sketches: <code>spatial_sketch</code> and <code>sketch3d</code></a>. Run as <code>{&quot;cmd&quot;: &quot;sketch3d.remove&quot;, …}</code>.</p>
+<p>A command of <a href="../topics/3d-sketch-commands.html#editing-3d-sketches">3D sketch commands › Editing 3D sketches</a>. Run as <code>{&quot;cmd&quot;: &quot;sketch3d.remove&quot;, …}</code>.</p>
 <h2 id="fields">Fields</h2>
 <div class="table"><table>
 <thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
@@ -29,19 +29,21 @@
   &quot;sketch&quot;: &quot;F1&quot;
 }</code></pre>
 <h2 id="result">Result</h2>
-<p>relations and dimensions, then curves (with their own relations; their points stay where another curve or relation uses them), then points; a point that a curve or relation not listed uses is refused naming them, unless <code>dependents</code>; a relation that only lists a point in a plane (<code>on_sketch_plane</code>, <code>on_plane</code>, a plane-bound shape's) is no use of it: the point leaves its list and the others stay</p>
+<p>relations and dimensions, then curves (with their own relations; their points stay where another curve or relation uses them), then points; a point that a curve or relation not listed uses is refused naming them, unless <code>dependents</code>; a relation that only lists a point in a plane (<code>on_sketch_plane</code>, <code>on_plane</code>, a plane-bound shape's) is no use of it: the point leaves its list and the others stay. A text goes by its id (its frame stays); a pattern's <code>k&lt;n&gt;</code> removes the pattern and leaves its copies, unbound; deleting a pattern's original deletes its copies (<a href="../topics/3d-sketch-commands.html#mirrors-and-patterns-in-a-3d-sketch">Mirrors and patterns</a>); deleting a curve a later feature's path lists is refused (<code>Pipe1 would no longer work: ...</code>); <code>Delete</code></p>
 <h2 id="refusals-and-errors">Refusals and errors</h2>
 <ul>
-<li>relations and dimensions, then curves (with their own relations; their points stay where another curve or relation uses them), then points; a point that a curve or relation not listed uses is refused naming them, unless <code>dependents</code>; a relation that only lists a point in a plane (<code>on_sketch_plane</code>, <code>on_plane</code>, a plane-bound shape's) is no use of it: the point leaves its list and the others stay</li></ul>
+<li>relations and dimensions, then curves (with their own relations; their points stay where another curve or relation uses them), then points; a point that a curve or relation not listed uses is refused naming them, unless <code>dependents</code>; a relation that only lists a point in a plane (<code>on_sketch_plane</code>, <code>on_plane</code>, a plane-bound shape's) is no use of it: the point leaves its list and the others stay.</li>
+<li>A text goes by its id (its frame stays); a pattern's <code>k&lt;n&gt;</code> removes the pattern and leaves its copies, unbound; deleting a pattern's original deletes its copies (<a href="../topics/3d-sketch-commands.html#mirrors-and-patterns-in-a-3d-sketch">Mirrors and patterns</a>); deleting a curve a later feature's path lists is refused (<code>Pipe1 would no longer work: ...</code>); <code>Delete</code></li></ul>
 <h2 id="in-the-reference">In the reference</h2>
-<p><strong>Editing</strong> in the application (app/COMMANDS.md &quot;3D sketch editing&quot;) sends these commands as an API client would: a relation or a dimension added from the selection (<code>sketch3d.add_constraint</code>, <code>sketch3d.add_dimension</code> without <code>value</code>: at what it measures; several alignments merged into one step), <code>sketch3d.set_dimension</code> and <code>sketch3d.set_driven</code> from the list, <code>sketch3d.remove</code> of a relation, a dimension or the selection (<code>dependents</code> once the user takes them), <code>sketch3d.fix</code>, <code>sketch3d.detach</code>, <code>sketch3d.attach</code> and <code>sketch3d.replace_reference</code> with a source picked in the view, and <code>sketch3d.drag</code> with <code>preview</code> while a point, a curve (its points by one offset) or a tangent handle is dragged, without it on release.</p>
+<p>Cut is a copy (<code>sketch_fragment</code>) and then <code>sketch3d.remove</code> of the same items (<a href="../topics/3d-sketch-commands.html#copy-and-paste-of-3d-sketch-geometry">Copy and paste of 3D sketch geometry</a>).</p>
 <h2 id="also-described-in">Also described in</h2>
 <ul>
-<li><a href="../topics/mirror-and-patterns-in-a-3d-sketch.html">Mirror and patterns in a 3D sketch</a></li>
-<li><a href="../topics/3d-sketches-spatial_sketch-and-sketch3d.html">3D sketches: <code>spatial_sketch</code> and <code>sketch3d</code></a></li>
-<li><a href="../topics/3d-sketches-spatial_sketch-and-sketch3d.html#plane-bound-shapes-of-3d-sketches">3D sketches: <code>spatial_sketch</code> and <code>sketch3d</code> › Plane-bound shapes of 3D sketches</a></li>
-<li><a href="../topics/copy-and-paste-of-3d-sketch-geometry.html">Copy and paste of 3D sketch geometry</a></li></ul>
+<li><a href="../topics/3d-sketch-commands.html#shapes-on-a-frame-plane">3D sketch commands › Drawing in a 3D sketch › Shapes on a frame plane</a></li>
+<li><a href="../topics/3d-sketch-commands.html#editing-3d-sketches">3D sketch commands › Editing 3D sketches</a></li>
+<li><a href="../topics/3d-sketch-commands.html#editing-in-the-application">3D sketch commands › Editing 3D sketches › Editing in the application</a></li>
+<li><a href="../topics/3d-sketch-commands.html#mirrors-and-patterns-in-a-3d-sketch">3D sketch commands › Mirrors and patterns in a 3D sketch</a></li>
+<li><a href="../topics/3d-sketch-commands.html#copy-and-paste-of-3d-sketch-geometry">3D sketch commands › Copy and paste of 3D sketch geometry</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

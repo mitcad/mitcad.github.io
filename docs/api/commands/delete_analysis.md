@@ -2,7 +2,7 @@
 
 Deletes an analysis.
 
-A command of [Commands › Analyses](../topics/commands.md#analyses). Run as `{"cmd": "delete_analysis", …}`.
+A command of [Analyses](../topics/analyses.md). Run as `{"cmd": "delete_analysis", …}`.
 
 ## Fields
 

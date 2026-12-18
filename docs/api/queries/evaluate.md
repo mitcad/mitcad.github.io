@@ -10,7 +10,7 @@ A query of [Queries](../topics/queries.md). Asked as `{"query": "evaluate", …}
 |---|---|---|---|---|---|
 | `expression` |  |  |  |  |  |
 | `kind` |  |  |  | no | `length` (default), `angle` or `unitless` |
-| `parameter` |  |  |  | no | (optional, Parameter limits) |
+| `parameter` |  |  |  | no | (optional, [Parameter limits](../topics/parameters.md#parameter-limits)) |
 
 The fields as the reference lists them; a blank Required means it does not say.
 
@@ -29,9 +29,13 @@ The reference has no example of it.
 ## Also described in
 
 - [Values](../topics/values.md)
+- [Values › Refused expressions in words](../topics/values.md#refused-expressions-in-words)
 - [Queries](../topics/queries.md)
-- [Printed fit parameters](../topics/printed-fit-parameters.md)
-- [Parameter limits](../topics/parameter-limits.md)
-- [Text parameters](../topics/text-parameters.md)
+- [Parameters › Parameter limits](../topics/parameters.md#parameter-limits)
+- [Parameters › Text parameters](../topics/parameters.md#text-parameters)
 - [Tables](../topics/tables.md)
-- [Refused expressions in words](../topics/refused-expressions-in-words.md)
+- [Surface modelling › Surface extrusions, revolutions, sweeps and lofts › Curves of a curve feature](../topics/surface-modelling.md#curves-of-a-curve-feature)
+- [Queries › flat_pattern](../topics/queries.md#flat_pattern)
+- [Flat Pattern › Seen From and the drawing's frame](../topics/flat-pattern.md#seen-from-and-the-drawings-frame)
+- [Import and export › Import reports › The time of each item](../topics/import-and-export.md#the-time-of-each-item)
+- [Printed fit parameters](../topics/printed-fit-parameters.md)

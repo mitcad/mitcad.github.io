@@ -2,7 +2,7 @@
 
 Gives all the parameters as a CSV table.
 
-A query of [Parameters as CSV](../topics/parameters-as-csv.md). Asked as `{"query": "parameters_csv", …}`.
+A query of [Parameter commands and queries › Parameters as CSV](../topics/parameter-commands-and-queries.md#parameters-as-csv). Asked as `{"query": "parameters_csv", …}`.
 
 ## Fields
 

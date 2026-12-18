@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="mesh_section"><code>mesh_section</code></h1>
 <p>A mesh body's section by a sketch's plane as the sketch's lines, arcs and circles; with count, a series of parallel sections, a new sketch each.</p>
@@ -40,6 +40,7 @@
 }</code></pre>
 <h2 id="result">Result</h2>
 <p>sketches, names, curves, lines, arcs, circles, missed.</p>
+<p><code>sketches</code> (uids, the first first), <code>names</code>, <code>curves</code>, <code>lines</code>, <code>arcs</code>, <code>circles</code>, <code>missed</code></p>
 <h2 id="refusals-and-errors">Refusals and errors</h2>
 <ul>
 <li>Refused: a body that is no mesh body (<code>Mesh Section cuts mesh bodies …</code>; a sketch's Intersect cuts solids and surfaces), a mesh body after the sketch or in another component, a first plane that does not cut the mesh.</li></ul>
@@ -48,16 +49,16 @@
 <pre><code class="language-json">{&quot;cmd&quot;: &quot;mesh_section&quot;, &quot;body&quot;: &quot;F2.b0&quot;, &quot;plane&quot;: &quot;F4&quot;, &quot;tolerance&quot;: 0.05, &quot;count&quot;: 3, &quot;spacing&quot;: 2}
 {&quot;cmd&quot;: &quot;mesh_section&quot;, &quot;body&quot;: &quot;F2.b0&quot;, &quot;sketch&quot;: &quot;F5&quot;}</code></pre>
 <ul>
-<li><code>sketch</code>: the first section goes into it (its plane, in its frame); or <code>plane</code> (as <code>sketch.create</code> names one: <code>xy</code>, a construction plane <code>&quot;F4&quot;</code>, <code>{&quot;face&quot;: …, &quot;body&quot;: …}</code>): a new sketch on it in the active component. One of the two.</li>
-<li><code>tolerance</code> (mm, more than 0 and at most 10; 0.05 by default): how far a curve may lie from the section's points. <code>count</code> (1 to 200; 1 by default) sections in all; <code>spacing</code> (mm, not 0) between neighbours along the first sketch's normal. The further sketches lie on XY of the first one's component in a frame of their own moved along the normal (they do not follow the first one's plane); a plane of the series that misses the mesh makes no sketch (<code>missed</code>).</li>
+<li><code>sketch</code>: the first section goes into it (its plane, in its frame); or <code>plane</code> (as <code>sketch.create</code> names one: <code>xy</code>, a construction plane <code>&quot;F4&quot;</code>, <code>{&quot;face&quot;: …, &quot;body&quot;: …}</code>): a new sketch on it in the active component.</li>
+<li><code>tolerance</code>: how far a curve may lie from the section's points. <code>count</code> sections in all; <code>spacing</code> between neighbours along the first sketch's normal. The further sketches lie on XY of the first one's component in a frame of their own moved along the normal (they do not follow the first one's plane); a plane of the series that misses the mesh makes no sketch (<code>missed</code>).</li>
 <li>The cut: each triangle the plane crosses gives a segment between the two edges it crosses; segments that share an edge join into polylines, closed ones counter-clockwise. A vertex lying in the plane counts as just above it.</li>
 <li>The fit: a closed polyline of 8 or more points within the tolerance of one circle is that circle. Otherwise it is cut into runs from its sharpest corner on, each as long as a straight line between its ends or an arc through its ends (its centre on their bisector, fitted to the points between) stays within the tolerance of every point; an arc is taken where it runs half as far again as the line and bulges at least half the tolerance from its chord. A closed polyline's last and first curves are one where they are the same line or arc.</li>
-<li>The curves are the sketch's own (not linked to the mesh; they stay when it changes, as an inserted drawing's do), neighbouring curves sharing their end points. One undo step for all (<code>Mesh Section</code>, <code>Mesh Sections</code>); a failure takes back what was made. Refused: a body that is no mesh body (<code>Mesh Section cuts mesh bodies …</code>; a sketch's Intersect cuts solids and surfaces), a mesh body after the sketch or in another component, a first plane that does not cut the mesh.</li>
-<li>Result: <code>sketches</code> (uids, the first first), <code>names</code>, <code>curves</code>, <code>lines</code>, <code>arcs</code>, <code>circles</code>, <code>missed</code>.</li></ul>
+<li>The curves are the sketch's own (not linked to the mesh; they stay when it changes, as an inserted drawing's do), neighbouring curves sharing their end points. One undo step for all (<code>Mesh Section</code>, <code>Mesh Sections</code>); a failure takes back what was made. Refused: a body that is no mesh body (<code>Mesh Section cuts mesh bodies …</code>; a sketch's Intersect cuts solids and surfaces), a mesh body after the sketch or in another component, a first plane that does not cut the mesh.</li></ul>
 <h2 id="also-described-in">Also described in</h2>
 <ul>
-<li><a href="../topics/feature-definitions.html#mesh-bodies-in-surface-operations">Feature definitions › Mesh bodies in surface operations</a></li></ul>
+<li><a href="../topics/feature-definitions.html#mesh-bodies-in-surface-operations">Feature definitions › Mesh bodies in surface operations</a></li>
+<li><a href="../topics/mesh-tools-for-reverse-engineering.html#mesh-sections-into-sketches">Mesh tools for reverse engineering › Mesh sections into sketches</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

@@ -1,5 +1,7 @@
 # Names by formulas
 
+A component's or a body's name can be the value of a text formula of the design's parameters and tables, such as `'Panel ' & Width` (*Panel 600 mm*) or `concat(Wood; ' top')`; the Browser's Rename gives it with its fx button.
+
 - `rename_component` and `rename_body` take `formula` instead of `name` (both at once are refused). The formula's text value, without the spaces around it, is the name; it is refused when it cannot be evaluated (an unknown name, a number, a syntax error), when it is empty, or when another component has it (a body: another body of its component). One undo step, the same label as a rename (`Rename Plate to Panel 600 mm`, `Rename Body to Oak top`). A component named by a formula does not rename its only default-named body with it: only a literal rename does that. The answer has `name`, the name given.
 - The name follows the formula in the undo step of every edit that changes its value: a parameter's value, a configuration applied, a closed table's row, a table edit. When the value cannot be the name then (it cannot be evaluated, it is empty or another's), the name stays as it was; it follows again once it can. A parameter or a table renamed is renamed in the formula too; a parameter deleted leaves the formula unevaluable (the name stays).
 - A literal `name` takes the formula off, also the same name typed over it. Undo and redo restore names and formulas together.

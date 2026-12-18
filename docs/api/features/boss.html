@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="boss"><code>boss</code></h1>
 <p>A round post <code>diameter</code> across at the face, <code>height</code> high, narrowing by its draft (default the rule's, else none).</p>
@@ -19,7 +19,7 @@
 <tr><td><code>rib_angle</code></td><td></td><td></td><td><code>0</code></td><td>no</td><td>(an angle, default 0): the first rib's angle about the axis from the boss's x axis (the direction × X above) towards its y axis (the direction × x); the others follow it evenly.</td></tr>
 <tr><td><code>rib_draft_angle</code></td><td></td><td></td><td></td><td></td><td>the ribs lean by it, thinner towards their tops (their sides and their outer ends; <code>rib_thickness</code> and <code>rib_length</code> are measured at the face).</td></tr>
 <tr><td><code>hole_draft_angle</code></td><td></td><td></td><td></td><td></td><td>the hole narrows towards its bottom by it (<code>hole_diameter</code> is the top's; a negative angle widens it).</td></tr>
-<tr><td><code>rib_ends</code></td><td></td><td></td><td><code>0</code></td><td>no</td><td>where each rib ends, entry k for rib k (entries past the ribs are not used; a rib without one ends at its length): <code>{&quot;end&quot;: &quot;length&quot;}</code> at <code>rib_length</code> as before, or <code>{&quot;end&quot;: &quot;wall&quot;, &quot;short&quot;: 3}</code> up…</td></tr>
+<tr><td><code>rib_ends</code></td><td></td><td></td><td><code>0</code></td><td>no</td><td>where each rib ends, entry k for rib k (entries past the ribs are not used; a rib without one ends at its length): <code>{&quot;end&quot;: &quot;length&quot;}</code> at <code>rib_length</code>, or <code>{&quot;end&quot;: &quot;wall&quot;, &quot;short&quot;: 3}</code> up to the wall…</td></tr>
 </tbody></table></div>
 <p>Lengths are in mm and angles in radians; every length, angle, count and factor is a value (a number or an expression). A blank Required means the reference does not say; <code>type</code> is always required.</p>
 <h2 id="example">Example</h2>
@@ -41,14 +41,14 @@
  &quot;ribs&quot;: 3, &quot;rib_thickness&quot;: 1.5, &quot;rib_angle&quot;: &quot;30 deg&quot;, &quot;rib_draft&quot;: true,
  &quot;rib_ends&quot;: [{&quot;end&quot;: &quot;wall&quot;}, {&quot;end&quot;: &quot;wall&quot;, &quot;short&quot;: 3}], &quot;rule&quot;: &quot;F2&quot;}</code></pre>
 <p>A round post <code>diameter</code> across at the face, <code>height</code> high, narrowing by its draft (default the rule's, else none). <code>ribs</code> (0 to 64, rounded; a count in a length slot, as pattern quantities) stand round it from half its radius out to <code>rib_length</code> past its wall (default its radius), <code>rib_thickness</code> thick (default 0.3 times its radius), their tops <code>rib_offset</code> below its top; the first along the direction × X (× Y for a direction near X: +Y on a face facing up). <code>fillet</code> rounds the root where the post meets the face (the post's wall only). The hole of <code>hole_diameter</code> runs <code>hole_depth</code> down from the top (default: to the face), straight. Faces: the post <code>side(c1)</code> and its top <code>end(r{c1})</code>, rib k's sides <code>side(c&lt;10+4k&gt;…)</code>, the hole's wall <code>side(c2)</code> and its bottom <code>start(r{c2})</code>, the root's rounds <code>fillet(&lt;edge&gt;)</code>. Refused: a draft that closes the post before its top, a hole not inside the top. A boss cannot be patterned or mirrored (its hole cuts after its post joins).</p>
-<p>Its ribs and its hole have drafts and ends of their own (values left out build the boss as before them):</p>
+<p>Its ribs and its hole have drafts and ends of their own (each left out: none, the ribs at their length):</p>
 <ul>
 <li><code>rib_angle</code> (an angle, default 0): the first rib's angle about the axis from the boss's x axis (the direction × X above) towards its y axis (the direction × x); the others follow it evenly. Rib k is the k-th from it.</li>
 <li><code>rib_draft_angle</code>: the ribs lean by it, thinner towards their tops (their sides and their outer ends; <code>rib_thickness</code> and <code>rib_length</code> are measured at the face). <code>rib_draft: true</code> without an angle takes the rule's draft. Refused: a draft that closes them before their tops.</li>
 <li><code>hole_draft_angle</code>: the hole narrows towards its bottom by it (<code>hole_diameter</code> is the top's; a negative angle widens it). <code>hole_draft: true</code> without an angle takes the rule's draft. Refused: a draft that closes it before its bottom, or takes it through the post's wall.</li>
-<li><code>rib_ends</code>: where each rib ends, entry k for rib k (entries past the ribs are not used; a rib without one ends at its length): <code>{&quot;end&quot;: &quot;length&quot;}</code> at <code>rib_length</code> as before, or <code>{&quot;end&quot;: &quot;wall&quot;, &quot;short&quot;: 3}</code> up to the wall or face of the body it meets first along its length, <code>short</code> (default 0, not negative) before it. Such a rib is the kernel's rib (as the Rib feature with Extend Ends builds it): from its top edge down to the face (To Next), its outer end continued until it meets the body's faces across its whole thickness and height, so that it fills up to a slanted or curved wall, and moved back <code>short</code> along its length; its inner end cut back to the post's wall; leaning by the ribs' draft. A rib that meets no face keeps its length, and the boss warns. Its faces are the rib's inside <code>rib&lt;k&gt;(…)</code>: <code>F5:rib0(F5:wall1)</code>, <code>F5:rib0(F5:side(c11))</code> (its top).</li></ul>
+<li><code>rib_ends</code>: where each rib ends, entry k for rib k (entries past the ribs are not used; a rib without one ends at its length): <code>{&quot;end&quot;: &quot;length&quot;}</code> at <code>rib_length</code>, or <code>{&quot;end&quot;: &quot;wall&quot;, &quot;short&quot;: 3}</code> up to the wall or face of the body it meets first along its length, <code>short</code> (default 0, not negative) before it. Such a rib is the kernel's rib (as the Rib feature with Extend Ends builds it): from its top edge down to the face (To Next), its outer end continued until it meets the body's faces across its whole thickness and height, so that it fills up to a slanted or curved wall, and moved back <code>short</code> along its length; its inner end cut back to the post's wall; leaning by the ribs' draft. A rib that meets no face keeps its length, and the boss warns. Its faces are the rib's inside <code>rib&lt;k&gt;(…)</code>: <code>F5:rib0(F5:wall1)</code>, <code>F5:rib0(F5:side(c11))</code> (its top).</li></ul>
 <p>A draft of a rib or the hole below the rule's smallest draft is a warning, as the post's.</p>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

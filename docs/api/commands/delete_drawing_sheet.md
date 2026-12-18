@@ -25,8 +25,12 @@ A command of [Drawings in the design](../topics/drawings-in-the-design.md). Run 
 
 drawing.
 
-undo step `Delete Sheet2 of Drawing1`
+`drawing`; undo step `Delete Sheet2 of Drawing1`
 
 ## Refusals and errors
 
-- `drawing`, `sheet`; refused for the last one
+- `drawing`, `sheet`; refused for a drawing's last sheet
+
+## Also described in
+
+- [Sheets](../topics/sheets.md)

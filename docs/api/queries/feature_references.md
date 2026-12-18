@@ -2,7 +2,7 @@
 
 Lists the features a feature definition refers to and the components they are in.
 
-A query of [Moving features into components](../topics/moving-features-into-components.md). Asked as `{"query": "feature_references", …}`.
+A query of [Moving features and occurrences between components › Moving features into components](../topics/moving-features-and-occurrences-between-components.md#moving-features-into-components). Asked as `{"query": "feature_references", …}`.
 
 ## Fields
 
@@ -19,3 +19,11 @@ The reference has no example of it.
 ## Result
 
 `features` it refers to, `components` they are in
+
+## In the reference
+
+- **`feature_references`** tells what a definition (a command panel's, before it is added) refers to: the features and the components they are in.
+
+## Also described in
+
+- [Moving features and occurrences between components › Moving features into components](../topics/moving-features-and-occurrences-between-components.md#moving-features-into-components)

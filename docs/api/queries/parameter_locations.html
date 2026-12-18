@@ -7,11 +7,11 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="parameter_locations"><code>parameter_locations</code></h1>
 <p>Lists every parameter's direct uses with the model paths of each dimension and field use: the sketch, feature, body and component placements from child to parent, then the formulas and other uses. Nothing changes.</p>
-<p>A query of <a href="../topics/parameters-by-model-location.html">Parameters by model location</a>. Asked as <code>{&quot;query&quot;: &quot;parameter_locations&quot;, …}</code>.</p>
+<p>A query of <a href="../topics/parameter-commands-and-queries.html#parameters-by-model-location">Parameter commands and queries › Parameters by model location</a>. Asked as <code>{&quot;query&quot;: &quot;parameter_locations&quot;, …}</code>.</p>
 <h2 id="fields">Fields</h2>
 <p>No fields.</p>
 <h2 id="example">Example</h2>
@@ -19,9 +19,8 @@
   &quot;query&quot;: &quot;parameter_locations&quot;
 }</code></pre>
 <h2 id="result">Result</h2>
-<p><code>{parameters}</code>: one per parameter in the parameters' order, <code>{name, references}</code></p>
+<p><code>{parameters}</code>: one per parameter in the parameters' order, <code>{name, references}</code>. Read-only: no undo step, no recompute</p>
 <h2 id="in-the-reference">In the reference</h2>
-<p>GitHub mitcad/: to follow shared parameters through a design, from a place of the model or from a parameter. The <code>parameter_locations</code> query gives every parameter's direct references at once, each dimension's and field's with the model paths it is in, so that Edit Parameters' two grouped views (app/COMMANDS.md, &quot;Parameters grouped by model location or by name&quot;) are built from one answer. It only reads: no undo step, no recompute.</p>
 <pre><code class="language-json">{&quot;query&quot;: &quot;parameter_locations&quot;}
 → {&quot;parameters&quot;: [{&quot;name&quot;: &quot;width&quot;, &quot;references&quot;: [
      {&quot;kind&quot;: &quot;dimension&quot;, &quot;owner&quot;: &quot;Sketch1&quot;, &quot;owner_type&quot;: &quot;sketch&quot;,
@@ -36,8 +35,8 @@
    {&quot;name&quot;: &quot;free&quot;, &quot;references&quot;: []}]}</code></pre>
 <h2 id="also-described-in">Also described in</h2>
 <ul>
-<li><a href="../topics/parameters-by-model-location.html">Parameters by model location</a></li></ul>
+<li><a href="../topics/parameter-commands-and-queries.html#parameters-by-model-location">Parameter commands and queries › Parameters by model location</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

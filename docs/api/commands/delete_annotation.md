@@ -2,7 +2,7 @@
 
 Deletes an annotation (name) or several (names).
 
-A command of [Annotations](../topics/annotations.md). Run as `{"cmd": "delete_annotation", …}`.
+A command of [Annotations › `delete_annotation`](../topics/annotations.md#delete_annotation). Run as `{"cmd": "delete_annotation", …}`.
 
 ## Fields
 

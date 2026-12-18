@@ -2,7 +2,7 @@
 
 Sets what a Flex item is: the item written whole or a Flex type's copy (a built-in type by its id: the flex_types query lists them), its section from a sketch, its own bend radii and its fixed length; give the fields that change.
 
-A command of [Flex › Commands](../topics/flex.md#commands). Run as `{"cmd": "flex.set_item", …}`.
+A command of [Flex items › Flex commands and queries](../topics/flex-items.md#flex-commands-and-queries). Run as `{"cmd": "flex.set_item", …}`.
 
 ## Fields
 
@@ -41,4 +41,10 @@ A command of [Flex › Commands](../topics/flex.md#commands). Run as `{"cmd": "f
 
 ## Result
 
-flex, node (the node made or changed), nodes (the ids in order), length, warnings. model_reference {"section": "Flex"} (Flex types).
+flex, node (the node made or changed), nodes (the ids in order), length, warnings. model_reference {"section": "Flex items"} (Flex types).
+
+no `node` in the answer. MCP refuses the `library` form (it reads a library's folder): a built-in type by its id, or the item written whole
+
+## Refusals and errors
+
+- MCP refuses the `library` form (it reads a library's folder): a built-in type by its id, or the item written whole

@@ -2,7 +2,7 @@
 
 Removes a property form; the properties it filled in stay. One undo step.
 
-A command of [Property forms](../topics/property-forms.md). Run as `{"cmd": "remove_property_form", …}`.
+A command of [Properties › Property forms](../topics/properties.md#property-forms). Run as `{"cmd": "remove_property_form", …}`.
 
 ## Fields
 

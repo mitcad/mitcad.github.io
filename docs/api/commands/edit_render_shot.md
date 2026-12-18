@@ -2,7 +2,7 @@
 
 Changes the given fields of a shot: name renames it, the camera's fields move it (null: the field's default).
 
-A command of [Commands › Render shots](../topics/commands.md#render-shots). Run as `{"cmd": "edit_render_shot", …}`.
+A command of [Render settings › Render shots](../topics/render-settings.md#render-shots). Run as `{"cmd": "edit_render_shot", …}`.
 
 ## Fields
 

@@ -1,7 +1,0 @@
-# One part of a library design inserted alone
-
-Insert from Library offers, for a library design of several parts (Library designs of several parts), every part or one part alone: the application's choice goes as `insert_component`'s `library.part` (app/COMMANDS.md, "A design of several parts").
-
-- **Each part's frames.** `library_show` gives each part of a component (`components[].parts`) its own mount frames, `frames` (the names, in the design's order), as the insert gives them to the part's component: the frames the part's `mounts` names, then the frames whose joint origin lies on one of its bodies, and a frame on no part's body with the first part. Read from the design as saved (a body only some options make is not counted); left out when the design cannot be read. Place Part offers a part inserted alone only these.
-- **Paste New of a part.** A linked component is copied as its bodies (a base feature) without its library record, so a copy of a part's occurrence joins no options group: Edit Options on the parts inserted together leaves it as it is, and it has no options of its own (`set_component_parameters` on it is refused). Copy and Paste (`copy_occurrence`) places the same component again, which stays in its group as every occurrence of it does.
-- **3MF.** Each part is a component with its own body: a 3MF file of the design has a mesh object of each, and on the print bed with each part's occurrence sent whole (`whole`) an object of each, named after its occurrence (`Carry case Lid:1`).

@@ -2,7 +2,7 @@
 
 Deletes a tool from a machine's tool library.
 
-A command of [CAM: setups, operations and machines](../topics/cam-setups-operations-and-machines.md). Run as `{"cmd": "cam_tool_delete", …}`.
+A command of [CAM: posts, machines and tool libraries](../topics/cam-posts-machines-and-tool-libraries.md). Run as `{"cmd": "cam_tool_delete", …}`.
 
 ## Fields
 

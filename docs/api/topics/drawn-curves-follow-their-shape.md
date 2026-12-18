@@ -1,5 +1,0 @@
-# Drawn curves follow their shape
-
-The polylines the `feature_curves` query and a preview's `curve` give for an Intersection Curve, a Helix Curve and an Isoparametric Curve (`curve_polyline`) are cut by each piece's shape, as the view cuts the lines of bodies: no step turns by more than 4 degrees or leaves the curve by more than 0.001 mm. A line is its two ends; a circle, an ellipse (by its sharpest end) and a helix (by how steeply it rises) are cut in even steps; a B-spline (a tapered helix, the crossing of two faces) in even steps over each knot span, as many as that span is found to turn and bend.
-
-A curve that would take more than 8 192 points is cut with a deviation four times as large, up to six times, and then its steps are thinned evenly to that bound: a helix of radius 10 keeps the 0.001 mm up to about 20 turns and the 4 degrees up to about 90, and one of any number of turns is drawn in at most 8 192 points. Only the drawing changes: the curve itself, which a Sweep or Pipe along it takes as its path, keeps its exact pieces. The Small circles preference (body meshes) does not apply to these curves.

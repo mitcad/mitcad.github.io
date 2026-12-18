@@ -7,20 +7,27 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="annotations-look-text-height-auto-colour-and-placement">Annotations' look: text height, Auto colour and placement</h1>
-<p>: the <a href="../topics/annotations.html">annotations</a> of the model drawn as a technical drawing's dimensions (ISO 129-1, ISO 3098, ISO 1101).</p>
-<p><strong>Text height.</strong> The annotations' texts are one height in model units (mm), in their planes, so that they grow and shrink with the model like their lines: the design's setting, or, left unset, the automatic one — of the ISO 3098 series 2.5, 3.5, 5, 7 and 10 mm the largest at most a fiftieth of the size of what is annotated (the diagonal of the box of the bodies the shown annotations' picks are on), at least 2.5 mm; 3.5 mm when no body is known (datums only). Each annotation's <code>drawing</code> has it as <code>text_height</code>. The application keeps a text at least about 9 pixels high on screen when zoomed out.</p>
+<p>The <a href="../topics/annotations.html">annotations</a> of the model drawn as a technical drawing's dimensions (ISO 129-1, ISO 3098, ISO 1101).</p>
+<p><strong>Text height.</strong> The annotations' texts are one height in model units (mm), in their planes, so that they grow and shrink with the model like their lines: the design's setting (<a href="../topics/annotations-look-text-height-auto-colour-and-placement.html#set_annotation_text_height"><code>set_annotation_text_height</code></a>), or, left unset, the automatic one — of the ISO 3098 series 2.5, 3.5, 5, 7 and 10 mm the largest at most a fiftieth of the size of what is annotated (the diagonal of the box of the bodies the shown annotations' picks are on), at least 2.5 mm; 3.5 mm when no body is known (datums only). Each annotation's <code>drawing</code> has it as <code>text_height</code>. The application keeps a text at least about 9 pixels high on screen when zoomed out.</p>
+<p><strong>Auto colour.</strong> A new annotation's <code>color</code> is <code>auto</code> when none is given (<code>add_annotation</code>, <code>add_measurement</code>): no colour of its own, the neutral annotation colour the application draws it in, which follows the view's background tone (near-black on a light background, light grey on a dark one). <code>color</code> takes <code>auto</code> in any case as it takes <code>#rrggbb</code>. An annotation stored in a design file with one of the program's former default colours (<code>#d9480f</code>, <code>#1971c2</code>, <code>#2f9e44</code>, <code>#c2255c</code>, <code>#7048e8</code>, <code>#e67700</code>) is read as <code>auto</code> (and saved so). A colour given in a command, or any other stored one, stays the annotation's own.</p>
+<p><strong>Placement of a length.</strong> Left out (<code>line_offset</code> not set: added without a view, or set back to the default with <code>null</code>, the editor's Automatic), a length's dimension line lies outside its bodies' extent in its plane: of the corners of the boxes of the bodies its picks are on, projected across the ends in the plane, on the side they reach less far past the ends (<code>y</code>'s when as far; when added in a view, the side towards the view's eye), 6 text heights past the farthest corner there; a parallel line laid out before it (by the order of the annotations, a shown length in a parallel plane, along the same direction, overlapping it along the length) that it would come within 2.5 text heights of moves it 2.5 text heights past that line, on its side. A line set (by a view when added, or dragged) keeps its place. The places are worked out from what <code>measure_picks</code> keeps for the picks (the bodies' boxes placed by their occurrences, the planar faces at the picks), measured again only when the picks' bodies change.</p>
+<h2 id="set_annotation_text_height"><code>set_annotation_text_height</code></h2>
 <div class="table"><table>
 <thead><tr><th>Command</th><th>Fields</th><th>Result</th></tr></thead>
 <tbody>
 <tr><td><code>set_annotation_text_height</code></td><td><code>text_height</code>: mm, 0.1 to 1000, or <code>null</code> for the automatic one</td><td>undo step <code>Annotation Text Height</code> (nothing to recompute), none when nothing changes; out of range refused (<code>an annotation text height is 0.1 to 1000 mm, got 0</code>)</td></tr>
 </tbody></table></div>
-<p><code>{&quot;query&quot;: &quot;annotation_text_height&quot;}</code> gives <code>{&quot;text_height&quot;</code> (the one set, <code>null</code> for the automatic one)<code>, &quot;in_use&quot;</code> (mm), <code>&quot;automatic&quot;</code> (the one the size gives), <code>&quot;series&quot;: [2.5, 3.5, 5.0, 7.0, 10.0]}</code>. The design file keeps a height set as <code>annotation_text_height</code>.</p>
-<p><strong>Auto colour.</strong> A new annotation's <code>color</code> is <code>auto</code> when none is given (<code>add_annotation</code>, <code>add_measurement</code>): no colour of its own, the neutral annotation colour the application draws it in, which follows the view's background tone (near-black on a light background, light grey on a dark one). <code>color</code> takes <code>auto</code> in any case as it takes <code>#rrggbb</code>. The six colours new annotations took in turn before (<code>#d9480f</code>, <code>#1971c2</code>, <code>#2f9e44</code>, <code>#c2255c</code>, <code>#7048e8</code>, <code>#e67700</code>) were the program's, not the user's: an annotation stored in a design file with one of them is read as <code>auto</code> (and saved so). A colour given in a command, or any other stored one, stays the annotation's own.</p>
-<p>A line set (by a view when added, or dragged) keeps its place. The places are worked out from what <code>measure_picks</code> keeps for the picks (the bodies' boxes placed by their occurrences, the planar faces at the picks), measured again only when the picks' bodies change.</p>
+<p>The design file keeps a height set as <code>annotation_text_height</code>.</p>
+<h2 id="annotation_text_height"><code>annotation_text_height</code></h2>
+<div class="table"><table>
+<thead><tr><th>Query</th><th>Fields</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>annotation_text_height</code></td><td>none</td><td><code>{&quot;text_height&quot;</code> (the one set, <code>null</code> for the automatic one)<code>, &quot;in_use&quot;</code> (mm), <code>&quot;automatic&quot;</code> (the one the size gives), <code>&quot;series&quot;: [2.5, 3.5, 5.0, 7.0, 10.0]}</code></td></tr>
+</tbody></table></div>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

@@ -22,6 +22,5 @@ The reference has no example of it.
 
 ## Also described in
 
+- [Geometry of other components › Sketch profiles of another component › Profile links through copies, moves, saves and replacements](../topics/geometry-of-other-components.md#profile-links-through-copies-moves-saves-and-replacements)
 - [Saving a component as a design](../topics/saving-a-component-as-a-design.md)
-- [Save as Component: a Move/Copy frame's own references stay parametric](../topics/save-as-component-a-movecopy-frames-own-references-stay-parametric.md)
-- [Sketch profiles of other components through copies, moves, saves and replacements](../topics/sketch-profiles-of-other-components-through-copies-moves-saves-and-replacements.md)

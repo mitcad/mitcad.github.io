@@ -2,7 +2,7 @@
 
 One configuration row per key of a table's column, setting an option to it.
 
-A command of [Configurations and tables](../topics/configurations-and-tables.md). Run as `{"cmd": "generate_configuration_rows", …}`.
+A command of [Configurations: options, rows and rules › Configurations and tables](../topics/configurations-options-rows-and-rules.md#configurations-and-tables). Run as `{"cmd": "generate_configuration_rows", …}`.
 
 ## Fields
 
@@ -28,8 +28,8 @@ A command of [Configurations and tables](../topics/configurations-and-tables.md)
 
 rows, added, updated, created, moves.
 
-`rows` (the rows of the column's keys, in the table's order), `added`, `updated` (row names), `created` (the parameters the columns made), `moves`; undo step `Generate Rows from Screws`, nothing recomputed
+`rows` (the rows of the column's keys, in the table's order), `added`, `updated` (row names), `created` (the parameters the columns made), `moves`; one undo step `Generate Rows from Screws` (the parameters made, the rows and the table; undo takes the parameters made back too), nothing recomputed
 
 ## Also described in
 
-- [Filling a closed table](../topics/filling-a-closed-table.md)
+- [Configurations: options, rows and rules › Filling a closed table](../topics/configurations-options-rows-and-rules.md#filling-a-closed-table)

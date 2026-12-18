@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAM: the turret's body and the zones in the lathe check – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
+<main>
+<h1 id="cam-the-turrets-body-and-the-zones-in-the-lathe-check">CAM: the turret's body and the zones in the lathe check</h1>
+<p>The lathe check (<code>findings</code> of <code>cam_generate</code> and <code>cam_toolpaths</code>, with the setup's <code>placement</code>) checks the tool's points, and with a turret's body the turret round them, against the machine. The design is docs/cam.md, &quot;The zones and the turret drawn, the turret against the main chuck and the fixed zones&quot;.</p>
+<ul>
+<li><strong>The lathe</strong> (<code>cam_machine_put</code>): <code>turret_body</code> (left out when none): the turret's body round the tool, <code>{x: [lowest, highest], z: [lowest, highest]}</code> from the tool's controlled point, X along the machine's X (a radius, positive away from the spindle axis), Z along its Z (positive away from the main spindle). <code>station_bodies</code> (left out when empty): <code>[{station, x: [lowest, highest], z: [lowest, highest]}, …]</code>, the turret's body round the tools at one station, in place of <code>turret_body</code> for them. Refused in words: &quot;The turret's body needs X and Z from the tool, each from a lowest up to a highest.&quot;, &quot;A station's turret body needs a station on the turret, each station once.&quot;</li>
+<li><strong>The turret's findings:</strong> with a turret's body (the station's own or <code>turret_body</code>), at each of the tool's points the box against the main chuck (behind its jaws' face, the setup's <code>chuck_gap</code>, within its diameter), the machine's fixed zones, and the sub-spindle's chuck, housing, profile and moving zones; one finding per operation and part after the tool's: &quot;Turn Facing 1: the turret runs into the chuck.&quot;, &quot;Turn Facing 1: the turret runs into Tailstock.&quot;, &quot;Turn Facing 2: the turret runs into the sub-spindle's chuck.&quot;, &quot;… the turret runs into the sub-spindle's housing.&quot;, &quot;… the turret runs into the sub-spindle's body.&quot;, &quot;Turn Facing 2: the turret runs into Sub guard, which moves with the sub-spindle.&quot;; <code>at</code> the tool's place where the view draws it.</li>
+<li><strong>The zones' Y:</strong> on a lathe with a Y axis the fixed zones and the zones moving with the sub-spindle are checked in Y as well, by the tool's point and by the turret's body, at the machine's Y (turning at 0); a zone whose Y bounds are equal is not limited in Y.</li>
+<li><strong><code>cam_simulate</code></strong> of a lathe setup gives, besides <code>sub_spindle</code> and <code>sub_spindle_hits</code>: <code>turret_hits</code>, the turret's findings against the main chuck and the fixed zones (empty without the setup's <code>placement</code>); <code>zones</code>, per program operation <code>{id, zones: [{name, moving, min, max}, …]}</code>, the zones as the view draws them while it cuts (work coordinates where the view draws the operation: the fixed zones with the setup's <code>placement</code> only, those moving with the sub-spindle where it is; Y the machine's on a lathe with a Y axis, else 0); and <code>turret</code>, per program operation with a turret's body <code>{id, x, z, x_axis}</code>: the box from the tool's point, X along <code>x_axis</code> (the machine's X in the work X and Y; null: away from the spindle axis through the tool's point, for a live tool on the face or the diameter), Z along the work Z.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
+</body>
+</html>

@@ -64,58 +64,33 @@ A command of [Components and occurrences › Component commands and queries](../
 
 component, occurrence, name, bodies, frames, joint and joint_name (a mount placement's), mount; with parameters also moves and refused. The configure query with library reads its options before; after it, set_component_parameters changes them and configure with component reads them.
 
-`component`, `occurrence`, `name`, `bodies` (the new component's), `frames` (its mount frames: `name`, `kind`, `joint`, `pitch`, `cells`, `footprint`, `feature` (the joint origin), `occurrence`), `joint` and `joint_name` (a mount placement's, else null), `mount` (what the placement did, as `mount_preview` answers); with `parameters` also `moves` and `refused`; with `copy_into_project` also `copied`
-
-as without, plus `moves` and `refused`
-
-`reused` true: another occurrence of the component of the same source, version and values (bound values compared by expression; with `name`, only one of that name)
-
-as without, plus `parts` (below)
+`component`, `occurrence`, `name`, `bodies` (the new component's), `frames` (its mount frames: `name`, `kind`, `joint`, `pitch`, `cells`, `footprint`, `feature` (the joint origin), `occurrence`), `joint` and `joint_name` (a mount placement's, else null), `mount` (what the placement did, as `mount_preview` answers); for a component with options (`parameters` or `config`) also `moves`, `refused` and `reused`; a link to chosen parts also `parts` (`occurrences`, `bodies`, `names`, as Linked parts of a design gives them); with `copy_into_project` also `copied`
 
 ## Refusals and errors
 
-- **How it is made.** A component inserted with `parameters` (with `library` or with `path`, linked; a copy has the design's own parameters and is refused) is made by a `derived_part` feature, the feature BUILD's parts have: the design keeps the source's design in `library_sources` (a linked file's as a source with an empty `library` and its `path`), and the part evaluates it in the row `config` (else the default row) with the `parameters` at recompute.
-- `path` or `library` (Component libraries), `link` (default true), `transform`, `name`, `base` (directory of relative paths), `mount` (placed by a mount frame instead of `transform`, Mount frames), `parameters` (linked with options, Options of inserted components), `config` (with `path`, linked: a row of the design's configuration table, alone or with `parameters`; an unknown row is refused with the rows; not with `library`, whose row is `library.config`), `copy_into_project` (default false: a linked file outside the project copied into it first, Linked designs from outside the project)
-- `component`, `occurrence`, `name`, `bodies` (the new component's), `frames` (its mount frames: `name`, `kind`, `joint`, `pitch`, `cells`, `footprint`, `feature` (the joint origin), `occurrence`), `joint` and `joint_name` (a mount placement's, else null), `mount` (what the placement did, as `mount_preview` answers); with `parameters` also `moves` and `refused`; with `copy_into_project` also `copied`
-- as without, plus `moves` and `refused`
+- `path` (a design file) or `library` (a library's component: `id`, `url` (left out: any installed library of that id), `rev` (a tag or a commit; left out: the newest installed), `component`, `config` (the row to start from; left out: the design's default row), `standard` (the standard it is named by when its row names several); [Library parts](../topics/component-libraries.md#library-parts)), `link` (default true: linked, read only; false: a copy of its design with its history), `transform` (default at the origin), `name` (default the file's name; a library's component: its designation), `base` (directory of relative paths), `mount` (placed by a mount frame instead of `transform`, [Mount frames](../topics/mount-frames.md)), `parameters` (linked with options: {option: a number (mm or rad), `true`/`false` for a boolean option (1/0), a text option's text, or an expression of this design's parameters}; `{}` still makes a component whose options can be set later; [Options of inserted components](../topics/options-of-inserted-components.md)), `config` (with `path`, linked: a row of the design's configuration table, alone (as `parameters: {}`) or with `parameters`; an unknown row is refused with the rows; not with `library`, whose row is `library.config`), `parts` (chosen parts of a design file: `occurrences`, paths from the design's root, and `bodies`, uids of its root's bodies; Linked parts of a design; with `"link": false` a copy of those parts, [Copy and Paste of bodies between designs](../topics/commands.md#paste_bodies)), `copy_into_project` (default false: a linked file outside the project copied into it first, Linked designs from outside the project), `show_origins` (the new component's origin and joint origins shown; left out: hidden for a library's component, shown for a design file's)
+- `component`, `occurrence`, `name`, `bodies` (the new component's), `frames` (its mount frames: `name`, `kind`, `joint`, `pitch`, `cells`, `footprint`, `feature` (the joint origin), `occurrence`), `joint` and `joint_name` (a mount placement's, else null), `mount` (what the placement did, as `mount_preview` answers); for a component with options (`parameters` or `config`) also `moves`, `refused` and `reused`; a link to chosen parts also `parts` (`occurrences`, `bodies`, `names`, as Linked parts of a design gives them); with `copy_into_project` also `copied`
 - Result: component, occurrence, name, bodies, frames, joint and joint_name (a mount placement's), mount; with parameters also moves and refused.
-
-## In the reference
-
-- A `transform` is 3 or 4 rows of 4 numbers (a 4x4 matrix ends with `[0, 0, 0, 1]`), or `{"translation": [x, y, z], "rotation": {"axis": [x, y, z], "angle": a}}` (both optional; the rotation about the origin comes first). The same in `create_component`, `set_occurrence_transform`, `copy_occurrence`, `paste_new`, `insert_component`, `insert_board` and `pose_occurrence`'s `by`.
-
-```json
-{"cmd": "insert_component",
- "library": {"id": "shelves", "url": "...", "rev": "v1.0.0", "component": "shelf-board", "config": "Standard"},
- "parameters": {"Length": "Shelf_W - 2 * Wall", "Color": "Color"}}
-```
-
-- **How it is made.** A component inserted with `parameters` (with `library` or with `path`, linked; a copy has the design's own parameters and is refused) is made by a `derived_part` feature, the feature BUILD's parts have: the design keeps the source's design in `library_sources` (a linked file's as a source with an empty `library` and its `path`), and the part evaluates it in the row `config` (else the default row) with the `parameters` at recompute. A change of a parameter the values use recomputes that part only; the design needs no library to open. The component is linked (read only, `link.feature` is the derived part) and has the source's mount frames as joint origins on the part's frames (`F7:mount(name)`), so that they follow its options; `insert_component` with `parameters: {}` gives a component that can take options later. `derived_part.parameters` is the same field: a value may be a number (mm or rad), a text (a text option's, `'Black'`) or any expression, in the source's parameter's unit.
-
-```json
-{"cmd": "insert_component", "path": "board.mitcad", "base": "/project/designs",
- "parts": {"occurrences": ["Bracket:1", "Frame:1/Chip:1"], "bodies": ["F3.b0"]}}
-```
 
 ## Also described in
 
-- [Feature definitions › extrude › Assembly scope for Extrude Cut](../topics/feature-definitions.md#assembly-scope-for-extrude-cut)
-- [Components and occurrences](../topics/components-and-occurrences.md)
-- [Components and occurrences › Component commands and queries](../topics/components-and-occurrences.md#component-commands-and-queries)
-- [Saving a component as a design](../topics/saving-a-component-as-a-design.md)
-- [Import and export › Design files of other formats as components](../topics/import-and-export.md#design-files-of-other-formats-as-components)
-- [A design with components cut to length offers its length too](../topics/a-design-with-components-cut-to-length-offers-its-length-too.md)
-- [One part of a library design inserted alone](../topics/one-part-of-a-library-design-inserted-alone.md)
-- [Designs without bodies linked for their sketches and construction geometry](../topics/designs-without-bodies-linked-for-their-sketches-and-construction-geometry.md)
-- [Saving an assembly as a single body](../topics/saving-an-assembly-as-a-single-body.md)
-- [A new linked subassembly starts Flexible](../topics/a-new-linked-subassembly-starts-flexible.md)
-- [Copies' looks and body names of a linked design](../topics/copies-looks-and-body-names-of-a-linked-design.md)
-- [Casework's hinges and drawer slides](../topics/caseworks-hinges-and-drawer-slides.md)
 - [Copied features keep their names](../topics/copied-features-keep-their-names.md)
-- [Skeletons with bodies linked whole: names, ids, sketches](../topics/skeletons-with-bodies-linked-whole-names-ids-sketches.md)
-- [A plain link that starts to bring a skeleton's sketches](../topics/a-plain-link-that-starts-to-bring-a-skeletons-sketches.md)
-- [Old plain links and chosen parts linked whole again take a skeleton's sketches](../topics/old-plain-links-and-chosen-parts-linked-whole-again-take-a-skeletons-sketches.md)
-- [Systems on mount frames and grid boards edge to edge](../topics/systems-on-mount-frames-and-grid-boards-edge-to-edge.md)
-- [Copy and Paste of bodies between designs](../topics/copy-and-paste-of-bodies-between-designs.md)
-- [A design without components linked in a row says its row](../topics/a-design-without-components-linked-in-a-row-says-its-row.md)
-- [A design without components linked in a row keeps its sketches](../topics/a-design-without-components-linked-in-a-row-keeps-its-sketches.md)
+- [Queries](../topics/queries.md)
+- [Options of inserted components](../topics/options-of-inserted-components.md)
+- [Properties › Linked designs' properties](../topics/properties.md#linked-designs-properties)
+- [Feature definitions › Assembly scope for Extrude Cut](../topics/feature-definitions.md#assembly-scope-for-extrude-cut)
+- [Commands › paste_bodies](../topics/commands.md#paste_bodies)
+- [Bodies › Looks and body names of a linked design's bodies](../topics/bodies.md#looks-and-body-names-of-a-linked-designs-bodies)
+- [Bodies › A copy of chosen parts of a design](../topics/bodies.md#a-copy-of-chosen-parts-of-a-design)
+- [Bodies › A copy brings its library sources](../topics/bodies.md#a-copy-brings-its-library-sources)
+- [Bodies › Designs without bodies linked for their sketches and construction geometry](../topics/bodies.md#designs-without-bodies-linked-for-their-sketches-and-construction-geometry)
+- [Components and occurrences](../topics/components-and-occurrences.md)
+- [Components and occurrences › Component commands and queries › Occurrences and placements in commands](../topics/components-and-occurrences.md#occurrences-and-placements-in-commands)
+- [Components and occurrences › Component commands and queries › Inserting with options, and through MCP](../topics/components-and-occurrences.md#inserting-with-options-and-through-mcp)
+- [Inserting designs as components](../topics/inserting-designs-as-components.md)
+- [Inserting designs as components › Inserting a design file](../topics/inserting-designs-as-components.md#inserting-a-design-file)
+- [Inserting designs as components › A design of one component inserted as that component](../topics/inserting-designs-as-components.md#a-design-of-one-component-inserted-as-that-component)
+- [Inserting designs as components › A design without components linked in a row says its row](../topics/inserting-designs-as-components.md#a-design-without-components-linked-in-a-row-says-its-row)
+- [Joints › Joints in library designs](../topics/joints.md#joints-in-library-designs)
+- [Joints › Joints in library designs › Joints of library designs with options](../topics/joints.md#joints-of-library-designs-with-options)
+- [Linked designs](../topics/linked-designs.md)

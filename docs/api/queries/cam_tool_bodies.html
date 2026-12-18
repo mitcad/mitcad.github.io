@@ -7,11 +7,11 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="cam_tool_bodies"><code>cam_tool_bodies</code></h1>
 <p>Gives what the simulation draws for each operation's tool of a setup: a milling tool's revolved outline with its holder or the spindle nose, a turning tool's insert and holder outlines with their thickness.</p>
-<p>A query of <a href="../topics/cam-a-turning-tools-insert-and-holder.html">CAM: a turning tool's insert and holder</a>. Asked as <code>{&quot;query&quot;: &quot;cam_tool_bodies&quot;, …}</code>.</p>
+<p>A query of <a href="../topics/cam-tool-shapes-holders-machine-tables-and-fixtures.html">CAM: tool shapes, holders, machine tables and fixtures</a>. Asked as <code>{&quot;query&quot;: &quot;cam_tool_bodies&quot;, …}</code>.</p>
 <h2 id="fields">Fields</h2>
 <div class="table"><table>
 <thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
@@ -22,11 +22,11 @@
 <h2 id="example">Example</h2>
 <p>The reference has no example of it.</p>
 <h2 id="result">Result</h2>
-<p>What Simulate's player draws for each operation's tool (simulation S4a): <code>{setup, operations: [{id, tool, body}]}</code>. <code>body</code> of a milling tool: <code>{kind: &quot;mill&quot;, profile, flute_length, stick_out, holder, spindle}</code>: its revolved outline (<code>[r, h]</code> mm from the tip up, as <code>cam_tool_shape</code>'s <code>profile</code>), its holder of the holder library as <code>cam_holders</code> gives it (its outline from the holder's nose, which sits at the stick-out) or null (a holder of the user's own, TL6b: <code>{name, profile, gauge_length, nose_length, own: true, mesh: {vertices, triangles}}</code>, its picture the part's mesh as flat lists, <code>[x, y, h]</code> per vertex up from the nose's face, and no spindle nose), and without one the machine's spindle nose <code>{diameter, length}</code> (null when the machine has none). A turning tool or boring bar: <code>{kind: &quot;turn&quot;, outline: {insert, holder}, inside, thickness, holder_size}</code>: the outlines as <code>cam_tool_shape</code>'s (<code>[x, z]</code> from the controlled point; an 80° insert in a 95° holder without codes), the insert's thickness (its code's, else 4.76 mm) and the holder's size (the tool's diameter). Other lathe tools and an operation whose tool is not in the library: null. Refused without a machine. Nothing is computed but the outlines</p>
+<p>What Simulate's player draws for each operation's tool: <code>{setup, operations: [{id, tool, body}]}</code>. <code>body</code> of a milling tool: <code>{kind: &quot;mill&quot;, profile, flute_length, stick_out, holder, spindle}</code>: its revolved outline (<code>[r, h]</code> mm from the tip up, as <code>cam_tool_shape</code>'s <code>profile</code>), its holder of the holder library as <code>cam_holders</code> gives it (its outline from the holder's nose, which sits at the stick-out) or null (a holder of the user's own: <code>{name, profile, gauge_length, nose_length, own: true, mesh: {vertices, triangles}}</code>, its picture the part's mesh as flat lists, <code>[x, y, h]</code> per vertex up from the nose's face, and no spindle nose), and without one the machine's spindle nose <code>{diameter, length}</code> (null when the machine has none). A turning tool or boring bar: <code>{kind: &quot;turn&quot;, outline: {insert, holder}, inside, thickness, holder_size}</code>: the outlines as <code>cam_tool_shape</code>'s (<code>[x, z]</code> from the controlled point; an 80° insert in a 95° holder without codes), the insert's thickness (its code's, else 4.76 mm) and the holder's size (the tool's diameter). Other lathe tools and an operation whose tool is not in the library: null. Refused without a machine. Nothing is computed but the outlines</p>
 <h2 id="refusals-and-errors">Refusals and errors</h2>
 <ul>
 <li>Refused without a machine.</li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

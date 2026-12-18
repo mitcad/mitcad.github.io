@@ -2,7 +2,7 @@
 
 Gives the options a circuit board linked from its board file is read with: which holes are drilled, whether its copper and silkscreen are bodies, whether stand-ins come in for footprints without a model and parts left out of the bill of materials with theirs, and the file it follows.
 
-A query of [Circuit boards from .kicad_pcb files](../topics/circuit-boards-from-kicad_pcb-files.md). Asked as `{"query": "board_options", …}`.
+A query of [Circuit boards](../topics/circuit-boards.md). Asked as `{"query": "board_options", …}`.
 
 ## Fields
 
@@ -18,9 +18,12 @@ The reference has no example of it.
 
 ## Result
 
-`component`, `holes`, `copper`, `silkscreen`, `stand_ins`, `bom_excluded`, `path` (the link's), `file` (its name)
+`component`, `holes`, `copper`, `silkscreen`, `stand_ins`, `bom_excluded`, `path` (the link's), `file` (its name). Refused for a component that is not a linked board (`<name> is not a linked circuit board`)
+
+## Refusals and errors
+
+- Refused for a component that is not a linked board (`<name> is not a linked circuit board`)
 
 ## Also described in
 
-- [Circuit boards: stand-ins and parts left out of the BOM](../topics/circuit-boards-stand-ins-and-parts-left-out-of-the-bom.md)
-- [Replace Component with a STEP, IGES or board file](../topics/replace-component-with-a-step-iges-or-board-file.md)
+- [Circuit boards › Board stand-ins and parts left out of the BOM](../topics/circuit-boards.md#board-stand-ins-and-parts-left-out-of-the-bom)

@@ -48,7 +48,7 @@ A command of [BUILD: profile assemblies › Commands](../topics/build-profile-as
 
 component, occurrence, adds, warnings (and cuts with joint; members and count with slot each). model_reference {"section": "BUILD: profile assemblies"} (its Commands and Placement).
 
-`component`, `occurrence`, `adds`, `warnings` (a fastener that cannot be read is left out with a warning); undo step `Connect <designation>`
+`component`, `occurrence`, `adds`, `warnings` (a fastener that cannot be read is left out with a warning); with `slot` `each` also `members` and `count`; with `joint` `component` null, `features` and `cuts`; undo step `Connect <designation>` (joinery's `Connect <kind>`)
 
 ## Refusals and errors
 
@@ -62,13 +62,12 @@ component, occurrence, adds, warnings (and cuts with joint; members and count wi
 
 ## Also described in
 
-- [BUILD: a connector's fasteners in its holes](../topics/build-a-connectors-fasteners-in-its-holes.md)
-- [A connector's side and slot: Flip and Slot](../topics/a-connectors-side-and-slot-flip-and-slot.md)
 - [BUILD: profile assemblies › Commands](../topics/build-profile-assemblies.md#commands)
 - [BUILD: profile assemblies › Queries](../topics/build-profile-assemblies.md#queries)
 - [BUILD: profile assemblies › Classes](../topics/build-profile-assemblies.md#classes)
+- [BUILD: profile assemblies › A connector's fasteners in its holes](../topics/build-profile-assemblies.md#a-connectors-fasteners-in-its-holes)
+- [BUILD: profile assemblies › A connector's side and slot: Flip and Slot](../topics/build-profile-assemblies.md#a-connectors-side-and-slot-flip-and-slot)
 - [BUILD: timber construction › Wood fasteners](../topics/build-timber-construction.md#wood-fasteners)
 - [BUILD: timber construction › Brackets, hangers and post bases](../topics/build-timber-construction.md#brackets-hangers-and-post-bases)
 - [BUILD: timber construction › Joinery](../topics/build-timber-construction.md#joinery)
-- [BUILD: timber construction › Classes](../topics/build-timber-construction.md#classes)
 - [BUILD: choosing and swapping fasteners](../topics/build-choosing-and-swapping-fasteners.md)

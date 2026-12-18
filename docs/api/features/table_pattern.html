@@ -7,13 +7,22 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="table_pattern"><code>table_pattern</code></h1>
-<p>A copy per row of a design table (<code>objects</code>, <code>table</code>, <code>placement</code>, <code>variables</code>: columns to parameters; row k is <code>inst&lt;k&gt;</code>, mount frame <code>row&lt;k&gt;</code>), at the row's place and built with the row's parameter values.</p>
-<p>A feature definition of type <code>table_pattern</code> is the <code>def</code> of <a href="../commands/add_feature.html">add_feature</a> and <a href="../commands/edit_feature.html">edit_feature</a>, and what the <code>feature</code> query gives; its section: <a href="../topics/table-pattern-table_pattern.html">Table Pattern: table_pattern</a>.</p>
+<p>A copy per row of a design table, at the row's place and built with the row's parameter values:</p>
+<p>A feature definition of type <code>table_pattern</code> is the <code>def</code> of <a href="../commands/add_feature.html">add_feature</a> and <a href="../commands/edit_feature.html">edit_feature</a>, and what the <code>feature</code> query gives; its section: <a href="../topics/feature-definitions.html#table_pattern">Feature definitions › Patterns › table_pattern</a>.</p>
 <h2 id="fields">Fields</h2>
-<p>The section below describes its fields.</p>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>objects</code></td><td></td><td></td><td></td><td></td><td>features (each copy built again with its row's values) or bodies (copied as they are, no <code>variables</code>), as a pattern's.</td></tr>
+<tr><td><code>table</code></td><td></td><td></td><td></td><td></td><td>the name of a table of the design.</td></tr>
+<tr><td><code>placement</code></td><td></td><td></td><td></td><td></td><td>the columns of each row's place and turn, and the frame and anchor they are measured in.</td></tr>
+<tr><td><code>variables</code></td><td></td><td></td><td></td><td></td><td>columns to parameters, <code>{&quot;W&quot;: &quot;Pocket_W&quot;}</code>, each under the slot <code>variables.&lt;column&gt;</code>.</td></tr>
+<tr><td><code>suppressed_elements</code></td><td></td><td></td><td></td><td></td><td>rows left out, by their numbers (from 1).</td></tr>
+</tbody></table></div>
+<p>Lengths are in mm and angles in radians; every length, angle, count and factor is a value (a number or an expression). A blank Required means the reference does not say; <code>type</code> is always required.</p>
 <h2 id="example">Example</h2>
 <pre><code class="language-json">{
   &quot;cmd&quot;: &quot;add_feature&quot;,
@@ -37,8 +46,15 @@
 }</code></pre>
 <h2 id="in-the-reference">In the reference</h2>
 <pre><code class="language-json">{&quot;type&quot;: &quot;table_pattern&quot;, &quot;objects&quot;: {&quot;type&quot;: &quot;features&quot;, &quot;features&quot;: [&quot;F4&quot;]}, &quot;table&quot;: &quot;Pockets&quot;, &quot;placement&quot;: {&quot;x&quot;: &quot;X&quot;, &quot;y&quot;: &quot;Y&quot;}, &quot;variables&quot;: {&quot;W&quot;: &quot;Pocket_W&quot;}}</code></pre>
-<p>A copy per row of a design table (<code>objects</code>, <code>table</code>, <code>placement</code>, <code>variables</code>: columns to parameters; row k is <code>inst&lt;k&gt;</code>, mount frame <code>row&lt;k&gt;</code>), at the row's place and built with the row's parameter values. Fields, rows that fail and limits: docs/table-patterns.md.</p>
+<p>A copy per row of a design table, at the row's place and built with the row's parameter values:</p>
+<ul>
+<li><code>objects</code>: features (each copy built again with its row's values) or bodies (copied as they are, no <code>variables</code>), as a pattern's.</li>
+<li><code>table</code>: the name of a table of the design.</li>
+<li><code>placement</code>: the columns of each row's place and turn, and the frame and anchor they are measured in.</li>
+<li><code>variables</code>: columns to parameters, <code>{&quot;W&quot;: &quot;Pocket_W&quot;}</code>, each under the slot <code>variables.&lt;column&gt;</code>.</li>
+<li><code>suppressed_elements</code>: rows left out, by their numbers (from 1).</li></ul>
+<p>Row k's copy is <code>inst&lt;k&gt;</code>, its mount frame <code>row&lt;k&gt;</code>. Fields, rows that fail and limits: docs/table-patterns.md. Its preview lists <code>element_points</code> as the other patterns' do. A copy that lands on its original is kept.</p>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

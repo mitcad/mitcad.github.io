@@ -2,7 +2,7 @@
 
 Moves a sheet with its views and annotations to another place in its drawing; the other sheets keep their order around it. One undo step; the same place changes nothing.
 
-A command of [Moving a drawing sheet](../topics/moving-a-drawing-sheet.md). Run as `{"cmd": "move_drawing_sheet", …}`.
+A command of [Sheets](../topics/sheets.md). Run as `{"cmd": "move_drawing_sheet", …}`.
 
 ## Fields
 
@@ -29,19 +29,19 @@ drawing, sheet (its new place).
 
 `drawing`, `sheet` (its new place); undo step `Move Sheet3 of Drawing1`
 
-## Refusals and errors
-
-- The same place is no change and no undo step; a sheet the drawing does not have (either field) is refused.
-
 ## In the reference
+
+A drawing's sheets are in an order of the user's, numbered from 0. The order is the one the sheet tabs, the Drawings card's sheet rows, the `drawing` and `drawings` queries, the title blocks' sheet numbers (`1/3`) and `export_drawing` of all the sheets (the PDF's pages, the numbered SVG and DXF files) follow. A sheet is added with `add_drawing_sheet`, changed with `edit_drawing_sheet` and deleted with `delete_drawing_sheet` ([Drawings in the design](../topics/drawings-in-the-design.md)); these commands move, rename and copy whole sheets:
 
 ```json
 {"cmd": "move_drawing_sheet", "drawing": "D1", "sheet": 2, "to": 0}
+{"cmd": "renumber_drawing_sheets", "drawing": "D1"}
+{"cmd": "duplicate_drawing_sheet", "drawing": "D1", "sheet": 0}
 ```
 
-The whole sheet moves: its views, annotations and text notes, its size, template and title block; the other sheets keep their order around it (moved from 2 to 0, the sheets 0 and 1 become 1 and 2). View and annotation ids are the drawing's, so nothing that refers to them changes. The same place is no change and no undo step; a sheet the drawing does not have (either field) is refused. Undo puts the sheet back in one step, and the order is saved with the design.
+A cut sheet is neither duplicated, copied from nor pasted onto ([Copying and pasting drawing items](../topics/copying-and-pasting-drawing-items.md)).
 
 ## Also described in
 
-- [Moving a drawing sheet](../topics/moving-a-drawing-sheet.md)
-- [Renumbering a drawing's sheets](../topics/renumbering-a-drawings-sheets.md)
+- [Sheets](../topics/sheets.md)
+- [Sheets › Moving a sheet](../topics/sheets.md#moving-a-sheet)

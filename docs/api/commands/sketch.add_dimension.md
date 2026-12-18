@@ -2,7 +2,7 @@
 
 Adds a dimension, driving (with a parameter) or driven.
 
-A command of [Sketch commands](../topics/sketch-commands.md). Run as `{"cmd": "sketch.add_dimension", …}`.
+A command of [Sketch commands › Texts in exported files](../topics/sketch-commands.md#texts-in-exported-files). Run as `{"cmd": "sketch.add_dimension", …}`.
 
 ## Fields
 
@@ -30,20 +30,29 @@ A command of [Sketch commands](../topics/sketch-commands.md). Run as `{"cmd": "s
 }
 ```
 
+## Result
+
+Notes: adds the dimension, driving (with a parameter of its own) or driven; the result's `dimensions` has its id; undo step `Add Dimension to Sketch1`. A driving dimension the others already imply is refused ("the new dimension would over-constrain the sketch: … (it can be added as a driven dimension)"); one that conflicts is refused naming what blocks it (see [Sketch conflict messages as whole messages](../topics/sketch-commands.md#sketch-conflict-messages-as-whole-messages)). The point slots of `distance`, `horizontal_distance`, `vertical_distance` and `point_line_distance` take a line's or an arc's midpoint `c<n>:mid` (see [Sketch dimensions from a line's or an arc's midpoint](../topics/sketch-commands.md#sketch-dimensions-from-a-lines-or-an-arcs-midpoint))
+
+## Refusals and errors
+
+- A driving dimension the others already imply is refused ("the new dimension would over-constrain the sketch: … (it can be added as a driven dimension)"); one that conflicts is refused naming what blocks it (see [Sketch conflict messages as whole messages](../topics/sketch-commands.md#sketch-conflict-messages-as-whole-messages)).
+
 ## Also described in
 
-- [Sketch commands › Rounded corners of offsets and partly implied constraints](../topics/sketch-commands.md#rounded-corners-of-offsets-and-partly-implied-constraints)
-- [Sketch commands › Placed dimension values follow translated geometry](../topics/sketch-commands.md#placed-dimension-values-follow-translated-geometry)
-- [Sketch commands › Scaling a sketch](../topics/sketch-commands.md#scaling-a-sketch)
-- [Constraints and dimensions on control polygon segments](../topics/constraints-and-dimensions-on-control-polygon-segments.md)
-- [Arc sweep dimensions](../topics/arc-sweep-dimensions.md)
-- [Constraints and dimensions on Fit Point Spline handles](../topics/constraints-and-dimensions-on-fit-point-spline-handles.md)
-- [Tangent distance from a line that cuts the circle](../topics/tangent-distance-from-a-line-that-cuts-the-circle.md)
-- [A full circle keeps its cap past the radius](../topics/a-full-circle-keeps-its-cap-past-the-radius.md)
-- [Sketch dimensions from a line's or an arc's midpoint](../topics/sketch-dimensions-from-a-lines-or-an-arcs-midpoint.md)
-- [Equal spacing in sketches](../topics/equal-spacing-in-sketches.md)
-- [Signed point dimensions](../topics/signed-point-dimensions.md)
-- [Tangent dimensions between circles](../topics/tangent-dimensions-between-circles.md)
-- [Tangent dimensions to the far side](../topics/tangent-dimensions-to-the-far-side.md)
 - [References between the entries of a command array](../topics/references-between-the-entries-of-a-command-array.md)
 - [Point coordinates as expressions](../topics/point-coordinates-as-expressions.md)
+- [Sketch commands › Sketch dimensions from a line's or an arc's midpoint](../topics/sketch-commands.md#sketch-dimensions-from-a-lines-or-an-arcs-midpoint)
+- [Sketch commands › Partly implied and redundant constraints](../topics/sketch-commands.md#partly-implied-and-redundant-constraints)
+- [Sketch commands › Scaling a sketch](../topics/sketch-commands.md#scaling-a-sketch)
+- [Sketch commands › Linked Convert to Curve and Edit Convert to Curve](../topics/sketch-commands.md#linked-convert-to-curve-and-edit-convert-to-curve)
+- [Kinds of sketch constraints › Constraints and dimensions on control polygon segments](../topics/kinds-of-sketch-constraints.md#constraints-and-dimensions-on-control-polygon-segments)
+- [Kinds of sketch constraints › Constraints and dimensions on Fit Point Spline handles](../topics/kinds-of-sketch-constraints.md#constraints-and-dimensions-on-fit-point-spline-handles)
+- [Kinds of sketch dimensions › Arc sweep dimensions](../topics/kinds-of-sketch-dimensions.md#arc-sweep-dimensions)
+- [Kinds of sketch dimensions › Signed point dimensions](../topics/kinds-of-sketch-dimensions.md#signed-point-dimensions)
+- [Kinds of sketch dimensions › Tangent dimensions between circles](../topics/kinds-of-sketch-dimensions.md#tangent-dimensions-between-circles)
+- [Kinds of sketch dimensions › Tangent dimensions to the far side](../topics/kinds-of-sketch-dimensions.md#tangent-dimensions-to-the-far-side)
+- [Kinds of sketch dimensions › Tangent distance from a line that cuts the circle](../topics/kinds-of-sketch-dimensions.md#tangent-distance-from-a-line-that-cuts-the-circle)
+- [Kinds of sketch dimensions › A full circle keeps its cap past the radius](../topics/kinds-of-sketch-dimensions.md#a-full-circle-keeps-its-cap-past-the-radius)
+- [Kinds of sketch dimensions › Placed dimension values follow translated geometry](../topics/kinds-of-sketch-dimensions.md#placed-dimension-values-follow-translated-geometry)
+- [Equal spacing in sketches](../topics/equal-spacing-in-sketches.md)

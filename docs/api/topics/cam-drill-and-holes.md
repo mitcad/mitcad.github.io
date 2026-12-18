@@ -1,0 +1,54 @@
+# CAM: Drill and holes
+
+## Drilling
+
+`{"type": "drill", …}`:
+
+- `chip_break` (pecks that back off instead of leaving the hole) and `canned_cycle` (on by default: the holes may be written as the controller's canned cycle); whether cycles are written at all is the setup's `post.canned_cycles` (off by default). Probing the work zero (`probe_work_zero`, MillenniumOS' G6600) is passed to the post settings.
+- **Cycle Type** (`cycle`) picks the cycle; left out, `peck` and `chip_break` decide. `drill`: in one go (G81). `spot`: in one go, with `dwell` when given (G81 / G82). `dwell` (Counterboring): G82, refused without a `dwell` ("Counterboring dwells at the bottom: give it a Dwelling Period."). `peck`: full retract (G83). `chip_break`: partial retract (G73). `auto`: a spot drill tool spots; otherwise by depth over diameter, up to 1 in one go, up to 4 chip breaking, deeper full retract; `cam_operation_auto` gives its choice as `drill_cycle`.
+- `dwell` is in seconds (a dwell with pecks is refused); without canned cycles (or on a controller without G82) it is written as the dialect's dwell (`G4`) after each hole's bottom.
+- `peck_reduction` and `min_peck` (pecking cycles): each peck after the first is that much shorter, never shorter than the minimum (nor 0.05 mm); the pecks then differ, so they are written as moves, never as a canned cycle.
+- `tip_through` (Drill Tip Through Bottom) lowers the bottom by the drill's point length (`D / 2 / tan(point angle / 2)`; tools without a point angle: none) plus `break_through`.
+- On a lathe only the cycles `peck` / `chip_break` already say are allowed.
+- The cycle values `dwell`, `peck_reduction`, `min_peck` and `break_through` are checked when the operation is added or edited, and a parameter's rename rewrites them.
+
+## The holes of a setup's bodies
+
+`cam_holes` lists the holes and bosses of a milling setup's bodies whose axes lie along the setup's Z (within 0.1°), in work coordinates, the design unchanged; a lathe setup is refused.
+
+- `holes`: `{id, kind: hole|boss, body, occurrence, faces, center: [x, y], diameter, top, bottom, depth, end, partial, countersink, open, steps, thread, feature, feature_hole}`; `occurrence` the placement it is in (`"O1/O4"`, left out for the root's bodies and a nest's copies): a component placed twice gives each hole twice, alike.
+- `feature` and `feature_hole`: the Hole feature that made it (by its faces' names, a copy's or a thread's piece's too) and the hole's index there. `thread`: its Hole feature's thread `{designation ("M6x1 - 6H", " LH" when left handed), major, minor, pitch, hand: right|left, modelled, depth (from the hole's start; null: the whole wall), tapers}`, else null. A tapped hole whose modelled thread took its wall's face is found by the bore the Hole feature measured before the thread, while that bore is still in the body (empty out to its wall, material around it): not after a later feature filled it, moved the body or cut a wider hole there, nor when the kernel cannot tell.
+- The pieces of a split face are one wall; coaxial walls meeting end to end (or across a cone that meets both) are one hole with `steps` from the top down (`{diameter, top, bottom}`): a counterbore over its hole, a counter-drill. A hole's `diameter` is its smallest step, a boss's its largest.
+- `end` (a hole's; a boss's null): `drill_point` when a cone on its axis meets its lowest wall's bottom, `through` when there is no material just under that bottom on the axis (a floor thinner than 0.02 mm is a break-out), else `flat`.
+- `partial`: a wall's area is less than 98% of a whole turn (an open side at an edge). `countersink`: a cone meets the top.
+- `open`: no material just over the top, so a tool comes to it from the setup's side (false: drilled from the other side, under a ledge). With a kernel that cannot test points it is true only when the top is the body's highest point, else null (not known); `through` likewise only when the bottom is the body's lowest point.
+- The order: holes before bosses, by diameter, then from the highest top, then by Y and X.
+- `groups`: alike holes (the same kind, steps, end, partial, countersink, open and thread with its depth): `{kind, diameter, depth, top, end, thread, steps, partial, count, holes}`, `holes` their ids.
+- With a drilling, `operation` (the one edited) and/or `changes` (its fields as `cam_operation_edit` takes them; a new one's with `kind` and `tool`, as `cam_operation_auto`), the answer also has `drilled`: `{picked, added}` the ids of the holes it picks and its Hole Selection adds, or `{error}` with the rule's refusal, and its `fix` where one is known: `{bottom}` for a found blind hole too shallow, the deepest Bottom (work Z, rounded up to 0.01 mm) that keeps the tip in every found blind hole. The Drill panel offers it as a button.
+- With `tool_search` (`{smaller, larger, skip}`: how much smaller and larger a drill may be than the holes, 0.1 and 0.5 mm when left out, and the places not searched: `setup`, `machine`, `crib`, a library as `user/<file id>` or `project/<file id>`), a drilling's answer also has `tool`: the drill for its holes from those places in their order (`{sources, holes, diameters, threaded, smaller, larger, pick, short, message}`, a `pick` with its place, name, diameter, flute length and the flute length needed).
+
+## Hole Selection on Drill
+
+A drilling's `kind` takes `holes` (left out: the picks alone): `{mode, min, max, same_depth, same_top, partial}`. The holes it finds in the setup's bodies (`cam_holes`) are drilled after the picked ones, found again whenever the model changes (a new hole of the rule makes the drilling out of date; Generate drills it).
+
+- `mode: same_diameter`: every hole with the diameter of a picked hole (a pick of a hole's wall; a pick of a point or an edge compares with nothing). `min` and `max` are refused with it ("Same Diameter takes the picked holes' diameter: leave the diameters out.").
+- `mode: diameter_range`: every hole from `min` to `max` (a hole's smallest step; either may be left out, not both: "Diameter Range needs a smallest or a largest diameter."; any length, a parameter's expression); no pick needed.
+- `mode: same_thread`: every hole with the thread of a picked tapped hole, whatever its drawn diameter (all the M6 holes; Make Hole Operations' tapped groups); `min` and `max` are refused with it ("Same Thread takes the picked holes' thread: leave the diameters out.").
+- `same_depth`, `same_top` (Only Same Hole Depth, Only Same Z Top Height): only holes as deep as, or with their top level with, a picked hole; refused with no hole picked.
+- `partial` (Include Partial Holes): holes whose wall is not a whole turn too; left out by default.
+- A hole is added only when it is `open` (no material over its top from the setup's side); never a boss. Each added hole is a `point` input on its drilled wall (its smallest step) with its placement's occurrence, so Auto Bottom from a blind wall works as for a picked hole (a modelled thread's bore, which has no face: a fixed point on its axis, so it needs Bottom set); a drilling has one Bottom, so holes of different depths need Bottom set or Only Same Hole Depth.
+- With a Bottom given, a found blind hole that the drill's tip would go deeper than (the Bottom, lowered by the point and Break-Through Depth with Drill Tip Through Bottom) is refused, at Generate and in `cam_holes`' `drilled`: "Hole Selection found a hole 6 mm deep at X45 Y30: the drilling's Bottom goes deeper. ..." A drill-pointed hole lets the tip go past its wall by the drill's point length. Picked holes are not checked.
+- Refused on a lathe setup. A parameter's rename rewrites `min` and `max`.
+
+## Make Hole Operations
+
+`cam_hole_plan` gives Make Hole Operations' plan for a milling setup, ready for `cam_operation_add`; nothing is changed:
+
+- `rows`: the setup's holes in groups (as `cam_holes`' `groups`) within `min` and `max`, each `{group, count, holes, diameter, drill_diameter, thread, depth, end, top, steps, tool, ticked, number, reason, note}`: `tool` the drill the rule of `cam_holes`' `tool_search` picks for it (a tapped group its tap drill), `number` the machine's tool number when the tool is the setup's or the machine's (or the one chosen in `tools`), `ticked` false for a group in `skip_groups` or with a `reason` it is not drilled here ("Partial holes (cut open at an edge): not drilled here.", "Not open from this setup's side.", "No drill this large (the largest searched is Ø…): use a Pocket or a Bore."), `note` for a tapped group ("…: tap drill only, tapping later.") or a stepped one ("Stepped (counterbore Ø…): drilled only, the counterbore later.").
+- `operations`: one Spot for the ticked groups at each top (with `spot`, to the Spot Diameter), before them, then one Drill a group, kept to it by its Hole Selection (`same_diameter`, or `same_thread` when tapped, with `same_depth` and `same_top`), drills of one tool together; a group without a tool gets an operation without one (tool 0), flagged.
+- `spot`: the Spot's tool, `{pick, short, make, diameter, depth, number, stock_above, left_out, flute_needed, message}` (`null` without a Spot): `pick` the tool chosen (a spot drill at hand, a chamfer mill at hand, then the libraries'), `depth` its cone's depth for the Spot Diameter, `number` the machine number the Spot takes; `tools`: the tools to put in the machine first (`{machine, tool, from, words}`): a crib's or a library's pick as it is, else one made to the holes, its name saying to check it. A new tool without speeds gets the calculator's for the setup's stock material (or `material`), flood.
+- `message`: in words ("No holes to drill in this setup's range.", "3 operations for 2 groups of holes. 1 tool put in the machine, 1 of them made to the holes: check it before posting.", and, with no Stock Material, what the made tools' speeds are for).
+
+Refused: an unknown setup, a lathe setup, an unknown field.
+
+The flutes reach from the stock top: the planned operations set no Top, so Generate measures their depth from the stock top and refuses a tool whose flutes are shorter ("The hole is deeper than the tool's flutes are long."). A group's `flute_needed` (its drill's) is the holes' bottom below the stock top, with the drill's point and, through, the break-through; a drill whose flutes reach only from the holes' top is `short`. The Spot's is its cone's depth plus `stock_above`, how far the lowest spotted top is under the stock top (left out when flush): a spot tool too short is passed over, named in `short` and in the message; with none other, `make` gives the flutes a spot drill made for the Spot needs. A `spot_tool` chosen too short leaves the Spot out (`left_out`, the number of Spots left out) with words in `spot`'s `message`, rather than a Spot that fails Generate.

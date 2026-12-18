@@ -7,11 +7,11 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="sketchremove"><code>sketch.remove</code></h1>
 <p>Removes points, curves, texts, constraints, dimensions, patterns and offsets, with what depends on them.</p>
-<p>A command of <a href="../topics/sketch-commands.html">Sketch commands</a>. Run as <code>{&quot;cmd&quot;: &quot;sketch.remove&quot;, …}</code>.</p>
+<p>A command of <a href="../topics/sketch-commands.html#texts-in-exported-files">Sketch commands › Texts in exported files</a>. Run as <code>{&quot;cmd&quot;: &quot;sketch.remove&quot;, …}</code>.</p>
 <h2 id="fields">Fields</h2>
 <div class="table"><table>
 <thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
@@ -29,24 +29,25 @@
   &quot;sketch&quot;: &quot;F1&quot;
 }</code></pre>
 <h2 id="result">Result</h2>
-<p>Notes: a point takes the curves that use it, a curve its points no other curve uses, except a point a projection made for itself (see A projection's own point stays); constraints and dimensions on removed entities go too; a curve or point a derived offset computes (a spline or ellipse chain's) is refused alone (<code>… follows offset k6; select all of the offset's curves to delete them together, or use Convert to Unlinked Sketch Geometry</code>), its source goes with the offset; all of a derived offset's curves (its results and round corners) picked, with or without their points, go with its record, so that nothing makes them again (see Deleting a derived offset's whole result); an offset (<code>k8</code>) removed leaves its curves as plain sketch geometry, no longer tied to its source (see <code>offsets</code> in the sketch definition); a pattern (<code>k5</code>) removed leaves its originals and copies where they are as plain sketch geometry (Free Pattern), and a pattern's copy removed leaves its instance out of the pattern (<code>skipped</code>, see <code>patterns</code> in the sketch definition); a projected point that a curve of the sketch's own uses (its end, its centre or another of its points) stays as an ordinary point of that curve, only its projection goes (see Deleting a projected point a curve uses)</p>
+<p>Notes: a point takes the curves that use it, a curve its points no other curve uses, except a point a projection made for itself (<a href="../topics/sketch-commands.html#a-projections-own-point-stays">A projection's own point stays</a>); constraints and dimensions on removed entities go too; a curve or point a derived offset computes (a spline or ellipse chain's) is refused alone (<code>… follows offset k6; select all of the offset's curves to delete them together, or use Convert to Unlinked Sketch Geometry</code>), its source goes with the offset; all of a derived offset's curves (its results and round corners) picked, with or without their points, go with its record, so that nothing makes them again (<a href="../topics/sketch-commands.html#deleting-a-derived-offsets-whole-result">Deleting a derived offset's whole result</a>); an offset (<code>k8</code>) removed leaves its curves as plain sketch geometry, not tied to its source (see <code>offsets</code> in <a href="../topics/feature-definitions.html#sketch">the sketch definition</a>); a pattern (<code>k5</code>) removed leaves its originals and copies where they are as plain sketch geometry (Free Pattern), and a pattern's copy removed leaves its instance out of the pattern (<code>skipped</code>, see <code>patterns</code> in <a href="../topics/feature-definitions.html#sketch">the sketch definition</a>); a projected point that a curve of the sketch's own uses (its end, its centre or another of its points) stays as an ordinary point of that curve, only its projection goes (<a href="../topics/projections.html#deleting-a-projected-point-a-curve-uses">Deleting a projected point a curve uses</a>)</p>
 <h2 id="refusals-and-errors">Refusals and errors</h2>
 <ul>
-<li>a point takes the curves that use it, a curve its points no other curve uses, except a point a projection made for itself (see A projection's own point stays); constraints and dimensions on removed entities go too; a curve or point a derived offset computes (a spline or ellipse chain's) is refused alone (<code>… follows offset k6; select all of the offset's curves to delete them together, or use Convert to Unlinked Sketch Geometry</code>), its source goes with the offset; all of a derived offset's curves (its results and round corners) picked, with or without their points, go with its record, so that nothing makes them again (see Deleting a derived offset's whole result); an offset (<code>k8</code>) removed leaves its curves as plain sketch geometry, no longer tied to its source (see <code>offsets</code> in the sketch definition); a pattern (<code>k5</code>) removed leaves its originals and copies where they are as plain sketch geometry (Free Pattern), and a pattern's copy removed leaves its instance out of the pattern (<code>skipped</code>, see <code>patterns</code> in the sketch definition); a projected point that a curve of the sketch's own uses (its end, its centre or another of its points) stays as an ordinary point of that curve, only its projection goes (see Deleting a projected point a curve uses)</li></ul>
+<li>a point takes the curves that use it, a curve its points no other curve uses, except a point a projection made for itself (<a href="../topics/sketch-commands.html#a-projections-own-point-stays">A projection's own point stays</a>); constraints and dimensions on removed entities go too; a curve or point a derived offset computes (a spline or ellipse chain's) is refused alone (<code>… follows offset k6; select all of the offset's curves to delete them together, or use Convert to Unlinked Sketch Geometry</code>), its source goes with the offset; all of a derived offset's curves (its results and round corners) picked, with or without their points, go with its record, so that nothing makes them again (<a href="../topics/sketch-commands.html#deleting-a-derived-offsets-whole-result">Deleting a derived offset's whole result</a>); an offset (<code>k8</code>) removed leaves its curves as plain sketch geometry, not tied to its source (see <code>offsets</code> in <a href="../topics/feature-definitions.html#sketch">the sketch definition</a>); a pattern (<code>k5</code>) removed leaves its originals and copies where they are as plain sketch geometry (Free Pattern), and a pattern's copy removed leaves its instance out of the pattern (<code>skipped</code>, see <code>patterns</code> in <a href="../topics/feature-definitions.html#sketch">the sketch definition</a>); a projected point that a curve of the sketch's own uses (its end, its centre or another of its points) stays as an ordinary point of that curve, only its projection goes (<a href="../topics/projections.html#deleting-a-projected-point-a-curve-uses">Deleting a projected point a curve uses</a>)</li></ul>
 <h2 id="also-described-in">Also described in</h2>
 <ul>
-<li><a href="../topics/feature-definitions.html#sketch">Feature definitions › sketch</a></li>
+<li><a href="../topics/feature-definitions.html#patterns-of-a-sketch">Feature definitions › sketch › Patterns of a sketch</a></li>
+<li><a href="../topics/feature-definitions.html#offsets-of-a-sketch">Feature definitions › sketch › Offsets of a sketch</a></li>
 <li><a href="../topics/sketch-commands.html#remove-point-on-a-spline">Sketch commands › Remove Point on a spline</a></li>
-<li><a href="../topics/deleting-a-projected-point-a-curve-uses.html">Deleting a projected point a curve uses</a></li>
-<li><a href="../topics/sketch-offsets-to-both-sides-two-sides-and-symmetric.html">Sketch offsets to both sides: Two Sides and Symmetric</a></li>
-<li><a href="../topics/a-lines-or-an-arcs-midpoint-as-a-constraints-point.html">A line's or an arc's midpoint as a constraint's point</a></li>
-<li><a href="../topics/projection-link-of-projected-geometry-and-what-a-projection-reused.html">Projection Link of projected geometry, and what a projection reused</a></li>
-<li><a href="../topics/a-projections-own-point-stays.html">A projection's own point stays</a></li>
-<li><a href="../topics/deleting-a-derived-offsets-whole-result.html">Deleting a derived offset's whole result</a></li>
-<li><a href="../topics/equal-spacing-in-sketches.html">Equal spacing in sketches</a></li>
-<li><a href="../topics/copy-and-paste-of-sketch-geometry.html">Copy and paste of sketch geometry</a></li>
-<li><a href="../topics/sketch-blocks.html">Sketch blocks</a></li></ul>
+<li><a href="../topics/sketch-commands.html#copy-and-paste-of-sketch-geometry">Sketch commands › Copy and paste of sketch geometry</a></li>
+<li><a href="../topics/sketch-commands.html#sketch-offsets-to-both-sides">Sketch commands › Sketch offsets › Sketch offsets to both sides</a></li>
+<li><a href="../topics/sketch-commands.html#deleting-a-derived-offsets-whole-result">Sketch commands › Sketch offsets › Deleting a derived offset's whole result</a></li>
+<li><a href="../topics/sketch-commands.html#a-projections-own-point-stays">Sketch commands › A projection's own point stays</a></li>
+<li><a href="../topics/sketch-commands.html#sketch-blocks">Sketch commands › Sketch blocks</a></li>
+<li><a href="../topics/projections.html#deleting-a-projected-point-a-curve-uses">Projections › Deleting a projected point a curve uses</a></li>
+<li><a href="../topics/projections.html#projection-link-of-projected-geometry-and-what-a-projection-reused">Projections › Projection Link of projected geometry, and what a projection reused</a></li>
+<li><a href="../topics/kinds-of-sketch-constraints.html#a-lines-or-an-arcs-midpoint-as-a-constraints-point">Kinds of sketch constraints › A line's or an arc's midpoint as a constraint's point</a></li>
+<li><a href="../topics/equal-spacing-in-sketches.html">Equal spacing in sketches</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

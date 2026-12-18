@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="timeline"><code>timeline</code></h1>
 <p>Lists the features in timeline order with their status, errors, warnings and notices, the timeline marker and the groups: what the timeline shows.</p>
@@ -19,30 +19,30 @@
   &quot;query&quot;: &quot;timeline&quot;
 }</code></pre>
 <h2 id="result">Result</h2>
-<p><code>marker</code>, <code>groups</code> (when any: <code>name</code>, <code>features</code> in timeline order) and <code>features</code>: <code>uid</code>, <code>name</code>, <code>type</code>, <code>suppressed</code>, <code>status</code> (<code>ok</code>, <code>warning</code>, <code>error</code>, <code>suppressed</code>, <code>rolled_back</code>, <code>pending</code> before the first recompute), <code>error</code> (only the error of a failed feature, null otherwise), <code>level</code> (<code>error</code>, <code>warning</code>, <code>info</code> for an import note alone, or null), <code>acknowledged</code> (true for a warning the user acknowledged, left out otherwise; see <a href="../topics/commands.html#acknowledged-warnings">Acknowledged warnings</a>) and <code>notices</code> (when any: the error, the warnings and the import note with their levels; see Notices), <code>import</code> (what the importer said about it, when it did: a fallback, a partial item, a placeholder; see <a href="../topics/import-and-export.html#the-imports-outcomes-on-the-timeline">The import's outcomes on the timeline</a>), <code>component</code> (when not the root), <code>made_component</code> (for a feature that makes a component, a new-component operation or Component from Bodies: that component, which its bodies are in; the timeline marks the feature in its colour; see Features that follow an operation change), for a sketch before the marker <code>dof</code> (0 when fully constrained) and <code>project_again</code> (how many of its linked projections <a href="../topics/sketch-commands.html#project-again">Project Again</a> repairs; left out when none), for a sketch or construction feature <code>visible</code> and <code>visible_set</code> (its light bulb was set), for a feature that uses sketches <code>sketches</code> (their uids in timeline order: profiles, paths, guides, curves or points it refers to, also while it is suppressed or after the marker; the browser lists the feature under each)</p>
+<p><code>marker</code>, <code>groups</code> (when any: <code>name</code>, <code>features</code> in timeline order) and <code>features</code>: <code>uid</code>, <code>name</code>, <code>type</code>, <code>suppressed</code>, <code>status</code> (<code>ok</code>, <code>warning</code>, <code>error</code>, <code>suppressed</code>, <code>rolled_back</code>, <code>pending</code> before the first recompute), <code>error</code> (only the error of a failed feature; null otherwise), <code>level</code> (<code>error</code>, <code>warning</code>, <code>info</code> for an import note alone, or null), <code>acknowledged</code> (true for a warning the user acknowledged, left out otherwise; see <a href="../topics/acknowledged-warnings.html">Acknowledged warnings</a>) and <code>notices</code> (when any: the error, the warnings and the import note with their levels; see <a href="../topics/notices.html">Notices</a>), <code>import</code> (what the importer said about it, when it did: a fallback, a partial item, a placeholder; see <a href="../topics/import-and-export.html#the-imports-outcomes-on-the-timeline">The import's outcomes on the timeline</a>), <code>component</code> (when not the root), <code>made_component</code> (for a feature that makes a component, a new-component operation or Component from Bodies: that component, which its bodies are in; the timeline marks the feature in its colour; see <a href="../topics/features-that-follow-an-operation-change.html">Features that follow an operation change</a>), for a sketch before the marker <code>dof</code> (0 when fully constrained) and <code>project_again</code> (how many of its linked projections <a href="../topics/projections.html#project-again">Project Again</a> repairs; left out when none), for a sketch or construction feature <code>visible</code> and <code>visible_set</code> (its light bulb was set), for a feature that uses sketches <code>sketches</code> (their uids in timeline order: profiles, paths, guides, curves or points it refers to, also while it is suppressed or after the marker; the browser lists the feature under each), for a <a href="../topics/curve-features.html">curve feature</a> <code>curve_feature</code> (true; left out otherwise)</p>
 <h2 id="also-described-in">Also described in</h2>
 <ul>
 <li><a href="../topics/identities-and-names.html#faces-edges-and-vertices-a-sketch-change-renamed">Identities and names › Faces, edges and vertices a sketch change renamed</a></li>
+<li><a href="../topics/bindings-values-from-expressions.html">Bindings: values from expressions</a></li>
 <li><a href="../topics/feature-definitions.html">Feature definitions</a></li>
-<li><a href="../topics/feature-definitions.html#profile-references-after-a-sketch-change">Feature definitions › Profile references after a sketch change</a></li>
 <li><a href="../topics/commands.html">Commands</a></li>
-<li><a href="../topics/commands.html#acknowledged-warnings">Commands › Visibility and display › Acknowledged warnings</a></li>
-<li><a href="../topics/commands.html#a-sketch-that-stays-shown-when-a-feature-uses-it">Commands › Visibility and display › A sketch that stays shown when a feature uses it</a></li>
-<li><a href="../topics/sketch-commands.html">Sketch commands</a></li>
-<li><a href="../topics/sketch-commands.html#project-again">Sketch commands › Project Again</a></li>
-<li><a href="../topics/import-and-export.html#the-imports-outcomes-on-the-timeline">Import and export › The import's outcomes on the timeline</a></li>
-<li><a href="../topics/reference-faces-and-reference-edges.html">Reference Faces and Reference Edges</a></li>
-<li><a href="../topics/geometry-links-between-components-in-the-timeline.html">Geometry links between components in the timeline</a></li>
-<li><a href="../topics/a-sketchs-own-warnings-in-the-sketch-query.html">A sketch's own warnings in the sketch query</a></li>
-<li><a href="../topics/whole-bodies-of-other-components-in-an-automatic-cut-scope.html">Whole bodies of other components in an automatic cut scope</a></li>
-<li><a href="../topics/where-a-sketch-of-a-component-placed-several-times-was-made.html">Where a sketch of a component placed several times was made</a></li>
-<li><a href="../topics/project-sketch-again-a-whole-sketch-projected-brought-up-to-date.html">Project Sketch Again: a whole sketch projected brought up to date</a></li>
+<li><a href="../topics/features-that-follow-an-operation-change.html">Features that follow an operation change</a></li>
+<li><a href="../topics/auto-fix.html">Auto Fix</a></li>
 <li><a href="../topics/errors-message-places-and-detail.html">Errors: message, places and detail</a></li>
 <li><a href="../topics/errors.html">Errors</a></li>
-<li><a href="../topics/bindings-values-from-expressions.html">Bindings: values from expressions</a></li>
 <li><a href="../topics/notices.html">Notices</a></li>
-<li><a href="../topics/auto-fix.html">Auto Fix</a></li></ul>
+<li><a href="../topics/sketch-commands.html#where-a-sketch-of-a-component-placed-several-times-was-made">Sketch commands › Where a sketch of a component placed several times was made</a></li>
+<li><a href="../topics/sketch-queries.html#the-sketch-query">Sketch queries › The sketch query</a></li>
+<li><a href="../topics/sketch-queries.html#a-sketchs-own-warnings">Sketch queries › The sketch query › A sketch's own warnings</a></li>
+<li><a href="../topics/feature-definitions.html#linked-and-detached-references">Feature definitions › reference_faces, reference_edges › Linked and detached references</a></li>
+<li><a href="../topics/profiles.html#profile-references-after-a-sketch-change">Profiles › Profile references after a sketch change</a></li>
+<li><a href="../topics/projections.html#project-again">Projections › Project Again</a></li>
+<li><a href="../topics/projections.html#project-sketch-again">Projections › Project Sketch Again</a></li>
+<li><a href="../topics/feature-definitions.html#a-3d-sketch-in-the-timeline-and-the-browser">Feature definitions › spatial_sketch › A 3D sketch in the timeline and the browser</a></li>
+<li><a href="../topics/curve-features.html">Curve features</a></li>
+<li><a href="../topics/feature-definitions.html#whole-bodies-of-other-components-in-an-automatic-cut-scope">Feature definitions › Assembly scope for Extrude Cut › Whole bodies of other components in an automatic cut scope</a></li>
+<li><a href="../topics/geometry-links-between-components-in-the-timeline.html">Geometry links between components in the timeline</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

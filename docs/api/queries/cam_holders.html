@@ -7,11 +7,11 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="cam_holders"><code>cam_holders</code></h1>
 <p>Lists the tool holders of the holder library (spindle tapers BT30, BT40, BT50, TTS with ER, DC16 and drill chuck noses) with their revolved outlines, or gives the holder a name such as BT40-ER32-70 makes; also the holders of the user's own saved from bodies.</p>
-<p>A query of <a href="../topics/cam-a-turning-tools-insert-and-holder.html">CAM: a turning tool's insert and holder</a>. Asked as <code>{&quot;query&quot;: &quot;cam_holders&quot;, …}</code>.</p>
+<p>A query of <a href="../topics/cam-tool-shapes-holders-machine-tables-and-fixtures.html">CAM: tool shapes, holders, machine tables and fixtures</a>. Asked as <code>{&quot;query&quot;: &quot;cam_holders&quot;, …}</code>.</p>
 <h2 id="fields">Fields</h2>
 <div class="table"><table>
 <thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
@@ -22,12 +22,12 @@
 <h2 id="example">Example</h2>
 <p>The reference has no example of it.</p>
 <h2 id="result">Result</h2>
-<p>The holder library (docs/cam.md &quot;The holder library&quot;): <code>{holders, tapers, systems, max_gauge_length}</code>: the common holders, each <code>{name, taper, system, kind (&quot;collet_chuck&quot;, &quot;drill_chuck&quot;), gauge_length, grips: [min, max], nose_length, profile}</code> (<code>profile</code>: the revolved outline, <code>[r, h]</code> mm from the holder's nose up to the gauge line, starting and ending on the axis), the tapers <code>{name, flange_diameter, flange_height, systems: [{name, min_gauge_length}]}</code> and the nose systems <code>{name, kind, nose_diameter, nose_length, grips}</code>. With <code>name</code> (<code>BT40-ER32-70</code>, any spelling): <code>{holder}</code>, the holder it makes; refused in words when the library cannot make it (&quot;A BT40 ER32 holder needs a gauge length of 63.5 to 400 mm.&quot;) or the name is not written as taper, system and gauge length. <code>cam_tool_put</code> keeps such a name as the library writes it and refuses one the library cannot make (&quot;Tool 1: The holder library has no ER50 on BT30: …&quot;); any other holder name is kept as given. <code>own</code> (TL6b): the holders of the user's own saved from bodies, the design's then the user's library's not in it, each <code>{name, id, gauge_length, diameter, in_design, library (&quot;design&quot; or &quot;user&quot;), path}</code>; <code>own_folder</code>: the user's library's holders folder (<code>cam/holders</code>, made when the first is saved; null without a user library); with <code>name</code> one of them is given first (<code>{holder: {name, profile, gauge_length, own: true}}</code>, the name case and spaces free)</p>
+<p>The holder library (docs/cam.md &quot;The holder library&quot;): <code>{holders, tapers, systems, max_gauge_length}</code>: the common holders, each <code>{name, taper, system, kind (&quot;collet_chuck&quot;, &quot;drill_chuck&quot;), gauge_length, grips: [min, max], nose_length, profile}</code> (<code>profile</code>: the revolved outline, <code>[r, h]</code> mm from the holder's nose up to the gauge line, starting and ending on the axis), the tapers <code>{name, flange_diameter, flange_height, systems: [{name, min_gauge_length}]}</code> and the nose systems <code>{name, kind, nose_diameter, nose_length, grips}</code>. With <code>name</code> (<code>BT40-ER32-70</code>, any spelling): <code>{holder}</code>, the holder it makes; refused in words when the library cannot make it (&quot;A BT40 ER32 holder needs a gauge length of 63.5 to 400 mm.&quot;) or the name is not written as taper, system and gauge length. <code>cam_tool_put</code> keeps such a name as the library writes it and refuses one the library cannot make (&quot;Tool 1: The holder library has no ER50 on BT30: …&quot;); any other holder name is kept as given. <code>own</code>: the holders of the user's own saved from bodies, the design's then the user's library's not in it, each <code>{name, id, gauge_length, diameter, in_design, library (&quot;design&quot; or &quot;user&quot;), path}</code>; <code>own_folder</code>: the user's library's holders folder (<code>cam/holders</code>, made when the first is saved; null without a user library); with <code>name</code> one of them is given first (<code>{holder: {name, profile, gauge_length, own: true}}</code>, the name case and spaces free)</p>
 <h2 id="refusals-and-errors">Refusals and errors</h2>
 <ul>
 <li>With <code>name</code> (<code>BT40-ER32-70</code>, any spelling): <code>{holder}</code>, the holder it makes; refused in words when the library cannot make it (&quot;A BT40 ER32 holder needs a gauge length of 63.5 to 400 mm.&quot;) or the name is not written as taper, system and gauge length.</li>
 <li><code>cam_tool_put</code> keeps such a name as the library writes it and refuses one the library cannot make (&quot;Tool 1: The holder library has no ER50 on BT30: …&quot;); any other holder name is kept as given.</li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

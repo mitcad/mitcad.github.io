@@ -2,7 +2,7 @@
 
 Adds a motion link: one joint's motion follows another's.
 
-A command of [Motion links](../topics/motion-links.md). Run as `{"cmd": "add_motion_link", …}`.
+A command of [Motion links › Motion link commands and queries](../topics/motion-links.md#motion-link-commands-and-queries). Run as `{"cmd": "add_motion_link", …}`.
 
 ## Fields
 
@@ -46,5 +46,5 @@ uid, name, parameters, state, solved.
 ## Also described in
 
 - [Commands › Timeline and parameters › Feature names are not unique](../topics/commands.md#feature-names-are-not-unique)
-- [Motion links](../topics/motion-links.md)
-- [Gears](../topics/gears.md)
+- [Gears › gear](../topics/gears.md#gear)
+- [Motion links › Motion link commands and queries](../topics/motion-links.md#motion-link-commands-and-queries)

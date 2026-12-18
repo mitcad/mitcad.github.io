@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drawn rectangles edited as one – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
+<main>
+<h1 id="drawn-rectangles-edited-as-one">Drawn rectangles edited as one</h1>
+<p>A rectangle drawn with <code>add_drawing_annotation</code> <code>&quot;type&quot;: &quot;rectangle&quot;</code> (four <code>line</code>s, ids from the next free one on, in one undo step) ties its four lines: each line's file form and <code>drawing</code> query entry carries <code>&quot;rectangle&quot;: &lt;id&gt;</code>, the id of its first side (the command's <code>annotation</code>). The sides, in the order of their ids, run around from the first corner, each starting where the one before ends. Lines drawn alone, and four lines stored without the tie (a file that has none), have no <code>rectangle</code> (left out of the file), and stay separate lines.</p>
+<p><strong>Its corners.</strong> <code>edit_drawing_annotation</code> with <code>annotation</code> any of its sides and <code>&quot;rectangle&quot;: [[x1, y1], [x2, y2]]</code>, its first and third corner on the sheet (mm), draws all four sides anew along the sheet's axes, from the first corner on as <code>add_drawing_annotation</code> does, each keeping its id and pen, the tie kept; one undo step <code>Edit rectangle &lt;id&gt; of &lt;drawing&gt;</code>, answered <code>{&quot;drawing&quot;, &quot;annotation&quot;, &quot;annotations&quot;: [its four ids]}</code>. Drawn in a view: a corner left where it is drawn now keeps its reference, a moved one drops it; or <code>refs</code>, four picks or nulls, one per corner (the corner each side starts at), checked as a new rectangle's are. Refused in words: an item that is no side of a rectangle (&quot;only a rectangle drawn with the Rectangle tool takes its corners&quot;), a rectangle one of whose sides is gone or was edited alone (&quot;the rectangle has lost a side: its lines are edited one by one&quot;), two corners on one side (&quot;a rectangle has a width and a height: …&quot;), other fields than <code>refs</code> beside it, <code>refs</code> on the sheet or not four.</p>
+<p><strong>Its sides.</strong> <code>move</code> on each of the four (the sheet's selection drag, one batch) moves the rectangle whole, the tie kept. A side given new <code>points</code> alone becomes a line of its own (its <code>rectangle</code> dropped); pen edits keep it. Copies (paste, Duplicate Sheet) tie their sides to the copy of the first side; a side copied without it is a line of its own. Prints and exports draw the sides as lines.</p>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;add_drawing_annotation&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;sheet&quot;: 0, &quot;type&quot;: &quot;rectangle&quot;,
+ &quot;points&quot;: [[20, 30], [60, 50]]}
+{&quot;cmd&quot;: &quot;edit_drawing_annotation&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;annotation&quot;: 3,
+ &quot;rectangle&quot;: [[20, 30], [80, 70]]}</code></pre>
+<p>A drawn circle (a whole arc) is edited by its <code>points</code>: the application's centre grip sends [new centre, its point moved along, the same], a quadrant grip [centre, the grip's place, the same]; it stays whole.</p>
+<p>The application: app/COMMANDS.md.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
+</body>
+</html>

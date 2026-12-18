@@ -11,7 +11,7 @@ A query of [Assembly paths](../topics/assembly-paths.md). Asked as `{"query": "a
 | `body` |  |  |  |  | (the body that moves, as `measure` takes a body: a uid or name, or `{"body", "occurrence"}` for an occurrence's body as that occurrence places it, by ids or names) |
 | `against` | value | mm or rad | `20` | no | (the bodies it moves past, the same way; at least one), and either `slide` {`direction` (a vector in the design's coordinates, or an axis reference whose direction is taken: `"z"`, a construction… |
 | `tolerance` | value | mm | `0.001` | no | (mm of motion of the body's farthest point, 0.000 001 to 1, default 0.001) |
-| `min_volume` | value | mm³ | `1e-6` | no | (mm³, the smallest overlap that counts, as `interference`'s; default 1e-6) |
+| `min_volume` | value | mm³ | `1e-6` | no | (mm³, the smallest overlap that counts, as `interference`'s; zero or more, default 1e-6) |
 | `max_probes` |  |  | `no limit` | no | (1 to 1 000 000 positions measured at most; default no limit) and `time_limit` (s the search may measure, more than 0 to 86 400; default 300) |
 
 The fields as the reference lists them; a blank Required means it does not say.
@@ -74,7 +74,7 @@ The fields as the reference lists them; a blank Required means it does not say.
 
 ## In the reference
 
-The `assembly_path` query checks the way a body goes into place, where `interference` checks bodies only where they are: the body is slid along a direction or turned about an axis, and the answer gives the first position where it runs into one of the other bodies (a contact deeper than the tolerance), the bodies and faces that meet there, and the clearance along the path. A push-fit peg slid into its hole, a part with a lug tried past a rim, a keyed part turned from its key angle. It runs on the exact shapes and changes nothing.
+The `assembly_path` query checks the way a body goes into place, where `interference` checks bodies only where they are: the body is slid along a direction or turned about an axis, and the answer gives the first position where it runs into one of the other bodies (a contact deeper than the tolerance), the bodies and faces that meet there, and the clearance along the path. A push-fit peg slid into its hole, a component with a lug tried past a rim, a keyed component turned from its key angle. It runs on the exact shapes and changes nothing.
 
 ```json
 {"query": "assembly_path", "body": "Peg", "against": ["Plate"], "slide": {"direction": [0, 0, -1], "distance": 10}, "steps": 10}
@@ -83,6 +83,7 @@ The `assembly_path` query checks the way a body goes into place, where `interfer
 
 ## Also described in
 
-- [Assembly paths](../topics/assembly-paths.md)
 - [Long live queries as model jobs](../topics/long-live-queries-as-model-jobs.md)
-- [Interference where the design places the bodies](../topics/interference-where-the-design-places-the-bodies.md)
+- [Interference](../topics/interference.md)
+- [Assembly paths](../topics/assembly-paths.md)
+- [Interference checks › Interference where the design places the bodies](../topics/interference-checks.md#interference-where-the-design-places-the-bodies)

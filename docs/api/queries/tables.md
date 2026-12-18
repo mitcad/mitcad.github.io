@@ -18,7 +18,7 @@ The reference has no example of it.
 
 ## Result
 
-`tables`: each with `name`, `comment`, `columns`, `rows`, `used_by` (the parameters that use it), `problems` (first cells more than one row has: lookups find the first)
+`tables`: each with `name`, `comment`, `columns`, `rows`, `used_by` (the parameters that use it, also by a column as their allowed values), `problems` (first cells more than one row has: lookups find the first)
 
 ## In the reference
 
@@ -29,5 +29,6 @@ The other queries:
 
 ## Also described in
 
-- [Configurations and tables](../topics/configurations-and-tables.md)
+- [Parameters › Formula assistance](../topics/parameters.md#formula-assistance)
 - [Tables](../topics/tables.md)
+- [Configurations: options, rows and rules › Configurations and tables](../topics/configurations-options-rows-and-rules.md#configurations-and-tables)

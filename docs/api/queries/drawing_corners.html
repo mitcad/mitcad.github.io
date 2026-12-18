@@ -7,28 +7,33 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="drawing_corners"><code>drawing_corners</code></h1>
 <p>Lists the points a click picks on the views of a drawing sheet: the ends of their edges.</p>
-<p>A query of <a href="../topics/drawing-picks-asked-again-and-a-build-a-cancel-stopped.html">Drawing picks asked again, and a build a cancel stopped</a>. Asked as <code>{&quot;query&quot;: &quot;drawing_corners&quot;, …}</code>.</p>
+<p>A query of <a href="../topics/picks-on-drawing-views.html#the-corners-a-sheet-shows">Picks on drawing views › The corners a sheet shows</a>. Asked as <code>{&quot;query&quot;: &quot;drawing_corners&quot;, …}</code>.</p>
 <h2 id="fields">Fields</h2>
-<p>The reference's text below describes its fields.</p>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>drawing</code></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td><code>sheet</code></td><td></td><td></td><td></td><td></td><td>(0)</td></tr>
+</tbody></table></div>
+<p>The fields as the reference lists them; a blank Required means it does not say.</p>
 <h2 id="example">Example</h2>
 <p>The reference has no example of it.</p>
+<h2 id="result">Result</h2>
+<p><code>views</code>: for each drawn view of the sheet its <code>view</code> and <code>points</code> (sheet mm), the ends of its edges that a click picks (<code>&quot;point&quot;: &quot;start&quot;</code> or <code>&quot;end&quot;</code>, the same candidates as <code>drawing_pick</code>'s; on a section the ends of its cut lines' pieces too) that lie on a line the view draws as visible and that the view sees (inside a detail's circle, outside a break), each place once; a view the model could not draw is left out</p>
 <h2 id="in-the-reference">In the reference</h2>
-<p>On a view of 70 bodies with modelled threads a hover asked again took up to 2.35 s with nothing projected: the trace put it in the check of what the view draws near the click. The grids that find lines near a point (<code>NearLines</code>) measured every line whose box spans more than 64 cells for every point asked: a thread's line seen from the side, hundreds of them of thousands of points each. Such a line is now kept in the cells its pieces pass through (an arc's chords with their bulge), so a point is offered only the lines that pass near it; what is found near a point is unchanged. A polyline's (a spline's points) is kept there with the segments that pass through the cell, and only those are measured: a hover asked again (bundle check) still took 1.4 s on 2648 edges near the click, each measuring thousands of points of the thread lines near it. The view's hidden lines, which each such edge measured every one of, have a grid of their own, kept with the view's picks. And what a pick works out from the view alone is kept:</p>
-<ul>
-<li>the hidden and tangent lines near a pick are kept in the drawing cache with their grid (<code>near_lines</code> now holds the api's own type), not only their projection, whose grid every pick made again;</li>
-<li>with the view's picks (<code>PickCandidates</code>): its visible lines' grid, the parts of its automatic centre marks (worked out from every body two or three times on each pick near a centre) and the outlines' extreme points along the view's axes (a pick without a first pick, a held press or a quadrant snap).</li></ul>
-<p>A build of a view's picks that a cancel stops (the job preparing them gives way to a snap) keeps what it worked out (by the view's picks' key), and the next build goes on from there. A section's cut lines' ends are matched to the points by where they lie, not each against every candidate.</p>
-<p><code>MITCAD_DRAWING_TRACE</code> prints the build's phases (<code>picks' build:</code> the bodies' geometry, edges, bend lines, round faces, the curved faces' silhouettes and their outlines, section cuts and their ends, and the five slowest bodies) and the parts of the check of what is drawn near a click (<code>pick's drawn lines:</code>). Picks are unchanged.</p>
-<p>Dense polylines also index their segments when they span just a few cells. A query for an undrawn edge stops as soon as it finds a visible non-tangent line there, since that line is enough to keep the pick.</p>
+<p>The application draws them as dots while its Preferences › Display › <em>Always show corners in drawings</em> is on; they are never written to a file, an export or a print. Class: the model's. When the view's picks are not worked out yet, <code>drawing_corners</code> works them out (and the trace prints their build, <a href="../topics/picks-on-drawing-views.html#picks-kept-between-picks">Picks kept between picks</a>).</p>
 <h2 id="also-described-in">Also described in</h2>
 <ul>
-<li><a href="../topics/edges-a-detail-views-circle-cuts.html">Edges a detail view's circle cuts</a></li>
-<li><a href="../topics/corners-and-centre-lines-on-drawing-views.html">Corners and centre lines on drawing views</a></li></ul>
+<li><a href="../topics/detail-views.html#edges-a-details-circle-cuts">Detail views › Edges a detail's circle cuts</a></li>
+<li><a href="../topics/picks-on-drawing-views.html#the-corners-a-sheet-shows">Picks on drawing views › The corners a sheet shows</a></li>
+<li><a href="../topics/picks-on-drawing-views.html#picks-kept-between-picks">Picks on drawing views › Picks kept between picks</a></li>
+<li><a href="../topics/annotations-on-drawing-views.html#picks-on-drawing-views">Annotations on drawing views › Picks on drawing views</a></li>
+<li><a href="../topics/drawing-annotations-commands-and-queries.html#drawing_pick">Drawing annotations' commands and queries › <code>drawing_pick</code></a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

@@ -7,28 +7,32 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="tables">Tables</h1>
 <p>A design keeps named tables of data (screw sizes, standard dimensions) that parameter expressions look values up in with <code>Table.Column</code> and the lookup functions <code>XLOOKUP</code>, <code>MATCH</code> and <code>INDEX</code> (the design is docs/table-lookups.md):</p>
 <pre><code class="language-text">Size    = 'M5'
 HeadDia = XLOOKUP(Size; Screws.Size; Screws.dk)   → 8.5 mm</code></pre>
 <div class="table"><table>
-<thead><tr><th></th><th>Fields</th><th>Result</th></tr></thead>
+<thead><tr><th>Command</th><th>Fields</th><th>Result</th></tr></thead>
 <tbody>
-<tr><td>command <code>set_table</code></td><td><code>name</code>, <code>table</code>: <code>comment</code>, <code>columns</code> [{<code>name</code>, <code>unit</code>}], <code>rows</code> (arrays of cells: numbers in the column's unit, texts, null)</td><td><code>changed</code>: the parameters whose values changed; <code>moves</code>: the configuration options it moved (<a href="../topics/configurations-and-tables.html">Configurations and tables</a>); creates the table or replaces it; one undo step <code>Edit Table &lt;name&gt;</code>, none for the same table</td></tr>
-<tr><td>command <code>rename_table</code></td><td><code>name</code>, <code>new_name</code></td><td><code>{}</code>; the expressions, limits and configuration values that use it follow; undo step <code>Rename Table &lt;name&gt; to &lt;new_name&gt;</code></td></tr>
-<tr><td>command <code>rename_table_column</code></td><td><code>table</code>, <code>name</code>, <code>new_name</code></td><td><code>{}</code>; the same; undo step <code>Rename Column &lt;table&gt;.&lt;name&gt; to &lt;new_name&gt;</code></td></tr>
-<tr><td>command <code>delete_table</code></td><td><code>name</code></td><td><code>{}</code>; refused while a parameter or a configuration row uses it, naming them; undo step <code>Delete Table &lt;name&gt;</code></td></tr>
-<tr><td>query <code>tables</code></td><td><code>name</code> (optional: only that table)</td><td><code>tables</code>: each with <code>name</code>, <code>comment</code>, <code>columns</code>, <code>rows</code>, <code>used_by</code> (the parameters that use it), <code>problems</code> (first cells more than one row has: lookups find the first)</td></tr>
+<tr><td><code>set_table</code></td><td><code>name</code>, <code>table</code>: <code>comment</code>, <code>columns</code> [{<code>name</code>, <code>unit</code>}], <code>rows</code> (arrays of cells: numbers in the column's unit, texts, null)</td><td><code>changed</code>: the parameters whose values changed; <code>moves</code>: the configuration options it moved (<a href="../topics/configurations-options-rows-and-rules.html#configurations-and-tables">Configurations and tables</a>); creates the table or replaces it; one undo step <code>Edit Table &lt;name&gt;</code>, none for the same table</td></tr>
+<tr><td><code>rename_table</code></td><td><code>name</code>, <code>new_name</code></td><td><code>{}</code>; the expressions, limits, configuration values and rules that use it follow; undo step <code>Rename Table &lt;name&gt; to &lt;new_name&gt;</code></td></tr>
+<tr><td><code>rename_table_column</code></td><td><code>table</code>, <code>name</code>, <code>new_name</code></td><td><code>{}</code>; the same; undo step <code>Rename Column &lt;table&gt;.&lt;name&gt; to &lt;new_name&gt;</code></td></tr>
+<tr><td><code>delete_table</code></td><td><code>name</code></td><td><code>{}</code>; refused while something uses it, naming each (<code>table Made is used by the rule Made sizes</code>): a parameter (its expression, a limit, or a column as its allowed values), a table pattern, a configuration row, or a rule (<code>in_table</code>, or a list of its column); undo step <code>Delete Table &lt;name&gt;</code></td></tr>
+</tbody></table></div>
+<div class="table"><table>
+<thead><tr><th>Query</th><th>Fields</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>tables</code></td><td><code>name</code> (optional: only that table)</td><td><code>tables</code>: each with <code>name</code>, <code>comment</code>, <code>columns</code>, <code>rows</code>, <code>used_by</code> (the parameters that use it, also by a column as their allowed values), <code>problems</code> (first cells more than one row has: lookups find the first)</td></tr>
 </tbody></table></div>
 <ul>
 <li><strong>Names.</strong> A table's name follows the parameter name rules (case-sensitive, not a unit, function or constant) and the tables share the parameters' namespace: a table cannot take a parameter's name, nor a parameter (added, renamed, copied) a table's. Column names use the same characters, are unique in their table and may be reserved words (<code>in</code>, <code>Max</code>): a column is only ever written after <code>Table.</code>.</li>
 <li><strong>Cells</strong> are constants. A column's <code>unit</code> is any unit a parameter takes (<code>mm</code>, <code>in</code>, <code>deg</code>, <code>mm^2</code>), <code>&quot;&quot;</code> for unitless, or <code>Text</code>; a number cell is in the column's unit (<code>5.5</code> in an <code>mm</code> column is 5.5 mm), a text cell a string, an empty cell <code>null</code>. A row has a cell per column; a text in a number column, a number in a <code>Text</code> column, a number that is not finite or a text over the text limit is refused with its row and column. At most 10 000 rows and 100 columns.</li>
-<li><strong>Edits re-evaluate.</strong> <code>set_table</code> re-evaluates every parameter that uses the table, and the parameters that depend on them, in one step. When one of them would fail (a key no longer found, a column of another kind) the command is refused with that parameter and its error, and nothing changes; a column a parameter uses cannot be left out (<code>column Screws.dk is used by HeadDia</code>). The features then recompute by the usual rule: only those whose parameters changed value, so an edit that changes no used value recomputes nothing.</li>
-<li><strong>Renames</strong> rewrite every expression and limit that uses the table or the column, keeping the rest of their text, and the configuration rows' values; values do not change.</li>
+<li><strong>Edits re-evaluate.</strong> <code>set_table</code> re-evaluates every parameter that uses the table, and the parameters that depend on them, in one step. When one of them would fail (a key the table does not have, a column of another kind) the command is refused with that parameter and its error, and nothing changes; a column a parameter uses cannot be left out (<code>column Screws.dk is used by HeadDia</code>). The features then recompute by the usual rule: only those whose parameters changed value, so an edit that changes no used value recomputes nothing. An edit that takes an option's value out of its column moves the option (<a href="../topics/configurations-options-rows-and-rules.html#configurations-and-tables">Configurations and tables</a>).</li>
+<li><strong>Renames</strong> rewrite every expression and limit that uses the table or the column, keeping the rest of their text, and the configuration rows' values and the rules' actions; values do not change.</li>
 <li><strong>Copies.</strong> Copying parameters into another design (Paste New, inserting a design's copy) brings the tables they use: the same table there is used as it is, a different one of the same name gets a free name (<code>Screws_1</code>), and the copied expressions follow.</li>
-<li><strong>Configurations</strong> stay separate: a row can set only the key (<code>Size = 'M5'</code>), and the lookups follow when it is applied.</li></ul>
+<li><strong>Configurations</strong> stay separate otherwise: a row can set only the key (<code>Size = 'M5'</code>), and the lookups follow when it is applied.</li></ul>
 <p>The other queries:</p>
 <ul>
 <li><code>parameters</code>: each parameter's <code>table_dependencies</code>, the columns it looks values up in (<code>[&quot;Screws.Size&quot;, &quot;Screws.dk&quot;]</code>).</li>
@@ -37,7 +41,47 @@ HeadDia = XLOOKUP(Size; Screws.Size; Screws.dk)   → 8.5 mm</code></pre>
 <li><code>diff</code>: a <code>tables</code> section (the &quot;Tables&quot; lines of the text), by name: tables added, deleted, renamed (the same content under another name), and changed ones by their comment, columns (<code>column Pitch added</code>, <code>column dk mm -&gt; in</code>) and rows (<code>table Screws row 3 (M5): dk 8.5 mm -&gt; 8.7 mm</code>); rows are matched by their first cell when it tells them apart.</li></ul>
 <p>The design file keeps them as <code>&quot;tables&quot;</code>, left out when there are none, each <code>{name, comment, columns, rows}</code> (<code>comment</code> left out when empty); a table with a problem, a name twice or a parameter's name is refused.</p>
 <p>Classes: all of them are the model's own.</p>
+<h2 id="tables-as-csv">Tables as CSV</h2>
+<p>A table of the design is exported to and imported from CSV, one file per table. It is separate from the <a href="../topics/parameter-commands-and-queries.html#parameters-as-csv">parameters CSV</a>. The CSV is the text of the query or the command: the application reads and writes the file.</p>
+<div class="table"><table>
+<thead><tr><th>Query</th><th>Fields</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>table_csv</code></td><td><code>name</code></td><td><code>csv</code>: the table as CSV, <code>rows</code>: its number of rows</td></tr>
+<tr><td><code>table_csv_preview</code></td><td><code>name</code>, <code>csv</code></td><td>what <code>import_table_csv</code> would do (the answer below, without <code>moves</code>); nothing changes</td></tr>
+</tbody></table></div>
+<div class="table"><table>
+<thead><tr><th>Command</th><th>Fields</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>import_table_csv</code></td><td><code>name</code>, <code>csv</code></td><td>what it did, as the preview, and <code>moves</code>: the configuration options it moved, as <code>set_table</code>'s (<a href="../topics/configurations-options-rows-and-rules.html#configurations-and-tables">Configurations and tables</a>; empty when the table is already as the file has it); creates the table <code>name</code> or replaces it whole (a table it replaces keeps its comment); one undo step <code>Import Table &lt;name&gt;</code>, none when the table is already as the file has it</td></tr>
+</tbody></table></div>
+<pre><code class="language-json">{&quot;query&quot;: &quot;table_csv&quot;, &quot;name&quot;: &quot;Screws&quot;}
+{&quot;query&quot;: &quot;table_csv_preview&quot;, &quot;name&quot;: &quot;Screws&quot;, &quot;csv&quot;: &quot;Size [Text];d [mm]\r\nM5;5\r\n&quot;}
+{&quot;cmd&quot;: &quot;import_table_csv&quot;, &quot;name&quot;: &quot;Screws&quot;, &quot;csv&quot;: &quot;Size [Text],d [mm]\r\nM5,5\r\n&quot;}</code></pre>
+<p>The file is UTF-8 (a byte order mark is skipped) with RFC 4180 quoting and CRLF, read and written as the parameters CSV is; a header with semicolons and no comma is read with <code>;</code> between fields.</p>
+<ul>
+<li><strong>The header</strong> has a field per column: its name with its unit in brackets, <code>Size [Text],d [mm],dk [mm],Pitch [mm]</code>, <code>[]</code> for unitless, any unit a parameter takes (<code>mm</code>, <code>in</code>, <code>deg</code>, <code>mm^2</code>). A unit that is not one refuses the file.</li>
+<li><strong>Cells.</strong> A cell of a number column is read as a constant expression in the column's unit: <code>5,5</code> (a decimal comma) is 5.5, a plain <code>5</code> in an <code>mm</code> column is 5 mm, <code>0.25 in</code> there is kept as 6.35. A cell that is not a number of the column's kind (<code>abc</code>, <code>5 deg</code> in an <code>mm</code> column, a parameter's name: cells are constants) is refused with the reason. A <code>Text</code> column takes its cells as they are, numbers too (<code>8</code>). White space around a cell is dropped; an empty cell is empty (null). Rows of empty cells at the end of the file are left out; one in the middle stays.</li>
+<li><strong>Inferred columns.</strong> A header without brackets is a <code>Text</code> column when any of its cells is not a number; else a column of the unit of its first cell with a unit, in the design's default units (<code>10 mm</code> makes an <code>mm</code> column, and a plain <code>12</code> in it is 12 mm), and a unitless one when no cell has a unit.</li>
+<li><strong>Names.</strong> A column name the model cannot use gets a free one, as the parameters CSV renames: other characters as <code>_</code> (<code>Head diameter</code> as <code>Head_diameter</code>), <code>c_</code> before one that does not start with a letter (<code>2nd</code> as <code>c_2nd</code>), <code>column_&lt;n&gt;</code> for an empty one, and <code>_1</code>, <code>_2</code>, ... for a name already taken (a second <code>d</code> as <code>d_1</code>). Reserved words (<code>in</code>, <code>Max</code>) name columns as they are. A column without a name and without cells (a separator too many) is left out.</li>
+<li><strong>Sizes</strong>: at most 10 000 rows and 100 columns, a text cell at most <code>MAX_TEXT_BYTES</code>; a larger file is refused.</li>
+<li><strong>Export</strong> writes every unit in brackets (<code>[Text]</code> too) and numbers with decimal points, the shortest decimal that gives the value back (<code>5.5</code>, <code>1e-12</code>), so export and import give the same table.</li></ul>
+<p>An import goes through the same atomic check as a table edit: the parameters that name the table, and their dependents, are evaluated again with the new one in one step, and features recompute only when a value changed. It is refused, and nothing changes, while a cell of the file is refused, while a parameter would fail with the new table (a key the table does not have, a column gone or of another kind), and for a name no table can have (a parameter's, a reserved one).</p>
+<p>The preview and the import answer:</p>
+<div class="table"><table>
+<thead><tr><th>Field</th><th></th></tr></thead>
+<tbody>
+<tr><td><code>name</code></td><td>the table's</td></tr>
+<tr><td><code>created</code></td><td>the import makes the table (else it replaces the one of its name)</td></tr>
+<tr><td><code>unchanged</code></td><td>the table is already as the file has it</td></tr>
+<tr><td><code>columns</code></td><td>in the file's order: <code>name</code> (the file's), <code>renamed</code> (the table's, when the file's cannot be used; left out otherwise), <code>unit</code> (<code>mm</code>, <code>&quot;&quot;</code>, <code>Text</code>), <code>inferred</code> (the header had no unit)</td></tr>
+<tr><td><code>rows</code></td><td>the cells as the table keeps them: numbers in their column's unit, texts, null for an empty or refused cell</td></tr>
+<tr><td><code>refused</code></td><td>cells: <code>line</code> (the header is line 1), <code>column</code> (the table's name; empty for a cell beyond the last column), <code>text</code>, <code>reason</code></td></tr>
+<tr><td><code>changed</code></td><td>parameters whose values change: <code>name</code>, <code>from</code>, <code>to</code> (<code>8.5 mm</code>, a text as it is)</td></tr>
+<tr><td><code>failing</code></td><td>parameters that would fail: <code>name</code>, <code>error</code></td></tr>
+<tr><td><code>summary</code></td><td><code>new table Screws: 5 columns, 3 rows, 1 renamed, 2 inferred, 1 cell refused, 2 parameters change, 1 parameter fails</code> (the nought counts after the rows left out); <code>Screws replaced: …</code>, <code>Screws unchanged: …</code></td></tr>
+<tr><td><code>moves</code></td><td>the import only: the configuration options it moved (<code>option</code>, <code>from</code>, <code>to</code>, <code>from_expression</code>, <code>to_expression</code>, <code>rule</code>, <code>text</code>), as <code>set_table</code>'s; the preview does not move anything and has no <code>moves</code></td></tr>
+</tbody></table></div>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAM: 2D Chamfer – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
+<main>
+<h1 id="cam-2d-chamfer">CAM: 2D Chamfer</h1>
+<p><code>{&quot;type&quot;: &quot;chamfer_2d&quot;, &quot;side&quot;: &quot;outside&quot; | &quot;inside&quot;, &quot;width&quot;, &quot;tip_offset&quot;, &quot;clearance&quot;}</code>, mills only (&quot;A 2D Chamfer is cut on a mill.&quot;):</p>
+<ul>
+<li>Lengths: the Chamfer Width more than 0, 0.5 mm when left out (&quot;The Chamfer Width must be more than 0.&quot;); the Chamfer Tip Offset 0 or more, left out 0.5 mm for a sharp tip and 0 for a flat one (&quot;The Chamfer Tip Offset must be 0 or more.&quot;); the Chamfer Clearance 0 or more, 0 when left out (&quot;The Chamfer Clearance must be 0 or more.&quot;).</li>
+<li>Contour's inputs, <code>flipped_outlines</code>, <code>lead</code>, <code>lead_out</code>, <code>entry_positions</code> and <code>tangential_extension</code>; no <code>depths.bottom</code>, <code>depths.step_down</code> or <code>stock_to_leave</code> (&quot;A 2D Chamfer has no Bottom, Stepdown or Stock to Leave: its Chamfer Width and Chamfer Tip Offset set how deep it goes.&quot;), no ramp or helix <code>entry</code>.</li>
+<li>The tool an engraving cutter or a chamfer mill.</li>
+<li><code>cam_operation_auto</code> gives <code>chamfer_width</code>, <code>chamfer_tip_offset</code> and <code>chamfer_clearance</code> with the source <code>set</code>, <code>default</code>, <code>sharp_tip</code> or <code>flat_tip</code> (docs/cam.md &quot;Operations&quot;).</li></ul>
+<p><strong>Along a sloped edge chain.</strong> A 2D Chamfer's <code>edges</code> inputs may chain into an outline whose height varies along it (a wall's top edge up a ramp): the chamfer mill runs beside it at every point at that point's height, the chamfer as wide across the edge as asked (docs/cam.md &quot;Operations&quot;, &quot;Along a sloped edge chain&quot;). The operation's fields are those of a level one, and <code>cam_generate</code>, <code>cam_toolpaths</code>, <code>cam_simulate</code>, <code>cam_post</code> and <code>cam_contour_outlines</code> (the arrow at the chain's height halfway along its longest segment) take it as they take a level one.</p>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;cam_operation_add&quot;, &quot;setup&quot;: 1, &quot;operation&quot;: {&quot;kind&quot;: {&quot;type&quot;: &quot;chamfer_2d&quot;, &quot;side&quot;: &quot;outside&quot;, &quot;width&quot;: 0.5}, &quot;tool&quot;: 2, &quot;inputs&quot;: [{&quot;kind&quot;: &quot;edges&quot;, &quot;body&quot;: &quot;F2.b0&quot;, &quot;edges&quot;: [&quot;E{F23:side(c1[c9,c10])#1|F2:side(c53[c48,c59])}&quot;, &quot;E{F23:side(c1[c9,c10])#1|F2:side(c59[c53,c58])}&quot;]}]}}</code></pre>
+<ul>
+<li>The other operations refuse such edges (&quot;Edges of the operation are not level with the work plane.&quot;); edges that meet in plan at different heights are refused by 2D Chamfer too (&quot;Edges of the operation meet at different heights: chamfer the edges of each height in an operation of their own.&quot;).</li>
+<li>Generate refuses in words, with the place as the error's point: an edge that rises as steeply as the chamfer mill's cone or more (&quot;The edge rises as steeply as the chamfer mill's cone or more: the cone would cut into the faces beside it. Use a chamfer mill with a smaller angle.&quot;), one so steep that the cone would not reach past the tip offset (&quot;The edge rises too steeply for so narrow a chamfer: ...&quot;), and the cone or the shank cutting into the part beside the chain, or the tip standing in material, with 2D Chamfer's own words.</li>
+<li>Past an open end of the chain the chamfer runs out into a wall going on there (within 15 degrees of the chain's way at its end toward the waste side: the last piece of a curve read as points is a chord a few degrees off the edge's own way).</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
+</body>
+</html>

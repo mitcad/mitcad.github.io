@@ -7,11 +7,11 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="sketchblend_curve"><code>sketch.blend_curve</code></h1>
 <p>Blend Curve: a spline from the end of curve1 nearest at1 to the end of curve2 nearest at2 (both on one open curve allowed), its ends the curves' end points, with a tangent (degree 3) or smooth, curvature-continuous (degree 5) constraint at each end that keeps it attached. Lines, arcs, elliptical arcs and open splines; refused for closed curves, one end picked twice and ends that already meet. An end may be a model edge instead, named {&quot;body&quot;, &quot;edge&quot;} or an open edge of a surface {&quot;body&quot;, &quot;free_edges&quot;: {&quot;opening&quot;, &quot;at&quot;}}: projected into the sketch first as sketch.project makes it, its at [x, y, z] where it was picked; projection and blend are one undo step.</p>
-<p>A command of <a href="../topics/blend-curve-in-a-sketch.html">Blend Curve in a sketch</a>. Run as <code>{&quot;cmd&quot;: &quot;sketch.blend_curve&quot;, …}</code>.</p>
+<p>A command of <a href="../topics/sketch-commands.html#texts-in-exported-files">Sketch commands › Texts in exported files</a>. Run as <code>{&quot;cmd&quot;: &quot;sketch.blend_curve&quot;, …}</code>.</p>
 <h2 id="fields">Fields</h2>
 <div class="table"><table>
 <thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
@@ -44,19 +44,16 @@
 }</code></pre>
 <h2 id="result">Result</h2>
 <p>made (the spline), constraints.</p>
-<p>result: the editing commands' fields, <code>made</code> (the spline) and <code>constraints</code> (a <code>tangent</code> or <code>smooth</code> at each end, after a <code>coincident</code> for an end held at a projected point)</p>
+<p>Notes: Blend Curve: a spline from one curve end to the other, its ends the curves' end points, held by a <code>tangent</code> (degree 3) or <code>smooth</code> (degree 5) constraint at each end; a model edge is projected into the sketch first, as <code>sketch.project</code> makes it; refused for closed curves, a curve a derived offset computes, one end picked twice and ends that already meet; the editing commands' fields, <code>made</code> (the spline) and <code>constraints</code>; undo step <code>Blend Curve in &lt;sketch&gt;</code>; see <a href="../topics/sketch-commands.html#blend-curve-in-a-sketch">Blend Curve in a sketch</a></p>
 <h2 id="refusals-and-errors">Refusals and errors</h2>
 <ul>
+<li>Blend Curve: a spline from one curve end to the other, its ends the curves' end points, held by a <code>tangent</code> (degree 3) or <code>smooth</code> (degree 5) constraint at each end; a model edge is projected into the sketch first, as <code>sketch.project</code> makes it; refused for closed curves, a curve a derived offset computes, one end picked twice and ends that already meet; the editing commands' fields, <code>made</code> (the spline) and <code>constraints</code>; undo step <code>Blend Curve in &lt;sketch&gt;</code>; see <a href="../topics/sketch-commands.html#blend-curve-in-a-sketch">Blend Curve in a sketch</a></li>
 <li>Lines, arcs, elliptical arcs and open splines; refused for closed curves, one end picked twice and ends that already meet.</li></ul>
-<h2 id="in-the-reference">In the reference</h2>
-<p><code>sketch.blend_curve</code> joins the ends of two curves with a smooth spline that stays attached to them. One undo step, <code>Blend Curve in &lt;sketch&gt;</code>; the work step's kind is <code>blend_curve</code>.</p>
-<pre><code class="language-json">{&quot;cmd&quot;: &quot;sketch.blend_curve&quot;, &quot;sketch&quot;: &quot;F1&quot;, &quot;curve1&quot;: &quot;c3&quot;, &quot;at1&quot;: [9, 0],
- &quot;curve2&quot;: &quot;c4&quot;, &quot;at2&quot;: [20, 11], &quot;continuity&quot;: &quot;curvature&quot;}</code></pre>
 <h2 id="also-described-in">Also described in</h2>
 <ul>
-<li><a href="../topics/project-and-blend-curve-take-open-edges-of-surface-bodies.html">Project and Blend Curve take open edges of surface bodies</a></li>
-<li><a href="../topics/blend-curve-in-a-sketch.html">Blend Curve in a sketch</a></li></ul>
+<li><a href="../topics/sketch-commands.html#blend-curve-in-a-sketch">Sketch commands › Blend Curve in a sketch</a></li>
+<li><a href="../topics/projections.html#projecting-an-open-edge-of-a-surface-body">Projections › Projecting an open edge of a surface body</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

@@ -7,11 +7,11 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="formfill_hole"><code>form.fill_hole</code></h1>
 <p>Fills the opening a boundary edge of the cage lies on, so that the cage closes there: one face, or with quads and an even number of edges round it a grid of quads. On a symmetric cage the mirrored opening is filled too; an opening across the symmetry plane is refused.</p>
-<p>A command of <a href="../topics/form-subdivision-surfaces-from-a-control-cage-form-and-form.html">Form: subdivision surfaces from a control cage: <code>form</code> and <code>form.*</code></a>. Run as <code>{&quot;cmd&quot;: &quot;form.fill_hole&quot;, …}</code>.</p>
+<p>A command of <a href="../topics/feature-definitions.html#form-commands">Feature definitions › form › Form commands</a>. Run as <code>{&quot;cmd&quot;: &quot;form.fill_hole&quot;, …}</code>.</p>
 <h2 id="fields">Fields</h2>
 <div class="table"><table>
 <thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
@@ -41,12 +41,21 @@
 }</code></pre>
 <h2 id="result">Result</h2>
 <p>faces, vertices (the new ones), closed; undo step Fill Hole in &lt;Form&gt;.</p>
-<p><code>faces</code>, <code>vertices</code> (the new ones), <code>closed</code> (whether the whole cage is closed now); undo step <code>Fill Hole in Form1</code>. The opening the edge lies on (the loop of boundary edges through it) is filled with one face, or with <code>quads</code> and an even number <code>n</code> of edges round it with a grid of <code>a</code> x <code>b</code> quads (<code>a + b = n / 2</code>, <code>a</code> = <code>n / 4</code> rounded down; the corners where the opening turns most; the inner vertices on the Coons patch of its sides), as edge loops across one face would leave; an odd number of edges takes one face. The new faces run as the faces round the opening do. On a symmetric cage the mirrored opening is filled too; an opening across the symmetry plane (a face beside the plane taken out) is refused (<code>the opening crosses the symmetry plane: take the symmetry away to fill it</code>), as is an edge with a face on both sides (<code>a picked edge is not on an opening of the cage: ...</code>) and an opening that meets another at a vertex</p>
+<p><code>faces</code>, <code>vertices</code> (the new ones), <code>closed</code> (whether the whole cage is closed after the fill); undo step <code>Fill Hole in Form1</code>. The opening the edge lies on (the loop of boundary edges through it) is filled with one face, or with <code>quads</code> and an even number <code>n</code> of edges round it with a grid of <code>a</code> x <code>b</code> quads (<code>a + b = n / 2</code>, <code>a</code> = <code>n / 4</code> rounded down; the corners where the opening turns most; the inner vertices on the Coons patch of its sides), as edge loops across one face would leave; an odd number of edges takes one face. The new faces run as the faces round the opening do. On a symmetric cage the mirrored opening is filled too; an opening across the symmetry plane (a face beside the plane taken out) is refused (<code>the opening crosses the symmetry plane: take the symmetry away to fill it</code>), as is an edge with a face on both sides (<code>a picked edge is not on an opening of the cage: ...</code>) and an opening that meets another at a vertex</p>
 <h2 id="refusals-and-errors">Refusals and errors</h2>
 <ul>
+<li>An edit is one undo step (<code>Extrude in Form1</code>, <code>Insert Edge Loop in Form1</code>, ...); one that is refused (an id the cage does not have, a cage the edit would leave invalid) or whose Form would then fail to evaluate leaves the document as it was.</li>
 <li>On a symmetric cage the mirrored opening is filled too; an opening across the symmetry plane (a face beside the plane taken out) is refused (<code>the opening crosses the symmetry plane: take the symmetry away to fill it</code>), as is an edge with a face on both sides (<code>a picked edge is not on an opening of the cage: ...</code>) and an opening that meets another at a vertex</li>
 <li>On a symmetric cage the mirrored opening is filled too; an opening across the symmetry plane is refused.</li></ul>
+<h2 id="in-the-reference">In the reference</h2>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;form.create&quot;, &quot;primitive&quot;: {&quot;type&quot;: &quot;box&quot;, &quot;size&quot;: [40, 30, 20], &quot;segments&quot;: [2, 2, 1]}}
+{&quot;cmd&quot;: &quot;form.extrude&quot;, &quot;form&quot;: &quot;F1&quot;, &quot;faces&quot;: [3], &quot;distance&quot;: 10}
+{&quot;cmd&quot;: &quot;form.fill_hole&quot;, &quot;form&quot;: &quot;F1&quot;, &quot;edge&quot;: [5, 6], &quot;quads&quot;: true}</code></pre>
+<p>Every edit but <code>form.create</code> names its Form (<code>&quot;form&quot;: &quot;F3&quot;</code>) and the vertices, edges and faces by their ids in the whole cage. On a symmetric cage an edit keeps the halves equal: a mirrored vertex moves its stored one by the mirror image of the motion, a vertex on the plane moves along the plane only, and extrusions and edge loops are made on the whole cage with their mirror images and the stored half cut from the result. An edit is one undo step (<code>Extrude in Form1</code>, <code>Insert Edge Loop in Form1</code>, ...); one that is refused (an id the cage does not have, a cage the edit would leave invalid) or whose Form would then fail to evaluate leaves the document as it was. With <code>preview</code> nothing changes: the answer has <code>preview</code>, the edited <code>cage</code> (as <code>form_cage</code> gives it) and its <code>limit</code> mesh (as <code>form_limit</code> gives it, 3 steps), for an editor's drag.</p>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/feature-definitions.html#form-commands">Feature definitions › form › Form commands</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

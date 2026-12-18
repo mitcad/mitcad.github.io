@@ -60,8 +60,6 @@ The fields as the reference lists them; a blank Required means it does not say.
 
 ## In the reference
 
-A read-only review of the current design (`design_review`). It returns modeling guidance from the existing definitions and computed results; it does not repair references, change geometry, recompute or add an undo step. The ordinary non-print checks do not request meshes.
-
 Examples through the model query tool:
 
 ```json
@@ -75,5 +73,5 @@ A component scope selects features owned by that component; `C0` selects only th
 ## Also described in
 
 - [Feature definitions](../topics/feature-definitions.md)
-- [Design review](../topics/design-review.md)
 - [Modeling hints in MCP command results](../topics/modeling-hints-in-mcp-command-results.md)
+- [Design review](../topics/design-review.md)

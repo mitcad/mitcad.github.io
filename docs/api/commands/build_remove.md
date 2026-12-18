@@ -24,7 +24,7 @@ A command of [BUILD: profile assemblies › Commands](../topics/build-profile-as
 
 removed (components, features, detached, freed), notices. model_reference {"section": "BUILD: profile assemblies"} (its Commands and Placement).
 
-`removed`: `components` (it and what it `adds`), `features` (its bound lengths, its holes in other parts, and what depends on them), `detached` (the bound lengths of other parts that end on it or start from it, detached first, so those parts keep their lengths) and `freed` (the parts placed on it, not grounded, that stay where they are, freed of it: their joint to it goes, they keep their pose as a part placed without a joint, their bound lengths to it become typed lengths as `detached` says); the joints of what goes, also those of a part joined to it from outside (a shaft through its hole), go, and what they placed stays where it is, a move of it on the timeline taken into account; `notices`: one information per freed part in words ("<part> stays where it was, no longer placed on <removed>.", its occurrence its place) and the cut-scope exclusions it dropped; the ends of profiles along sketch lines whose joints met a removed one's line are left square, one information each (*Joint conditions*); undo step `Remove <name>`, which brings all back
+`removed`: `components` (it and what it `adds`), `features` (its bound lengths, its holes in other parts, and what depends on them), `detached` (the bound lengths of other parts that end on it or start from it, detached first, so those parts keep their lengths) and `freed` (the parts placed on it, not grounded, that stay where they are, freed of it: their joint to it goes, they keep their pose as a part placed without a joint, their bound lengths to it become typed lengths as `detached` says); the joints of what goes, also those of a part joined to it from outside (a shaft through its hole), go, and what they placed stays where it is, a move of it on the timeline taken into account; `notices`: one information per freed part in words ("<part> stays where it was, no longer placed on <removed>.", its occurrence its place) and the cut-scope exclusions it dropped; the ends of profiles along sketch lines whose joints met a removed one's line are left square, one information each ([Joint conditions](../topics/build-profile-assemblies.md#joint-conditions)); the cuts `with` it go out of the other members ([Joinery](../topics/build-timber-construction.md#joinery)); an inward end cap removed alone gives its member its length back ([End caps](../topics/build-profile-assemblies.md#end-caps)); undo step `Remove <name>`, which brings all back
 
 ## Refusals and errors
 
@@ -38,13 +38,11 @@ removed (components, features, detached, freed), notices. model_reference {"sect
 
 ## Also described in
 
-- [Feature definitions › extrude › Assembly scope for Extrude Cut](../topics/feature-definitions.md#assembly-scope-for-extrude-cut)
 - [Commands › Timeline and parameters](../topics/commands.md#timeline-and-parameters)
-- [Joints › Flexible subassemblies](../topics/joints.md#flexible-subassemblies)
-- [Mount Component](../topics/mount-component.md)
-- [Mount Component: slot nut, set edit, Replace set up later](../topics/mount-component-slot-nut-set-edit-replace-set-up-later.md)
-- [Mount Component: a mount dissolved](../topics/mount-component-a-mount-dissolved.md)
-- [Mount Component: patterns, the features of a mount](../topics/mount-component-patterns-the-features-of-a-mount.md)
+- [Feature definitions › Assembly scope for Extrude Cut](../topics/feature-definitions.md#assembly-scope-for-extrude-cut)
+- [Flexible subassemblies › Free parts of a flexible occurrence](../topics/flexible-subassemblies.md#free-parts-of-a-flexible-occurrence)
+- [Mount Component › Editing and keeping a mount up to date](../topics/mount-component.md#editing-and-keeping-a-mount-up-to-date)
+- [Mount Component › A mount dissolved or removed](../topics/mount-component.md#a-mount-dissolved-or-removed)
 - [BUILD: profile assemblies › Commands](../topics/build-profile-assemblies.md#commands)
 - [BUILD: profile assemblies › Queries](../topics/build-profile-assemblies.md#queries)
 - [BUILD: profile assemblies › Classes](../topics/build-profile-assemblies.md#classes)

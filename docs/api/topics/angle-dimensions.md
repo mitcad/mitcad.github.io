@@ -1,8 +1,0 @@
-# Angle dimensions
-
-An `angle` dimension between the lines `a` and `b` measures one of the four sectors the two lines' extensions make where they meet, from 0 to 180 degrees. `reverse_a` and `reverse_b` say which: the sector between the rays `a.end - a.start` and `b.end - b.start`, each reversed where its field is true. The sector's angle is what the dimension measures and the solver holds: a new value keeps the side, also one closer to the other angle. Reversing both rays gives the opposite sector (the same angle); reversing one, a neighbouring sector (the supplement).
-
-- Sketch Dimension sends both fields, from the sector the value is placed in: `cursor - corner = s (a.end - a.start) + t (b.end - b.start)`, `reverse_a` = `s < 0`, `reverse_b` = `t < 0`.
-- Without either field (sketches stored before, `sketch.chamfer`'s angle, commands that give neither), the dimension measures the angle between the directions when driven, and a driving one the angle between the directions or its supplement, whichever is closer to its value where the lines are when the sketch is solved, as before. One field alone counts as the other false. The `sketch` query and saved files give the fields only when the dimension has them.
-- Clean Up Projections keeps the side when a line is replaced by one running the other way (the replaced line's field is flipped).
-- The `.f3d` and `.ipt` imports set both from the file: the sector its value is shown in (`textPosition`) when that sector's angle is the file's value (within 0.001 rad), else the neighbouring sector nearer to the text when the supplement is (without a text position, the sector between the directions or a neighbour of it); without a value, or with neither angle being it, none (as before).

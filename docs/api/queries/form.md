@@ -6,39 +6,34 @@ A query of [Queries](../topics/queries.md). Asked as `{"query": "form", …}`.
 
 ## Fields
 
-No fields.
+none: the design's own form; or `component` (or `occurrence`): an inserted component's, with optional `parameters` (values to try, as `set_component_parameters` takes them; null: the row's value) and `config` (a row of its source to try instead of its own); or `library` and `values` (as `insert_component`'s `parameters`): a library part's before it is inserted ([Options of inserted components](../topics/options-of-inserted-components.md))
 
 ## Example
 
-```json
-{
-  "query": "form"
-}
-```
+The reference has no example of it.
 
 ## Result
 
-the design's form: `fields`, `sections`, `rows`, `row`, `problems` (Parameter forms)
-
-the source's form in the component's values: a bound field is `driven` with `bound` and `parameter`; `parameters`, `config`, `row`, `designation`, `error`, `variants`
-
-the form before it is inserted, with `moves`, `refused`, `library`, `rev`, `component`; nothing changes
+the design's form: `fields`, `sections`, `rows`, `row`, `problems` ([Parameter forms](../topics/parameters.md#typed-parameters-and-parameter-forms)); a component's: the source's form in the component's values, a bound field `driven` with `bound` and `parameter`, and `parameters`, `config`, `row`, `designation`, `error`, `variants`; a library part's: the form with `moves`, `refused`, `library`, `rev`, `component`. Nothing changes
 
 ## Refusals and errors
 
-- the form before it is inserted, with `moves`, `refused`, `library`, `rev`, `component`; nothing changes
+- the design's form: `fields`, `sections`, `rows`, `row`, `problems` ([Parameter forms](../topics/parameters.md#typed-parameters-and-parameter-forms)); a component's: the source's form in the component's values, a bound field `driven` with `bound` and `parameter`, and `parameters`, `config`, `row`, `designation`, `error`, `variants`; a library part's: the form with `moves`, `refused`, `library`, `rev`, `component`.
 
 ## Also described in
 
-- [Knurls](../topics/knurls.md)
-- [Which components have options](../topics/which-components-have-options.md)
-- [Punch](../topics/punch.md)
-- [Thread undercuts from public tables](../topics/thread-undercuts-from-public-tables.md)
-- [Punch: forms of components and vertices as points](../topics/punch-forms-of-components-and-vertices-as-points.md)
-- [Curve Through Points](../topics/curve-through-points.md)
 - [Files and version history › Comparison of versions](../topics/files-and-version-history.md#comparison-of-versions)
+- [Parameters › Typed parameters and parameter forms](../topics/parameters.md#typed-parameters-and-parameter-forms)
 - [Configurations: options, rows and rules › Rules](../topics/configurations-options-rows-and-rules.md#rules)
-- [Forms from imported cages](../topics/forms-from-imported-cages.md)
-- [Form: subdivision surfaces from a control cage: `form` and `form.*`](../topics/form-subdivision-surfaces-from-a-control-cage-form-and-form.md)
-- [Typed parameters and parameter forms](../topics/typed-parameters-and-parameter-forms.md)
+- [Options of inserted components](../topics/options-of-inserted-components.md)
+- [Options of inserted components › Which components have options](../topics/options-of-inserted-components.md#which-components-have-options)
+- [Feature definitions › curve_through_points](../topics/feature-definitions.md#curve_through_points)
+- [Bodies › Designs without bodies linked for their sketches and construction geometry](../topics/bodies.md#designs-without-bodies-linked-for-their-sketches-and-construction-geometry)
+- [Feature definitions › knurl](../topics/feature-definitions.md#knurl)
+- [Feature definitions › form › Form commands](../topics/feature-definitions.md#form-commands)
+- [Feature definitions › form › Forms from kept control cages](../topics/feature-definitions.md#forms-from-kept-control-cages)
+- [Feature definitions › thread › Thread undercuts from public tables](../topics/feature-definitions.md#thread-undercuts-from-public-tables)
 - [Turn Threading from the thread table and the picked face](../topics/turn-threading-from-the-thread-table-and-the-picked-face.md)
+- [Feature definitions › sheet_punch](../topics/feature-definitions.md#sheet_punch)
+- [Queries › flat_pattern](../topics/queries.md#flat_pattern)
+- [Components and occurrences › Component commands and queries › Options of inserted components in the components query](../topics/components-and-occurrences.md#options-of-inserted-components-in-the-components-query)

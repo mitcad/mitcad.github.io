@@ -2,7 +2,7 @@
 
 Deletes a named view.
 
-A command of [Commands › Named views](../topics/commands.md#named-views). Run as `{"cmd": "delete_named_view", …}`.
+A command of [Named views](../topics/named-views.md). Run as `{"cmd": "delete_named_view", …}`.
 
 ## Fields
 
@@ -18,3 +18,7 @@ A command of [Commands › Named views](../topics/commands.md#named-views). Run 
   "name": "Front"
 }
 ```
+
+## Result
+
+undo step

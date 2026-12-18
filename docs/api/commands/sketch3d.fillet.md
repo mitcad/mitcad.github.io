@@ -2,7 +2,7 @@
 
 Rounds corners between lines.
 
-A command of [3D sketches: `spatial_sketch` and `sketch3d` › Fillet of 3D sketches](../topics/3d-sketches-spatial_sketch-and-sketch3d.md#fillet-of-3d-sketches). Run as `{"cmd": "sketch3d.fillet", …}`.
+A command of [3D sketch commands › Editing 3D sketches](../topics/3d-sketch-commands.md#editing-3d-sketches). Run as `{"cmd": "sketch3d.fillet", …}`.
 
 ## Fields
 
@@ -31,12 +31,6 @@ A command of [3D sketches: `spatial_sketch` and `sketch3d` › Fillet of 3D sket
 
 one undo step `Fillet in 3DSketch1` for all the corners; `made` the arcs, `fillets` [{`corner`, `lines` [first, second], `arc`, `center`, `tangent_points` [on the first line, on the second], `corner_lines` (the two construction lines to the corner), `full_lines` (construction lines that took the lines' segment relations)}], `dimension` (the radius dimension), and the edit's `entities`, `points`, `curves`, `constraints`, `dimensions`, `parameters` and `status`
 
-## In the reference
-
-`sketch3d.fillet` rounds the corner between two lines of a 3D sketch that share an end with a tangent arc of a radius, the bend of a tube route:
-
-The application's Fillet in a 3D sketch (app/COMMANDS.md "3D sketch Fillet") sends one `sketch3d.fillet` with `points` or `a` and `b` per corner picked.
-
 ## Also described in
 
-- [3D sketches: `spatial_sketch` and `sketch3d` › Fillet of 3D sketches](../topics/3d-sketches-spatial_sketch-and-sketch3d.md#fillet-of-3d-sketches)
+- [3D sketch commands › Editing 3D sketches › Fillet of 3D sketches](../topics/3d-sketch-commands.md#fillet-of-3d-sketches)

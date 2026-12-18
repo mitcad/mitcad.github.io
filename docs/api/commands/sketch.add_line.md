@@ -2,7 +2,7 @@
 
 A line.
 
-A command of [Sketch commands](../topics/sketch-commands.md). Run as `{"cmd": "sketch.add_line", …}`.
+A command of [Sketch commands › Texts in exported files](../topics/sketch-commands.md#texts-in-exported-files). Run as `{"cmd": "sketch.add_line", …}`.
 
 ## Fields
 
@@ -50,11 +50,11 @@ A command of [Sketch commands](../topics/sketch-commands.md). Run as `{"cmd": "s
 
 made (the line), inputs (the point at each point input).
 
-Notes: `midpoint` makes a point at `center` (or takes the existing point given) and holds it at the line's middle with a `midpoint` constraint; `made`: the line
+Notes: `midpoint` makes a point at `center` (or takes the existing point given) and holds it at the line's middle with a `midpoint` constraint, see [Midpoint lines and normal arcs](../topics/sketch-commands.md#midpoint-lines-and-normal-arcs); `made`: the line
 
 ## Also described in
 
-- [Feature definitions › sketch](../topics/feature-definitions.md#sketch)
-- [Midpoint lines and normal arcs](../topics/midpoint-lines-and-normal-arcs.md)
 - [References between the entries of a command array](../topics/references-between-the-entries-of-a-command-array.md)
 - [Point coordinates as expressions](../topics/point-coordinates-as-expressions.md)
+- [Feature definitions › sketch › Offsets of a sketch](../topics/feature-definitions.md#offsets-of-a-sketch)
+- [Sketch commands › Midpoint lines and normal arcs](../topics/sketch-commands.md#midpoint-lines-and-normal-arcs)

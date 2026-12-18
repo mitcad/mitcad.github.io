@@ -2,7 +2,7 @@
 
 Insert Block: an instance of one of the design's sketch blocks, a rigid copy that follows every edit of the block, placed and turned by constraints and dimensions on its points and curves (its base point, its direction line).
 
-A command of [Sketch blocks](../topics/sketch-blocks.md). Run as `{"cmd": "sketch.insert_block", …}`.
+A command of [Sketch commands › Texts in exported files](../topics/sketch-commands.md#texts-in-exported-files). Run as `{"cmd": "sketch.insert_block", …}`.
 
 ## Fields
 
@@ -32,8 +32,12 @@ A command of [Sketch blocks](../topics/sketch-blocks.md). Run as `{"cmd": "sketc
 
 the editing commands' fields, block, name, instance (k<n>).
 
-Notes: Insert Block: an instance, its base point at `at`; refused into the block being edited or a block that holds it; result with `instance`
+Notes: Insert Block: an instance, its base point at `at`; refused into the block being edited or a block that holds it; the editing commands' fields, `block`, `name`, `instance`; see [Sketch blocks](../topics/sketch-commands.md#sketch-blocks)
 
 ## Refusals and errors
 
-- Insert Block: an instance, its base point at `at`; refused into the block being edited or a block that holds it; result with `instance`
+- Insert Block: an instance, its base point at `at`; refused into the block being edited or a block that holds it; the editing commands' fields, `block`, `name`, `instance`; see [Sketch blocks](../topics/sketch-commands.md#sketch-blocks)
+
+## Also described in
+
+- [Sketch commands › Sketch blocks](../topics/sketch-commands.md#sketch-blocks)

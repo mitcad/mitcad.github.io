@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="print_service_check"><code>print_service_check</code></h1>
 <p>Tells which bodies may be sent to a print service: a body placed by a library component whose license forbids printing is not printable, and the answer says why.</p>
@@ -20,14 +20,14 @@
 <p>Optional <code>bodies</code> (uids) and <code>components</code> (uids or names, or <code>{&quot;component&quot;, &quot;occurrence&quot;}</code>, as the <code>properties</code> query takes them: a component's bodies with its sub-components'); every body of the design when both are left out. Answers <code>printable</code> and <code>not_printable</code> (body uids), <code>bodies</code> (one per body: <code>body</code>, <code>name</code>, <code>component</code> and <code>component_name</code> (none for the root's), <code>printable</code>, and <code>places</code>, one per occurrence path that places it: <code>path</code> (<code>O1/O4</code>, none for the root's), <code>path_name</code>, <code>printable</code>, and for a place that is not printable <code>component</code>, <code>component_name</code> and <code>library</code> of the part that forbids it and its <code>message</code>), <code>parts</code> (each non-printable part's placement once: <code>component</code>, <code>component_name</code>, <code>occurrence</code> (its path by names), <code>library</code>, <code>designation</code>, <code>license</code>, <code>message</code>), <code>components</code> (those asked for) and <code>message</code></p>
 <h2 id="refusals-and-errors">Refusals and errors</h2>
 <ul>
-<li>A future cloud print upload must ask <code>print_service_check</code> and send only the printable bodies: the non-printable parts' bodies are left out (the upload is refused when only such bodies were chosen), and the user is told in words which parts were left out (the answer's <code>message</code>).</li></ul>
+<li>MitCad has no print service upload; one must ask <code>print_service_check</code> and send only the printable bodies: the non-printable parts' bodies are left out (the upload is refused when only such bodies were chosen), and the user is told in words which parts were left out (the answer's <code>message</code>; docs/print-service.md).</li></ul>
 <h2 id="in-the-reference">In the reference</h2>
 <ul>
-<li><strong>It stops only print services.</strong> The user's own export and Send to Slicer are not affected. A future cloud print upload must ask <code>print_service_check</code> and send only the printable bodies: the non-printable parts' bodies are left out (the upload is refused when only such bodies were chosen), and the user is told in words which parts were left out (the answer's <code>message</code>).</li></ul>
+<li><strong>It stops only print services.</strong> The user's own export and Send to Slicer are not affected. MitCad has no print service upload; one must ask <code>print_service_check</code> and send only the printable bodies: the non-printable parts' bodies are left out (the upload is refused when only such bodies were chosen), and the user is told in words which parts were left out (the answer's <code>message</code>; docs/print-service.md).</li></ul>
 <h2 id="also-described-in">Also described in</h2>
 <ul>
 <li><a href="../topics/print-service-check.html">Print service check</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

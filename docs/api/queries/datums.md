@@ -2,7 +2,7 @@
 
 Lists the construction planes, axes and points with their geometry; on request also the origin's planes and axes.
 
-A query of [Queries › Analysis queries](../topics/queries.md#analysis-queries). Asked as `{"query": "datums", …}`.
+A query of [Datum queries: datums and datum](../topics/datum-queries-datums-and-datum.md). Asked as `{"query": "datums", …}`.
 
 ## Fields
 
@@ -18,13 +18,24 @@ The reference has no example of it.
 
 ## Result
 
-per datum: `uid`, `name`, `type` and its geometry; `display_size` where set; a construction plane's or axis's `drawn` (where the application draws it: `rect` or `segment`, `source`, `size`; [Display size of construction planes and axes](../topics/commands.md#display-size-of-construction-planes-and-axes))
+per datum: `uid`, `name`, `type` and its geometry; `display_size` where set; `"screen_size": true` where Keep Screen Size is on; a construction plane's or axis's `drawn` (below)
+
+## In the reference
+
+**Where a construction plane or axis is drawn (`drawn`).** Without a `display_size` a construction plane or axis is drawn at the size and shape of what it is made from, worked out with the feature, so it follows the model. The `datums` and `datum` queries (and a construction feature's preview, under `datum`) give it as `drawn`:
+
+- A plane through edges or points (and one on a face without an outline, and `perpendicular_at_point`, edge-on to its face): a square over where it cuts the boxes of the bodies its references are on, else over the referenced geometry.
+- An axis: along its edge's, faces', planes' or points' extent, else where it passes through their bodies' boxes.
+- The margin all round: 5 % of the larger side, at least 3 mm. Nothing to measure (a `fixed` or `flange_wall` plane, an offset of an origin plane, a `fixed` axis): `default`, 100 mm about the datum's origin.
+- A `display_size` draws a square of that side (a line of that length) about the middle of the fitted extent (about the origin without one); null brings the fitted extent back. Origin datums, points, joint origins and coordinate systems have no `drawn`.
+- With Keep Screen Size on, `drawn` is still the size in millimetres.
 
 ## Also described in
 
-- [Commands › Visibility and display › Display size of construction planes and axes](../topics/commands.md#display-size-of-construction-planes-and-axes)
-- [Queries › Analysis queries](../topics/queries.md#analysis-queries)
-- [Joints › Feature definitions](../topics/joints.md#feature-definitions)
-- [A construction plane's or axis's display size with its feature, and Keep Screen Size](../topics/a-construction-planes-or-axiss-display-size-with-its-feature-and-keep-screen-size.md)
-- [Annotations › Datums and feature control frames](../topics/annotations.md#datums-and-feature-control-frames)
-- [Coordinate System](../topics/coordinate-system.md)
+- [Feature definitions › construction_plane, construction_axis, construction_point › Display size and Keep Screen Size](../topics/feature-definitions.md#display-size-and-keep-screen-size)
+- [Feature definitions › coordinate_system](../topics/feature-definitions.md#coordinate_system)
+- [Datum queries: datums and datum](../topics/datum-queries-datums-and-datum.md)
+- [Measure](../topics/measure.md)
+- [Joints › Joint features › Joint origin feature: joint_origin](../topics/joints.md#joint-origin-feature-joint_origin)
+- [Annotations › `geometric_characteristics`](../topics/annotations.md#geometric_characteristics)
+- [Visibility and display › Display size of construction planes and axes](../topics/visibility-and-display.md#display-size-of-construction-planes-and-axes)

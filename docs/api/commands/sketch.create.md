@@ -2,7 +2,7 @@
 
 Adds a planar sketch at the timeline marker.
 
-A command of [Sketch commands](../topics/sketch-commands.md). Run as `{"cmd": "sketch.create", …}`.
+A command of [Sketch commands › Texts in exported files](../topics/sketch-commands.md#texts-in-exported-files). Run as `{"cmd": "sketch.create", …}`.
 
 ## Fields
 
@@ -38,28 +38,28 @@ A command of [Sketch commands](../topics/sketch-commands.md). Run as `{"cmd": "s
 
 uid, name.
 
-Notes: result `uid`, `name`; with `project_face`, `projected` (the outline's entities) or `warnings` (why it was not projected)
+Notes: adds a planar sketch at the timeline marker; one undo step `Add Sketch2`; result `uid`, `name`; with `project_face`, `projected` (the outline's entities) or `warnings` (why it was not projected); refusals of a plane or an origin as in [A sketch's origin on its plane](../topics/sketch-commands.md#a-sketchs-origin-on-its-plane) and [Sketches on cylindrical and conical faces](../topics/sketch-commands.md#sketches-on-cylindrical-and-conical-faces)
 
-## In the reference
+## Refusals and errors
 
-Every `sketch.*` command but `sketch.create` names its sketch with `"sketch": "F1"` and is one undo step (`Add Line to Sketch1`). An edit works on a copy of the definition: the sketch is solved from the edited positions with the current parameter values and the solution is stored. An edit after which the sketch no longer solves is rejected, naming the constraints in conflict, as is a constraint or driving dimension the others already imply (add the dimension driven instead).
+- adds a planar sketch at the timeline marker; one undo step `Add Sketch2`; result `uid`, `name`; with `project_face`, `projected` (the outline's entities) or `warnings` (why it was not projected); refusals of a plane or an origin as in [A sketch's origin on its plane](../topics/sketch-commands.md#a-sketchs-origin-on-its-plane) and [Sketches on cylindrical and conical faces](../topics/sketch-commands.md#sketches-on-cylindrical-and-conical-faces)
 
 ## Also described in
 
 - [Identities and names › A face sketch keeps its place when the face tilts](../topics/identities-and-names.md#a-face-sketch-keeps-its-place-when-the-face-tilts)
-- [Feature definitions › sketch](../topics/feature-definitions.md#sketch)
-- [Feature definitions › Profile selections](../topics/feature-definitions.md#profile-selections)
 - [Commands › Timeline and parameters › Feature names are not unique](../topics/commands.md#feature-names-are-not-unique)
-- [Sketch commands](../topics/sketch-commands.md)
-- [Sketch commands › The face's outline in a sketch on a face](../topics/sketch-commands.md#the-faces-outline-in-a-sketch-on-a-face)
-- [Sketch commands › An upright sketch frame](../topics/sketch-commands.md#an-upright-sketch-frame)
-- [Sketch commands › Sketches on cylindrical and conical faces](../topics/sketch-commands.md#sketches-on-cylindrical-and-conical-faces)
-- [The face's outline as construction geometry](../topics/the-faces-outline-as-construction-geometry.md)
-- [A sketch's origin on its plane](../topics/a-sketchs-origin-on-its-plane.md)
-- [Designs without bodies linked for their sketches and construction geometry](../topics/designs-without-bodies-linked-for-their-sketches-and-construction-geometry.md)
-- [A sketch's curves in an IGES file](../topics/a-sketchs-curves-in-an-iges-file.md)
-- [Geometry of other components](../topics/geometry-of-other-components.md)
-- [Redefine Sketch Plane](../topics/redefine-sketch-plane.md)
-- [Coordinate System](../topics/coordinate-system.md)
 - [References between the entries of a command array](../topics/references-between-the-entries-of-a-command-array.md)
+- [Feature definitions › sketch › Plane, origin and frame of a sketch](../topics/feature-definitions.md#plane-origin-and-frame-of-a-sketch)
+- [Sketch-wide behaviour › A sketch's curves in an IGES file](../topics/sketch-wide-behaviour.md#a-sketchs-curves-in-an-iges-file)
+- [Sketch commands](../topics/sketch-commands.md)
+- [Sketch commands › An upright sketch frame](../topics/sketch-commands.md#an-upright-sketch-frame)
+- [Sketch commands › A sketch's origin on its plane](../topics/sketch-commands.md#a-sketchs-origin-on-its-plane)
+- [Sketch commands › Redefine Sketch Plane](../topics/sketch-commands.md#redefine-sketch-plane)
+- [Sketch commands › Sketches on cylindrical and conical faces](../topics/sketch-commands.md#sketches-on-cylindrical-and-conical-faces)
+- [Profiles › Profile selections](../topics/profiles.md#profile-selections)
+- [Projections › The face's outline in a sketch on a face](../topics/projections.md#the-faces-outline-in-a-sketch-on-a-face)
+- [Projections › The face's outline as construction geometry](../topics/projections.md#the-faces-outline-as-construction-geometry)
+- [Geometry of other components](../topics/geometry-of-other-components.md)
+- [Feature definitions › coordinate_system](../topics/feature-definitions.md#coordinate_system)
+- [Bodies › Designs without bodies linked for their sketches and construction geometry](../topics/bodies.md#designs-without-bodies-linked-for-their-sketches-and-construction-geometry)
 - [Mesh tools for reverse engineering › Mesh sections into sketches](../topics/mesh-tools-for-reverse-engineering.md#mesh-sections-into-sketches)

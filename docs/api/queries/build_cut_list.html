@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="build_cut_list"><code>build_cut_list</code></h1>
 <p>Gives the cut list of the BUILD parts: identical pieces grouped with their lengths, ends and quantities, with the saw's kerf taken into account.</p>
@@ -17,6 +17,7 @@
 <thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
 <tbody>
 <tr><td><code>kerf</code></td><td>value</td><td>mm</td><td><code>3 mm</code></td><td>no</td><td>(optional, default 3 mm)</td></tr>
+<tr><td><code>allowance</code></td><td></td><td></td><td></td><td></td><td><code>prices</code> and <code>welds</code> (<a href="../topics/build-profile-assemblies.html#the-cut-list">The cut list</a>)</td></tr>
 </tbody></table></div>
 <p>The fields as the reference lists them; a blank Required means it does not say.</p>
 <h2 id="example">Example</h2>
@@ -44,18 +45,17 @@
   &quot;query&quot;: &quot;build_cut_list&quot;
 }</code></pre>
 <h2 id="result">Result</h2>
-<p><code>rows</code>, one per group of identical results (source, row, length, ends, machining and own features the same): <code>source</code>, <code>designation</code>, <code>supplier</code>, <code>part_number</code>, <code>config</code>, <code>length</code> (the part's length, its long point: the body's length on the long side of its angled ends), <code>ends</code> (<code>a</code>, <code>b</code>: <code>{angle, tilt}</code> or null), <code>machining</code> (<code>{at, diameter, depth, thread, connector}</code>: holes from connectors, and the part's own, <code>connector</code> null), <code>features</code> (how many own features the part has: holes, cuts), <code>quantity</code>, <code>mass</code> (each, kg; a section of a typed size, the value of its build block's <code>area_parameter</code>, the source's parameter of its area in the part's combination, times the density and the length), <code>components</code>, and for a section of a typed size <code>size</code> (its options' values but the length, <code>B 76.2, T 4.8</code>: its rows and stock apart from its source's other sizes). <code>stock</code>: per source and row (and typed size, whose <code>designation</code> is the source's name with its <code>size</code> in parentheses), cut from its longest stock length, <code>{&quot;source&quot;, &quot;designation&quot;, &quot;stock_length&quot;, &quot;pieces&quot;: [lengths in cutting order], &quot;bars&quot; (where each stock piece's cuts end in </code>pieces<code>), &quot;needed&quot;, &quot;offcut&quot;, &quot;too_long&quot;}</code>, longest pieces first into the first stock piece they fit (a kerf after each). <code>kerf</code>. <code>other</code>: the parts list's rows for everything else</p>
+<p><code>rows</code>, one per group of identical results (source, row, length, ends, machining and own features the same): <code>source</code>, <code>designation</code>, <code>supplier</code>, <code>part_number</code>, <code>config</code>, <code>length</code> (the part's length, its long point: the body's length on the long side of its angled ends), <code>ends</code> (<code>a</code>, <code>b</code>: <code>{angle, tilt}</code> or null), <code>machining</code> (<code>{at, diameter, depth, thread, connector}</code>: holes from connectors, and the part's own, <code>connector</code> null), <code>features</code> (how many own features the part has: holes, cuts), <code>quantity</code>, <code>mass</code> (each, kg; a section of a typed size: the value of its build block's <code>area_parameter</code>, the source's parameter of its area in the part's combination, times the density and the length), <code>components</code>, and for a section of a typed size <code>size</code> (its options' values but the length, <code>B 76.2, T 4.8</code>: its rows and stock apart from its source's other sizes). <code>stock</code>: per source and row (and typed size, whose <code>designation</code> is the source's name with its <code>size</code> in parentheses), cut from its longest stock length, <code>{&quot;source&quot;, &quot;designation&quot;, &quot;stock_length&quot;, &quot;pieces&quot;: [lengths in cutting order], &quot;bars&quot; (where each stock piece's cuts end in </code>pieces<code>), &quot;needed&quot;, &quot;offcut&quot;, &quot;too_long&quot;}</code>, longest pieces first into the first stock piece they fit (a kerf after each). <code>kerf</code>. <code>sheets</code> and <code>sheet_totals</code> (the panels), <code>plates</code> (end caps' plates), and with timber, profiled boards, <code>allowance</code>, <code>prices</code> or <code>welds</code> the fields of <a href="../topics/build-profile-assemblies.html#the-cut-list">The cut list</a>. <code>other</code>: the parts list's rows of everything not in <code>rows</code>, <code>sheets</code> or <code>plates</code></p>
 <h2 id="also-described-in">Also described in</h2>
 <ul>
-<li><a href="../topics/rough-sizes-and-costs-in-the-cut-list.html">Rough sizes and costs in the cut list</a></li>
-<li><a href="../topics/wood-grain-in-the-view-and-edge-banding.html">Wood grain in the view and edge banding</a></li>
+<li><a href="../topics/queries.html#welds">Queries › welds</a></li>
+<li><a href="../topics/gear-drive.html#the-lists">Gear Drive › The lists</a></li>
 <li><a href="../topics/build-profile-assemblies.html#commands">BUILD: profile assemblies › Commands</a></li>
+<li><a href="../topics/build-profile-assemblies.html#the-cut-list">BUILD: profile assemblies › The cut list</a></li>
 <li><a href="../topics/build-profile-assemblies.html#end-caps">BUILD: profile assemblies › End caps</a></li>
-<li><a href="../topics/build-timber-construction.html#lists">BUILD: timber construction › Lists</a></li>
-<li><a href="../topics/weld.html#the-welds-query">Weld › The <code>welds</code> query</a></li>
 <li><a href="../topics/panels-in-the-cut-list-and-wood-grain.html">Panels in the cut list and wood grain</a></li>
-<li><a href="../topics/gear-drive-housing-lists-edit-in-place-and-the-worm-drive.html">Gear Drive: housing, lists, edit in place and the worm drive</a></li></ul>
+<li><a href="../topics/panels-in-the-cut-list-and-wood-grain.html#a-panels-grain-in-the-view-and-edge-banding">Panels in the cut list and wood grain › A panel's grain in the view and edge banding</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

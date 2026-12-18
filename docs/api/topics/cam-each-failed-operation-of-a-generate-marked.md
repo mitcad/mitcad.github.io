@@ -1,7 +1,0 @@
-# CAM: each failed operation of a Generate marked
-
-`cam_generate` keeps what it could not compute: an operation that fails for its own reason (its tool not in the machine's tool library, nothing to cut, a value it cannot use) is given by `cam_setups` and `cam_operations` with `state` `failed` and its `error` in words, as long as its inputs are what they were at that Generate (its fingerprint, see **Out of date** in the CAM section). An edit or an undo that changes its inputs leaves the failure behind (`out_of_date` or `not_generated` again); one that brings them back brings it back, as Generate would fail the same way. A later successful Generate clears it; Generate of one setup changes only that setup's operations. Up to date and suppressed operations keep their states. The failures are runtime state of the open document (a side cache): not saved, not undone, not in the file.
-
-A setup that cannot be computed at all, its work frame not found or no machine while it has operations to compute, is the setup's `error` in Generate's answer; its operations are listed failed with that reason there but are not marked failed in `cam_setups` (the setup's `work` gives a work frame's error, and the setup's own `error` either reason, see "CAM: a setup without a machine gives its error").
-
-The app's Browser shows a failed operation's row in the error's color with "Generate could not compute it: …" in its tooltip, and Generate's message band says how many operations failed and, apart, how many setups could not be computed, each with the first one's reason.

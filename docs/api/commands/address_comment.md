@@ -32,7 +32,7 @@ status `addressed` with its `resolution` and `addressed_by`; undo step `Address 
 
 ## In the reference
 
-Several commands in one array are each their own step, as any array's; MCP's `model_command` merges an array's steps into one (`merge_undo`), so an agent's model change and its `address_comment` in one array undo and redo together.
+**Arrays.** Several commands in one array are each their own step, as any array's; MCP's `model_command` merges an array's steps into one (`merge_undo`), so an agent's model change and its `address_comment` in one array undo and redo together.
 
 ## Also described in
 

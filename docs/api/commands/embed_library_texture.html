@@ -7,11 +7,11 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="embed_library_texture"><code>embed_library_texture</code></h1>
 <p>Embeds a texture set in the design for a library appearance: the look then shows that texture in this design, which keeps it. Every image is embedded (data, or embedded with image_sha256 of an image the design has). No undo step: undo keeps it; the design is modified until saved. null takes it away.</p>
-<p>A command of <a href="../topics/library-textures-cc0-texture-sets-fetched-for-library-looks.html">Library textures: CC0 texture sets fetched for library looks</a>. Run as <code>{&quot;cmd&quot;: &quot;embed_library_texture&quot;, …}</code>.</p>
+<p>A command of <a href="../topics/library-textures.html">Library textures</a>. Run as <code>{&quot;cmd&quot;: &quot;embed_library_texture&quot;, …}</code>.</p>
 <h2 id="fields">Fields</h2>
 <div class="table"><table>
 <thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
@@ -29,14 +29,16 @@
 <p>changed.</p>
 <p><code>changed</code> (false when the design had that very set, or none to take away); no undo step</p>
 <h2 id="in-the-reference">In the reference</h2>
-<p>The model never uses the network: the application fetches a set when its look becomes used in the design and embeds it with <code>embed_library_texture</code>.</p>
+<p>Each library appearance whose surface shows names a CC0 texture set on the internet: every wood, plywood and panel, every metal, the black plastic and the rubber. The model never uses the network: the application fetches a set when its look becomes used in the design and embeds it with <code>embed_library_texture</code>.</p>
 <pre><code class="language-json">{&quot;query&quot;: &quot;appearances&quot;}
 {&quot;cmd&quot;: &quot;embed_library_texture&quot;, &quot;appearance&quot;: &quot;wood_walnut&quot;, &quot;texture&quot;: {&quot;path&quot;: &quot;walnut_veneer_diff_2k.jpg&quot;, &quot;data&quot;: &quot;&lt;base64&gt;&quot;, &quot;size&quot;: [1800, 1800], &quot;rotation&quot;: 1.5708, &quot;projection&quot;: &quot;grain&quot;, &quot;normal&quot;: {&quot;path&quot;: &quot;walnut_veneer_nor_gl_2k.jpg&quot;, &quot;data&quot;: &quot;&lt;base64&gt;&quot;}, &quot;source&quot;: {&quot;id&quot;: &quot;polyhaven&quot;, &quot;asset&quot;: &quot;walnut_veneer&quot;, &quot;resolution&quot;: &quot;2k&quot;, &quot;license&quot;: &quot;CC0-1.0&quot;, &quot;url&quot;: &quot;https://polyhaven.com/a/walnut_veneer&quot;}}}
 {&quot;cmd&quot;: &quot;embed_library_texture&quot;, &quot;appearance&quot;: &quot;wood_walnut&quot;, &quot;texture&quot;: null}</code></pre>
 <h2 id="also-described-in">Also described in</h2>
 <ul>
-<li><a href="../topics/library-textures-cc0-texture-sets-fetched-for-library-looks.html">Library textures: CC0 texture sets fetched for library looks</a></li></ul>
+<li><a href="../topics/library-textures.html">Library textures</a></li>
+<li><a href="../topics/appearances.html">Appearances</a></li>
+<li><a href="../topics/optimize-design-unused-resources.html">Optimize Design: unused resources</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

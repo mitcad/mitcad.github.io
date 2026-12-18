@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="printed-fit-parameters">Printed fit parameters</h1>
 <p>The Thread, Gear, Pulley, Bearing, Hole and Split for Print Bed panels offer ordinary user parameters for different printed fits.</p>
@@ -25,13 +25,19 @@
 <tr><td><code>press_fit_interference</code></td><td>press-fit hole <code>press_fit.interference</code></td><td>0.1 mm</td></tr>
 <tr><td><code>print_in_place_gap</code></td><td>none: Print Analysis' narrow gap reads it (<a href="../topics/narrow-gaps-between-bodies-printed-in-place.html">Narrow gaps between bodies printed in place</a>)</td><td>0.3 mm</td></tr>
 <tr><td><code>hole_roof_sag</code></td><td>flat-roofed hole <code>roof_sag</code></td><td>0.4 mm</td></tr>
-<tr><td><code>connector_clearance</code></td><td>split for the print bed <code>clearance</code> (<a href="../topics/split-for-the-print-bed.html">Split for the print bed</a>)</td><td>0.15 mm</td></tr>
+<tr><td><code>connector_clearance</code></td><td>split for the print bed <code>clearance</code> (<a href="../topics/split-for-the-print-bed-split_for_bed.html">Split for the print bed</a>)</td><td>0.15 mm</td></tr>
 </tbody></table></div>
 <p>An explicit feature-field expression referencing one of these names creates the missing user parameter with its default, unit and a comment describing the fit and the printer quality that affects it. Creation and <code>add_feature</code> or <code>edit_feature</code> share one undo step: undo removes both, redo restores both, and a rejected command leaves neither behind. Previews use a private definition-state copy; canceling a panel adds no parameters. An applied feature with a geometry error keeps the parameters its definition uses, like other applied features.</p>
 <p>An existing parameter always wins: its value, unit and comment stay as they are. Features bind parameter IDs, so renaming keeps their references; the next explicit use of the old default name creates a new parameter. Deleting an in-use parameter is refused as for any other user parameter.</p>
-<p>Omitted fields keep their existing JSON API defaults. Numeric definitions, old files and imports acquire no fit parameters merely by opening or recomputing. Plain Hole has no new clearance field; its Press Fit offers <code>press_fit_interference</code> in Interference, and its Flat Roof print shape <code>hole_roof_sag</code> in Roof Sag.</p>
-<p><code>{&quot;query&quot;:&quot;printed_fit_parameters&quot;}</code> returns the table as an array of <code>name</code>, <code>field</code>, <code>features</code>, <code>value</code> (millimetres), <code>unit</code> and <code>comment</code>. The panel's <code>evaluate</code> query can pass <code>&quot;printed_fits&quot;:true</code> to evaluate not-yet-created fit names against a temporary parameter copy. Without that opt-in, unknown names remain errors. Definition-based <code>gear_values</code>, <code>pulley_values</code> and <code>bearing_values</code> also understand these prospective defaults; none of these queries changes the document.</p>
+<p>Omitted fields keep their JSON API defaults. Numeric definitions, files and imports acquire no fit parameters merely by opening or recomputing. Plain Hole has no clearance field of a fit; its Press Fit offers <code>press_fit_interference</code> in Interference, and its Flat Roof print shape <code>hole_roof_sag</code> in Roof Sag.</p>
+<div class="table"><table>
+<thead><tr><th>Query</th><th>Fields</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>printed_fit_parameters</code></td><td></td><td>the table above as an array, one entry per parameter: <code>name</code>, <code>field</code>, <code>features</code>, <code>value</code> (millimetres), <code>unit</code> and <code>comment</code>. It changes nothing in the document</td></tr>
+</tbody></table></div>
+<pre><code class="language-json">{&quot;query&quot;: &quot;printed_fit_parameters&quot;}</code></pre>
+<p>The panel's <code>evaluate</code> query can pass <code>&quot;printed_fits&quot;:true</code> to evaluate not-yet-created fit names against a temporary parameter copy. Without that opt-in, unknown names remain errors. Definition-based <code>gear_values</code>, <code>pulley_values</code> and <code>bearing_values</code> also understand these prospective defaults; none of these queries changes the document.</p>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

@@ -22,4 +22,5 @@ The reference has no example of it.
 
 ## Also described in
 
-- [Measured Parameter](../topics/measured-parameter.md)
+- [Feature definitions › measured_parameter](../topics/feature-definitions.md#measured_parameter)
+- [Analyses](../topics/analyses.md)

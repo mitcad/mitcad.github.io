@@ -7,11 +7,11 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="cam_contour_outlines"><code>cam_contour_outlines</code></h1>
 <p>Gives a new or edited 2D Contour's outlines, numbered as its flipped outlines count them, each closed one with an arrow halfway along it pointing to the side of the line the tool runs on and whether it is flipped from the operation's Side, without changing the design.</p>
-<p>A query of <a href="../topics/a-contours-outlines-each-on-its-own-side.html">A Contour's outlines each on its own side</a>. Asked as <code>{&quot;query&quot;: &quot;cam_contour_outlines&quot;, …}</code>.</p>
+<p>A query of <a href="../topics/cam-setups-operations-and-machines.html#cam-setup-and-operation-queries">CAM: setups, operations and machines › CAM setup and operation queries</a>. Asked as <code>{&quot;query&quot;: &quot;cam_contour_outlines&quot;, …}</code>.</p>
 <h2 id="fields">Fields</h2>
 <div class="table"><table>
 <thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
@@ -47,21 +47,13 @@
   &quot;setup&quot;: 1
 }</code></pre>
 <h2 id="result">Result</h2>
-<p><code>outlines</code>: <code>[{number, closed, flipped, side, at, toward}]</code> in their order, <code>side</code> the one each is cut on, a closed one's <code>at</code> the point halfway along it and <code>toward</code> the unit direction from there to that side (an open one's too when its part side can be told), in model coordinates (the Contour panel's arrows); <code>flipped_outlines</code>: the operation's flips after the changes, carried by outline from <code>flipped_for</code>'s inputs (or, for an edit's changed <code>inputs</code> without <code>flipped_outlines</code>, from the saved operation's) onto the new ones; <code>outlines</code> empty on the line, for another operation and on a lathe; <code>error</code> in words when the outlines cannot be read, a flip cannot be carried or a flipped number is past the outlines. The design is unchanged</p>
-<h2 id="in-the-reference">In the reference</h2>
-<ul>
-<li><strong>Numbering.</strong> Beside the line a Contour's outlines are numbered from 1 in one order: the outer outlines and the open ones of its <code>inputs</code>, in the order of the inputs (a face's outer loop; edges and sketch curves as their chains). The query <code>cam_contour_outlines</code> lists them in that order, and Generate cuts them so.</li></ul>
-<pre><code class="language-json">{&quot;query&quot;: &quot;cam_contour_outlines&quot;, &quot;setup&quot;: 1,
- &quot;changes&quot;: {&quot;kind&quot;: {&quot;type&quot;: &quot;contour&quot;, &quot;side&quot;: &quot;outside&quot;}, &quot;tool&quot;: 1,
-   &quot;inputs&quot;: [{&quot;kind&quot;: &quot;edges&quot;, &quot;body&quot;: 1, &quot;edges&quot;: [&quot;E1&quot;]}],
-   &quot;flipped_outlines&quot;: [2]}}</code></pre>
-<p>The Contour panel's <strong>Flipped Outlines</strong> (shown with Side Outside or Inside) holds the numbers as text (&quot;2, 3&quot;); an arrow halfway along each closed outline, and each open one whose part side can be told, in the view points to the side it is cut on, and a click on it flips that outline (its number in or out of the text). When the panel's picks change, it asks <code>cam_contour_outlines</code> with <code>flipped_for</code> and takes the carried numbers, so that the flips stay on their outlines. On the Line there are no arrows, and OK saves no flips.</p>
+<p><code>outlines</code>: <code>[{number, closed, flipped, side, at, toward}]</code> in their order, <code>side</code> the one each is cut on, a closed one's <code>at</code> the point halfway along it and <code>toward</code> the unit direction from there to that side (an open one's too when its part side can be told), in model coordinates (the Contour panel's arrows); <code>flipped_outlines</code>: the operation's flips after the changes, carried by outline from <code>flipped_for</code>'s inputs (or, for an edit's changed <code>inputs</code> without <code>flipped_outlines</code>, from the saved operation's) onto the new ones; <code>outlines</code> empty on the line, for another operation and on a lathe; <code>error</code> in words when the outlines cannot be read, a flip cannot be carried or a flipped number is past the outlines. The design is unchanged (<a href="../topics/cam-contour.html#a-contours-outlines-and-their-sides">a Contour's outlines</a>)</p>
 <h2 id="also-described-in">Also described in</h2>
 <ul>
-<li><a href="../topics/a-contours-outlines-each-on-its-own-side.html">A Contour's outlines each on its own side</a></li>
-<li><a href="../topics/a-contour-beside-an-open-outline.html">A Contour beside an open outline</a></li>
-<li><a href="../topics/2d-chamfer-along-a-sloped-edge-chain.html">2D Chamfer along a sloped edge chain</a></li></ul>
+<li><a href="../topics/cam-contour.html#a-contours-outlines-and-their-sides">CAM: Contour › A Contour's outlines and their sides</a></li>
+<li><a href="../topics/cam-contour.html#a-contour-beside-an-open-outline">CAM: Contour › A Contour beside an open outline</a></li>
+<li><a href="../topics/cam-2d-chamfer.html">CAM: 2D Chamfer</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

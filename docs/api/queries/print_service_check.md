@@ -18,11 +18,11 @@ Optional `bodies` (uids) and `components` (uids or names, or `{"component", "occ
 
 ## Refusals and errors
 
-- A future cloud print upload must ask `print_service_check` and send only the printable bodies: the non-printable parts' bodies are left out (the upload is refused when only such bodies were chosen), and the user is told in words which parts were left out (the answer's `message`).
+- MitCad has no print service upload; one must ask `print_service_check` and send only the printable bodies: the non-printable parts' bodies are left out (the upload is refused when only such bodies were chosen), and the user is told in words which parts were left out (the answer's `message`; docs/print-service.md).
 
 ## In the reference
 
-- **It stops only print services.** The user's own export and Send to Slicer are not affected. A future cloud print upload must ask `print_service_check` and send only the printable bodies: the non-printable parts' bodies are left out (the upload is refused when only such bodies were chosen), and the user is told in words which parts were left out (the answer's `message`).
+- **It stops only print services.** The user's own export and Send to Slicer are not affected. MitCad has no print service upload; one must ask `print_service_check` and send only the printable bodies: the non-printable parts' bodies are left out (the upload is refused when only such bodies were chosen), and the user is told in words which parts were left out (the answer's `message`; docs/print-service.md).
 
 ## Also described in
 

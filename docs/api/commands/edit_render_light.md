@@ -2,7 +2,7 @@
 
 Changes the given fields of a light (null: the field's default).
 
-A command of [Commands › Render lights](../topics/commands.md#render-lights). Run as `{"cmd": "edit_render_light", …}`.
+A command of [Render settings › Render lights](../topics/render-settings.md#render-lights). Run as `{"cmd": "edit_render_light", …}`.
 
 ## Fields
 

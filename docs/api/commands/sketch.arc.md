@@ -2,7 +2,7 @@
 
 An arc, counter-clockwise unless clockwise.
 
-A command of [Sketch commands](../topics/sketch-commands.md). Run as `{"cmd": "sketch.arc", …}`.
+A command of [Sketch commands › Texts in exported files](../topics/sketch-commands.md#texts-in-exported-files). Run as `{"cmd": "sketch.arc", …}`.
 
 ## Fields
 
@@ -45,10 +45,14 @@ A command of [Sketch commands](../topics/sketch-commands.md). Run as `{"cmd": "s
 
 made (the arc), inputs (the point at each point input as written; center mode: end is the arc's end point).
 
-Notes: `tangent` adds a tangent constraint; `normal` holds the arc's centre on the line with a `coincident`, or adds a construction line from the circular arc's centre to `from` that the new arc is tangent to
+Notes: `tangent` adds a tangent constraint; `normal` leaves `from` square to its curve: it holds the arc's centre on the line with a `coincident`, or adds a construction line from the circular arc's centre to `from` that the new arc is tangent to; refused from a spline or an ellipse and for an `end` straight across from `from`
+
+## Refusals and errors
+
+- `tangent` adds a tangent constraint; `normal` leaves `from` square to its curve: it holds the arc's centre on the line with a `coincident`, or adds a construction line from the circular arc's centre to `from` that the new arc is tangent to; refused from a spline or an ellipse and for an `end` straight across from `from`
 
 ## Also described in
 
-- [Midpoint lines and normal arcs](../topics/midpoint-lines-and-normal-arcs.md)
 - [References between the entries of a command array](../topics/references-between-the-entries-of-a-command-array.md)
 - [Point coordinates as expressions](../topics/point-coordinates-as-expressions.md)
+- [Sketch commands › Midpoint lines and normal arcs](../topics/sketch-commands.md#midpoint-lines-and-normal-arcs)

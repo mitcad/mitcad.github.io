@@ -7,11 +7,11 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="nest_cut_sheet"><code>nest_cut_sheet</code></h1>
 <p>Places every part of a cut sheet by simple automatic nesting: each turned so its longer side lies along the sheet's width, in rows from the lower left corner, the tallest first.</p>
-<p>A command of <a href="../topics/sheet-process-profiles.html#cut-sheets-kerf-compensation-and-nesting">Sheet process profiles › Cut sheets: kerf compensation and nesting</a>. Run as <code>{&quot;cmd&quot;: &quot;nest_cut_sheet&quot;, …}</code>.</p>
+<p>A command of <a href="../topics/commands.html#nest_cut_sheet">Commands › nest_cut_sheet</a>. Run as <code>{&quot;cmd&quot;: &quot;nest_cut_sheet&quot;, …}</code>.</p>
 <h2 id="fields">Fields</h2>
 <div class="table"><table>
 <thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
@@ -27,15 +27,17 @@
 }</code></pre>
 <h2 id="result">Result</h2>
 <p>drawing, warnings.</p>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li>A negative gap is refused (&quot;the gap must not be negative, got …&quot;).</li></ul>
 <h2 id="in-the-reference">In the reference</h2>
-<p><code>add_cut_sheet</code> and <code>edit_cut_sheet</code> take <code>kerf</code> (mm, 0 to 10; 0 or left out: none); the <code>drawing</code> query of a cut sheet gives it. <code>export_cut_sheet</code> moves each loop's path half the kerf away from the material, outer loops out and holes in (each piece moved along its normals, a line as a line and an arc as an arc about its centre, other curves as the lines of their points; where two lines meet the corner is mitred, a mitre longer than four times the offset bevelled; where an arc meets another piece the path turns about the corner outside it or both end where they cross inside it), so the beam leaves each part at its size.</p>
-<pre><code class="language-json">{&quot;cmd&quot;:&quot;nest_cut_sheet&quot;,&quot;drawing&quot;:&quot;CutSheet1&quot;,&quot;gap&quot;:5}</code></pre>
-<p><code>nest_cut_sheet</code> (and <code>add_cut_sheet</code> with <code>&quot;nest&quot;: true</code>) places every part by simple automatic nesting: each turned so that its longer side lies along the sheet's width when it fits so, then in rows from the sheet's lower left corner, the tallest first, <code>gap</code> (default 5 mm) apart and from the edges. Parts that do not fit on the sheet are warned about as before. One undo step, &quot;Nest the parts of CutSheet1&quot;.</p>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;nest_cut_sheet&quot;,&quot;drawing&quot;:&quot;CutSheet1&quot;,&quot;gap&quot;:5}</code></pre>
+<p>Places every part of the cut sheet <code>drawing</code> by simple automatic nesting (<code>add_cut_sheet</code> with <code>&quot;nest&quot;: true</code> does the same): each part turned so that its longer side lies along the sheet's width when it fits so, then in rows from the sheet's lower left corner, the tallest first, <code>gap</code> (mm, default 5) apart and from the edges. A part whose outline cannot be worked out keeps its place. A negative gap is refused (&quot;the gap must not be negative, got …&quot;). Parts that do not fit on the sheet are warned about in the answer's <code>warnings</code>, as for any cut sheet. One undo step, &quot;Nest the parts of CutSheet1&quot;. The answer has <code>drawing</code> and <code>warnings</code>.</p>
 <h2 id="also-described-in">Also described in</h2>
 <ul>
 <li><a href="../topics/cut-sheets.html">Cut sheets</a></li>
-<li><a href="../topics/cutting-a-cut-sheet-with-a-plasma-torch.html">Cutting a cut sheet with a plasma torch</a></li></ul>
+<li><a href="../topics/cut-sheets.html#cut-sheet-parts">Cut sheets › Cut sheet parts</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

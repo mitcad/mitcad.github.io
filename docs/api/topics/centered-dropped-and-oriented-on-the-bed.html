@@ -7,16 +7,16 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="centered-dropped-and-oriented-on-the-bed">Centered, dropped and oriented on the bed</h1>
-<p>Send to Slicer puts every piece on the plate: a body without a print bed face is no longer written where the design has it, off the plate. <code>export</code> with <code>on_bed</code> (3MF, STL and OBJ) takes, each <code>true</code> when left out and refused without <code>on_bed</code> (but <code>center</code> of a 3MF with a <code>dialect</code>, below):</p>
+<p>Send to Slicer puts every piece on the plate: a body without a print bed face is written on the plate, not where the design has it. <code>export</code> with <code>on_bed</code> (3MF, STL and OBJ) takes, each <code>true</code> when left out and refused without <code>on_bed</code> (but <code>center</code> of a 3MF with a <code>dialect</code>, below):</p>
 <ul>
 <li><code>center</code>: the middle of each piece's box over the plate's center (the design's printer's <code>bed_shape</code>, else (128, 128)); false keeps its X and Y.</li>
 <li><code>drop</code>: each piece's lowest point onto the bed (z = 0); false keeps its Z.</li>
-<li><code>auto_orient</code>: a piece without a usable print bed face (none, or only faces that are gone or not planar, which are still reported) is turned onto the face the automatic orientation finds; false leaves it as the design has it (−Z down). A body's own print bed face, one chosen in <code>bed_face</code>, and the several faces of a piece kept as assembled (<a href="../topics/print-bed-face-chosen.html">Print bed face chosen</a>) always come first: the automatic face is computed again on every export and never stored.</li></ul>
-<p>A 3MF with a slicer's <code>dialect</code> but without <code>on_bed</code> is centred too: its whole build moved alike in X and Y so that the box of its bodies is over the plate's center, their arrangement and heights as designed. A slicer's project keeps its objects where the file puts them, in the bed's coordinates, and the design's origin is no place on the bed: a box from the origin lay at the bed's corner, its skirt or brim outside the printable area, which Bambu Studio and QIDI Studio refuse. <code>center: false</code> (allowed without <code>on_bed</code> only with a <code>dialect</code>) keeps the design's X and Y; the print plates' files keep their plates' places.</p>
-<p><code>center</code> and <code>drop</code> apply after the turn to every piece: turned onto a face, oriented automatically, kept as assembled or as designed; the bodies of a piece keep their places to each other. The 3MF objects of <a href="../topics/export-by-occurrences.html">Export by occurrences</a> are set side by side along X only while <code>center</code> is on. A piece neither turned nor moved has no <code>transform</code>; with <code>plan</code> the transform is the turn alone (null for a piece not turned).</p>
+<li><code>auto_orient</code>: a piece without a usable print bed face (none, or only faces that are gone or not planar, which are reported all the same) is turned onto the face the automatic orientation finds; false leaves it as the design has it (−Z down). A body's own print bed face, one chosen in <code>bed_face</code>, and the several faces of a piece kept as assembled (<a href="../topics/print-bed-face-chosen.html">Print bed face chosen</a>) always come first: the automatic face is computed again on every export and never stored.</li></ul>
+<p>A 3MF with a slicer's <code>dialect</code> but without <code>on_bed</code> is centred too: its whole build moved alike in X and Y so that the box of its bodies is over the plate's center, their arrangement and heights as designed. A slicer's project keeps its objects where the file puts them, in the bed's coordinates, and the design's origin is no place on the bed: a box from the origin would lie at the bed's corner, its skirt or brim outside the printable area, which Bambu Studio and QIDI Studio refuse. <code>center: false</code> (allowed without <code>on_bed</code> only with a <code>dialect</code>) keeps the design's X and Y; the print plates' files keep their plates' places.</p>
+<p><code>center</code> and <code>drop</code> apply after the turn to every piece: turned onto a face, oriented automatically, kept as assembled or as designed; the bodies of a piece keep their places to each other. The 3MF objects of <a href="../topics/import-and-export.html#export-by-occurrences">Export by occurrences</a> are set side by side along X only while <code>center</code> is on, <a href="../topics/spacing-beyond-the-brims.html">beyond their brims</a>. A piece neither turned nor moved has no <code>transform</code>; with <code>plan</code> the transform is the turn alone (null for a piece not turned).</p>
 <p><strong>The automatic orientation</strong> looks at the piece as a whole, its printed bodies' faces where its placements put them (the kernel's <code>face_meshes</code> at the <code>low</code> refinement):</p>
 <ul>
 <li>candidates are the named planar faces whose plane supports the piece's convex hull: every vertex lies on the plane or on its inner side, so the piece lies on it without going below; coplanar faces are one candidate, named by the largest; curved faces and a mesh body's triangles are none;</li>
@@ -31,6 +31,6 @@
 {&quot;cmd&quot;: &quot;export&quot;, &quot;path&quot;: &quot;print.stl&quot;, &quot;bodies&quot;: [&quot;F2.b0&quot;], &quot;on_bed&quot;: true,
  &quot;center&quot;: false, &quot;drop&quot;: false, &quot;auto_orient&quot;: false}</code></pre>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

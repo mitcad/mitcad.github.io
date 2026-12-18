@@ -2,7 +2,7 @@
 
 Gives the contour a lathe setup's points profile rows make, in work coordinates, or why the rows cannot make one, without changing the design.
 
-A query of [CAM: setups, operations and machines](../topics/cam-setups-operations-and-machines.md). Asked as `{"query": "cam_points_path", …}`.
+A query of [CAM: turning on a lathe](../topics/cam-turning-on-a-lathe.md). Asked as `{"query": "cam_points_path", …}`.
 
 ## Fields
 
@@ -19,12 +19,14 @@ The reference has no example of it.
 
 ## Result
 
-`{work, toolpath: {moves}}`: the contour the rows make, as Points Profile draws it while its panel is open: a rapid to the first point, then lines and arcs along the rows with their corners, in work coordinates (`work` as `cam_setups` gives it); `{error}` in words when the rows cannot be made ("The first point needs both X and Z."). The design is unchanged. Refused for a setup not on a lathe
+`{work, toolpath: {moves}}`: the contour the rows make, as Points Profile draws it while its panel is open: a rapid to the first point, then lines and arcs along the rows with their corners, in work coordinates; `work` the setup's frame as `cam_setups` gives it (its `error` while the frame cannot be made; the rows are still checked). `{error}` in words with the row's refusal when the rows cannot be made ("The first point needs both X and Z.", [Points profile rows](../topics/cam-points-profiles-for-turning.md#points-profile-rows)). The design is unchanged. Refused for a setup not on a lathe
 
 ## Refusals and errors
 
+- `{error}` in words with the row's refusal when the rows cannot be made ("The first point needs both X and Z.", [Points profile rows](../topics/cam-points-profiles-for-turning.md#points-profile-rows)).
 - Refused for a setup not on a lathe
 
 ## Also described in
 
-- [CAM: Points profiles for turning](../topics/cam-points-profiles-for-turning.md)
+- [CAM: points profiles for turning](../topics/cam-points-profiles-for-turning.md)
+- [CAM: points profiles for turning › Points profile rows](../topics/cam-points-profiles-for-turning.md#points-profile-rows)

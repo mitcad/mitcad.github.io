@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Copying and pasting drawing items – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
+<main>
+<h1 id="copying-and-pasting-drawing-items">Copying and pasting drawing items</h1>
+<p>A group of a sheet's views and annotations is copied with a query and pasted with a command, onto a sheet of the same drawing, of another drawing of the design, or of another design.</p>
+<div class="table"><table>
+<thead><tr><th>Query</th><th>Fields</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>copy_drawing_items</code></td><td><code>drawing</code>, <code>sheet</code>, <code>views</code> (ids; may name linked views), <code>annotations</code> (ids); either may be left out</td><td><code>drawing</code>, <code>sheet</code>, <code>items</code> (<code>views</code>, <code>linked</code>, <code>view_items</code>, <code>notes</code>, <code>sketch</code>, <code>anchor</code>)</td></tr>
+</tbody></table></div>
+<div class="table"><table>
+<thead><tr><th>Command</th><th>Fields</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>paste_drawing_items</code></td><td><code>drawing</code>, <code>sheet</code>, <code>items</code> (as <code>copy_drawing_items</code> gave them), <code>at</code> or <code>offset</code> (sheet mm; neither: in place), <code>from</code> (the drawing copied from, the copy's <code>drawing</code>; left out: this drawing), <code>other_design</code> (true: copied from another design; default false)</td><td><code>drawing</code>, <code>sheet</code>, <code>views</code> (the new ids, the linked views' among them), <code>annotations</code> (the new ids); undo step <code>Paste 3 items into Drawing1</code></td></tr>
+</tbody></table></div>
+<pre><code class="language-json">{&quot;query&quot;: &quot;copy_drawing_items&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;sheet&quot;: 0, &quot;views&quot;: [1, 2], &quot;annotations&quot;: [7]}
+{&quot;cmd&quot;: &quot;paste_drawing_items&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;sheet&quot;: 1, &quot;items&quot;: {&quot;notes&quot;: [{&quot;id&quot;: 7, &quot;text&quot;: &quot;NOTE&quot;, &quot;at&quot;: [60, 60]}], &quot;anchor&quot;: [60, 60]}, &quot;at&quot;: [200, 150]}
+{&quot;cmd&quot;: &quot;paste_drawing_items&quot;, &quot;drawing&quot;: &quot;D2&quot;, &quot;sheet&quot;: 0, &quot;from&quot;: &quot;D1&quot;, &quot;items&quot;: {&quot;notes&quot;: [{&quot;id&quot;: 7, &quot;text&quot;: &quot;NOTE&quot;, &quot;at&quot;: [60, 60]}], &quot;anchor&quot;: [60, 60]}, &quot;at&quot;: [200, 150]}
+{&quot;cmd&quot;: &quot;paste_drawing_items&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;sheet&quot;: 0, &quot;from&quot;: &quot;D1&quot;, &quot;other_design&quot;: true, &quot;items&quot;: {&quot;notes&quot;: [{&quot;id&quot;: 7, &quot;text&quot;: &quot;NOTE&quot;, &quot;at&quot;: [60, 60]}], &quot;anchor&quot;: [60, 60]}}</code></pre>
+<p><strong>What is copied.</strong> <code>copy_drawing_items</code> gives the selected items as the design file keeps them: whole views (with their annotations, the lines, arcs, texts and hatches drawn in them and their local sections), linked views (<a href="../topics/views.html#linked-drawing-views">Linked drawing views</a>) under <code>linked</code>, annotations and drawn items of views not copied (<code>view_items</code>, each with its view's id), text notes (<code>notes</code>) and what is drawn on the sheet (<code>sketch</code>), with <code>anchor</code>, the middle of their places (views' places, tables' corners, notes' and drawn items' points). An id the sheet does not have, or nothing at all, is refused.</p>
+<p><strong>Pasting.</strong> <code>paste_drawing_items</code> adds the copies with fresh ids, moved by <code>offset</code> or by <code>at</code> less <code>anchor</code>; annotations on a view and what is drawn in it keep their place on their view, tables and what is on the sheet move. What refers to an item copied with it follows the copy: a projected, section or detail view's parent, a pick's center pattern or centerline, a local section's lines. Model references stay, so the copies follow the design as the originals do. A copied section's or detail's letter becomes the drawing's next free one, and a copied datum label's letter the design's next free datum letter, the frames copied with it referring to the new one. A linked view pastes as a view does: a fresh id of the drawing's views, moved with the group, the same source design, drawing, view and scale. Within one drawing, a view whose parent view, or an annotation whose view, is neither copied with it nor on the sheet pasted on is refused in words, the drawing unchanged. A cut sheet is neither copied from nor pasted onto.</p>
+<p><strong>Into another drawing of the same design</strong> (<code>from</code> names a drawing other than <code>drawing</code>, or one that is gone) the model references (bodies, occurrences, edges, faces, linked components) still hold, but view ids are the drawing's own: a projected, section or detail view pastes only with its parent view copied with it, and annotations and lines of a view (<code>view_items</code>) only with their view, else the paste is refused in words (&quot;copy them together to paste it into another drawing&quot;) even where the target has a view of the same id; the copies take the target's fresh view and annotation ids, section and detail letters and datum letters as within one drawing.</p>
+<p><strong>From another design</strong> (<code>other_design</code>) only what does not refer to the model is pasted: text notes and lines, arcs, texts and hatches drawn on the sheet with no point on a view's geometry. Views, linked views, <code>view_items</code> or a drawn item that refers to the model refuse the whole paste in words, the drawing unchanged.</p>
+<p>In the drawing editor: app/COMMANDS.md, &quot;Duplicate Sheet, box selection, Copy and Paste on drawing sheets&quot; and &quot;Selecting, deleting, copying and pasting sheet items&quot;.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
+</body>
+</html>

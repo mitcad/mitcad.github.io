@@ -2,7 +2,7 @@
 
 Adds a node to a Flex item, at an end or between two nodes.
 
-A command of [Flex › Commands](../topics/flex.md#commands). Run as `{"cmd": "flex.add_node", …}`.
+A command of [Flex items › Flex commands and queries](../topics/flex-items.md#flex-commands-and-queries). Run as `{"cmd": "flex.add_node", …}`.
 
 ## Fields
 
@@ -50,6 +50,14 @@ A command of [Flex › Commands](../topics/flex.md#commands). Run as `{"cmd": "f
 
 ## Result
 
-flex, node (the node made or changed), nodes (the ids in order), length, warnings. model_reference {"section": "Flex"}.
+flex, node (the node made or changed), nodes (the ids in order), length, warnings. model_reference {"section": "Flex items"}.
 
 `node` the new id
+
+## In the reference
+
+The `flex.*` node and item commands change one thing each, as one undo step (`Edit Flex1`), and answer with the item as the change leaves it: `flex` (its uid), `node` (the node made or changed: given by `flex.add_node`, `flex.move_node`, `flex.attach_node` and `flex.set_twist`), `nodes` (the ids in order), `length` and `warnings`.
+
+## Also described in
+
+- [Flex items › Flex commands and queries](../topics/flex-items.md#flex-commands-and-queries)

@@ -2,7 +2,7 @@
 
 Gives the values a new or edited milling operation takes for its empty fields, such as its heights, bottom, step down, feeds and stepover, with where each comes from, without changing the design.
 
-A query of [CAM: the values of a milling operation's empty fields](../topics/cam-the-values-of-a-milling-operations-empty-fields.md). Asked as `{"query": "cam_operation_auto", …}`.
+A query of [CAM: setups, operations and machines › CAM setup and operation queries](../topics/cam-setups-operations-and-machines.md#cam-setup-and-operation-queries). Asked as `{"query": "cam_operation_auto", …}`.
 
 ## Fields
 
@@ -38,27 +38,18 @@ The fields as the reference lists them; a blank Required means it does not say.
 
 ## Result
 
-`values`: `{field: entry}` for the fields that can be worked out now
+`values`: `{field: entry}` for the fields that can be worked out ([Auto values](../topics/cam-an-operations-fields.md#auto-values-of-an-operations-empty-fields)). Refused only for a setup or operation that is not there, or a new operation without `kind` or `tool`
 
-## In the reference
+## Refusals and errors
 
-The query `cam_operation_auto` gives the values a milling operation takes for its empty fields, before anything is generated; the operation panels show them as their Auto values. They are worked out by the code the toolpath is computed with, so Generate, the toolpath preview and the post cut with them. The design is unchanged.
-
-```json
-{"query": "cam_operation_auto", "setup": 1,
- "changes": {"kind": {"type": "pocket"}, "tool": 1,
-             "inputs": [{"kind": "face", "body": "F1.b0", "face": "F2:bottom"}]}}
-```
-
-An entry is `{value, source}` in millimetres (work Z for the heights and depths, millimetres per minute for the feeds, rpm for the spindle speed); `source` is `set` for a value the operation sets. The fields and the sources of their empty values:
+- Refused only for a setup or operation that is not there, or a new operation without `kind` or `tool`
 
 ## Also described in
 
-- [Auto Bottom of a contour on picked edges](../topics/auto-bottom-of-a-contour-on-picked-edges.md)
-- [Adaptive Clearing's Both Ways and the Ramp settings](../topics/adaptive-clearings-both-ways-and-the-ramp-settings.md)
-- [CAM: Feed Height (LK4a)](../topics/cam-feed-height-lk4a.md)
-- [CAM: setups, operations and machines](../topics/cam-setups-operations-and-machines.md)
-- [CAM: the holes of a setup's bodies (H1a)](../topics/cam-the-holes-of-a-setups-bodies-h1a.md)
-- [CAM: the Auto Bottom of an operation before it is kept](../topics/cam-the-auto-bottom-of-an-operation-before-it-is-kept.md)
-- [CAM: the values of a milling operation's empty fields](../topics/cam-the-values-of-a-milling-operations-empty-fields.md)
-- [CAM: machine libraries edited in place and tool tables](../topics/cam-machine-libraries-edited-in-place-and-tool-tables.md)
+- [CAM: an operation's fields › Automatic Bottom of a milling Contour and Drill](../topics/cam-an-operations-fields.md#automatic-bottom-of-a-milling-contour-and-drill)
+- [CAM: an operation's fields › Automatic Bottom of a milling Contour and Drill › Auto Bottom of a contour on picked edges](../topics/cam-an-operations-fields.md#auto-bottom-of-a-contour-on-picked-edges)
+- [CAM: an operation's fields › Auto values of an operation's empty fields](../topics/cam-an-operations-fields.md#auto-values-of-an-operations-empty-fields)
+- [CAM: 2D Chamfer](../topics/cam-2d-chamfer.md)
+- [CAM: Drill and holes › Drilling](../topics/cam-drill-and-holes.md#drilling)
+- [CAM: Drill and holes › The holes of a setup's bodies](../topics/cam-drill-and-holes.md#the-holes-of-a-setups-bodies)
+- [CAM: posts, machines and tool libraries](../topics/cam-posts-machines-and-tool-libraries.md)

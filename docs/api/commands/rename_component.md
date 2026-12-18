@@ -39,4 +39,4 @@ renamed_body (uid, name) or null, and with a formula name.
 ## Also described in
 
 - [Names by formulas](../topics/names-by-formulas.md)
-- [BUILD: a part's automatic name](../topics/build-a-parts-automatic-name.md)
+- [BUILD: profile assemblies › A part's automatic name](../topics/build-profile-assemblies.md#a-parts-automatic-name)

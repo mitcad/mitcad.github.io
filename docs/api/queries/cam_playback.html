@@ -7,33 +7,34 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="cam_playback"><code>cam_playback</code></h1>
 <p>Gives the stock of a milling setup's program at any place (moves cut and the share of the next), forwards or backwards, from a session the model keeps: a new session's grid, stock, part and findings, then only the heights changed since the last answer, without changing the design.</p>
-<p>A query of <a href="../topics/cam-machine-libraries-edited-in-place-and-tool-tables.html">CAM: machine libraries edited in place and tool tables</a>. Asked as <code>{&quot;query&quot;: &quot;cam_playback&quot;, …}</code>.</p>
+<p>A query of <a href="../topics/cam-posts-machines-and-tool-libraries.html">CAM: posts, machines and tool libraries</a>. Asked as <code>{&quot;query&quot;: &quot;cam_playback&quot;, …}</code>.</p>
 <h2 id="fields">Fields</h2>
 <div class="table"><table>
 <thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
 <tbody>
 <tr><td><code>setup</code></td><td></td><td></td><td></td><td></td><td></td></tr>
-<tr><td><code>at</code></td><td></td><td></td><td></td><td></td><td>(<code>{done, fraction}</code>: moves of the program cut and the share of the next; the end when left out)</td></tr>
+<tr><td><code>at</code></td><td></td><td></td><td></td><td></td><td>(<code>{done, fraction}</code>: the moves of the program cut and the share of the next; the end when left out)</td></tr>
 <tr><td><code>session</code></td><td></td><td></td><td></td><td></td><td>(the one the caller has)</td></tr>
-<tr><td><code>operations</code></td><td></td><td></td><td></td><td>no</td><td>(ids: some of the setup's, as <code>cam_post</code>; a session of their own) and <code>start</code> (<code>earlier</code>, the default: from the stock the operations left out before the last one chosen leave, as Post takes them as…</td></tr>
+<tr><td><code>operations</code></td><td></td><td></td><td></td><td>no</td><td>(ids: some of the setup's, as <code>cam_post</code> takes them; a session of their own) and <code>start</code> (<code>earlier</code>, the default: from the stock the operations left out before the last one chosen leave, as Post…</td></tr>
 <tr><td><code>resolution</code></td><td></td><td></td><td></td><td></td><td></td></tr>
-<tr><td><code>max_nodes</code></td><td></td><td></td><td></td><td></td><td><code>tolerance</code> as <code>cam_simulate</code></td></tr>
+<tr><td><code>max_nodes</code></td><td></td><td></td><td></td><td></td><td><code>tolerance</code> as <code>cam_simulate</code> takes them</td></tr>
 </tbody></table></div>
 <p>The fields as the reference lists them; a blank Required means it does not say.</p>
 <h2 id="example">Example</h2>
 <p>The reference has no example of it.</p>
 <h2 id="result">Result</h2>
-<p>A new session (<code>session</code> left out, not the model's, or the design changed): <code>{session, full: true, setup, work, grid, moves, operations: [{id, name, first, moves}], initial, heights, part, remaining, rapid_cuts (with </code>index<code>, the move's in the program), removed, keyframes: {count, interval, bytes}, at, tip}</code>; within it <code>{session, full: false, runs, at, tip}</code>, <code>runs</code> the nodes changed since its last answer (<code>0, -n</code> for unchanged). The stock is what a straight run to the place cuts, bit for bit; the session is built once (keyframes every 32 moves within 256 MB), reports progress and stops on cancel (docs/cam.md &quot;Simulation playback&quot;). A lathe setup (two axes, as <code>cam_timeline</code>): <code>turning: true</code>, <code>section</code> (the nodes' Z), <code>initial</code> and <code>heights</code> as <code>{inner, outer}</code> radii runs, <code>runs</code> the same way, <code>left</code>, <code>left_at</code>, <code>gouges</code>, <code>rapid_cuts</code> (<code>{message, operation, at}</code>), <code>zones</code> and <code>turret</code> per operation as <code>cam_simulate</code>; the end is <code>cam_simulate</code>'s turned stock to the bit</p>
+<p>A new session (<code>session</code> left out, not the model's, or the design changed): <code>{session, full: true, setup, work, grid, moves, operations: [{id, name, first, moves}], initial, heights, part, remaining, rapid_cuts (with </code>index<code>, the move's in the program), removed, keyframes: {count, interval, bytes}, at, tip}</code>; within it <code>{session, full: false, runs, at, tip}</code>, <code>runs</code> the nodes changed since its last answer (<code>0, -n</code> for unchanged). The stock is what a straight run to the place cuts, bit for bit; the session is built once (keyframes every 32 moves within 256 MB), reports progress and stops on cancel (docs/cam.md &quot;Simulation playback&quot;). A lathe setup (two axes, as <code>cam_timeline</code>): <code>turning: true</code>, <code>section</code> (the nodes' Z), <code>initial</code> and <code>heights</code> as <code>{inner, outer}</code> radii runs, <code>runs</code> the same way, <code>left</code>, <code>left_at</code>, <code>gouges</code>, <code>rapid_cuts</code> (<code>{message, operation, at}</code>), <code>zones</code> and <code>turret</code> per operation as <code>cam_simulate</code> gives them; the end is <code>cam_simulate</code>'s turned stock to the bit. Its <code>problems</code> are what the post gate checks (<a href="../topics/cam-posts-machines-and-tool-libraries.html#cam-the-post-gate">CAM: the post gate</a>)</p>
 <h2 id="also-described-in">Also described in</h2>
 <ul>
-<li><a href="../topics/cam-toolpath-patterns-pt1.html">CAM: toolpath patterns (PT1)</a></li>
-<li><a href="../topics/cam-a-turning-tools-insert-and-holder.html">CAM: a turning tool's insert and holder</a></li>
-<li><a href="../topics/cam-the-post-gate-h8.html">CAM: the post gate (H8)</a></li></ul>
+<li><a href="../topics/cam-toolpath-patterns-and-sort-by-tool.html#toolpath-patterns">CAM: toolpath patterns and Sort by Tool › Toolpath patterns</a></li>
+<li><a href="../topics/cam-posts-machines-and-tool-libraries.html#cam-post-process-of-some-of-a-setups-operations">CAM: posts, machines and tool libraries › CAM: Post Process of some of a setup's operations</a></li>
+<li><a href="../topics/cam-posts-machines-and-tool-libraries.html#cam-the-post-gate">CAM: posts, machines and tool libraries › CAM: the post gate</a></li>
+<li><a href="../topics/cam-tool-shapes-holders-machine-tables-and-fixtures.html">CAM: tool shapes, holders, machine tables and fixtures</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

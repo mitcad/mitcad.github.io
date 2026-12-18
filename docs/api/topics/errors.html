@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="errors">Errors</h1>
 <p>What an agent tells the user of an error in an MCP result, and what it keeps. An error there has up to three parts, the same as a feature's failure (<a href="../topics/errors-message-places-and-detail.html">Errors: message, places and detail</a>):</p>
@@ -29,8 +29,8 @@
  &quot;error_detail&quot;: &quot;commands[1]: edge E{F2:end(r{…})|F2:side(r{…})} is listed more than once; the 1 step(s) of the entries before it were undone&quot;,
  &quot;places&quot;: [{&quot;kind&quot;: &quot;edge&quot;, &quot;body&quot;: &quot;F2.b0&quot;, &quot;name&quot;: &quot;E{F2:end(r{…})|F2:side(r{…})}&quot;}]}</code></pre>
 <p>For a bug report keep the whole result as it came: <code>isError</code>, <code>applied</code>, <code>entry</code> or <code>stopped_at</code>, <code>error</code>, <code>error_detail</code>, <code>places</code>, <code>failed_features</code>, warnings and notices. Tell the user the <code>error</code>; quote <code>error_detail</code> and <code>places</code> only where the exact reference matters.</p>
-<p>The model's own results are unchanged: a command's <code>error</code> and <code>error_notice</code>, <code>failed_features</code>, and the queries.</p>
+<p><strong>The exact text.</strong> A client that reads names from an MCP result's error reads <code>error_detail</code> where there is one, else <code>error</code>: that is the model's exact text word for word. The model's own results keep their own form: a command's <code>error</code> and <code>error_notice</code>, <code>failed_features</code>, and the queries.</p>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

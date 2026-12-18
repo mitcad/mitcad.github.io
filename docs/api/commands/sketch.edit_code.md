@@ -2,7 +2,7 @@
 
 Changes a QR code.
 
-A command of [Sketch commands](../topics/sketch-commands.md). Run as `{"cmd": "sketch.edit_code", …}`.
+A command of [Sketch commands › Texts in exported files](../topics/sketch-commands.md#texts-in-exported-files). Run as `{"cmd": "sketch.edit_code", …}`.
 
 ## Fields
 
@@ -37,5 +37,6 @@ Notes: undo step `Edit QR Code in Sketch1`; refused as `sketch.add_code`
 
 ## Also described in
 
-- [Sketch text numbers as parameters](../topics/sketch-text-numbers-as-parameters.md)
-- [QR code module size and corner as parameters](../topics/qr-code-module-size-and-corner-as-parameters.md)
+- [Sketch commands › Sketch texts and QR codes](../topics/sketch-commands.md#sketch-texts-and-qr-codes)
+- [Sketch commands › Sketch texts and QR codes › Text numbers as parameters](../topics/sketch-commands.md#text-numbers-as-parameters)
+- [Sketch commands › Sketch texts and QR codes › QR codes](../topics/sketch-commands.md#qr-codes)

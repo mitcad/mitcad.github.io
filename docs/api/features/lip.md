@@ -31,7 +31,7 @@ Lengths are in mm and angles in radians; every length, angle, count and factor i
 
 A band along a planar rim face: along its largest opening (an inner loop with no material over the face just inside it: the open end of a shelled body), or along its outer edge with `outside`. A lip raises the band `width` into the face and `height` up. A groove cuts it `width + gap` into the face and `depth + gap` down, `gap` defaulting to the rule's clearance (else 0), the cutter reaching as far past the edge so that none of its walls lies on the body's. Corners stay sharp; lines and arcs stay lines and arcs. Faces: `band_side(<edge>)` along the offset into the face and `band_edge(<edge>)` along the face's edge they follow, `band_top` and `band_bottom`. Refused: a face that is not planar, one with no inner loop, one whose inner loops are the feet of features standing on it ("not an opening"), one with two openings alike in size (the second more than half the first's area), a band that does not fit.
 
-Its two walls (left out, both rise along the face's normal as before):
+Its two walls (left out, both rise along the face's normal):
 
 ```json
 {"type": "lip", "body": "F34.b0", "face": "F37:offset_cap(F36:bottom)", "width": 1,

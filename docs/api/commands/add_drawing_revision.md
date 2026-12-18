@@ -29,3 +29,7 @@ A command of [Drawing templates and revisions](../topics/drawing-templates-and-r
 ## Result
 
 `revision`; undo step `Add revision A to Drawing1`
+
+## Refusals and errors
+
+- `drawing`, `description` (needed), `letter` (the one after the latest: A, B, … without I, O, Q, then AA), `date` (`YYYY-MM-DD`; today's), `author`; `revision` is refused

@@ -22,6 +22,6 @@ The reference has no example of it.
 
 ## Also described in
 
-- [Property value formats](../topics/property-value-formats.md)
-- [Property values that refer to other values, and linked designs' properties](../topics/property-values-that-refer-to-other-values-and-linked-designs-properties.md)
-- [Bill of Materials kinds and the Sheet Metal list](../topics/bill-of-materials-kinds-and-the-sheet-metal-list.md)
+- [Properties › Values that refer to other values](../topics/properties.md#values-that-refer-to-other-values)
+- [Properties › Property value formats](../topics/properties.md#property-value-formats)
+- [Bills of Materials](../topics/bills-of-materials.md)

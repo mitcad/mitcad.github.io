@@ -2,7 +2,7 @@
 
 A line across a corner with its distance (and distance or angle) dimensions, or across several corners: the first corner dimensioned, the others by expressions of its parameters. Give a and b, or curves and/or points.
 
-A command of [Sketch commands](../topics/sketch-commands.md). Run as `{"cmd": "sketch.chamfer", …}`.
+A command of [Sketch commands › Texts in exported files](../topics/sketch-commands.md#texts-in-exported-files). Run as `{"cmd": "sketch.chamfer", …}`.
 
 ## Fields
 
@@ -53,11 +53,15 @@ A command of [Sketch commands](../topics/sketch-commands.md). Run as `{"cmd": "s
 
 ## Result
 
-Notes: a line and its distance (and distance or angle) dimensions from the kept corner; a trimmed line's Midpoint, midpoint references and Equal length move to its full side between the kept corners (Sketch Chamfer and Fillet keep midpoints and equal lengths)
+Notes: a line across each corner and its distance (and distance or angle) dimensions from the kept corner, the corners after the first dimensioned by expressions of the first one's parameters; a trimmed line's Midpoint, midpoint references and Equal length move to its full side between the kept corners; result `made` (the chamfer lines), `parameters`; one undo step `Chamfer in <sketch>`; see [Sketch Chamfer](../topics/sketch-commands.md#sketch-chamfer)
 
 ## Also described in
 
-- [Feature definitions › sketch](../topics/feature-definitions.md#sketch)
-- [Sketch Chamfer at several corners at once](../topics/sketch-chamfer-at-several-corners-at-once.md)
-- [Sketch Chamfer and Fillet keep midpoints and equal lengths](../topics/sketch-chamfer-and-fillet-keep-midpoints-and-equal-lengths.md)
-- [Angle dimensions](../topics/angle-dimensions.md)
+- [Feature definitions › sketch › Patterns of a sketch](../topics/feature-definitions.md#patterns-of-a-sketch)
+- [Feature definitions › sketch › Offsets of a sketch](../topics/feature-definitions.md#offsets-of-a-sketch)
+- [Sketch commands › Trim, Extend and Break](../topics/sketch-commands.md#trim-extend-and-break)
+- [Sketch commands › Sketch Chamfer](../topics/sketch-commands.md#sketch-chamfer)
+- [Sketch commands › Sketch Chamfer › Sketch Chamfer at several corners at once](../topics/sketch-commands.md#sketch-chamfer-at-several-corners-at-once)
+- [Sketch commands › Sketch Chamfer and Fillet keep midpoints and equal lengths](../topics/sketch-commands.md#sketch-chamfer-and-fillet-keep-midpoints-and-equal-lengths)
+- [Sketch commands › Sketch offsets › Deleting a derived offset's whole result](../topics/sketch-commands.md#deleting-a-derived-offsets-whole-result)
+- [Kinds of sketch dimensions › Angle dimensions](../topics/kinds-of-sketch-dimensions.md#angle-dimensions)

@@ -7,11 +7,11 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="set_feature_visible"><code>set_feature_visible</code></h1>
 <p>The light bulb of a sketch or a construction feature.</p>
-<p>A command of <a href="../topics/commands.html#visibility-and-display">Commands › Visibility and display</a>. Run as <code>{&quot;cmd&quot;: &quot;set_feature_visible&quot;, …}</code>.</p>
+<p>A command of <a href="../topics/visibility-and-display.html">Visibility and display</a>. Run as <code>{&quot;cmd&quot;: &quot;set_feature_visible&quot;, …}</code>.</p>
 <h2 id="fields">Fields</h2>
 <div class="table"><table>
 <thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
@@ -26,22 +26,25 @@
   &quot;visible&quot;: false
 }</code></pre>
 <h2 id="result">Result</h2>
-<p>undo step <code>Show Sketch1</code> / <code>Hide Plane1</code> unless nothing changes; nothing recomputed</p>
+<p>undo step <code>Show Sketch1</code> / <code>Hide Plane1</code> / <code>Hide 3DSketch1</code>. Any other feature is refused (<code>Extrude1 has no visibility of its own; show or hide its bodies</code>)</p>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li>Any other feature is refused (<code>Extrude1 has no visibility of its own; show or hide its bodies</code>)</li></ul>
 <h2 id="in-the-reference">In the reference</h2>
 <ul>
-<li>Sketches and construction features: by default a sketch is hidden while a feature uses it (a profile, curves or points; suppressed features and those after the marker count too) and shown while none does; construction geometry is shown. A sketch or a 3D sketch that projects or intersects another sketch's curves or points (<code>sketch.project</code>, also with <code>section</code>, and a 3D sketch's linked projections) does not use that sketch: the source stays shown while more of its curves are picked. A light bulb set with <code>set_feature_visible</code> wins; it is kept and saved with the feature (<code>&quot;visible&quot;: true</code> or <code>false</code>) only where it differs from the default, so showing a hidden sketch that no feature uses forgets it.</li></ul>
+<li><strong>Sketches and construction features.</strong> By default a sketch is hidden while a feature uses it and shown while none does (<a href="../topics/visibility-and-display.html#sketches-hidden-while-features-use-them">Sketches hidden while features use them</a>); construction geometry, curve features, coordinate systems and joint origins are shown. A light bulb set with <code>set_feature_visible</code> wins; it is kept and saved with the feature (<code>&quot;visible&quot;: true</code> or <code>false</code>) only where it differs from the default, so showing a hidden sketch that no feature uses forgets it. The <code>timeline</code> query gives a sketch's or construction feature's <code>visible</code> and <code>visible_set</code> (its light bulb was set). Deleting a feature forgets its visibility; <code>paste_new</code> and copied designs start with the defaults.</li></ul>
 <h2 id="also-described-in">Also described in</h2>
 <ul>
-<li><a href="../topics/commands.html#visibility-and-display">Commands › Visibility and display</a></li>
-<li><a href="../topics/commands.html#a-sketch-that-stays-shown-when-a-feature-uses-it">Commands › Visibility and display › A sketch that stays shown when a feature uses it</a></li>
-<li><a href="../topics/a-sketch-shown-again-hides-with-its-next-consumer.html">A sketch shown again hides with its next consumer</a></li>
-<li><a href="../topics/joints-drawn-in-the-view-by-their-eyes.html">Joints drawn in the view by their eyes</a></li>
-<li><a href="../topics/view--show-of-the-whole-design.html">View › Show of the whole design</a></li>
-<li><a href="../topics/intersection-curve.html">Intersection Curve</a></li>
-<li><a href="../topics/3d-sketches-spatial_sketch-and-sketch3d.html">3D sketches: <code>spatial_sketch</code> and <code>sketch3d</code></a></li>
-<li><a href="../topics/the-eyes-of-a-components-folders.html">The eyes of a component's folders</a></li>
-<li><a href="../topics/coordinate-system.html">Coordinate System</a></li></ul>
+<li><a href="../topics/feature-definitions.html#a-3d-sketch-in-the-timeline-and-the-browser">Feature definitions › spatial_sketch › A 3D sketch in the timeline and the browser</a></li>
+<li><a href="../topics/curve-features.html">Curve features</a></li>
+<li><a href="../topics/feature-definitions.html#coordinate_system">Feature definitions › coordinate_system</a></li>
+<li><a href="../topics/joints.html#joint-origin-feature-joint_origin">Joints › Joint features › Joint origin feature: joint_origin</a></li>
+<li><a href="../topics/joints.html#joints-drawn-in-the-view">Joints › Joints drawn in the view</a></li>
+<li><a href="../topics/visibility-and-display.html">Visibility and display</a></li>
+<li><a href="../topics/visibility-and-display.html#sketches-hidden-while-features-use-them">Visibility and display › Sketches hidden while features use them</a></li>
+<li><a href="../topics/visibility-and-display.html#view--show-of-the-whole-design">Visibility and display › View › Show of the whole design</a></li>
+<li><a href="../topics/visibility-and-display.html#the-eyes-of-a-components-folders">Visibility and display › The eyes of a component's folders</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

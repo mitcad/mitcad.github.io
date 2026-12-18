@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="edit_comment"><code>edit_comment</code></h1>
 <p>Edits a comment or, with reply, one of its replies: its text, images removed and images attached after the ones it keeps, all checked first and one undo step; give at least one of text, attachments and remove_attachments. The author, the time, the target, the status and the resolution stay; kept images keep their ids.</p>
@@ -38,11 +38,21 @@
 }</code></pre>
 <h2 id="result">Result</h2>
 <p>changed (false when nothing changes), and attachments (the new images' ids) when it attached any.</p>
-<p><code>changed</code>, and <code>attachments</code> (the new images' ids) when it added any; undo step <code>Edit Comment C1</code> or <code>Edit Reply to C1</code>, none when nothing changes</p>
+<p><code>changed</code> (false when nothing changes: the same text, nothing removed or attached), and <code>attachments</code> (the new images' ids, the next ones of the design's sequence) when it attached any; undo step <code>Edit Comment C1</code> or <code>Edit Reply to C1</code>, none when nothing changes</p>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li>A refused image refuses its command: nothing of it is added.</li></ul>
+<h2 id="in-the-reference">In the reference</h2>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;edit_comment&quot;, &quot;id&quot;: &quot;C1&quot;, &quot;reply&quot;: 1, &quot;text&quot;: &quot;Like this one&quot;,
+ &quot;remove_attachments&quot;: [&quot;A2&quot;],
+ &quot;attachments&quot;: [{&quot;data&quot;: &quot;&lt;base64&gt;&quot;, &quot;name&quot;: &quot;better.png&quot;}]}
+→ {&quot;changed&quot;: true, &quot;attachments&quot;: [&quot;A6&quot;]}</code></pre>
+<p>(<code>{&quot;cmd&quot;: &quot;edit_comment&quot;, &quot;id&quot;: &quot;C1&quot;, &quot;text&quot;: &quot;…&quot;}</code> changes the comment's text and answers <code>changed</code> alone.)</p>
+<p><strong>Images.</strong> A comment and each reply may carry images: a picture of the place, marked up, or of the result (an agent's too). <code>add_comment</code>, <code>reply_comment</code> and <code>edit_comment</code> take <code>attachments</code>, <code>[{&quot;data&quot;: &quot;&lt;base64&gt;&quot;, &quot;name&quot;: &quot;capture.png&quot;}]</code>: each a PNG or JPEG file of at most 4 MB (<code>the image is 5.2 MB, more than the 4 MB a comment's image may be</code>; <code>only PNG and JPEG images can be attached, and this one is BMP</code>; <code>image 2: …</code> for the second of several), its <code>name</code> cut to the file's name (<code>image.png</code> when none). The images come with their comment or reply in its one undo step. A refused image refuses its command: nothing of it is added. Each is listed as:</p>
 <h2 id="also-described-in">Also described in</h2>
 <ul>
-<li><a href="../topics/editing-comments-and-replies.html">Editing comments and replies</a></li></ul>
+<li><a href="../topics/comments.html">Comments</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

@@ -7,11 +7,11 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="add_annotation"><code>add_annotation</code></h1>
 <p>Adds an annotation: a dimension of one or two picks or a leader note (a note, datum label, feature control frame, hole callout, material or process note) on one, ISO 129 style in mm.</p>
-<p>A command of <a href="../topics/annotations.html">Annotations</a>. Run as <code>{&quot;cmd&quot;: &quot;add_annotation&quot;, …}</code>.</p>
+<p>A command of <a href="../topics/annotations.html#add_annotation">Annotations › <code>add_annotation</code></a>. Run as <code>{&quot;cmd&quot;: &quot;add_annotation&quot;, …}</code>.</p>
 <h2 id="fields">Fields</h2>
 <div class="table"><table>
 <thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
@@ -71,23 +71,14 @@
 }</code></pre>
 <h2 id="result">Result</h2>
 <p>name, kind; with preview the annotation it would add, nothing stored.</p>
-<p><code>name</code>, <code>kind</code>; undo step <code>Add Distance1</code>; with <code>preview</code>, the annotation it would add (below), nothing stored</p>
-<h2 id="refusals-and-errors">Refusals and errors</h2>
-<ul>
-<li><code>add_annotation</code> with <code>&quot;preview&quot;: true</code> checks and places the annotation as it would be added (the same checks, the same refusals, the same view's suggestion) and returns it as the <code>annotations</code> query will list it once added — its <code>name</code> (the next free one), <code>kind</code>, <code>label</code>, <code>drawing</code> laid out after the annotations there, its texts' height with it among them — with <code>&quot;preview&quot;: true</code>, without storing anything: the document and the undo stack stay as they were (one that would be broken at once is refused with why).</li></ul>
-<h2 id="in-the-reference">In the reference</h2>
-<p>Dimensions and leader notes kept in the design, grown from the <a href="../topics/measurement-objects.html">measurement objects</a>: every measurement object is an annotation and the measurement commands are short forms of these. ISO 129 style and millimetres. An annotation is a dimension (<code>kind</code> one of the measurement kinds) or a leader note (<code>kind</code> <code>note</code>); it has the measurement's <code>name</code>, <code>color</code>, <code>visible</code> and picks, and:</p>
-<ul>
-<li>The other places are left to the defaults, in text heights, which follow the design's text height (none in the view's pixels frozen when an annotation is added).</li>
-<li><strong>A preview</strong>. <code>add_annotation</code> with <code>&quot;preview&quot;: true</code> checks and places the annotation as it would be added (the same checks, the same refusals, the same view's suggestion) and returns it as the <code>annotations</code> query will list it once added — its <code>name</code> (the next free one), <code>kind</code>, <code>label</code>, <code>drawing</code> laid out after the annotations there, its texts' height with it among them — with <code>&quot;preview&quot;: true</code>, without storing anything: the document and the undo stack stay as they were (one that would be broken at once is refused with why). The Make tab's Annotate panels draw it, dimmed, before Add, so the preview and the annotation added come from the same code (<code>a_preview_is_what_add_annotation_adds_and_changes_nothing</code>).</li></ul>
+<p><code>name</code>, <code>kind</code>; undo step <code>Add Distance1</code>; with <code>preview</code>, the annotation it would add, nothing stored</p>
 <h2 id="also-described-in">Also described in</h2>
 <ul>
-<li><a href="../topics/annotations.html">Annotations</a></li>
 <li><a href="../topics/annotations.html#datums-and-feature-control-frames">Annotations › Datums and feature control frames</a></li>
-<li><a href="../topics/annotations-look-text-height-auto-colour-and-placement.html">Annotations' look: text height, Auto colour and placement</a></li>
 <li><a href="../topics/hole-callouts-and-the-reference-look.html">Hole callouts and the reference look</a></li>
+<li><a href="../topics/annotations-look-text-height-auto-colour-and-placement.html">Annotations' look: text height, Auto colour and placement</a></li>
 <li><a href="../topics/material-and-process-notes.html">Material and process notes</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

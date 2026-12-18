@@ -7,11 +7,11 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="feature-inputs">Feature inputs</h1>
-<p>Today a Fillet and a Chamfer keep their picked edges: the edges their sets name and the edges bounding the faces their sets name (every edge of a set of every edge), each edge once, as polylines in the component's coordinates. The rounding or the bevel took those edges away, so the lines run where the edges were in the body before the feature.</p>
-<p><strong>Cheap by design.</strong> The feature's build works the lines out once, from the body before it, with the names it has just resolved (one kernel call after the rounding or the bevel succeeded): each edge's curve cut into straight pieces within the view's display tolerance (0.01 mm from the curve, at most 5° between neighbouring pieces), a few kilobytes per feature. They are kept with the result in the memory cache and in the result store, so a warm open has them as a build does. The query only reads them: asking it runs no geometry operation and never starts a build. A kernel that cannot give them leaves the feature built as before, with none.</p>
+<p>A <a href="../topics/feature-definitions.html#fillet">Fillet</a> and a <a href="../topics/feature-definitions.html#chamfer">Chamfer</a> keep their picked edges: the edges their sets name and the edges bounding the faces their sets name (every edge of a set of every edge), each edge once, as polylines in the component's coordinates. The rounding or the bevel took those edges away, so the lines run where the edges were in the body before the feature.</p>
+<p><strong>Cheap by design.</strong> The feature's build works the lines out once, from the body before it, with the names it has just resolved (one kernel call after the rounding or the bevel succeeded): each edge's curve cut into straight pieces within the view's display tolerance (0.01 mm from the curve, at most 5° between neighbouring pieces), a few kilobytes per feature. They are kept with the result in the memory cache and in the result store, so a warm open has them as a build does. The query only reads them: asking it runs no geometry operation and never starts a build. A kernel that cannot give them leaves the feature built, with none.</p>
 <div class="table"><table>
 <thead><tr><th>Query</th><th>Fields</th><th>Result</th></tr></thead>
 <tbody>
@@ -20,6 +20,6 @@
 <p>None are kept (<code>stored</code> false, <code>edges</code> empty) for a feature not built since the document was read without building (its next build keeps them), one that failed, is suppressed or lies after the history marker, and a feature of a kind without picked inputs. A feature that does not exist is refused (<code>feature F99 does not exist</code>).</p>
 <p>The inputs are of kinds of their own, each a field of the answer, so that other kinds (the faces of a Shell or a Draft, a Hole's points) can follow beside <code>edges</code> without changing it.</p>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

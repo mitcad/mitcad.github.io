@@ -2,7 +2,7 @@
 
 Puts a tool into a machine's tool library, replacing the tool of its number.
 
-A command of [CAM: setups, operations and machines](../topics/cam-setups-operations-and-machines.md). Run as `{"cmd": "cam_tool_put", …}`.
+A command of [CAM: posts, machines and tool libraries](../topics/cam-posts-machines-and-tool-libraries.md). Run as `{"cmd": "cam_tool_put", …}`.
 
 ## Fields
 
@@ -57,12 +57,10 @@ tool (as kept, in mm and degrees).
 
 ## Also described in
 
-- [Router Edge and router bits](../topics/router-edge-and-router-bits.md)
-- [Router Edge milling](../topics/router-edge-milling.md)
-- [CAM: turning on a lathe](../topics/cam-turning-on-a-lathe.md)
-- [CAM: live tools on a lathe's C axis](../topics/cam-live-tools-on-a-lathes-c-axis.md)
-- [CAM: the Y axis, the B head and the sub-spindle](../topics/cam-the-y-axis-the-b-head-and-the-sub-spindle.md)
+- [CAM: posts, machines and tool libraries](../topics/cam-posts-machines-and-tool-libraries.md)
+- [CAM: turning on a lathe › Lathe tools](../topics/cam-turning-on-a-lathe.md#lathe-tools)
 - [CAM: a turning tool's insert and holder](../topics/cam-a-turning-tools-insert-and-holder.md)
-- [CAM: posts of your own and the changed lines of a repeat post](../topics/cam-posts-of-your-own-and-the-changed-lines-of-a-repeat-post.md)
 - [CAM: a lathe tool's own offset number](../topics/cam-a-lathe-tools-own-offset-number.md)
-- [CAM: machine libraries edited in place and tool tables](../topics/cam-machine-libraries-edited-in-place-and-tool-tables.md)
+- [CAM: live tools on a lathe's C axis](../topics/cam-live-tools-on-a-lathes-c-axis.md)
+- [CAM: tool shapes, holders, machine tables and fixtures](../topics/cam-tool-shapes-holders-machine-tables-and-fixtures.md)
+- [Router Edge: `router_edge` › Router bits](../topics/router-edge-router_edge.md#router-bits)

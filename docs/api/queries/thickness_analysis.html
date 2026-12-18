@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="thickness_analysis"><code>thickness_analysis</code></h1>
 <p>Gives the wall thickness behind every face of bodies, as colored pieces for the view, the thinnest and the thickest wall, and the walls under a minimum and over a maximum.</p>
@@ -32,12 +32,12 @@
 <ul>
 <li>A body that is gone or a mesh the kernel cannot make answers <code>{&quot;error&quot;: ...}</code>; limits out of range or an unknown field are refused.</li></ul>
 <h2 id="in-the-reference">In the reference</h2>
-<p>The walls under the minimum are Print Analysis' thin walls for that minimum (<code>print_thickness</code>' pieces and regions: pieces that touch, and the two sides of one wall); the walls over the maximum are the pieces whose wall is above it, their regions the triangles holding them that share a corner, and the two sides of one wall. A wall equal to a limit is within it. A body is analysed where Print Analysis analyses it (its first shown occurrence, else its first), so places and pieces are in design coordinates. A body that is gone or a mesh the kernel cannot make answers <code>{&quot;error&quot;: ...}</code>; limits out of range or an unknown field are refused. Run inside a model job, the rays stop when the job is cancelled. The walls are kept by the body's shape, its placement, the mesh tolerance and the minimum, and the answer also by the maximum (the print cache), so a new maximum or scale casts no ray and showing an analysis again computes nothing. <code>model_render</code>'s <code>thickness_analysis</code> overlay (docs/mcp.md, Overlays) draws the same walls.</p>
+<p>The walls under the minimum are Print Analysis' thin walls for that minimum (<code>print_thickness</code>' pieces and regions: pieces that touch, and the two sides of one wall); the walls over the maximum are the pieces whose wall is above it, their regions the triangles holding them that share a corner, and the two sides of one wall. A wall equal to a limit is within it. A body is analysed where Print Analysis analyses it (its first shown occurrence, else its first), so places and pieces are in design coordinates. A body that is gone or a mesh the kernel cannot make answers <code>{&quot;error&quot;: ...}</code>; limits out of range or an unknown field are refused. It runs as a model job; the rays stop when the job is cancelled. The walls are kept by the body's shape, its placement, the mesh tolerance and the minimum, and the answer also by the maximum (the print cache), so a new maximum or scale casts no ray and showing an analysis again computes nothing. <code>model_render</code>'s <code>thickness_analysis</code> overlay (docs/mcp.md, Overlays) draws the same walls.</p>
 <h2 id="also-described-in">Also described in</h2>
 <ul>
 <li><a href="../topics/long-live-queries-as-model-jobs.html">Long live queries as model jobs</a></li>
 <li><a href="../topics/thickness-analysis.html">Thickness analysis</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

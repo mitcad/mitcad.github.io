@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Curve features – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
+<main>
+<h1 id="curve-features">Curve features</h1>
+<p>A curve feature makes one 3D curve and no body: <code>intersection_curve</code>, <code>helix_curve</code>, <code>equation_curve</code>, <code>curve_on_face</code>, <code>offset_curve</code>, <code>composite_curve</code>, <code>curve_through_points</code> and <code>isoparametric_curve</code> here, and <code>blend_curve</code>, <code>reference_edges</code>, a cosmetic weld and a <code>move</code> of curves elsewhere. What they share:</p>
+<ul>
+<li>Every type named above, <code>blend_curve</code> and <code>reference_edges</code> included, has <code>&quot;curve_feature&quot;: true</code> in the <code>timeline</code> query's entry (<a href="../topics/queries.html">Queries</a>); the application follows that mark, so these are the features it files under Construction, picks in the view and lets curve inputs take. A cosmetic weld and a Move of curves make curves for the model's inputs but are not marked.</li>
+<li>Trim and Split Face take the curve as their tool where it lies on the surface (<a href="../topics/feature-definitions.html#trim_surface">trim_surface</a>, <a href="../topics/feature-definitions.html#split_face">split_face</a>).</li>
+<li>The curve is the feature's curve, its pieces named <code>F5:curve1</code>, <code>F5:curve2</code>, ... in order along it.</li>
+<li>It is a <a href="../topics/references-to-geometry.html#paths">path</a> as <code>{&quot;feature&quot;: &quot;F5&quot;}</code> (Sweep and Surface Sweep paths and guide rails, Pipe, Loft and Surface Loft rails and centre line, Pattern on Path, construction planes and points along a path), each consumer with its own checks; Project and Intersect take it in a later sketch; a 3D sketch takes it as a <a href="../topics/3d-sketch-commands.html#linked-references-of-3d-sketches">linked source</a>.</li>
+<li>It has a light bulb as construction geometry has (<code>set_feature_visible</code>; View › Show's construction hides it too), the Browser files it in the Construction folder, and the <a href="../topics/queries.html#feature_curves"><code>feature_curves</code> query</a> lists it; the view draws it as the construction geometry's lines, and a click picks the feature, which path inputs take (&quot;Intersection Curve&quot;).</li>
+<li>Its results are not kept in the result store: the curve is made again.</li>
+<li>The <code>preview</code> of a curve feature (added or edited) adds its <code>curve</code>: <code>{&quot;points&quot;: [[x, y, z], …]}</code> (and <code>polylines</code> when its pieces make more than one run), the polyline the <code>feature_curves</code> query gives the finished curve, in its component's coordinates. A preview that fails (<code>status</code> <code>error</code>, e.g. curves that do not cross) and the previews of other features have none.</li></ul>
+<h2 id="drawn-curves-follow-their-shape">Drawn curves follow their shape</h2>
+<p>The polylines the <code>feature_curves</code> query and a preview's <code>curve</code> give for a curve feature (<code>curve_polyline</code>) are cut by each piece's shape, as the view cuts the lines of bodies: no step turns by more than 4 degrees or leaves the curve by more than 0.001 mm. A line is its two ends; a circle, an ellipse (by its sharpest end) and a helix (by how steeply it rises) are cut in even steps; a B-spline (a tapered helix, the crossing of two faces) in even steps over each knot span, as many as that span is found to turn and bend.</p>
+<p>A curve that would take more than 8 192 points is cut with a deviation four times as large, up to six times, and then its steps are thinned evenly to that bound: a helix of radius 10 keeps the 0.001 mm up to about 20 turns and the 4 degrees up to about 90, and one of any number of turns is drawn in at most 8 192 points. Only the drawing is cut so: the curve itself, which a Sweep or Pipe along it takes as its path, keeps its exact pieces. The Small circles preference (body meshes) does not apply to these curves.</p>
+<h2 id="path-features-far-from-the-origin">Path features far from the origin</h2>
+<ul>
+<li>Within 10 m of the origin, ends that meet within 1e-6 of their largest coordinate join, so an imported body's edges or an imported sketch's curves whose ends meet only within that share make one path; 215 km away it is 0.01 mm, and pieces 0.05 mm apart there are not joined, while each 10 mm line keeps its two ends apart.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
+</body>
+</html>

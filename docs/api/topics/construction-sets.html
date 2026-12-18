@@ -7,10 +7,10 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="construction-sets">Construction sets</h1>
-<p>It is organisation only, as a folder of the Bodies folder is: its items keep their component, their place in the timeline and their references, and a set changes no geometry, timeline, bill of materials or export. Each command below is one undo step that recomputes nothing, none when nothing changes. Set names are unique in the design.</p>
+<p>A construction set is a named group of a component's Browser rows that collects the inputs and results of a surfacing session as they are made: while it is the <strong>active</strong> set, every new sketch (planar or 3D), construction feature (plane, axis, point, coordinate system, intersection or helix curve) and surface body of its component joins it. It is organisation only, as a folder of the Bodies folder is: its items keep their component, their place in the timeline and their references, and a set changes no geometry, timeline, bill of materials or export. Each command below is one undo step that recomputes nothing, none when nothing changes. Set names are unique in the design.</p>
 <p>A member, in commands, in the query and in the design file: <code>{&quot;feature&quot;: &quot;F5&quot;}</code> (a sketch or construction feature of the set's component; in commands also its name, refused when several features have it) or <code>{&quot;body&quot;: &quot;F7.b0&quot;}</code> (a body of the set's component at the marker; in commands also its name). An item is in one set at most.</p>
 <div class="table"><table>
 <thead><tr><th>Command</th><th>Fields</th><th>Effect</th></tr></thead>
@@ -31,10 +31,10 @@
 <li><strong>New items join the active set</strong> in the undo step that makes them, so that undo and redo take an item and its membership together: a sketch or construction feature of the set's component the edit adds (Create Sketch, a 3D sketch, a construction plane, a paste), and a surface body (a sheet, not a solid or a mesh) of that component at the marker that the result before the edit did not have, made by a feature the edit adds or changes. The surface feature itself (Extrude with <code>surface</code>, Patch, Loft, …) stays in the timeline only; its body is the member. A marker moved or an earlier feature edited brings no body in; an item in a set already stays in its set. Undoing the set's creation takes the items made after it out of the design first, as always.</li>
 <li><strong>Only in the active component</strong>: an edit that makes another component active (Activate Component, New Component, an activation as the design opens) leaves the set inactive in that step; Activate on the set makes its component active again.</li>
 <li><strong>A deleted item leaves its set</strong> in the step that deletes it, and so does an item moved into another component (<code>move_to_component</code>, <code>move_history_into_component</code>); a deleted component takes its sets along. Undo brings them back with the item. A body that a later feature consumes or that the marker rolls back stays a member, inactive.</li>
-<li><strong>The design file</strong> keeps the sets in <code>construction_sets</code> (<code>name</code>, <code>component</code> unless the root, <code>&quot;active&quot;: true</code> on the active one, <code>members</code>), left out when there are none, so a design saved before has none and keeps its Browser as it was. A name listed twice and two active sets are refused; a set of a component the file does not have and a member whose item it does not have are left out when the design is read.</li>
+<li><strong>The design file</strong> keeps the sets in <code>construction_sets</code> (<code>name</code>, <code>component</code> unless the root, <code>&quot;active&quot;: true</code> on the active one, <code>members</code>), left out when there are none; a design without them has none and keeps its Browser as it is. A name listed twice and two active sets are refused; a set of a component the file does not have and a member whose item it does not have are left out when the design is read.</li>
 <li>An exported script lists the sets among what its replay lacks.</li></ul>
 <p>In the application: the sets' rows before each component's Bodies folder in the Browser, New Construction Set on a component's row and in the Surface tab's Construct group with Deactivate Construction Set (app/COMMANDS.md &quot;Construction Sets&quot;).</p>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

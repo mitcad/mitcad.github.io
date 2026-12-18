@@ -28,3 +28,13 @@ undo step `Show Dimensions of Sketch1` / `Hide Dimensions of Sketch1` unless not
 ## Refusals and errors
 
 - undo step `Show Dimensions of Sketch1` / `Hide Dimensions of Sketch1` unless nothing changes; nothing recomputed; a feature that is not there, or one that is not a planar sketch (a 3D sketch, a plane), is refused
+
+## In the reference
+
+```json
+{"cmd": "set_sketch_dimensions_shown", "sketch": "F1", "shown": true}
+```
+
+## Also described in
+
+- [Show Dimensions of a sketch](../topics/show-dimensions-of-a-sketch.md)

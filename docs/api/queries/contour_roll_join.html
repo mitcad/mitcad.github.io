@@ -7,11 +7,11 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="contour_roll_join"><code>contour_roll_join</code></h1>
 <p>Gives the sheet-metal body a Contour Roll would join when its profile is the given sketch curves: one line along a free straight edge of a flat face of that sheet, from one end of the edge to the other. Nothing changes.</p>
-<p>A query of <a href="../topics/contour-roll-joined-to-a-sheets-edge.html">Contour Roll joined to a sheet's edge</a>. Asked as <code>{&quot;query&quot;: &quot;contour_roll_join&quot;, …}</code>.</p>
+<p>A query of <a href="../topics/queries.html#contour_roll_join">Queries › contour_roll_join</a>. Asked as <code>{&quot;query&quot;: &quot;contour_roll_join&quot;, …}</code>.</p>
 <h2 id="fields">Fields</h2>
 <p>The reference's text below describes its fields.</p>
 <h2 id="example">Example</h2>
@@ -22,26 +22,10 @@
   &quot;query&quot;: &quot;contour_roll_join&quot;,
   &quot;sketch&quot;: &quot;F5&quot;
 }</code></pre>
-<h2 id="refusals-and-errors">Refusals and errors</h2>
-<ul>
-<li>Anything else is refused in words: <code>a contour roll joined to a sheet has a profile of one line, along the sheet's edge</code>, <code>the profile does not lie along a free straight edge of the sheet: …</code>, <code>the profile runs along part of the sheet's edge only: …</code>.</li>
-<li>A full turn is refused (<code>a contour roll joined to a sheet turns less than a full turn: …</code>), as is a roll that runs into the sheet (<code>the roll runs into the sheet it joins: …</code>).</li>
-<li>The roll's panel as the fixed face is refused (<code>a curved panel is developed only as a sheet of its own</code>).</li>
-<li><strong>Later features.</strong> As for a roll of its own: other sheet metal features refuse the joined sheet in words; it is changed by editing the roll.</li></ul>
 <h2 id="in-the-reference">In the reference</h2>
-<pre><code class="language-json">{&quot;type&quot;: &quot;sheet_contour_roll&quot;, &quot;rules&quot;: &quot;F1&quot;, &quot;sketch&quot;: &quot;F5&quot;, &quot;curves&quot;: [&quot;c6&quot;],
- &quot;axis&quot;: &quot;c3&quot;, &quot;angle&quot;: &quot;90 deg&quot;, &quot;body&quot;: &quot;F3.b0&quot;}
-{&quot;query&quot;: &quot;contour_roll_join&quot;, &quot;sketch&quot;: &quot;F5&quot;, &quot;curves&quot;: [&quot;c6&quot;]}</code></pre>
-<p>A <code>sheet_contour_roll</code> (<a href="../topics/contour-roll.html">Contour Roll</a>) with <code>body</code> joins that sheet body instead of making a new one: the sheet keeps its identifier and becomes one body with the roll.</p>
-<ul>
-<li><strong>Profile.</strong> <code>curves</code> is one sketch line along a free straight edge of a flat face of the sheet: on the edge's end face (its two ends within the thickness, at one depth) from one end of the edge to the other. Anything else is refused in words: <code>a contour roll joined to a sheet has a profile of one line, along the sheet's edge</code>, <code>the profile does not lie along a free straight edge of the sheet: …</code>, <code>the profile runs along part of the sheet's edge only: …</code>.</li>
-<li><strong>Rules.</strong> <code>rules</code> must be the sheet's (<code>the sheet the contour roll joins is of another thickness than the roll's rules: …</code>, or <code>the contour roll's rules are not those of the sheet it joins: …</code>).</li>
-<li><strong>The join.</strong> The roll leaves the edge along the sketch's normal (<code>reverse</code>: against it), as a roll of a new body does. Where that turns the face's outward direction (a sketch at an angle to the face), a bend of the rules' bend radius (<code>radius</code>: its inside radius) starts at the edge, the face keeping all its material (as Flange's position <code>edge</code>); the roll keeps the shape it is drawn with but is moved across the edge so that it starts on the bend's far tangent line. Where the roll runs on in the face's direction (a sketch at right angles to the face, turning away from it), there is no bend: the roll starts on the edge itself, a plain seam. The roll's material must carry on the face's (its front the face's front): else <code>the roll does not carry on the sheet's material from its edge: its material lies on the other side of the profile; flip the roll's side, or reverse it</code>. A full turn is refused (<code>a contour roll joined to a sheet turns less than a full turn: …</code>), as is a roll that runs into the sheet (<code>the roll runs into the sheet it joins: …</code>).</li>
-<li><strong>The sheet.</strong> The state gains the bend (<code>&lt;feature&gt;</code> slot 0, a cylinder chart, its tangent lines seamed to the edge and to the roll) and the roll's rolled chart (panel <code>&lt;feature&gt;</code> slot 0, as a new body's), its start <code>g53</code> seamed to the bend or to the edge. The body is the sheet with the bend, built by the sheet construction, joined with the revolved roll.</li>
-<li><strong>Flat Pattern.</strong> Laid flat from a flat face of the sheet (the default fixed face, the sheet's first): the bends developed as for any sheet, the roll's blank (its length along the roll at the unroll method's neutral radius, its width the profile's) laid in the plane where the roll starts, so the blank is one piece: for a plate with a roll joined by a bend, the plate's length, the bend's allowance and the roll's developed length. The bend is a bend line of the pattern; the DXF is written as for any sheet. The roll's panel as the fixed face is refused (<code>a curved panel is developed only as a sheet of its own</code>).</li>
-<li><strong>Later features.</strong> As for a roll of its own: other sheet metal features refuse the joined sheet in words; it is changed by editing the roll.</li></ul>
-<p>The <code>contour_roll_join</code> query answers which sheet body a roll with this profile (<code>sketch</code>, <code>curves</code>) would join: <code>{&quot;body&quot;: &quot;F3.b0&quot;}</code>, or <code>{&quot;body&quot;: null}</code> when the profile is not one line or lies along no free straight edge of a valid sheet as above (a sheet of a contour roll or a lofted flange is not offered). The Contour Roll panel asks it when the profile is picked.</p>
+<pre><code class="language-json">{&quot;query&quot;: &quot;contour_roll_join&quot;, &quot;sketch&quot;: &quot;F5&quot;, &quot;curves&quot;: [&quot;c6&quot;]}</code></pre>
+<p>Which sheet body a <a href="../topics/feature-definitions.html#sheet_contour_roll">sheet_contour_roll</a> with this profile (<code>sketch</code>, <code>curves</code>) would join: <code>{&quot;body&quot;: &quot;F3.b0&quot;}</code>, or <code>{&quot;body&quot;: null}</code> when the profile is not one line or lies along no free straight edge of a flat face of a valid sheet, on the edge's end face from one end of the edge to the other (a sheet of a contour roll or a lofted flange is not offered). The Contour Roll panel asks it when the profile is picked and gives the roll that <code>body</code>.</p>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

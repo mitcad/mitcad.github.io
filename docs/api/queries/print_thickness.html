@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="print_thickness"><code>print_thickness</code></h1>
 <p>Finds where bodies are thinner than a minimum wall thickness for printing, and the thinnest place of each body.</p>
@@ -29,13 +29,13 @@
 <p><code>minimum</code>, <code>bodies</code>: [{<code>body</code>, <code>name</code>, <code>thinnest</code> (mm, or <code>null</code> when no ray met the other side: an open mesh), <code>at</code> (the point of the thinnest wall on the surface, or <code>null</code>), <code>to</code> (the point on its other side), <code>regions</code> (connected groups of the thin pieces), <code>thin_triangles</code> (how many pieces), <code>triangles</code> (where the walls are under the minimum, as above: a thin triangle of the mesh whole, or the thin pieces of one thin only in part; left out with <code>&quot;triangles&quot;: false</code>), <code>truncated</code> (true when <code>max_triangles</code> left some out)}], <code>thinnest</code>, <code>at</code>, <code>regions</code>, <code>thin_triangles</code> (and <code>truncated</code>) of all of them. Over MCP <code>triangles</code> is false unless the query gives it</p>
 <h2 id="in-the-reference">In the reference</h2>
 <ul>
-<li><strong>Cancellation:</strong> run inside a model job (the job's <code>RecomputeMonitor</code>, Progress and cancellation), <code>print_overhangs</code> and <code>print_thickness</code> check the job between bodies and the rays check it every 256 triangles; a cancelled one is rejected with <code>the computation was cancelled</code> and keeps nothing. Without a job (<code>mitcad-cli</code>) they run to the end.</li></ul>
+<li><strong>Cancellation:</strong> run inside a model job (the job's <code>RecomputeMonitor</code>, Progress and cancellation), <code>print_overhangs</code> and <code>print_thickness</code> check the job between bodies and the rays check it every 256 triangles; a canceled one is rejected with <code>the computation was canceled</code> and keeps nothing. Without a job (<code>mitcad-cli</code>) they run to the end.</li></ul>
 <h2 id="also-described-in">Also described in</h2>
 <ul>
-<li><a href="../topics/print-analysis.html">Print analysis</a></li>
 <li><a href="../topics/long-live-queries-as-model-jobs.html">Long live queries as model jobs</a></li>
-<li><a href="../topics/thickness-analysis.html">Thickness analysis</a></li></ul>
+<li><a href="../topics/thickness-analysis.html">Thickness analysis</a></li>
+<li><a href="../topics/print-analysis.html">Print analysis</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

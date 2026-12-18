@@ -4,7 +4,7 @@ Which faces of bodies a tool reaches from a direction or a plane, the rest of th
 
 Each triangle is sampled (up to 8 × 8 pieces, about one per 2 mm). A sample is reached, without a tool radius, when its face turns towards the tool (a face square to the direction is not) and the ray from it meets no triangle; with a tool radius `r`, when the ball of radius `r` touching the face from outside moves away without cutting into a triangle by more than the meshes' accuracy (three times the mesh deviation): the face may be square to the direction, not turned away, and a slot, hole or pocket corner narrower than the ball is not reached. The direction method goes to far away; the plane method goes square to the plane from either side and stops there (a sample on the plane is reached). A face is `accessible` when all its samples are reached, `inaccessible` when none is, else `partial`; areas are the mesh's.
 
-An accessibility analysis is kept in the document as an analysis with `"type": "accessibility"` (default name `Accessibility1`, `Accessibility2`, …):
+An accessibility analysis is kept in the document as an [analysis](../topics/analyses.md) with `"type": "accessibility"` (default name `Accessibility1`, `Accessibility2`, …):
 
 ```json
 {"type": "accessibility", "bodies": ["F2.b0"], "direction": {"body": "F2.b0", "face": "F2:end_a"},

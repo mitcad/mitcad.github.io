@@ -32,7 +32,7 @@ A command of [Gear Drive](../topics/gear-drive.md). Run as `{"cmd": "add_gear_dr
 
 component, occurrence, name, members, joints, links, input (the joint to drive), contact_set, made, values.
 
-`component`, `occurrence`, `name`, `feature` (the first gear), `members` (`name`, `component`, `occurrence`, `feature`), `joints` and `links` (`name`, `uid`), `input` (the joint to drive: the sun's with the ring fixed or the carrier fixed, the ring's with the sun fixed, the first shaft's, the pinion's, the first bevel gear's, the worm's, a crown drive's pinion's), `contact_set`, `made`, `values` (as `gear_drive_values`); one undo step `Add Gear Drive`
+`component`, `occurrence`, `name`, `feature` (the first gear), `members` (`name`, `component`, `occurrence`, `feature`), `joints` and `links` (`name`, `uid`), `input` (the joint to drive: the sun's with the ring fixed or the carrier fixed, the ring's with the sun fixed, the first shaft's, the pinion's, the first bevel gear's, the worm's, a crown drive's pinion's), `contact_set`, `made`, `values` (as `gear_drive_values`), `housing` with a housing ([Housing](../topics/gear-drive.md#housing)); one undo step `Add Gear Drive`
 
 ## In the reference
 
@@ -44,6 +44,12 @@ component, occurrence, name, members, joints, links, input (the joint to drive),
 {"cmd": "add_gear_drive", "drive": {"type": "rack_pinion", "module": 2, "face_width": 10,
  "pinion_teeth": 20, "rack_teeth": 30}}
 {"cmd": "add_gear_drive", "drive": {"type": "bevel_pair", "module": 2, "face_width": 8, "teeth": [20, 30]}}
+{"cmd": "add_gear_drive", "drive": {"type": "worm_drive", "module": 2, "face_width": 10,
+ "wheel_teeth": 30, "housing": true}}
+{"cmd": "add_gear_drive", "drive": {"type": "gear_train", "module": 2, "face_width": 10,
+ "teeth": [20, 40, 30], "housing": true, "housing_wall": 5, "housing_clearance": 2}}
+{"cmd": "add_gear_drive", "drive": {"type": "crown_drive", "module": 2, "face_width": 4,
+ "pinion_teeth": 20, "crown_teeth": 40, "housing": true}}
 ```
 
 The definition (`drive`): lengths in mm, angles in radians, tooth counts whole numbers.
@@ -51,5 +57,3 @@ The definition (`drive`): lengths in mm, angles in radians, tooth counts whole n
 ## Also described in
 
 - [Gear Drive](../topics/gear-drive.md)
-- [Gear Drive: housing, lists, edit in place and the worm drive](../topics/gear-drive-housing-lists-edit-in-place-and-the-worm-drive.md)
-- [Gear Drive: the crown drive and driven values kept by an edit](../topics/gear-drive-the-crown-drive-and-driven-values-kept-by-an-edit.md)

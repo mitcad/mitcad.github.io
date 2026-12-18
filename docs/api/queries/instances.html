@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="instances"><code>instances</code></h1>
 <p>Lists the bodies as the design places them: each body once for every occurrence that places it, with its occurrence path and transform.</p>
@@ -16,35 +16,37 @@
 <div class="table"><table>
 <thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
 <tbody>
-<tr><td><code>properties</code></td><td></td><td></td><td></td><td></td><td></td></tr>
-<tr><td><code>hidden</code></td><td>boolean</td><td></td><td><code>false</code></td><td>no</td><td>(default false)</td></tr>
-<tr><td><code>shown</code></td><td>boolean</td><td></td><td><code>false</code></td><td>no</td><td>(default false: only the placements the view shows, visible and, while something is isolated, in the isolation, not with <code>hidden</code>)</td></tr>
+<tr><td><code>properties</code></td><td>boolean</td><td></td><td><code>false</code></td><td>no</td><td>(default false)</td></tr>
+<tr><td><code>hidden</code></td><td>boolean</td><td></td><td><code>false</code></td><td>no</td><td>(default false: hidden placements are left out)</td></tr>
+<tr><td><code>shown</code></td><td>boolean</td><td></td><td><code>false</code></td><td>no</td><td>(default false: only the placements the view shows, visible and, while something is isolated, in the isolation; not with <code>hidden</code>)</td></tr>
 </tbody></table></div>
 <p>The fields as the reference lists them; a blank Required means it does not say.</p>
 <h2 id="example">Example</h2>
 <p>The reference has no example of it.</p>
 <h2 id="result">Result</h2>
-<p>the bodies as placed: <code>path</code> (occurrence uids), <code>occurrence</code> (path name, empty for the root's), <code>component</code>, <code>component_name</code>, <code>body</code>, <code>name</code>, <code>visible</code>, <code>transform</code> (4x4); with <code>properties</code> the placed body's <code>volume</code>, <code>area</code>, <code>center</code>, <code>bbox</code></p>
+<p>the bodies as placed: <code>path</code> (occurrence uids), <code>occurrence</code> (path name, empty for the root's), <code>component</code>, <code>component_name</code>, <code>body</code>, <code>name</code>, <code>visible</code>, <code>transform</code> (4x4); a piece of a machined occurrence also <code>machined_from</code> (<a href="../topics/assembly-cuts.html">Assembly cuts</a>); with <code>properties</code> the placed body's <code>volume</code>, <code>area</code>, <code>center</code>, <code>bbox</code> (<code>min</code>, <code>max</code>)</p>
 <h2 id="also-described-in">Also described in</h2>
 <ul>
-<li><a href="../topics/commands.html#transparent-bodies-and-occurrences">Commands › Visibility and display › Transparent bodies and occurrences</a></li>
 <li><a href="../topics/queries.html">Queries</a></li>
 <li><a href="../topics/preview.html">Preview</a></li>
+<li><a href="../topics/sketch-commands.html#sketch-blocks">Sketch commands › Sketch blocks</a></li>
+<li><a href="../topics/sketch-queries.html">Sketch queries</a></li>
+<li><a href="../topics/body-geometry-in-a-sketchs-plane.html">Body geometry in a sketch's plane</a></li>
+<li><a href="../topics/physical-properties.html#how-volumes-and-areas-are-computed">Physical Properties › How volumes and areas are computed</a></li>
+<li><a href="../topics/feature-definitions.html#pattern_at_points">Feature definitions › Patterns › pattern_at_points</a></li>
 <li><a href="../topics/components-and-occurrences.html">Components and occurrences</a></li>
-<li><a href="../topics/joints.html#flexible-subassemblies">Joints › Flexible subassemblies</a></li>
+<li><a href="../topics/folders-and-order-of-occurrences.html#the-order-of-occurrences-among-their-siblings">Folders and order of occurrences › The order of occurrences among their siblings</a></li>
+<li><a href="../topics/assembly-cuts.html">Assembly cuts</a></li>
+<li><a href="../topics/flexible-subassemblies.html#where-the-occurrences-inside-a-flexible-occurrence-are">Flexible subassemblies › Where the occurrences inside a flexible occurrence are</a></li>
+<li><a href="../topics/annotations.html#annotations-1">Annotations › <code>annotations</code></a></li>
 <li><a href="../topics/import-and-export.html#step-assemblies-as-components">Import and export › STEP assemblies as components</a></li>
 <li><a href="../topics/import-and-export.html#design-files-of-other-formats-as-components">Import and export › Design files of other formats as components</a></li>
+<li><a href="../topics/import-and-export.html#export-of-the-visible-bodies">Import and export › Export of the visible bodies</a></li>
 <li><a href="../topics/import-and-export.html#ifc-import">Import and export › IFC import</a></li>
-<li><a href="../topics/surrounding-bodies.html">Surrounding bodies</a></li>
-<li><a href="../topics/export-of-the-visible-bodies.html">Export of the visible bodies</a></li>
-<li><a href="../topics/annotations-scoped-to-the-shown-bodies-and-the-edited-feature.html">Annotations scoped to the shown bodies and the edited feature</a></li>
-<li><a href="../topics/body-geometry-in-a-sketchs-plane.html">Body geometry in a sketch's plane</a></li>
-<li><a href="../topics/how-volumes-and-areas-are-computed.html">How volumes and areas are computed</a></li>
-<li><a href="../topics/the-eyes-of-a-components-folders.html">The eyes of a component's folders</a></li>
-<li><a href="../topics/sketch-blocks.html">Sketch blocks</a></li>
-<li><a href="../topics/the-order-of-occurrences-among-their-siblings.html">The order of occurrences among their siblings</a></li>
-<li><a href="../topics/assembly-cuts.html">Assembly cuts</a></li></ul>
+<li><a href="../topics/visibility-and-display.html#the-eyes-of-a-components-folders">Visibility and display › The eyes of a component's folders</a></li>
+<li><a href="../topics/visibility-and-display.html#transparent-bodies-and-occurrences">Visibility and display › Transparent bodies and occurrences</a></li>
+<li><a href="../topics/surrounding-bodies.html">Surrounding bodies</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

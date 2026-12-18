@@ -1,5 +1,0 @@
-# A modelled thread cut just beyond its crest meshes closed
-
-A modelled straight thread with flat crests whose face lies on the material's side of its crest further than the near-crest tolerance (0.006 mm, and half the grooves' reach past the crest) is cut down to the crest, as before. Where that cut ends against the body (a blind bore's flat floor, the shoulder an external thread runs up to), its end is a ring on the body's end face as thin as the face lay beyond the crest, beside the grooves' ends. The thread now makes that ring and the grooves' ends in the same plane one face with the body's end face, which then reaches the crest as for a bore drilled to it; the face keeps the body face's names (as a join after the thread did already). Ends that the cut runs out through (a through bore, a free shaft) and a thread that ends inside its face are unchanged, and so are faces on the crest or within the tolerance.
-
-From about 0.02 mm the ring meshed closed; through bores and free shafts were closed throughout.

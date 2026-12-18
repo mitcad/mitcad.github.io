@@ -7,11 +7,11 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="cam_table"><code>cam_table</code></h1>
 <p>Gives the table of a CAM setup's machine (T-slot table, grid plate with named holes, or a flat bed) in the setup's work coordinates, as the simulation draws it: at its known position on the machine, otherwise centred under the stock.</p>
-<p>A query of <a href="../topics/cam-a-turning-tools-insert-and-holder.html">CAM: a turning tool's insert and holder</a>. Asked as <code>{&quot;query&quot;: &quot;cam_table&quot;, …}</code>.</p>
+<p>A query of <a href="../topics/cam-tool-shapes-holders-machine-tables-and-fixtures.html">CAM: tool shapes, holders, machine tables and fixtures</a>. Asked as <code>{&quot;query&quot;: &quot;cam_table&quot;, …}</code>.</p>
 <h2 id="fields">Fields</h2>
 <div class="table"><table>
 <thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
@@ -22,8 +22,8 @@
 <h2 id="example">Example</h2>
 <p>The reference has no example of it.</p>
 <h2 id="result">Result</h2>
-<p>The table of a milling setup's machine as Simulate draws it (FX1): <code>{setup, table}</code>, <code>table</code> null when the machine has none, else <code>{kind, origin, placed, boxes, holes, hole_diameter, counterbore, mesh}</code> in the setup's work coordinates (mm): <code>kind</code> &quot;t_slot&quot;, &quot;grid_plate&quot;, &quot;bed&quot; or &quot;part&quot;; <code>origin</code> the top's front left corner; <code>placed</code> &quot;position&quot; (the table's <code>position</code> and the setup's <code>placement</code> both known) or &quot;under_stock&quot; (centered under the stock, touching its bottom); <code>boxes</code> its material as <code>{min, max}</code>; <code>holes</code> a grid plate's, <code>{name, at: [x, y]}</code>, named by column letter and row number (&quot;A1&quot; front left); <code>hole_diameter</code> and <code>counterbore</code> (<code>[diameter, depth]</code>) or null. <code>mesh</code> a part file's own shape (FX2; its <code>boxes</code> empty): <code>{vertices, triangles}</code>, or null. Nothing is checked against the table</p>
+<p>The table of a milling setup's machine as Simulate draws it: <code>{setup, table}</code>, <code>table</code> null when the machine has none, else <code>{kind, origin, placed, boxes, holes, hole_diameter, counterbore, mesh}</code> in the setup's work coordinates (mm): <code>kind</code> &quot;t_slot&quot;, &quot;grid_plate&quot;, &quot;bed&quot; or &quot;part&quot;; <code>origin</code> the top's front left corner; <code>placed</code> &quot;position&quot; (the table's <code>position</code> and the setup's <code>placement</code> both known) or &quot;under_stock&quot; (centered under the stock, touching its bottom); <code>boxes</code> its material as <code>{min, max}</code>; <code>holes</code> a grid plate's, <code>{name, at: [x, y]}</code>, named by column letter and row number (&quot;A1&quot; front left); <code>hole_diameter</code> and <code>counterbore</code> (<code>[diameter, depth]</code>) or null. <code>mesh</code> a part file's own shape (its <code>boxes</code> empty): <code>{vertices, triangles}</code>, or null. Nothing is checked against the table</p>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

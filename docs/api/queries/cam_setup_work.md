@@ -2,7 +2,7 @@
 
 Gives the work zero, axes and stock a new or edited CAM setup would have with the fields given, or why those fields would be refused or could not be machined, without changing the design.
 
-A query of [CAM: setups, operations and machines](../topics/cam-setups-operations-and-machines.md). Asked as `{"query": "cam_setup_work", …}`.
+A query of [CAM: setups, operations and machines › CAM setup and operation queries](../topics/cam-setups-operations-and-machines.md#cam-setup-and-operation-queries). Asked as `{"query": "cam_setup_work", …}`.
 
 ## Fields
 
@@ -28,4 +28,4 @@ The reference has no example of it.
 
 ## Also described in
 
-- [CAM: work zero on a point of the stock's box or of the model's (2026-12-12)](../topics/cam-work-zero-on-a-point-of-the-stocks-box-or-of-the-models-2026-12-12.md)
+- [CAM: setups, operations and machines › Work coordinates](../topics/cam-setups-operations-and-machines.md#work-coordinates)

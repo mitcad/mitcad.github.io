@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="joint_poses"><code>joint_poses</code></h1>
 <p>Tells where the occurrences a joint moves are at given values of one of its motions: the frames of an animation.</p>
@@ -19,7 +19,7 @@
 <tr><td><code>joint</code></td><td></td><td></td><td></td><td></td><td>(uid or name)</td></tr>
 <tr><td><code>motion</code></td><td></td><td></td><td></td><td></td><td>(one of its free motions)</td></tr>
 <tr><td><code>values</code></td><td>value</td><td>mm or rad</td><td></td><td></td><td>(numbers: mm for a slide, radians for a turn)</td></tr>
-<tr><td><code>occurrence</code></td><td></td><td></td><td></td><td>no</td><td>(optional: a flexible occurrence the joint moves inside, <a href="../topics/joints.html#flexible-subassemblies">Flexible subassemblies</a>)</td></tr>
+<tr><td><code>occurrence</code></td><td></td><td></td><td></td><td>no</td><td>(optional: a flexible occurrence the joint moves inside, its component's joint or one of a flexible occurrence nested in it; <a href="../topics/flexible-subassemblies.html">Flexible subassemblies</a>)</td></tr>
 </tbody></table></div>
 <p>The fields as the reference lists them; a blank Required means it does not say.</p>
 <h2 id="example">Example</h2>
@@ -35,20 +35,14 @@
 }</code></pre>
 <h2 id="result">Result</h2>
 <p><code>frames</code>, one per value: <code>placements</code> (the occurrences placed elsewhere in the design than the document places them: <code>path</code> of uids from the root, <code>transform</code> 4 x 4 in the design, as a preview's <code>placements</code>), <code>values</code> (per joint uid of the joint's component, its motions' values; with <code>occurrence</code>, the occurrence's joints' values there); changes nothing</p>
-<p>Animate Joint's frames of the joint inside that occurrence, for it alone (<a href="../topics/joints.html#animate-joints-frames">Animate Joint's frames</a>)</p>
-<h2 id="refusals-and-errors">Refusals and errors</h2>
-<ul>
-<li>Refused for an occurrence that is not flexible (<code>Frame:2 is not flexible: make it Flexible to animate Joint1 in it alone</code>) and a joint that does not move inside it, and like the joint's own frames while contact sets apply.</li></ul>
 <h2 id="in-the-reference">In the reference</h2>
 <pre><code class="language-json">{&quot;query&quot;: &quot;joint_poses&quot;, &quot;joint&quot;: &quot;Joint1&quot;, &quot;motion&quot;: &quot;rz&quot;, &quot;values&quot;: [0.1745, 0.3491, 0.5236]}</code></pre>
-<ul>
-<li><strong>Animate Joint inside it</strong>. <code>joint_poses</code> with <code>occurrence</code> animates a joint of the occurrence's component (or one moving inside it through nested flexible occurrences) as the occurrence moves it: the joint solver's frames in the occurrence's parent, the occurrence held, its own values the start; each frame's <code>values</code> are the occurrence's joints'. Refused for an occurrence that is not flexible (<code>Frame:2 is not flexible: make it Flexible to animate Joint1 in it alone</code>) and a joint that does not move inside it, and like the joint's own frames while contact sets apply.</li></ul>
 <h2 id="also-described-in">Also described in</h2>
 <ul>
 <li><a href="../topics/joints.html#animate-joints-frames">Joints › Animate Joint's frames</a></li>
-<li><a href="../topics/joints.html#flexible-subassemblies">Joints › Flexible subassemblies</a></li>
-<li><a href="../topics/motion-studies-and-contact-sets.html">Motion studies and contact sets</a></li></ul>
+<li><a href="../topics/flexible-subassemblies.html#driving-dragging-and-animating-inside-a-flexible-occurrence">Flexible subassemblies › Driving, dragging and animating inside a flexible occurrence</a></li>
+<li><a href="../topics/motion-studies-and-contact-sets.html#motion-previews">Motion studies and contact sets › Motion previews</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

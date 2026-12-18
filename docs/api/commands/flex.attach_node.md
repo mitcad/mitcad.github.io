@@ -2,7 +2,7 @@
 
 Attaches a node to a face, an edge, a point or a port instead, or makes it free in space where it is; give one of on, port and free.
 
-A command of [Flex › Commands](../topics/flex.md#commands). Run as `{"cmd": "flex.attach_node", …}`.
+A command of [Flex items › Flex commands and queries](../topics/flex-items.md#flex-commands-and-queries). Run as `{"cmd": "flex.attach_node", …}`.
 
 ## Fields
 
@@ -40,10 +40,19 @@ A command of [Flex › Commands](../topics/flex.md#commands). Run as `{"cmd": "f
 
 ## Result
 
-flex, node (the node made or changed), nodes (the ids in order), length, warnings. model_reference {"section": "Flex"}.
+flex, node (the node made or changed), nodes (the ids in order), length, warnings. model_reference {"section": "Flex items"}.
 
-the node attached to that instead, or free in space where it is
+the node attached to that instead, or free in space where it is; refused with none or more than one of `on`, `port` and `free` (`flex.attach_node takes one of on, port and free`)
+
+## Refusals and errors
+
+- the node attached to that instead, or free in space where it is; refused with none or more than one of `on`, `port` and `free` (`flex.attach_node takes one of on, port and free`)
+
+## In the reference
+
+The `flex.*` node and item commands change one thing each, as one undo step (`Edit Flex1`), and answer with the item as the change leaves it: `flex` (its uid), `node` (the node made or changed: given by `flex.add_node`, `flex.move_node`, `flex.attach_node` and `flex.set_twist`), `nodes` (the ids in order), `length` and `warnings`.
 
 ## Also described in
 
-- [Flex › Warnings, not failures](../topics/flex.md#warnings-not-failures)
+- [Flex items › Flex warnings, not failures](../topics/flex-items.md#flex-warnings-not-failures)
+- [Flex items › Flex commands and queries](../topics/flex-items.md#flex-commands-and-queries)

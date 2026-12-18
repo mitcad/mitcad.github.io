@@ -2,7 +2,7 @@
 
 A circle with a fixed centre and a diameter dimension.
 
-A command of [Sketch commands](../topics/sketch-commands.md). Run as `{"cmd": "sketch.add_circle", …}`.
+A command of [Sketch commands › Texts in exported files](../topics/sketch-commands.md#texts-in-exported-files). Run as `{"cmd": "sketch.add_circle", …}`.
 
 ## Fields
 

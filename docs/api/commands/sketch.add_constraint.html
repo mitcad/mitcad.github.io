@@ -7,11 +7,11 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="sketchadd_constraint"><code>sketch.add_constraint</code></h1>
 <p>Adds a constraint; a coincident between two curves' end points merges them into one point. A point of coincident, horizontal_points, vertical_points and symmetric may be a line's or an arc's midpoint &quot;c&lt;n&gt;:mid&quot; (no point is made; it follows the curve).</p>
-<p>A command of <a href="../topics/sketch-commands.html">Sketch commands</a>. Run as <code>{&quot;cmd&quot;: &quot;sketch.add_constraint&quot;, …}</code>.</p>
+<p>A command of <a href="../topics/sketch-commands.html#texts-in-exported-files">Sketch commands › Texts in exported files</a>. Run as <code>{&quot;cmd&quot;: &quot;sketch.add_constraint&quot;, …}</code>.</p>
 <h2 id="fields">Fields</h2>
 <div class="table"><table>
 <thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
@@ -50,32 +50,36 @@
   &quot;sketch&quot;: &quot;F1&quot;
 }</code></pre>
 <h2 id="result">Result</h2>
-<p>Notes: a <code>coincident</code> between the end points of two curves merges them into one point (see <a href="../topics/sketch-commands.html#points-that-become-one">Points that become one</a>): the result has no new constraint, <code>removed</code> lists the removed point (and what the merge dropped), and <code>merged</code> is <code>{&quot;kept&quot;: &quot;p3&quot;, &quot;removed&quot;: &quot;p7&quot;}</code>; a constraint that older geometric constraints imply in part replaces them: <code>removed</code> lists them and <code>implied_removed</code> is <code>[{&quot;constraint&quot;: &quot;k1&quot;, &quot;type&quot;: &quot;horizontal&quot;}]</code> (see <a href="../topics/sketch-commands.html#a-constraint-that-replaces-one-it-makes-redundant">A constraint that replaces one it makes redundant</a>); <code>auto</code> (default false): only when safe, nothing else changes (see Constraints a drawing tool adds automatically); <code>check</code> (default false): nothing changes, the answer <code>{&quot;check&quot;: true}</code> says it would be added, else it is refused as it would be (see <a href="../topics/sketch-commands.html#a-constraint-only-checked">A constraint only checked</a>); <code>near</code> (<code>[x, y]</code>, optional): where the curves were picked, for a <code>perpendicular</code> of a line and a spline (see Perpendicular to a spline at the picked place)</p>
+<p>Notes: adds the constraint; the result's <code>constraints</code> has its id; undo step <code>Add Constraint to Sketch1</code>. A curve of a kind the constraint does not take is refused in words before the solve. A <code>coincident</code> between the end points of two curves merges them into one point (see <a href="../topics/sketch-commands.html#points-that-become-one">Points that become one</a>): the result has no new constraint, <code>removed</code> lists the removed point (and what the merge dropped), and <code>merged</code> is <code>{&quot;kept&quot;: &quot;p3&quot;, &quot;removed&quot;: &quot;p7&quot;}</code>. A constraint the others already imply is refused (&quot;the new constraint would over-constrain the sketch: …&quot;); one they imply in part replaces the older geometric constraints it makes redundant: <code>removed</code> lists them and <code>implied_removed</code> is <code>[{&quot;constraint&quot;: &quot;k1&quot;, &quot;type&quot;: &quot;horizontal&quot;}]</code> (see <a href="../topics/adding-constraints-and-dimensions-to-a-sketch.html#a-constraint-that-replaces-one-it-makes-redundant">A constraint that replaces one it makes redundant</a>). <code>auto</code>: added only when safe, nothing else changes, else refused (see <a href="../topics/adding-constraints-and-dimensions-to-a-sketch.html#constraints-a-drawing-tool-adds-automatically">Constraints a drawing tool adds automatically</a>). <code>check</code>: nothing changes; the answer <code>{&quot;check&quot;: true}</code> (with the <code>merged</code> and <code>implied_removed</code> the command would give) says it would be added, else it is refused as it would be (see <a href="../topics/adding-constraints-and-dimensions-to-a-sketch.html#a-constraint-only-checked">A constraint only checked</a>). <code>near</code>: where the curves were picked, for a <code>perpendicular</code> of a line and a spline or a curve a derived offset computes; ignored for any other constraint (see <a href="../topics/sketch-commands.html#perpendicular-to-a-spline-at-the-picked-place">Perpendicular to a spline at the picked place</a>)</p>
 <h2 id="refusals-and-errors">Refusals and errors</h2>
 <ul>
-<li>a <code>coincident</code> between the end points of two curves merges them into one point (see <a href="../topics/sketch-commands.html#points-that-become-one">Points that become one</a>): the result has no new constraint, <code>removed</code> lists the removed point (and what the merge dropped), and <code>merged</code> is <code>{&quot;kept&quot;: &quot;p3&quot;, &quot;removed&quot;: &quot;p7&quot;}</code>; a constraint that older geometric constraints imply in part replaces them: <code>removed</code> lists them and <code>implied_removed</code> is <code>[{&quot;constraint&quot;: &quot;k1&quot;, &quot;type&quot;: &quot;horizontal&quot;}]</code> (see <a href="../topics/sketch-commands.html#a-constraint-that-replaces-one-it-makes-redundant">A constraint that replaces one it makes redundant</a>); <code>auto</code> (default false): only when safe, nothing else changes (see Constraints a drawing tool adds automatically); <code>check</code> (default false): nothing changes, the answer <code>{&quot;check&quot;: true}</code> says it would be added, else it is refused as it would be (see <a href="../topics/sketch-commands.html#a-constraint-only-checked">A constraint only checked</a>); <code>near</code> (<code>[x, y]</code>, optional): where the curves were picked, for a <code>perpendicular</code> of a line and a spline (see Perpendicular to a spline at the picked place)</li></ul>
+<li>A curve of a kind the constraint does not take is refused in words before the solve.</li>
+<li>A constraint the others already imply is refused (&quot;the new constraint would over-constrain the sketch: …&quot;); one they imply in part replaces the older geometric constraints it makes redundant: <code>removed</code> lists them and <code>implied_removed</code> is <code>[{&quot;constraint&quot;: &quot;k1&quot;, &quot;type&quot;: &quot;horizontal&quot;}]</code> (see <a href="../topics/adding-constraints-and-dimensions-to-a-sketch.html#a-constraint-that-replaces-one-it-makes-redundant">A constraint that replaces one it makes redundant</a>).</li>
+<li><code>auto</code>: added only when safe, nothing else changes, else refused (see <a href="../topics/adding-constraints-and-dimensions-to-a-sketch.html#constraints-a-drawing-tool-adds-automatically">Constraints a drawing tool adds automatically</a>).</li>
+<li><code>check</code>: nothing changes; the answer <code>{&quot;check&quot;: true}</code> (with the <code>merged</code> and <code>implied_removed</code> the command would give) says it would be added, else it is refused as it would be (see <a href="../topics/adding-constraints-and-dimensions-to-a-sketch.html#a-constraint-only-checked">A constraint only checked</a>).</li></ul>
 <h2 id="also-described-in">Also described in</h2>
 <ul>
-<li><a href="../topics/feature-definitions.html#sketch">Feature definitions › sketch</a></li>
-<li><a href="../topics/sketch-commands.html#points-that-become-one">Sketch commands › Points that become one</a></li>
-<li><a href="../topics/sketch-commands.html#a-constraint-that-replaces-one-it-makes-redundant">Sketch commands › A constraint that replaces one it makes redundant</a></li>
-<li><a href="../topics/sketch-commands.html#a-constraint-only-checked">Sketch commands › A constraint only checked</a></li>
-<li><a href="../topics/sketch-commands.html#symmetry-of-circles-with-fixed-radii">Sketch commands › Symmetry of circles with fixed radii</a></li>
-<li><a href="../topics/sketch-commands.html#rounded-corners-of-offsets-and-partly-implied-constraints">Sketch commands › Rounded corners of offsets and partly implied constraints</a></li>
-<li><a href="../topics/sketch-commands.html#holding-moved-geometry-where-it-was-dropped">Sketch commands › Holding moved geometry where it was dropped</a></li>
-<li><a href="../topics/constraints-and-dimensions-on-control-polygon-segments.html">Constraints and dimensions on control polygon segments</a></li>
-<li><a href="../topics/symmetry-about-a-center-point.html">Symmetry about a center point</a></li>
-<li><a href="../topics/mirror-holds-each-point-once.html">Mirror holds each point once</a></li>
-<li><a href="../topics/constraints-and-dimensions-on-fit-point-spline-handles.html">Constraints and dimensions on Fit Point Spline handles</a></li>
-<li><a href="../topics/circles-tangent-to-derived-offsets.html">Circles tangent to derived offsets</a></li>
-<li><a href="../topics/perpendicular-to-a-spline-at-the-picked-place.html">Perpendicular to a spline at the picked place</a></li>
-<li><a href="../topics/coincident-of-a-point-and-a-circle-an-arc-or-an-ellipse.html">Coincident of a point and a circle, an arc or an ellipse</a></li>
-<li><a href="../topics/tangent-of-a-line-and-an-ellipse.html">Tangent of a line and an ellipse</a></li>
-<li><a href="../topics/inactive-constraints-and-dimensions.html">Inactive constraints and dimensions</a></li>
-<li><a href="../topics/constraints-a-drawing-tool-adds-automatically.html">Constraints a drawing tool adds automatically</a></li>
 <li><a href="../topics/references-between-the-entries-of-a-command-array.html">References between the entries of a command array</a></li>
-<li><a href="../topics/auto-constrain-of-a-sketch.html">Auto Constrain of a sketch</a></li></ul>
+<li><a href="../topics/feature-definitions.html#constraints-of-a-sketch">Feature definitions › sketch › Constraints of a sketch</a></li>
+<li><a href="../topics/sketch-commands.html#points-that-become-one">Sketch commands › Points that become one</a></li>
+<li><a href="../topics/sketch-commands.html#constraint-commands-in-sketch-constraintsmd">Sketch commands › Constraint commands in sketch-constraints.md</a></li>
+<li><a href="../topics/sketch-commands.html#perpendicular-to-a-spline-at-the-picked-place">Sketch commands › Perpendicular to a spline › Perpendicular to a spline at the picked place</a></li>
+<li><a href="../topics/sketch-commands.html#partly-implied-and-redundant-constraints">Sketch commands › Partly implied and redundant constraints</a></li>
+<li><a href="../topics/sketch-commands.html#holding-moved-geometry-where-it-was-dropped">Sketch commands › Moving and copying sketch geometry › Holding moved geometry where it was dropped</a></li>
+<li><a href="../topics/sketch-commands.html#mirror-holds-each-point-once">Sketch commands › Mirror holds each point once</a></li>
+<li><a href="../topics/sketch-commands.html#circles-tangent-to-derived-offsets">Sketch commands › Sketch offsets › Circles tangent to derived offsets</a></li>
+<li><a href="../topics/sketch-commands.html#linked-convert-to-curve-and-edit-convert-to-curve">Sketch commands › Linked Convert to Curve and Edit Convert to Curve</a></li>
+<li><a href="../topics/adding-constraints-and-dimensions-to-a-sketch.html#a-constraint-that-replaces-one-it-makes-redundant">Adding constraints and dimensions to a sketch › A constraint that replaces one it makes redundant</a></li>
+<li><a href="../topics/adding-constraints-and-dimensions-to-a-sketch.html#a-constraint-only-checked">Adding constraints and dimensions to a sketch › A constraint only checked</a></li>
+<li><a href="../topics/adding-constraints-and-dimensions-to-a-sketch.html#constraints-a-drawing-tool-adds-automatically">Adding constraints and dimensions to a sketch › Constraints a drawing tool adds automatically</a></li>
+<li><a href="../topics/adding-constraints-and-dimensions-to-a-sketch.html#inactive-constraints-and-dimensions">Adding constraints and dimensions to a sketch › Inactive constraints and dimensions</a></li>
+<li><a href="../topics/kinds-of-sketch-constraints.html#coincident-of-a-point-and-a-circle-an-arc-or-an-ellipse">Kinds of sketch constraints › Coincident of a point and a circle, an arc or an ellipse</a></li>
+<li><a href="../topics/kinds-of-sketch-constraints.html#tangent-of-a-line-and-an-ellipse">Kinds of sketch constraints › Tangent of a line and an ellipse</a></li>
+<li><a href="../topics/kinds-of-sketch-constraints.html#symmetry-of-circles-with-fixed-radii">Kinds of sketch constraints › Symmetry of circles with fixed radii</a></li>
+<li><a href="../topics/kinds-of-sketch-constraints.html#symmetry-about-a-center-point">Kinds of sketch constraints › Symmetry about a center point</a></li>
+<li><a href="../topics/kinds-of-sketch-constraints.html#constraints-and-dimensions-on-control-polygon-segments">Kinds of sketch constraints › Constraints and dimensions on control polygon segments</a></li>
+<li><a href="../topics/kinds-of-sketch-constraints.html#constraints-and-dimensions-on-fit-point-spline-handles">Kinds of sketch constraints › Constraints and dimensions on Fit Point Spline handles</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

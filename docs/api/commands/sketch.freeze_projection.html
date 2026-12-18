@@ -7,11 +7,11 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="sketchfreeze_projection"><code>sketch.freeze_projection</code></h1>
 <p>Freeze Projection: the linked projections and assembly projections that list any of the entities no longer follow their sources; all their entities stay where they are, reference geometry with the Fix constraint.</p>
-<p>A command of <a href="../topics/assembly-projections-and-freeze-projection.html">Assembly projections and Freeze Projection</a>. Run as <code>{&quot;cmd&quot;: &quot;sketch.freeze_projection&quot;, …}</code>.</p>
+<p>A command of <a href="../topics/geometry-of-other-components.html#assembly-projections-and-freeze-projection">Geometry of other components › Assembly projections and Freeze Projection</a>. Run as <code>{&quot;cmd&quot;: &quot;sketch.freeze_projection&quot;, …}</code>.</p>
 <h2 id="fields">Fields</h2>
 <div class="table"><table>
 <thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
@@ -29,13 +29,11 @@
 }</code></pre>
 <h2 id="result">Result</h2>
 <p>frozen, linked, assembly.</p>
+<p>the sketch edit's report with <code>frozen</code>, <code>linked</code> and <code>assembly</code> (how many of each went); one undo step <code>Freeze Projection in &lt;sketch&gt;</code>, which Undo takes back</p>
 <h2 id="refusals-and-errors">Refusals and errors</h2>
 <ul>
-<li>Without it (an assembly not saved) Link to Assembly is refused.</li>
-<li>With <code>repair</code>, <code>file</code> takes the place of a moved or missing assembly: the records take its path, in one undo step <code>Repair Assembly Projections</code>, refused as a whole (<code>the chosen file cannot take the place of the assembly: …</code>) unless every source is there, under the same names.</li>
-<li>Refused when none of them follows a source.</li></ul>
+<li>Refused when none of them follows a source (<code>nothing to freeze: none of the selected entities follows a source</code>) or an entity does not exist.</li></ul>
 <h2 id="in-the-reference">In the reference</h2>
-<p>While a design is edited in place (&quot;Edit in Place&quot;), what a command picks of the assembly around it is fixed where it is now. A projection of an edge or a face of the assembly can instead stay linked to the assembly's <strong>file</strong> (Link to Assembly), so that the design, a file of its own that opens on its own, follows a change of the assembly when it is updated explicitly.</p>
 <pre><code class="language-json">{&quot;cmd&quot;: &quot;sketch.project&quot;, &quot;sketch&quot;: &quot;F4&quot;, &quot;source&quot;: &quot;F1:import(3)&quot;, &quot;body&quot;: &quot;F1.b0&quot;,
  &quot;occurrence&quot;: &quot;O5&quot;, &quot;linked&quot;: true, &quot;assembly_link&quot;: true}
 {&quot;cmd&quot;: &quot;sketch.freeze_projection&quot;, &quot;sketch&quot;: &quot;F4&quot;, &quot;entities&quot;: [&quot;c7&quot;]}
@@ -43,16 +41,13 @@
 {&quot;query&quot;: &quot;assembly_projection_sources&quot;, &quot;requests&quot;: […], &quot;check_names&quot;: false}
 {&quot;cmd&quot;: &quot;update_assembly_projections&quot;, &quot;assembly&quot;: &quot;holder.mitcad&quot;,
  &quot;file&quot;: &quot;/designs/holder.mitcad&quot;, &quot;sources&quot;: […], &quot;repair&quot;: false}</code></pre>
+<p>An update goes in three steps: the design's <code>assembly_projections</code> query says what each projection needs; the assembly's document answers it with <code>assembly_projection_sources</code>; the design takes the answer with <code>update_assembly_projections</code>.</p>
 <ul>
-<li><strong><code>begin_edit_in_place</code></strong> takes <code>path</code>, the holder's file. Without it (an assembly not saved) Link to Assembly is refused.</li>
-<li><strong><code>sketch.project</code> with <code>assembly_link</code></strong> (implies <code>linked</code>): the projections of the assembly around the design that the command made are kept as the sketch's <code>assembly_projections</code> instead of being frozen, in the command's undo step; the answer has <code>assembly_projections</code> (how many) and a line in <code>in_place_notices</code>. The entities are fixed reference entities: they keep their last geometry at every evaluation; their ids stay through updates, so profiles, constraints and features on them stay. The design policy's Reference Others applies as to any linked projection: a Component design must allow it for the reference. Without <code>assembly_link</code> a pick of the assembly is fixed as before.</li>
-<li><strong><code>assembly_projections</code></strong> (query of the design): <code>assemblies</code>, one per assembly file: <code>assembly</code> (the recorded path), <code>file</code> (where it is followed to, null when it is not there), <code>problem</code> (why not, in words: moved or deleted, outside the project), <code>sketches</code>, and <code>requests</code>, what each projection needs: <code>sketch</code>, <code>index</code>, the record's places, <code>direction</code> (the sketch's normal in the design) and <code>design</code>.</li>
-<li><strong><code>assembly_projection_sources</code></strong> (query of the assembly's document): <code>sources</code>, for each request in its order <code>sketch</code>, <code>index</code>, <code>curves</code> in the design's coordinates (<code>{&quot;line&quot;: …}</code>, <code>{&quot;conic&quot;: …}</code>, <code>{&quot;point&quot;: …}</code>, as <code>Curve3</code> serializes), <code>transform</code>, or <code>problem</code> in words: the linked component or its placement gone, the design no longer linked there, the placement, body, face or edge gone, a circular reference; with <code>check_names</code> (a repair) also placements of other names.</li>
-<li><strong><code>update_assembly_projections</code></strong> (command of the design): the entities of every projection recorded with <code>assembly</code> follow the curves <code>sources</code> give, each the fresh curve of its kind most like it (as a linked projection follows its source); one undo step <code>Update Assembly Projections</code>, none when nothing moved. A source with a problem, or curves that find nothing like them, keep their last geometry with a line in <code>messages</code> (counted in <code>kept</code>). The file must be where <code>assembly</code> is followed to. With <code>repair</code>, <code>file</code> takes the place of a moved or missing assembly: the records take its path, in one undo step <code>Repair Assembly Projections</code>, refused as a whole (<code>the chosen file cannot take the place of the assembly: …</code>) unless every source is there, under the same names. The answer: <code>updated</code> (sketches), <code>messages</code>, <code>label</code>, <code>kept</code>.</li>
-<li><strong><code>sketch.freeze_projection</code></strong>: every linked projection and assembly projection that lists one of <code>entities</code> no longer follows its source; all their entities stay where they are, reference geometry with the Fix constraint (<code>fixed</code>), so the sketch's shape and what uses it stay; one undo step <code>Freeze Projection in &lt;sketch&gt;</code>, which Undo takes back. The answer has <code>frozen</code>, <code>linked</code> and <code>assembly</code> (how many of each went). Refused when none of them follows a source.</li>
-<li>Convert to Unlinked Sketch Geometry and Delete leave the entities they take out of their assembly projections, as out of linked projections.</li>
-<li>The <code>sketch</code> query lists a sketch's <code>assembly_projections</code>.</li></ul>
+<li><strong><code>sketch.freeze_projection</code></strong>: every linked projection and assembly projection that lists one of <code>entities</code> does not follow its source from then on; all their entities stay where they are, reference geometry with the Fix constraint (<code>fixed</code>), so the sketch's shape and what uses it stay. Refused when none of them follows a source (<code>nothing to freeze: none of the selected entities follows a source</code>) or an entity does not exist.</li></ul>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/geometry-of-other-components.html#assembly-projections-and-freeze-projection">Geometry of other components › Assembly projections and Freeze Projection</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

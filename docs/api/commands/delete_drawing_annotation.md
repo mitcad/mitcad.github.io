@@ -2,7 +2,7 @@
 
 Deletes annotations (one, or several at once).
 
-A command of [Annotations on drawing views](../topics/annotations-on-drawing-views.md). Run as `{"cmd": "delete_drawing_annotation", …}`.
+A command of [Drawing annotations' commands and queries › `delete_drawing_annotation`](../topics/drawing-annotations-commands-and-queries.md#delete_drawing_annotation). Run as `{"cmd": "delete_drawing_annotation", …}`.
 
 ## Fields
 
@@ -39,6 +39,7 @@ A command of [Annotations on drawing views](../topics/annotations-on-drawing-vie
 
 ## Also described in
 
-- [Lines and arcs that follow their snaps, and Hatch](../topics/lines-and-arcs-that-follow-their-snaps-and-hatch.md)
-- [Surface finish symbols on an edge's extension line, square to their edge and on the sheet](../topics/surface-finish-symbols-on-an-edges-extension-line-square-to-their-edge-and-on-the-sheet.md)
-- [Drawing defaults, sketches, patterns and turned views](../topics/drawing-defaults-sketches-patterns-and-turned-views.md)
+- [Lines, arcs, texts, centre patterns and edge extensions › Lines, arcs and texts outside the model](../topics/lines-arcs-texts-centre-patterns-and-edge-extensions.md#lines-arcs-and-texts-outside-the-model)
+- [Annotations on drawing views](../topics/annotations-on-drawing-views.md)
+- [Annotations on drawing views › Leaders and symbols](../topics/annotations-on-drawing-views.md#leaders-and-symbols)
+- [Annotations on drawing views › Lines, arcs, texts, rectangles and hatches](../topics/annotations-on-drawing-views.md#lines-arcs-texts-rectangles-and-hatches)

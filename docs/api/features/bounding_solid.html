@@ -7,21 +7,31 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="bounding_solid"><code>bounding_solid</code></h1>
-<p>A new body (<code>BoundingSolid&lt;n&gt;</code>): the box around the bodies, grown by <code>margin</code> on every side (a negative margin shrinks it; one that leaves no box fails the feature).</p>
+<p>A new body (<code>BoundingSolid&lt;n&gt;</code>): the box around bodies, grown by a margin on every side.</p>
 <p>A feature definition of type <code>bounding_solid</code> is the <code>def</code> of <a href="../commands/add_feature.html">add_feature</a> and <a href="../commands/edit_feature.html">edit_feature</a>, and what the <code>feature</code> query gives; its section: <a href="../topics/feature-definitions.html#bounding_solid">Feature definitions › bounding_solid</a>.</p>
 <h2 id="fields">Fields</h2>
-<p>The section below describes its fields.</p>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>bodies</code></td><td></td><td></td><td></td><td></td><td>the bodies it holds, each listed once, all of the feature's component; empty or left out: every body of the feature's component at its point of the timeline (an earlier bounding solid too).</td></tr>
+<tr><td><code>margin</code></td><td></td><td></td><td></td><td></td><td>grows the box on every side; a negative margin shrinks it, and one that leaves no box fails the feature.</td></tr>
+</tbody></table></div>
+<p>Lengths are in mm and angles in radians; every length, angle, count and factor is a value (a number or an expression). A blank Required means the reference does not say; <code>type</code> is always required.</p>
 <h2 id="example">Example</h2>
 <pre><code class="language-json">{&quot;type&quot;: &quot;bounding_solid&quot;, &quot;bodies&quot;: [&quot;F2.b0&quot;, &quot;F4.b0&quot;], &quot;margin&quot;: 5}
 {&quot;type&quot;: &quot;bounding_solid&quot;, &quot;margin&quot;: 0}</code></pre>
 <h2 id="in-the-reference">In the reference</h2>
+<p>A new body (<code>BoundingSolid&lt;n&gt;</code>): the box around bodies, grown by a margin on every side.</p>
 <pre><code class="language-json">{&quot;type&quot;: &quot;bounding_solid&quot;, &quot;bodies&quot;: [&quot;F2.b0&quot;, &quot;F4.b0&quot;], &quot;margin&quot;: 5}
 {&quot;type&quot;: &quot;bounding_solid&quot;, &quot;margin&quot;: 0}</code></pre>
-<p>A new body (<code>BoundingSolid&lt;n&gt;</code>): the box around the bodies, grown by <code>margin</code> on every side (a negative margin shrinks it; one that leaves no box fails the feature). <code>bodies</code> empty or left out: every body of the feature's component at its point of the timeline (an earlier bounding solid too). The box is aligned with the component's axes and holds the bodies' exact geometry (the tight box of their faces, not of a display mesh); it is built with the box primitive, so its faces are named as a box's: <code>&lt;feature&gt;:bottom</code> at the lowest z, <code>top</code> at the highest, <code>side0</code> at the lowest y, <code>side1</code> at the highest x, <code>side2</code> at the highest y and <code>side3</code> at the lowest x. The bodies are only read: the box is built again from them on every recompute and follows their edits and the margin's. A body is listed once and must be of the feature's component; no bodies at all fails the feature. Patterns and mirrors cannot repeat it as a feature (it has no tool); its body is patterned, mirrored or moved like any other.</p>
+<ul>
+<li><code>bodies</code>: the bodies it holds, each listed once, all of the feature's component; empty or left out: every body of the feature's component at its point of the timeline (an earlier bounding solid too).</li>
+<li><code>margin</code>: grows the box on every side; a negative margin shrinks it, and one that leaves no box fails the feature. It must be finite.</li></ul>
+<p>The box is aligned with the component's axes and holds the bodies' exact geometry (the tight box of their faces, not of a display mesh). Its faces are named as a box's: <code>&lt;feature&gt;:bottom</code> at the lowest z, <code>top</code> at the highest, <code>side0</code> at the lowest y, <code>side1</code> at the highest x, <code>side2</code> at the highest y and <code>side3</code> at the lowest x. The bodies are only read: the box is built again from them on every recompute and follows their edits and the margin's. No bodies at all fails the feature. Patterns and mirrors cannot repeat it as a feature (it has no tool); its body is patterned, mirrored or moved like any other.</p>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

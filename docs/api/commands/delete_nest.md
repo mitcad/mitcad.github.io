@@ -23,4 +23,4 @@ A command of [Nest Parts](../topics/nest-parts.md). Run as `{"cmd": "delete_nest
 
 nest.
 
-`{nest}`
+`{nest}`: the nest deleted with its sheets' setups; undo step `Delete Nest`

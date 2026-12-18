@@ -34,11 +34,11 @@ A command of [Components and occurrences › Component commands and queries](../
 
 ## Result
 
-`expression`: a condition: shown while it holds
-
-Undo step: `Show Board:1 When`
+none; undo step `Hide Plate:1` / `Show Plate:1`, with `expression` `Show Board:1 When`
 
 ## Also described in
 
-- [Commands › Visibility and display](../topics/commands.md#visibility-and-display)
-- [Commands › Visibility and display › Transparent bodies and occurrences](../topics/commands.md#transparent-bodies-and-occurrences)
+- [Bindings: values from expressions](../topics/bindings-values-from-expressions.md)
+- [Components and occurrences › Component commands and queries › Undo steps, visibility and the design file](../topics/components-and-occurrences.md#undo-steps-visibility-and-the-design-file)
+- [Visibility and display](../topics/visibility-and-display.md)
+- [Visibility and display › Transparent bodies and occurrences](../topics/visibility-and-display.md#transparent-bodies-and-occurrences)

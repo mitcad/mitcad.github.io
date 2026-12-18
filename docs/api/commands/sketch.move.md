@@ -2,7 +2,7 @@
 
 Moves, rotates or copies geometry once; the constraints are kept.
 
-A command of [Sketch commands](../topics/sketch-commands.md). Run as `{"cmd": "sketch.move", …}`.
+A command of [Sketch commands › Texts in exported files](../topics/sketch-commands.md#texts-in-exported-files). Run as `{"cmd": "sketch.move", …}`.
 
 ## Fields
 
@@ -53,20 +53,21 @@ A command of [Sketch commands](../topics/sketch-commands.md). Run as `{"cmd": "s
 
 made (the copies).
 
-Notes: a move keeps the constraints (the points are dragged); a copy copies the constraints among the entities; a derived offset's curves move their source chain, their copies are ordinary curves; `made` lists the copies; a rotation turns what holds the moved geometry to the axes, see [Rotating sketch geometry](../topics/sketch-commands.md#rotating-sketch-geometry)
+Notes: a move keeps the constraints (the points are dragged); a copy copies the constraints among the entities, not the dimensions, and a turned copy leaves out the horizontal and vertical ones; a derived offset's curves move their source chain, their copies are ordinary curves; `made` lists the copies, then the copied texts; a rotation turns what holds the moved geometry to the axes, see [Rotating sketch geometry](../topics/sketch-commands.md#rotating-sketch-geometry) and [Moving and copying sketch geometry](../topics/sketch-commands.md#moving-and-copying-sketch-geometry)
 
 ## Refusals and errors
 
-- `entities` and/or `texts` (texts moved or copied with them, see [Moving and copying texts](../topics/sketch-commands.md#moving-and-copying-texts)), and `by` [dx, dy], or `from` and `to` (point inputs: Point to Point, by `to` − `from`, both read before the move), or `rotate` {`center` (point input; left out: the entities' middle), `angle`}; `copy`; `hold` (constraints added after the move where it was dropped, a moved entity standing for its copy, see [Holding moved geometry where it was dropped](../topics/sketch-commands.md#holding-moved-geometry-where-it-was-dropped)); a move is read once: a coordinate written as an expression in `by`, `from`, `to` or `rotate`'s `center` is refused in words
+- `entities` and/or `texts` (texts and QR codes moved or copied with them; either list may be empty, not both; see [Moving and copying texts](../topics/sketch-commands.md#moving-and-copying-texts)), and one of: `by` [dx, dy], `from` and `to` (point inputs: Point to Point, by `to` − `from`, both read before the move), `rotate` {`center` (point input; left out: the entities' middle), `angle` (radians)}; `copy` (default false); `hold` (constraints added after the move where it was dropped, a moved entity standing for its copy; see [Holding moved geometry where it was dropped](../topics/sketch-commands.md#holding-moved-geometry-where-it-was-dropped)); a move is read once: a coordinate written as an expression in `by`, `from`, `to` or `rotate`'s `center` is refused in words
 
 ## Also described in
 
-- [Feature definitions › sketch](../topics/feature-definitions.md#sketch)
-- [Sketch commands › Placed dimension values follow translated geometry](../topics/sketch-commands.md#placed-dimension-values-follow-translated-geometry)
-- [Sketch commands › Rotating sketch geometry](../topics/sketch-commands.md#rotating-sketch-geometry)
-- [Sketch commands › Holding moved geometry where it was dropped](../topics/sketch-commands.md#holding-moved-geometry-where-it-was-dropped)
-- [Sketch commands › Moving and copying texts](../topics/sketch-commands.md#moving-and-copying-texts)
-- [Sketch text numbers as parameters](../topics/sketch-text-numbers-as-parameters.md)
-- [Equal spacing in sketches](../topics/equal-spacing-in-sketches.md)
-- [Inactive constraints and dimensions](../topics/inactive-constraints-and-dimensions.md)
 - [Point coordinates as expressions in 3D sketches](../topics/point-coordinates-as-expressions-in-3d-sketches.md)
+- [Feature definitions › sketch › Offsets of a sketch](../topics/feature-definitions.md#offsets-of-a-sketch)
+- [Sketch commands › Sketch texts and QR codes](../topics/sketch-commands.md#sketch-texts-and-qr-codes)
+- [Sketch commands › Sketch texts and QR codes › Text numbers as parameters](../topics/sketch-commands.md#text-numbers-as-parameters)
+- [Sketch commands › Moving and copying sketch geometry](../topics/sketch-commands.md#moving-and-copying-sketch-geometry)
+- [Sketch commands › Moving and copying sketch geometry › Holding moved geometry where it was dropped](../topics/sketch-commands.md#holding-moved-geometry-where-it-was-dropped)
+- [Sketch commands › Moving and copying sketch geometry › Moving and copying texts](../topics/sketch-commands.md#moving-and-copying-texts)
+- [Adding constraints and dimensions to a sketch › Inactive constraints and dimensions](../topics/adding-constraints-and-dimensions-to-a-sketch.md#inactive-constraints-and-dimensions)
+- [Kinds of sketch dimensions › Placed dimension values follow translated geometry](../topics/kinds-of-sketch-dimensions.md#placed-dimension-values-follow-translated-geometry)
+- [Equal spacing in sketches](../topics/equal-spacing-in-sketches.md)

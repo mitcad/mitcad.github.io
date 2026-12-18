@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>drawing_shading_check – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
+<main>
+<h1 id="drawing_shading_check"><code>drawing_shading_check</code></h1>
+<p>Checks that the shaded views of a drawing sheet show the nearest face at each point: for each shaded view, its triangles, the polygons it paints and the sample points where a face behind another one shows.</p>
+<p>A query of <a href="../topics/shaded-drawing-views.html#the-nearest-face-in-front">Shaded drawing views › The nearest face in front</a>. Asked as <code>{&quot;query&quot;: &quot;drawing_shading_check&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>drawing</code></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td><code>sheet</code></td><td></td><td></td><td></td><td></td><td>(0)</td></tr>
+<tr><td><code>view</code></td><td></td><td></td><td></td><td></td><td>(every shaded view of the sheet when left out)</td></tr>
+<tr><td><code>samples</code></td><td></td><td></td><td></td><td></td><td>(1 to 4000, 400: sample points along the longer side of each view's faces)</td></tr>
+</tbody></table></div>
+<p>The fields as the reference lists them; a blank Required means it does not say.</p>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;drawing&quot;: &quot;Drawing1&quot;,
+  &quot;query&quot;: &quot;drawing_shading_check&quot;,
+  &quot;samples&quot;: 400,
+  &quot;view&quot;: 5
+}</code></pre>
+<h2 id="result">Result</h2>
+<p><code>views</code> (each <code>view</code>, <code>triangles</code>, <code>polygons</code>, <code>samples</code>, <code>hidden_shown</code>, <code>unpainted</code>, <code>worst</code>), <code>errors</code> (by view: why a view chosen could not be drawn)</p>
+<h2 id="in-the-reference">In the reference</h2>
+<p><code>drawing_shading_check</code> tells whether a sheet's shaded views show the nearest face, for tests and for a report on a view that looks wrong. Each shaded view is drawn as the sheet draws it and its triangles are sampled on that grid: at each point inside a triangle, whether the polygon painted last there is of the nearest triangle. Points on a triangle's edge are left out.</p>
+<pre><code class="language-json">{&quot;query&quot;: &quot;drawing_shading_check&quot;, &quot;drawing&quot;: &quot;Drawing1&quot;, &quot;view&quot;: 5, &quot;samples&quot;: 400}</code></pre>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/shaded-drawing-views.html#the-nearest-face-in-front">Shaded drawing views › The nearest face in front</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
+</body>
+</html>

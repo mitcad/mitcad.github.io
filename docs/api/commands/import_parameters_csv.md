@@ -2,7 +2,7 @@
 
 Imports parameters from CSV text.
 
-A command of [Parameters as CSV](../topics/parameters-as-csv.md). Run as `{"cmd": "import_parameters_csv", …}`.
+A command of [Parameter commands and queries › Parameters as CSV](../topics/parameter-commands-and-queries.md#parameters-as-csv). Run as `{"cmd": "import_parameters_csv", …}`.
 
 ## Fields
 
@@ -23,8 +23,9 @@ A command of [Parameters as CSV](../topics/parameters-as-csv.md). Run as `{"cmd"
 
 what it did (as the parameters_csv_preview query), moves.
 
-what it did, as the preview; one undo step `Import Parameters`, none when nothing changes
+what it did, as the preview, and `moves` (the configuration options the [cascade](../topics/configurations-options-rows-and-rules.md#the-cascade) moved; left out when there are none); one undo step `Import Parameters`, none when nothing changes
 
 ## Also described in
 
+- [Parameter commands and queries › Parameters as CSV](../topics/parameter-commands-and-queries.md#parameters-as-csv)
 - [Configurations: options, rows and rules › The cascade](../topics/configurations-options-rows-and-rules.md#the-cascade)

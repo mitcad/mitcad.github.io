@@ -2,7 +2,7 @@
 
 Mirrored copies of points and curves across a plane, bound to their originals.
 
-A command of [Mirror and patterns in a 3D sketch](../topics/mirror-and-patterns-in-a-3d-sketch.md). Run as `{"cmd": "sketch3d.mirror", …}`.
+A command of [3D sketch commands › Mirrors and patterns in a 3D sketch](../topics/3d-sketch-commands.md#mirrors-and-patterns-in-a-3d-sketch). Run as `{"cmd": "sketch3d.mirror", …}`.
 
 ## Fields
 
@@ -51,4 +51,4 @@ one undo step `Mirror in 3DSketch1`; `pattern` (its id `k<n>`), and the edit's `
 
 ## Also described in
 
-- [Mirror and patterns in a 3D sketch](../topics/mirror-and-patterns-in-a-3d-sketch.md)
+- [3D sketch commands › Mirrors and patterns in a 3D sketch](../topics/3d-sketch-commands.md#mirrors-and-patterns-in-a-3d-sketch)

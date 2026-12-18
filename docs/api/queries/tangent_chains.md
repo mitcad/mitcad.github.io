@@ -2,11 +2,16 @@
 
 Lists the tangent chains of a body's edges at the timeline marker: what a pick takes with Tangent Chain on.
 
-A query of [Identities and names › Suggestions for an edge that is not found](../topics/identities-and-names.md#suggestions-for-an-edge-that-is-not-found). Asked as `{"query": "tangent_chains", …}`.
+A query of [Queries › Tangent chains](../topics/queries.md#tangent-chains). Asked as `{"query": "tangent_chains", …}`.
 
 ## Fields
 
-The reference's text below describes its fields.
+| Field | Type | Unit | Default | Required | Description |
+|---|---|---|---|---|---|
+| `body` |  |  |  |  |  |
+| `faces` | boolean |  | `false` | no | (default false), `edge` or `face` (optional) |
+
+The fields as the reference lists them; a blank Required means it does not say.
 
 ## Example
 
@@ -17,32 +22,18 @@ The reference's text below describes its fields.
 }
 ```
 
+## Result
+
+`body` alone: `kind` `edges`, `chains`: the groups of two or more edges (names) that a fillet or chamfer with a tangent chain rounds together when one of them is selected. With `faces: true`: `kind` `faces`, `chains`: the groups of two or more faces (each by its first name) that a shell, draft, replace face or offset face with a tangent chain takes together. With `edge` (or `face`): `chain`, the chain that holds the edge (face), or the edge (face) alone, and `count`, its length. An edge or face the body lacks is an error; a missing edge's error lists existing edges that share a face with it ([Suggestions for an edge that is not found](../topics/identities-and-names.md#suggestions-for-an-edge-that-is-not-found))
+
 ## Refusals and errors
 
-- An edge name that finds no edge by these rules still fails.
-- They are suggestions only: the feature fails, its stored reference is not changed and no feature takes a suggested edge.
-- A name found again by rule 3 (one edge) is used with its warning, and a tie fails with its candidates, as above.
-
-## In the reference
-
-An edge name that finds no edge by these rules still fails. Its error (`the body has no edge E{…}`, `edge E{…} no longer exists after Chamfer1`, `edge E{…} does not exist because Fillet1 failed`) is followed by at most five existing edges of the body that share one of the name's faces as rules 1 and 2 find them, each with the face it has in place of the name's other face, and how many more there are:
-
-```text
-edge E{F2:end(r{…})|F2:side(c1[c4,c2])} no longer exists after Chamfer1;
-existing edges of body F2.b0 that share a face with it (suggestions only,
-not applied): E{F2:end(r{…})|F3:chamfer(E{…})} (F3:chamfer(E{…}) instead
-of F2:side(c1[c4,c2])), E{F2:side(c1[c4,c2])|F3:chamfer(E{…})}
-(F3:chamfer(E{…}) instead of F2:end(r{…})), … and 3 more
-```
-
-- They are suggestions only: the feature fails, its stored reference is not changed and no feature takes a suggested edge. Pick one and edit the feature. A name found again by rule 3 (one edge) is used with its warning, and a tie fails with its candidates, as above.
-- Best first: edges between the same two faces (another `#k`), then, for a missing piece of a modelled thread, the edges between another piece of that thread and the name's other face (the thread's pieces renumbered, before the edges that keep the piece number), then edges whose other face was made on the name's other face (a chamfer or fillet of the edge, an offset of the face), then edges whose other face is like it by rule 2, then the rest; each group in text order.
-- None when neither face of the name is found (a face found only as a tie counts as not found), when the faces found have no edges, or when the geometry kernel cannot list edges.
-- The lookup reads the body's edge list once, reads only the names that hold a found face, and keeps only the best five: a large body's edges never fill the message.
-- The `tangent_chains` query's error for an edge the body lacks lists them the same way.
+- An edge or face the body lacks is an error; a missing edge's error lists existing edges that share a face with it ([Suggestions for an edge that is not found](../topics/identities-and-names.md#suggestions-for-an-edge-that-is-not-found))
 
 ## Also described in
 
-- [Feature definitions › Face features: shell, draft, offset_face, delete_face, replace_face, split_body, split_face › Shell: a face's own wall exactly as thick as the body is deep](../topics/feature-definitions.md#shell-a-faces-own-wall-exactly-as-thick-as-the-body-is-deep)
-- [Feature definitions › Patterns](../topics/feature-definitions.md#patterns)
+- [Identities and names › Suggestions for an edge that is not found](../topics/identities-and-names.md#suggestions-for-an-edge-that-is-not-found)
 - [Queries](../topics/queries.md)
+- [Feature definitions › Patterns › path_pattern](../topics/feature-definitions.md#path_pattern)
+- [Feature definitions › What roundings and bevels share › Tangent chains of the dressups](../topics/feature-definitions.md#tangent-chains-of-the-dressups)
+- [Feature definitions › offset_face](../topics/feature-definitions.md#offset_face)

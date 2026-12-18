@@ -2,7 +2,7 @@
 
 Renames a folder of a component's occurrences in the browser: every occurrence in it takes the new name. Refused when another of the component's folders has the name.
 
-A command of [Folders of a component's occurrences](../topics/folders-of-a-components-occurrences.md). Run as `{"cmd": "rename_occurrence_folder", …}`.
+A command of [Folders and order of occurrences › Folders of a component's occurrences](../topics/folders-and-order-of-occurrences.md#folders-of-a-components-occurrences). Run as `{"cmd": "rename_occurrence_folder", …}`.
 
 ## Fields
 
@@ -27,7 +27,7 @@ A command of [Folders of a component's occurrences](../topics/folders-of-a-compo
 
 folder.
 
-Effect: every occurrence of the component in the folder takes the name; undo step `Rename Frame to Profiles`, none for the same name; nothing recomputed
+`folder` (the new name, trimmed); every occurrence of the component in the folder takes the name; undo step `Rename Frame to Profiles`, none for the same name; nothing recomputed
 
 ## Refusals and errors
 
@@ -35,4 +35,4 @@ Effect: every occurrence of the component in the folder takes the name; undo ste
 
 ## Also described in
 
-- [Folders of a component's occurrences](../topics/folders-of-a-components-occurrences.md)
+- [Folders and order of occurrences › Folders of a component's occurrences](../topics/folders-and-order-of-occurrences.md#folders-of-a-components-occurrences)

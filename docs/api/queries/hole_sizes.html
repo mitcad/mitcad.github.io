@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="hole_sizes"><code>hole_sizes</code></h1>
 <p>Lists the clearance holes and recesses for screw sizes, or for one size or thread.</p>
@@ -16,27 +16,28 @@
 <div class="table"><table>
 <thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
 <tbody>
-<tr><td><code>size</code></td><td></td><td></td><td></td><td></td><td>(<code>M6</code>, case and spaces ignored; every size when left out)</td></tr>
+<tr><td><code>size</code></td><td></td><td></td><td></td><td></td><td>(<code>M6</code>, case and spaces ignored; an inch size as written, <a href="../topics/clearance-holes-and-recesses-by-screw-size.html#inch-sizes">Inch sizes</a>; every size of <code>family</code> when left out)</td></tr>
+<tr><td><code>family</code></td><td></td><td></td><td></td><td></td><td>(<code>metric</code> when left out, <code>inch</code> or <code>all</code>; ignored with <code>size</code>)</td></tr>
 <tr><td><code>major</code></td><td>value</td><td>mm</td><td></td><td></td><td>(a thread's major diameter, mm)</td></tr>
-<tr><td><code>thread</code></td><td></td><td></td><td></td><td>no</td><td>(a tapped hole's thread as <code>thread_sizes</code> names it, <code>standard</code>, <code>iso_metric</code> when left out, <code>size</code> (<code>6</code>) and <code>designation</code> (<code>M6x1</code>, optional))</td></tr>
+<tr><td><code>thread</code></td><td></td><td></td><td></td><td>no</td><td>(a tapped hole's thread as <code>thread_sizes</code> names it: <code>standard</code>, <code>iso_metric</code> when left out, <code>size</code> (<code>6</code>) and <code>designation</code> (<code>M6x1</code>, optional))</td></tr>
+<tr><td><code>nut_clearance</code></td><td>value</td><td>mm</td><td></td><td></td><td>(mm, 0 or more; 0.3 when left out)</td></tr>
 </tbody></table></div>
 <p>The fields as the reference lists them; a blank Required means it does not say.</p>
 <h2 id="example">Example</h2>
 <p>The reference has no example of it.</p>
 <h2 id="result">Result</h2>
-<p>For printed parts each size also has <code>nut</code> (<code>across_flats</code>, <code>height</code>: ISO 4032's), <code>nut_pocket</code> (<code>across_flats</code>, <code>depth</code>: the nut with the clearance) and, in the insert series, <code>insert</code> (<code>diameter</code>, <code>depth</code>, <code>length</code>: the hole and the insert; <code>fits</code>: <code>fine</code>, <code>normal</code>, <code>coarse</code>, the hole of each Fit, an inch size's too, 1/4 and 3/8); the answer has <code>nut_clearance</code> (the clearance used: the field <code>nut_clearance</code>, mm, 0 or more, else 0.3) and <code>standards</code> also <code>nut</code> and <code>insert</code> (naming the insert's source). A size the table lacks is refused (<code>no clearance hole for the screw size M7: the metric sizes are M1.6, …; the inch sizes are #0, …</code>; the inch sizes and <code>family</code>: Inch clearance holes), and so are a <code>major</code> not greater than zero and a negative <code>nut_clearance</code></p>
+<p><code>sizes</code> (smallest first; with <code>family</code> <code>all</code> the metric sizes, then the inch ones): <code>size</code>, <code>family</code> (<code>metric</code>, <code>inch</code>), <code>diameter</code> (the thread's nominal d; an inch size's basic major diameter), <code>clearance</code> (<code>fine</code>, <code>normal</code>, <code>coarse</code>), <code>counterbore</code> (<code>diameter</code>, <code>depth</code>), <code>counterdrill</code> (<code>diameter</code>, <code>depth</code>, <code>angle</code> 90), <code>countersink</code> (<code>diameter</code>, <code>angle</code> 90, an inch size's 82; left out for M24), <code>iso_10642_head</code> and <code>iso_15065</code> (the two diameters a metric countersink is the larger of, where the standard has the size); a metric size's <code>nut</code> (<code>across_flats</code>, <code>height</code>: ISO 4032's), <code>nut_pocket</code> (<code>across_flats</code>, <code>depth</code>: the nut with the clearance), from M3 to M12 <code>thin_nut</code> and <code>thin_nut_pocket</code> (ISO 4035's), in the insert series <code>insert</code> (<code>diameter</code>, <code>depth</code>, <code>length</code>: the hole and the insert; <code>fits</code>: <code>fine</code>, <code>normal</code>, <code>coarse</code>, the hole of each Fit; an inch size's too, 1/4 and 3/8), with a rivet nut <code>rivet_nut</code> (<a href="../topics/feature-definitions.html#rivet-nut-holes">Rivet nut holes</a>); <code>fits</code> (<code>fit</code>, <code>title</code>: <code>fine</code> Fine, <code>normal</code> Normal, <code>coarse</code> Coarse), <code>default_fit</code> (<code>normal</code>), <code>default_size</code> (<code>M6</code>), <code>family</code> (the standard of its <code>fits</code> and <code>default_size</code>: the size's, else <code>inch</code> for <code>family</code> <code>inch</code>, else <code>metric</code>), <code>families</code> (<code>family</code>, <code>title</code> Metric or Inch, <code>fits</code> with their titles: Fine, Normal, Coarse or Close, Normal, Loose, and <code>default_size</code>: <code>M6</code>, <code>1/4</code>), <code>nut_clearance</code> (the clearance used), <code>standards</code> (the sections' titles: <code>clearance</code>, <code>counterbore</code>, <code>countersink_head</code>, <code>countersink</code>, <code>nut</code>, <code>insert</code> naming the insert's source, <code>rivet_nut</code>, and <code>inch</code> with <code>clearance</code>, <code>counterbore</code>, <code>countersink_head</code>); with <code>major</code> also <code>tapped_countersink</code> (<code>diameter</code>, <code>angle</code> 90); with <code>thread</code> also <code>tapped_countersink</code> (from the size's major diameter unless <code>major</code> is given; 90° also for an inch thread), <code>thread_size</code> (the screw size of an ISO metric size's nominal diameter, <code>6</code> is <code>M6</code>, or of a Unified size the inch screw (<code>1/4</code> for 1/4-20 UNC: the counterbore 7/16 in, 1/4 in deep), as an entry of <code>sizes</code>: a tapped hole's counterbore and counterdrill; left out for a size the table lacks (<code>5.5</code>, <code>#12</code>, <code>9/16</code>) and for the other standards) and <code>thread_bore</code> (the designation's basic minor diameter D1, the tapped hole's bore; left out without a designation the standard has). A size neither standard has is refused with both lists (<code>no clearance hole for the screw size M7: the metric sizes are M1.6, …; the inch sizes are #0, …</code>), and so are a <code>major</code> not greater than zero and a negative <code>nut_clearance</code></p>
 <h2 id="refusals-and-errors">Refusals and errors</h2>
 <ul>
-<li>A size the table lacks is refused (<code>no clearance hole for the screw size M7: the metric sizes are M1.6, …; the inch sizes are #0, …</code>; the inch sizes and <code>family</code>: Inch clearance holes), and so are a <code>major</code> not greater than zero and a negative <code>nut_clearance</code></li></ul>
+<li>A size neither standard has is refused with both lists (<code>no clearance hole for the screw size M7: the metric sizes are M1.6, …; the inch sizes are #0, …</code>), and so are a <code>major</code> not greater than zero and a negative <code>nut_clearance</code></li></ul>
 <h2 id="also-described-in">Also described in</h2>
 <ul>
 <li><a href="../topics/feature-definitions.html#hole">Feature definitions › hole</a></li>
-<li><a href="../topics/inch-clearance-holes.html">Inch clearance holes</a></li>
-<li><a href="../topics/inch-clearance-holes-over-1-in.html">Inch clearance holes over 1 in</a></li>
-<li><a href="../topics/thin-nuts-and-insertion-slots-to-a-face.html">Thin nuts and insertion slots to a face</a></li>
-<li><a href="../topics/heat-set-insert-holes-and-hole-presets.html">Heat-set insert holes and Hole presets</a></li>
-<li><a href="../topics/rivet-nuts-library-parts-and-the-holes-rivet-nut.html">Rivet nuts: library parts and the Hole's Rivet Nut</a></li></ul>
+<li><a href="../topics/feature-definitions.html#heat-set-insert-holes-and-hole-presets">Feature definitions › hole › Heat-set insert holes and Hole presets</a></li>
+<li><a href="../topics/feature-definitions.html#rivet-nut-holes">Feature definitions › hole › Rivet nut holes</a></li>
+<li><a href="../topics/clearance-holes-and-recesses-by-screw-size.html#inch-sizes">Clearance holes and recesses by screw size › Inch sizes</a></li>
+<li><a href="../topics/component-libraries.html#rivet-nuts">Component libraries › Rivet nuts</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

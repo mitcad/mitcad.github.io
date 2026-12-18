@@ -7,20 +7,20 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="bindings-values-from-expressions">Bindings: values from expressions</h1>
 <p>A body's appearance and material, a face's appearance, a feature's suppression and the visibility of a body or an occurrence can follow an expression of parameters instead of a value set by hand (docs/configurations.md, &quot;Bindings&quot;). A configuration only sets parameters, and these follow; they work as well in a design without configurations.</p>
 <div class="table"><table>
-<thead><tr><th>Command</th><th><code>expression</code></th><th>Undo step</th></tr></thead>
+<thead><tr><th>Set by</th><th><code>expression</code></th><th>Undo step</th></tr></thead>
 <tbody>
 <tr><td><code>set_body_appearance</code></td><td>a text: an appearance id, else the name of one appearance (<code>switch(Color; 'Black'; 'paint_black'; 'White'; 'Paint - White'; 'plastic_white')</code>)</td><td><code>Set Appearance of Body1</code></td></tr>
 <tr><td><code>set_face_appearance</code></td><td>as above, for the faces given</td><td><code>Set Appearance of Face of Body1</code></td></tr>
 <tr><td><code>set_body_material</code></td><td>a text: a material id, else the name of one material</td><td><code>Set Material of Body1</code></td></tr>
-<tr><td><code>suppress_feature</code></td><td>a condition: suppressed while it holds (<code>Holes = 'No'</code>)</td><td><code>Suppress Extrude2 When</code></td></tr>
 <tr><td><code>set_body_visible</code></td><td>a condition: shown while it holds</td><td><code>Show Body1 When</code></td></tr>
-<tr><td><code>set_occurrence_visible</code></td><td>a condition: shown while it holds</td><td><code>Show Board:1 When</code></td></tr>
 </tbody></table></div>
+<p>An occurrence's visibility takes a condition the same way: <a href="../topics/components-and-occurrences.html#component-commands-and-queries"><code>set_occurrence_visible</code></a>.</p>
+<p>A feature's suppression follows a condition the same way: <code>suppress_feature</code> with <code>expression</code> (<a href="../topics/commands.html#timeline-and-parameters">Timeline and parameters</a>), undo step <code>Suppress Extrude2 When</code>.</p>
 <ul>
 <li><strong>The value and the expression are alternatives.</strong> A command gives one of them; both are refused. Setting the value by hand removes the expression in the same undo step (<code>Hide Body1</code>, <code>Unsuppress Extrude2</code>). An empty <code>expression</code> removes the expression and keeps the value it gave (<code>Clear Appearance Expression of Body1</code>, <code>Clear Show When of Board:1</code>, <code>Clear Suppress When of Extrude2</code>). The same expression again is no undo step.</li>
 <li><strong>Checked when set.</strong> The expression must evaluate with the design's parameters: an appearance's or a material's must give a text, a condition a number (true when it is not 0: <code>Color = 'Black'</code>, <code>Length &gt; 1 m</code>, <code>and(Tables = 1; Power = 1)</code>). A text that names no appearance or material is accepted and gives the warning below.</li>
@@ -38,6 +38,6 @@
 </li>
 <li><strong>Design file.</strong> A body keeps <code>appearance_expr</code>, <code>material_expr</code>, <code>visible_when</code> and <code>face_appearance_exprs</code> beside its values, a feature <code>suppressed_when</code> beside <code>suppressed</code>, an occurrence <code>visible_when</code> beside <code>visible</code>. Opening the file settles the values with the file's parameters.</li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

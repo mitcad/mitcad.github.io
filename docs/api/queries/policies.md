@@ -19,3 +19,8 @@ No fields.
 ## Result
 
 every owner: `component`, `name`, `policy`, `violations` (count)
+
+## Also described in
+
+- [Queries](../topics/queries.md)
+- [Movement levels of components](../topics/movement-levels-of-components.md)

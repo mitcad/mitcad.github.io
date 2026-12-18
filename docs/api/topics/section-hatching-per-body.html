@@ -7,12 +7,12 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="section-hatching-per-body">Section hatching per body</h1>
 <p>By ISO 128-50, bodies whose cut faces touch are hatched in different directions or spacings, and one body keeps its hatching in every view of the sheet; by ISO 128-44, balls, rollers, pins, keys, shafts and fasteners cut along their axis are drawn whole in their outline.</p>
-<p><strong>What a sheet draws by itself.</strong> Each cut face of a section (and of its details and broken views, also a section limited to its line) knows its body. Every body cut in a hatched view of the sheet gets one pattern for all the sheet's views: in the order the sheet shows the bodies, the first of 45° at 2.5 mm, 135° at 2.5 mm, 45° at 4 mm, 135° at 4 mm, 45° at 1.5 mm, 135° at 1.5 mm (paper mm between the lines) that no body whose cut faces come within 0.5 mm of its own on the sheet has. A body that touches none keeps the plain 45° at 2.5 mm, so a drawing without touching bodies is hatched as before. A view's <strong>Hatching</strong> switch (<code>hatch</code> of <code>edit_drawing_view</code>) still turns all of its hatching off; a view without hatching does not count for which bodies touch. <code>export_drawing</code> without a stored drawing hatches its section the same way.</p>
-<p>Bodies whose library component says <code>not_sectioned</code> (docs/libraries.md, &quot;Not sectioned in drawings&quot;; kept on the part's library record) are drawn whole in every section: the kernel does not cut them, they have no cut faces and no hatching, and their edges hide and are hidden as any other body's. One that lies wholly on the side a section takes away is not drawn in it, as a cut body would not be (a ball set not sectioned for one section of a sheet, in front of the other section's plane, was drawn whole in front of that cut).</p>
+<p><strong>What a sheet draws by itself.</strong> Each cut face of a section (and of its details and broken views, also a section limited to its line, and a local section's) knows its body. Every body cut in a hatched view of the sheet gets one pattern for all the sheet's views: in the order the sheet shows the bodies, the first of 45° at 2.5 mm, 135° at 2.5 mm, 45° at 4 mm, 135° at 4 mm, 45° at 1.5 mm, 135° at 1.5 mm (paper mm between the lines) that no body whose cut faces come within 0.5 mm of its own on the sheet has. A body that touches none keeps the plain 45° at 2.5 mm. A view's <strong>Hatching</strong> switch (<code>hatch</code> of <code>add_drawing_view</code> and <code>edit_drawing_view</code>, on unless given) turns all of its hatching off; a view without hatching does not count for which bodies touch. <code>export_drawing</code> without a stored drawing hatches its section the same way.</p>
+<p><strong>Not sectioned.</strong> Bodies whose library component says <code>not_sectioned</code> (docs/libraries.md, &quot;Not sectioned in drawings&quot;; kept on the part's library record) are drawn whole in every section: the kernel does not cut them, they have no cut faces and no hatching, and their edges hide and are hidden as any other body's. One that lies wholly on the side a section takes away is not drawn in it, as a cut body would not be (a ball set not sectioned in one section of a sheet, lying in front of the other section's plane, is not drawn in that one).</p>
 <p><strong>The sheet's choices.</strong> A sheet keeps <code>hatches</code> (in the file and in the <code>drawing</code> query's sheet, when it has any): each names a <code>body</code> (where <code>occurrence</code> places it) or an <code>occurrence</code> alone (every body it places, also in its subassemblies), with any of <code>angle</code> (45 or 135), <code>spacing</code> (paper mm, 0.5 to 20) and <code>sectioned</code> (false: drawn whole; true: cut, also where its library says not). A body's own choice wins over its occurrence's, a deeper occurrence's over the one it lies in, field by field; what no choice sets stays the sheet's own. A body with a fixed pattern keeps it; the others keep clear of it.</p>
 <div class="table"><table>
 <thead><tr><th>Command</th><th>Fields</th><th>Result</th></tr></thead>
@@ -22,7 +22,7 @@
 <div class="table"><table>
 <thead><tr><th>Query</th><th>Fields</th><th>Result</th></tr></thead>
 <tbody>
-<tr><td><code>drawing_hatch</code></td><td><code>drawing</code>, <code>view</code>, <code>at</code> (a sheet point on the view)</td><td><code>body</code> and <code>occurrence</code> found at the point as the command finds them, <code>body_choice</code> and <code>component_choice</code> (the sheet's choices for the body and for its occurrence, or null), <code>library_not_sectioned</code>, <code>sectioned</code> (whether the sheet's sections cut it)</td></tr>
+<tr><td><code>drawing_hatch</code></td><td><code>drawing</code>, <code>view</code>, <code>at</code> (a sheet point on the view)</td><td><code>body</code> and <code>occurrence</code> found at the point as <code>edit_drawing_hatch</code> finds them, <code>body_choice</code> and <code>component_choice</code> (the sheet's choices for the body and for its occurrence, or null), <code>library_not_sectioned</code>, <code>sectioned</code> (whether the sheet's sections cut it)</td></tr>
 </tbody></table></div>
 <pre><code class="language-json">{&quot;cmd&quot;: &quot;edit_drawing_hatch&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;view&quot;: 2, &quot;body&quot;: &quot;F6.b0&quot;, &quot;sectioned&quot;: false}
 {&quot;cmd&quot;: &quot;edit_drawing_hatch&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;view&quot;: 2, &quot;at&quot;: [251.5, 118.0], &quot;angle&quot;: 135, &quot;spacing&quot;: 4}
@@ -31,6 +31,6 @@
 <p>Refused in words: a spacing out of range (<code>the hatch spacing is 0.5 to 20 mm on the sheet</code>), another angle (<code>a hatch's angle is 45 or 135 degrees, not 60</code>), <code>of: component</code> on a body in no component, what the view does not show, a point on no body, a cut sheet.</p>
 <p>The editor's <strong>Edit Hatching…</strong> (a section's or a detail's context menu, on a cut face or an edge) sets the same choices.</p>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

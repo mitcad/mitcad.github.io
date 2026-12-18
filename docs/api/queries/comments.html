@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="comments"><code>comments</code></h1>
 <p>Lists the comments, or those with a status or on a target, with their targets and places.</p>
@@ -23,18 +23,21 @@
 <h2 id="example">Example</h2>
 <p>The reference has no example of it.</p>
 <h2 id="result">Result</h2>
-<p><code>comments</code>: each as above with <code>label</code> and <code>place</code> as its target is found now (for an orphan its last known place, <code>label</code> from what is left of the target, and <code>error</code>, why it is gone), <code>orphaned</code>, <code>resolution</code> (null until addressed) and <code>addressed_by</code> once addressed, and the images' fields (<code>attachments</code>, no bytes); <code>open</code>: the number of open comments in the design, whatever the filters; <code>revision</code>: a number that grows whenever the comments as listed change (a command, an image attached or removed, undo, redo, a target found elsewhere or gone) and stays while they do not, for a client to tell whether to read them again</p>
+<p><code>comments</code>: each as above with <code>label</code> and <code>place</code> as its target is found now (for an orphan its last known place, <code>label</code> from what is left of the target, and <code>error</code>, why it is gone), <code>orphaned</code>, <code>resolution</code> (null until addressed) and <code>addressed_by</code> once addressed, and the images' fields (<code>attachments</code>, no bytes); <code>open</code>: the number of open comments in the design, whatever the filters; <code>revision</code>: a number that grows whenever the comments as listed change (a command, an image attached or removed, an effective edit, undo, redo, a target found elsewhere or gone) and stays while they do not, for a client to tell whether to read them again</p>
 <h2 id="refusals-and-errors">Refusals and errors</h2>
 <ul>
-<li>An id twice, an empty text, author, resolution or reply, or fields that are no target are refused on load, in words as the application shows it (<code>a comment is damaged: its text is empty</code>), with the field and the ids as the error's detail for agents and the log (<code>comments[1] (C2): the text is empty</code>); a target that is not found loads as an orphan.</li></ul>
+<li>Everything is checked before anything changes: a refusal leaves the comment as it was, makes no undo step and uses no image id.</li>
+<li>The refusals: <code>C1 has no reply 3 (replies are numbered from 1)</code>, <code>a comment needs a text</code>, <code>a reply needs a text</code>, <code>C1 has no image A2</code>, <code>reply 1 of C1 has no image A1</code>, <code>image A2 is removed more than once</code>, and without any change asked <code>an edit gives a new text, images to attach or images to remove</code>.</li>
+<li>An id twice, an empty text, author, resolution or reply, or fields that are no target are refused on load, in words as the application shows it (<code>a comment is damaged: its text is empty</code>), with the field and the ids as the error's detail for agents and the log (<code>comments[1] (C2): the text is empty</code>); a target that is not found loads as an orphan.</li>
+<li>A build that does not know comments on the whole design refuses a design with one (<code>design</code> is an unknown field of a target), as it refuses a feature type it does not know; there is no compatibility layer.</li></ul>
 <h2 id="in-the-reference">In the reference</h2>
-<p><strong>The file.</strong> <code>comments</code> (each with its stored fields and <code>place</code>, the last known one; <code>&quot;orphaned&quot;: true</code> only for an orphan) and <code>next_comment</code> where it is not one past the largest id listed; a design without comments leaves both out, so older versions read it. An id twice, an empty text, author, resolution or reply, or fields that are no target are refused on load, in words as the application shows it (<code>a comment is damaged: its text is empty</code>), with the field and the ids as the error's detail for agents and the log (<code>comments[1] (C2): the text is empty</code>); a target that is not found loads as an orphan.</p>
+<p><strong>Editing.</strong> A comment or one of its replies is edited after it was written, whoever wrote it (the user or an agent): its text changed, single images removed and new ones attached, in one command and one undo step. Everything is checked before anything changes: a refusal leaves the comment as it was, makes no undo step and uses no image id. The refusals: <code>C1 has no reply 3 (replies are numbered from 1)</code>, <code>a comment needs a text</code>, <code>a reply needs a text</code>, <code>C1 has no image A2</code>, <code>reply 1 of C1 has no image A1</code>, <code>image A2 is removed more than once</code>, and without any change asked <code>an edit gives a new text, images to attach or images to remove</code>. Replacing an image is removing it and attaching another in the same edit. What stays: the author and the time of the comment or reply, its target and place, its other replies, the status and the resolution (an addressed comment stays addressed after its text changes; opening it again is <code>reopen_comment</code>'s), and the images kept, with their ids and bytes. MCP passes the command as given (an edit names no author), and an effective edit grows the <code>comments</code> revision, so a subscriber of <code>mitcad://comments</code> hears of it.</p>
+<p><strong>The file.</strong> <code>comments</code> (each with its stored fields and <code>place</code>, the last known one; <code>&quot;orphaned&quot;: true</code> only for an orphan) and <code>next_comment</code> where it is not one past the largest id listed; a design without comments leaves both out. Builds without comment support handle these as fields of a newer MitCad. An id twice, an empty text, author, resolution or reply, or fields that are no target are refused on load, in words as the application shows it (<code>a comment is damaged: its text is empty</code>), with the field and the ids as the error's detail for agents and the log (<code>comments[1] (C2): the text is empty</code>); a target that is not found loads as an orphan. A build that does not know comments on the whole design refuses a design with one (<code>design</code> is an unknown field of a target), as it refuses a feature type it does not know; there is no compatibility layer.</p>
 <h2 id="also-described-in">Also described in</h2>
 <ul>
-<li><a href="../topics/editing-comments-and-replies.html">Editing comments and replies</a></li>
-<li><a href="../topics/design-properties.html">Design properties</a></li>
+<li><a href="../topics/properties.html#design-properties">Properties › Design properties</a></li>
 <li><a href="../topics/comments.html">Comments</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

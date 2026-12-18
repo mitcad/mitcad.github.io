@@ -19,15 +19,16 @@ The reference has no example of it.
 
 ## Result
 
-the material's fields and `source`: `body`, `component` (with `component`, whose default it is) or `default` (with `print_material`, `id` and `name` of what a slicer gets meanwhile: the print default `pla`); `appearance_set_by_hand`
-
-also `variant` (as `print_settings`', null: the base) for a material with variants
+the material's fields and `source`: `body` (with `made_from`, the body whose material it is, when the body takes the material of the body it was made from), `component` (with `component`, whose default it is) or `default` (the built-in default's fields, steel, which stands for a density only: the body has no material; with `print_material`, `id` and `name` of what a slicer gets meanwhile: the print default `pla`); `appearance_set_by_hand`; for a material with variants `variant` (as `print_settings`' `filament` gives it, null: the base)
 
 ## Also described in
 
-- [An assembly's Volume, Area and Mass as totals of its components](../topics/an-assemblys-volume-area-and-mass-as-totals-of-its-components.md)
-- [New bodies take their source's material and appearance](../topics/new-bodies-take-their-sources-material-and-appearance.md)
-- [Material targets](../topics/material-targets.md)
-- [Print profiles](../topics/print-profiles.md)
-- [Material and process notes](../topics/material-and-process-notes.md)
+- [Physical Properties › Volume, Area and Mass of a component](../topics/physical-properties.md#volume-area-and-mass-of-a-component)
+- [Bodies › New bodies take their source's material and appearance](../topics/bodies.md#new-bodies-take-their-sources-material-and-appearance)
+- [Bodies › Bodies that differ from their component](../topics/bodies.md#bodies-that-differ-from-their-component)
+- [Print profiles › Export to a slicer](../topics/print-profiles.md#export-to-a-slicer)
+- [A filament's variants per printer and nozzle](../topics/a-filaments-variants-per-printer-and-nozzle.md)
 - [Bodies that differ from their component](../topics/bodies-that-differ-from-their-component.md)
+- [Materials › A body's appearance and its material](../topics/materials.md#a-bodys-appearance-and-its-material)
+- [Materials › Material targets](../topics/materials.md#material-targets)
+- [Material and process notes](../topics/material-and-process-notes.md)

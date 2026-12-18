@@ -7,23 +7,24 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="next_datum_letter"><code>next_datum_letter</code></h1>
 <p>Gives the letter a new datum label takes.</p>
-<p>A query of <a href="../topics/annotations-on-drawing-views.html">Annotations on drawing views</a>. Asked as <code>{&quot;query&quot;: &quot;next_datum_letter&quot;, …}</code>.</p>
+<p>A query of <a href="../topics/annotations.html#next_datum_letter">Annotations › <code>next_datum_letter</code></a>. Asked as <code>{&quot;query&quot;: &quot;next_datum_letter&quot;, …}</code>.</p>
 <h2 id="fields">Fields</h2>
-<p>The reference's text below describes its fields.</p>
+<p>none</p>
 <h2 id="example">Example</h2>
-<pre><code class="language-json">{
-  &quot;query&quot;: &quot;next_datum_letter&quot;
-}</code></pre>
+<p>The reference has no example of it.</p>
+<h2 id="result">Result</h2>
+<p><code>{&quot;letter&quot;: &quot;C&quot;}</code>: the letter a new datum label takes when none is given; refused with <code>every datum letter is in use</code> when none is left</p>
 <h2 id="refusals-and-errors">Refusals and errors</h2>
 <ul>
-<li><strong>Datum letters</strong> are one set for the model and its drawings: a datum label of a drawing takes the first letter that neither the model's nor any drawing's datum labels have and no frame refers to (the model's <code>next_datum_letter</code>, which counts the drawings' too), and a letter in use anywhere is refused (<code>datum A exists: DatumA</code>, <code>datum B exists: a datum label of Drawing1</code>), in the model as on a drawing.</li></ul>
-<h2 id="in-the-reference">In the reference</h2>
-<p><strong>Datum letters</strong> are one set for the model and its drawings: a datum label of a drawing takes the first letter that neither the model's nor any drawing's datum labels have and no frame refers to (the model's <code>next_datum_letter</code>, which counts the drawings' too), and a letter in use anywhere is refused (<code>datum A exists: DatumA</code>, <code>datum B exists: a datum label of Drawing1</code>), in the model as on a drawing. An edit that keeps an annotation's letter is no new claim (a file where two drawings share a letter edits as before). A copy of a component (Paste New, Insert Component as a copy) gives its drawings' datum labels the next free letters where theirs are in use in the design, and their frames refer to the new letters. A datum's new letter reaches every frame that refers to its old one, in the same undo step: a model datum's (<code>edit_annotation</code> with <code>letter</code>) the model's frames and every drawing's, a drawing datum's (<code>edit_drawing_annotation</code> with <code>letter</code>) its own drawing's frames, the other drawings' and the model's. A frame, of the model or of a drawing, warns of a datum no label has only when neither the model nor any drawing has that label.</p>
+<li><code>{&quot;letter&quot;: &quot;C&quot;}</code>: the letter a new datum label takes when none is given; refused with <code>every datum letter is in use</code> when none is left</li></ul>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/annotations-on-drawing-views.html">Annotations on drawing views</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

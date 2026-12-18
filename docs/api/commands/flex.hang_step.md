@@ -2,7 +2,7 @@
 
 Simulates the hanging item for a time, optionally with a point of it held by the pointer; changes only the session (no undo step).
 
-A command of [Hanging cables](../topics/hanging-cables.md). Run as `{"cmd": "flex.hang_step", …}`.
+A command of [Hanging cables › Hanging cable commands and query](../topics/hanging-cables.md#hanging-cable-commands-and-query). Run as `{"cmd": "flex.hang_step", …}`.
 
 ## Fields
 
@@ -46,8 +46,15 @@ the hanging item after the step. With `grab`, the chain's point nearest to `poin
 
 ## In the reference
 
-- **The session.** Runtime state of the document, as a preview is: the design does not change until the lock, and any change of it (an edit, an undo, another item let hang) ends the session, but `gravity.set`: with a new direction the item goes on hanging, awake, its gravity the new one and its obstacles the bodies as they are after the change, so that a panel can turn gravity while the item hangs; `gravity.clear` lets it go. No simulation ever runs in a recompute. `flex.hang_step`, `flex.hang_set` and `flex.hang_cancel` change only the session: they run without a design change's work (no policy, failures or warnings before and after, no comments' places, no `recomputed` or `error` in their answers), so that a step can run many times a second.
+```json
+{"cmd": "flex.hang", "flex": "F7", "pins": ["n1", "n4"], "damping": 0.6}
+{"cmd": "flex.hang_step", "grab": {"point": [40, 0, 10], "target": [40, 20, 30]}}
+{"cmd": "flex.hang_set", "length": 320}
+```
+
+The hanging item, points in the item's component's coordinates (as the `flex` query's):
 
 ## Also described in
 
-- [Hanging cables](../topics/hanging-cables.md)
+- [Hanging cables › The hanging session](../topics/hanging-cables.md#the-hanging-session)
+- [Hanging cables › Hanging cable commands and query](../topics/hanging-cables.md#hanging-cable-commands-and-query)

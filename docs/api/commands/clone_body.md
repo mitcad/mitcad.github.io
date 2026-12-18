@@ -2,7 +2,7 @@
 
 Clone Body: a copy of a body at the timeline marker that becomes the only body of a new component inside the body's component, where the body is, with its own occurrence. Changes before that step change both bodies; later features change the one they work on. One undo step.
 
-A command of [Clone Body](../topics/clone-body.md). Run as `{"cmd": "clone_body", …}`.
+A command of [Commands › clone_body](../topics/commands.md#clone_body). Run as `{"cmd": "clone_body", …}`.
 
 ## Fields
 
@@ -29,9 +29,9 @@ feature (the copy step), body, body_name, component_feature, component, name, oc
 
 ```json
 {"cmd": "clone_body", "body": "F2.b0"}
-{"query": "body_timeline", "body": "F4.b0"}
 ```
 
 ## Also described in
 
-- [Clone Body](../topics/clone-body.md)
+- [Commands › clone_body](../topics/commands.md#clone_body)
+- [Queries › body_timeline](../topics/queries.md#body_timeline)

@@ -9,9 +9,9 @@ A query of [Queries](../topics/queries.md). Asked as `{"query": "profiles", …}
 | Field | Type | Unit | Default | Required | Description |
 |---|---|---|---|---|---|
 | `hashes` |  |  |  |  |  |
-| `sketch` |  |  |  | no | (optional, a sketch's uid or name, as [Feature names are not unique](../topics/commands.md#feature-names-are-not-unique) reads it; only that sketch's regions; a name or uid no sketch has is refused) |
-| `measures` |  |  |  | no | (optional, each region's `area` and `center`; MCP asks for them) |
-| `point` |  |  |  | no | (optional, `[u, v]` in sketch coordinates, only the region that holds it) |
+| `sketch` |  |  |  | no | (optional: a sketch's uid or name, as [Feature names are not unique](../topics/commands.md#feature-names-are-not-unique) reads it; only that sketch's regions; a name or uid no sketch has is refused) |
+| `measures` |  |  |  | no | (optional: each region's `area` and `center`; MCP asks for them) |
+| `point` |  |  |  | no | (optional, `[u, v]` in sketch coordinates: only the region that holds it) |
 
 The fields as the reference lists them; a blank Required means it does not say.
 
@@ -27,31 +27,31 @@ The fields as the reference lists them; a blank Required means it does not say.
 
 ## Result
 
-`sketch`, `sketch_name`, `component` (the sketch's component, `C0` for the root's; the profile commands take a region by themselves only of the active component), `region`, `consumed` (an extrude uses it), `face_bounded`: true when an implicit supporting-face boundary participates; `outline` (whether the region is in its sketch's outline set, false for a hole's disc; left out for a face-bounded region and for a sketch whose closed curves cross) and `curves_cross` (true on every region of a sketch whose closed curves cross, see The outline set); with `"hashes": true` also `hash` (16 hex digits of the region's geometry and sketch frame: the same while the profile's face would be the same); with `"measures": true` also `area` (mm², the outer loop less the holes, exact on its curves: lines, arcs, circles, ellipses, elliptical arcs and splines) and `center` (its centre of area, `[u, v]`, exact too); `point` decides on the curves themselves (a point 1e-6 mm inside a curved edge is found), see Exact profile measures
+`sketch`, `sketch_name`, `component` (the sketch's component, `C0` for the root's; the profile commands take a region by themselves only of the active component), `region`, `consumed` (an extrude uses it), `face_bounded`: true when an implicit supporting-face boundary participates; `outline` (whether the region is in its sketch's outline set, false for a hole's disc; left out for a face-bounded region and for a sketch whose closed curves cross) and `curves_cross` (true on every region of a sketch whose closed curves cross, see [The outline set](../topics/profiles.md#the-outline-set)); with `"hashes": true` also `hash` (16 hex digits of the region's geometry and sketch frame: the same while the profile's face would be the same); with `"measures": true` also `area` (mm², the outer loop less the holes, exact on its curves: lines, arcs, circles, ellipses, elliptical arcs and splines) and `center` (its centre of area, `[u, v]`, exact too); `point` decides on the curves themselves (a point 1e-6 mm inside a curved edge is found), see [Exact profile measures](../topics/profiles.md#exact-profile-measures)
 
 ## Refusals and errors
 
-- `hashes`, `sketch` (optional, a sketch's uid or name, as [Feature names are not unique](../topics/commands.md#feature-names-are-not-unique) reads it; only that sketch's regions; a name or uid no sketch has is refused), `measures` (optional, each region's `area` and `center`; MCP asks for them), `point` (optional, `[u, v]` in sketch coordinates, only the region that holds it)
+- `hashes`, `sketch` (optional: a sketch's uid or name, as [Feature names are not unique](../topics/commands.md#feature-names-are-not-unique) reads it; only that sketch's regions; a name or uid no sketch has is refused), `measures` (optional: each region's `area` and `center`; MCP asks for them), `point` (optional, `[u, v]` in sketch coordinates: only the region that holds it)
 
 ## Also described in
 
-- [Feature definitions › extrude](../topics/feature-definitions.md#extrude)
-- [Feature definitions › Profile selections](../topics/feature-definitions.md#profile-selections)
-- [Feature definitions › revolve](../topics/feature-definitions.md#revolve)
-- [Feature definitions › sweep](../topics/feature-definitions.md#sweep)
-- [Feature definitions › sweep › A body face as the profile](../topics/feature-definitions.md#a-body-face-as-the-profile)
-- [Feature definitions › sweep › Fixed curves of a surface sweep](../topics/feature-definitions.md#fixed-curves-of-a-surface-sweep)
 - [Commands › Timeline and parameters › Feature names are not unique](../topics/commands.md#feature-names-are-not-unique)
-- [Sketch commands](../topics/sketch-commands.md)
-- [Sketch commands › The face's outline in a sketch on a face](../topics/sketch-commands.md#the-faces-outline-in-a-sketch-on-a-face)
+- [Auto Fix](../topics/auto-fix.md)
+- [Scripts › A query's answer from mitcad-cli run](../topics/scripts.md#a-querys-answer-from-mitcad-cli-run)
 - [Sketch commands › Sketches on cylindrical and conical faces](../topics/sketch-commands.md#sketches-on-cylindrical-and-conical-faces)
-- [Import and export › .f3d import with the timeline › From the dump IR](../topics/import-and-export.md#from-the-dump-ir)
-- [Body edges as the profile of Extrude and Revolve](../topics/body-edges-as-the-profile-of-extrude-and-revolve.md)
-- [Portions of sketch curves and profiles assembled across sketches](../topics/portions-of-sketch-curves-and-profiles-assembled-across-sketches.md)
-- [Sketch profiles of another component](../topics/sketch-profiles-of-another-component.md)
-- [A query's answer from mitcad-cli run](../topics/a-querys-answer-from-mitcad-cli-run.md)
-- [The sketch's component in the profiles query](../topics/the-sketchs-component-in-the-profiles-query.md)
-- [Exact profile measures](../topics/exact-profile-measures.md)
-- [Extrude's Taper Edges](../topics/extrudes-taper-edges.md)
-- [The `.sc` import's offset outlines](../topics/the-sc-imports-offset-outlines.md)
-- [Points as a sweep's profiles](../topics/points-as-a-sweeps-profiles.md)
+- [Sketch commands › Texts in exported files](../topics/sketch-commands.md#texts-in-exported-files)
+- [Sketch commands › Convert to Unlinked Sketch Geometry](../topics/sketch-commands.md#convert-to-unlinked-sketch-geometry)
+- [Profiles › Profile selections](../topics/profiles.md#profile-selections)
+- [Profiles › A whole sketch text as one profile](../topics/profiles.md#a-whole-sketch-text-as-one-profile)
+- [Profiles › The outline set](../topics/profiles.md#the-outline-set)
+- [Profiles › Autoselect profile groups](../topics/profiles.md#autoselect-profile-groups)
+- [Profiles › Portions of sketch curves and profiles assembled across sketches](../topics/profiles.md#portions-of-sketch-curves-and-profiles-assembled-across-sketches)
+- [Profiles › The sketch's component in the profiles query](../topics/profiles.md#the-sketchs-component-in-the-profiles-query)
+- [Profiles › Exact profile measures](../topics/profiles.md#exact-profile-measures)
+- [Projections › The face's outline in a sketch on a face](../topics/projections.md#the-faces-outline-in-a-sketch-on-a-face)
+- [Geometry of other components › Sketch profiles of another component](../topics/geometry-of-other-components.md#sketch-profiles-of-another-component)
+- [Feature definitions › spatial_sketch › Profile regions of a 3D sketch](../topics/feature-definitions.md#profile-regions-of-a-3d-sketch)
+- [Feature definitions › extrude](../topics/feature-definitions.md#extrude)
+- [Feature definitions › extrude › Extrude's Taper Edges](../topics/feature-definitions.md#extrudes-taper-edges)
+- [Feature definitions › extrude › A body face as the profile](../topics/feature-definitions.md#a-body-face-as-the-profile)
+- [Feature definitions › extrude › Body edges as the profile of an extrusion or revolution](../topics/feature-definitions.md#body-edges-as-the-profile-of-an-extrusion-or-revolution)

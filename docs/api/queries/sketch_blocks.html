@@ -7,11 +7,11 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="sketch_blocks"><code>sketch_blocks</code></h1>
 <p>Lists the sketch blocks with their instances, the blocks they hold and an outline for a preview.</p>
-<p>A query of <a href="../topics/sketch-blocks.html">Sketch blocks</a>. Asked as <code>{&quot;query&quot;: &quot;sketch_blocks&quot;, …}</code>.</p>
+<p>A query of <a href="../topics/sketch-queries.html">Sketch queries</a>. Asked as <code>{&quot;query&quot;: &quot;sketch_blocks&quot;, …}</code>.</p>
 <h2 id="fields">Fields</h2>
 <p>No fields.</p>
 <h2 id="example">Example</h2>
@@ -19,18 +19,11 @@
   &quot;query&quot;: &quot;sketch_blocks&quot;
 }</code></pre>
 <h2 id="result">Result</h2>
-<p>Notes: <code>blocks</code>: <code>id</code>, <code>name</code>, <code>instances</code> (in sketches and blocks), <code>holds</code> (the blocks it holds), <code>entities</code>, <code>outline</code> (its curves as polylines in its frame, for a preview), <code>bounds</code> [x0, y0, x1, y1]; <code>open</code>: <code>sketch</code>, <code>instance</code>, <code>block</code> while a block is being edited</p>
-<h2 id="refusals-and-errors">Refusals and errors</h2>
-<ul>
-<li>Its <code>instances</code> are instances of other blocks inside it (nested blocks), in the content's ids; a block holding itself, directly or through others, is refused.</li>
-<li>Projected and intersected geometry and texts cannot go into a block (refused in words); the sketch's origin and axes are not taken.</li></ul>
-<h2 id="in-the-reference">In the reference</h2>
-<ul>
-<li><strong>The block</strong> (the design file's <code>sketch_blocks</code>): its <code>name</code> (unique), and its <code>content</code>, a copied fragment (<em>Copy and paste of sketch geometry</em>) in the block's own frame: the base point at the origin, the base direction along +x; its points and curves, the constraints and dimensions between them (a dimension keeps its value and, where it uses other parameters, its expression). Its <code>instances</code> are instances of other blocks inside it (nested blocks), in the content's ids; a block holding itself, directly or through others, is refused. Projected and intersected geometry and texts cannot go into a block (refused in words); the sketch's origin and axes are not taken.</li></ul>
+<p><code>blocks</code>: <code>id</code>, <code>name</code>, <code>instances</code> (in sketches and blocks), <code>holds</code> (the blocks it holds), <code>entities</code>, <code>outline</code> (its curves as polylines in its frame, for a preview), <code>bounds</code> [x0, y0, x1, y1]; <code>open</code>: <code>sketch</code>, <code>instance</code>, <code>block</code> while a block is being edited; see <a href="../topics/sketch-commands.html#sketch-blocks">Sketch blocks</a></p>
 <h2 id="also-described-in">Also described in</h2>
 <ul>
-<li><a href="../topics/sketch-blocks.html">Sketch blocks</a></li></ul>
+<li><a href="../topics/sketch-commands.html#sketch-blocks">Sketch commands › Sketch blocks</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

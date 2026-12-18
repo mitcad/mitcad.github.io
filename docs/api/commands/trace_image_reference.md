@@ -2,7 +2,7 @@
 
 Trace Image: an image reference that lies on the sketch's plane (or a plane parallel to it) traced into the sketch's own lines, arcs, circles and splines, one undo step; the image is not changed. mode whole: every outline of the image; region: only inside box, polygon or painted strokes (brush_width); magnetic: the path along the strongest edges through points (each moved to the strongest edge near it), back to the first when closed; corridor: the one edge, or the middle of one thin stroke, that runs inside the corridor brushed along the polyline, brush_width wide. detect (whole and region): outline (the ink's outlines, closed loops), centerline (the middle lines of thin strokes), edges (a photo's edges), auto (middle lines for a line drawing, else outlines). Every place is in the sketch's coordinates (mm). Refused in words when the image lies on another plane or nothing is found.
 
-A command of [Trace Image](../topics/trace-image.md). Run as `{"cmd": "trace_image_reference", …}`.
+A command of [Image references › Trace Image](../topics/image-references.md#trace-image). Run as `{"cmd": "trace_image_reference", …}`.
 
 ## Fields
 
@@ -85,4 +85,4 @@ The sketch's **Trace Image** command (`sketch.trace_image`, app/COMMANDS.md "Tra
 
 ## Also described in
 
-- [Trace Image](../topics/trace-image.md)
+- [Image references › Trace Image](../topics/image-references.md#trace-image)

@@ -18,10 +18,10 @@ No fields.
 
 ## Result
 
-the document's render settings, every section and field ([Render settings](../topics/commands.md#render-settings))
+the document's render settings, every section and field ([Render settings](../topics/render-settings.md))
 
 ## Also described in
 
-- [Commands › Render settings](../topics/commands.md#render-settings)
-- [Commands › Render lights](../topics/commands.md#render-lights)
-- [Commands › Render shots](../topics/commands.md#render-shots)
+- [Render settings](../topics/render-settings.md)
+- [Render settings › Render lights](../topics/render-settings.md#render-lights)
+- [Render settings › Render shots](../topics/render-settings.md#render-shots)

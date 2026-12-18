@@ -52,22 +52,26 @@ A command of [Drawings in the design](../topics/drawings-in-the-design.md). Run 
 
 drawing, name, warnings.
 
-`drawing`, `name`, `component`, `sheets`, `warnings`; undo step `Add Drawing1`
-
-as before
+`drawing`, `name`, `component`, `sheets` (how many), `warnings`; undo step `Add Drawing1`
 
 ## In the reference
 
-The `drawings` query lists the drawings: `drawing`, `name`, `component`, `component_name`, `exported`, `sheets` (`name`, `size`, `views`: their count). `exported` numbers the drawings `add_drawing` laid out from a `layout`, in the order they were made (1, 2, …; 0 for the others): File › Export Drawing offers the highest one first and writes it as it is. A drawing is never laid out again: what was made on it by hand stays.
+`exported` numbers the drawings `add_drawing` laid out from a `layout`, in the order they were made (1, 2, …; 0 for the others): File › Export Drawing offers the highest one first and writes it as it is. A drawing is never laid out again: what was made on it by hand stays.
 
 ## Also described in
 
-- [Out-of-date views](../topics/out-of-date-views.md)
-- [Shop drawings of the wooden parts](../topics/shop-drawings-of-the-wooden-parts.md)
-- [Import Template…: a drawing template read from a file](../topics/import-template-a-drawing-template-read-from-a-file.md)
-- [Hidden edges in isometric views](../topics/hidden-edges-in-isometric-views.md)
-- [Drawings](../topics/drawings.md)
 - [Drawings in the design](../topics/drawings-in-the-design.md)
-- [Drawing defaults, sketches, patterns and turned views](../topics/drawing-defaults-sketches-patterns-and-turned-views.md)
-- [Drawing templates of one's own: sizes, images and the title block](../topics/drawing-templates-of-ones-own-sizes-images-and-the-title-block.md)
-- [Drawings: the dimensioning standard](../topics/drawings-the-dimensioning-standard.md)
+- [Drawings in the design › A sheet's setup](../topics/drawings-in-the-design.md#a-sheets-setup)
+- [Drawing settings](../topics/drawing-settings.md)
+- [Drawing settings › The dimensioning standard](../topics/drawing-settings.md#the-dimensioning-standard)
+- [Sheets › Sheet sizes](../topics/sheets.md#sheet-sizes)
+- [Drawing templates and revisions](../topics/drawing-templates-and-revisions.md)
+- [Drawing templates and revisions › Templates without a frame or a title block](../topics/drawing-templates-and-revisions.md#templates-without-a-frame-or-a-title-block)
+- [Drawing templates and revisions › The title block edited on the sheet](../topics/drawing-templates-and-revisions.md#the-title-block-edited-on-the-sheet)
+- [Drawing templates and revisions › Import Template…: a template read from a file](../topics/drawing-templates-and-revisions.md#import-template-a-template-read-from-a-file)
+- [Drawing templates and revisions › Tests of templates and revisions](../topics/drawing-templates-and-revisions.md#tests-of-templates-and-revisions)
+- [Shop drawings](../topics/shop-drawings.md)
+- [Views › Out-of-date views](../topics/views.md#out-of-date-views)
+- [Lines of a view › Hidden edges in isometric views](../topics/lines-of-a-view.md#hidden-edges-in-isometric-views)
+- [Exporting drawings](../topics/exporting-drawings.md)
+- [Sheets and title blocks › `edit_drawing_sheet`](../topics/sheets-and-title-blocks.md#edit_drawing_sheet)

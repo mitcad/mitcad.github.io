@@ -7,10 +7,10 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="symmetry-check">Symmetry Check</h1>
-<p>For a point <code>p</code> of a face, its trimming boundary included, <code>d(p)</code> is the distance from <code>p</code>'s mirror image in the plane to the nearest point of the union of the same body's trimmed faces. A point matches when <code>d(p)</code> is at most the tolerance (a distance equal to the tolerance matches). Each face gets one class:</p>
+<p>Whether solid bodies are symmetric about a plane, face by face. For a point <code>p</code> of a face, its trimming boundary included, <code>d(p)</code> is the distance from <code>p</code>'s mirror image in the plane to the nearest point of the union of the same body's trimmed faces. A point matches when <code>d(p)</code> is at most the tolerance (a distance equal to the tolerance matches). Each face gets one class:</p>
 <div class="table"><table>
 <thead><tr><th>Class</th><th>Means</th></tr></thead>
 <tbody>
@@ -22,10 +22,11 @@
 <p>The classes are decided on the exact faces by the geometry kernel, never on a view mesh, so coarse and fine view tessellation give the same classes:</p>
 <ul>
 <li>whether a face has a matching point at all is the exact distance from its mirror image to the body's faces;</li>
+<li>a free-form mirror image (a B-spline or Bezier face, or a linear extrusion of such a curve: an extruded sketch's curved sides) matches as a whole when it lies on a body face of the same control net, its parameters exchanged or reversed;</li>
 <li>the part of the mirror image lying on faces of the body with the same surface (and, for planes, on a parallel plane within the tolerance) is found by the kernel's Boolean of coincident faces and matches;</li>
 <li>what is left is cut into parameter cells, each bounded by the control net of its patch: a cell matches as a whole when its whole net lies within the tolerance of one convex part of the body (a straight edge, a vertex, a convex planar face, a disk), or when its centre's distance plus the net's radius does; the centre of each cell is a sample, and a sample past the tolerance makes the face <code>asymmetric</code>.</li></ul>
 <p>A face neither certified <code>symmetric</code> nor found to have a point past the tolerance within the cell budget is a computation failure, said in words: the check never guesses. A tolerance finer than 0.0001 mm, or finer than twice the body's own largest edge or vertex tolerance (an imported part's accuracy), is refused in words, never raised silently.</p>
-<p>A symmetry check is kept in the document as an analysis with <code>&quot;type&quot;: &quot;symmetry&quot;</code> (default name <code>Symmetry1</code>, <code>Symmetry2</code>, …):</p>
+<p>A symmetry check is kept in the document as an <a href="../topics/analyses.html">analysis</a> with <code>&quot;type&quot;: &quot;symmetry&quot;</code> (default name <code>Symmetry1</code>, <code>Symmetry2</code>, …):</p>
 <pre><code class="language-json">{&quot;type&quot;: &quot;symmetry&quot;, &quot;bodies&quot;: [&quot;F2.b0&quot;], &quot;mode&quot;: &quot;faces&quot;,
  &quot;references&quot;: [{&quot;body&quot;: &quot;F2.b0&quot;, &quot;face&quot;: &quot;F2:end_a&quot;}, {&quot;body&quot;: &quot;F2.b0&quot;, &quot;face&quot;: &quot;F2:end_b&quot;}],
  &quot;occurrences&quot;: [&quot;O1&quot;, null], &quot;tolerance&quot;: 0.01}</code></pre>
@@ -34,7 +35,7 @@
 <tbody>
 <tr><td><code>bodies</code></td><td>solid body uids, at least one, each once; kept as given, so bodies made or shown later are not added</td></tr>
 <tr><td><code>mode</code></td><td>how the infinite plane of symmetry is given (default <code>reference</code>): <code>reference</code>, one origin plane, construction plane or planar face (its own plane) or fixed plane; <code>faces</code>, two planar faces parallel within the model's angular precision (whatever the tolerance), their unit normals turned the same way and added, the plane through the middle of the faces' area centroids (exactly parallel faces: their mid-plane; coplanar faces: their common plane); <code>points</code>, two points (vertices, construction points, sketch points, fixed points), the plane through their middle square to the line joining them</td></tr>
-<tr><td><code>references</code></td><td>the mode's references: one, or two (both kept); they may lie outside the checked bodies and follow the model by their topological names</td></tr>
+<tr><td><code>references</code></td><td>the mode's <a href="../topics/references-to-geometry.html">references</a>: one, or two (both kept); they may lie outside the checked bodies and follow the model by their topological names</td></tr>
 <tr><td><code>occurrences</code></td><td>each reference's occurrence, a path from the root (<code>&quot;O1/O3&quot;</code>) or <code>null</code>, as a section's <code>occurrence</code>; left out when none has one. Assembly moves rewrite them as a section's</td></tr>
 <tr><td><code>tolerance</code></td><td>mm, at least 0.0001 and finite (default 0.01)</td></tr>
 </tbody></table></div>
@@ -47,6 +48,6 @@
 <p>A body is checked where Print Analysis analyses it (its first shown occurrence, else its first), the plane moved into the body's own coordinates. A body that is gone, a reference that cannot be found, faces that give no plane or a computation that fails answer <code>{&quot;error&quot;: ...}</code> (a body's failure starts with its name), with no result as current; a tolerance out of range, a deviation out of range or an unknown field is refused. Run inside a model job, the query stops when the job is cancelled. The classes are kept by the body's shape version, its placement, the plane and the tolerance (the print cache), the areas and triangles by the mesh tolerance too, so showing an analysis again computes nothing.</p>
 <p>In the application: Inspect › Symmetry Check (app/COMMANDS.md &quot;Symmetry Check&quot;).</p>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

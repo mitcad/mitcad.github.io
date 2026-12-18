@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="set_units"><code>set_units</code></h1>
 <p>Sets the design's length unit and, optionally, the decimal places sketch lengths are shown with in each length unit (4 for a unit without a choice of its own), whether decimal lengths drop trailing zeros, and the places and trailing zeros of sketch angles (only the displayed texts change, never values). One undo step.</p>
@@ -36,29 +36,22 @@
 }</code></pre>
 <h2 id="result">Result</h2>
 <p>changed (the parameters whose values changed).</p>
-<p><code>changed</code></p>
-<p><code>changed</code>; one undo step for the unit and the places together: <code>Change Units to in</code> when the unit changes, else <code>Sketch Length Decimal Places</code>; none when the unit is the design's and every unit already has its places; more than 12 refused (<code>sketch lengths are shown with 0 to 12 decimal places, not 13</code>), a key that is no length unit too (<code>“deg” is not a length unit</code>); nothing changes then, not the unit either</p>
-<p><code>changed</code>; one undo step for all of it: <code>Change Units to in</code> when the unit changes, else <code>Sketch Length Decimal Places</code> when only lengths' places change, <code>Sketch Angle Decimal Places</code> when only the angles' settings change, <code>Sketch Decimal Places</code> otherwise; none when nothing differs; angles' places beyond 12 refused (<code>sketch angles are shown with 0 to 12 decimal places, not 13</code>), changing nothing</p>
+<p><code>changed</code>; one undo step for all of it: <code>Change Units to in</code> when the unit changes, else <code>Sketch Length Decimal Places</code> when only lengths' places change, <code>Sketch Angle Decimal Places</code> when only the angles' settings change, <code>Sketch Decimal Places</code> otherwise; none when nothing differs. Places beyond 12 are refused (<code>sketch lengths are shown with 0 to 12 decimal places, not 13</code>, <code>sketch angles are shown with 0 to 12 decimal places, not 13</code>), and a key that is no length unit (<code>“deg” is not a length unit</code>): nothing changes then, not the unit either</p>
 <h2 id="refusals-and-errors">Refusals and errors</h2>
 <ul>
-<li><code>changed</code>; one undo step for the unit and the places together: <code>Change Units to in</code> when the unit changes, else <code>Sketch Length Decimal Places</code>; none when the unit is the design's and every unit already has its places; more than 12 refused (<code>sketch lengths are shown with 0 to 12 decimal places, not 13</code>), a key that is no length unit too (<code>“deg” is not a length unit</code>); nothing changes then, not the unit either</li>
-<li><code>changed</code>; one undo step for all of it: <code>Change Units to in</code> when the unit changes, else <code>Sketch Length Decimal Places</code> when only lengths' places change, <code>Sketch Angle Decimal Places</code> when only the angles' settings change, <code>Sketch Decimal Places</code> otherwise; none when nothing differs; angles' places beyond 12 refused (<code>sketch angles are shown with 0 to 12 decimal places, not 13</code>), changing nothing</li></ul>
-<h2 id="in-the-reference">In the reference</h2>
-<p>A design keeps how many decimal places the application's sketch readouts show lengths with, one choice for each length unit (<code>mm</code>, <code>cm</code>, <code>m</code>, <code>in</code>, <code>ft</code>, and the other units <code>set_units</code> reads): switching the design's unit brings back the places chosen for that unit. A unit without a choice of its own shows 4, also in designs saved before. Saved with the design (file field <code>sketch_length_decimals</code>, an object of units by their symbols and their places, <code>{&quot;mm&quot;: 5, &quot;in&quot;: 6}</code>, left out when no unit has a choice; a value beyond 12, a key that is no length unit or a value that is no whole number makes the file damaged, said in words). Only texts follow it: values, expressions, the solver, its tolerances and drawing dimensions stay as they are.</p>
-<p>The <code>document</code> query's <code>units</code> answers <code>sketch_length_decimals</code> (the places of the design's unit) and <code>sketch_length_decimals_by_unit</code> (the places of every length unit by its symbol, 4 for those without a choice). <code>export_script</code> writes the choices into the script's <code>set_units</code>.</p>
-<p>The <code>document</code> query's <code>units</code> answers <code>sketch_length_trim</code>, <code>sketch_angle_decimals</code> and <code>sketch_angle_trim</code> too. <code>export_script</code> writes the values that are not as before into the script's <code>set_units</code>.</p>
+<li>Places beyond 12 are refused (<code>sketch lengths are shown with 0 to 12 decimal places, not 13</code>, <code>sketch angles are shown with 0 to 12 decimal places, not 13</code>), and a key that is no length unit (<code>“deg” is not a length unit</code>): nothing changes then, not the unit either</li></ul>
 <h2 id="also-described-in">Also described in</h2>
 <ul>
 <li><a href="../topics/values.html">Values</a></li>
-<li><a href="../topics/import-and-export.html#the-length-unit-of-dxf-exports">Import and export › The length unit of DXF exports</a></li>
-<li><a href="../topics/import-and-export.html#the-designs-length-unit-and-up-direction">Import and export › .f3d import with the timeline › The design's length unit and up direction</a></li>
-<li><a href="../topics/fractional-inch-display-and-input.html">Fractional inch display and input</a></li>
-<li><a href="../topics/sketch-length-decimal-places.html">Sketch length decimal places</a></li>
-<li><a href="../topics/new-design-sketch-display-lengths-and-angles.html">New-design sketch display: lengths and angles</a></li>
-<li><a href="../topics/sheet-metal-command-ui-and-flat-pattern-dxf.html#dxf-export">Sheet-metal command UI and Flat Pattern DXF › DXF export</a></li>
+<li><a href="../topics/values.html#fractional-inch-display-and-input">Values › Fractional inch display and input</a></li>
+<li><a href="../topics/new-designs-in-other-units.html">New designs in other units</a></li>
+<li><a href="../topics/queries.html">Queries</a></li>
 <li><a href="../topics/properties.html">Properties</a></li>
-<li><a href="../topics/new-designs-in-other-units.html">New designs in other units</a></li></ul>
+<li><a href="../topics/sketch-wide-behaviour.html#sketch-length-decimal-places">Sketch-wide behaviour › Sketch length decimal places</a></li>
+<li><a href="../topics/flat-pattern.html#dxf-export">Flat Pattern › DXF export</a></li>
+<li><a href="../topics/import-and-export.html#the-length-unit-of-dxf-files">Import and export › DXF exports › The length unit of DXF files</a></li>
+<li><a href="../topics/import-and-export.html#an-f3d-designs-length-unit-and-up-direction">Import and export › .f3d import with the timeline › An .f3d design's length unit and up direction</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

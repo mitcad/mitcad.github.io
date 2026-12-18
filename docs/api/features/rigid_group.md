@@ -2,66 +2,41 @@
 
 The feature type `rigid_group`.
 
-A feature definition of type `rigid_group` is the `def` of [add_feature](../commands/add_feature.md) and [edit_feature](../commands/edit_feature.md), and what the `feature` query gives; its section: [Joints › Feature definitions](../topics/joints.md#feature-definitions).
+A feature definition of type `rigid_group` is the `def` of [add_feature](../commands/add_feature.md) and [edit_feature](../commands/edit_feature.md), and what the `feature` query gives; its section: [Rigid groups › The rigid_group feature: rigid_group](../topics/rigid-groups.md#the-rigid_group-feature-rigid_group).
 
 ## Fields
 
 | Field | Type | Unit | Default | Required | Description |
 |---|---|---|---|---|---|
-| `joint` |  |  | `to 0 and false` | no | (named `Joint<n>`): `kind`, `slide_axis` (sliders only), `a`, `b`, `offset` (along z, a length), `angle` (about z), `flip`, `limits`, `position`, `start`; `offset`, `angle` and `flip` default to 0 and false. |
-| `limits` |  |  |  | no | per free motion of the kind, `{"min", "max", "rest"}`, each optional and a value (parameters and expressions: a turn's slots are angles, `limits.rz.min_angle`, a slide's lengths, `limits.tz.min`).… |
-| `position` |  |  |  |  | per free motion of the kind, the value it is driven to (a [value](../topics/values.md): `position.rz.position_angle`, `position.tz.position`), within its limits (checked like `rest`). |
-| `start` | value | mm or rad |  |  | per free motion of the kind, a number (mm, radians): where the motion is when the joint places its moving side, instead of the value nearest to where that side is. |
-| `as_built_joint` |  |  |  | no | (`AsBuiltJoint<n>`): two occurrence paths `a` and `b` joined where they are: `relative` is `a`'s placement in `b`'s coordinates when it was made (rows of a rotation and a translation;… |
-| `joint_origin` |  |  |  |  | (`JointOrigin<n>`): construction geometry of its component, a frame on `geometry` (as an origin's) with `frame_override`, then moved by `angle` about and `offset` along its z axis and turned over by `flip`. |
-| `rigid_group` |  |  |  |  | (`RigidGroup<n>`): two or more occurrences placed in the feature's component (uids, `"O3"`), or two or more parts of one Flexible placement in it (paths through it, `"O1/O4"`, all with the same chain… |
+| `rigid_group` |  |  |  |  | (named `RigidGroup<n>`): `occurrences`, two or more members, each an occurrence path from the feature's component (`OccurrencePath`). |
+| `relative` |  |  |  |  | rows of a rotation and a translation per member after the first, each in the first member's coordinates (rows as an occurrence's transform), recorded at the marker when the group is added or its… |
 
 Lengths are in mm and angles in radians; every length, angle, count and factor is a value (a number or an expression). A blank Required means the reference does not say; `type` is always required.
 
 ## Example
 
 ```json
-{"type": "joint", "kind": "revolute",
- "a": {"occurrence": "O2", "geometry": {"body": "F4.b0", "face": "F4:start(r{…})"}},
- "b": {"occurrence": "O1", "geometry": {"body": "F2.b0", "face": "F2:end(r{…})"}},
- "offset": 0, "angle": 0, "flip": true,
- "limits": {"rz": {"min": "-90 deg", "max": "90 deg", "rest": "30 deg"}},
- "position": {"rz": "45 deg"}}
-{"type": "joint", "kind": "cylindrical", "a": {…}, "b": {…}, "offset": 300,
- "start": {"tz": 0, "rz": 0}}
-{"type": "as_built_joint", "kind": "revolute", "a": "O2", "b": "O1",
- "origin": {"occurrence": "O2", "geometry": "F9"},
- "relative": [[1, 0, 0, 100], [0, 1, 0, 0], [0, 0, 1, 0]], "limits": {}}
-{"type": "joint_origin", "geometry": {"body": "F2.b0", "face": "F2:end(r{…})"},
- "frame_override": {"origin": [5, 5, 10]}, "offset": 0, "angle": 0, "flip": false}
-{"type": "rigid_group", "occurrences": ["O2", "O3"]}
+{
+  "cmd": "add_feature",
+  "def": {
+    "occurrences": [
+      "O2",
+      "O3"
+    ],
+    "type": "rigid_group"
+  }
+}
 ```
 
 ## In the reference
 
 ```json
-{"type": "joint", "kind": "revolute",
- "a": {"occurrence": "O2", "geometry": {"body": "F4.b0", "face": "F4:start(r{…})"}},
- "b": {"occurrence": "O1", "geometry": {"body": "F2.b0", "face": "F2:end(r{…})"}},
- "offset": 0, "angle": 0, "flip": true,
- "limits": {"rz": {"min": "-90 deg", "max": "90 deg", "rest": "30 deg"}},
- "position": {"rz": "45 deg"}}
-{"type": "joint", "kind": "cylindrical", "a": {…}, "b": {…}, "offset": 300,
- "start": {"tz": 0, "rz": 0}}
-{"type": "as_built_joint", "kind": "revolute", "a": "O2", "b": "O1",
- "origin": {"occurrence": "O2", "geometry": "F9"},
- "relative": [[1, 0, 0, 100], [0, 1, 0, 0], [0, 0, 1, 0]], "limits": {}}
-{"type": "joint_origin", "geometry": {"body": "F2.b0", "face": "F2:end(r{…})"},
- "frame_override": {"origin": [5, 5, 10]}, "offset": 0, "angle": 0, "flip": false}
 {"type": "rigid_group", "occurrences": ["O2", "O3"]}
 ```
 
-- `joint` (named `Joint<n>`): `kind`, `slide_axis` (sliders only), `a`, `b`, `offset` (along z, a length), `angle` (about z), `flip`, `limits`, `position`, `start`; `offset`, `angle` and `flip` default to 0 and false. The two origins must be on different occurrences, and at most one may be the component's own geometry.
-- `limits`: per free motion of the kind, `{"min", "max", "rest"}`, each optional and a [value](../topics/values.md) (parameters and expressions: a turn's slots are angles, `limits.rz.min_angle`, a slide's lengths, `limits.tz.min`). min ≤ rest ≤ max is checked when the joint is added or edited, and a parameter change that breaks it fails the joint. `return_on_release` (true/false) sends the motion back to its rest value when a drag lets go.
-- `position`: per free motion of the kind, the value it is driven to (a [value](../topics/values.md): `position.rz.position_angle`, `position.tz.position`), within its limits (checked like `rest`). `drive_joint` and `drag_occurrence` set it.
-- A free motion is **driven** (held at a value) by its `position`, else by its `rest` value; without either it is **free**: it moves as the joints need, stays within its limits, and otherwise stays where it is. Driven values say where a motion is, not whether it can move: degrees of freedom leave them out.
-- `start`: per free motion of the kind, a number (mm, radians): where the motion is when the joint places its moving side, instead of the value nearest to where that side is. The application's Joint command writes 0 for every free motion of a new joint, so that the moving side goes where its origin meets the other at the offset and angle (a cylindrical joint's offset then moves it), and `drag_occurrence` writes the values a drag leaves its free motions at. Unused for a driven motion (its `position` or `rest`), for a joint that closes a loop (the solver iterates those from where the occurrences are) and when a later joint's solve places the joint again where it holds (it starts at the values it is at there); kept within the motion's limits. A joint without it (older designs, imports, `add_joint` without it) keeps its free motions nearest to where the moving side is, so that its offset along a free slide only shifts the slide's value.
-- `as_built_joint` (`AsBuiltJoint<n>`): two occurrence paths `a` and `b` joined where they are: `relative` is `a`'s placement in `b`'s coordinates when it was made (rows of a rotation and a translation; `add_as_built_joint` records it; without it the joint takes the placements as they are at its point of the timeline). `origin` (optional, an origin as above) is the frame of the free motions, `b`'s coordinates without it; an origin on `a`'s side is taken where the recorded relation puts it. The joint holds when `a`'s displacement from where the recorded relation puts it is the kind's motions in that frame (values 0 at the recorded relation). Same kinds, limits and position.
-- `joint_origin` (`JointOrigin<n>`): construction geometry of its component, a frame on `geometry` (as an origin's) with `frame_override`, then moved by `angle` about and `offset` along its z axis and turned over by `flip`. Its datum is a plane with that frame (the `datums` query; a sketch can be placed on it); joints use it as `"F9"`. It has a light bulb like construction geometry. With `mount` it is a mount frame of the part (Mount frames); its `pitch`, `cells` and `footprint` are numbers or values of the parameters.
-- `rigid_group` (`RigidGroup<n>`): two or more occurrences placed in the feature's component (uids, `"O3"`), or two or more parts of one Flexible placement in it (paths through it, `"O1/O4"`, all with the same chain of Flexible placements: Rigid groups on the parts of Flexible placements), that move as one from its point of the timeline: the joints after it move them together, and a `move_occurrence` of one member moves the others by the same motion (`capture_position` sets each occurrence it lists). A group with a grounded member stays where it is: a move of another member fails (`Base:1 is grounded`). `relative` (rows of a rotation and a translation per member after the first, in the first member's coordinates; recorded at the marker when the group is added or its members change) holds the members there from the group's point on, also when the joints before it moved them apart (Rigid Groups hold where they were made).
-- Joint features recompute nothing of the bodies and are never written to the result store.
+- `rigid_group` (named `RigidGroup<n>`): `occurrences`, two or more members, each an occurrence path from the feature's component (`OccurrencePath`). A member of one level is an occurrence placed in the component; it reads and saves as its uid (`"O3"`). Longer members reach the parts of Flexible placements, as a joint's sides do: `"O1/O4"` is Base:1 inside the Flexible placement Switch:1. Members may lie at different levels: occurrences placed in the component together with parts of Flexible placements in it (a bracket of the root with `Switch:1/Base:1`), or parts of two Flexible placements (`Switch:1/Base:1` with `Switch:2/Cap:1`) ([Rigid groups across levels](../topics/rigid-groups.md#rigid-groups-across-levels)).
+- `relative`: rows of a rotation and a translation per member after the first, each in the first member's coordinates (rows as an occurrence's transform), recorded at the marker when the group is added or its members change; it holds the members there from the group's point on, also when the joints before it moved them apart ([How rigid groups hold](../topics/rigid-groups.md#how-rigid-groups-hold)). A group without it (designs saved without the record) joins its members as they are where it comes in the timeline.
+- **Checks.** `a rigid group has at least two occurrences`; an empty member (`a rigid group's member is a component placed in it`); a member listed twice (`occurrence O3 is listed more than once`); `relative` with another count than one per member after the first (`the recorded placements do not match the occurrences: one for each occurrence after the first`) or a placement that is not finite or not a rotation and a translation (`the recorded placements must be rotations and translations`).
+- From its point of the timeline the members move as one: the joints after it move them together, and a `move_occurrence` of one member moves the others by the same motion (`capture_position` sets each occurrence it lists). A group with a grounded member stays where it is: a move of another member fails (`Base:1 is grounded`).
+- Like joint features, a group recomputes nothing of the bodies and is never written to the result store. It is saved as a feature.
+- **Members by level**: the members by the chain of Flexible placements they lie in (all but the last of the path; empty for those placed in the component), in the order the members first name the chains; `across_levels` says there is more than one. `within` is the first member's chain (the chain of a group of one level). `placed` gives the members' last occurrences; `own` the occurrences of a group of the component's own occurrences (None when a member is longer); `joined_in_component` gives the members placed in the component when two or more are (they are one unit there, of a group across levels too): the code that joins or grounds a component's top-level occurrences (`held_group_mates`, the Flexible default's `moves_inside`, the linked tree's mechanism joints, the carriages that follow, the solver bodies of an extrusion's joint motion) takes those; Move to Component's rigid group offer takes each member by the first of its path ([Rigid groups across levels](../topics/rigid-groups.md#rigid-groups-across-levels)).

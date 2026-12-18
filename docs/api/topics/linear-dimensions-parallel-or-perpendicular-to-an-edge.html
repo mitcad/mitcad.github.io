@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linear dimensions parallel or perpendicular to an edge – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
+<main>
+<h1 id="linear-dimensions-parallel-or-perpendicular-to-an-edge">Linear dimensions parallel or perpendicular to an edge</h1>
+<p>Part of <a href="../topics/annotations-on-drawing-views.html">Annotations on drawing views</a>. A linear dimension's <code>along</code> takes two more values, <code>parallel_to_edge</code> and <code>perpendicular_to_edge</code>, with a reference edge kept in the annotation as <code>reference</code>: a straight edge of the same view, picked whole (a <code>ViewPick</code> without <code>point</code>, <code>along</code>, <code>crossing</code>, <code>drawn</code> or <code>extreme</code>), that need not be one of its two picks. Its value is the distance between its two picks projected onto the edge's direction as the view shows it (<code>parallel_to_edge</code>) or onto the edge's normal in the view (<code>perpendicular_to_edge</code>); its dimension line runs that way and its extension lines square to it, as a horizontal one's run along the view's x. The edge is found again by its topological name on every draw, so the direction follows the model and the view's rotation (such a dimension has no <code>turn</code> of its own). A reference edge that is gone, curved or seen end on leaves the dimension broken in words (&quot;its reference edge is not found: …&quot;, &quot;the reference edge is not straight: …&quot;, &quot;the reference edge is seen end on: …&quot;).</p>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;add_drawing_annotation&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;view&quot;: 1, &quot;type&quot;: &quot;linear&quot;,
+ &quot;picks&quot;: [[150, 165], [190, 140]], &quot;along&quot;: &quot;parallel_to_edge&quot;,
+ &quot;reference&quot;: {&quot;body&quot;: &quot;F2.b0&quot;, &quot;edge&quot;: &quot;E{F2:side(c5[c4,c6])|F2:end}&quot;}, &quot;at&quot;: [200, 180]}
+{&quot;cmd&quot;: &quot;add_drawing_annotation&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;view&quot;: 1, &quot;type&quot;: &quot;linear&quot;,
+ &quot;picks&quot;: [[150, 165], [190, 140]], &quot;along&quot;: &quot;perpendicular_to_edge&quot;,
+ &quot;reference&quot;: [160, 152], &quot;at&quot;: [200, 180]}
+{&quot;cmd&quot;: &quot;edit_drawing_annotation&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;annotation&quot;: 4, &quot;along&quot;: &quot;perpendicular_to_edge&quot;}
+{&quot;cmd&quot;: &quot;edit_drawing_annotation&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;annotation&quot;: 4, &quot;along&quot;: &quot;parallel_to_edge&quot;,
+ &quot;reference&quot;: [160, 152]}</code></pre>
+<ul>
+<li><code>add_drawing_annotation</code>: <code>reference</code> is a pick or a sheet point <code>[x, y]</code> on the edge (found as <code>drawing_pick</code> with <code>&quot;want&quot;: &quot;line&quot;</code> finds it). Refused in words: no straight edge at the point (&quot;no straight edge there to set the direction: …&quot;), a curved or end-on edge, an edge direction without <code>reference</code> (&quot;a dimension parallel or perpendicular to an edge needs that edge: …&quot;), <code>reference</code> with another direction (&quot;only a dimension parallel or perpendicular to an edge keeps a reference edge&quot;), and an ordinate along either (&quot;an ordinate dimension measures along the view's x or y&quot;). A baseline or chain series with them gives each of its dimensions the edge. On a view from an angle they are refused as horizontal and vertical ones are.</li>
+<li><code>edit_drawing_annotation</code>: <code>along</code> set to <code>horizontal</code>, <code>vertical</code> or <code>aligned</code> drops the reference edge; switched between the two edge directions it keeps it; <code>reference</code> gives a new one. Re-attached to another type, the dimension drops it.</li>
+<li><code>drawing_snap</code> of such an <code>add_drawing_annotation</code> (its placing preview) answers <code>along</code> and the <code>direction</code> it measures along, and the value it will write (<code>label</code>, <code>value</code>).</li>
+<li>The <code>drawing</code> query lists <code>along</code> and <code>reference</code> with the annotation's other fields. Files without them read as before; the reference edge follows occurrence paths, renamed bodies, copied sheets and designs as the picks do.</li></ul>
+<p>The application: app/COMMANDS.md.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
+</body>
+</html>

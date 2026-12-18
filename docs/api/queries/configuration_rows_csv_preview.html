@@ -7,11 +7,11 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="configuration_rows_csv_preview"><code>configuration_rows_csv_preview</code></h1>
 <p>Tells what importing CSV rows into a closed configuration table would do, without changing anything.</p>
-<p>A query of <a href="../topics/filling-a-closed-table.html">Filling a closed table</a>. Asked as <code>{&quot;query&quot;: &quot;configuration_rows_csv_preview&quot;, …}</code>.</p>
+<p>A query of <a href="../topics/configurations-options-rows-and-rules.html#filling-a-closed-table">Configurations: options, rows and rules › Filling a closed table</a>. Asked as <code>{&quot;query&quot;: &quot;configuration_rows_csv_preview&quot;, …}</code>.</p>
 <h2 id="fields">Fields</h2>
 <div class="table"><table>
 <thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
@@ -25,20 +25,16 @@
   &quot;query&quot;: &quot;configuration_rows_csv_preview&quot;
 }</code></pre>
 <h2 id="result">Result</h2>
-<p>what <code>import_configuration_rows_csv</code> would do; nothing changes</p>
-<h2 id="refusals-and-errors">Refusals and errors</h2>
-<ul>
-<li><strong>Add Option on a closed table with rows</strong> is <code>set_configurations</code> with the option in <code>options</code> and every row's value of it (the application gives each row the parameter's current value, a parameter column keeps its rows' values): a closed table refuses an option that a row has no value of (<code>M3: no value for Color</code>).</li></ul>
+<p>what <code>import_configuration_rows_csv</code> would do (the answer below); nothing changes</p>
 <h2 id="in-the-reference">In the reference</h2>
-<p>The preview and the import answer:</p>
 <pre><code class="language-json">{&quot;query&quot;: &quot;configuration_rows_csv&quot;}
 {&quot;query&quot;: &quot;configuration_rows_csv_preview&quot;, &quot;csv&quot;: &quot;size,d [mm],k [mm]\r\nM3,3,1.86\r\n&quot;}
 {&quot;cmd&quot;: &quot;import_configuration_rows_csv&quot;, &quot;csv&quot;: &quot;size,d [mm],k [mm]\r\nM3,3,1.86\r\n&quot;}</code></pre>
-<p><strong>Add Option on a closed table with rows</strong> is <code>set_configurations</code> with the option in <code>options</code> and every row's value of it (the application gives each row the parameter's current value, a parameter column keeps its rows' values): a closed table refuses an option that a row has no value of (<code>M3: no value for Color</code>).</p>
+<p>The file is read as a table CSV is (<a href="../topics/tables.html#tables-as-csv">Tables as CSV</a>: UTF-8, RFC 4180 quoting, semicolons, units in the header's brackets, decimal commas, inferred columns, free names, at most 10 000 rows and 100 columns).</p>
 <h2 id="also-described-in">Also described in</h2>
 <ul>
-<li><a href="../topics/filling-a-closed-table.html">Filling a closed table</a></li></ul>
+<li><a href="../topics/configurations-options-rows-and-rules.html#filling-a-closed-table">Configurations: options, rows and rules › Filling a closed table</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

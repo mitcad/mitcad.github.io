@@ -34,8 +34,6 @@ undo step `Move part 3 of CutSheet1`, `Turn part 3 of CutSheet1` or `Edit part 3
 
 ## In the reference
 
-Example:
-
 ```json
 [{"cmd": "add_cut_sheet", "width": 600, "height": 300,
   "bodies": ["Rib 3", "Spar"], "count": 2},
@@ -43,10 +41,8 @@ Example:
  {"cmd": "export_cut_sheet", "drawing": "CutSheet1", "path": "ribs.dxf", "labels": true}]
 ```
 
-Classes: the commands and the query are the model's, `export_cut_sheet` writes a file; MCP's `model_export` takes `cut_sheet` (and `labels`) to write one as DXF or SVG.
-
 ## Also described in
 
+- [Sheet process profiles › Marks and profile layers](../topics/sheet-process-profiles.md#marks-and-profile-layers)
 - [Cut sheets](../topics/cut-sheets.md)
-- [Bill of Materials kinds and the Sheet Metal list](../topics/bill-of-materials-kinds-and-the-sheet-metal-list.md)
-- [Sheet process profiles › Marks, profile layers and Flat Pack editing](../topics/sheet-process-profiles.md#marks-profile-layers-and-flat-pack-editing)
+- [Cut sheets › Flat Pattern parts, marks and tears](../topics/cut-sheets.md#flat-pattern-parts-marks-and-tears)

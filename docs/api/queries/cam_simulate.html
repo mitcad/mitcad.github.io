@@ -7,51 +7,50 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="cam_simulate"><code>cam_simulate</code></h1>
 <p>Simulates cutting a CAM setup's stock and gives the material left, the volume removed and the rapid moves that cut.</p>
-<p>A query of <a href="../topics/cam-stock-simulation.html">CAM: stock simulation</a>. Asked as <code>{&quot;query&quot;: &quot;cam_simulate&quot;, …}</code>.</p>
+<p>A query of <a href="../topics/cam-setups-operations-and-machines.html#cam-setup-and-operation-queries">CAM: setups, operations and machines › CAM setup and operation queries</a>. Asked as <code>{&quot;query&quot;: &quot;cam_simulate&quot;, …}</code>.</p>
 <h2 id="fields">Fields</h2>
 <div class="table"><table>
 <thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
 <tbody>
 <tr><td><code>setup</code></td><td></td><td></td><td></td><td></td><td></td></tr>
-<tr><td><code>until</code></td><td></td><td></td><td></td><td></td><td>(<code>{operation (id), move (index in its toolpath)}</code>; the end when left out)</td></tr>
+<tr><td><code>until</code></td><td></td><td></td><td></td><td></td><td>(<code>{operation (id), move (index in its toolpath), copy}</code>; the end when left out)</td></tr>
 <tr><td><code>frames</code></td><td></td><td></td><td></td><td></td><td>(moves to take snapshots after, at most 1000)</td></tr>
 <tr><td><code>resolution</code></td><td>value</td><td>mm</td><td></td><td></td><td>(mm)</td></tr>
 <tr><td><code>max_nodes</code></td><td></td><td></td><td></td><td></td><td></td></tr>
 <tr><td><code>tolerance</code></td><td>value</td><td>mm</td><td></td><td></td><td>(thicknesses up to it count as none; 0.01 mm)</td></tr>
 <tr><td><code>result</code></td><td></td><td></td><td></td><td>no</td><td>(<code>heights</code>, the default, or <code>remaining</code>)</td></tr>
-<tr><td><code>alone</code></td><td></td><td></td><td></td><td></td><td>(LK0: also each operation run on its own from the uncut stock; false)</td></tr>
+<tr><td><code>alone</code></td><td></td><td></td><td></td><td></td><td>(also each operation run on its own from the uncut stock; false)</td></tr>
 </tbody></table></div>
 <p>The fields as the reference lists them; a blank Required means it does not say.</p>
 <h2 id="example">Example</h2>
 <p>The reference has no example of it.</p>
 <h2 id="result">Result</h2>
-<p><code>{setup, work, grid: {origin, step, nx, ny, bottom, top}, until (the last move cut), rapid_cuts: [{message, operation, move, leg, depth, at}], removed (mm³), lowest}</code>; with <code>alone</code>: <code>rapid_cuts_alone</code> (the same fields: each rapid that cuts the stock when its operation is the program's only one, from the uncut stock); with <code>heights</code>: <code>initial</code> and <code>heights</code> (runs before and after), <code>frames: [{operation, move, runs}]</code> (each the changes since the snapshot before, the first since <code>initial</code>) and <code>part</code> (runs; with bodies); with bodies: <code>remaining: {tolerance, max, mean, volume, area, thickest: [{at, model, thickness}], gouge, gouges, beside, beside_volume, part_nodes, beside_nodes}</code> (the places in work coordinates and in the model, the thickest first, apart by the smallest tool's diameter). Refused while an operation fails</p>
+<p><code>{setup, work, grid: {origin, step, nx, ny, bottom, top}, until (the last move cut), rapid_cuts: [{message, operation, move, leg, depth, at}], removed (mm³), lowest}</code>; with <code>alone</code>: <code>rapid_cuts_alone</code> (the same fields: each rapid that cuts the stock when its operation is the program's only one, from the uncut stock); with <code>heights</code>: <code>initial</code> and <code>heights</code> (runs before and after), <code>frames: [{operation, move, runs}]</code> (each the changes since the snapshot before, the first since <code>initial</code>) and <code>part</code> (runs; with bodies); with bodies: <code>remaining: {tolerance, max, mean, volume, area, thickest: [{at, model, thickness}], gouge, gouges, beside, beside_volume, part_nodes, beside_nodes}</code> (the places in work coordinates and in the model, the thickest first, apart by the smallest tool's diameter); a pattern's operations' rows and places carry <code>copy</code>. Refused while an operation fails (<a href="../topics/cam-stock-simulation.html">stock simulation</a>)</p>
 <h2 id="refusals-and-errors">Refusals and errors</h2>
 <ul>
-<li>Refused while an operation fails</li></ul>
+<li>Refused while an operation fails (<a href="../topics/cam-stock-simulation.html">stock simulation</a>)</li></ul>
 <h2 id="also-described-in">Also described in</h2>
 <ul>
-<li><a href="../topics/2d-chamfer-along-a-sloped-edge-chain.html">2D Chamfer along a sloped edge chain</a></li>
-<li><a href="../topics/cam-toolpath-patterns-pt1.html">CAM: toolpath patterns (PT1)</a></li>
-<li><a href="../topics/cam-turning-on-a-lathe.html">CAM: turning on a lathe</a></li>
+<li><a href="../topics/cam-2d-chamfer.html">CAM: 2D Chamfer</a></li>
+<li><a href="../topics/cam-rest-machining.html">CAM: Rest Machining</a></li>
+<li><a href="../topics/cam-toolpath-patterns-and-sort-by-tool.html#toolpath-patterns">CAM: toolpath patterns and Sort by Tool › Toolpath patterns</a></li>
+<li><a href="../topics/cam-stock-simulation.html">CAM: stock simulation</a></li>
+<li><a href="../topics/cam-posts-machines-and-tool-libraries.html">CAM: posts, machines and tool libraries</a></li>
+<li><a href="../topics/cam-turning-on-a-lathe.html#lathe-toolpaths-programs-and-simulation">CAM: turning on a lathe › Lathe toolpaths, programs and simulation</a></li>
+<li><a href="../topics/cam-points-profiles-for-turning.html#a-lathe-setup-without-bodies">CAM: points profiles for turning › A lathe setup without bodies</a></li>
+<li><a href="../topics/cam-reverse-z-on-a-lathe-setup.html">CAM: Reverse Z on a lathe setup</a></li>
 <li><a href="../topics/cam-live-tools-on-a-lathes-c-axis.html">CAM: live tools on a lathe's C axis</a></li>
-<li><a href="../topics/cam-the-y-axis-the-b-head-and-the-sub-spindle.html">CAM: the Y axis, the B head and the sub-spindle</a></li>
-<li><a href="../topics/cam-live-tools-on-the-sub-spindle.html">CAM: live tools on the sub-spindle</a></li>
-<li><a href="../topics/cam-the-sub-spindles-body-its-moving-zones-and-a-z-only-control.html">CAM: the sub-spindle's body, its moving zones and a Z-only control</a></li>
-<li><a href="../topics/cam-the-sub-spindle-drawn-in-simulate-the-turrets-body-against-it-its-own-profile.html">CAM: the sub-spindle drawn in Simulate, the turret's body against it, its own profile</a></li>
-<li><a href="../topics/cam-the-zones-and-the-turret-drawn-in-simulate-the-turret-against-the-main-chuck-and-the-fixed-zones.html">CAM: the zones and the turret drawn in Simulate, the turret against the main chuck and the fixed zones</a></li>
-<li><a href="../topics/cam-manual-g-code-in-a-lathe-setup.html">CAM: manual G-code in a lathe setup</a></li>
-<li><a href="../topics/cam-turn-finishing-into-undercuts.html">CAM: Turn Finishing into undercuts</a></li>
-<li><a href="../topics/reverse-z-on-a-lathe-setup.html">Reverse Z on a lathe setup</a></li>
-<li><a href="../topics/cam-points-profiles-for-turning.html">CAM: Points profiles for turning</a></li>
-<li><a href="../topics/cam-rest-machining-from-earlier-operations.html">CAM: Rest Machining from earlier operations</a></li>
-<li><a href="../topics/cam-a-lathe-job-without-a-model-end-to-end.html">CAM: A lathe job without a model end to end</a></li>
-<li><a href="../topics/cam-machine-libraries-edited-in-place-and-tool-tables.html">CAM: machine libraries edited in place and tool tables</a></li></ul>
+<li><a href="../topics/cam-the-y-axis-and-the-b-head-on-a-lathe.html">CAM: the Y axis and the B head on a lathe</a></li>
+<li><a href="../topics/cam-the-sub-spindle.html">CAM: the sub-spindle</a></li>
+<li><a href="../topics/cam-the-sub-spindle.html#live-tools-on-the-sub-spindle">CAM: the sub-spindle › Live tools on the sub-spindle</a></li>
+<li><a href="../topics/cam-the-sub-spindle.html#the-sub-spindles-body-and-its-moving-zones">CAM: the sub-spindle › The sub-spindle's body and its moving zones</a></li>
+<li><a href="../topics/cam-the-sub-spindle.html#operations-on-the-main-spindle-after-the-sub-spindles">CAM: the sub-spindle › Operations on the main spindle after the sub-spindle's</a></li>
+<li><a href="../topics/cam-the-turrets-body-and-the-zones-in-the-lathe-check.html">CAM: the turret's body and the zones in the lathe check</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

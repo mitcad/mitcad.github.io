@@ -2,7 +2,7 @@
 
 Adds an annotation on a view (a dimension, centre mark, datum, frame, finish, table, balloon, ...), a text note on a sheet (type text without view), a surface finish symbol of the sheet (type finish without view, with sheet and at), or a line, arc or text drawn on the sheet or in a view.
 
-A command of [Edge break symbols on drawing views](../topics/edge-break-symbols-on-drawing-views.md). Run as `{"cmd": "add_drawing_annotation", …}`.
+A command of [Drawing annotations' commands and queries › `add_drawing_annotation`](../topics/drawing-annotations-commands-and-queries.md#add_drawing_annotation). Run as `{"cmd": "add_drawing_annotation", …}`.
 
 ## Fields
 
@@ -10,7 +10,7 @@ A command of [Edge break symbols on drawing views](../topics/edge-break-symbols-
 |---|---|---|---|---|---|
 | `drawing` | string |  |  | yes | The drawing: its id (D1) or name |
 | `type` | string |  |  | yes | Its type: linear, angle, radius, diameter, ordinate, center_mark, centerline, note, datum, frame, finish, hole_table, parts_list, balloon, center_pattern, edge_extension, hole_callout, weld, bend_table, edge_break, dimension (its picks choose the type), text, line, arc or hatch (a closed area of a view) |
-| `along` | one of `horizontal`, `vertical`, `aligned` |  |  | no | A linear dimension's direction |
+| `along` | one of `horizontal`, `vertical`, `aligned`, `parallel_to_edge`, `perpendicular_to_edge` |  |  | no | A linear dimension's direction; parallel_to_edge and perpendicular_to_edge measure the picks' distance projected along or square to the straight edge given as reference (an ordinate takes horizontal or vertical only) |
 | `angle` | one of `45`, `135` | ° |  | no | A hatch's angle, degrees (45 when left out) |
 | `at` | array of number | mm |  | no | Where its dimension line or text goes; a text note's place: [x, y] in sheet mm |
 | `balloons` | boolean |  | `false` | no | A parts list's balloons, one on each row's bodies the view shows |
@@ -26,6 +26,7 @@ A command of [Edge break symbols on drawing views](../topics/edge-break-symbols-
 | `picked_at` | array of number | mm |  | no | Where on the sheet the first pick was clicked, when picks are given as the model's picks: on a round face seen from the side, a leader's arrow goes to the outline clicked (else the first outline): [x, y] in sheet mm |
 | `picks` | array of object or array | mm |  | no | What it is attached to: picks of model topology seen in the view ({"body", "occurrence", "edge" or "face", "point": start\|end\|center, ...}, as the drawing_pick query answers), or sheet points [x, y] (mm) where the nearest pick of the view is found |
 | `points` | array of array of number | mm |  | no | A line's two ends, an arc's centre, start and end, sheet mm |
+| `reference` | object or array |  |  | no | With along parallel_to_edge or perpendicular_to_edge (and only then): the straight edge of the same view whose direction the dimension measures along or square to, picked whole ({"body", "edge"}) or a sheet point [x, y] on it; kept by its topological name, so the direction follows the model and the view |
 | `refs` | array of object or null |  |  | no | A line's or an arc's points in a view: one per point, the pick its click snapped to (drawing_pick with want snap: an edge's end, a straight edge's middle, a circle's center) or null; the point follows it |
 | `reverse_a` | boolean |  |  | no | An angle's sector: its first line's ray from the corner away from the pick's far end (along the line's extension). Left out with reverse_b too: the sector at is in (none: towards both far ends) |
 | `reverse_b` | boolean |  |  | no | An angle's sector: its second line's ray from the corner away from the pick's far end |
@@ -102,37 +103,27 @@ A command of [Edge break symbols on drawing views](../topics/edge-break-symbols-
 
 the annotation's id (ids for a series).
 
-`annotation`; one undo step `Add edge break symbol 3 to Drawing1`
-
-`annotation` (its id), `annotations` (all of a series); undo step `Add dimension 3 to Drawing1`, `Add note 4 to Drawing1`, `Add 2 dimensions to Drawing1`
-
-`annotation`; one undo step `Add weld symbol 3 to Drawing1`
-
-## In the reference
-
-**Datum labels on an extension line and on a face** (ISO 5459):
-
-- `terminator`: `"triangle"` or `"dot"` (a filled dot, 1 mm radius, the leader from its middle), given on `add_drawing_annotation` and `edit_drawing_annotation` (`null`: back to the default); left out, a dot on a face picked face on and a triangle on anything else. Only a datum label has one.
+`annotation` (its id), `annotations` (all of a series, a rectangle's four lines), `balloons` (a parts list's); undo step `Add dimension 3 to Drawing1`, `Add note 4 to Drawing1`, `Add 2 dimensions to Drawing1`
 
 ## Also described in
 
-- [A drawn line on a hole's axis, its end handles, angles, and dimensions to it](../topics/a-drawn-line-on-a-holes-axis-its-end-handles-angles-and-dimensions-to-it.md)
-- [Fractional inches, alternate units and architectural scales on drawings](../topics/fractional-inches-alternate-units-and-architectural-scales-on-drawings.md)
-- [Properties in drawings' notes and texts](../topics/properties-in-drawings-notes-and-texts.md)
-- [Bend Order](../topics/bend-order.md)
-- [Drawing picks on edges and faces stored as splines](../topics/drawing-picks-on-edges-and-faces-stored-as-splines.md)
-- [Lines and arcs that follow their snaps, and Hatch](../topics/lines-and-arcs-that-follow-their-snaps-and-hatch.md)
-- [Drawing picks take only what the view draws](../topics/drawing-picks-take-only-what-the-view-draws.md)
-- [Drawing picks: hidden and tangent lines only where the view draws them](../topics/drawing-picks-hidden-and-tangent-lines-only-where-the-view-draws-them.md)
-- [An ordinate's placing preview](../topics/an-ordinates-placing-preview.md)
-- [Local section boundaries](../topics/local-section-boundaries.md)
-- [Drawing picks: a round face only where the view draws it](../topics/drawing-picks-a-round-face-only-where-the-view-draws-it.md)
-- [A drawing dimension's text on several lines](../topics/a-drawing-dimensions-text-on-several-lines.md)
-- [Surface finish symbols on an edge's extension line, square to their edge and on the sheet](../topics/surface-finish-symbols-on-an-edges-extension-line-square-to-their-edge-and-on-the-sheet.md)
-- [A symbol's arrow on the outline clicked](../topics/a-symbols-arrow-on-the-outline-clicked.md)
-- [Snap to Grid on a drawing's sheets](../topics/snap-to-grid-on-a-drawings-sheets.md)
-- [Snap to Grid: a new linear dimension's text on its view's grid](../topics/snap-to-grid-a-new-linear-dimensions-text-on-its-views-grid.md)
-- [Arrows that slide on a view from an angle](../topics/arrows-that-slide-on-a-view-from-an-angle.md)
-- [An angle's sector](../topics/an-angles-sector.md)
-- [A thread's lines as a dimension's pick](../topics/a-threads-lines-as-a-dimensions-pick.md)
-- [Circles, rectangles and quadrant snaps drawn in a drawing](../topics/circles-rectangles-and-quadrant-snaps-drawn-in-a-drawing.md)
+- [Parameters and properties in drawings' texts › Parameters in drawings' texts](../topics/parameters-and-properties-in-drawings-texts.md#parameters-in-drawings-texts)
+- [Drawing settings](../topics/drawing-settings.md)
+- [Local sections › Boundaries](../topics/local-sections.md#boundaries)
+- [Line styles in drawing views](../topics/line-styles-in-drawing-views.md)
+- [Lines, arcs, texts, centre patterns and edge extensions](../topics/lines-arcs-texts-centre-patterns-and-edge-extensions.md)
+- [Lines, arcs, texts, centre patterns and edge extensions › Lines, arcs and texts outside the model](../topics/lines-arcs-texts-centre-patterns-and-edge-extensions.md#lines-arcs-and-texts-outside-the-model)
+- [Lines, arcs, texts, centre patterns and edge extensions › A drawn line's width and pattern](../topics/lines-arcs-texts-centre-patterns-and-edge-extensions.md#a-drawn-lines-width-and-pattern)
+- [Picks on drawing views](../topics/picks-on-drawing-views.md)
+- [Picks on drawing views › Edges and faces stored as splines](../topics/picks-on-drawing-views.md#edges-and-faces-stored-as-splines)
+- [Snap to Grid › What `drawing_snap` snaps](../topics/snap-to-grid.md#what-drawing_snap-snaps)
+- [Annotations on drawing views](../topics/annotations-on-drawing-views.md)
+- [Annotations on drawing views › Dimensions › Linear and ordinate dimensions](../topics/annotations-on-drawing-views.md#linear-and-ordinate-dimensions)
+- [Annotations on drawing views › Dimensions › Angles](../topics/annotations-on-drawing-views.md#angles)
+- [Annotations on drawing views › Leaders and symbols](../topics/annotations-on-drawing-views.md#leaders-and-symbols)
+- [Annotations on drawing views › Lines, arcs, texts, rectangles and hatches](../topics/annotations-on-drawing-views.md#lines-arcs-texts-rectangles-and-hatches)
+- [Edge break symbols on drawing views](../topics/edge-break-symbols-on-drawing-views.md)
+- [Weld symbols on drawing views](../topics/weld-symbols-on-drawing-views.md)
+- [Tables on drawing views](../topics/tables-on-drawing-views.md)
+- [Drawing annotations' commands and queries › `drawing_snap`](../topics/drawing-annotations-commands-and-queries.md#drawing_snap)
+- [Drawing annotations' commands and queries › `drawing_snap` › Snap to Grid](../topics/drawing-annotations-commands-and-queries.md#snap-to-grid)

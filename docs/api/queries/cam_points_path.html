@@ -7,11 +7,11 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="cam_points_path"><code>cam_points_path</code></h1>
 <p>Gives the contour a lathe setup's points profile rows make, in work coordinates, or why the rows cannot make one, without changing the design.</p>
-<p>A query of <a href="../topics/cam-setups-operations-and-machines.html">CAM: setups, operations and machines</a>. Asked as <code>{&quot;query&quot;: &quot;cam_points_path&quot;, …}</code>.</p>
+<p>A query of <a href="../topics/cam-turning-on-a-lathe.html">CAM: turning on a lathe</a>. Asked as <code>{&quot;query&quot;: &quot;cam_points_path&quot;, …}</code>.</p>
 <h2 id="fields">Fields</h2>
 <div class="table"><table>
 <thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
@@ -23,14 +23,16 @@
 <h2 id="example">Example</h2>
 <p>The reference has no example of it.</p>
 <h2 id="result">Result</h2>
-<p><code>{work, toolpath: {moves}}</code>: the contour the rows make, as Points Profile draws it while its panel is open: a rapid to the first point, then lines and arcs along the rows with their corners, in work coordinates (<code>work</code> as <code>cam_setups</code> gives it); <code>{error}</code> in words when the rows cannot be made (&quot;The first point needs both X and Z.&quot;). The design is unchanged. Refused for a setup not on a lathe</p>
+<p><code>{work, toolpath: {moves}}</code>: the contour the rows make, as Points Profile draws it while its panel is open: a rapid to the first point, then lines and arcs along the rows with their corners, in work coordinates; <code>work</code> the setup's frame as <code>cam_setups</code> gives it (its <code>error</code> while the frame cannot be made; the rows are still checked). <code>{error}</code> in words with the row's refusal when the rows cannot be made (&quot;The first point needs both X and Z.&quot;, <a href="../topics/cam-points-profiles-for-turning.html#points-profile-rows">Points profile rows</a>). The design is unchanged. Refused for a setup not on a lathe</p>
 <h2 id="refusals-and-errors">Refusals and errors</h2>
 <ul>
+<li><code>{error}</code> in words with the row's refusal when the rows cannot be made (&quot;The first point needs both X and Z.&quot;, <a href="../topics/cam-points-profiles-for-turning.html#points-profile-rows">Points profile rows</a>).</li>
 <li>Refused for a setup not on a lathe</li></ul>
 <h2 id="also-described-in">Also described in</h2>
 <ul>
-<li><a href="../topics/cam-points-profiles-for-turning.html">CAM: Points profiles for turning</a></li></ul>
+<li><a href="../topics/cam-points-profiles-for-turning.html">CAM: points profiles for turning</a></li>
+<li><a href="../topics/cam-points-profiles-for-turning.html#points-profile-rows">CAM: points profiles for turning › Points profile rows</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

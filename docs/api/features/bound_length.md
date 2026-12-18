@@ -56,7 +56,7 @@ Lengths are in mm and angles in radians; every length, angle, count and factor i
  "mode": "face", "add": 0}
 ```
 
-`BoundLength<n>` is a feature of the component that places both parts: the BUILD commands make it in the parent of the two occurrences. It owns `parameter`, a **reference parameter** (kind `reference`, like a driven dimension's, Values). Its value is a length measured at the feature's point of the timeline:
+`BoundLength<n>` is a feature of the component that places both parts: the BUILD commands make it in the parent of the two occurrences. It owns `parameter`, a **reference parameter** (kind `reference`, like a driven dimension's, [Values](../topics/values.md)). Its value is a length measured at the feature's point of the timeline:
 
 - The ray starts at `from`'s frame, an origin as for a joint, taken in the feature's component through the occurrences' placements there.
 - The start is shifted along that frame's axes by `shift`, a set of values. BUILD writes there the parameters of the joint that slides the new part along a slot, so the ray follows the part when it is moved along the slot.

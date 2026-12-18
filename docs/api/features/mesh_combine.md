@@ -2,7 +2,7 @@
 
 `operation`: `join` (the volume of any of them), `cut` (the target's less the tools'), `intersect` (the volume all share) or `merge` (the meshes put into one body as they are, no boolean: where they…
 
-A feature definition of type `mesh_combine` is the `def` of [add_feature](../commands/add_feature.md) and [edit_feature](../commands/edit_feature.md), and what the `feature` query gives; its section: [Mesh tools: Smooth, Combine, Offset and Shell, Align, Plane Cut › Combine](../topics/mesh-tools-smooth-combine-offset-and-shell-align-plane-cut.md#combine).
+A feature definition of type `mesh_combine` is the `def` of [add_feature](../commands/add_feature.md) and [edit_feature](../commands/edit_feature.md), and what the `feature` query gives; its section: [Mesh tools for reverse engineering › Combine: mesh_combine](../topics/mesh-tools-for-reverse-engineering.md#combine-mesh_combine).
 
 ## Fields
 

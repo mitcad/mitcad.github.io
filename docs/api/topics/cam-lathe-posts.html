@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAM: lathe posts – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
+<main>
+<h1 id="cam-lathe-posts">CAM: lathe posts</h1>
+<p><code>cam_post</code> writes a lathe setup's program in its dialect (the setup's <code>dialect</code>, else its machine's <code>controller</code>), reads it back before giving it, and refuses a program that does not read back as meant. The milling dialects do not post a lathe setup (&quot;MitCad does not write lathe G-code for that controller.&quot;). The dialects, their labels and <code>cam_post</code>'s fields are in <a href="../topics/cam-posts-machines-and-tool-libraries.html">CAM: posts, machines and tool libraries</a>. Blocks of the user's own: <a href="../topics/cam-manual-g-code.html">CAM: manual G-code</a>.</p>
+<h2 id="fanuc-turning">Fanuc (turning)</h2>
+<p><code>fanuc_turning</code>: <code>%</code>, the program number, X as a diameter, G99 feeds per revolution, G50/G96/G97, G71/G70 and the two-block G76 when <code>post.canned_cycles</code>, else G1, G2, G3 and G32; the tool change <code>T&lt;station&gt;&lt;offset&gt;</code> (<code>T0101</code>, <a href="../topics/cam-a-lathe-tools-own-offset-number.html">CAM: a lathe tool's own offset number</a>). Live tools, planes and the sub-spindle are written as their sections say. <code>cycles</code> lists the cycles written (<code>[[&quot;G71&quot;, line], ...]</code>).</p>
+<h2 id="linuxcnc-turning">LinuxCNC (turning)</h2>
+<p>A lathe's <code>controller</code> may be <code>linuxcnc_turning</code> (&quot;LinuxCNC (turning)&quot;, <code>.ngc</code>), listed by <code>cam_dialects</code> with <code>&quot;lathe&quot;: true</code> after <code>fanuc_turning</code>; a setup's <code>dialect</code> and <code>cam_post</code>'s <code>dialect</code> take it too. The milling dialect <code>linuxcnc</code> does not post a lathe setup, and <code>linuxcnc_turning</code> on a mill is refused as a turning dialect (&quot;The machine Router is a milling machine; LinuxCNC (turning) writes for lathes.&quot;).</p>
+<ul>
+<li><strong><code>cam_post</code>:</strong> every operation longhand, also with <code>post.canned_cycles</code> (the program says so in a comment): <code>%</code>, no program number, <code>G21 G18 G7 G90 G91.1 G40 G80 G95</code> (diameter mode, feeds per revolution), <code>G64 P</code> with <code>post.arc_tolerance</code>, the work offset; per tool change the change position's rapid and <code>T&lt;station&gt; M6 G43</code> (<code>G43 H&lt;offset&gt;</code> for a tool with an offset number of its own; <code>T&lt;station&gt; M6</code> alone with <code>post.tool_length_offset</code> false, for an M6 remapped to apply the offset); the spindle <code>G96 D&lt;limit&gt; S&lt;m/min&gt; M3</code> (ft/min in inches) or <code>G97 S&lt;rpm&gt; M3</code>, started again after each change (M6 stops it there); coolant <code>M8</code>, mist <code>M7</code>, <code>M9</code>; G0 to G3 (X a diameter, I a radius); threads as <code>G33 Z K</code> passes, K the lead along the move in every block; <code>G97</code> (a constant speed again), <code>M2</code> and <code>%</code> at the end. Read back as LinuxCNC reads it before it is given (<code>cycles</code> empty).</li>
+<li><strong>Refused in words:</strong> live tools (&quot;LinuxCNC (turning) has no live tools on a C axis here.&quot;), the sub-spindle (&quot;Back face: LinuxCNC (turning) has no sub-spindle here.&quot;), air blast (&quot;LinuxCNC (turning) has flood and mist coolant here, no air blast.&quot;), probing the work zero.</li></ul>
+<h2 id="linuxcnc-with-a-remapped-t-word">LinuxCNC with a remapped T word</h2>
+<p>A LinuxCNC lathe whose T word is remapped to load the tool and apply its geometry and wear offsets reads a bare <code>T3</code> as tool 3 without wear, and a G43 after the change applies the geometry alone. Two turning dialects write for such a lathe, listed by <code>cam_dialects</code> with <code>&quot;lathe&quot;: true</code> after <code>linuxcnc_turning</code>, taken as a lathe's <code>controller</code>, a setup's <code>dialect</code> and <code>cam_post</code>'s <code>dialect</code> (opt-in: nothing chooses them by itself):</p>
+<div class="table"><table>
+<thead><tr><th>Id</th><th>Label</th><th>Station 3, offset number 13</th></tr></thead>
+<tbody>
+<tr><td><code>linuxcnc_turning_t_station_offset</code></td><td>LinuxCNC (turning, T remap: station, offset)</td><td><code>T0313</code></td></tr>
+<tr><td><code>linuxcnc_turning_t_offset_station</code></td><td>LinuxCNC (turning, T remap: offset, station)</td><td><code>T1303</code> (the order of LinuxCNC's <code>lathe-fanucy</code> sample)</td></tr>
+</tbody></table></div>
+<ul>
+<li><strong><code>cam_post</code>:</strong> the <code>linuxcnc_turning</code> program line for line (<code>.ngc</code>, motion, G33 threads with K, <code>G30</code> alone before each change with <code>change_g30</code>, the spindle started again after each change, coolant), but each tool change is the T word alone with two digits each, no <code>M6</code> (the T word is the whole change, as on a Fanuc lathe) and no G43 whatever <code>post.tool_length_offset</code> says (the remap applies the offsets), and the program's list of tools names each tool by the same word (<code>(T0313 THREADING TOOL)</code>). A tool without an offset number of its own takes its station's (<code>T0303</code>); a design's machine tool takes its own as <code>offset</code>. Read back as LinuxCNC reads it.</li>
+<li><strong>Refused in words before posting:</strong> a station or offset number outside 1 to 99 (&quot;Thread: the tool's turret station and offset number must each be from 1 to 99 to fit the remapped T word.&quot;, after the tools' own check, &quot;A turret station must be from 1 to 99.&quot;); the rest as <code>linuxcnc_turning</code>, naming the dialect (&quot;LinuxCNC (turning, T remap: station, offset) has flood and mist coolant here, no air blast.&quot;).</li></ul>
+<p>The controller's expected configuration (the INI lines, the prolog and the remap's G-code for both orders) is in docs/cam.md, &quot;Turning&quot;.</p>
+<h2 id="a-lathes-tool-change-position-by-g30">A lathe's tool change position by G30</h2>
+<p>Most lathe controls keep a tool change position of their own, set once at the machine: the G30 position (the second reference point on a Fanuc control, parameters 5181 to 5189 on LinuxCNC). A lathe can go there instead of to the setup's change position.</p>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;cam_machine_put&quot;, &quot;machine&quot;: {&quot;id&quot;: &quot;lathe&quot;, &quot;machine&quot;: {
+  &quot;controller&quot;: &quot;fanuc_turning&quot;,
+  &quot;lathe&quot;: {&quot;turret_stations&quot;: 8, &quot;chuck_diameter&quot;: 160, &quot;chuck_length&quot;: 50,
+            &quot;change_g30&quot;: true}}}}</code></pre>
+<ul>
+<li><code>lathe</code> <code>change_g30</code> (optional, default false; written only when set): the machine keeps it, and so does its library copy. When it is on, the program goes to the tool change position by G30 everywhere it would go there by a rapid: before each tool change (a live tool's too), before manual code and at the end. The rapid to the setup's change position is left out. Before the sub-spindle's hand-over the turret goes to the setup's change position.<ul>
+<li>Fanuc (<code>fanuc_turning</code>): <code>G30 U0. W0.</code>, straight to the second reference point in X and Z. A G30 without U and W moves no axis there.</li>
+<li>LinuxCNC (<code>linuxcnc_turning</code> and the remapped T words): <code>G30</code> alone. Every axis goes to the G30 position. An axis word would add a point to pass through first, and U and W are axes there.</li></ul>
+</li>
+<li>After G30 the post assumes nothing about where the tool is. The next turning move writes its motion and both X and Z. A live tool comes in one rapid leg at a time, as from the change position: across first, at the Z where G30 left the tool, then along its axis.</li>
+<li>MitCad does not know the G30 position. The toolpaths, the lathe check and the simulation take the setup's change position as where the tool changes. Set that position near the G30 position. At the machine, check that the G30 position is clear of the chuck, the stock and the part for every tool on the turret. Check also the way there: G30 goes straight from where the last cut left the tool, and on a Fanuc control each axis may move at its own rapid rate, so the path need not be a straight line. On LinuxCNC check that a remapped M6 does not move to another position first. With <code>change_g30</code> off the program goes to the setup's change position by a rapid.</li>
+<li><strong>The program check</strong> reads G30 as a move to a place the program does not say. A move that names only one of X and Z right after it is refused, unless it is a rapid while the spindle stands (a live tool's approach leg). Refused, in words: a G30 with X or Z; on a Fanuc control one without both U0. and W0., or with other values, or with a P other than 2 (another reference point); on LinuxCNC one with U or W; a G30 with anything else in its block (another G code, a T word); a G30 in polar or cylindrical interpolation or the tilted working plane. G30.1 is not read.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
+</body>
+</html>

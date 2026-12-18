@@ -7,12 +7,12 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="geometry-links-between-components-in-the-timeline">Geometry links between components in the timeline</h1>
 <p>A <code>timeline</code> feature that uses geometry of another component directly has <code>geometry_links</code>: one entry per used feature and occurrence pair, <code>{&quot;feature&quot;: &quot;F3&quot;, &quot;source&quot;: &quot;O1&quot;, &quot;target&quot;: &quot;O2&quot;, &quot;body&quot;: &quot;F3.b0&quot;}</code>. <code>feature</code> is the feature whose geometry is used: for a face the feature that made it (not the features in its name's key), for an edge or vertex the features that made its faces, for a sketch's curve the sketch, for a curve feature or a construction plane, axis or point that feature. <code>source</code> is the occurrence path from the root to the used geometry's component and <code>target</code> the path at which the using feature's component is seen (the link's own, else the first path to it); <code>&quot;&quot;</code> is the root. <code>body</code> is there when the reference names the body the geometry is on (a sketch's face, a projection's source).</p>
 <p>Listed: a planar sketch's plane on another component's face or construction plane and its linked projections, a 3D sketch's linked records, construction features' and Flex items' linked datums, sketch profiles of another component and, for the other linked inputs of modelling features (keyed by body), the features their references name in the component each link leads to. Not listed: a reference within one component (also one made through a link), and the features that use the referencing feature in turn (an extrude of a linked sketch lists nothing). The list follows the definition: an edit, a rename (the names are the Browser's) or an undo that removes the reference removes the entry. The Browser marks both ends' rows with it (app/COMMANDS.md, &quot;Geometry links between components in the Browser&quot;).</p>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

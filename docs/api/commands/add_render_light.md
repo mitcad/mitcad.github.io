@@ -2,7 +2,7 @@
 
 Adds a light of the render settings with the fields given (all optional).
 
-A command of [Commands › Render lights](../topics/commands.md#render-lights). Run as `{"cmd": "add_render_light", …}`.
+A command of [Render settings › Render lights](../topics/render-settings.md#render-lights). Run as `{"cmd": "add_render_light", …}`.
 
 ## Fields
 

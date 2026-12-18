@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="point_cloud_points"><code>point_cloud_points</code></h1>
 <p>Gives the points of a point cloud as base64 data, with their transform into the design and their colors.</p>
@@ -17,16 +17,14 @@
 <thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
 <tbody>
 <tr><td><code>name</code></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td><code>max_points</code></td><td></td><td></td><td></td><td></td><td>(at least 1: the points thinned further, every n-th)</td></tr>
 </tbody></table></div>
 <p>The fields as the reference lists them; a blank Required means it does not say.</p>
 <h2 id="example">Example</h2>
 <p>The reference has no example of it.</p>
 <h2 id="result">Result</h2>
-<p><code>name</code>, <code>count</code>, <code>points</code> (base64 of little-endian 32-bit floats, x, y, z per point from the origin), <code>linear</code> and <code>translation</code> (the transform into the design, the origin included), <code>colors</code> (base64 of r, g, b bytes per point, or null)</p>
-<h2 id="also-described-in">Also described in</h2>
-<ul>
-<li><a href="../topics/survey-point-clouds.html">Survey point clouds</a></li></ul>
+<p><code>name</code>, <code>count</code> (the points given), <code>cloud_count</code> (the cloud's points), <code>step</code> (every <code>step</code>-th point given), <code>points</code> (base64 of little-endian 32-bit floats, x, y, z per point from the origin; a full import's display sample), <code>linear</code> and <code>translation</code> (the transform into the design, the origin included), <code>colors</code> (base64 of r, g, b bytes per point, or null)</p>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

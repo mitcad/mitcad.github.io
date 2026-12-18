@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAM: Pocket and Stock Contours – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
+<main>
+<h1 id="cam-pocket-and-stock-contours">CAM: Pocket and Stock Contours</h1>
+<p>A Pocket (<code>{&quot;type&quot;: &quot;pocket&quot;}</code>) clears its areas; it takes the <a href="../topics/cam-contour.html#finishing-passes-and-stepdowns">finishing passes and stepdowns</a>, <code>order_by_step</code> and <code>order_by_depth</code>.</p>
+<p><strong>Stock Contours</strong> (<code>stock_contours</code>, true or left out; a Pocket's or an Adaptive Clearing's; elsewhere, with <code>extension_method</code> or <code>stock_offset</code>: &quot;Stock Contours is for pockets and Adaptive Clearing.&quot;): each picked area is cleared out to the setup's stock box where the part drops away beside it (&quot;Stock Contours&quot;).</p>
+<ul>
+<li>Its outline is read against the setup's part: a stretch the part rises beside is a wall, one where it drops away is open. Open all round, it is the floor round bosses: the islands the part stands in (a hole going down is cut over) are cleared round out to the stock, every such area's in one; with walls and open stretches it is an open pocket, its open side run out past the stock by <code>extension_method</code>; with no open stretch an ordinary pocket.</li>
+<li>A Pocket clears from the outside in: loops at the offsets from the walls and islands, the farthest first, cut off a millimetre and the tool's radius outside the stock and joined round that edge; every depth starts with a plunge in the air outside the stock, the tool staying down between loops through what is cut, the walls last; finishing loops wholly clear of the stock are left out. The tool never comes down onto uncut stock: a part of the area that cannot be reached at its depth from outside the stock through what is already cut there is refused: <code>Stock Contours cannot reach part of the area from outside the stock: the tool would have to come down onto uncut material there. Widen the narrow way in to that part, or clear it with a Pocket of its own.</code>, with the place shown.</li>
+<li>Adaptive Clearing clears the same areas from outside in by its fronts (see <a href="../topics/cam-adaptive-clearing.html">Adaptive Clearing</a>).</li>
+<li>Refused too where the area falls apart inside the stock box, with the boss areas at different heights and no bottom, with no boss nor wall at all, where the part stands above the bottom inside an open area but its islands, and where an extension runs back into the pocket, crosses its walls or the other end's; the part standing above the bottom and an extension that cannot be made are refused in words with their place shown (the coordinates only in the detail for agents).</li>
+<li><code>extension_method</code> (Extension Method): <code>tangent</code> (left out) runs the open side's ends on along the walls' ends, <code>closest_boundary</code> straight to the nearest side of the stock, <code>parallel</code> square to the open side.</li>
+<li><code>stock_offset</code> (Stock Offset, a length): how much farther outside the stock the tool comes down and the outermost cuts start, for the Pocket and Adaptive Clearing; left out 0, below 0 refused.</li></ul>
+<p><strong>Inputs by a chain</strong> (Pocket Selection by a chain): a Pocket's or an Adaptive Clearing's <code>inputs</code> may also be edges or sketch curves (<code>{&quot;kind&quot;: &quot;edges&quot;}</code>, <code>{&quot;kind&quot;: &quot;curves&quot;}</code>): a closed chain is an area as a face's outline is; an open chain is an open pocket, its stretches the walls and the straight way between its ends the open side, run out past the stock by <code>extension_method</code> and cleared from outside the stock in. It needs <code>stock_contours</code> (<code>An open chain of edges or sketch curves is an open pocket, cleared from outside the stock: tick Stock Contours.</code>), and Rest Machining refuses one.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
+</body>
+</html>

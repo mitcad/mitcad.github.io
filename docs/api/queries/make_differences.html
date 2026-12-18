@@ -7,24 +7,29 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="make_differences"><code>make_differences</code></h1>
 <p>Lists the bodies whose material or print settings differ from their component's.</p>
-<p>A query of <a href="../topics/a-bodys-own-print-values-from-the-make-tab.html">A body's own print values from the Make tab</a>. Asked as <code>{&quot;query&quot;: &quot;make_differences&quot;, …}</code>.</p>
+<p>A query of <a href="../topics/bodies-that-differ-from-their-component.html">Bodies that differ from their component</a>. Asked as <code>{&quot;query&quot;: &quot;make_differences&quot;, …}</code>.</p>
 <h2 id="fields">Fields</h2>
-<p>The reference's text below describes its fields.</p>
+<p>No fields.</p>
 <h2 id="example">Example</h2>
 <pre><code class="language-json">{
   &quot;query&quot;: &quot;make_differences&quot;
 }</code></pre>
+<h2 id="result">Result</h2>
+<p>the bodies that differ, each <code>{body, name, material, print}</code>: <code>material</code> the name of the body's own material when it is not the one its components give it in one of its placements (the nearest component's default up the occurrence path, else the root's, else the built-in default, as <code>body_material</code> takes it), null when it has none of its own or the same; <code>print</code> what the body itself sets of its print settings, in its property sets' order: a printer or process value by its plain name (<code>Walls</code>), a profile choice as <code>Printer profile</code> or <code>Process profile</code>, a slicer's own key with the slicer's name (<code>Print Filament</code> is the material's and is not listed). A body with neither is left out; a design without such bodies gives <code>[]</code></p>
 <h2 id="in-the-reference">In the reference</h2>
-<p>: the Make tab's body card adds and clears a body's own print values with the existing property commands; no command of its own.</p>
+<pre><code class="language-json">{&quot;query&quot;: &quot;make_differences&quot;}
+→ [{&quot;body&quot;: &quot;F2.b0&quot;, &quot;name&quot;: &quot;Body1&quot;, &quot;material&quot;: &quot;ABS&quot;,
+    &quot;print&quot;: [&quot;Walls&quot;, &quot;Process profile&quot;, &quot;gcode_comments (PrusaSlicer)&quot;]}]</code></pre>
+<p>The values a body sets are those of <a href="../topics/print-profiles.html">A body's own values from the Make tab</a>.</p>
+<h2 id="also-described-in">Also described in</h2>
 <ul>
-<li><strong>Add Print Value…</strong> sets the chosen printer or process key on the body at the value the body prints with now: <code>set_property</code> with the body's uid as <code>owner</code>, <code>set</code> <code>Print Process</code> (or <code>Print Printer</code>), the key and the <code>value</code> that <code>print_settings</code> gives for the body (its <code>values[].value</code>, as the profile or the nearer level holds it). One undo step, <code>Set perimeters</code>. A value typed on the card afterwards is another <code>set_property</code> (<code>Set perimeters</code> again).</li>
-<li><strong>Remove</strong> is <code>remove_property</code> with the same <code>owner</code>, <code>set</code> and <code>key</code>: one undo step, <code>Remove perimeters</code>; the body prints with the value it inherits again (an occurrence's, a component's or the profile's).</li>
-<li>These are the body-level properties of <a href="../topics/print-profiles.html">The <code>Print</code> property sets</a>: <code>print_settings</code> gives them <code>from: property</code>, <code>level: body</code>, <code>make_differences</code> lists their plain names, and the 3MF exports write them as the body's own (PrusaSlicer's object <code>perimeters</code>, Bambu Studio's part <code>wall_loops</code>, Cura's <code>wall_line_count</code>).</li></ul>
+<li><a href="../topics/print-profiles.html#the-print-property-sets">Print profiles › The Print property sets</a></li>
+<li><a href="../topics/bodies-that-differ-from-their-component.html">Bodies that differ from their component</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

@@ -7,11 +7,11 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="sketchmove"><code>sketch.move</code></h1>
 <p>Moves, rotates or copies geometry once; the constraints are kept.</p>
-<p>A command of <a href="../topics/sketch-commands.html">Sketch commands</a>. Run as <code>{&quot;cmd&quot;: &quot;sketch.move&quot;, …}</code>.</p>
+<p>A command of <a href="../topics/sketch-commands.html#texts-in-exported-files">Sketch commands › Texts in exported files</a>. Run as <code>{&quot;cmd&quot;: &quot;sketch.move&quot;, …}</code>.</p>
 <h2 id="fields">Fields</h2>
 <div class="table"><table>
 <thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
@@ -52,22 +52,23 @@
 }</code></pre>
 <h2 id="result">Result</h2>
 <p>made (the copies).</p>
-<p>Notes: a move keeps the constraints (the points are dragged); a copy copies the constraints among the entities; a derived offset's curves move their source chain, their copies are ordinary curves; <code>made</code> lists the copies; a rotation turns what holds the moved geometry to the axes, see <a href="../topics/sketch-commands.html#rotating-sketch-geometry">Rotating sketch geometry</a></p>
+<p>Notes: a move keeps the constraints (the points are dragged); a copy copies the constraints among the entities, not the dimensions, and a turned copy leaves out the horizontal and vertical ones; a derived offset's curves move their source chain, their copies are ordinary curves; <code>made</code> lists the copies, then the copied texts; a rotation turns what holds the moved geometry to the axes, see <a href="../topics/sketch-commands.html#rotating-sketch-geometry">Rotating sketch geometry</a> and <a href="../topics/sketch-commands.html#moving-and-copying-sketch-geometry">Moving and copying sketch geometry</a></p>
 <h2 id="refusals-and-errors">Refusals and errors</h2>
 <ul>
-<li><code>entities</code> and/or <code>texts</code> (texts moved or copied with them, see <a href="../topics/sketch-commands.html#moving-and-copying-texts">Moving and copying texts</a>), and <code>by</code> [dx, dy], or <code>from</code> and <code>to</code> (point inputs: Point to Point, by <code>to</code> − <code>from</code>, both read before the move), or <code>rotate</code> {<code>center</code> (point input; left out: the entities' middle), <code>angle</code>}; <code>copy</code>; <code>hold</code> (constraints added after the move where it was dropped, a moved entity standing for its copy, see <a href="../topics/sketch-commands.html#holding-moved-geometry-where-it-was-dropped">Holding moved geometry where it was dropped</a>); a move is read once: a coordinate written as an expression in <code>by</code>, <code>from</code>, <code>to</code> or <code>rotate</code>'s <code>center</code> is refused in words</li></ul>
+<li><code>entities</code> and/or <code>texts</code> (texts and QR codes moved or copied with them; either list may be empty, not both; see <a href="../topics/sketch-commands.html#moving-and-copying-texts">Moving and copying texts</a>), and one of: <code>by</code> [dx, dy], <code>from</code> and <code>to</code> (point inputs: Point to Point, by <code>to</code> − <code>from</code>, both read before the move), <code>rotate</code> {<code>center</code> (point input; left out: the entities' middle), <code>angle</code> (radians)}; <code>copy</code> (default false); <code>hold</code> (constraints added after the move where it was dropped, a moved entity standing for its copy; see <a href="../topics/sketch-commands.html#holding-moved-geometry-where-it-was-dropped">Holding moved geometry where it was dropped</a>); a move is read once: a coordinate written as an expression in <code>by</code>, <code>from</code>, <code>to</code> or <code>rotate</code>'s <code>center</code> is refused in words</li></ul>
 <h2 id="also-described-in">Also described in</h2>
 <ul>
-<li><a href="../topics/feature-definitions.html#sketch">Feature definitions › sketch</a></li>
-<li><a href="../topics/sketch-commands.html#placed-dimension-values-follow-translated-geometry">Sketch commands › Placed dimension values follow translated geometry</a></li>
-<li><a href="../topics/sketch-commands.html#rotating-sketch-geometry">Sketch commands › Rotating sketch geometry</a></li>
-<li><a href="../topics/sketch-commands.html#holding-moved-geometry-where-it-was-dropped">Sketch commands › Holding moved geometry where it was dropped</a></li>
-<li><a href="../topics/sketch-commands.html#moving-and-copying-texts">Sketch commands › Moving and copying texts</a></li>
-<li><a href="../topics/sketch-text-numbers-as-parameters.html">Sketch text numbers as parameters</a></li>
-<li><a href="../topics/equal-spacing-in-sketches.html">Equal spacing in sketches</a></li>
-<li><a href="../topics/inactive-constraints-and-dimensions.html">Inactive constraints and dimensions</a></li>
-<li><a href="../topics/point-coordinates-as-expressions-in-3d-sketches.html">Point coordinates as expressions in 3D sketches</a></li></ul>
+<li><a href="../topics/point-coordinates-as-expressions-in-3d-sketches.html">Point coordinates as expressions in 3D sketches</a></li>
+<li><a href="../topics/feature-definitions.html#offsets-of-a-sketch">Feature definitions › sketch › Offsets of a sketch</a></li>
+<li><a href="../topics/sketch-commands.html#sketch-texts-and-qr-codes">Sketch commands › Sketch texts and QR codes</a></li>
+<li><a href="../topics/sketch-commands.html#text-numbers-as-parameters">Sketch commands › Sketch texts and QR codes › Text numbers as parameters</a></li>
+<li><a href="../topics/sketch-commands.html#moving-and-copying-sketch-geometry">Sketch commands › Moving and copying sketch geometry</a></li>
+<li><a href="../topics/sketch-commands.html#holding-moved-geometry-where-it-was-dropped">Sketch commands › Moving and copying sketch geometry › Holding moved geometry where it was dropped</a></li>
+<li><a href="../topics/sketch-commands.html#moving-and-copying-texts">Sketch commands › Moving and copying sketch geometry › Moving and copying texts</a></li>
+<li><a href="../topics/adding-constraints-and-dimensions-to-a-sketch.html#inactive-constraints-and-dimensions">Adding constraints and dimensions to a sketch › Inactive constraints and dimensions</a></li>
+<li><a href="../topics/kinds-of-sketch-dimensions.html#placed-dimension-values-follow-translated-geometry">Kinds of sketch dimensions › Placed dimension values follow translated geometry</a></li>
+<li><a href="../topics/equal-spacing-in-sketches.html">Equal spacing in sketches</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

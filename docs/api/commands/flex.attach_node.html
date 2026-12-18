@@ -7,11 +7,11 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="flexattach_node"><code>flex.attach_node</code></h1>
 <p>Attaches a node to a face, an edge, a point or a port instead, or makes it free in space where it is; give one of on, port and free.</p>
-<p>A command of <a href="../topics/flex.html#commands">Flex › Commands</a>. Run as <code>{&quot;cmd&quot;: &quot;flex.attach_node&quot;, …}</code>.</p>
+<p>A command of <a href="../topics/flex-items.html#flex-commands-and-queries">Flex items › Flex commands and queries</a>. Run as <code>{&quot;cmd&quot;: &quot;flex.attach_node&quot;, …}</code>.</p>
 <h2 id="fields">Fields</h2>
 <div class="table"><table>
 <thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
@@ -40,12 +40,18 @@
   }
 }</code></pre>
 <h2 id="result">Result</h2>
-<p>flex, node (the node made or changed), nodes (the ids in order), length, warnings. model_reference {&quot;section&quot;: &quot;Flex&quot;}.</p>
-<p>the node attached to that instead, or free in space where it is</p>
+<p>flex, node (the node made or changed), nodes (the ids in order), length, warnings. model_reference {&quot;section&quot;: &quot;Flex items&quot;}.</p>
+<p>the node attached to that instead, or free in space where it is; refused with none or more than one of <code>on</code>, <code>port</code> and <code>free</code> (<code>flex.attach_node takes one of on, port and free</code>)</p>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li>the node attached to that instead, or free in space where it is; refused with none or more than one of <code>on</code>, <code>port</code> and <code>free</code> (<code>flex.attach_node takes one of on, port and free</code>)</li></ul>
+<h2 id="in-the-reference">In the reference</h2>
+<p>The <code>flex.*</code> node and item commands change one thing each, as one undo step (<code>Edit Flex1</code>), and answer with the item as the change leaves it: <code>flex</code> (its uid), <code>node</code> (the node made or changed: given by <code>flex.add_node</code>, <code>flex.move_node</code>, <code>flex.attach_node</code> and <code>flex.set_twist</code>), <code>nodes</code> (the ids in order), <code>length</code> and <code>warnings</code>.</p>
 <h2 id="also-described-in">Also described in</h2>
 <ul>
-<li><a href="../topics/flex.html#warnings-not-failures">Flex › Warnings, not failures</a></li></ul>
+<li><a href="../topics/flex-items.html#flex-warnings-not-failures">Flex items › Flex warnings, not failures</a></li>
+<li><a href="../topics/flex-items.html#flex-commands-and-queries">Flex items › Flex commands and queries</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

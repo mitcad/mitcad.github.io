@@ -59,5 +59,5 @@ kind, panel, into, parameter, size (the new value), depth, cut (kind, size, dept
 
 ## Also described in
 
-- [Panel joints' volumes on the geometry kernel](../topics/panel-joints-volumes-on-the-geometry-kernel.md)
+- [BUILD: profile assemblies › Classes](../topics/build-profile-assemblies.md#classes)
 - [Panel joints](../topics/panel-joints.md)

@@ -2,7 +2,7 @@
 
 Changes a Mirror's plane, or a pattern's directions or axes, counts and values; what is left out stays.
 
-A command of [Mirror and patterns in a 3D sketch](../topics/mirror-and-patterns-in-a-3d-sketch.md). Run as `{"cmd": "sketch3d.edit_pattern", …}`.
+A command of [3D sketch commands › Mirrors and patterns in a 3D sketch](../topics/3d-sketch-commands.md#mirrors-and-patterns-in-a-3d-sketch). Run as `{"cmd": "sketch3d.edit_pattern", …}`.
 
 ## Fields
 
@@ -31,7 +31,7 @@ A command of [Mirror and patterns in a 3D sketch](../topics/mirror-and-patterns-
 
 ## Result
 
-one undo step `Edit Pattern in 3DSketch1`: instances that stay keep their copies and ids, new ones get theirs, those gone take theirs with them
+one undo step `Edit Pattern in 3DSketch1`: instances that stay keep their copies and ids (a deleted copy stays out, below), new ones get theirs, those gone take theirs with them
 
 ## In the reference
 
@@ -51,7 +51,8 @@ one undo step `Edit Pattern in 3DSketch1`: instances that stay keep their copies
                 {"along": {"frame": "x"}, "count": 2, "distance": "-25 mm"}]}
 ```
 
+- **Deleting.** Deleting an original deletes its copies; `sketch3d.remove` of the pattern's `k<n>` removes the pattern and leaves its copies, unbound. A copy deleted stays out of its instance: `copies[].deleted` lists the originals whose copy there was deleted, and `sketch3d.edit_pattern` does not make it again while the instance stays. An instance whose copies were all deleted is kept with `deleted` alone, and stays out after an edit too. An instance that the edit takes away goes with its list; one that it makes anew is whole.
+
 ## Also described in
 
-- [Mirror and patterns in a 3D sketch](../topics/mirror-and-patterns-in-a-3d-sketch.md)
-- [A 3D sketch's patterns: Reorient Design, deleted copies, arcs ending at one point](../topics/a-3d-sketchs-patterns-reorient-design-deleted-copies-arcs-ending-at-one-point.md)
+- [3D sketch commands › Mirrors and patterns in a 3D sketch](../topics/3d-sketch-commands.md#mirrors-and-patterns-in-a-3d-sketch)

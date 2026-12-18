@@ -7,49 +7,47 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="drawing_snap"><code>drawing_snap</code></h1>
 <p>Tells where a drawing annotation being placed or dragged, a view being dragged, or a point clicked or dragged on the sheet would snap (to the spacing of the dimensions beside it, or to the drawing's grid while its Snap to Grid is on), without changing anything.</p>
-<p>A query of <a href="../topics/dimension-spacing.html">Dimension spacing</a>. Asked as <code>{&quot;query&quot;: &quot;drawing_snap&quot;, …}</code>.</p>
+<p>A query of <a href="../topics/drawing-annotations-commands-and-queries.html#drawing_snap">Drawing annotations' commands and queries › <code>drawing_snap</code></a>. Asked as <code>{&quot;query&quot;: &quot;drawing_snap&quot;, …}</code>.</p>
 <h2 id="fields">Fields</h2>
 <div class="table"><table>
 <thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
 <tbody>
-<tr><td><code>command</code></td><td></td><td></td><td></td><td></td><td>an <code>add_drawing_annotation</code> with its <code>at</code>, or an <code>edit_drawing_annotation</code> with its <code>move</code></td></tr>
+<tr><td><code>command</code></td><td></td><td></td><td></td><td></td><td>an <code>add_drawing_annotation</code> with its <code>at</code>, an <code>edit_drawing_annotation</code> with its <code>move</code>, or an <code>edit_drawing_view</code> with its <code>move</code>, or <code>point</code>: <code>{&quot;drawing&quot;, &quot;at&quot;: [x, y], &quot;view&quot;?: id, &quot;along&quot;?: &quot;x&quot; | &quot;y&quot;}</code></td></tr>
 <tr><td><code>free</code></td><td></td><td></td><td></td><td></td><td>(false): placed as given, only the result's description</td></tr>
 </tbody></table></div>
 <p>The fields as the reference lists them; a blank Required means it does not say.</p>
 <h2 id="example">Example</h2>
 <p>The reference has no example of it.</p>
 <h2 id="result">Result</h2>
-<p><code>at</code> (a new one) or <code>move</code> (a drag): the snapped place, or the one given; <code>snapped</code>; <code>line_offset</code> and <code>text_offset</code> that place gives; <code>family</code> and <code>beyond</code> (its distance as its family measures it, when it has one); when snapped <code>spacing</code>, <code>multiple</code> and <code>from</code> (the dimension the spacing came from). A note's, a datum label's or a frame's drag (<em>Leader angles</em>, below): <code>move</code>, <code>snapped</code>, <code>text_offset</code>, and when snapped <code>angle</code>. What else is no dimension (a table, a line drawn outside the model; a note's placing click) gets the place given and <code>&quot;snapped&quot;: false</code>. Another command is refused</p>
+<p><code>at</code> (a new one) or <code>move</code> (a drag): the snapped place, or the one given; <code>snapped</code>; what that place gives (below)</p>
 <h2 id="refusals-and-errors">Refusals and errors</h2>
 <ul>
-<li>Another command is refused</li></ul>
+<li>Both a <code>command</code> and a <code>point</code> are refused (<code>drawing_snap snaps a command or a point, not both</code>), as are another command, a point that is not two numbers and a view the drawing does not have.</li></ul>
 <h2 id="in-the-reference">In the reference</h2>
-<p>A dimension placed on a drawing's view, or dragged, snaps to the spacing of the dimension placed before it in the drawing and to multiples of it, so that dimensions stacked beside a view lie evenly apart; no grid and no setting. The <code>drawing_snap</code> query works it out; the commands still place exactly where they are told, so the application asks it with the command its click or drag would run and runs that command with the answer's place.</p>
-<p><strong>Leader angles</strong>. A drag of a note's text, a datum label's square or a feature control frame (<code>edit_drawing_annotation</code> with <code>move</code>) snaps in <code>drawing_snap</code> so that its leader runs at a multiple of 45 degrees (0, 45, 90, … 315, counter-clockwise from the sheet's x) when it would run within 4 degrees of one, its length kept: a note's leader from its arrow to its shoulder, a frame's from its arrow to the side of the frame it leaves, a datum's from its triangle's apex to the side of its square it meets (<em>Annotations on drawing views</em>). <code>free</code>: as dragged. The answer's <code>angle</code> is the snapped one. A hole callout's drag also returns <code>preview</code> when the callout can be drawn. Its <code>group</code> has the same items as in the drawing's <code>groups</code> and its <code>box</code> gives the bounds in sheet millimetres. The group is laid out after applying the answer's <code>move</code>, with or without a snap.</p>
+<p>The commands place exactly where they are told; the application asks <code>drawing_snap</code> with the command its click or drag would run and runs that command with the answer's place. Both a <code>command</code> and a <code>point</code> are refused (<code>drawing_snap snaps a command or a point, not both</code>), as are another command, a point that is not two numbers and a view the drawing does not have. Class: the model's.</p>
 <h2 id="also-described-in">Also described in</h2>
 <ul>
-<li><a href="../topics/snap-to-grid-labels-letters-line-arc-break-and-detail-view.html">Snap to Grid: labels, letters, Line, Arc, Break and Detail View</a></li>
-<li><a href="../topics/breaks-in-line-with-the-parent.html">Breaks in line with the parent</a></li>
-<li><a href="../topics/drawing-center-line-ends-section-letters-and-drawing-settings.html">Drawing center line ends, section letters and Drawing settings</a></li>
-<li><a href="../topics/an-ordinates-placing-preview.html">An ordinate's placing preview</a></li>
-<li><a href="../topics/a-side-on-radiuss-or-diameters-value-dragged-along-its-line.html">A side-on radius's or diameter's value dragged along its line</a></li>
-<li><a href="../topics/snap-to-grid-on-a-drawings-sheets.html">Snap to Grid on a drawing's sheets</a></li>
-<li><a href="../topics/snap-to-grid-a-new-linear-dimensions-text-on-its-views-grid.html">Snap to Grid: a new linear dimension's text on its view's grid</a></li>
-<li><a href="../topics/auto-on-the-two-outlines-of-a-round-face-its-diameter.html">Auto on the two outlines of a round face: its diameter</a></li>
-<li><a href="../topics/an-angles-sector.html">An angle's sector</a></li>
-<li><a href="../topics/shaded-views-sent-once-and-a-dragged-balloons-preview.html">Shaded views sent once, and a dragged balloon's preview</a></li>
-<li><a href="../topics/a-balloons-drag-preview-as-its-drop.html">A balloon's drag preview as its drop</a></li>
+<li><a href="../topics/drawing-settings.html#labels-and-letters-of-views">Drawing settings › Labels and letters of views</a></li>
+<li><a href="../topics/shaded-drawing-views.html#a-dragged-balloons-preview">Shaded drawing views › A dragged balloon's preview</a></li>
+<li><a href="../topics/picks-on-drawing-views.html#where-a-breaks-clicks-snap">Picks on drawing views › Where a Break's clicks snap</a></li>
+<li><a href="../topics/snap-to-grid.html#what-drawing_snap-snaps">Snap to Grid › What <code>drawing_snap</code> snaps</a></li>
+<li><a href="../topics/snap-to-grid.html#labels-and-letters-moved">Snap to Grid › Labels and letters moved</a></li>
 <li><a href="../topics/annotations-on-drawing-views.html">Annotations on drawing views</a></li>
-<li><a href="../topics/dimension-spacing.html">Dimension spacing</a></li>
-<li><a href="../topics/dimensions-chosen-by-their-picks.html">Dimensions chosen by their picks</a></li>
-<li><a href="../topics/a-drawn-lines-own-edge-the-hovered-body-and-the-previews-value.html">A drawn line's own edge, the hovered body and the preview's value</a></li>
-<li><a href="../topics/asme-values-past-a-lines-end-dragged-from-where-they-are.html">ASME values past a line's end dragged from where they are</a></li>
-<li><a href="../topics/a-drawings-own-hole-callouts.html">A drawing's own hole callouts</a></li></ul>
+<li><a href="../topics/annotations-on-drawing-views.html#dimensions-chosen-by-their-picks">Annotations on drawing views › Dimensions › Dimensions chosen by their picks</a></li>
+<li><a href="../topics/annotations-on-drawing-views.html#linear-and-ordinate-dimensions">Annotations on drawing views › Dimensions › Linear and ordinate dimensions</a></li>
+<li><a href="../topics/annotations-on-drawing-views.html#angles">Annotations on drawing views › Dimensions › Angles</a></li>
+<li><a href="../topics/annotations-on-drawing-views.html#radii-and-diameters">Annotations on drawing views › Dimensions › Radii and diameters</a></li>
+<li><a href="../topics/annotations-on-drawing-views.html#asme-layout">Annotations on drawing views › Dimensions › ASME layout</a></li>
+<li><a href="../topics/annotations-on-drawing-views.html#hole-callouts-on-drawing-views">Annotations on drawing views › Hole callouts on drawing views</a></li>
+<li><a href="../topics/edge-break-symbols-on-drawing-views.html">Edge break symbols on drawing views</a></li>
+<li><a href="../topics/drawing-annotations-commands-and-queries.html#edit_drawing_annotation">Drawing annotations' commands and queries › <code>edit_drawing_annotation</code></a></li>
+<li><a href="../topics/drawing-annotations-commands-and-queries.html#drawing_snap">Drawing annotations' commands and queries › <code>drawing_snap</code></a></li>
+<li><a href="../topics/linear-dimensions-parallel-or-perpendicular-to-an-edge.html">Linear dimensions parallel or perpendicular to an edge</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

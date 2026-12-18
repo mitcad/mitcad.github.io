@@ -1,3 +1,0 @@
-# Make Driven and Make Driving on a sketch dimension
-
-`sketch.set_driven` (`dimension`, `driven`, default true) is one undo step named by the switch: **Make Driven in Sketch1** when it makes a driving dimension driven, **Make Driving in Sketch1** when it makes a driven one driving (before, both were "Change Dimension in Sketch1"), as `sketch3d.set_driven` names its steps. Driving again keeps the measured value; a driving dimension that would over-constrain the sketch is refused in words and the dimension stays driven. The sketch's context menu on one selected dimension sends it (app/COMMANDS.md, Sketch Dimension).

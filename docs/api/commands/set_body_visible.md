@@ -2,7 +2,7 @@
 
 Shows or hides a body, or makes its visibility follow a condition; one of visible and expression.
 
-A command of [Commands › Visibility and display](../topics/commands.md#visibility-and-display). Run as `{"cmd": "set_body_visible", …}`.
+A command of [Visibility and display](../topics/visibility-and-display.md). Run as `{"cmd": "set_body_visible", …}`.
 
 ## Fields
 
@@ -24,11 +24,11 @@ A command of [Commands › Visibility and display](../topics/commands.md#visibil
 
 ## Result
 
-`expression`: a condition: shown while it holds
-
-Undo step: `Show Body1 When`
+undo step `Hide Body1` / `Show Body1`, `Show Body1 When` with `expression`; the body must exist at the marker
 
 ## Also described in
 
+- [Bindings: values from expressions](../topics/bindings-values-from-expressions.md)
+- [Feature definitions › thicken › Hiding the thickened surface bodies](../topics/feature-definitions.md#hiding-the-thickened-surface-bodies)
 - [Thicken hides its surfaces](../topics/thicken-hides-its-surfaces.md)
-- [The eyes of a component's folders](../topics/the-eyes-of-a-components-folders.md)
+- [Visibility and display › The eyes of a component's folders](../topics/visibility-and-display.md#the-eyes-of-a-components-folders)

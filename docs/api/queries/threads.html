@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="threads"><code>threads</code></h1>
 <p>Lists the threads on the bodies (thread features and tapped holes) with their standards, sizes, diameters, pitches and the faces they are on.</p>
@@ -16,29 +16,30 @@
 <div class="table"><table>
 <thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
 <tbody>
-<tr><td><code>cosmetic</code></td><td></td><td></td><td></td><td>no</td><td>(optional, false: only the cosmetic threads, the ones the view draws; a modelled thread is in the geometry, and measuring its face cost a design with modelled threads 0.3-0.6 s each time the window showed it)</td></tr>
+<tr><td><code>cosmetic</code></td><td></td><td></td><td></td><td>no</td><td>(optional, false: only the cosmetic threads, the ones the view draws; a modelled thread is in the geometry, and its faces are not measured then)</td></tr>
 </tbody></table></div>
 <p>The fields as the reference lists them; a blank Required means it does not say.</p>
 <h2 id="example">Example</h2>
 <p>The reference has no example of it.</p>
 <h2 id="result">Result</h2>
-<p>threads on the bodies (thread features and tapped holes): <code>feature</code>, <code>name</code>, <code>body</code>, <code>face</code>, <code>standard</code>, <code>designation</code>, <code>class</code>, <code>right_handed</code>, <code>modeled</code>, <code>major_diameter</code>, <code>minor_diameter</code>, <code>pitch</code>, a multi-start thread's <code>starts</code> and <code>lead</code>, a tapped hole's thread along part of its wall its <code>depth</code> (mm from the hole's start: its offset and length, as the hole's callout gives it; the drawing sheet's hole callouts write it), and from the face <code>internal</code>, <code>radius</code>, <code>start</code>, <code>end</code> (points on the axis where the thread begins and ends; a cosmetic thread's end chamfers move them to where their cones meet the cylinder). A modelled thread whose crest lies on its face leaves pieces of the face between its grooves, and the face at the marker is measured. A modelled thread feature whose crest lies off its face (a class's diameters, a radial clearance) takes or covers all of the face along its part, leaving nothing of it (over the whole face) or only what lies outside the part, which does not show where the thread runs: it is listed with the face measured on the body before the feature, as long as the faces it made from it are on the body, and its end chamfers move <code>start</code> and <code>end</code> to where their cones meet the crest. A tapped hole's cosmetic thread is listed on every copy of its wall too, a mirror's or a pattern's (<code>F7:inst1(F3:hole0.wall)</code>, copies of copies and mirrored bodies too): under the hole's <code>feature</code> with the copy's <code>body</code> and <code>face</code>, its size, class, hand and part as the hole's, measured on the copy's wall from the copy's start; a modelled one's copies are in the geometry and are not listed. A cosmetic thread feature is listed on the copies of its faces the same way (<code>F6:inst1(F4:side(c1))</code>): under the thread's <code>feature</code> with the copy's <code>body</code> and <code>face</code>, its size, class, hand, part and end chamfers as the thread's, measured on the copy from the copy's own end, for the copies of a mirror or pattern whose features include the thread (or a mirror or pattern that does), or of a mirror or pattern of bodies or faces after the thread; a copy made without the thread (its feature mirrored alone, the body mirrored before the thread) is listed under no thread. A copy that a thread feature threads itself (a hole's wall's too) is listed under that feature only. Copies are listed in the order of their names</p>
+<p>threads on the bodies (thread features and tapped holes): <code>feature</code>, <code>name</code>, <code>body</code>, <code>face</code>, <code>standard</code>, <code>designation</code>, <code>class</code>, <code>right_handed</code>, <code>modeled</code>, <code>major_diameter</code>, <code>minor_diameter</code>, <code>pitch</code>, a multi-start thread's <code>starts</code> and <code>lead</code>, a tapped hole's thread along part of its wall its <code>depth</code> (mm from the hole's start: its offset and length, as the hole's callout gives it; the drawing sheet's hole callouts write it), and from the face <code>internal</code>, <code>radius</code>, <code>start</code>, <code>end</code> (points on the axis where the thread begins and ends; a cosmetic thread's end chamfers move them to where their cones meet the cylinder). A modelled thread whose crest lies on its face leaves pieces of the face between its grooves, and the face at the marker is measured. A modelled thread feature whose crest lies off its face (a class's diameters, a radial clearance) takes or covers all of the face along its part, leaving nothing of it (over the whole face) or only what lies outside the part, which does not show where the thread runs: it is listed with the face measured on the body before the feature, as long as the faces it made from it are on the body, and its end chamfers move <code>start</code> and <code>end</code> to where their cones meet the crest. A tapped hole's modelled thread whose crest lies off its wall (a radial clearance) is listed on the wall as the hole measured it before cutting the thread, as long as the thread's faces made from it are on the body. A tapped hole's cosmetic thread is listed on every copy of its wall too, a mirror's or a pattern's (<code>F7:inst1(F3:hole0.wall)</code>, copies of copies and mirrored bodies too): under the hole's <code>feature</code> with the copy's <code>body</code> and <code>face</code>, its size, class, hand and part as the hole's, measured on the copy's wall from the copy's start; a modelled one's copies are in the geometry and are not listed. A cosmetic thread feature is listed on the copies of its faces the same way (<code>F6:inst1(F4:side(c1))</code>): under the thread's <code>feature</code> with the copy's <code>body</code> and <code>face</code>, its size, class, hand, part and end chamfers as the thread's, measured on the copy from the copy's own end, for the copies of a mirror or pattern whose features include the thread (or a mirror or pattern that does), or of a mirror or pattern of bodies or faces after the thread; a copy made without the thread (its feature mirrored alone, the body mirrored before the thread) is listed under no thread. A copy that a thread feature threads itself (a hole's wall's too) is listed under that feature only. Copies are listed in the order of their names</p>
 <h2 id="also-described-in">Also described in</h2>
 <ul>
 <li><a href="../topics/feature-definitions.html#thread">Feature definitions › thread</a></li>
 <li><a href="../topics/feature-definitions.html#custom-and-multi-start-threads-modelled-trapezoidal-threads">Feature definitions › thread › Custom and multi-start threads, modelled trapezoidal threads</a></li>
-<li><a href="../topics/import-and-export.html#f3d-import-with-the-timeline">Import and export › .f3d import with the timeline</a></li>
-<li><a href="../topics/taper-threads-dimensions-a-threads-dimension-in-a-section-on-the-real-kernel.html">Taper threads' dimensions; a thread's dimension in a section on the real kernel</a></li>
-<li><a href="../topics/thread-symbols-each-drawing-views-own.html">Thread Symbols: each drawing view's own</a></li>
-<li><a href="../topics/thread-depth-and-fade.html">Thread depth and fade</a></li>
-<li><a href="../topics/threads-query-a-thread-ends-at-its-undercut.html">Threads query: a thread ends at its undercut</a></li>
-<li><a href="../topics/custom-threads-with-a-basis-a-designation-and-a-class.html">Custom threads with a basis, a designation and a class</a></li>
-<li><a href="../topics/a-threads-lines-as-a-dimensions-pick.html">A thread's lines as a dimension's pick</a></li>
-<li><a href="../topics/a-modelled-threads-face-within-micrometres-of-its-crest.html">A modelled thread's face within micrometres of its crest</a></li>
-<li><a href="../topics/drawings.html">Drawings</a></li>
-<li><a href="../topics/pulleys.html">Pulleys</a></li>
-<li><a href="../topics/tables-on-drawing-views.html">Tables on drawing views</a></li></ul>
+<li><a href="../topics/feature-definitions.html#custom-threads-with-a-basis-a-designation-and-a-class">Feature definitions › thread › Custom threads with a basis, a designation and a class</a></li>
+<li><a href="../topics/feature-definitions.html#thread-depth-and-fade">Feature definitions › thread › Thread depth and fade</a></li>
+<li><a href="../topics/feature-definitions.html#thread-undercuts-from-public-tables">Feature definitions › thread › Thread undercuts from public tables</a></li>
+<li><a href="../topics/feature-definitions.html#a-face-at-its-crest">Feature definitions › thread › A face at its crest</a></li>
+<li><a href="../topics/pulleys.html#pulley">Pulleys › pulley</a></li>
+<li><a href="../topics/lines-of-a-view.html#threads-by-convention">Lines of a view › Threads by convention</a></li>
+<li><a href="../topics/exporting-drawings.html">Exporting drawings</a></li>
+<li><a href="../topics/annotations-on-drawing-views.html#picks-of-drawn-lines">Annotations on drawing views › Picks on drawing views › Picks of drawn lines</a></li>
+<li><a href="../topics/annotations-on-drawing-views.html#radii-and-diameters">Annotations on drawing views › Dimensions › Radii and diameters</a></li>
+<li><a href="../topics/tables-on-drawing-views.html">Tables on drawing views</a></li>
+<li><a href="../topics/drawing-settings-that-annotations-follow.html">Drawing settings that annotations follow</a></li>
+<li><a href="../topics/import-and-export.html#f3d-import-with-the-timeline">Import and export › .f3d import with the timeline</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

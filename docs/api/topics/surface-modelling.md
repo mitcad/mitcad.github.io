@@ -1,10 +1,10 @@
 # Surface modelling
 
-Features that make and change surface (sheet) bodies, beside [Patch, Stitch and Thicken](../topics/patch-stitch-and-thicken.md), with `add_feature` and `edit_feature`, ordinary parameters, preview, Undo and persistence. Their inputs are any surface bodies (and the faces of solids where a family says so); mesh bodies are refused (Mesh bodies in surface operations). The application has them in the SURFACE tab (app/COMMANDS.md, "Surface modeling").
+Features that make and change surface (sheet) bodies, beside [patch](../topics/feature-definitions.md#patch), [stitch](../topics/feature-definitions.md#stitch) and [thicken](../topics/feature-definitions.md#thicken), with `add_feature` and `edit_feature`, ordinary parameters, preview, Undo and persistence. Their inputs are any surface bodies (and the faces of solids where a family says so); mesh bodies are refused ([Mesh bodies in surface operations](../topics/feature-definitions.md#mesh-bodies-in-surface-operations)). The application has them in the SURFACE tab (app/COMMANDS.md, "Surface modeling").
 
-## Surface extrude, revolve, sweep and loft
+## Surface extrusions, revolutions, sweeps and lofts
 
-The solid features with `"surface": true`: walls without caps, new surface bodies, never joined or cut (the operation is `new_body` or `new_component`, without participants).
+The solid features with `"surface": true`: walls without caps, new surface bodies, never joined or cut (the operation is `new_body` or `new_component`, without participants: `a surface extrusion is a new body or a new component`).
 
 ```json
 {"type": "extrude", "surface": true, "operation": "new_body",
@@ -21,148 +21,121 @@ The solid features with `"surface": true`: walls without caps, new surface bodie
 ```
 
 - A full revolution is a closed surface without caps.
-- `curves`: sketch curves (of the profiles' sketch; `chain` adds the curves joined to them) in chains of curves that meet end to end, open or closed; each curve's wall is `<feature>:side(<curve>)` (`#k` pieces, e.g. along the curves of a sweep's path). An extrusion of curves takes distances (one side, two sides, symmetric, through all) and a start offset, not a taper, a start object or an end at an object; a revolution of curves angles, not an object; a sweep of curves its path, extent, orientation and flip, not a twist, taper, end scale, guide rail or guide surfaces (`revolve_sheet`, `sweep_sheet`).
+- `curves`: sketch curves (of the profiles' sketch: `the curves must be of the profiles' sketch`; `chain` adds the curves joined to them) in chains of curves that meet end to end, open or closed; each curve's wall is `<feature>:side(<curve>)` (`#k` pieces, e.g. along the curves of a sweep's path). A surface extrusion's and revolution's `curves` may instead be a curve feature's curve ([Curves of a curve feature](../topics/surface-modelling.md#curves-of-a-curve-feature)). An extrusion of curves takes distances (one side, two sides, symmetric, through all) and a start offset, not a taper, a start object or an end at an object; a revolution of curves angles, not an object; a sweep of curves its path, extent, orientation and flip, not a twist, taper, end scale, guide rail or guide surfaces (`revolve_sheet`, `sweep_sheet`). A 3D sketch's curves are taken in its sketch plane; one out of the plane fails the feature, naming the sketch, except in a surface extrusion along a `direction` of its own ([Curves out of a 3D sketch's plane](../topics/surface-modelling.md#curves-out-of-a-3d-sketchs-plane)).
 - With both, the profiles' walls are the first new body (`<feature>.b0`), the curves' walls the second.
-- A loft's `curves` sections: every section a chain of one sketch's curves, all open or all closed, through which the surface runs in order, ruled or smooth, `closed` back to the first; no centre line or rails. Its faces are `<feature>:side(<curve>)` after the first section's curves either way. A surface loft of profiles and faces is the loft's own `surface`, with its rails or centre line. A 3D sketch's curves are curve sections anywhere in space (the sketch-curves form), its closed loops in its sketch plane profile sections, and its curves in any plane rails or a centre line in the typed path form ("Pipe and Sweep along 3D sketch curves").
-- Refused: a join, cut or intersect; `curves` without `surface` (`only a surface extrusion sweeps sketch curves`); neither profiles nor curves; a thin surface extrusion; curves of another sketch than the profiles'; a curve section beside sections of another kind.
+- A loft's curve sections (sketch curves, chains of a body's edges and free edges, a curve feature's curve), its points, rails and end conditions: [Surface lofts](../topics/feature-definitions.md#surface-lofts).
+- Refused: a join, cut or intersect (`a surface extrusion is a new body or a new component`); a surface extrusion's `cut_scope` (`a surface extrusion cuts nothing`); `curves` without `surface` (`only a surface extrusion sweeps sketch curves; a solid one takes profiles`); neither profiles nor curves (`a surface extrusion needs profiles or sketch curves`); a thin surface extrusion (`a surface extrusion has no thin walls`); curves of another sketch than the profiles'; a curve section of a loft beside sections of another kind.
 
 The `.f3d` import brings surface extrusions, revolutions and sweeps (`isSolid` false) in as these; the `.solidcraft` import SolidCraft's SurfaceExtrude, SurfaceRevolve, SurfaceSweep and SurfaceLoft.
 
+### Curves of a curve feature
+
+A curve made without a sketch (a Curve on Face, an Intersection Curve, a Helix Curve, any feature that makes a curve) is the `curves` of a surface `extrude` or a surface `revolve`, named as a path names it, and a surface loft's `feature_curve` section ([Surface lofts](../topics/feature-definitions.md#surface-lofts)):
+
+```json
+{"type": "extrude", "surface": true, "curves": {"feature": "F7"},
+ "direction": [0, 0, 1], "extent": {"type": "distance", "distance": 5},
+ "operation": "new_body"}
+{"type": "revolve", "surface": true, "curves": {"feature": "F7"}, "axis": "z",
+ "extent": {"type": "full"}, "operation": "new_body"}
+```
+
+- The curve feature is a reference of the surface feature: the curve is read on every recompute (in the feature's coordinates), so the surface follows the curve when it changes, and the design file keeps the definition as above. Its pieces, in the curve's order, go to the kernel named `c1`, `c2`, ..., so the walls are `F9:side(c1)`, ... as a sketch curve's are.
+- A surface extrusion takes it along its own `direction` only (the curve lies in no sketch plane, as a 3D sketch's curves out of their plane); each piece is swept straight along it where it lies, with the extrusion's distances, sides and Flip. A surface revolution turns it about its `axis` as the axis is, by the revolution's angles. Profiles of any sketch may stand beside it (their walls a body of their own); sketch curves may not, as `curves` is one or the other.
+- Refused in words, the agents' detail naming the feature: a feature that makes no curve (`the picked feature makes no curve: pick sketch curves or a curve feature's curve`); an extrusion without a direction (`a curve feature's curve lies in no sketch plane: give the direction to extrude it along`); a solid extrusion or revolution of it (`a solid extrusion takes sketch profiles: a curve feature's curve is turned into a surface only; make it a surface, or draw the profile in a sketch`; a closed planar curve feature is no solid profile), a solid loft as for every curve section; a `project_axis` without sketch profiles (`a curve feature's curve lies in no sketch plane to project the axis into: turn it about the axis as it is`). A curve feature that has no curve when the surface is made (suppressed, removed or failed) fails the surface: `the picked curve feature has no curve: it was suppressed, removed or failed`.
+
+### Curves out of a 3D sketch's plane
+
+A surface extrusion along a `direction` of its own takes a 3D sketch's curves that leave its sketch plane: each is extruded straight along the direction where it lies, a wall without caps (the prism of the curve); the sketch plane plays no part, so the direction may also lie in it.
+
+```json
+{"cmd": "add_feature", "def": {"type": "extrude", "surface": true,
+  "curves": {"sketch": "F1", "curves": ["c7"]}, "direction": [0, 0, 1],
+  "extent": {"type": "distance", "distance": 3}, "operation": "new_body"}}
+```
+
+The distances run along the direction (`flip` and a second side as for other surface extrusions of curves; no taper, no end at an object). When one or more of the listed curves leave the sketch plane, all of them are taken in space, and `"chain": true` adds the curves joined to them at the 3D sketch's joints (construction curves left out). Curves all in the sketch plane are taken in the planar form (Curves of 3D sketches that grow walls and surfaces). Without a `direction` a curve out of the sketch plane fails the feature, naming the sketch (`3DSketch1's c7 does not lie in its sketch plane: …`), as do the other features that grow from curves in their sketch's plane.
+
+The FreeCAD import uses it for a Part extrusion of a spline in no plane: a 3D sketch holding the spline through control points fixed at its poles (the stored curve exactly) and this extrusion along FreeCAD's direction.
+
+### A 3D sketch's reference curves
+
+A surface extrusion along a `direction` of its own also takes a 3D sketch's listed reference curves: geometry the sketch takes in from outside (an edge, another sketch's curve, the curve of an Intersection Curve or a Helix Curve). Each is extruded straight along the direction where its source's curve lies, as the sketch found it at its last evaluation, wherever it lies (in the sketch plane too).
+
+```json
+{"cmd": "add_feature", "def": {"type": "helix_curve",
+  "axis": {"origin": [5, 0, 0], "direction": [0, 0, 1]},
+  "radius": 10, "pitch": 5, "revolutions": 4}}
+{"cmd": "add_feature", "def": {"type": "spatial_sketch", "support": "xy",
+  "points": [], "curves": [{"id": "c1", "type": "reference",
+  "source": {"feature": "F1"}}], "constraints": []}}
+{"cmd": "add_feature", "def": {"type": "extrude", "surface": true,
+  "curves": {"sketch": "F2", "curves": ["c1"]}, "direction": [0, 0, 1],
+  "extent": {"type": "distance", "distance": 2}, "operation": "new_body"}}
+```
+
+A helix stays a helix: the wall is the prism of the exact helix (its curve built on its cylinder as every helix path is). Without a `direction` a reference curve is refused, as it is in every path: it is no path piece (draw a curve on it).
+
+The FreeCAD import uses it for a Part extrusion of a helix (a Part helix from its sizes, or a helix edge alone or among other edges): a Helix Curve about a fixed axis that is the helix exactly, the 3D sketch taking its curve in, and this extrusion along FreeCAD's direction, FreeCAD's prism of the helix. The import's note on such walls counts them in words and leaves out what there is none of (`walls of one helix, a surface extrusion of a 3D sketch's curves along the direction`).
+
+### Curves as drawn
+
+An `extrude` with `surface` and `curves` takes `curves_as_drawn` (default off): each chain of the curves runs the way its first listed curve was drawn, whichever way it bends, so the walls' faces face as the curves run. Off, an open chain runs so that it bends to the left about the sketch normal and a closed one counter-clockwise (as thin walls), a straight one as drawn. Turning a chain round turns its walls' faces over; the walls' shape is the same either way. Refused without `surface` and `curves`: `only a surface extrusion of sketch curves runs them as they were drawn`. The `.FCStd` import sets it on the surface extrusion of a Part Extrusion's splines in no plane and helices: FreeCAD's prism faces face as its edges run (the reference comparison's signed volume of the sheet).
+
 ## Free edges
 
-A surface body's open boundary is made of free edges (edges of one face only), which have no names of their own (`E{a|b}` needs two faces). The features that take free edges take them as `openings` (a surface loft's `edges` section too, see loft):
+A surface body's open boundary is made of free edges (edges of one face only), which have no names of their own (`E{a|b}` needs two faces). The features that take free edges take them as `openings` (a surface loft's `edges` section too, see [Surface lofts](../topics/feature-definitions.md#surface-lofts)):
 
 ```json
 "openings": [{"opening": {"faces": ["F3:side(c1)", "F3:side(c2)"], "index": 1},
               "faces": ["F3:side(c1)"], "at": [[10, 0, 5]]}]
 ```
 
-- `opening`: a loop of free edges as [patch](../topics/patch-stitch-and-thicken.md#patch)'s `opening` names it: the `index`-th, in the kernel's geometric order, of those whose edges bound exactly `faces`. Left out: every opening of the body.
+- `opening`: a loop of free edges as [patch](../topics/feature-definitions.md#patch)'s `opening` names it: the `index`-th, in the kernel's geometric order, of those whose edges bound exactly `faces`. Left out: every opening of the body.
 - `faces`: only the free edges that bound these faces; left out: all of the opening's.
 - `at`: of those, only the edge nearest each point (mm, the component's coordinates; with an `opening` only); left out: all. A surface of one face has one loop of free edges, all bounding that face: the points pick some of them, as an import's picks do.
 
-## offset_surface
+### Free edges as paths
 
-```json
-{"type": "offset_surface", "body": "F2.b0", "faces": ["F2:end(r{…})"], "distance": 2, "chain": false}
-```
+A path of a body's edges ([Paths](../topics/references-to-geometry.md#paths)) also takes free edges of a surface body, picked by their openings as a surface loft's section of edges picks them: `{"body": "F5.b0", "openings": [{"opening": {"faces": [...], "index": k}, "at": [[x, y, z], ...]}]}`, an entry per opening, a point per free edge (the edge nearest it), or without `at` every free edge of the opening. Named `edges` of the same body may stand beside them; the named edges and the free edges are joined end to end into the one path as any path's edges are (the named edges listed first). A free edge's piece is named after the face it bounds, as in a loft's section, so the sweep's faces from it are `side(<face>)`.
 
-A new surface body of the faces (every face of the body when `faces` is left out; with `chain` also the faces joined to them through smooth edges) moved `distance` along their normals (the faces' orientations applied; against them when negative; 0 copies them). Faces `<feature>:offset(<face>)`. The body is not changed.
+- **Where:** every path whose curves are read: a Sweep's path (Surface Sweep's Path), guide rails and auxiliary curve, a Pipe's path, a loft's rails and centre line (Surface Loft's Rail), a path pattern's path of edges, and a construction plane or point along a path ([Free edges as axes and along paths](../topics/surface-modelling.md#free-edges-as-axes-and-along-paths)).
+- **Written:** `edges` is left out when there are only free edges, and `openings` when there are none, so paths of named edges are written without `openings`. A turned design (`reorient`) turns the points with the rest.
+- **Refused in words:** a path of neither (`the path has no edges`), openings that pick no free edges (`the path's openings pick no free edges of the body`), a solid's opening (`body … has no opening along the faces …`), a point that is not finite or points without an opening (as for the surface features' `openings`).
 
-## ruled_surface
+### Free edges as axes and along paths
 
-```json
-{"type": "ruled_surface", "body": "F2.b0", "edges": ["E{…|…}"], "openings": [],
- "face": "F2:end(r{…})", "distance": 3, "mode": "tangent", "angle": 0.5,
- "direction": [0, 0, 1], "flip": false, "corners": "mitre"}
-```
+A straight free edge of a surface body (the rim an Unstitch or a deleted face leaves, a trimmed surface's cut edge) is an axis, and a construction plane or point runs along free edges.
 
-A new surface body: strips `distance` wide (more than 0) off chains of the body's edges (`edges` and the free edges of `openings` together, each run of them joined end to end a chain, open or closed; none branches). Each edge leaves the face beside it (`face` where an edge lies between two faces), and the strip goes
-
-- `normal` (the default): along that face's normal;
-- `tangent`: continuing the face, square to the edge, away from it;
-- `angle`: at `angle` (radians) from the face's normal (or from `direction` when given), turned towards the tangent mode's direction;
-- `direction`: along the fixed `direction`;
-
-and the other way with `flip`. At a sharp corner of the chain the neighbouring strips are `mitre`d (their ends lean to meet along the corner's bisector) or joined by a `round` sector turned about the corner. Faces `<feature>:ruled(<edge>)`, for a free edge `<feature>:ruled(<face>)` after the face it leaves (`#k` pieces), and `<feature>:corner(<vertex>)`; the strips are sewn into one body. Refused: no edges, a distance of 0 or less, the direction mode without `direction`, the angle mode without `angle`, a direction of no length; the kernel fails edges that branch (three at a vertex) and an edge between two faces without `face`.
-
-## extend_surface
-
-```json
-{"type": "extend_surface", "body": "F3.b0", "openings": [{"faces": ["F3:side(c1)"]}],
- "distance": 2, "mode": "natural"}
-```
-
-The body keeps its id and its faces their names: each extended face stays one face; the faces are sewn again where they meet. A face is extended where it is bounded by its surface's parameter range only (four sides, no holes), and each edge must run along a side of that range (`unsupported: …` otherwise, except Natural past trimmed boundaries, below); a solid is refused. Extending a whole periodic surface onto itself fails. A planar face trimmed inside its plane (any outline, e.g. a wall cut at a slant) is extended past straight edges of any direction instead: the plane continued away from the face up to the line `distance` from each edge and parallel to it, joined to the face as one face (every mode alike); past a curved edge of such a face it takes the path past trimmed boundaries (below). A side is square to its edge where the neighbour cannot be continued: it turns back into the face (a reflex corner) or meets the end line at less than 15 degrees, or the strip's two sides would cross before the end line.
-
-Past trimmed boundaries (GitHub mitcad/the rounded corners of an offset shell's outer rim): with `natural`, a curved face trimmed inside its surface's parameter range, or an edge that does not run along a side of that range, is no longer refused. The surface is continued as it runs (an analytic surface is itself, a B-spline or Bezier its end spans' polynomials carried on exactly, an offset surface the offset of its basis continued; a sphere stops at its poles, `unsupported: extend past where the face's surface ends`), and from each point of a picked edge a geodesic of the surface runs square to the edge for `distance`: the new end edge goes through their ends. The face keeps its other edges, so its trims elsewhere stay; the sides of a run of picked edges continue the face's neighbouring edges along the surface (square to the edge where the planar path's sides are square), and picked edges of one face that meet at a corner meet in a mitre (an inner corner, or one of less than 30 degrees, is `unsupported`). A planar face trimmed inside its plane takes this path past a curved edge, in every mode (the plane continues as itself). `tangent` and `curvature` keep the refusal for curved faces. Faces extended along their sides as before and faces extended this way are sewn together; where the far corners of two neighbouring faces' extensions lie apart by up to 0.01 mm (two surfaces tangent along their shared edge, each continued its own way), the sewing takes that gap.
-
-## trim_surface
-
-```json
-{"type": "trim_surface", "body": "F3.b0", "tool": "F4", "offset": 2, "extend": true,
- "keep": [[50, -1, 4]]}
-{"type": "trim_surface", "body": "F3.b0", "tool": {"sketch": "F5", "curves": ["c1", "c4"]},
- "direction": [0, 0, 1], "keep": [[10, 5, 0]]}
-```
-
-A surface body cut by `tool` and only the pieces kept that the `keep` points (mm, the component's coordinates; at least one) pick, the piece nearest each. The tool is `split_face`'s (Face features): a plane (moved `offset` along its normal), a face of any body (continued along its surface with `extend`, the default), a body, or sketch curves, open or closed, swept both ways along `direction` (the sketch's normal when left out; with `extend`, open chains that do not reach across the body are lengthened first, as `split_body`'s). Pieces are the faces cut apart and joined again where their edges meet away from the tool. The body keeps its id and its faces their names (`#k` for the pieces of one face). Refused: a solid (`Split Body divides solids`), the body as its own tool, no keep point; the kernel fails a tool that does not cut the surface apart.
-
-## untrim_surface
-
-```json
-{"type": "untrim_surface", "body": "F8.b0", "face": "F8:end(r{…})", "holes": true,
- "outer": false, "in_place": false}
-```
-
-A face restored towards its surface: `holes` (the default) takes its holes away, `outer` puts its outer boundary back at the surface's own bounds (a surface without bounds, such as a plane or a cylinder, at the face's span); at least one of them. The face may be of a solid or a surface body; the result is a new surface body of one face, `<feature>:untrim(<face>)`. With `in_place` the face of a surface body is untrimmed where it is: the body and the face keep their names (a solid is refused).
-
-## unstitch
-
-```json
-{"type": "unstitch", "body": "F1.b0", "faces": ["F1:end(r{…})"]}
-```
-
-A body taken apart into surface bodies: each face in `faces` its own new body (`<feature>.b0`, `.b1`, … in the order named) and the faces left one surface body that keeps the body's id. Without `faces` every face comes apart: the first stays the body, each other one a new body. A solid comes apart into surfaces; the faces keep their names.
-
-## reverse_normal
-
-```json
-{"type": "reverse_normal", "body": "F3.b0", "faces": []}
-```
-
-The surface body's faces in `faces` (every face when left out) turned over: their normals point the other way, which decides the side [thicken](../topics/patch-stitch-and-thicken.md#thicken), [offset_surface](../topics/surface-modelling.md#offset_surface) and the ruled surface's normal mode go to. The body and the faces keep their names. A solid is refused (its normals point out of its material).
+- **The axis of a revolution or a helix** (`revolve`'s and `helix`'s `axis`: Surface Revolve and Surface Helix, the solid ones too): beside every other reference (a sketch line, an origin or construction axis, a straight or circular edge, a face round about an axis, a fixed axis), one free edge in the form a path's free edges have, without named edges: `{"body": "F1.b0", "openings": [{"opening": {"faces": [...]}, "at": [[x, y, z]]}]}`. The openings must pick exactly one free edge, a straight one; the axis runs along it from its start to its end as the kernel gives the edge (Flip or a negative angle turns the other way, as for a named edge). The edge is found again on every recompute, on the body as the feature reads it (another component's moved into its coordinates). Written back as read; other references keep their forms. A turned design (`reorient`) turns the points with the rest.
+- **Refused in words:** openings that pick several free edges (`the axis's openings pick more than one free edge: pick a single straight one`), a curved one (`the free edge picked as the axis is not straight`), none (`the axis's openings pick no free edge of the body`; `the axis picks no free edge` for an empty list), an opening the body does not have (`body … has no opening along the faces …`), named `edges` beside the openings (`an axis of open edges is one free edge, without named edges beside it`), a mesh body.
+- **Along a path** (`construction_plane`'s and `construction_point`'s `along_path`, and the plane's `normal_at_point`): a path of a body's edges with `openings` ([Paths](../topics/feature-definitions.md#paths)).
 
 ## Chains of edges
 
 Blend Surface, Boundary Surface and Match Surface take chains of a body's edges: `body`, named `edges` and free edges of `openings` ([Free edges](../topics/surface-modelling.md#free-edges)) that join end to end into one chain (open or closed), and `face` (`target_face` for a match), the face beside the chain where an edge lies between two faces (else each edge's one face; needed for G1 and G2 only). The body may be a surface body or a solid; it is not changed unless the feature says so.
 
-## blend_surface
+## Sketches on general cones and cylinders
 
-```json
-{"type": "blend_surface",
- "from": {"body": "F2.b0", "openings": [{"opening": {"faces": ["F2:side(c1)"]}, "at": [[10, 0, 5]]}],
-          "continuity": "g1", "bulge": 0},
- "to": {"body": "F4.b0", "edges": ["E{F4:bottom|F4:side0}"], "face": "F4:side0", "continuity": "g2"},
- "stitch": false, "reverse_pairing": false}
-```
+A sketch's `{"face", "body", "developed": {…}}` plane also takes a face that is neither a cylinder nor a cone of revolution but unrolls flat, of a solid or a surface body:
 
-A new surface body of one face `<feature>:blend` bridging the chains `from` and `to` (both open or both closed; a closed pair starts the second where it is nearest the first's start). Each end leaves its chain through the edges (`g0`: straight towards the other end), tangent to the face beside it (`g1`, the default) or also curved as it (`g2`), with a speed of the chord between the chains times `1 + bulge` (`bulge` 0 the plain bridge, more fuller, down to -0.9 flatter). The chains are sampled by length (about a station a millimetre, 16 to 200) and the surface, cubic across (quintic with a `g2` end), is fitted through the stations: its edges lie within a few micrometres of the chains. With `stitch` the blend is sewn onto both bodies within 0.01 mm, into `from`'s body, which keeps its id; `to`'s body (when another) is consumed and no new body is made. With `reverse_pairing` (default false) two open chains meet at the other corners than the automatic pairing gives (the pair of ends whose distances add up to less); each end keeps its own face and continuity. Closed chains keep their seam matching.
+- a general cone: straight lines through one apex (a loft from an arc to a point);
+- a general cylinder: parallel straight lines (an extruded open curve).
 
-## boundary_surface
+The development itself is the model's: the length along the curve across the lines, kept by the unrolling, and the distance along the lines. Its frame is the face's tangent plane at the middle, `y` along the face's line there (away from the apex, or along the lines counted towards +Z, else +Y, else +X), `x` across it; `developed.angle` is unused. The refusals:
 
-```json
-{"type": "boundary_surface", "boundary": [
-   {"sketch": "F1", "curves": ["c1", "c2"], "continuity": "g1"},
-   {"body": "F3.b0", "openings": [{"opening": {"faces": ["F3:side(c1)"]}}], "continuity": "g1"}]}
-{"type": "boundary_surface", "u": [{"sketch": "F1", "curves": ["c1"]}, {"point": [5, 5, 10]}]}
-{"type": "boundary_surface", "u": [{"sketch": "F1", "curves": ["c1"]}, {"sketch": "F1", "curves": ["c3"]}],
- "v": [{"sketch": "F1", "curves": ["c2"]}, {"sketch": "F1", "curves": ["c4"]}]}
-```
+- a flat face: "the sketch's face is flat, neither cylindrical nor conical: sketch on it as on a plane";
+- a face that bends in two directions (a sphere, a torus, a free-form face): "the sketch's face bends in two directions, so it cannot be unrolled flat: …";
+- straight lines that twist: "the sketch's face is made of straight lines but twists along them, so it cannot be unrolled flat";
+- a kernel without `face_rulings`: "the sketch's face is neither cylindrical nor conical".
 
-A new surface body of one face `<feature>:boundary`. Each curve is a chain of sketch curves (`sketch`, `curves`, `chain`), a chain of edges ([Chains of edges](../topics/surface-modelling.md#chains-of-edges)), the curve of a curve feature (`feature`: in `u` and `v`, Network curves of curve features; in a loop and among its guides too, whole at G0: Fill a Loop through curve features) or a `point`, one of them.
+The `sketch` and `sketch_surface` queries' `surface` has `kind` `general_cone` or `general_cylinder`, `axis` the face's line at the origin, `radius` the face's size and a `lattice`: `{"from": [x, y], "to": [x, y], "count": n, "points": […], "normals": […]}`, `n` by `n` sketch points from `from` to `to`, row by row along `x`, with their points on the face and outward normals, which the view draws between. The rays and the curves' polylines are the model's exact map.
 
-- `boundary`: a closed loop of curves in order (one closed chain, or chains end to end), filled (`BRepOffsetAPI_MakeFilling`). Each meets the face beside its edges, or along sketch curves the sketch's plane, with its `continuity` (`g0`, the default, `g1`, `g2`). No points. See [A loop through several sketches](../topics/a-loop-through-several-sketches.md); chains of edges of several bodies, each with its own continuity, close the loop where their ends lie within 0.01 mm: see A loop over the edges of several bodies.
-- `guides` (with `boundary` only): sketch curves, or curve features' curves, inside the loop that the face runs through without being bounded or split by them; see [Guide curves of a loop](../topics/guide-curves-of-a-loop.md).
-- `u` (two or more) and `v` (none, or two or more): a network. Without `v` the surface is lofted through `u` in order, the first or the last of which may be a point (a cone-like patch); with `v` it runs through every curve each way (`GeomFill_Gordon`: a Coons patch of two each way), every `u` crossing every `v`; curves that run on past the outer crossing curves are cut back to their crossings first, and a pair that does not meet is named in the failure's detail (see [A network whose curves run on past their crossings](../topics/a-network-whose-curves-run-on-past-their-crossings.md)). No points with `v`. The outer curves (the first and the last of `u`, and of `v` when given) may meet a face with their `continuity` (`g1`, `g2`): edges the face beside them (`face` where an edge lies between two), sketch curves and a feature's curve the face `to_face` names (`{"body", "face"}`, a face of a solid or a surface body along the curve); see A network meeting faces along its outer curves. An inner curve has no continuity.
-- Refused: both forms, a curve of none or several kinds, a point in a loop or among crossing curves, one crossing curve, a feature that makes no curve, a continuity on an inner curve of a network, a network's sketch curve or feature's curve with `g1` or `g2` but no `to_face`, a `to_face` with `g0`, on edges, in a loop or on a guide; in a loop, a feature's curve with a continuity, listed twice, or both a boundary curve and a guide.
+Features on such a sketch:
 
-## match_surface
-
-```json
-{"type": "match_surface", "body": "F5.b0", "face": "F5:side(c1)", "target": "F7.b0",
- "edges": ["E{F7:bottom|F7:side2}"], "target_face": "F7:side2", "continuity": "g2"}
-```
-
-A face of a surface body (`face`; left out: the body's only face) rebuilt against a chain of `target`'s edges (another body): the side of the face nearest the chain moves onto it, meeting the face beside the chain through it (`g0`), tangent (`g1`) or also curved as it (`g2`, the default), while the opposite side stays where it was. The face is resampled with the changes fading across it (quintic blends, no change at the opposite side) and fitted again, its slopes across held at both sides. The face must be bounded by its surface's parameter range alone (four sides, no holes; `unsupported: …` otherwise); a closed chain is not supported. The body keeps its id and the face its name; its faces are sewn again within 0.001 mm (neighbours along the moved sides come apart). A solid is refused.
-
-## fair_surface
-
-```json
-{"type": "fair_surface", "body": "F6.b0", "faces": ["F6:boundary"], "strength": 1, "iterations": 1,
- "keep_edges": true, "tolerance": 0.1}
-```
-
-The B-spline faces among `faces` (every face when left out) smoothed: each step moves the inner control points `strength` (more than 0, at most 1) of a damped bi-Laplacian step towards a net of less bending, for `iterations` steps (1 to 1000), none farther than `tolerance` (a parameter, mm, more than 0) from where it was. The boundary row of control points stays, so the faces keep meeting their neighbours; with `keep_edges` (the default) the row next to it stays too, so they keep their tangents there. Faces of other surface types are fair already and stay as they are; a faired face must be bounded by its surface's parameter range alone. The body keeps its id and the faces their names. A solid is refused.
-
-The `.solidcraft` import maps SolidCraft's surface blend, boundary patch, network, match and fair to these (core/import-solidcraft/docs/solidcraft.md).
+- Extrude and Emboss raise or sink the profiles along the face's normals (the regions' loops as 3D curves on the face, the top on the face's offset surface, the walls between). A taper and Emboss's offsets work there too ([Emboss on a sketch on a curved face](../topics/feature-definitions.md#emboss-on-a-sketch-on-a-curved-face)).
+- Extrude's `taper` (a `distance` extent) tilts the walls from the face's normals as Emboss's `taper_angle` does: positive widens the profiles away from the face. Extrude's taper is taken on a sketch on any curved face with a `distance` extent.
+- Extrude's `wrap` wraps onto a cylinder or a cone only and has no projection, so it takes one face (Emboss's `more_faces` has no Extrude counterpart).
+- Split Face cuts the face with bands built from the curves moved along the face's normals to both sides.
+- Sweep and Pipe take the curves as 3D curves on the face, as on a cylinder.
+- A decal's face may be a general cone or cylinder: the `decals` query's `surface` is `general_cone` or `general_cylinder`, its `center` and `angle` in the face's development as a sketch on it has it (the origin at the face's middle), the grid laid through the development (in pieces of at most 6 degrees of the face's tightest bend under the decal), once round a closed face at most. A face that does not unroll flat is refused in words (`a decal goes on a face that unrolls flat; this face bends in two directions`, `… twists along its straight lines`).

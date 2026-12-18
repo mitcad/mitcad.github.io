@@ -2,14 +2,14 @@
 
 Adds a contact set: occurrences whose bodies stop each other's motion.
 
-A command of [Motion studies and contact sets](../topics/motion-studies-and-contact-sets.md). Run as `{"cmd": "add_contact_set", …}`.
+A command of [Motion studies and contact sets › Motion study and contact set commands and queries](../topics/motion-studies-and-contact-sets.md#motion-study-and-contact-set-commands-and-queries). Run as `{"cmd": "add_contact_set", …}`.
 
 ## Fields
 
 | Field | Type | Unit | Default | Required | Description |
 |---|---|---|---|---|---|
 | `occurrences` | array of string |  |  | yes | Its occurrences (paths of uids or names) |
-| `name` | string |  |  | no | Its name, unique; default the next Contact Set <n> |
+| `name` | string |  |  | no | Its name, unique; default the next Contact<n> (Contact1, Contact2, ...) |
 | `suppressed` | boolean |  | `false` | no | Suppressed |
 
 ## Example
@@ -29,4 +29,4 @@ A command of [Motion studies and contact sets](../topics/motion-studies-and-cont
 
 name.
 
-`name`
+`name`; undo step `Add Contact1`

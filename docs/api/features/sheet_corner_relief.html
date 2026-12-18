@@ -7,11 +7,11 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="sheet_corner_relief"><code>sheet_corner_relief</code></h1>
-<p><code>sheet_corner_relief</code> relieves the junction of two bends.</p>
-<p>A feature definition of type <code>sheet_corner_relief</code> is the <code>def</code> of <a href="../commands/add_feature.html">add_feature</a> and <a href="../commands/edit_feature.html">edit_feature</a>, and what the <code>feature</code> query gives; its section: <a href="../topics/sheet-unfold-refold-and-flat-pattern.html#corner-relief">Sheet Unfold, Refold and Flat Pattern › Corner relief</a>.</p>
+<p>Corner Relief relieves the junction of two bends.</p>
+<p>A feature definition of type <code>sheet_corner_relief</code> is the <code>def</code> of <a href="../commands/add_feature.html">add_feature</a> and <a href="../commands/edit_feature.html">edit_feature</a>, and what the <code>feature</code> query gives; its section: <a href="../topics/feature-definitions.html#sheet_corner_relief">Feature definitions › sheet_corner_relief</a>.</p>
 <h2 id="fields">Fields</h2>
 <p>The section below describes its fields.</p>
 <h2 id="example">Example</h2>
@@ -38,10 +38,19 @@
   }
 }</code></pre>
 <h2 id="in-the-reference">In the reference</h2>
+<p>Corner Relief relieves the junction of two bends.</p>
 <pre><code class="language-json">{&quot;type&quot;:&quot;sheet_corner_relief&quot;,&quot;body&quot;:&quot;F3.b0&quot;,
  &quot;bends&quot;:[{&quot;feature&quot;:&quot;F4&quot;,&quot;slot&quot;:0},{&quot;feature&quot;:&quot;F5&quot;,&quot;slot&quot;:0}],
  &quot;relief&quot;:{&quot;type&quot;:&quot;round&quot;,&quot;width&quot;:6,&quot;depth&quot;:2}}</code></pre>
-<p><code>sheet_corner_relief</code> relieves the junction of two bends. The junction is found with a panel held and the bends developed into its plane: the panel both bends leave (<code>panel</code> selects it when they share several). Bends that leave no common panel (their panels meet through planar seams, other panels or bends) are developed together with every bend on the seam path between them, holding the panel next to the first bend on the shortest such path, or <code>panel</code>, which must then join one of the two bends (&quot;joins neither&quot; otherwise). <code>s</code> measures distance from the tangent line through which the development reaches a bend (the one on the common panel) into its strip; the <code>s = 0</code> lines meet at the junction <code>J0</code> and the centrelines (<code>s = BA/2</code>) at <code>C</code>, which does not depend on that choice. The relief is cut from all material in the panel's developed plane exactly as <code>sheet_cut</code> does, then the input configuration returns. <code>relief</code> overrides the rules' <code>corner_relief</code>:</p>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>body</code></td><td>The sheet body.</td></tr>
+<tr><td><code>bends</code></td><td>The two bends whose junction is relieved.</td></tr>
+<tr><td><code>panel</code></td><td>The panel held while the junction is developed: one both bends leave, needed only when they share several; without a common panel, one joining either bend (default: the panel next to the first bend on the seam path to the second).</td></tr>
+<tr><td><code>relief</code></td><td>Overrides the rules' <code>corner_relief</code>: <code>round</code>, <code>rectangular</code> or <code>tear</code>.</td></tr>
+</tbody></table></div>
+<p>The junction is found with a panel held and the bends developed into its plane: the panel both bends leave. Bends that leave no common panel (their panels meet through planar seams, other panels or bends) are developed together with every bend on the seam path between them, holding the panel next to the first bend on the shortest such path, or <code>panel</code>, which must then join one of the two bends (&quot;joins neither&quot; otherwise). <code>s</code> measures the distance from the tangent line through which the development reaches a bend (the one on the common panel) into its strip; the <code>s = 0</code> lines meet at the junction <code>J0</code> and the centrelines (<code>s = BA/2</code>) at <code>C</code>, which does not depend on that choice. The relief is cut from all material in the panel's developed plane exactly as <code>sheet_cut</code> does, then the input configuration returns.</p>
 <div class="table"><table>
 <thead><tr><th><code>type</code></th><th>Removed region</th></tr></thead>
 <tbody>
@@ -49,8 +58,33 @@
 <tr><td><code>rectangular</code></td><td>the crossing of two bands of width <code>width</code> centred on the two centrelines: for perpendicular bends the square of side <code>width</code> centred at <code>C</code> with sides along both bends' developed directions, otherwise the parallelogram with sides parallel to both bend lines and <code>width</code> across each strip (area <code>width^2 / sin(angle)</code>)</td></tr>
 <tr><td><code>tear</code></td><td>exactly the crossing zone <code>0 &lt;= s1 &lt;= BA1</code>, <code>0 &lt;= s2 &lt;= BA2</code>, the minimum separation of the two bend zones; no size</td></tr>
 </tbody></table></div>
-<p><code>depth</code> is used by bend reliefs only. Relief curves are generated curves of the feature (<code>F&lt;relief&gt;/g&lt;k&gt;</code>) and keep that provenance through later cuts, Unfold and Refold. Parallel bends (no junction), bends not connected through registered seams, a relief that removes a whole panel or strip (the flange is too short for it) or disconnects the sheet, and one reaching a seam of a third, folded bend fail. A relief that removes nothing gives a warning.</p>
+<p><code>depth</code> is used by bend reliefs only. A corner relief is never <code>slit</code>: <code>A corner relief is Rectangular, Round or Tear: the slit of a bend relief's Tear does not relieve a corner.</code> Relief curves are generated curves of the feature (<code>F&lt;relief&gt;/g&lt;k&gt;</code>) and keep that provenance through later cuts, Unfold and Refold.</p>
+<p>Refused: parallel bends (no junction), bends not connected through registered seams, a relief that removes a whole panel or strip (the flange is too short for it) or disconnects the sheet, and one reaching a seam of a third, folded bend. A relief that removes nothing warns <code>the corner relief removes no material at the junction</code>.</p>
+<h4 id="corner-relief-the-rules-relief-at-flange-corners">Corner Relief: the rules' relief at flange corners</h4>
+<p>A <code>sheet_flange</code> whose bend meets another bend at a corner cuts the rules' <code>corner_relief</code> there itself, in the face both bends leave, developed as <code>sheet_corner_relief</code> develops it. The corners are:</p>
+<ul>
+<li>a flange on the next edge of a corner from an earlier one: its trim cuts the earlier bend back to its own tangent line, and the two bends' seams on the face end at the same point (any bend of the sheet whose seam on the face ends where the flange's bend's seam ends, the two not parallel);</li>
+<li>the corners between the edges of a flange on several edges (not a corner across a recorded gap, whose bends leave no common face), and where one of its bends meets another flange's bend in the same way.</li></ul>
+<p>Such a corner leaves the bends' crossing zone open: the earlier bend ends at the later bend's tangent line and the later bend runs to the earlier one's. A flange on several edges opens its corners the same way: at a corner between two of its edges on one face, each bend runs on to the other bend's tangent line rather than ending where it clears the corner's bisecting plane (half the Corner Gap off it), as far as its wall covers it (with a Corner Gap above <code>sqrt2 r</code> at a square corner the wall's root ends first, and the bend with it). The walls keep their miters and gaps. A reflex corner of the face, a bend past a half turn, or a corner where the other tangent line would end the bend sooner keep the bisecting plane's end.</p>
+<p>The relief at a flange corner is measured from <code>J0</code>, where the two tangent lines on the face meet (the inner corner of the crossing zone), outward, not centred at <code>C</code> inside a zone that holds no material:</p>
+<div class="table"><table>
+<thead><tr><th><code>type</code></th><th>At a flange corner</th></tr></thead>
+<tbody>
+<tr><td><code>tear</code></td><td>nothing more: the two bends meet at <code>J0</code></td></tr>
+<tr><td><code>rectangular</code></td><td>the crossing zone grown by <code>width</code> toward the face, <code>-width &lt;= s1 &lt;= BA1</code>, <code>-width &lt;= s2 &lt;= BA2</code>: each bend ends <code>width</code> short of the other's tangent line, and the face loses a square of side <code>width</code> at its corner (a parallelogram at an oblique corner), <code>width^2 + width (BA1 + BA2)</code> at a square corner</td></tr>
+<tr><td><code>round</code></td><td>a disc of diameter <code>width</code> centred at <code>J0</code>: a quarter of it from the face's corner and the end of each bend beside it, <code>3 pi width^2 / 16</code> at a square corner while <code>width / 2 &lt;= BA</code></td></tr>
+</tbody></table></div>
+<p>Every width cuts, the narrower ones too, so the three types differ at every corner: against Tear, a square corner loses <code>width^2 + width (BA1 + BA2)</code> of flat area for Rectangular and <code>3 pi width^2 / 16</code> for Round. The relief follows rule edits on recompute. The Corner Relief feature's own shapes are those centred at <code>C</code> (above).</p>
+<p>The relief is not cut:</p>
+<ul>
+<li>when the rules' <code>flange_corner_relief</code> is not true (<a href="../topics/feature-definitions.html#sheet_rules">sheet_rules</a>);</li>
+<li>when the rules' <code>process</code> is not metal;</li>
+<li>by a flange with a <code>relief</code> of its own, or at a bend whose flange, bend or fold has one (those corners stay as they are);</li>
+<li>at a corner whose two bends a <code>sheet_corner_relief</code> names: that feature relieves the corner instead. The flange reads the definitions of the Corner Relief features that name its bends (they come later in the timeline), so adding, editing, suppressing or deleting one evaluates the flange again. A flange on several edges does not open that corner either: its bends end at the bisecting plane there;</li>
+<li>at a reflex corner of the face (the bends run on past each other's tangent lines).</li></ul>
+<p>Its outline is the flange's generated curves <code>g90</code> to <code>g93</code> of its first corner, <code>g190</code> on for the next. A relief that removes a whole face, bend or wall, or that reaches a seam of a third folded bend, makes the flange fail: <code>… The Corner Relief of the sheet rules does not fit at this flange's corner: make Corner Relief Width smaller, or give the flange a relief of its own</code>. Imported designs set <code>flange_corner_relief</code> to false and keep the file's corners.</p>
+<p>The same corner relief is cut where a Corner Seam's trimmed bend meets a bend of the other wall (<a href="../topics/feature-definitions.html#sheet_corner_seam">sheet_corner_seam</a>).</p>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

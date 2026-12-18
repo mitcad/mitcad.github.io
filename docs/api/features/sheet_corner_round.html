@@ -7,16 +7,52 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="sheet_corner_round"><code>sheet_corner_round</code></h1>
-<p>The feature type <code>sheet_corner_round</code>.</p>
-<p>A feature definition of type <code>sheet_corner_round</code> is the <code>def</code> of <a href="../commands/add_feature.html">add_feature</a> and <a href="../commands/edit_feature.html">edit_feature</a>, and what the <code>feature</code> query gives.</p>
+<p>Rounds corners of a sheet's developed outline through its thickness (the Corner Round command): the corners are those of <code>sheet_corner_chamfer</code>, with <code>radius</code> (a slot) instead of <code>distances</code>.</p>
+<p>A feature definition of type <code>sheet_corner_round</code> is the <code>def</code> of <a href="../commands/add_feature.html">add_feature</a> and <a href="../commands/edit_feature.html">edit_feature</a>, and what the <code>feature</code> query gives; its section: <a href="../topics/feature-definitions.html#sheet_corner_round">Feature definitions › sheet_corner_round</a>.</p>
 <h2 id="fields">Fields</h2>
 <p>The section below describes its fields.</p>
 <h2 id="example">Example</h2>
-<p>The reference has no example of it.</p>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;add_feature&quot;,
+  &quot;def&quot;: {
+    &quot;body&quot;: &quot;F3.b0&quot;,
+    &quot;corners&quot;: [
+      {
+        &quot;incoming&quot;: {
+          &quot;segment&quot;: &quot;c1[c4,c2]&quot;,
+          &quot;sketch&quot;: &quot;F2&quot;,
+          &quot;type&quot;: &quot;sketch&quot;
+        },
+        &quot;outgoing&quot;: {
+          &quot;segment&quot;: &quot;c2[c1,c3]&quot;,
+          &quot;sketch&quot;: &quot;F2&quot;,
+          &quot;type&quot;: &quot;sketch&quot;
+        },
+        &quot;panel&quot;: {
+          &quot;feature&quot;: &quot;F3&quot;,
+          &quot;slot&quot;: 0
+        }
+      }
+    ],
+    &quot;radius&quot;: 2,
+    &quot;type&quot;: &quot;sheet_corner_round&quot;
+  }
+}</code></pre>
+<h2 id="in-the-reference">In the reference</h2>
+<pre><code class="language-json">{&quot;type&quot;: &quot;sheet_corner_round&quot;, &quot;body&quot;: &quot;F3.b0&quot;,
+ &quot;corners&quot;: [{&quot;panel&quot;: {&quot;feature&quot;: &quot;F3&quot;, &quot;slot&quot;: 0},
+   &quot;incoming&quot;: {&quot;type&quot;: &quot;sketch&quot;, &quot;sketch&quot;: &quot;F2&quot;, &quot;segment&quot;: &quot;c1[c4,c2]&quot;},
+   &quot;outgoing&quot;: {&quot;type&quot;: &quot;sketch&quot;, &quot;sketch&quot;: &quot;F2&quot;, &quot;segment&quot;: &quot;c2[c1,c3]&quot;}}],
+ &quot;radius&quot;: 2}</code></pre>
+<p>Rounds corners of a sheet's developed outline through its thickness (the Corner Round command): the corners are those of <code>sheet_corner_chamfer</code>, with <code>radius</code> (a slot) instead of <code>distances</code>. Incoming and outgoing follow the directed material contour and meet at one vertex; optional <code>incoming_piece</code>/<code>outgoing_piece</code> disambiguate source pieces; saved <code>corner_slots</code> keep removed selections as tombstones. The corners' common rules (a corner beside a bend, corners that take a whole boundary, convex and concave corners, the refusals) are the sheet-metal reference's, in the section that holds <code>sheet_corner_chamfer</code> (<a href="../topics/feature-definitions.html#sheet_flange">Folded sheet features</a>). The thickness edge each corner lies on: the <code>sheet_corner_edges</code> query.</p>
+<ul>
+<li>A round's corner lies between two straight boundaries, or between a straight side and an arc of a circle (a round notch meeting a panel's straight end): the round's circle is tangent to the straight side within it and to the arc's circle within the arc, in the smaller angle the two leave the corner at (outside the arc's circle where the material lies outside it, inside where it lies inside). Refused where no single such circle fits (<code>sheet corner exceeds its adjacent material boundaries</code>). A chamfer needs two straight sides.</li>
+<li>A corner may take a whole adjacent boundary, to its far vertex; a longer one is refused, unless the contour continues on an arc beyond it: then a round takes that side whole and is tangent to the arc.</li>
+<li>An ordinary Fillet of constant radii on a sheet's thickness edges at panel corners rounds them as this feature does (<a href="../topics/feature-definitions.html#sheet-corners-away-from-bends">Sheet corners away from bends</a>).</li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

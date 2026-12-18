@@ -2,7 +2,7 @@
 
 Gives the colored bands that the filament changes paint on the printed bodies, as the view draws them while the changes are edited.
 
-A query of [Filament changes at print heights › Filament changes at planes and faces](../topics/filament-changes-at-print-heights.md#filament-changes-at-planes-and-faces). Asked as `{"query": "filament_change_preview", …}`.
+A query of [Filament changes at print heights](../topics/filament-changes-at-print-heights.md). Asked as `{"query": "filament_change_preview", …}`.
 
 ## Fields
 

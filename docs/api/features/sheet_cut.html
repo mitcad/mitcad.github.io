@@ -7,13 +7,20 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="sheet_cut"><code>sheet_cut</code></h1>
-<p>A developed <code>sheet_cut</code> (the Type Profiles, Cut across bends) took a sketch on the front or the back surface of its <code>stationary</code> panel only; a sketch on a plane between a channel's two flanges was…</p>
-<p>A feature definition of type <code>sheet_cut</code> is the <code>def</code> of <a href="../commands/add_feature.html">add_feature</a> and <a href="../commands/edit_feature.html">edit_feature</a>, and what the <code>feature</code> query gives; its section: <a href="../topics/sheet-cut-from-a-sketch-parallel-to-its-face-on-one-face-or-two.html">Sheet Cut from a sketch parallel to its face, on one face or two</a>.</p>
+<p>Sheet Cut removes material of a sheet-metal body through its thickness.</p>
+<p>A feature definition of type <code>sheet_cut</code> is the <code>def</code> of <a href="../commands/add_feature.html">add_feature</a> and <a href="../commands/edit_feature.html">edit_feature</a>, and what the <code>feature</code> query gives; its section: <a href="../topics/feature-definitions.html#sheet_cut">Feature definitions › sheet_cut</a>.</p>
 <h2 id="fields">Fields</h2>
-<p>The section below describes its fields.</p>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>developed</code></td><td></td><td></td><td></td><td>no</td><td>(the default; Type Profiles): closed regions of sketches cut through the sheet with the named bends developed, so the cut follows the material across bends;</td></tr>
+<tr><td><code>straight</code></td><td></td><td></td><td></td><td></td><td>(Type Straight): an extrusion's cut, the profiles swept along the sketch's normal and cut from the folded sheet;</td></tr>
+<tr><td><code>plane</code></td><td></td><td></td><td></td><td></td><td>(Type To Plane): the free ends of flat faces trimmed to a plane.</td></tr>
+</tbody></table></div>
+<p>Lengths are in mm and angles in radians; every length, angle, count and factor is a value (a number or an expression). A blank Required means the reference does not say; <code>type</code> is always required.</p>
 <h2 id="example">Example</h2>
 <pre><code class="language-json">{
   &quot;cmd&quot;: &quot;add_feature&quot;,
@@ -23,40 +30,85 @@
       {
         &quot;feature&quot;: &quot;F4&quot;,
         &quot;slot&quot;: 0
-      },
-      {
-        &quot;feature&quot;: &quot;F5&quot;,
-        &quot;slot&quot;: 0
       }
     ],
     &quot;profiles&quot;: [
       {
         &quot;region&quot;: &quot;r{c1[c4,c2],c2[c1,c3],c3[c2,c4],c4[c3,c1]}&quot;,
-        &quot;sketch&quot;: &quot;F7&quot;
+        &quot;sketch&quot;: &quot;F8&quot;
       }
     ],
-    &quot;second_stationary&quot;: {
-      &quot;feature&quot;: &quot;F5&quot;,
-      &quot;slot&quot;: 0
-    },
     &quot;stationary&quot;: {
-      &quot;feature&quot;: &quot;F4&quot;,
+      &quot;feature&quot;: &quot;F3&quot;,
       &quot;slot&quot;: 0
     },
     &quot;type&quot;: &quot;sheet_cut&quot;
   }
 }</code></pre>
 <h2 id="in-the-reference">In the reference</h2>
-<pre><code class="language-json">{&quot;type&quot;:&quot;sheet_cut&quot;,&quot;body&quot;:&quot;F3.b0&quot;,&quot;stationary&quot;:{&quot;feature&quot;:&quot;F4&quot;,&quot;slot&quot;:0},
- &quot;second_stationary&quot;:{&quot;feature&quot;:&quot;F5&quot;,&quot;slot&quot;:0},
- &quot;open_bends&quot;:[{&quot;feature&quot;:&quot;F4&quot;,&quot;slot&quot;:0},{&quot;feature&quot;:&quot;F5&quot;,&quot;slot&quot;:0}],
- &quot;profiles&quot;:[{&quot;sketch&quot;:&quot;F7&quot;,&quot;region&quot;:&quot;r{c1[c4,c2],c2[c1,c3],c3[c2,c4],c4[c3,c1]}&quot;}]}</code></pre>
-<p>A developed <code>sheet_cut</code> (the Type Profiles, Cut across bends) took a sketch on the front or the back surface of its <code>stationary</code> panel only; a sketch on a plane between a channel's two flanges was refused (&quot;the cut sketch … is not on a surface of the developed …&quot;), so a cutout dimensioned once on the channel's mid-plane could not be cut across a flange's bend, and not into both flanges at once.</p>
+<p>Sheet Cut removes material of a sheet-metal body through its thickness. Its <code>mode</code> (the panel's Type) is one of three:</p>
 <ul>
-<li><strong>A sketch on any parallel plane.</strong> Each sketch may lie on the <code>stationary</code> panel or on any plane parallel to it: in front of it, behind it, inside the material or between two walls (<code>sketch_parallel_map</code>). Its profiles are projected along the panel's normal into the panel's chart, which is the same map a sketch on the face had, and cut as before: the bends of <code>open_bends</code> developed, every chart in the panel's developed plane trimmed, the input configuration restored. A cut from a parallel plane therefore takes exactly what the same profiles drawn on the face take, across bends too; the Flat Pattern, Unfold and Refold follow it as they follow any developed cut. A sketch that is not parallel to the face is refused: &quot;the cut's sketch is not parallel to the face it cuts: draw it on that face or on a plane parallel to it&quot;.</li>
-<li><strong>A second face.</strong> <code>second_stationary</code> (optional; saved only when set) names a second flat panel, such as the other flange of a U-channel. The same profiles are projected onto it along its normal and cut there, after the first face, in the second panel's developed plane. Each bend of <code>open_bends</code> is developed with the face nearer to it through the sheet's seams (counted in material domains crossed; the first face on a tie or when neither reaches it, <code>bends_by_panel</code>), so a channel's flanges each open the bend that joins them to the web. Every sketch must be parallel to both faces. Refused: the same panel twice (&quot;the sheet cut's two faces are the same face&quot;), two faces in one plane (&quot;… lie in one plane: one of them cuts both&quot;), a second face on a lofted flange's sheet, and <code>second_stationary</code> with the modes <code>straight</code> and <code>plane</code>. Profiles that reach one face only give the warning &quot;the cut profiles do not reach the material of one of its two faces&quot;; profiles that reach neither keep the old warning.</li>
-<li><strong>Unchanged.</strong> <code>sketch_surface_map</code>, which Perforate, Bead and Punch use, still takes a sketch on the front or back surface only; Sheet Cut's Types Straight (also with Symmetric) and To Plane, cuts without <code>second_stationary</code> and those the imports make read and evaluate as before. Patterns and mirrors repeat a developed cut's material change whatever plane its sketch lies on, and an edit of the sketch's plane offset leaves such a cut as it was.</li></ul>
+<li><code>developed</code> (the default; Type Profiles): closed regions of sketches cut through the sheet with the named bends developed, so the cut follows the material across bends;</li>
+<li><code>straight</code> (Type Straight): an extrusion's cut, the profiles swept along the sketch's normal and cut from the folded sheet;</li>
+<li><code>plane</code> (Type To Plane): the free ends of flat faces trimmed to a plane.</li></ul>
+<pre><code class="language-json">{&quot;type&quot;:&quot;sheet_cut&quot;,&quot;body&quot;:&quot;F3.b0&quot;,&quot;stationary&quot;:{&quot;feature&quot;:&quot;F3&quot;,&quot;slot&quot;:0},
+ &quot;open_bends&quot;:[{&quot;feature&quot;:&quot;F4&quot;,&quot;slot&quot;:0}],
+ &quot;profiles&quot;:[{&quot;sketch&quot;:&quot;F8&quot;,&quot;region&quot;:&quot;r{c1[c4,c2],c2[c1,c3],c3[c2,c4],c4[c3,c1]}&quot;}]}</code></pre>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>body</code></td><td>the sheet-metal body</td></tr>
+<tr><td><code>mode</code></td><td><code>developed</code> (default), <code>straight</code> or <code>plane</code></td></tr>
+<tr><td><code>profiles</code></td><td>closed regions of sketches (<code>developed</code>: of one or several sketches; <code>straight</code>: of one sketch)</td></tr>
+<tr><td><code>stationary</code></td><td><code>developed</code>, needed: the flat panel that stays fixed while the bends are developed</td></tr>
+<tr><td><code>second_stationary</code></td><td><code>developed</code>, optional, saved only when set: a second flat panel cut from the same profiles</td></tr>
+<tr><td><code>open_bends</code></td><td><code>developed</code>: the bends developed for the cut (bends already open stay open)</td></tr>
+<tr><td><code>extent</code></td><td><code>straight</code>, needed: <code>{&quot;type&quot;: &quot;distance&quot;, &quot;distance&quot;: d}</code>, <code>{&quot;type&quot;: &quot;through_all&quot;}</code> or <code>{&quot;type&quot;: &quot;symmetric&quot;}</code></td></tr>
+<tr><td><code>flip</code></td><td><code>straight</code>: sweep against the sketch's normal; <code>plane</code>: take away the other side of the plane</td></tr>
+<tr><td><code>plane</code></td><td><code>plane</code>, needed: an origin or construction plane or a planar face</td></tr>
+<tr><td><code>panels</code></td><td><code>plane</code>, needed: the flat faces to trim, at least one, each once</td></tr>
+</tbody></table></div>
+<p>Refused for every mode by the definition's check, in words: no profiles (<code>no profiles selected</code>) outside the mode <code>plane</code>; a <code>plane</code> or <code>panels</code> outside it (<code>only a sheet cut to a plane names a plane and faces to trim</code>).</p>
+<h4 id="sheet-cut-a-developed-cut-across-bends">Sheet Cut: a developed cut across bends</h4>
+<p>Each profile's sketch lies on the <code>stationary</code> panel or on any plane parallel to it: in front of it, behind it, inside the material or between two walls (<code>sketch_parallel_map</code>). Its profiles are projected along the panel's normal into the panel's chart, the same map a sketch on the face has, so a cut from a parallel plane takes exactly what the same profiles drawn on the face take, across bends too; moving the sketch's plane along the normal (an offset edit) leaves the cut as it is. A sketch not parallel to the face is refused: <code>the cut's sketch is not parallel to the face it cuts: draw it on that face or on a plane parallel to it</code>. A region whose key a sketch edit removed resolves as for extrusions, to all pieces of a region the edit split, with a warning (<a href="../topics/profiles.html#profile-references-after-a-sketch-change">Profile references after a sketch change</a>). Regions may have holes, and several contours may overlap.</p>
+<p>The listed <code>open_bends</code> are developed while <code>stationary</code> stays fixed. Every chart developed into that plane is trimmed in one operation whose seams are the registered ports, so a contour crossing a tangent line splits both sides of the seam at the same axial position, and a strip can keep several material pieces under one bend identity. A contour ending exactly on a tangent line removes material on one side only: that interval stops being a seam and becomes a free edge of the other side, also at the seam of a bend that is not developed, when the panel's boundary keeps one stretch of it. The input configuration is then restored: charts keep their coordinates, so the cut is folded with the material and survives a later Unfold or Refold, rule edits and sketch edits that change which seams it crosses. The Flat Pattern, Unfold and Refold follow a developed cut. Fragments of one boundary curve get distinct <code>piece</code> numbers ordered by their midpoints.</p>
+<p><strong>A second face.</strong> <code>second_stationary</code> names a second flat panel, such as the other flange of a U-channel. The same profiles are projected onto it along its normal and cut there after the first face, in the second panel's developed plane. Each bend of <code>open_bends</code> is developed with the face nearer to it through the sheet's seams (counted in material domains crossed; the first face on a tie or when neither reaches it, <code>bends_by_panel</code>), so a channel's flanges each open the bend that joins them to the web. Every sketch must be parallel to both faces. Refused:</p>
+<ul>
+<li>the same panel twice (<code>the sheet cut's two faces are the same face</code>);</li>
+<li>two faces in one plane (<code>the sheet cut's two faces lie in one plane: one of them cuts both</code>);</li>
+<li>a first face's cut that takes the second face away (<code>the cut on its first face takes away its second face whole</code>);</li>
+<li>a second face on a lofted flange's sheet (<code>a sheet cut on a lofted flange's sheet cuts one face: a second face is not taken</code>);</li>
+<li><code>second_stationary</code> with the modes <code>straight</code> and <code>plane</code>.</li></ul>
+<p>Profiles that reach one face only warn <code>the cut profiles do not reach the material of one of its two faces</code>.</p>
+<p><strong>Pieces and removed domains.</strong> A domain the profiles cover completely is removed with its ports; a removed bend also loses its record and its open state, so a later Unfold or Refold of it fails (<code>not a bend of this sheet</code>). When the cut disconnects the material, every connected piece becomes a body with its own sheet state (its charts, ports, bends, open bends and lineage): the first piece in geometric order (centre of mass, then the lower corner of the bounding box) keeps the body's id, the others become the Cut's bodies <code>F&lt;cut&gt;.b0</code>, <code>F&lt;cut&gt;.b1</code>, … in the same component. A Flat Pattern item stays with the original body id.</p>
+<p><strong>Refused</strong> (besides the above): no <code>stationary</code> (<code>a developed sheet cut names its stationary panel</code>); an <code>extent</code> or <code>flip</code> (<code>a developed sheet cut goes through the material; it has no extent or flip</code>); a cut that reaches a seam to material that is not developed (<code>the cut reaches the seam between … and …; open that bend for it</code>, or <code>open the bend between them</code>); profiles removing all material (<code>the cut removes all material of the sheet</code>). Profiles that touch no material warn <code>the cut profiles do not reach the sheet material</code>.</p>
+<p>Each copy removes what the original removed, in the walls and in the bends; a mirror about a channel's mid-plane carries a one-flange cut onto the other flange; the sheet stays valid and the Flat Pattern holds every copy's cutout at the original's developed size, also after a reopen.</p>
+<h4 id="sheet-cut-straight">Sheet Cut: Straight</h4>
+<p>With <code>&quot;mode&quot;: &quot;straight&quot;</code> the cut is an extrusion's: the profiles of one sketch, anywhere, swept along the sketch's normal (<code>&quot;flip&quot;: true</code> against it) from the sketch's plane as far as <code>extent</code>, are cut from the folded sheet. It has no <code>stationary</code>, <code>second_stationary</code> or <code>open_bends</code>.</p>
+<pre><code class="language-json">{&quot;type&quot;:&quot;sheet_cut&quot;,&quot;body&quot;:&quot;F3.b0&quot;,&quot;mode&quot;:&quot;straight&quot;,&quot;extent&quot;:{&quot;type&quot;:&quot;through_all&quot;},
+ &quot;flip&quot;:true,&quot;profiles&quot;:[{&quot;sketch&quot;:&quot;F7&quot;,&quot;region&quot;:&quot;r{c1[c4,c2],c2[c1,c3],c3[c2,c4],c4[c3,c1]}&quot;}]}
+{&quot;type&quot;:&quot;sheet_cut&quot;,&quot;body&quot;:&quot;F3.b0&quot;,&quot;mode&quot;:&quot;straight&quot;,&quot;extent&quot;:{&quot;type&quot;:&quot;symmetric&quot;},
+ &quot;profiles&quot;:[{&quot;sketch&quot;:&quot;F6&quot;,&quot;region&quot;:&quot;r{c1}&quot;}]}</code></pre>
+<ul>
+<li><code>distance</code> and <code>through_all</code> sweep to one side of the sketch's plane (<code>flip</code> chooses which). <code>through_all</code> reaches past the sheet's bounding box projected on the sketch's normal: past its farthest point by a quarter more and 1 mm, at least 1 mm off the plane.</li>
+<li><code>symmetric</code> sweeps through all on both sides of the sketch's plane, each side by the rule of <code>through_all</code>, so one sketch between two walls (a channel's flanges, a bracket's or a tube's sides), in their middle or not, cuts both. <code>flip</code> makes no difference to it; the application neither shows nor saves it.</li>
+<li>The copies a pattern or mirror makes, one by one or cut at once, take the same rule from the copy of the sketch's plane: a pattern of a symmetric cut repeats the holes in both walls. A pattern whose copies are all of one straight <code>sheet_cut</code> cuts the copies clear of the bends' seams in one operation and the others one by one after them: the same result as one copy after another.</li></ul>
+<p>Where the result is still the sheet's material changed through its thickness, the domains are re-derived from it as for an ordinary feature. Where the cut crosses a bend or an inclined panel its walls follow the sweep, which the domains cannot hold: the cut is kept in <code>sheet_state.overlays</code> (its profiles, frame, direction, extent with the sweep's <code>start</code> and <code>end</code>, and the volume it removed) and is cut again from the solid every later sheet feature rebuilds. A rebuild in which it would remove more material than it did (material added later in its way) is refused (<code>&lt;cut&gt; would also change material added after it (… mm3 more)</code>). Unfold, Refold, Fold, Bend and the Flat Pattern of a sheet with such a cut are refused, as its developed form does not exist (<code>&lt;the operation&gt; needs the sheet's developed form, which &lt;cut&gt; does not have (a straight cut through a bend or an inclined panel)</code>); the overlays of a Punch and a Bead keep the developed form.</p>
+<p>Refused: no extent (<code>a straight sheet cut needs an extent</code>); a <code>stationary</code>, <code>second_stationary</code> or <code>open_bends</code> (<code>a straight sheet cut opens no bends and holds no panel</code>); profiles of several sketches (<code>a straight sheet cut's profiles lie in one sketch</code>); a distance not above zero (<code>a straight sheet cut's distance must be positive</code>); a cut that leaves several pieces (<code>the straight cut leaves &lt;n&gt; pieces of the sheet</code>).</p>
+<h4 id="sheet-cut-on-a-lofted-flanges-sheet">Sheet Cut: on a lofted flange's sheet</h4>
+<pre><code class="language-json">{&quot;type&quot;:&quot;sheet_cut&quot;,&quot;body&quot;:&quot;F5.b0&quot;,&quot;stationary&quot;:{&quot;feature&quot;:&quot;F5&quot;,&quot;slot&quot;:0},
+ &quot;profiles&quot;:[{&quot;sketch&quot;:&quot;F7&quot;,&quot;region&quot;:&quot;r{…}&quot;}]}
+{&quot;type&quot;:&quot;sheet_cut&quot;,&quot;body&quot;:&quot;F5.b0&quot;,&quot;mode&quot;:&quot;straight&quot;,&quot;extent&quot;:{&quot;type&quot;:&quot;through_all&quot;},
+ &quot;profiles&quot;:[{&quot;sketch&quot;:&quot;F12&quot;,&quot;region&quot;:&quot;r{c1}&quot;}]}</code></pre>
+<p>On the sheet of a <a href="../topics/feature-definitions.html#sheet_lofted_flange">sheet_lofted_flange</a> the lofted flange is the fixed panel (<code>stationary</code> names it; left out with <code>straight</code>), and <code>open_bends</code> must be empty. A developed cut's sketch lies on the front or the back of a flat facet (else refused: <code>the cut's sketch does not lie on the front or the back of a flat facet of the lofted flange</code>), and its profiles are cut through the thickness at right angles to that facet. A straight cut sweeps the profiles along the sketch's normal, as on any sheet. Either way the sheet follows the result as for an ordinary feature's cut (holes, cut-outs, notches, walls at right angles through the sheet; the notch rules are in the <code>sheet_lofted_flange</code> entry, &quot;Lofted Flange: holes, cuts and notches&quot;); a cut the sheet does not take is refused in words, never kept as an overlay. A cut across a fold onto the next facet has slanted walls there and is refused. A second face is not taken (see &quot;A second face&quot; above).</p>
+<h4 id="sheet-cut-to-plane">Sheet Cut: To Plane</h4>
+<pre><code class="language-json">{&quot;type&quot;:&quot;sheet_cut&quot;,&quot;body&quot;:&quot;F3.b0&quot;,&quot;mode&quot;:&quot;plane&quot;,&quot;plane&quot;:&quot;F8&quot;,
+ &quot;panels&quot;:[{&quot;feature&quot;:&quot;F4&quot;,&quot;slot&quot;:0},{&quot;feature&quot;:&quot;F5&quot;,&quot;slot&quot;:0}]}</code></pre>
+<p>Mode <code>plane</code> trims the free ends of flat faces (panels) of a sheet to a plane: <code>plane</code> is an origin or construction plane or a planar face, <code>panels</code> the faces to trim, and the material on the side the plane's normal points to is taken away (<code>&quot;flip&quot;: true</code>: the other side). It trims only the free ends of planar panels.</p>
+<p>Each panel is cut along one straight line of its chart, so its cut wall stands at right angles to its material, and the line lies where the plane meets the surface that reaches further past it: both the front and the back keep to the plane's kept side. On a wall inclined to the plane one surface's edge lies on the plane and the other's is short of it by the thickness times the cosine of the angle between the wall and the plane's normal (a 1 mm wall at 70 degrees to a horizontal plane: 0.342 mm); a wall at right angles to the plane is cut on the plane on both surfaces. The cut is an edit of the panel's chart, as a developed cut's, so the sheet stays valid, later sheet features work on it, and the Flat Pattern holds the trimmed outline. Editing the plane (a construction plane's offset) moves the cuts.</p>
+<p>Refused in words by the definition's check: <code>profiles</code>, <code>stationary</code>, <code>second_stationary</code>, <code>open_bends</code> or an <code>extent</code> (<code>a sheet cut to a plane takes no profiles, fixed face, bends or extent</code>); no plane (<code>a sheet cut to a plane needs its plane</code>); no panels (<code>a sheet cut to a plane needs the flat faces to trim</code>); a panel twice (<code>a face to trim is selected more than once</code>). Refused when it is built, with the face painted: a plane whose taken side reaches the panel's bend (<code>the plane would cut into the bend of a selected face; Sheet Cut to a plane trims only the free ends of flat faces, so pick a plane that leaves the bend whole, or turn Flip to keep the bend's side of it</code>) or a seam to another panel (<code>the plane would cut where a selected face joins the rest of the sheet; Sheet Cut to a plane trims only the free ends of flat faces</code>), and a plane that would leave a panel nothing, such as a panel parallel to the plane past it or through its thickness (<code>the plane would remove a selected face whole; Sheet Cut to a plane trims only the free ends of flat faces, so turn Flip to keep the face's side of the plane, or pick another plane</code>). A panel the plane does not reach, or one parallel to it on its kept side, stays as it is with a warning (<code>the plane does not reach the material of a selected face; it stays as it is</code>, <code>a selected face lies parallel to the plane on its kept side; it stays as it is</code>).</p>
+<p>The command: Sheet Cut's Type To Plane.</p>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

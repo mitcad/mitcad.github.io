@@ -2,7 +2,7 @@
 
 Changes an annotation; what is given changes, null sets a field back to its default.
 
-A command of [Edge break symbols on drawing views](../topics/edge-break-symbols-on-drawing-views.md). Run as `{"cmd": "edit_drawing_annotation", …}`.
+A command of [Drawing annotations' commands and queries › `edit_drawing_annotation`](../topics/drawing-annotations-commands-and-queries.md#edit_drawing_annotation). Run as `{"cmd": "edit_drawing_annotation", …}`.
 
 ## Fields
 
@@ -11,7 +11,7 @@ A command of [Edge break symbols on drawing views](../topics/edge-break-symbols-
 | `annotation` | integer |  |  | yes | The annotation by its id |
 | `drawing` | string |  |  | yes | The drawing: its id (D1) or name |
 | `add_missing_balloons` | boolean |  | `false` | no | Given alone on a parts list: a balloon on each of its rows that no balloon of its view shows (hidden ones count), placed as its balloons are and clear of every balloon's circle, in one undo step; the result lists their ids (balloons) and the rows left without one (unfilled: item and reason, no_edge, other_list or no_room) |
-| `along` | one of `horizontal`, `vertical`, `aligned` |  |  | no | A linear dimension's direction |
+| `along` | one of `horizontal`, `vertical`, `aligned`, `parallel_to_edge`, `perpendicular_to_edge` |  |  | no | A linear dimension's direction; parallel_to_edge and perpendicular_to_edge measure the picks' distance projected along or square to the straight edge given as reference (an ordinate takes horizontal or vertical only) |
 | `angle` | one of `45`, `135` | ° |  | no | A hatch's angle, degrees |
 | `arrows` | one of `inside`, `outside`, `null` |  |  | no | A linear, a diameter's or an angle's arrows inside pointing out or outside pointing in; null: Auto, outside where the line or the circle is too small for two arrows |
 | `at` | array of number | mm |  | no | Its dimension line or text through this point; a text note's new place: [x, y] in sheet mm |
@@ -30,6 +30,8 @@ A command of [Edge break symbols on drawing views](../topics/edge-break-symbols-
 | `picks` | array of object or array | mm |  | no | What it is attached to: picks of model topology seen in the view ({"body", "occurrence", "edge" or "face", "point": start\|end\|center, ...}, as the drawing_pick query answers), or sheet points [x, y] (mm) where the nearest pick of the view is found |
 | `points` | array of array of number |  |  | no | A line's or an arc's points, as when it was added |
 | `reach` | object or null | mm |  | no | A center mark's or a centerline's ends, paper mm, signed (positive runs on, negative stops short, 0 where it always ended): a line's or an arc's start and end, a cross's left, right, top and bottom arms; each given changes; with linked (Link Ends) an end given moves its opposite by as much; null: all 0, not linked |
+| `rectangle` | array of array of number | mm |  | no | Given on any side of a rectangle drawn with type rectangle: its first and third corner on the sheet, mm; all four sides drawn anew along the sheet's axes in one step, each keeping its id and pen; with refs alone (four, one per corner, in a view) |
+| `reference` | object or array |  |  | no | A new reference edge with along parallel_to_edge or perpendicular_to_edge: a straight edge of the same view, picked whole ({"body", "edge"}) or a sheet point [x, y] on it; along set to horizontal, vertical or aligned drops the one it has |
 | `refs` | array of object or null |  |  | no | With points: what a line's or an arc's points refer to, one per point (a pick or null); without it a point left where it was keeps its reference and one moved drops it |
 | `reverse_a` | boolean |  |  | no | An angle's sector: its first line's ray from the corner away from the pick's far end (along the line's extension) |
 | `reverse_b` | boolean |  |  | no | An angle's sector: its second line's ray from the corner away from the pick's far end |
@@ -41,6 +43,8 @@ A command of [Edge break symbols on drawing views](../topics/edge-break-symbols-
 | `text` | string |  |  | no | Its words |
 | `text_offset` | array or null | mm |  | no | Its text's offset [x, y], mm; null sets it back |
 | `tolerance` | object or null |  |  | no | Its tolerance; null removes it (model_reference {"section": "Annotations on drawing views"}) |
+| `type` | one of `dimension`, `linear`, `angle`, `radius`, `diameter` |  |  | no | With picks, re-attached: a linear, angle, radius or diameter dimension's new type; dimension lets its picks choose it as a new one's (one circle its diameter, one arc its radius, one straight edge its length, two edges not parallel an angle, any other two a linear one); the settings the new type has stay |
+| `view` | integer |  |  | no | With picks, re-attached: the view of its sheet the picks are on; another than its own moves the annotation to it in the same step (its id and settings kept) |
 | `weld` | object |  |  | no | A weld symbol's welds, sizes and tail as a whole (model_reference {"section": "Weld symbols on drawing views"}) |
 | `width` | one of `thin`, `thick`, `extra_thick` |  |  | no | A line's or an arc's width |
 
@@ -79,44 +83,36 @@ A command of [Edge break symbols on drawing views](../topics/edge-break-symbols-
 
 ## Result
 
-`Edit edge break symbol 3 of Drawing1`, `Move edge break symbol 3 of Drawing1`
-
-undo step `Move dimension 3 of Drawing1` (a move alone) or `Edit dimension 3 of Drawing1`
-
-`Edit weld symbol 3 of Drawing1`, `Move weld symbol 3 of Drawing1`
-
-## Refusals and errors
-
-- **Datum letters** are one set for the model and its drawings: a datum label of a drawing takes the first letter that neither the model's nor any drawing's datum labels have and no frame refers to (the model's `next_datum_letter`, which counts the drawings' too), and a letter in use anywhere is refused (`datum A exists: DatumA`, `datum B exists: a datum label of Drawing1`), in the model as on a drawing.
+`drawing`, `annotation`, a slide's `warning`, `add_missing_balloons`' `balloons` and `unfilled`; undo step `Move dimension 3 of Drawing1` (a move alone) or `Edit dimension 3 of Drawing1`
 
 ## In the reference
 
-**Datum labels on an extension line and on a face** (ISO 5459):
-
-- `terminator`: `"triangle"` or `"dot"` (a filled dot, 1 mm radius, the leader from its middle), given on `add_drawing_annotation` and `edit_drawing_annotation` (`null`: back to the default); left out, a dot on a face picked face on and a triangle on anything else. Only a datum label has one.
-- `arrows`: a linear's, a diameter's or an angle's arrows `"inside"` or `"outside"`, set by `edit_drawing_annotation` (`null`: Auto, outside where the line or a circle's diameter is too short for two arrows); see *Dimension arrows inside or outside* in commands.md.
-
-**Datum letters** are one set for the model and its drawings: a datum label of a drawing takes the first letter that neither the model's nor any drawing's datum labels have and no frame refers to (the model's `next_datum_letter`, which counts the drawings' too), and a letter in use anywhere is refused (`datum A exists: DatumA`, `datum B exists: a datum label of Drawing1`), in the model as on a drawing. An edit that keeps an annotation's letter is no new claim (a file where two drawings share a letter edits as before). A copy of a component (Paste New, Insert Component as a copy) gives its drawings' datum labels the next free letters where theirs are in use in the design, and their frames refer to the new letters. A datum's new letter reaches every frame that refers to its old one, in the same undo step: a model datum's (`edit_annotation` with `letter`) the model's frames and every drawing's, a drawing datum's (`edit_drawing_annotation` with `letter`) its own drawing's frames, the other drawings' and the model's. A frame, of the model or of a drawing, warns of a datum no label has only when neither the model nor any drawing has that label.
+```json
+{"cmd": "edit_drawing_annotation", "drawing": "D1", "annotation": 3,
+ "type": "dimension", "picks": [{"body": "F2.b0", "edge": "E{F2:side0|F2:end}"}]}
+{"cmd": "edit_drawing_annotation", "drawing": "D1", "annotation": 5, "view": 2,
+ "picks": [{"body": "F2.b0", "edge": "E{F2:side1|F2:end}"}]}
+```
 
 ## Also described in
 
-- [Re-attach for every annotation on a view](../topics/re-attach-for-every-annotation-on-a-view.md)
-- [A drawn line on a hole's axis, its end handles, angles, and dimensions to it](../topics/a-drawn-line-on-a-holes-axis-its-end-handles-angles-and-dimensions-to-it.md)
-- [Fractional inches, alternate units and architectural scales on drawings](../topics/fractional-inches-alternate-units-and-architectural-scales-on-drawings.md)
-- [Moving a note's or a balloon's arrow](../topics/moving-a-notes-or-a-balloons-arrow.md)
-- [Drawing annotation colors](../topics/drawing-annotation-colors.md)
-- [Lines and arcs that follow their snaps, and Hatch](../topics/lines-and-arcs-that-follow-their-snaps-and-hatch.md)
-- [Drawing center line ends, section letters and Drawing settings](../topics/drawing-center-line-ends-section-letters-and-drawing-settings.md)
-- [Linked sketched local-section boundaries](../topics/linked-sketched-local-section-boundaries.md)
-- [A drawing dimension's text on several lines](../topics/a-drawing-dimensions-text-on-several-lines.md)
-- [Missing balloons of a parts list](../topics/missing-balloons-of-a-parts-list.md)
-- [Linked faces followed by their names in the design, Update Link's preview and Re-attach](../topics/linked-faces-followed-by-their-names-in-the-design-update-links-preview-and-re-attach.md)
-- [A side-on radius's or diameter's value dragged along its line](../topics/a-side-on-radiuss-or-diameters-value-dragged-along-its-line.md)
-- [Dimension arrows inside or outside](../topics/dimension-arrows-inside-or-outside.md)
-- [Surface finish symbols on an edge's extension line, square to their edge and on the sheet](../topics/surface-finish-symbols-on-an-edges-extension-line-square-to-their-edge-and-on-the-sheet.md)
-- [Snap to Grid on a drawing's sheets](../topics/snap-to-grid-on-a-drawings-sheets.md)
-- [Arrows that slide on a view from an angle](../topics/arrows-that-slide-on-a-view-from-an-angle.md)
-- [An angle's sector](../topics/an-angles-sector.md)
-- [Shaded views sent once, and a dragged balloon's preview](../topics/shaded-views-sent-once-and-a-dragged-balloons-preview.md)
-- [A balloon's drag preview as its drop](../topics/a-balloons-drag-preview-as-its-drop.md)
-- [A drawing table's column widths, alignment, order and headers](../topics/a-drawing-tables-column-widths-alignment-order-and-headers.md)
+- [Update Link's preview and Re-attach](../topics/update-links-preview-and-re-attach.md)
+- [Drawing settings](../topics/drawing-settings.md)
+- [Views › Hidden views](../topics/views.md#hidden-views)
+- [Local sections › Linked sketched boundaries](../topics/local-sections.md#linked-sketched-boundaries)
+- [Line styles in drawing views](../topics/line-styles-in-drawing-views.md)
+- [Shaded drawing views › A dragged balloon's preview](../topics/shaded-drawing-views.md#a-dragged-balloons-preview)
+- [Lines, arcs, texts, centre patterns and edge extensions › Lines, arcs and texts outside the model](../topics/lines-arcs-texts-centre-patterns-and-edge-extensions.md#lines-arcs-and-texts-outside-the-model)
+- [Lines, arcs, texts, centre patterns and edge extensions › A drawn line's width and pattern](../topics/lines-arcs-texts-centre-patterns-and-edge-extensions.md#a-drawn-lines-width-and-pattern)
+- [Lines, arcs, texts, centre patterns and edge extensions › Centre marks' and centrelines' ends and pattern](../topics/lines-arcs-texts-centre-patterns-and-edge-extensions.md#centre-marks-and-centrelines-ends-and-pattern)
+- [Snap to Grid › What `drawing_snap` snaps](../topics/snap-to-grid.md#what-drawing_snap-snaps)
+- [Annotations on drawing views](../topics/annotations-on-drawing-views.md)
+- [Annotations on drawing views › Dimensions › Angles](../topics/annotations-on-drawing-views.md#angles)
+- [Annotations on drawing views › Dimensions › Arrows inside or outside](../topics/annotations-on-drawing-views.md#arrows-inside-or-outside)
+- [Annotations on drawing views › Leaders and symbols](../topics/annotations-on-drawing-views.md#leaders-and-symbols)
+- [Annotations on drawing views › Hole callouts on drawing views](../topics/annotations-on-drawing-views.md#hole-callouts-on-drawing-views)
+- [Annotations on drawing views › Centre marks, centrelines, centre patterns and edge extensions](../topics/annotations-on-drawing-views.md#centre-marks-centrelines-centre-patterns-and-edge-extensions)
+- [Annotations on drawing views › Lines, arcs, texts, rectangles and hatches](../topics/annotations-on-drawing-views.md#lines-arcs-texts-rectangles-and-hatches)
+- [Annotations on drawing views › Colours, letters and hidden annotations](../topics/annotations-on-drawing-views.md#colours-letters-and-hidden-annotations)
+- [Edge break symbols on drawing views](../topics/edge-break-symbols-on-drawing-views.md)
+- [Weld symbols on drawing views](../topics/weld-symbols-on-drawing-views.md)

@@ -1,5 +1,0 @@
-# A network of arcs and straight lines
-
-A `boundary_surface` network (`u` and `v`) whose curves of one way mix arcs with straight lines (or other polynomial curves) is built. The reported case: over a block, one way an arc on the front side, a line across the top and an arc on the back side; crossing them an arc on the left side, a line across the top and an arc on the right side. The arcs meet at the corners and the lines run between the arcs' tops. It was refused with `boundary surface: the curves cross, but no surface runs through them`, the detail `the surface fit stopped (curve compatibility failed at exact construction, …)`: the fit took a family with an arc only when every curve of it was an arc of the same kind. Networks that were built before are built as they were.
-
-The face is refused, with the same message, when the fit's own report puts it more than 1e-3 mm off a curve (the detail: `the surface fit leaves the curves by up to … mm`); preview, feature and reopening take the same path (`network_surface`).

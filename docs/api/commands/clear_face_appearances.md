@@ -2,7 +2,7 @@
 
 Takes every face appearance of a body away.
 
-A command of [Commands › Appearances of faces](../topics/commands.md#appearances-of-faces). Run as `{"cmd": "clear_face_appearances", …}`.
+A command of [Appearances › Appearances of faces](../topics/appearances.md#appearances-of-faces). Run as `{"cmd": "clear_face_appearances", …}`.
 
 ## Fields
 

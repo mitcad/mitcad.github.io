@@ -25,4 +25,4 @@ the size's default end chamfer ([thread](../topics/feature-definitions.md#thread
 ## Also described in
 
 - [Feature definitions › thread](../topics/feature-definitions.md#thread)
-- [Custom threads with a basis, a designation and a class](../topics/custom-threads-with-a-basis-a-designation-and-a-class.md)
+- [Feature definitions › thread › Custom threads with a basis, a designation and a class](../topics/feature-definitions.md#custom-threads-with-a-basis-a-designation-and-a-class)

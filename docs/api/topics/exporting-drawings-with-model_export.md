@@ -1,0 +1,3 @@
+# Exporting drawings with `model_export`
+
+MCP's `model_export` does not refuse a field given at its schema's default, or null, where the export does not take it: `labels` false without `cut_sheet` (a drawing's PDF or SVG with `"labels": false`, as a client that fills the schema's defaults sends it), `points` true without `sketch`, and `on_bed` false, `center`, `drop` and `auto_orient` true, `spacing` 5, `print_colors` false, `effort` 100, `velocity` 1 for a format that does not take them; such a field is not passed on (the export takes the same default). A value that asks for something is refused: `labels` true without `cut_sheet` (`labels is only accepted with cut_sheet`), `points` false without `sketch`, a bed field other than its default for a PDF.

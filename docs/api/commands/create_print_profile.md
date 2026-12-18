@@ -37,18 +37,8 @@ A command of [Print profiles](../topics/print-profiles.md). Run as `{"cmd": "cre
 
 id (with library also library, version, path).
 
-`id`; undo step `Create Profile Bench printer`. Refused: keys of another set, values not of their key, a name another profile of the kind has
-
-`id`, `library`, `version` (1), `path`; the file's undo step
+`id`; undo step `Create Profile Bench printer`. With `library`: `id`, `library`, `version` (1), `path`; the file's undo step. Refused: keys of another set, values not of their key, a name another profile of the kind has
 
 ## Refusals and errors
 
 - Refused: keys of another set, values not of their key, a name another profile of the kind has
-
-## In the reference
-
-- **Made in a library.** `create_material` and `create_print_profile` with `library` (`user` or `project`) write a new item file (version 1) and change nothing in the design: from `based_on` (an item of the design, a built-in material, or a library's item `{library, id}`: Duplicate) or empty (a material of 1 g/cm³; a profile needs its `kind`). The name is `<name> (copy)` (then `(copy 2)`, ...) after the item it is based on, else `Material 1`, `Printer 1`, `Process 1` (then `… 2`), free among the libraries' and the design's names; the id is the name's (`acme-petg-copy`) when not given, free among the libraries' items. A material's appearance that is not one of MitCad's goes with it into the file. The file is an undo step of its own (`Create Material Material 1`): undo removes it. The print managers make them in the library the user chooses with these commands, on the open design's model or, with no design open, on an empty design of their own, so that the empty window does not change.
-
-## Also described in
-
-- [Print profiles](../topics/print-profiles.md)

@@ -2,7 +2,7 @@
 
 Saves a camera as a named view.
 
-A command of [Commands › Named views](../topics/commands.md#named-views). Run as `{"cmd": "add_named_view", …}`.
+A command of [Named views](../topics/named-views.md). Run as `{"cmd": "add_named_view", …}`.
 
 ## Fields
 

@@ -2,7 +2,7 @@
 
 A plane-bound regular polygon.
 
-A command of [3D sketches: `spatial_sketch` and `sketch3d` › Plane-bound shapes of 3D sketches](../topics/3d-sketches-spatial_sketch-and-sketch3d.md#plane-bound-shapes-of-3d-sketches). Run as `{"cmd": "sketch3d.add_polygon", …}`.
+A command of [3D sketch commands › Drawing in a 3D sketch](../topics/3d-sketch-commands.md#drawing-in-a-3d-sketch). Run as `{"cmd": "sketch3d.add_polygon", …}`.
 
 ## Fields
 
@@ -40,8 +40,8 @@ A command of [3D sketches: `spatial_sketch` and `sketch3d` › Plane-bound shape
 
 ## Result
 
-`made` its sides, `corners`, `center`, `construction` (its circles), `relations`
+`made` its sides, `corners`, `center`, `construction` (its circles), `relations`; `Add Polygon`
 
 ## Also described in
 
-- [Point coordinates as expressions in 3D sketches](../topics/point-coordinates-as-expressions-in-3d-sketches.md)
+- [3D sketch commands › Drawing in a 3D sketch › Coordinates written as expressions](../topics/3d-sketch-commands.md#coordinates-written-as-expressions)

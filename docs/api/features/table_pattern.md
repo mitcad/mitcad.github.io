@@ -1,12 +1,20 @@
 # `table_pattern`
 
-A copy per row of a design table (`objects`, `table`, `placement`, `variables`: columns to parameters; row k is `inst<k>`, mount frame `row<k>`), at the row's place and built with the row's parameter values.
+A copy per row of a design table, at the row's place and built with the row's parameter values:
 
-A feature definition of type `table_pattern` is the `def` of [add_feature](../commands/add_feature.md) and [edit_feature](../commands/edit_feature.md), and what the `feature` query gives; its section: [Table Pattern: table_pattern](../topics/table-pattern-table_pattern.md).
+A feature definition of type `table_pattern` is the `def` of [add_feature](../commands/add_feature.md) and [edit_feature](../commands/edit_feature.md), and what the `feature` query gives; its section: [Feature definitions › Patterns › table_pattern](../topics/feature-definitions.md#table_pattern).
 
 ## Fields
 
-The section below describes its fields.
+| Field | Type | Unit | Default | Required | Description |
+|---|---|---|---|---|---|
+| `objects` |  |  |  |  | features (each copy built again with its row's values) or bodies (copied as they are, no `variables`), as a pattern's. |
+| `table` |  |  |  |  | the name of a table of the design. |
+| `placement` |  |  |  |  | the columns of each row's place and turn, and the frame and anchor they are measured in. |
+| `variables` |  |  |  |  | columns to parameters, `{"W": "Pocket_W"}`, each under the slot `variables.<column>`. |
+| `suppressed_elements` |  |  |  |  | rows left out, by their numbers (from 1). |
+
+Lengths are in mm and angles in radians; every length, angle, count and factor is a value (a number or an expression). A blank Required means the reference does not say; `type` is always required.
 
 ## Example
 
@@ -39,4 +47,12 @@ The section below describes its fields.
 {"type": "table_pattern", "objects": {"type": "features", "features": ["F4"]}, "table": "Pockets", "placement": {"x": "X", "y": "Y"}, "variables": {"W": "Pocket_W"}}
 ```
 
-A copy per row of a design table (`objects`, `table`, `placement`, `variables`: columns to parameters; row k is `inst<k>`, mount frame `row<k>`), at the row's place and built with the row's parameter values. Fields, rows that fail and limits: docs/table-patterns.md.
+A copy per row of a design table, at the row's place and built with the row's parameter values:
+
+- `objects`: features (each copy built again with its row's values) or bodies (copied as they are, no `variables`), as a pattern's.
+- `table`: the name of a table of the design.
+- `placement`: the columns of each row's place and turn, and the frame and anchor they are measured in.
+- `variables`: columns to parameters, `{"W": "Pocket_W"}`, each under the slot `variables.<column>`.
+- `suppressed_elements`: rows left out, by their numbers (from 1).
+
+Row k's copy is `inst<k>`, its mount frame `row<k>`. Fields, rows that fail and limits: docs/table-patterns.md. Its preview lists `element_points` as the other patterns' do. A copy that lands on its original is kept.

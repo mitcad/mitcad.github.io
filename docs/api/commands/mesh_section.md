@@ -41,6 +41,8 @@ A command of [Mesh tools for reverse engineering › Mesh sections into sketches
 
 sketches, names, curves, lines, arcs, circles, missed.
 
+`sketches` (uids, the first first), `names`, `curves`, `lines`, `arcs`, `circles`, `missed`
+
 ## Refusals and errors
 
 - Refused: a body that is no mesh body (`Mesh Section cuts mesh bodies …`; a sketch's Intersect cuts solids and surfaces), a mesh body after the sketch or in another component, a first plane that does not cut the mesh.
@@ -54,13 +56,13 @@ sketches, names, curves, lines, arcs, circles, missed.
 {"cmd": "mesh_section", "body": "F2.b0", "sketch": "F5"}
 ```
 
-- `sketch`: the first section goes into it (its plane, in its frame); or `plane` (as `sketch.create` names one: `xy`, a construction plane `"F4"`, `{"face": …, "body": …}`): a new sketch on it in the active component. One of the two.
-- `tolerance` (mm, more than 0 and at most 10; 0.05 by default): how far a curve may lie from the section's points. `count` (1 to 200; 1 by default) sections in all; `spacing` (mm, not 0) between neighbours along the first sketch's normal. The further sketches lie on XY of the first one's component in a frame of their own moved along the normal (they do not follow the first one's plane); a plane of the series that misses the mesh makes no sketch (`missed`).
+- `sketch`: the first section goes into it (its plane, in its frame); or `plane` (as `sketch.create` names one: `xy`, a construction plane `"F4"`, `{"face": …, "body": …}`): a new sketch on it in the active component.
+- `tolerance`: how far a curve may lie from the section's points. `count` sections in all; `spacing` between neighbours along the first sketch's normal. The further sketches lie on XY of the first one's component in a frame of their own moved along the normal (they do not follow the first one's plane); a plane of the series that misses the mesh makes no sketch (`missed`).
 - The cut: each triangle the plane crosses gives a segment between the two edges it crosses; segments that share an edge join into polylines, closed ones counter-clockwise. A vertex lying in the plane counts as just above it.
 - The fit: a closed polyline of 8 or more points within the tolerance of one circle is that circle. Otherwise it is cut into runs from its sharpest corner on, each as long as a straight line between its ends or an arc through its ends (its centre on their bisector, fitted to the points between) stays within the tolerance of every point; an arc is taken where it runs half as far again as the line and bulges at least half the tolerance from its chord. A closed polyline's last and first curves are one where they are the same line or arc.
 - The curves are the sketch's own (not linked to the mesh; they stay when it changes, as an inserted drawing's do), neighbouring curves sharing their end points. One undo step for all (`Mesh Section`, `Mesh Sections`); a failure takes back what was made. Refused: a body that is no mesh body (`Mesh Section cuts mesh bodies …`; a sketch's Intersect cuts solids and surfaces), a mesh body after the sketch or in another component, a first plane that does not cut the mesh.
-- Result: `sketches` (uids, the first first), `names`, `curves`, `lines`, `arcs`, `circles`, `missed`.
 
 ## Also described in
 
 - [Feature definitions › Mesh bodies in surface operations](../topics/feature-definitions.md#mesh-bodies-in-surface-operations)
+- [Mesh tools for reverse engineering › Mesh sections into sketches](../topics/mesh-tools-for-reverse-engineering.md#mesh-sections-into-sketches)

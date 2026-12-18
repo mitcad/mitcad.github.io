@@ -33,3 +33,11 @@ added, replaced, kept, conflicts, errors.
 ## Refusals and errors
 
 - `added` and `replaced` (ids), `kept` (names), `conflicts` (with `ask`: the names that are there already, and nothing imported; none: imported as with `keep`), `errors` (`{row, name, message}`: a material of the file that is not valid, its line in a CSV, its place from 1 in a JSON file, imported without it); one undo step `Import Materials`; a file that cannot be read at all is refused
+
+## In the reference
+
+`import_materials` matches a name in any case: the design's own materials and the built-in ones it shows, or the library's items. `replace` gives the material the file's values, the ones the file does not give kept (a built-in one gets a material of the design in its place, named as it); `keep_both` adds the file's numbered (`Steel (2)`), past every name the design shows in any case (`steel` beside the built-in `Steel` is `steel (2)`). A material the import adds needs a density.
+
+## Also described in
+
+- [Material properties](../topics/material-properties.md)

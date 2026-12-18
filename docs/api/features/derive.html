@@ -7,13 +7,19 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="derive"><code>derive</code></h1>
-<p>Copies of bodies of other components as new bodies of the feature's component (<code>Derive&lt;n&gt;</code>): each body is read in its own component at the derive's point of the timeline and moved into the derive's…</p>
-<p>A feature definition of type <code>derive</code> is the <code>def</code> of <a href="../commands/add_feature.html">add_feature</a> and <a href="../commands/edit_feature.html">edit_feature</a>, and what the <code>feature</code> query gives; its section: <a href="../topics/geometry-of-other-components.html#derive">Geometry of other components › derive</a>.</p>
+<p>Copies of bodies of other components as new bodies of the feature's component (<code>Derive&lt;n&gt;</code>).</p>
+<p>A feature definition of type <code>derive</code> is the <code>def</code> of <a href="../commands/add_feature.html">add_feature</a> and <a href="../commands/edit_feature.html">edit_feature</a>, and what the <code>feature</code> query gives; its section: <a href="../topics/feature-definitions.html#derive">Feature definitions › derive</a>.</p>
 <h2 id="fields">Fields</h2>
-<p>The section below describes its fields.</p>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>bodies</code></td><td></td><td></td><td></td><td></td><td>the bodies to copy, each once.</td></tr>
+<tr><td><code>links</code></td><td></td><td></td><td></td><td></td><td>one occurrence link per body of another component, as a combine's <code>tool_links</code> (<a href="../topics/geometry-of-other-components.html">Geometry of other components</a>); a body without one is the derive's own component's.</td></tr>
+</tbody></table></div>
+<p>Lengths are in mm and angles in radians; every length, angle, count and factor is a value (a number or an expression). A blank Required means the reference does not say; <code>type</code> is always required.</p>
 <h2 id="example">Example</h2>
 <pre><code class="language-json">{
   &quot;cmd&quot;: &quot;add_feature&quot;,
@@ -31,9 +37,14 @@
 }</code></pre>
 <h2 id="in-the-reference">In the reference</h2>
 <pre><code class="language-json">{&quot;type&quot;: &quot;derive&quot;, &quot;bodies&quot;: [&quot;F12.b0&quot;], &quot;links&quot;: {&quot;F12.b0&quot;: {&quot;source&quot;: &quot;O3/O5&quot;}}}</code></pre>
-<p>Copies of bodies of other components as new bodies of the feature's component (<code>Derive&lt;n&gt;</code>): each body is read in its own component at the derive's point of the timeline and moved into the derive's coordinates by the placements there (<code>links</code>: one occurrence link per body of another component, as a combine's <code>tool_links</code>; a body without one is the derive's own component's), so a copy follows when its source changes or its occurrence moves. The sources stay where they are. The copies are the bodies <code>&lt;derive&gt;.b&lt;j&gt;</code> in the order listed, their faces named <code>&lt;derive&gt;:inst1(&lt;name&gt;)</code>. A body is listed once; a link for a body that is not listed, and an empty list, are refused. Paste New and moves of occurrences carry the links like a combine's (Paste New of a component that holds the source's occurrence links the copy to its own copy of it).</p>
-<p>The <code>.f3d</code> import brings a design's derived bodies in so: each body's document is imported from its own file like the other documents the design refers to (Components of other documents), placed as a hidden occurrence of a component filled with its copy, where the derive puts the body (the source design's placement of the body's occurrence seen from the deriving design's placement there), and the derive copies the body from it; <code>report.designs[0].components</code> then lists the documents among <code>references</code> as for occurrences. A derive made in a version of its source design that is not at hand (the design it was drawn in found only at another version) and whose derive of the bodies at hand is not the file's state comes in as a base feature of the bodies the file stores for it, with the note that says so.</p>
+<p>Copies of bodies of other components as new bodies of the feature's component (<code>Derive&lt;n&gt;</code>). Each body is read in its own component at the derive's point of the timeline and moved into the derive's coordinates by the placements there, so a copy follows when its source changes or its occurrence moves. The sources stay where they are.</p>
+<ul>
+<li><code>bodies</code>: the bodies to copy, each once. The copies are the bodies <code>&lt;derive&gt;.b&lt;j&gt;</code> in the order listed, their faces named <code>&lt;derive&gt;:inst1(&lt;name&gt;)</code>.</li>
+<li><code>links</code>: one occurrence link per body of another component, as a combine's <code>tool_links</code> (<a href="../topics/geometry-of-other-components.html">Geometry of other components</a>); a body without one is the derive's own component's.</li>
+<li>Refused: an empty list (<code>no bodies selected</code>), a body listed twice (<code>body F12.b0 is listed more than once</code>) and a link for a body that is not listed (<code>body F12.b0 is linked but not derived</code>).</li>
+<li>Paste New and moves of occurrences carry the links like a combine's: Paste New of a component that holds the source's occurrence links the copy to its own copy of it.</li></ul>
+<p>The <code>.f3d</code> import brings a design's derived bodies in so: each body's document is imported from its own file like the other documents the design refers to (in import-export.md: the components of other documents in an <code>.f3d</code> design), placed as a hidden occurrence of a component filled with its copy, where the derive puts the body (the source design's placement of the body's occurrence seen from the deriving design's placement there), and the derive copies the body from it; <code>report.designs[0].components</code> then lists the documents among <code>references</code> as for occurrences. A derive made in a version of its source design that is not at hand (the design it was drawn in found only at another version) and whose derive of the bodies at hand is not the file's state comes in as a base feature of the bodies the file stores for it, with the note that says so.</p>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

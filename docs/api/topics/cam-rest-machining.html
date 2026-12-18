@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAM: Rest Machining – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
+<main>
+<h1 id="cam-rest-machining">CAM: Rest Machining</h1>
+<p>Rest Machining (<code>{&quot;type&quot;: &quot;rest&quot;, &quot;from_tool&quot;, &quot;source&quot;}</code>) cuts what earlier cutting left (docs/cam.md, &quot;Rest clean-up&quot;). It has no stepover. The kind's <code>source</code>:</p>
+<ul>
+<li><code>{&quot;kind&quot;: &quot;bigger_tool&quot;}</code>: the default, not written: what the bigger tool <code>from_tool</code> (its number in the setup's machine's library) left: its diameter, and the stock to leave of the last operation before it that cut with that tool, go to the engine's rest clean-up; refused without <code>from_tool</code> or when that tool is not in the library.</li>
+<li><code>{&quot;kind&quot;: &quot;previous_operations&quot;}</code>: the stock as every earlier operation of its setup that is not suppressed cuts it, in their order.</li>
+<li><code>{&quot;kind&quot;: &quot;operation&quot;, &quot;operation&quot;}</code>: the stock as one earlier operation of its setup (its id) cuts it; two operations with the same tool are followed apart. Without inputs of its own the rest takes that operation's areas.</li></ul>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;cam_operation_add&quot;, &quot;setup&quot;: 1, &quot;operation&quot;: {&quot;kind&quot;: {&quot;type&quot;: &quot;rest&quot;,
+  &quot;source&quot;: {&quot;kind&quot;: &quot;operation&quot;, &quot;operation&quot;: 2}}, &quot;tool&quot;: 3,
+  &quot;inputs&quot;: [{&quot;kind&quot;: &quot;region&quot;, &quot;sketch&quot;: &quot;F3&quot;, &quot;region&quot;: &quot;r{c1[c4,c2],c2[c1,c3],c3[c2,c4],c4[c3,c1]}&quot;}],
+  &quot;depths&quot;: {&quot;bottom&quot;: -3}}}</code></pre>
+<ul>
+<li><strong>The cut</strong> (from earlier operations): those operations' toolpaths, computed as <code>cam_generate</code> computes them, are cut into the setup's stock on the stock simulation's height map (<code>cam_simulate</code>'s, an eighth of the smallest tool's diameter, this one's too); the rest cuts its pocket loops at each level only where its tool meets material left above the level within its areas (more than 0.01 mm). Its areas, depths and stock to leave stay its own. Nothing left: no moves.</li>
+<li><strong>Refused in words</strong> (the operation's <code>error</code>, no clearance assumed): <code>Choose the operation the rest machining follows.</code>; the operation it follows is suppressed, deleted, after it, in another setup, or the rest itself; no earlier operation (Previous Operations); <code>The operation the rest machining follows fails, so the material it leaves is not known.</code> (<code>An earlier operation of the setup fails, …</code> for Previous Operations); a setup on a lathe; an input of an open chain.</li>
+<li><strong>Out of date:</strong> its fingerprint takes the followed operations' own fingerprints in their order and the stock body's version and placement: editing, moving, suppressing or deleting one, or the model it reads, marks the rest out of date; one it does not follow does not.</li>
+<li>In a <a href="../topics/cam-toolpath-patterns-and-sort-by-tool.html">toolpath pattern</a> a rest machining is refused (post, simulation) unless the operations it follows are in the same pattern.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
+</body>
+</html>

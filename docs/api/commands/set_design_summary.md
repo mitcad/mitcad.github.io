@@ -2,7 +2,7 @@
 
 Sets the design's summary; a field left out keeps its value, an empty text removes it.
 
-A command of [Design properties](../topics/design-properties.md). Run as `{"cmd": "set_design_summary", …}`.
+A command of [Properties › Design properties](../topics/properties.md#design-properties). Run as `{"cmd": "set_design_summary", …}`.
 
 ## Fields
 
@@ -28,4 +28,4 @@ A command of [Design properties](../topics/design-properties.md). Run as `{"cmd"
 
 changed, summary.
 
-`changed` (how many changed), `summary` as below. One undo step, `Design Properties`; none when nothing changes. A user's text over an imported one keeps the import's value beside it (`edited` in `property_sets`)
+`changed` (how many changed), `summary` as the query's. One undo step, `Design Properties`; none when nothing changes. A user's text over an imported one keeps the import's value beside it (`edited` in `property_sets`)

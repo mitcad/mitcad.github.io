@@ -2,7 +2,7 @@
 
 Makes a new point cloud of a cloud's points without its outliers and noise and cropped by a box or a lasso; the cloud it came from is kept, hidden.
 
-A command of [Point cloud tools › Filter](../topics/point-cloud-tools.md#filter). Run as `{"cmd": "filter_point_cloud", …}`.
+A command of [Point clouds › Filter a point cloud](../topics/point-clouds.md#filter-a-point-cloud). Run as `{"cmd": "filter_point_cloud", …}`.
 
 ## Fields
 
@@ -32,8 +32,4 @@ A command of [Point cloud tools › Filter](../topics/point-cloud-tools.md#filte
 
 ## Result
 
-`name` (the new cloud's), `count`, `from` (the cloud's points), `cropped`, `statistical`, `radius` (points each took out), `smoothed` (points moved), `largest_move_mm`. Undo step `Filter PointCloud1`
-
-## Also described in
-
-- [Survey point clouds](../topics/survey-point-clouds.md)
+`name` (the new cloud's), `count`, `from` (the cloud's points), `cropped`, `statistical`, `radius` (points each took out), `smoothed` (points moved), `largest_move_mm`, `sampled` (the size of a full import's sample, 0 otherwise). Undo step `Filter PointCloud1`

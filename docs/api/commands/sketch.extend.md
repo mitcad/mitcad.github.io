@@ -2,7 +2,7 @@
 
 Extends the end of a line or arc nearest a place to the next curve.
 
-A command of [Sketch commands](../topics/sketch-commands.md). Run as `{"cmd": "sketch.extend", …}`.
+A command of [Sketch commands › Texts in exported files](../topics/sketch-commands.md#texts-in-exported-files). Run as `{"cmd": "sketch.extend", …}`.
 
 ## Fields
 
@@ -30,14 +30,16 @@ A command of [Sketch commands](../topics/sketch-commands.md). Run as `{"cmd": "s
 
 joined (the point reached).
 
-Notes: extends the end nearest `at` (a line or an arc) to the next curve; an arc extended all the way round becomes a circle; reaching an existing point joins it (a shared end; a projected or computed point holds the end with a point-to-point `coincident` instead), elsewhere the end lies on the curve; result `joined`: the point reached, when it joined one (see [Points that become one](../topics/sketch-commands.md#points-that-become-one)); a `symmetric` of the whole curve keeps holding the curve as it was (Trim and Extend keep a mirror's copy)
+Notes: extends the end nearest `at` (a line or an arc) to the next curve; an arc extended all the way round becomes a circle; reaching an existing point joins it (a shared end; a projected or computed point holds the end with a point-to-point `coincident` instead), elsewhere the end lies on the curve; result `joined`: the point reached, when it joined one ([Points that become one](../topics/sketch-commands.md#points-that-become-one)); the solve starts from the sketch as shown, and a `symmetric` of the whole curve keeps holding the curve as it was ([Trim, Extend and Break](../topics/sketch-commands.md#trim-extend-and-break))
 
 ## Also described in
 
-- [Feature definitions › sketch](../topics/feature-definitions.md#sketch)
+- [Feature definitions › sketch › Patterns of a sketch](../topics/feature-definitions.md#patterns-of-a-sketch)
+- [Feature definitions › sketch › Offsets of a sketch](../topics/feature-definitions.md#offsets-of-a-sketch)
+- [Sketch-wide behaviour › The work steps of a sketch](../topics/sketch-wide-behaviour.md#the-work-steps-of-a-sketch)
 - [Sketch commands › Points that become one](../topics/sketch-commands.md#points-that-become-one)
-- [Trim, Extend and Break start from the sketch as shown](../topics/trim-extend-and-break-start-from-the-sketch-as-shown.md)
-- [Extend to Meet starts from the sketch as shown](../topics/extend-to-meet-starts-from-the-sketch-as-shown.md)
-- [Trim and Extend keep a mirror's copy](../topics/trim-and-extend-keep-a-mirrors-copy.md)
-- [The work steps of a sketch](../topics/the-work-steps-of-a-sketch.md)
-- [Extend to Meet in a sketch](../topics/extend-to-meet-in-a-sketch.md)
+- [Sketch commands › Trim, Extend and Break](../topics/sketch-commands.md#trim-extend-and-break)
+- [Sketch commands › Trim, Extend and Break › Starting from the sketch as shown](../topics/sketch-commands.md#starting-from-the-sketch-as-shown)
+- [Sketch commands › Trim, Extend and Break › Trim and Extend keep a mirror's copy](../topics/sketch-commands.md#trim-and-extend-keep-a-mirrors-copy)
+- [Sketch commands › Extend to Meet in a sketch](../topics/sketch-commands.md#extend-to-meet-in-a-sketch)
+- [Sketch commands › Sketch offsets › Deleting a derived offset's whole result](../topics/sketch-commands.md#deleting-a-derived-offsets-whole-result)

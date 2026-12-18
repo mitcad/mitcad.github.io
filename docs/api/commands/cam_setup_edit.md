@@ -2,7 +2,7 @@
 
 Changes a CAM setup's fields; {"visible"} alone shows or hides its toolpaths.
 
-A command of [CAM: setups, operations and machines](../topics/cam-setups-operations-and-machines.md). Run as `{"cmd": "cam_setup_edit", …}`.
+A command of [CAM: setups, operations and machines › CAM setup and operation commands](../topics/cam-setups-operations-and-machines.md#cam-setup-and-operation-commands). Run as `{"cmd": "cam_setup_edit", …}`.
 
 ## Fields
 
@@ -42,17 +42,16 @@ A command of [CAM: setups, operations and machines](../topics/cam-setups-operati
 
 - Refused: a `dialect` set to one MitCad does not write for ("MitCad does not write G-code for that controller."); one the design file had (another build's) stays through other changes and `cam_post` refuses it
 
-## In the reference
-
-- **Eye** (`visible`, default true; the file writes it only when false): the setup's toolpaths drawn in the view, the Browser's eye, kept in the design. `cam_setup_edit` with `{"visible"}` alone is one undo step named as a body's eye (`Hide Setup 1`, `Show Setup 1`), checks nothing else and marks no toolpath out of date; `cam_setups` reports it on every setup.
-
 ## Also described in
 
-- [A setup's chosen program units](../topics/a-setups-chosen-program-units.md)
-- [CAM: the next tool selected ahead of its change](../topics/cam-the-next-tool-selected-ahead-of-its-change.md)
-- [CAM: setups, operations and machines](../topics/cam-setups-operations-and-machines.md)
-- [CAM: toolpath patterns (PT1)](../topics/cam-toolpath-patterns-pt1.md)
-- [CAM: manual G-code in a lathe setup](../topics/cam-manual-g-code-in-a-lathe-setup.md)
-- [Reverse Z on a lathe setup](../topics/reverse-z-on-a-lathe-setup.md)
-- [CAM: Points profiles for turning](../topics/cam-points-profiles-for-turning.md)
-- [CAM: Points profiles deleted](../topics/cam-points-profiles-deleted.md)
+- [CAM: setups, operations and machines › Values, ids and messages](../topics/cam-setups-operations-and-machines.md#values-ids-and-messages)
+- [CAM: setups, operations and machines › The setup's and an operation's eye](../topics/cam-setups-operations-and-machines.md#the-setups-and-an-operations-eye)
+- [CAM: setups, operations and machines › CAM setup and operation queries](../topics/cam-setups-operations-and-machines.md#cam-setup-and-operation-queries)
+- [CAM: toolpath patterns and Sort by Tool › Toolpath patterns](../topics/cam-toolpath-patterns-and-sort-by-tool.md#toolpath-patterns)
+- [CAM: posts, machines and tool libraries › CAM: the next tool selected ahead of its change](../topics/cam-posts-machines-and-tool-libraries.md#cam-the-next-tool-selected-ahead-of-its-change)
+- [CAM: turning on a lathe › Lathe setups](../topics/cam-turning-on-a-lathe.md#lathe-setups)
+- [CAM: points profiles for turning](../topics/cam-points-profiles-for-turning.md)
+- [CAM: points profiles for turning › Points profiles edited, copied, shown and deleted](../topics/cam-points-profiles-for-turning.md#points-profiles-edited-copied-shown-and-deleted)
+- [CAM: Reverse Z on a lathe setup](../topics/cam-reverse-z-on-a-lathe-setup.md)
+- [CAM: manual G-code › Manual G-code in a lathe setup](../topics/cam-manual-g-code.md#manual-g-code-in-a-lathe-setup)
+- [CAM: manual G-code › Manual G-code in a mill setup](../topics/cam-manual-g-code.md#manual-g-code-in-a-mill-setup)

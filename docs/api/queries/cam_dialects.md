@@ -2,7 +2,7 @@
 
 Lists the G-code dialects a CAM setup can be posted in.
 
-A query of [CAM: setups, operations and machines](../topics/cam-setups-operations-and-machines.md). Asked as `{"query": "cam_dialects", …}`.
+A query of [CAM: posts, machines and tool libraries](../topics/cam-posts-machines-and-tool-libraries.md). Asked as `{"query": "cam_dialects", …}`.
 
 ## Fields
 
@@ -18,13 +18,13 @@ No fields.
 
 ## Result
 
-`dialects`: `[{id, label, extension}]`
+`dialects`: `[{id, label, extension}]`: the built-in milling dialects (`probes_work_zero: true` on one that probes the work zero when the setup asks: MillenniumOS), the turning dialects with `lathe: true`, then the design's posts of your own: `{id: "my:<id>", label (its name), extension, my_post: true, version}`, a turning post with `lathe: true`, one with `probe` lines with `probes_work_zero: true`, one that cannot be read with its `problem` in words
 
 ## Also described in
 
-- [CAM: turning on a lathe](../topics/cam-turning-on-a-lathe.md)
-- [CAM: LinuxCNC on a lathe](../topics/cam-linuxcnc-on-a-lathe.md)
-- [CAM: LinuxCNC on a lathe with a remapped T word](../topics/cam-linuxcnc-on-a-lathe-with-a-remapped-t-word.md)
-- [CAM: posts of your own and the changed lines of a repeat post](../topics/cam-posts-of-your-own-and-the-changed-lines-of-a-repeat-post.md)
-- [CAM: Save as My Post for MillenniumOS and Estlcam, the editor's remaining fields](../topics/cam-save-as-my-post-for-millenniumos-and-estlcam-the-editors-remaining-fields.md)
-- [CAM: Haas mills on the classic control and an example machine](../topics/cam-haas-mills-on-the-classic-control-and-an-example-machine.md)
+- [CAM: posts, machines and tool libraries › CAM: posts of your own](../topics/cam-posts-machines-and-tool-libraries.md#cam-posts-of-your-own)
+- [CAM: posts, machines and tool libraries › CAM: Haas pre-NGC and the example machine](../topics/cam-posts-machines-and-tool-libraries.md#cam-haas-pre-ngc-and-the-example-machine)
+- [CAM: posts, machines and tool libraries › CAM: MASSO G3](../topics/cam-posts-machines-and-tool-libraries.md#cam-masso-g3)
+- [CAM: turning on a lathe › Lathe machines](../topics/cam-turning-on-a-lathe.md#lathe-machines)
+- [CAM: lathe posts › LinuxCNC (turning)](../topics/cam-lathe-posts.md#linuxcnc-turning)
+- [CAM: lathe posts › LinuxCNC with a remapped T word](../topics/cam-lathe-posts.md#linuxcnc-with-a-remapped-t-word)

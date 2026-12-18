@@ -1,8 +1,8 @@
 # Feature inputs
 
-Today a Fillet and a Chamfer keep their picked edges: the edges their sets name and the edges bounding the faces their sets name (every edge of a set of every edge), each edge once, as polylines in the component's coordinates. The rounding or the bevel took those edges away, so the lines run where the edges were in the body before the feature.
+A [Fillet](../topics/feature-definitions.md#fillet) and a [Chamfer](../topics/feature-definitions.md#chamfer) keep their picked edges: the edges their sets name and the edges bounding the faces their sets name (every edge of a set of every edge), each edge once, as polylines in the component's coordinates. The rounding or the bevel took those edges away, so the lines run where the edges were in the body before the feature.
 
-**Cheap by design.** The feature's build works the lines out once, from the body before it, with the names it has just resolved (one kernel call after the rounding or the bevel succeeded): each edge's curve cut into straight pieces within the view's display tolerance (0.01 mm from the curve, at most 5° between neighbouring pieces), a few kilobytes per feature. They are kept with the result in the memory cache and in the result store, so a warm open has them as a build does. The query only reads them: asking it runs no geometry operation and never starts a build. A kernel that cannot give them leaves the feature built as before, with none.
+**Cheap by design.** The feature's build works the lines out once, from the body before it, with the names it has just resolved (one kernel call after the rounding or the bevel succeeded): each edge's curve cut into straight pieces within the view's display tolerance (0.01 mm from the curve, at most 5° between neighbouring pieces), a few kilobytes per feature. They are kept with the result in the memory cache and in the result store, so a warm open has them as a build does. The query only reads them: asking it runs no geometry operation and never starts a build. A kernel that cannot give them leaves the feature built, with none.
 
 | Query | Fields | Result |
 |---|---|---|

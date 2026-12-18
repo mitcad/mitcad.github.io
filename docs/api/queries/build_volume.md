@@ -2,7 +2,7 @@
 
 Gives the build volume of the root's printer: its bed outline, excluded areas and height.
 
-A query of [Print profiles](../topics/print-profiles.md). Asked as `{"query": "build_volume", …}`.
+A query of [Print profiles › The Print property sets](../topics/print-profiles.md#the-print-property-sets). Asked as `{"query": "build_volume", …}`.
 
 ## Fields
 

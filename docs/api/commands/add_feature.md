@@ -47,37 +47,31 @@ A command of [Commands › Timeline and parameters](../topics/commands.md#timeli
 
 uid, name, parameters created.
 
-`uid`, `name`, `parameters` (created); with `fit_faces` `fitted` and `fit_left`; for a new-component operation placed beside a component that takes no components `placed_in`, `instead_of`, `placement_warning` (Design policy)
-
-the feature and its display size in one undo step (the add's label)
+`uid`, `name`, `parameters` (created); with `fit_faces` `fitted` and `fit_left`; for a new-component operation placed beside a component that takes no components `placed_in`, `instead_of`, `placement_warning` ([Design policy](../topics/design-policy.md)); one undo step, the display size in it
 
 ## Refusals and errors
 
-- `def`, `name` (optional), `component` (optional: a component's uid or name; the active component when left out), `after` or `index` (optional: where in the timeline, see Adding a feature in the middle of the timeline); `fit_faces` and `shared` (a thread, at the marker: its faces fitted to it in the same undo step, [Fitting the face to the thread](../topics/feature-definitions.md#fitting-the-face-to-the-thread)); `uid` (optional: the feature's uid instead of the next one, refused when a feature has it; counting goes on after the larger of the two, Scripts from the timeline); `pieces` (optional, with `uid`: what the feature remembers of the pieces of its splits, as the design file's `split_pieces`)
-
-## In the reference
-
-- A preview (`preview` of `add_feature` or `edit_feature`) takes the same `display_size`: its `datum` `drawn` is at that size (`source` `display_size`); null draws it fitted, left out an edited feature's own size.
+- `def`, `name` (optional), `component` (optional: a component's uid or name; the active component when left out), `after` or `index` (optional: where in the timeline, see [Adding a feature in the middle of the timeline](../topics/adding-a-feature-in-the-middle-of-the-timeline.md)); `fit_faces` and `shared` (a thread, at the marker: its faces fitted to it in the same undo step, [Fitting the face to the thread](../topics/feature-definitions.md#fitting-the-face-to-the-thread)); `uid` (optional: the feature's uid instead of the next one, refused when a feature has it; counting goes on after the larger of the two, Scripts from the timeline); `pieces` (optional, with `uid`: what the feature remembers of the pieces of its splits, as the design file's `split_pieces`); `display_size` (optional, mm: a `construction_plane`'s or `construction_axis`'s drawn size, greater than 0 and at most 1 000 000; left out or null: none; refused on another feature type before anything is added, [A construction plane's or axis's display size with its feature](../topics/feature-definitions.md#display-size-and-keep-screen-size))
 
 ## Also described in
 
 - [Values](../topics/values.md)
 - [Feature definitions](../topics/feature-definitions.md)
-- [Feature definitions › extrude](../topics/feature-definitions.md#extrude)
-- [Feature definitions › hole](../topics/feature-definitions.md#hole)
-- [Feature definitions › thread](../topics/feature-definitions.md#thread)
-- [Feature definitions › thread › Fitting the face to the thread](../topics/feature-definitions.md#fitting-the-face-to-the-thread)
-- [Feature definitions › loft](../topics/feature-definitions.md#loft)
 - [Commands](../topics/commands.md)
 - [Commands › Timeline and parameters › Feature names are not unique](../topics/commands.md#feature-names-are-not-unique)
-- [Commands › Visibility and display › A sketch that stays shown when a feature uses it](../topics/commands.md#a-sketch-that-stays-shown-when-a-feature-uses-it)
+- [Adding a feature in the middle of the timeline](../topics/adding-a-feature-in-the-middle-of-the-timeline.md)
 - [Preview](../topics/preview.md)
+- [Preview › Several features in one preview](../topics/preview.md#several-features-in-one-preview)
+- [Scripts › A preview's answer from mitcad-cli run](../topics/scripts.md#a-previews-answer-from-mitcad-cli-run)
+- [References between the entries of a command array](../topics/references-between-the-entries-of-a-command-array.md)
+- [Design policy](../topics/design-policy.md)
+- [Sketch-wide behaviour › The work steps of a sketch](../topics/sketch-wide-behaviour.md#the-work-steps-of-a-sketch)
 - [Sketch commands](../topics/sketch-commands.md)
-- [Components and occurrences](../topics/components-and-occurrences.md)
-- [Joints › The component that holds the picks](../topics/joints.md#the-component-that-holds-the-picks)
-- [A hole's placement sketch](../topics/a-holes-placement-sketch.md)
-- [A tangent fillet set's tangency weight](../topics/a-tangent-fillet-sets-tangency-weight.md)
-- [Support Regions](../topics/support-regions.md)
-- [Kerf Cuts](../topics/kerf-cuts.md)
-- [Punch](../topics/punch.md)
-- [A preview's answer from mitcad-cli run](../topics/a-previews-answer-from-mitcad-cli-run.md)
+- [Geometry of other components › Sketch profiles of another component](../topics/geometry-of-other-components.md#sketch-profiles-of-another-component)
+- [Feature definitions › spatial_sketch](../topics/feature-definitions.md#spatial_sketch)
+- [Feature definitions › spatial_sketch › Curves of a 3D sketch that grow walls and surfaces](../topics/feature-definitions.md#curves-of-a-3d-sketch-that-grow-walls-and-surfaces)
+- [Feature definitions › equation_curve](../topics/feature-definitions.md#equation_curve)
+- [Feature definitions › curve_on_face › Curve on Face's held ends](../topics/feature-definitions.md#curve-on-faces-held-ends)
+- [Feature definitions › construction_plane, construction_axis, construction_point › Path limits in the preview](../topics/feature-definitions.md#path-limits-in-the-preview)
+- [Feature definitions › construction_plane, construction_axis, construction_point › Display size and Keep Screen Size](../topics/feature-definitions.md#display-size-and-keep-screen-size)
+- [Feature definitions › measured_parameter](../topics/feature-definitions.md#measured_parameter)

@@ -1,5 +1,0 @@
-# A thread's lines and Edit Line's pens; a drawing's Line Widths
-
-The Dimension tool's thread pick: two clicks on its two root lines are one pick of the thread, a diameter of its major diameter written as its designation. Its crests and its end line take the body's or the component's Edit Line pen, and an edge's (This Edge) where they lie on it: the crest circle on a hole's mouth seen end on. The roots stay thin.
-
-**Line Widths.** `edit_drawing` takes `line_widths`: `iso_128` (0.18, 0.35, 0.7 mm; the default, left out of the file, so drawings made before keep their look), `asme_y14_2` (0.3, 0.6, 1.2 mm; the extra thick line twice the thick one) or `custom`, with `thin_width`, `thick_width` and `extra_thick_width` (paper mm, 0.05 to 2, refused in words outside; `null` ISO 128's; kept while another set is chosen). One undo step (`Edit <drawing>`). The `drawing` query answers `line_widths`, the three Custom widths and `widths` (the three it draws with now). Hatch (0.13) and Frame (0.5) stay. The drawing's `standard` does not change them. A File › Export Drawing laid out without a stored drawing and a cut sheet draw ISO 128's.

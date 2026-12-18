@@ -2,7 +2,7 @@
 
 Makes (or reuses) a source curve's reference curve.
 
-A command of [3D sketches: `spatial_sketch` and `sketch3d` › Linked references of 3D sketches](../topics/3d-sketches-spatial_sketch-and-sketch3d.md#linked-references-of-3d-sketches). Run as `{"cmd": "sketch3d.include", …}`.
+A command of [3D sketch commands › Linked references of 3D sketches](../topics/3d-sketch-commands.md#linked-references-of-3d-sketches). Run as `{"cmd": "sketch3d.include", …}`.
 
 ## Fields
 
@@ -27,8 +27,8 @@ A command of [3D sketches: `spatial_sketch` and `sketch3d` › Linked references
 
 ## Result
 
-`made` the reference curve, `reused` (true when the sketch had it); undo step `Include in 3DSketch1` (`Project ...` when projected)
+`made` the reference curve, `reused` (true when the sketch had it); `Include` (`Project` when projected)
 
 ## Also described in
 
-- [A 3D Equation Curve through a Move or a projection, and a Pipe wider than its near pass](../topics/a-3d-equation-curve-through-a-move-or-a-projection-and-a-pipe-wider-than-its-near-pass.md)
+- [Feature definitions › equation_curve › An equation curve through a Move or a projection, and a Pipe's near pass](../topics/feature-definitions.md#an-equation-curve-through-a-move-or-a-projection-and-a-pipes-near-pass)

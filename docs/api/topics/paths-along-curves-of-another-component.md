@@ -1,0 +1,14 @@
+# Paths along curves of another component
+
+A Pipe's path, a Sweep's (and a Surface Sweep's) path, guide rails and auxiliary curve, and a Loft's centre line, rails and auxiliary curve may run along curves of another component: a curve feature (`{"feature": "F12"}`, a linked skeleton's Curve Through Points among them), a 3D sketch's curves (`{"spatial_sketch": "F8", "curves": [...]}`) or a sketch's curves. Each such sketch or curve feature is named, with the occurrence it was picked at, in the feature's `datum_links`, as a Curve on Face's ends ([Curve on Face's ends at other components' curves](../topics/feature-definitions.md#curve-on-faces-ends-at-other-components-curves)) and a construction feature's datums are:
+
+```json
+{"type": "pipe", "path": {"feature": "F12"}, "size": 4,
+ "operation": "new_body", "datum_links": {"F12": {"source": "O1"}}}
+```
+
+- The curves are read in their component and moved into the feature's coordinates by the placements at its point of the timeline: a curve feature's as `{"feature": ...}` reads it through the link, a sketch's or a 3D sketch's curves by the sketch's link. So the path follows that component's changes (a skeleton's parameters after Update Link, opening the design) and its occurrence's moves.
+- Without the link a curve of another component is refused (`Spline1 is in Skeleton; a feature of Part cannot use it`); a link of a sketch or curve no path of the feature runs along is refused (`the feature links a sketch or curve of another component that none of its paths runs along`); a link whose occurrence shows another component fails the feature, as other links do.
+- The field is left out for paths of the feature's own component.
+- The operations that move occurrences, features or components carry the links as a construction feature's `datum_links`: copies, an occurrence moved to another parent, Move Features into a Component, Replace with a Link (refused while a path runs along curves inside the replaced component) and Discard History, Replace Component (re-pointed through a replaced occurrence as other picks are). Save Component as Design and Edit in Place make a path along curves outside fixed curves (`fixed_curves`) where the link shows the curves now (`… : its path along Skeleton:1, frozen at its current geometry`), its link gone: a curve feature's curve, and a sketch's or a 3D sketch's curves, the same pieces in the same order and direction as the path takes them. A path whose curves have no result, or hold a piece no fixed path holds, stays as it is and is listed as left out with its reason (`… : its path along Skeleton:1, left out: its curves have no result to freeze`).
+- The Pipe, Sweep and Loft panels write the links for a path, a guide rail, a rail or a centerline picked in another component's occurrence and keep them when such a feature is edited, also the link of a Sweep's or a Loft's auxiliary curve, which the panels keep without showing it.

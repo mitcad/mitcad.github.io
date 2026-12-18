@@ -45,7 +45,7 @@ The fields as the reference lists them; a blank Required means it does not say.
 
 ## In the reference
 
-: parts printed in place (a hinge and its pin, a captive part) fuse when the gap between them is under about 0.3 mm. `interference` finds bodies that overlap; `print_min_gap` finds those that lie too close where they do not touch. It is an analysis only: no body, feature or export changes.
+Parts printed in place (a hinge and its pin, a captive part) fuse when the gap between them is under about 0.3 mm. `interference` finds bodies that overlap; `print_min_gap` finds those that lie too close where they do not touch. It is an analysis only: no body, feature or export changes.
 
 ```json
 {"query": "print_min_gap"}
@@ -63,6 +63,6 @@ The second is a wheel lying on a plate with its peg in the plate's hole, 0.1 mm 
 
 ## Also described in
 
-- [Design review](../topics/design-review.md)
-- [Narrow gaps between bodies printed in place](../topics/narrow-gaps-between-bodies-printed-in-place.md)
 - [Long live queries as model jobs](../topics/long-live-queries-as-model-jobs.md)
+- [Narrow gaps between bodies printed in place](../topics/narrow-gaps-between-bodies-printed-in-place.md)
+- [Design review](../topics/design-review.md)

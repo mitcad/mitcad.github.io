@@ -23,3 +23,7 @@ The reference has no example of it.
 ## Refusals and errors
 
 - `component`; `denied`: owners whose faces and planes its next sketch (made at the marker; while the component has no sketch or modelling feature before the marker, its first, and the first-sketch settings apply) cannot be attached to, `component`, `name`, `reason`; `denied_paths`: the occurrence paths (`O1/O4`, `""` for the root) that show them, with the reason; `sketches`: the reason the component refuses sketches, or null
+
+## Also described in
+
+- [Queries](../topics/queries.md)

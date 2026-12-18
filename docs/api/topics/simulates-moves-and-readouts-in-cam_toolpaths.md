@@ -1,9 +1,0 @@
-# Simulate's moves and readouts in `cam_toolpaths`
-
-GitHub mitcad/: Simulate steps through the generated moves, says the work offset, the tool tip, the spindle speed and the feed at the slider's place, and estimates the run time. `cam_toolpaths` gives what it reads beside the drawn moves; nothing else changes (Generate, the program, Post Process…).
-
-- **Every computed operation:** `work_offset`, 1 to 6 for G54 to G59: the setup's, on a lathe's sub-spindle (`sub_spindle: true`) the hand-over's (`lathe.hand_over.work_offset`, G55 by default), as the program writes them.
-- **A lathe's operations:** `source_moves`, one number per drawn move (`toolpath.moves`): the index of the move it is part of in the operation's own moves (`turn_path.moves`, or a live tool's `live.path.moves`). The view draws a turning arc, and a live tool's arcs and moves round the diameter, as short lines; those lines share their move's index, so a drawn move's source move is one of `0..=source_moves.last()`, in order without a gap. `feed_per_revolution: true` on a turning operation (not a live tool's): its drawn moves' `feed` is per revolution (a thread's lead).
-- **On the sub-spindle:** `work_toolpath` (`{moves}`), the drawn moves as the program has them in the sub-spindle's work coordinates, before they are turned round onto the part where it was (Y and Z turned round, Z at the part's back); one per drawn move, in the same order.
-- **A milling setup:** the operation's `tool` has its `length` (the stick-out from the gauge line), and the answer has `spindle_nose` (`{diameter, length}`) when its machine's spindle has a nose diameter and length: the holder and spindle body above the tool as one cylinder, the same the machine check uses.
-- **Run time:** Simulate's estimate is the sum of the operations' `duration` (minutes, the moves at their feeds and the machine's rapid rate, as before), partial when an operation has an `error`.

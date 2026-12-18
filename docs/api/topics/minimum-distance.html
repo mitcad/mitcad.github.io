@@ -7,10 +7,10 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="minimum-distance">Minimum distance</h1>
-<p>The smallest distance between two selections, each one or more picks of bodies, faces, edges, vertices and components, with the two closest points, kept as an analysis that is measured again whenever the model changes; with a clearance, whether the selections come closer than it. It is an analysis only: no body, feature or export changes. Measure measures two picks once; a minimum distance keeps its selections, takes several picks a side and stands a component for its bodies.</p>
+<p>The smallest distance between two selections, each one or more picks of bodies, faces, edges, vertices and components, with the two closest points, kept as an <a href="../topics/analyses.html">analysis</a> that is measured again whenever the model changes; with a clearance, whether the selections come closer than it. It is an analysis only: no body, feature or export changes. Measure measures two picks once; a minimum distance keeps its selections, takes several picks a side and stands a component for its bodies.</p>
 <p>A minimum distance is kept with <code>&quot;type&quot;: &quot;minimum_distance&quot;</code> (default names <code>MinDistance1</code>, <code>MinDistance2</code>, …):</p>
 <pre><code class="language-json">{&quot;type&quot;: &quot;minimum_distance&quot;, &quot;first&quot;: [{&quot;body&quot;: &quot;F2.b0&quot;}, {&quot;body&quot;: &quot;F2.b0&quot;, &quot;face&quot;: &quot;F2:end_a&quot;}],
  &quot;second&quot;: [{&quot;occurrence&quot;: &quot;O1&quot;}], &quot;clearance&quot;: 6}</code></pre>
@@ -26,9 +26,9 @@
 <tbody>
 <tr><td><code>minimum_distance</code></td><td><code>name</code> (a kept minimum distance), or <code>first</code>, <code>second</code> and <code>clearance</code> as above (a definition not kept: the application's panel before OK)</td><td><code>distance</code> (mm, 0 where the selections touch or one lies inside the other), <code>points</code> ([the closest point on the first selection, the one on the second], design coordinates), <code>touching</code> (closer than 1e-6 mm), <code>inside</code>, <code>first</code> and <code>second</code> (the picks the points lie on: <code>pick</code>, the index of the selection's pick it comes from, its <code>body</code>, <code>face</code>, <code>edge</code>, <code>vertex</code>, <code>occurrence</code>, and the body's <code>name</code>), <code>pairs</code> (the pairs of picks), <code>measured</code> (the pairs measured); with a clearance <code>clearance</code> and <code>within_clearance</code> (true when the distance is less than the clearance)</td></tr>
 </tbody></table></div>
-<p>A pick paired with itself (a body in both selections) is left out; when nothing else is left the answer is <code>{&quot;error&quot;: &quot;the two selections are the same&quot;}</code>. A body or component that is gone, a face, edge or vertex not found, or an occurrence that does not place its body answers <code>{&quot;error&quot;: ...}</code>; a query with both a name and picks, with neither, a name that is no minimum distance, or a clearance of zero or less is refused. What a pair gave is kept, in memory only, by the picks as named, their bodies' shape versions and their placements (the key of the measurement objects), at most 1024 pairs, so a shown analysis asked again after a change elsewhere measures nothing. Run inside a model job, the query stops when the job is cancelled.</p>
+<p>A pick paired with itself (a body in both selections) is left out; when nothing else is left the answer is <code>{&quot;error&quot;: &quot;the two selections are the same&quot;}</code>. A body or component that is gone, a face, edge or vertex not found, or an occurrence that does not place its body answers <code>{&quot;error&quot;: ...}</code>; a query with both a name and picks, with neither, a name that is no minimum distance, or a clearance of zero or less is refused. What a pair gave is kept, in memory only, by the picks as named, their bodies' shape versions and their placements (the key of the measurement objects), at most 1024 pairs, so a shown analysis asked again after a change elsewhere measures nothing.</p>
 <p>The application's Inspect › Minimum Distance (&quot;Minimum Distance&quot;) asks the query for its panel and for the shown analysis, and draws the line between the closest points with the distance.</p>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

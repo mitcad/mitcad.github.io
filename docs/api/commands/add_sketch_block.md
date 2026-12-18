@@ -2,7 +2,7 @@
 
 Create Block: a sketch's points and curves become a named block of the design and an instance of it in place (keeping their ids); the block's own constraints and dimensions leave the sketch. Projected geometry and texts are refused.
 
-A command of [Sketch blocks](../topics/sketch-blocks.md). Run as `{"cmd": "add_sketch_block", …}`.
+A command of [Sketch commands › Texts in exported files](../topics/sketch-commands.md#texts-in-exported-files). Run as `{"cmd": "add_sketch_block", …}`.
 
 ## Fields
 
@@ -38,8 +38,12 @@ A command of [Sketch blocks](../topics/sketch-blocks.md). Run as `{"cmd": "add_s
 
 the sketch edit's fields, block, name, sketch, instance.
 
-Notes: Create Block: the selection becomes block `name` and an instance of it in place, keeping its ids and the sketch's constraints that place it (dropped when the sketch would not solve with them); undo step `Create Block Slot`; result as a sketch edit, with `block`, `name`, `sketch`, `instance`
+Notes: Create Block: the selection becomes block `name` and an instance of it in place, keeping its ids and the sketch's constraints that place it (dropped when the sketch would not solve with them); undo step `Create Block Slot`; result as a sketch edit, with `block`, `name`, `sketch`, `instance`; see [Sketch blocks](../topics/sketch-commands.md#sketch-blocks)
 
 ## Refusals and errors
 
 - Projected geometry and texts are refused.
+
+## Also described in
+
+- [Sketch commands › Sketch blocks](../topics/sketch-commands.md#sketch-blocks)

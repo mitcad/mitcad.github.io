@@ -36,4 +36,21 @@ A command of [Equal spacing in sketches](../topics/equal-spacing-in-sketches.md)
 
 ## Result
 
-Notes: the constraint and, with `dimension`, `spacing` or `driven`, its common spacing dimension (driving with `spacing`, else with the mean of the current intervals; driven with `driven`), in one undo step `Equal Spacing in Sketch1`; result as other edits, `made` [the constraint's id]
+Notes: the constraint and, with `dimension`, `spacing` or `driven`, its common spacing dimension (driven with `driven`; else driving, with `spacing` or the mean of the current intervals), in one undo step `Equal Spacing in Sketch1`; result as other edits, `made` [the constraint's id]. Refused with nothing changed when it or its dimension is implied by the others, even in part, or contradicts them
+
+## Refusals and errors
+
+- Refused with nothing changed when it or its dimension is implied by the others, even in part, or contradicts them
+
+## In the reference
+
+```json
+{"cmd": "sketch.add_equal_spacing", "sketch": "F1", "anchors": ["p1", "p2", "p3"], "mode": "horizontal", "spacing": 10}
+{"cmd": "sketch.edit_equal_spacing", "sketch": "F1", "constraint": "k7", "mode": "vertical"}
+```
+
+In the definition:
+
+## Also described in
+
+- [Equal spacing in sketches](../topics/equal-spacing-in-sketches.md)

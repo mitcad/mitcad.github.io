@@ -1,6 +1,6 @@
 # Surface quality analyses
 
-Zebra, Curvature Map, Isocurve Analysis and Environment Map: how smoothly faces join and how their surfaces bend. They are analyses only: no body, feature or export changes. Each is kept in the document as an analysis and works on `bodies` (all their faces) and on `faces` of other bodies (face references, `{"body": "F2.b0", "face": "F2:top"}`, which follow the model by their topological names); one of the two is needed, and a body picked whole takes in its faces.
+Zebra, Curvature Map, Isocurve Analysis and Environment Map: how smoothly faces join and how their surfaces bend. They are analyses only: no body, feature or export changes. Each is kept in the document as an [analysis](../topics/analyses.md) and works on `bodies` (all their faces) and on `faces` of other bodies (face references, `{"body": "F2.b0", "face": "F2:top"}`, which follow the model by their topological names); one of the two is needed, and a body picked whole takes in its faces.
 
 ```json
 {"type": "zebra", "bodies": ["F2.b0"], "direction": "z", "stripes": 12, "width": 0.5}

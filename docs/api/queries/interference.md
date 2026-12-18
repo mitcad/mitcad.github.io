@@ -2,7 +2,7 @@
 
 Finds the pairs of bodies that pass through each other and the volume each pair shares, each body where the design places it: once per occurrence that shows it, so that occurrences of one component are checked against each other.
 
-A query of [Queries › Analysis queries](../topics/queries.md#analysis-queries). Asked as `{"query": "interference", …}`.
+A query of [Interference](../topics/interference.md). Asked as `{"query": "interference", …}`.
 
 ## Fields
 
@@ -19,21 +19,29 @@ The reference has no example of it.
 
 ## Result
 
-`bodies` (count of the placements checked), `pairs`: `a`, `b` (body uids), `names`, `volume`, and where a component places either body `occurrences` (the two paths by ids, `""` for a root body) and `occurrence_names` (the same by names); `warning` (text for an agent) when no `bodies` were given and the design's bodies make more than 1000 pairs (Long analyses bounded)
+`bodies` (count of the placements checked), `pairs`: `a`, `b` (body uids), `names`, `volume`, and where a component places either body `occurrences` (the two paths by ids, `""` for a root body) and `occurrence_names` (the same by names); `warning` (text for an agent) when no `bodies` were given and the design's bodies make more than 1000 pairs
 
 ## In the reference
 
-`analysis_shape(request)` returns a shape handle for display, null when there is none:
+The `interference` query, a kept interference check and the `analysis_shape` request `interference` check each body where the design places it, as `measure` and `assembly_path` do: a body of a component is moved by its occurrence's transform (nested occurrences' translations and rotations, a flexed joint's position) before the pairs are checked, so moving an occurrence moves its bodies in the check. A component placed twice is two bodies to check, also against each other: two placements of one body can overlap, also in a design with a single body definition. Overlap volumes are integrated as [How volumes and areas are computed](../topics/physical-properties.md#how-volumes-and-areas-are-computed) says.
+
+- **The whole design.** An `interference` query without `bodies` over more than 1000 pairs (about 45 bodies; about 100 bodies, 4950 pairs, took 159 s) answers with `warning`, which names the bodies and pairs checked and asks for `bodies` next time; the check itself is the same (`interference_warning`).
+
+`analysis_shape` `interference` takes `a` and `b` as uids or `{"body", "occurrence"}` (a uid: its component's only placement) and gives their overlap in the design's coordinates, which the application draws as it is.
 
 ## Also described in
 
-- [Feature definitions › extrude › Assembly scope for Extrude Cut](../topics/feature-definitions.md#assembly-scope-for-extrude-cut)
-- [Feature definitions › hole](../topics/feature-definitions.md#hole)
-- [Queries › Analysis queries](../topics/queries.md#analysis-queries)
-- [How volumes and areas are computed](../topics/how-volumes-and-areas-are-computed.md)
-- [Narrow gaps between bodies printed in place](../topics/narrow-gaps-between-bodies-printed-in-place.md)
-- [Assembly paths](../topics/assembly-paths.md)
 - [Long live queries as model jobs](../topics/long-live-queries-as-model-jobs.md)
-- [Long analyses bounded](../topics/long-analyses-bounded.md)
-- [Interference checks kept in the document](../topics/interference-checks-kept-in-the-document.md)
-- [Interference where the design places the bodies](../topics/interference-where-the-design-places-the-bodies.md)
+- [Measure](../topics/measure.md)
+- [Physical Properties › How volumes and areas are computed](../topics/physical-properties.md#how-volumes-and-areas-are-computed)
+- [Analyses](../topics/analyses.md)
+- [Section Analysis › The section query and the shapes](../topics/section-analysis.md#the-section-query-and-the-shapes)
+- [Interference](../topics/interference.md)
+- [Interference › Interference checks kept in the document](../topics/interference.md#interference-checks-kept-in-the-document)
+- [Feature definitions › Assembly scope for Extrude Cut](../topics/feature-definitions.md#assembly-scope-for-extrude-cut)
+- [Feature definitions › hole](../topics/feature-definitions.md#hole)
+- [Assembly paths](../topics/assembly-paths.md)
+- [Interference checks](../topics/interference-checks.md)
+- [Interference checks › Interference where the design places the bodies](../topics/interference-checks.md#interference-where-the-design-places-the-bodies)
+- [Interference checks › Interference checks kept as analyses](../topics/interference-checks.md#interference-checks-kept-as-analyses)
+- [Narrow gaps between bodies printed in place](../topics/narrow-gaps-between-bodies-printed-in-place.md)

@@ -2,7 +2,7 @@
 
 A conic curve from start to end whose end tangents meet at the shoulder apex (an ordinary point that constraints and dimensions hold), shaped by rho between 0 and 1: 0.5 a parabola, less an elliptical arc, more a hyperbolic one. Exactly the rational quadratic Bezier of start, apex and end with middle weight rho / (1 - rho). Refused in words for rho outside (0, 1), two of the points at one place and the apex on the line through the ends.
 
-A command of [Sketch commands](../topics/sketch-commands.md). Run as `{"cmd": "sketch.conic", …}`.
+A command of [Sketch commands › Texts in exported files](../topics/sketch-commands.md#texts-in-exported-files). Run as `{"cmd": "sketch.conic", …}`.
 
 ## Fields
 
@@ -41,13 +41,13 @@ A command of [Sketch commands](../topics/sketch-commands.md). Run as `{"cmd": "s
 
 made (the conic, c<n>).
 
-Notes: a conic whose end tangents meet at `apex`; `made` is the conic; refused in words for `rho` outside (0, 1), two of the points at one place and `apex` on the line through the ends; see Conic curves in a sketch
+Notes: a conic whose end tangents meet at `apex`; `made` is the conic; one undo step `Add Conic to <sketch>`; refused in words for `rho` outside (0, 1), two of the points at one place (or one point given twice) and `apex` on the line through the ends; see [Conic curves in a sketch](../topics/sketch-commands.md#conic-curves-in-a-sketch)
 
 ## Refusals and errors
 
-- a conic whose end tangents meet at `apex`; `made` is the conic; refused in words for `rho` outside (0, 1), two of the points at one place and `apex` on the line through the ends; see Conic curves in a sketch
+- a conic whose end tangents meet at `apex`; `made` is the conic; one undo step `Add Conic to <sketch>`; refused in words for `rho` outside (0, 1), two of the points at one place (or one point given twice) and `apex` on the line through the ends; see [Conic curves in a sketch](../topics/sketch-commands.md#conic-curves-in-a-sketch)
 - Refused in words for rho outside (0, 1), two of the points at one place and the apex on the line through the ends.
 
 ## Also described in
 
-- [Conic curves in a sketch](../topics/conic-curves-in-a-sketch.md)
+- [Sketch commands › Conic curves in a sketch](../topics/sketch-commands.md#conic-curves-in-a-sketch)

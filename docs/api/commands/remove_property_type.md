@@ -24,3 +24,7 @@ A command of [Properties](../topics/properties.md). Run as `{"cmd": "remove_prop
 converted (how many properties keep their values under its base type).
 
 `converted`: how many properties keep their values under its base type
+
+## Also described in
+
+- [Optimize Design: unused resources](../topics/optimize-design-unused-resources.md)

@@ -6,7 +6,7 @@ A query of [Component libraries › Library parts](../topics/component-libraries
 
 ## Fields
 
-The reference's text below describes its fields.
+none
 
 ## Example
 
@@ -18,4 +18,5 @@ The reference has no example of it.
 
 ## Also described in
 
-- [A part cut to length offers its length at every library version](../topics/a-part-cut-to-length-offers-its-length-at-every-library-version.md)
+- [Components and occurrences › Component commands and queries › Inserting with options, and through MCP](../topics/components-and-occurrences.md#inserting-with-options-and-through-mcp)
+- [Component libraries › Parts cut to length](../topics/component-libraries.md#parts-cut-to-length)

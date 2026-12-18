@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Detail views – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
+<main>
+<h1 id="detail-views">Detail views</h1>
+<p>A detail view (<code>&quot;type&quot;: &quot;detail&quot;</code>, <a href="../topics/views.html">Views</a> lists its fields) shows what its parent shows inside a circle on the parent, enlarged; the circle and its letter are drawn on the parent. A detail sees an edge as it draws it: cut to its circle.</p>
+<h2 id="edges-a-details-circle-cuts">Edges a detail's circle cuts</h2>
+<ul>
+<li><strong>An edge picked whole is the piece the view draws.</strong> Cut to the circle by the rule the view draws its lines with: a straight edge to its chord inside the circle, an arc to its piece inside (where the circle cuts it twice, the piece nearest its middle), a free-form edge's chord as a straight edge's (kept whole where the chord misses the circle). A linear or an aligned dimension, a baseline or a chain series, an angle between lines, an extreme point and a leader on the edge take that piece: an extension line starts 1 mm off the end the view draws. A whole circle stays whole. A straight edge, an arc or a circle with no piece inside the circle is no pick there: <code>the edge lies outside the detail's circle</code> (an annotation on one is broken). On a detail of a section the section's cut comes first, then the circle.</li>
+<li><strong>One straight edge alone measures the piece the view draws.</strong> The Dimension tool's Auto (<code>&quot;type&quot;: &quot;dimension&quot;</code>) on one straight edge the circle cuts gives the length between the ends the view draws: an end the circle cuts off is kept as its cut point (<code>detail_start</code>, <code>detail_end</code> below), so the value and the extension lines follow the circle; an end inside the circle stays <code>start</code> or <code>end</code>. An edge wholly inside the circle keeps its whole length.</li>
+<li><strong>Where the circle cuts an edge is a point.</strong> A pick <code>{&quot;body&quot;, &quot;edge&quot;, &quot;point&quot;: &quot;detail_start&quot;}</code> is where a straight edge, an arc or a circle first enters the detail's circle along it from its start; <code>&quot;detail_end&quot;</code> where it last leaves it before its end. Each is found again on every draw from the edge and the circle, so it follows the model and a moved or resized circle. Where the circle does not cut the edge on that side because that end lies inside it (a circle grown past it), the pick is that end, as <code>start</code> or <code>end</code>, and its annotation is not broken; only an edge with no piece inside the circle is refused (<code>the edge lies outside the detail's circle</code>). A click is offered only real cuts. <code>drawing_pick</code> offers them to a click as the ends of edges are (a point wins over an edge near it), the pick list names them <em>Detail boundary point of Body1</em>, and <code>drawing_corners</code> lists them with the ends. Off a detail (<code>only a detail view's circle cuts an edge</code>) and on anything but an edge picked alone (<code>where a detail's circle cuts an edge is picked by the edge alone</code>) they are refused. A free-form edge has none: its pick is its chord.</li></ul>
+<p>Views without a detail circle, a section's cut, broken views, edges wholly inside a circle and the view's drawn lines are not affected.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
+</body>
+</html>

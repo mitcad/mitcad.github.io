@@ -2,7 +2,7 @@
 
 Puts several machines with their tool libraries into the design as one undo step, each replacing the machine of its id, or none when one is refused; the operations on a machine that cut with a renumbered tool follow it to its new number.
 
-A command of [CAM: machine libraries edited in place and tool tables](../topics/cam-machine-libraries-edited-in-place-and-tool-tables.md). Run as `{"cmd": "cam_machines_put", …}`.
+A command of [CAM: posts, machines and tool libraries](../topics/cam-posts-machines-and-tool-libraries.md). Run as `{"cmd": "cam_machines_put", …}`.
 
 ## Fields
 
@@ -72,13 +72,17 @@ A command of [CAM: machine libraries edited in place and tool tables](../topics/
 
 ## Result
 
-machines (their ids). A renumber is refused when an operation that does not follow uses its new number, unless that number is in take_waiting (model_reference {"section": "CAM: machine libraries edited in place and tool tables"})
+machines (their ids). A renumber is refused when an operation that does not follow uses its new number, unless that number is in take_waiting (model_reference {"section": "CAM: machine and tool libraries"})
 
-`{machines: [ids]}`: every machine put, replacing the one of its id, as one undo step `Set CAM Machines`, or none when one is refused. The operations of the setups on a machine that cut with a renumbered tool (`tool`, a rest machining's `from_tool`) follow it to its new number. Refused: a renumber whose new number an operation uses that does not follow ("An operation uses a number a renumbered tool would take: it would then cut with that tool. Choose other numbers."), unless that number is in `take_waiting` (the user was asked); a `to` the machine has no tool of; one tool renumbered twice; the same machine twice
+`{machines: [ids]}`: every machine put, each replacing the one of its id, as one undo step `Set CAM Machines`, or none when one is refused. The operations of the setups on a machine that cut with a renumbered tool (`tool`, a rest machining's `from_tool`) follow it to its new number. Refused: a renumber whose new number an operation uses that does not follow ("An operation uses a number a renumbered tool would take: it would then cut with that tool. Choose other numbers."), unless that number is in `take_waiting` (the user was asked); a `to` the machine has no tool of; one tool renumbered twice; the same machine twice
 
 ## Refusals and errors
 
-- `{machines: [ids]}`: every machine put, replacing the one of its id, as one undo step `Set CAM Machines`, or none when one is refused.
+- `{machines: [ids]}`: every machine put, each replacing the one of its id, as one undo step `Set CAM Machines`, or none when one is refused.
 - Refused: a renumber whose new number an operation uses that does not follow ("An operation uses a number a renumbered tool would take: it would then cut with that tool. Choose other numbers."), unless that number is in `take_waiting` (the user was asked); a `to` the machine has no tool of; one tool renumbered twice; the same machine twice
 - Puts several machines with their tool libraries into the design as one undo step, each replacing the machine of its id, or none when one is refused; the operations on a machine that cut with a renumbered tool follow it to its new number.
-- A renumber is refused when an operation that does not follow uses its new number, unless that number is in take_waiting (model_reference {"section": "CAM: machine libraries edited in place and tool tables"})
+- A renumber is refused when an operation that does not follow uses its new number, unless that number is in take_waiting (model_reference {"section": "CAM: machine and tool libraries"})
+
+## Also described in
+
+- [CAM: posts, machines and tool libraries › CAM: machine and tool libraries](../topics/cam-posts-machines-and-tool-libraries.md#cam-machine-and-tool-libraries)

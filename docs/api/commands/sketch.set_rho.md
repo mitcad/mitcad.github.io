@@ -2,7 +2,7 @@
 
 Changes a conic's Rho: a number between 0 and 1, a parameter's name or an expression of parameters (the conic follows it); an empty text stops it following a parameter.
 
-A command of [Sketch commands](../topics/sketch-commands.md). Run as `{"cmd": "sketch.set_rho", …}`.
+A command of [Sketch commands › Texts in exported files](../topics/sketch-commands.md#texts-in-exported-files). Run as `{"cmd": "sketch.set_rho", …}`.
 
 ## Fields
 
@@ -25,8 +25,12 @@ A command of [Sketch commands](../topics/sketch-commands.md). Run as `{"cmd": "s
 
 ## Result
 
-Notes: one undo step `Change Rho in <sketch>`; see Conic curves in a sketch
+Notes: one undo step `Change Rho in <sketch>`; refused for a curve that is no conic and a value outside (0, 1); see [Conic curves in a sketch](../topics/sketch-commands.md#conic-curves-in-a-sketch)
+
+## Refusals and errors
+
+- one undo step `Change Rho in <sketch>`; refused for a curve that is no conic and a value outside (0, 1); see [Conic curves in a sketch](../topics/sketch-commands.md#conic-curves-in-a-sketch)
 
 ## Also described in
 
-- [Conic curves in a sketch](../topics/conic-curves-in-a-sketch.md)
+- [Sketch commands › Conic curves in a sketch](../topics/sketch-commands.md#conic-curves-in-a-sketch)

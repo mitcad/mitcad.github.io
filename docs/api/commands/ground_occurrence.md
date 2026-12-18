@@ -28,6 +28,12 @@ A command of [Components and occurrences › Component commands and queries](../
 }
 ```
 
+## Result
+
+none
+
 ## Also described in
 
-- [Joints inside a library design](../topics/joints-inside-a-library-design.md)
+- [Components and occurrences › Component commands and queries › Occurrences and placements in commands](../topics/components-and-occurrences.md#occurrences-and-placements-in-commands)
+- [Joints › What recompute does](../topics/joints.md#what-recompute-does)
+- [Joints › Joints in library designs](../topics/joints.md#joints-in-library-designs)

@@ -28,28 +28,30 @@ A command of [Commands › Undo, revisions and the saved state](../topics/comman
 
 undo_depth.
 
-merges the undo steps after `depth` into one step named `label` (clears redo), and, unless `sketch_steps` is false, the sketch work steps they recorded into one per sketch (The work steps of a sketch); `sketch_steps: false` leaves the work steps as recorded (a whole sketch edit at Finish Sketch or Cancel Sketch); `undo_depth`. Refuses a `depth` past the last step
+`undo_depth`. The undo steps after `depth` become one step named `label`, and the redo steps are dropped; with no step after `depth` nothing changes. The state and its revision stay. Unless `sketch_steps` is false, the sketch work steps the merged commands recorded become one per sketch ([The work steps of a sketch](../topics/sketch-wide-behaviour.md#the-work-steps-of-a-sketch)); `false` leaves them as recorded (a whole sketch edit of several tools, at Finish Sketch or Cancel Sketch, keeps a work step per tool). A `depth` past the last step is refused: `undo depth 5 is past the last step (3)`
 
 ## Refusals and errors
 
-- Refuses a `depth` past the last step
+- A `depth` past the last step is refused: `undo depth 5 is past the last step (3)`
 
 ## In the reference
 
+**Merging steps.** One user action is often several commands (a rectangle snapped to the origin is `sketch.add_point`, `sketch.rectangle` and a `coincident` constraint; a drag a `sketch.drag` per mouse move). The caller reads `undo_depth` (`document` query) before the action, runs its commands and merges them with `merge_undo`, or undoes back to that depth to take the action back. The library files the merged steps wrote go with the merged step. MCP's live server makes each `model_command` call one undo step by itself.
+
 - Every accepted command gives the state a new revision, also one that recomputes nothing (a rename, a named view); a rejected command, a command that changes nothing, a recompute and a preview keep it. Undo and redo take back the revision of the state they restore, so undoing to the saved state is unmodified again; `merge_undo` keeps the current revision. A new command after undo gets a new revision even when it makes the same definition. `update_links` gives a new revision when it takes new bodies (no undo step).
+- Classes (Classes of commands and queries): `undo`, `redo` and `merge_undo` are model commands; `undo` or `redo` is file IO when the state it restores has a sketch text whose font file is not stored in the design (computing it reads the font). `mark_saved` is file IO; `begin_command`, `restore_command` and `discard_command` are internal (the application's own).
 
 ## Also described in
 
+- [Preview › Several features in one preview](../topics/preview.md#several-features-in-one-preview)
 - [Commands › Undo, revisions and the saved state](../topics/commands.md#undo-revisions-and-the-saved-state)
-- [Import and export › Design files of other formats as components](../topics/import-and-export.md#design-files-of-other-formats-as-components)
-- [Insert DXF: splines the geometry kernel builds](../topics/insert-dxf-splines-the-geometry-kernel-builds.md)
-- [Drawing annotation colors](../topics/drawing-annotation-colors.md)
-- [Material targets](../topics/material-targets.md)
-- [Several features in one preview](../topics/several-features-in-one-preview.md)
-- [Construction points offset from a face and at coordinates](../topics/construction-points-offset-from-a-face-and-at-coordinates.md)
-- [Where a sketch of a component placed several times was made](../topics/where-a-sketch-of-a-component-placed-several-times-was-made.md)
-- [The sketch's axes and origin as entities](../topics/the-sketchs-axes-and-origin-as-entities.md)
+- [Sketch-wide behaviour › The sketch's axes and origin as entities](../topics/sketch-wide-behaviour.md#the-sketchs-axes-and-origin-as-entities)
+- [Sketch-wide behaviour › The work steps of a sketch](../topics/sketch-wide-behaviour.md#the-work-steps-of-a-sketch)
+- [Sketch commands › Where a sketch of a component placed several times was made](../topics/sketch-commands.md#where-a-sketch-of-a-component-placed-several-times-was-made)
+- [3D sketch commands › Drawing in a 3D sketch › The application's drawing tools](../topics/3d-sketch-commands.md#the-applications-drawing-tools)
+- [Feature definitions › construction_plane, construction_axis, construction_point › Points offset from a face and at coordinates](../topics/feature-definitions.md#points-offset-from-a-face-and-at-coordinates)
 - [Placement by picked geometry › Gear Pair](../topics/placement-by-picked-geometry.md#gear-pair)
+- [Annotations on drawing views › Colours, letters and hidden annotations](../topics/annotations-on-drawing-views.md#colours-letters-and-hidden-annotations)
+- [Import and export › Design files of other formats as components](../topics/import-and-export.md#design-files-of-other-formats-as-components)
+- [Materials › Material targets](../topics/materials.md#material-targets)
 - [Comments](../topics/comments.md)
-- [3D sketches: `spatial_sketch` and `sketch3d`](../topics/3d-sketches-spatial_sketch-and-sketch3d.md)
-- [The work steps of a sketch](../topics/the-work-steps-of-a-sketch.md)

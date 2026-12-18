@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A table's header row at the bottom and its headers' style – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
+<main>
+<h1 id="a-tables-header-row-at-the-bottom-and-its-headers-style">A table's header row at the bottom and its headers' style</h1>
+<p>A hole table's, a parts list's and a bend table's settings (<code>table</code> of <code>add_drawing_annotation</code> and <code>edit_drawing_annotation</code>, beside <code>column_formats</code> and <code>row_height</code>, <a href="../topics/tables-on-drawing-views.html#a-tables-columns-and-rows">A table's columns and rows</a>) take where the header row lies and how the column headers are lettered, kept in the annotation's <code>table</code>, saved with the drawing and given back in the <code>drawing</code> query's entry (<code>table</code>):</p>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;edit_drawing_annotation&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;annotation&quot;: 7,
+ &quot;table&quot;: {&quot;header_row&quot;: &quot;bottom&quot;,
+           &quot;header_style&quot;: {&quot;bold&quot;: true, &quot;underline&quot;: true}}}</code></pre>
+<ul>
+<li><strong><code>header_row</code></strong>: <code>top</code> (the default, left out when saved) or <code>bottom</code>. On top the table hangs from its <code>place</code>, its upper left corner (its title's), as before. At the bottom the header is the table's lowest row and the body rows stand above it in their order, item 1 right over the header; <code>place</code> is the grid's lower left corner, so rows added grow the table upward and its bottom edge stays put (a bill of materials on a title block). The title stays above the top row. An edit that puts the header row on the other side moves <code>place</code> so that the grid's lower left corner stays where the sheet draws it (with the grid of the sheet as it is drawn before the edit; a table that cannot be drawn keeps its place); <code>at</code> or <code>move</code> in the same edit place it after that. A table added with <code>bottom</code> is placed by <code>at</code> as its lower left corner.</li>
+<li><strong><code>header_style</code></strong>: <code>bold</code>, <code>italic</code>, <code>underline</code> (each false by default and left out; all false: left out as a whole), for every header cell of the table. What is given changes (<code>{&quot;bold&quot;: true}</code> keeps the others); another key is refused.</li>
+<li>An underlined header has a thin line under each of its lines, as wide as its letters and aligned with them (a tenth of an em under the baseline), so every writer keeps it.</li>
+<li><strong>Exports.</strong> SVG: <code>font-weight=&quot;bold&quot;</code>, <code>font-style=&quot;italic&quot;</code>. PDF: the standard Helvetica-Bold (<code>/F5</code>), Helvetica-Oblique (<code>/F6</code>) and Helvetica-BoldOblique (<code>/F7</code>) beside <code>/F1</code>, named only when used; a bold text's East Asian letters are filled and outlined (their fonts have no bold face every reader has), italic ones stay upright. DXF and DWG: a text style per face, <code>Bold</code> (<code>arialbd.ttf</code>), <code>Italic</code> (<code>ariali.ttf</code>), <code>BoldItalic</code> (<code>arialbi.ttf</code>), listed only when used; a full-width text keeps its script's style.</li>
+<li><strong>Unchanged</strong> without the keys: the header on top, <code>place</code> the upper left corner, regular header texts; a design saved without them reads and writes the same.</li></ul>
+<p>The application: app/COMMANDS.md.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
+</body>
+</html>

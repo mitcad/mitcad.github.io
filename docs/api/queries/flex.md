@@ -2,14 +2,14 @@
 
 Gives a Flex item's route: its item, nodes, length, smallest bend, polyline and on request its frames, and the problems found.
 
-A query of [Flex › Queries](../topics/flex.md#queries). Asked as `{"query": "flex", …}`.
+A query of [Flex items › Flex commands and queries](../topics/flex-items.md#flex-commands-and-queries). Asked as `{"query": "flex", …}`.
 
 ## Fields
 
 | Field | Type | Unit | Default | Required | Description |
 |---|---|---|---|---|---|
-| `uid` |  |  |  |  |  |
-| `preview` | boolean |  | `false` | no | (default false: true reads the previewed definition's evaluation instead, the uid left out for a previewed `add_feature`) |
+| `uid` |  |  |  |  | (needed unless `preview`) |
+| `preview` | boolean |  | `false` | no | (default false: true reads the previewed definition's evaluation instead, the uid left out for a previewed `add_feature`; refused when no flex item is being previewed) |
 | `frames` | boolean |  | `false` | no | (default false) |
 
 The fields as the reference lists them; a blank Required means it does not say.
@@ -20,41 +20,25 @@ The reference has no example of it.
 
 ## Result
 
-below
+[The flex query's answer](../topics/flex-items.md#the-flex-querys-answer)
+
+## Refusals and errors
+
+- `route_only` in a command that is not a preview is refused (`route_only is for a previewed flex item: preview the command, or leave it out`).
+- `uid` (needed unless `preview`); `preview` (default false: true reads the previewed definition's evaluation instead, the uid left out for a previewed `add_feature`; refused when no flex item is being previewed); `frames` (default false)
 
 ## In the reference
 
-The `flex` query's answer, lengths in millimetres, points in the feature's component:
+The item is made with `add_feature` and a `flex` definition, and may be changed whole with `edit_feature`; both have their preview ([Preview](../topics/preview.md)), which the `flex` query reads with `"preview": true` for the route under the pointer. For pointer moves and node drags the previewed definition carries `"route_only": true`: the nodes are placed and the route is worked out (by the same router, with what it keeps between calls), and no solid is built, so the preview has no body and costs the route alone. That route is a quicker, rougher one: its points at the coarser steps only, with fewer of the passes that bend it within its limits (the item, and its preview without `route_only`, take the full route). The `flex` query's `preview` then gives the nodes, the polyline, the frames, the length and the problems with their places. `route_only` in a command that is not a preview is refused (`route_only is for a previewed flex item: preview the command, or leave it out`).
 
-```json
-{"uid": "F7", "name": "Flex1", "status": "ok",
- "item": {"name": "Hose 10", "section": {"type": "round", "diameter": 10}, "wall": 1.5, "bend_radius": 30},
- "bend_radius": 30, "bend_radius_edge": null,
- "length": 143.2, "length_parameter": "d7", "fixed_length": null, "slack": null,
- "nodes": [{"id": "n1", "point": [0, 0, 40], "normal": null, "along": 0,
-            "support": "port", "ref": {"body": "F2.b0", "face": "F2:end"},
-            "lost": false, "twist": 0}, …],
- "smallest_bend": {"radius": 31.4, "along": 62.0, "point": [58, 10, 9]}, "smallest_bend_edge": null,
- "polyline": [[0, 0, 40], …],
- "frames": [{"along": 0, "point": […], "tangent": […], "normal": […]}, …],
- "runs": [{"from": 21.5, "to": 58.0, "body": "F3.b0", "face": "F3:top"}, …],
- "problems": [{"kind": "bend_too_tight", "message": "the item bends more tightly than its bend radius allows",
-               "from": 60.1, "to": 66.4, "places": [{"kind": "point", "at": […]}]}]}
-```
-
-- `status`: as a feature has it (`ok`, `error` with the `error` when no item was made, `suppressed`, `rolled_back`), or `preview` for the previewed definition; the fields below are given whenever the nodes were placed, the route's when a route was found. The previewed one has no `uid`, `name` or `item`, and its nodes no `ref` or `twist`: the caller holds that definition.
-- `nodes`: each node where it is now (`point`), the surface's outward normal there for a node on a face (`normal`), its length along the route (`along`), its `support` (`free`, `face`, `edge`, `point` or `port`), its reference as stored (`ref`), whether what it was attached to is gone (`lost`) and its `twist`. The in-view handles are drawn at `point`.
-- `polyline`: the route's centre line as points, close enough to draw; `frames` (only when asked for) the samples behind it: the unit `tangent` and the section's `y` direction (`normal`) at each.
-- `runs`: the stretches that lie on a face, for agents.
-- `bend_radius`, `bend_radius_edge`: the radii the route was held to (the item's own or its type's); `slack`: with a `fixed_length`, that length less the routed one (negative: too short).
-- `smallest_bend`: the route's tightest bend, to show beside the radius it may not go below (`bend_radius`): the `radius` of the circle through three neighbouring samples that is the smallest, where it is (`along`, `point`); `null` for a straight route. Of a section that is not round its bends over the flat side alone (about the section's `x`: the circle's radius over its share along the sample's `normal`), and `smallest_bend_edge` its bends over the edge (about `y`), beside `bend_radius_edge` (`null` for a round section or a route that does not bend that way). Estimates as close as the samples are; whether the route is too tight is the `bend_too_tight` and `edge_bend_too_tight` problems' to say.
+The `flex.*` node and item commands change one thing each, as one undo step (`Edit Flex1`), and answer with the item as the change leaves it: `flex` (its uid), `node` (the node made or changed: given by `flex.add_node`, `flex.move_node`, `flex.attach_node` and `flex.set_twist`), `nodes` (the ids in order), `length` and `warnings`.
 
 ## Also described in
 
-- [Flex](../topics/flex.md)
-- [Flex › The `flex` feature](../topics/flex.md#the-flex-feature)
-- [Flex › Warnings, not failures](../topics/flex.md#warnings-not-failures)
-- [Flex › Commands](../topics/flex.md#commands)
-- [Flex › Queries](../topics/flex.md#queries)
-- [Flex › End ports](../topics/flex.md#end-ports)
-- [Hanging cables](../topics/hanging-cables.md)
+- [Flex items](../topics/flex-items.md)
+- [Flex items › The Flex feature: flex](../topics/flex-items.md#the-flex-feature-flex)
+- [Flex items › Flex warnings, not failures](../topics/flex-items.md#flex-warnings-not-failures)
+- [Flex items › Flex commands and queries](../topics/flex-items.md#flex-commands-and-queries)
+- [Flex items › Flex commands and queries › Flex items through the design's changes](../topics/flex-items.md#flex-items-through-the-designs-changes)
+- [Flex items › End ports](../topics/flex-items.md#end-ports)
+- [Hanging cables › Hanging cable commands and query](../topics/hanging-cables.md#hanging-cable-commands-and-query)

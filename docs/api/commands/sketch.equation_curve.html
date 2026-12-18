@@ -7,11 +7,11 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="sketchequation_curve"><code>sketch.equation_curve</code></h1>
 <p>Equation Curve: a curve given by formulas in the design's expression language with its parameters, drawn as a fit point spline through fixed points the formulas place, as many as keep it within the tolerance (at most 200; a warning names the deviation reached). Inside a formula the variable (x of an explicit curve, t otherwise) is a plain number unless variable_unit makes it a length or an angle: x in the design's length unit, a polar curve's t in radians, and sin, cos and tan take plain numbers in radians; a formula gives a length or a plain number in the length unit. The points follow the parameters the formulas name before every solve; other curves may share its end points. A curve that returns to its start is closed and smooth there. Refused in words: a formula that does not read or names an unknown parameter, a value that is not finite inside the range, an empty or reversed range, a profile curve that crosses itself (a construction one gets a warning).</p>
-<p>A command of <a href="../topics/equation-curves-in-a-sketch.html">Equation curves in a sketch</a>. Run as <code>{&quot;cmd&quot;: &quot;sketch.equation_curve&quot;, …}</code>.</p>
+<p>A command of <a href="../topics/sketch-commands.html#texts-in-exported-files">Sketch commands › Texts in exported files</a>. Run as <code>{&quot;cmd&quot;: &quot;sketch.equation_curve&quot;, …}</code>.</p>
 <h2 id="fields">Fields</h2>
 <div class="table"><table>
 <thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
@@ -46,20 +46,14 @@
 }</code></pre>
 <h2 id="result">Result</h2>
 <p>the editing commands' fields, made (the curve), curve, points, point_count, closed, deviation (mm), capped.</p>
-<p>result: the editing commands' fields, <code>made</code> (the curve), <code>curve</code>, <code>points</code> (its points in order), <code>point_count</code>, <code>closed</code>, <code>deviation</code> (the largest distance of the spline from the formulas found, mm), <code>capped</code> (the points reached the most a curve takes with the deviation still above the tolerance)</p>
+<p>Notes: a fit point spline through points the formulas place, following the parameters; one undo step <code>Add Equation Curve to &lt;sketch&gt;</code>; result: the editing commands' fields, <code>made</code> (the curve), <code>curve</code>, <code>points</code> (its points in order), <code>point_count</code>, <code>closed</code>, <code>deviation</code> (the largest distance of the spline from the formulas found, mm), <code>capped</code> (the points reached the most a curve takes with the deviation still above the tolerance); see <a href="../topics/sketch-commands.html#equation-curves-in-a-sketch">Equation curves in a sketch</a></p>
 <h2 id="refusals-and-errors">Refusals and errors</h2>
 <ul>
 <li>Refused in words: a formula that does not read or names an unknown parameter, a value that is not finite inside the range, an empty or reversed range, a profile curve that crosses itself (a construction one gets a warning).</li></ul>
-<h2 id="in-the-reference">In the reference</h2>
-<pre><code class="language-json">{&quot;cmd&quot;: &quot;sketch.equation_curve&quot;, &quot;sketch&quot;: &quot;F1&quot;, &quot;mode&quot;: &quot;parametric&quot;,
- &quot;x&quot;: &quot;r*(cos(t)+t*sin(t))&quot;, &quot;y&quot;: &quot;r*(sin(t)-t*cos(t))&quot;, &quot;start&quot;: 0, &quot;end&quot;: 2}
-{&quot;cmd&quot;: &quot;sketch.equation_curve&quot;, &quot;sketch&quot;: &quot;F1&quot;, &quot;mode&quot;: &quot;polar&quot;,
- &quot;r&quot;: &quot;a + b*t&quot;, &quot;start&quot;: &quot;0 deg&quot;, &quot;end&quot;: &quot;720 deg&quot;}
-{&quot;cmd&quot;: &quot;sketch.edit_equation_curve&quot;, &quot;sketch&quot;: &quot;F1&quot;, &quot;curve&quot;: &quot;c9&quot;, &quot;y&quot;: &quot;x^2/10&quot;}</code></pre>
 <h2 id="also-described-in">Also described in</h2>
 <ul>
-<li><a href="../topics/equation-curves-in-a-sketch.html">Equation curves in a sketch</a></li></ul>
+<li><a href="../topics/sketch-commands.html#equation-curves-in-a-sketch">Sketch commands › Equation curves in a sketch</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

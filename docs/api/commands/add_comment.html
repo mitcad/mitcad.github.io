@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="add_comment"><code>add_comment</code></h1>
 <p>Pins a comment to the model.</p>
@@ -39,13 +39,15 @@
 <h2 id="result">Result</h2>
 <p>id, and attachments (the images' ids) when it has images.</p>
 <p><code>id</code>, and <code>attachments</code> (the images' ids) when it has images; undo step <code>Add Comment C1</code></p>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li>A refused image refuses its command: nothing of it is added.</li></ul>
 <h2 id="in-the-reference">In the reference</h2>
-<p>A comment and each reply may carry images: a picture of the place, marked up, or of the result (an agent's too). <code>add_comment</code> and <code>reply_comment</code> take <code>attachments</code>, <code>[{&quot;data&quot;: &quot;&lt;base64&gt;&quot;, &quot;name&quot;: &quot;capture.png&quot;}]</code>: each a PNG or JPEG file of at most 4 MB (<code>the image is 5.2 MB, more than the 4 MB a comment's image may be</code>; <code>only PNG and JPEG images can be attached, and this one is BMP</code>; <code>image 2: …</code> for the second of several), its <code>name</code> cut to the file's name (<code>image.png</code> when none). The images come with their comment or reply in its one undo step. Each is listed as:</p>
+<p><strong>Images.</strong> A comment and each reply may carry images: a picture of the place, marked up, or of the result (an agent's too). <code>add_comment</code>, <code>reply_comment</code> and <code>edit_comment</code> take <code>attachments</code>, <code>[{&quot;data&quot;: &quot;&lt;base64&gt;&quot;, &quot;name&quot;: &quot;capture.png&quot;}]</code>: each a PNG or JPEG file of at most 4 MB (<code>the image is 5.2 MB, more than the 4 MB a comment's image may be</code>; <code>only PNG and JPEG images can be attached, and this one is BMP</code>; <code>image 2: …</code> for the second of several), its <code>name</code> cut to the file's name (<code>image.png</code> when none). The images come with their comment or reply in its one undo step. A refused image refuses its command: nothing of it is added. Each is listed as:</p>
 <h2 id="also-described-in">Also described in</h2>
 <ul>
-<li><a href="../topics/editing-comments-and-replies.html">Editing comments and replies</a></li>
 <li><a href="../topics/comments.html">Comments</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>

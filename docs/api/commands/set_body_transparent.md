@@ -2,7 +2,7 @@
 
 Draws a body see-through or opaque.
 
-A command of [Commands › Visibility and display › Transparent bodies and occurrences](../topics/commands.md#transparent-bodies-and-occurrences). Run as `{"cmd": "set_body_transparent", …}`.
+A command of [Visibility and display › Transparent bodies and occurrences](../topics/visibility-and-display.md#transparent-bodies-and-occurrences). Run as `{"cmd": "set_body_transparent", …}`.
 
 ## Fields
 
@@ -23,4 +23,4 @@ A command of [Commands › Visibility and display › Transparent bodies and occ
 
 ## Result
 
-undo step `Make Body1 Transparent` / `Make Body1 Opaque` unless nothing changes; nothing recomputed; the body must exist at the marker
+undo step `Make Body1 Transparent` / `Make Body1 Opaque`; the body must exist at the marker

@@ -1,6 +1,6 @@
 # Symmetry Check
 
-For a point `p` of a face, its trimming boundary included, `d(p)` is the distance from `p`'s mirror image in the plane to the nearest point of the union of the same body's trimmed faces. A point matches when `d(p)` is at most the tolerance (a distance equal to the tolerance matches). Each face gets one class:
+Whether solid bodies are symmetric about a plane, face by face. For a point `p` of a face, its trimming boundary included, `d(p)` is the distance from `p`'s mirror image in the plane to the nearest point of the union of the same body's trimmed faces. A point matches when `d(p)` is at most the tolerance (a distance equal to the tolerance matches). Each face gets one class:
 
 | Class | Means |
 |---|---|
@@ -13,12 +13,13 @@ A match may land on any face of the body, the face itself included, and on sever
 The classes are decided on the exact faces by the geometry kernel, never on a view mesh, so coarse and fine view tessellation give the same classes:
 
 - whether a face has a matching point at all is the exact distance from its mirror image to the body's faces;
+- a free-form mirror image (a B-spline or Bezier face, or a linear extrusion of such a curve: an extruded sketch's curved sides) matches as a whole when it lies on a body face of the same control net, its parameters exchanged or reversed;
 - the part of the mirror image lying on faces of the body with the same surface (and, for planes, on a parallel plane within the tolerance) is found by the kernel's Boolean of coincident faces and matches;
 - what is left is cut into parameter cells, each bounded by the control net of its patch: a cell matches as a whole when its whole net lies within the tolerance of one convex part of the body (a straight edge, a vertex, a convex planar face, a disk), or when its centre's distance plus the net's radius does; the centre of each cell is a sample, and a sample past the tolerance makes the face `asymmetric`.
 
 A face neither certified `symmetric` nor found to have a point past the tolerance within the cell budget is a computation failure, said in words: the check never guesses. A tolerance finer than 0.0001 mm, or finer than twice the body's own largest edge or vertex tolerance (an imported part's accuracy), is refused in words, never raised silently.
 
-A symmetry check is kept in the document as an analysis with `"type": "symmetry"` (default name `Symmetry1`, `Symmetry2`, …):
+A symmetry check is kept in the document as an [analysis](../topics/analyses.md) with `"type": "symmetry"` (default name `Symmetry1`, `Symmetry2`, …):
 
 ```json
 {"type": "symmetry", "bodies": ["F2.b0"], "mode": "faces",
@@ -30,7 +31,7 @@ A symmetry check is kept in the document as an analysis with `"type": "symmetry"
 |---|---|
 | `bodies` | solid body uids, at least one, each once; kept as given, so bodies made or shown later are not added |
 | `mode` | how the infinite plane of symmetry is given (default `reference`): `reference`, one origin plane, construction plane or planar face (its own plane) or fixed plane; `faces`, two planar faces parallel within the model's angular precision (whatever the tolerance), their unit normals turned the same way and added, the plane through the middle of the faces' area centroids (exactly parallel faces: their mid-plane; coplanar faces: their common plane); `points`, two points (vertices, construction points, sketch points, fixed points), the plane through their middle square to the line joining them |
-| `references` | the mode's references: one, or two (both kept); they may lie outside the checked bodies and follow the model by their topological names |
+| `references` | the mode's [references](../topics/references-to-geometry.md): one, or two (both kept); they may lie outside the checked bodies and follow the model by their topological names |
 | `occurrences` | each reference's occurrence, a path from the root (`"O1/O3"`) or `null`, as a section's `occurrence`; left out when none has one. Assembly moves rewrite them as a section's |
 | `tolerance` | mm, at least 0.0001 and finite (default 0.01) |
 

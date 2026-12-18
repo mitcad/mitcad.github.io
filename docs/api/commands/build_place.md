@@ -2,7 +2,7 @@
 
 Places a part: a profile on a side or an end of another, a mate on a frame, or the first part on a plane, point or face.
 
-A command of [Options of inserted components](../topics/options-of-inserted-components.md). Run as `{"cmd": "build_place", …}`.
+A command of [BUILD: profile assemblies › Commands](../topics/build-profile-assemblies.md#commands). Run as `{"cmd": "build_place", …}`.
 
 ## Fields
 
@@ -66,15 +66,13 @@ A command of [Options of inserted components](../topics/options-of-inserted-comp
 
 component, occurrence, name, features, joint, bound, adds, warnings, place. model_reference {"section": "BUILD: profile assemblies"} (its Commands and Placement).
 
-as without
-
-`component`, `occurrence`, `name`, `features` (everything it added), `joint`, `bound`, `adds`, `warnings`, `place` (`side`, `end`, `frame`, `geometry` or `grounded`); undo step `Place <designation>`
+`component`, `occurrence`, `name`, `features` (everything it added), `joint`, `bound`, `adds`, `warnings`, `place` (`side`, `end`, `frame`, `geometry`, `grounded`, `points`, `edge` or `lines`); a set adds `set`, `count` and `fasteners`, sketch lines `members` and `count`; undo step `Place <designation>` (a set's `Place <designation> x<count>`, sketch lines' `Place <part> along sketch lines: <n>`)
 
 ## Refusals and errors
 
 - It is from -80° up to 80°; more is refused (`the tilt is 85 degrees; it is from -80 up to 80`).
 - **Refusals.** The command changes nothing when:
-- `part` (`{"library", "url", "rev", "component", "config"}`, or `{"source": "S1", "config"}` to reuse a source), `at` (below), `rotate` (an angle: 0, 90, 180 or 270 deg on a part's side or end, any angle on a plane or a face, a number is radians), `flip` (true: the other end first), `length` (a value, or `{"bind": {"occurrence", "geometry"}, "mode": "face"/"centre"/"through", "add"}`, or to a picked face `{"mode": "to_face", "face": {"occurrence", "geometry"}, "offset"}`, *Length to a face*; left out: the source's default), `mitre` (`{"angle", "cut": "new"/"existing"/"shared"/"none"}`; left out: none, also on a square corner; `shared` on a corner at another angle at offset 0, every cut keeps the lengths as long points and a shared one makes the outer corners meet), `tilt` (on a side, an angle from -80 to 80 deg, positive towards the target's end B; *Tilt*), `parameters` (other source parameters), `name`, `limits` (a part that slides on another, a carriage on its rail, `{"min", "max"}`, lengths from the target's end A to the part's frame, each left out or null for its default; refused for another part; *BUILD: drags and travel limits*)
+- `part` (`{"library", "url", "rev", "component", "config", "parameters"}`, or `{"source": "S1", "config", "parameters"}` to reuse a source; `part.parameters`, {option: expression}, beside `part.config`: the command's own `parameters` win for a name in both, and the cut length is `length`'s), `at` (below: where it goes; `at.place` `parallel`: [Profiles in parallel](../topics/build-profile-assemblies.md#profiles-in-parallel)), `rotate` (an angle: 0, 90, 180 or 270 deg on a part's side or end, any angle on a plane or a face; a number is radians), `flip` (true: the other end first), `length` (a value, or `{"bind": {"occurrence", "geometry"}, "mode": "face"/"centre"/"through", "add"}`, or to a picked face `{"mode": "to_face", "face": {"occurrence", "geometry"}, "offset"}`, [Length to a face](../topics/build-profile-assemblies.md#length-to-a-face), or `{"match": "target"}` in parallel; left out: the source's default), `mitre` (`{"angle", "cut": "new"/"existing"/"shared"/"none"}`; left out: none on a square corner, `shared` on a corner at another angle at offset 0; every cut keeps the lengths as long points and a shared one makes the outer corners meet; *Mitres* below), `tilt` (on a side: an angle from -80 to 80 deg, positive towards the target's end B; *Tilt* below), `parameters` (other source parameters), `name`, `limits` (a part that slides on another, a carriage on its rail: `{"min", "max"}`, lengths from the target's end A to the part's frame, each left out or null for its default; refused for another part; [Drags and travel limits](../topics/build-profile-assemblies.md#drags-and-travel-limits)), `to` and `lie` (a member by two points, [Members by two points](../topics/build-timber-construction.md#members-by-two-points)), `along` (a member along an edge, [Members along an edge](../topics/build-timber-construction.md#members-along-an-edge)), `lines` (a member along each sketch line, [Along sketch lines](../topics/build-profile-assemblies.md#along-sketch-lines)), `spacing` (a set of members, with `spacing.fastener` and `spacing.fastener_count`: [Spacing sets](../topics/build-timber-construction.md#spacing-sets), [BUILD: choosing and swapping fasteners](../topics/build-choosing-and-swapping-fasteners.md)), `grade` (a member's own grade, [Lists](../topics/build-timber-construction.md#lists))
 
 ## In the reference
 
@@ -86,11 +84,15 @@ as without
 
 ## Also described in
 
+- [Options of inserted components](../topics/options-of-inserted-components.md)
 - [BUILD: profile assemblies › Commands](../topics/build-profile-assemblies.md#commands)
 - [BUILD: profile assemblies › Queries](../topics/build-profile-assemblies.md#queries)
 - [BUILD: profile assemblies › Classes](../topics/build-profile-assemblies.md#classes)
 - [BUILD: profile assemblies › Length to a face](../topics/build-profile-assemblies.md#length-to-a-face)
 - [BUILD: profile assemblies › Along sketch lines](../topics/build-profile-assemblies.md#along-sketch-lines)
+- [BUILD: profile assemblies › Profiles in parallel](../topics/build-profile-assemblies.md#profiles-in-parallel)
+- [BUILD: profile assemblies › Drags and travel limits](../topics/build-profile-assemblies.md#drags-and-travel-limits)
+- [BUILD: profile assemblies › A part's automatic name](../topics/build-profile-assemblies.md#a-parts-automatic-name)
 - [BUILD: timber construction › Face sides](../topics/build-timber-construction.md#face-sides)
 - [BUILD: timber construction › Members by two points](../topics/build-timber-construction.md#members-by-two-points)
 - [BUILD: timber construction › Members along an edge](../topics/build-timber-construction.md#members-along-an-edge)
@@ -99,6 +101,3 @@ as without
 - [BUILD: timber construction › Profiled boards](../topics/build-timber-construction.md#profiled-boards)
 - [BUILD: timber construction › Frames of members](../topics/build-timber-construction.md#frames-of-members)
 - [BUILD: choosing and swapping fasteners](../topics/build-choosing-and-swapping-fasteners.md)
-- [BUILD: a part's automatic name](../topics/build-a-parts-automatic-name.md)
-- [BUILD: drags and travel limits](../topics/build-drags-and-travel-limits.md)
-- [BUILD: profiles in parallel](../topics/build-profiles-in-parallel.md)

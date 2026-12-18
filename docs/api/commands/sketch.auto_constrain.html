@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.91.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
 <main>
 <h1 id="sketchauto_constrain"><code>sketch.auto_constrain</code></h1>
 <p>Auto Constrain: adds the relations the geometry has within the tolerances (joined ends, points on curves, tangents, horizontal and vertical, parallel, perpendicular, equal, concentric, symmetric, the origin and axes), then driving dimensions with the current values for what is left free.</p>
@@ -41,16 +41,18 @@
 <h2 id="result">Result</h2>
 <p>the editing commands' fields, added (by type), relations, joined, dof, summary.</p>
 <p>Notes: the editing commands' fields, and <code>added</code> (how many of each constraint and dimension type, <code>{&quot;coincident&quot;: 4, &quot;horizontal&quot;: 2, &quot;length&quot;: 2}</code>), <code>relations</code> (constraints added plus ends joined), <code>joined</code> (curve ends that became one point), <code>dof</code> (the sketch's degrees of freedom afterwards) and <code>summary</code> (<code>&quot;8 constraints, 4 dimensions; the sketch is fully constrained&quot;</code>, or <code>&quot;…; 4 degrees of freedom left&quot;</code>)</p>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li>Refused: <code>relations</code> and <code>dimensions</code> both false (&quot;sketch.auto_constrain needs relations, dimensions or both&quot;), a length tolerance not greater than zero, an angle tolerance not between zero and 45 degrees.</li></ul>
 <h2 id="in-the-reference">In the reference</h2>
 <p><code>sketch.auto_constrain</code> makes a sketch that exists (an imported DXF, a sketch drawn without inference, one whose constraints were deleted) fully constrained in one edit: first the relations its geometry already has, then driving dimensions for the degrees of freedom still free. One undo step, <code>Auto Constrain &lt;sketch&gt;</code>.</p>
 <pre><code class="language-json">{&quot;cmd&quot;: &quot;sketch.auto_constrain&quot;, &quot;sketch&quot;: &quot;F1&quot;}
 {&quot;cmd&quot;: &quot;sketch.auto_constrain&quot;, &quot;sketch&quot;: &quot;F1&quot;, &quot;entities&quot;: [&quot;c3&quot;, &quot;c4&quot;, &quot;c5&quot;], &quot;dimensions&quot;: false, &quot;length_tolerance&quot;: 0.05}</code></pre>
-<p><strong>Phase 1, relations</strong> (<code>relations</code>), in this order, the stronger first:</p>
+<p>Refused: <code>relations</code> and <code>dimensions</code> both false (&quot;sketch.auto_constrain needs relations, dimensions or both&quot;), a length tolerance not greater than zero, an angle tolerance not between zero and 45 degrees.</p>
 <h2 id="also-described-in">Also described in</h2>
 <ul>
-<li><a href="../topics/auto-constrain-and-the-tangent-handles-of-fit-point-splines.html">Auto Constrain and the tangent handles of fit point splines</a></li>
 <li><a href="../topics/auto-constrain-of-a-sketch.html">Auto Constrain of a sketch</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.91.0.</footer>
+<footer>Generated from the sources of MitCad 0.93.0.</footer>
 </body>
 </html>
