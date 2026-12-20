@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.94.0</span></header>
 <main>
 <h1 id="mesh_offset"><code>mesh_offset</code></h1>
 <p>Each vertex moves so that the planes of its triangles move by the distance: the least-squares solution of <code>n · v = 1</code> over its triangles' normals, each weighted by the triangle's angle at the vertex,…</p>
@@ -36,6 +36,6 @@
 <li>Refused: on a closed mesh, a distance the shape cannot take: the trimmed offset would not keep the mesh's shape (its pieces, holes and rims) because it splits apart, closes or opens a hole or leaves nothing (<code>Offset by 6 mm is more than the mesh can take: where its sides come closer than that allows (places: 12), the offset surface would split apart, close a hole or vanish; a smaller distance works</code>, painted at each triangle from whose middle a part of the mesh facing back lies nearer than twice the distance along its normal); on an open mesh, a distance that turns triangles over (<code>Offset by 6 mm turns 12 triangles over where the mesh curves tighter than that; a smaller distance works</code>, the turned triangles painted); a result that crosses itself (see <a href="../topics/mesh-tools-for-reverse-engineering.html">Mesh tools for reverse engineering</a>); a mesh with an edge of more than two triangles for a wall.</li>
 <li>Information, each line a whole message: <code>Offset 2 mm outward</code> and a line <code>The surface lies 2 to 3.4641 mm from the mesh</code> (the least and the most distance from the mesh, measured at the offset's vertices and its triangles' middles: a box's faces 2 mm out, its sharp corners 2√3 mm), <code>Offset 1 mm both ways: a closed wall 2 mm thick</code>, <code>Shelled 2 mm inward: a closed wall (triangles: 28)</code> and a line <code>The wall is open at 1 rim</code> for its rims. Default name <code>MeshOffset&lt;n&gt;</code>.</li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.93.0.</footer>
+<footer>Generated from the sources of MitCad 0.94.0.</footer>
 </body>
 </html>

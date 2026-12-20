@@ -18,7 +18,14 @@ The fields as the reference lists them; a blank Required means it does not say.
 
 ## Example
 
-The reference has no example of it.
+```json
+{
+  "bodies": [
+    "F2.b0"
+  ],
+  "query": "properties"
+}
+```
 
 ## Result
 

@@ -61,7 +61,7 @@ A rotation and a translation (a `move`, an `align`) place the body as a location
 - `translate_xyz` (`x`, `y`, `z`): along the component's axes.
 - `translate_along` (`axis`, `distance`, optional `axis_occurrence`): along an axis (an edge's own direction).
 - `rotate` (`axis`, `angle`, optional `axis_occurrence`): about an axis, right-handed.
-- `point_to_point` (`from`, `to`, optional `from_occurrence`, `to_occurrence`, `along`): takes `from` onto `to` ([Point to Point along one axis](../topics/feature-definitions.md#point-to-point-along-one-axis)).
+- `point_to_point` (`from`, `to`, optional `from_occurrence`, `to_occurrence`, `along`, `origin`): takes `from` onto `to` ([Point to Point along one axis](../topics/feature-definitions.md#point-to-point-along-one-axis)); with `"origin": "middle"` from the middle of what moves, without `from` ([Points of a move on edges and faces, and the middle of what moves](../topics/points-of-a-move-on-edges-and-faces-and-the-middle-of-what-moves.md)).
 - `point_to_position` (`point`, `x`, `y`, `z`, optional `point_occurrence`): takes `point` to the position.
 - `frame_to_frame` (`from`, `to`): takes a start frame onto a target frame ([Coordinate System to Coordinate System](../topics/feature-definitions.md#coordinate-system-to-coordinate-system)).
 
@@ -101,7 +101,7 @@ A point or an axis of a motion may be geometry of another component, picked wher
 `frame_to_frame` is the rigid motion that takes the start frame `from` onto the target frame `to`: its origin onto the target's origin and its X, Y and Z along the target's (a point at (x, y, z) in the start frame goes to (x, y, z) in the target frame). `move`, `move_occurrence` and `move_face` take it. Each frame is either
 
 - `coordinate_system`: a frame picked whole: the datum of a Coordinate System, a joint origin or a construction plane (`"F5"`), an origin plane (`"xy"`, its X and Y and normal) or a derived part's mount frame; or
-- `origin` with optional `z_axis` and `x_axis`, read as a [coordinate_system](../topics/feature-definitions.md#coordinate_system) feature reads them: `origin` a point (a vertex, a construction, origin or sketch point, a circular edge's center), `z_axis` and `x_axis` an edge, an axis, a plane's or flat face's normal or a round face's axis (a straight edge pointing away from the origin), X turned square to Z, either left out for the component's own;
+- `origin` with optional `z_axis` and `x_axis`, read as a [coordinate_system](../topics/feature-definitions.md#coordinate_system) feature reads them: `origin` a point (a vertex, a construction, origin or sketch point, a circular edge's center, a sketch circle's center), `z_axis` and `x_axis` an edge, an axis, a plane's or flat face's normal, a round face's axis, a sketch circle's axis, a curve feature's straight curve (`{"feature": "F4"}`) or a point, the direction from `origin` to it (a straight edge pointing away from the origin), X turned square to Z, either left out for the component's own (a frame of Move takes no `y_axis`);
 
 and takes
 

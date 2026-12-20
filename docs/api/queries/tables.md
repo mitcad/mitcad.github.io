@@ -14,7 +14,12 @@ The fields as the reference lists them; a blank Required means it does not say.
 
 ## Example
 
-The reference has no example of it.
+```json
+{
+  "name": "Screws",
+  "query": "tables"
+}
+```
 
 ## Result
 
@@ -32,3 +37,6 @@ The other queries:
 - [Parameters › Formula assistance](../topics/parameters.md#formula-assistance)
 - [Tables](../topics/tables.md)
 - [Configurations: options, rows and rules › Configurations and tables](../topics/configurations-options-rows-and-rules.md#configurations-and-tables)
+- [2D drafting › `drafting_plot_style_table`](../topics/2d-drafting.md#drafting_plot_style_table)
+- [2D drafting › `drafting_plot_setup`](../topics/2d-drafting.md#drafting_plot_setup)
+- [2D drafting › `drafting_plot_style_mode`](../topics/2d-drafting.md#drafting_plot_style_mode)

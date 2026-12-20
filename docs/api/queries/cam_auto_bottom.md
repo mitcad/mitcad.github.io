@@ -16,7 +16,18 @@ The fields as the reference lists them; a blank Required means it does not say.
 
 ## Example
 
-The reference has no example of it.
+```json
+{
+  "operation": {
+    "kind": {
+      "type": "pocket"
+    },
+    "tool": 1
+  },
+  "query": "cam_auto_bottom",
+  "setup": 1
+}
+```
 
 ## Result
 

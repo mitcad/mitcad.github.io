@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>drafting_explode – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.94.0</span></header>
+<main>
+<h1 id="drafting_explode"><code>drafting_explode</code></h1>
+<p>Explodes 2D drafting block references into their blocks' entities, placed where the references show them, every copy of an array, keeping the look: an entity on layer 0 goes onto the reference's layer and by-block properties become the reference's; attribute values become texts. One undo step.</p>
+<p>A command of <a href="../topics/2d-drafting.html#drafting_explode">2D drafting › <code>drafting_explode</code></a>. Run as <code>{&quot;cmd&quot;: &quot;drafting_explode&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>drawing</code></td><td>string</td><td></td><td></td><td>yes</td><td>The drawing, by id (D1) or name</td></tr>
+<tr><td><code>handles</code></td><td>array of string</td><td></td><td></td><td>yes</td><td>The block references</td></tr>
+<tr><td><code>sheet</code></td><td>integer</td><td></td><td></td><td>no</td><td>A sheet (from 0): its paper space; left out, the model space</td></tr>
+</tbody></table></div>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;drafting_explode&quot;,
+  &quot;drawing&quot;: &quot;D1&quot;,
+  &quot;handles&quot;: [
+    &quot;2C&quot;
+  ]
+}</code></pre>
+<h2 id="result">Result</h2>
+<p>drawing, handles (the new entities).</p>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li>Refused for an entity that is no block reference, a reference on a locked layer, or one scaled unequally whose block has shapes it cannot keep.</li></ul>
+<h2 id="in-the-reference">In the reference</h2>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;drafting_explode&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;handles&quot;: [&quot;2C&quot;]}</code></pre>
+<ul>
+<li>Block references become their blocks' entities, placed where they show them, every copy of an array (at most 10 000 copies), in the reference's place in the draw order with new handles, keeping the look: an entity on layer <code>0</code> goes onto the reference's layer, by-block properties become the reference's. The attributes' visible values and constant attribute definitions become texts; the other attribute definitions are left out. A nested reference stays a reference (explode it again).</li>
+<li>Refused for an entity that is no block reference, a reference on a locked layer, or one scaled unequally whose block has shapes it cannot keep. One undo step. Answer: <code>drawing</code>, <code>handles</code> (the new entities).</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.94.0.</footer>
+</body>
+</html>

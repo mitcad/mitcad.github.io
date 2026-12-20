@@ -56,6 +56,7 @@ Notes: adds a planar sketch at the timeline marker; one undo step `Add Sketch2`;
 - [Sketch commands › A sketch's origin on its plane](../topics/sketch-commands.md#a-sketchs-origin-on-its-plane)
 - [Sketch commands › Redefine Sketch Plane](../topics/sketch-commands.md#redefine-sketch-plane)
 - [Sketch commands › Sketches on cylindrical and conical faces](../topics/sketch-commands.md#sketches-on-cylindrical-and-conical-faces)
+- [One sketch per DXF layer](../topics/one-sketch-per-dxf-layer.md)
 - [Profiles › Profile selections](../topics/profiles.md#profile-selections)
 - [Projections › The face's outline in a sketch on a face](../topics/projections.md#the-faces-outline-in-a-sketch-on-a-face)
 - [Projections › The face's outline as construction geometry](../topics/projections.md#the-faces-outline-as-construction-geometry)

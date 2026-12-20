@@ -16,7 +16,35 @@ The fields as the reference lists them; a blank Required means it does not say.
 
 ## Example
 
-The reference has no example of it.
+```json
+{
+  "machine": {
+    "id": "router",
+    "machine": {
+      "controller": "grbl",
+      "name": "Router"
+    },
+    "tools": {
+      "tools": []
+    }
+  },
+  "query": "cam_tools_place",
+  "reserved": [
+    2
+  ],
+  "tools": [
+    {
+      "diameter": "6 mm",
+      "flutes": 2,
+      "name": "6 mm flat end mill",
+      "number": 1,
+      "shape": {
+        "kind": "flat"
+      }
+    }
+  ]
+}
+```
 
 ## Result
 

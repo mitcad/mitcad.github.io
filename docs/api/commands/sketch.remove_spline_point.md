@@ -34,3 +34,4 @@ Notes: the point leaves the spline, which stays and keeps its id: a fitted splin
 ## Also described in
 
 - [Sketch commands › Remove Point on a spline](../topics/sketch-commands.md#remove-point-on-a-spline)
+- [Simplify Spline](../topics/simplify-spline.md)

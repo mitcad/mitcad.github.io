@@ -15,13 +15,15 @@ A command of [Drawing annotations' commands and queries › `edit_drawing_annota
 | `angle` | one of `45`, `135` | ° |  | no | A hatch's angle, degrees |
 | `arrows` | one of `inside`, `outside`, `null` |  |  | no | A linear, a diameter's or an angle's arrows inside pointing out or outside pointing in; null: Auto, outside where the line or the circle is too small for two arrows |
 | `at` | array of number | mm |  | no | Its dimension line or text through this point; a text note's new place: [x, y] in sheet mm |
-| `color` | one of `red`, `yellow`, `green`, `cyan`, `blue`, `magenta`, `gray`, `null` |  |  | no | A dimension's, a hole callout's, a center mark's or a centerline's own color on the sheet and in the exported files; null: Auto, the sheet's ink |
+| `color` | one of `red`, `yellow`, `green`, `cyan`, `blue`, `magenta`, `gray`, `null` |  |  | no | An annotation's, a text's, a surface finish symbol's or a table's own color on the sheet and in the exported files (its lines, arrows and grid; its texts too while text_color is left out); null: Auto, the sheet's ink. A line, an arc, a hatch or a text drawn in a view takes none |
+| `custom_table_edit` | object |  |  | no | A custom table's change in one undo step: insert_row, insert_column, remove_row or remove_column (one, by index), then columns [{index, width, align}], rows [{index, height}] and cells [{row, column, text, align (null: the column's), style (null: Normal)}] (model_reference {"section": "Text styles and custom tables on drawings"}) |
 | `edge_break` | object |  |  | no | An edge break symbol's type of edge and signed limits as a whole (model_reference {"section": "Edge break symbols on drawing views"}) |
 | `finish` | object or null |  |  | no | A surface finish symbol; null removes it |
 | `format` | object |  |  | no | What of its value's format changes (model_reference {"section": "Annotations on drawing views"}) |
 | `frame` | object |  |  | no | A feature control frame (model_reference {"section": "Annotations on drawing views"}) |
 | `height` | number or null | mm |  | no | Its letters' height, mm (null: the drawing's); null sets it back to its default |
 | `hidden` | boolean |  |  | no | An annotation on a view hidden on the sheet (kept, not drawn, exported or printed), or shown again |
+| `hide_end` | one of `first`, `second`, `null` |  |  | no | One end hidden, its arrow and extension line: a linear's, a diameter's or a radius's seen from the side, by the picks' order (the drawing query's end_names names them as the sheet shows them); null: both shown again |
 | `letter` | string |  |  | no | A datum label's letter |
 | `line_offset` | number or null | mm |  | no | Its dimension line's offset, mm; null sets it back to its default |
 | `move` | array of number | mm |  | no | Its line or text moved by this (a drag): [x, y] in sheet mm |
@@ -37,10 +39,12 @@ A command of [Drawing annotations' commands and queries › `edit_drawing_annota
 | `reverse_b` | boolean |  |  | no | An angle's sector: its second line's ray from the corner away from the pick's far end |
 | `slide` | array of number | mm |  | no | A datum label's triangle, a frame's arrow, a finish symbol's tip, a weld symbol's arrow, or a note's or a balloon's arrowhead dragged by this: its tip slides along its pick (on a straight edge past its ends too, but a note's and a balloon's): [x, y] in sheet mm |
 | `spacing` | number | mm |  | no | A hatch's spacing, paper mm, 0.5 to 20 |
+| `style` | object or null |  |  | no | A text's or a note's Bold, Italic and Underline as a whole (bold, italic, underline: true); null: Normal (model_reference {"section": "Text styles and custom tables on drawings"}) |
 | `supplementary` | boolean |  | `false` | no | An angle measures its supplementary angle (Flip to Supplementary Angle): one of its rays reversed, the one whose sector lies nearer its value; not with reverse_a or reverse_b |
-| `table` | object |  |  | no | A hole table's, a parts list's or a bend table's settings (model_reference {"section": "Tables on drawing views"}) |
+| `table` | object |  |  | no | A hole table's, a parts list's or a bend table's settings; split_rows, repeat_header, split_side and split_gap split a long table into blocks side by side (model_reference {"section": "Tables on drawing views"}) |
 | `terminator` | one of `triangle`, `dot`, `null` |  |  | no | A datum label's terminator; null: by its pick |
 | `text` | string |  |  | no | Its words |
+| `text_color` | one of `auto`, `red`, `yellow`, `green`, `cyan`, `blue`, `magenta`, `gray`, `null` |  |  | no | Its texts' color apart from its lines (a table's cells' texts): auto for the sheet's ink or a color; null: Same as Color. Not on a center mark, a centerline or an edge extension, which write no text |
 | `text_offset` | array or null | mm |  | no | Its text's offset [x, y], mm; null sets it back |
 | `tolerance` | object or null |  |  | no | Its tolerance; null removes it (model_reference {"section": "Annotations on drawing views"}) |
 | `type` | one of `dimension`, `linear`, `angle`, `radius`, `diameter` |  |  | no | With picks, re-attached: a linear, angle, radius or diameter dimension's new type; dimension lets its picks choose it as a new one's (one circle its diameter, one arc its radius, one straight edge its length, two edges not parallel an angle, any other two a linear one); the settings the new type has stay |

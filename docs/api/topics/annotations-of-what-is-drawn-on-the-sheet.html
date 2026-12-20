@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Annotations of what is drawn on the sheet – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.94.0</span></header>
+<main>
+<h1 id="annotations-of-what-is-drawn-on-the-sheet">Annotations of what is drawn on the sheet</h1>
+<p>The lines, arcs and circles drawn on a sheet (its sketch items, a rectangle's four sides, a circle an arc of a whole turn) are picked, snapped to and dimensioned as a view's edges are. Such an annotation belongs to the sheet, not to a view.</p>
+<p><strong>Picks.</strong> A drawn pick is <code>{&quot;item&quot;: &lt;id&gt;}</code> (the line, arc or circle whole) or <code>{&quot;item&quot;: &lt;id&gt;, &quot;point&quot;: &quot;start&quot; | &quot;end&quot; | &quot;center&quot;}</code> (a line's or an arc's end, a circle's or an arc's center; a line's <code>center</code> is its middle). A circle has no ends.</p>
+<p><strong><code>drawing_pick</code> with <code>&quot;view&quot;: 0</code></strong> answers on what is drawn on the sheet (<code>pick</code> and <code>tangent</code> are refused there):</p>
+<pre><code class="language-json">{&quot;query&quot;: &quot;drawing_pick&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;sheet&quot;: 0, &quot;view&quot;: 0,
+ &quot;at&quot;: [60, 40.4], &quot;want&quot;: &quot;dimension&quot;}</code></pre>
+<p>answers <code>{&quot;view&quot;: 0, &quot;pick&quot;: {&quot;item&quot;: 1}, &quot;seen&quot;: &quot;line&quot;, &quot;at&quot;: [60, 40], &quot;items&quot;: [...], &quot;drawn&quot;: &quot;line&quot;, &quot;drawn_item&quot;: &quot;line&quot;}</code>, with <code>alone</code> (and <code>next</code>, the words of what comes after) for the Dimension tool's Auto. A point within reach (an end, a center) is taken before the curve it is on, where <code>want</code> takes points; <code>&quot;want&quot;: &quot;point&quot;</code> takes a circle's center by its rim. <code>drawn</code> says what was found: <code>end</code>, <code>middle</code>, <code>center</code>, <code>line</code>, <code>arc</code> or <code>circle</code>. Nothing in reach: <code>&quot;pick&quot;: null</code>.</p>
+<p>With <code>&quot;want&quot;: &quot;snap&quot;</code> it answers the point a tool's click snaps to: ends and corners, a line's middle, a circle's or an arc's center and quadrants (<code>end</code>, <code>middle</code>, <code>center</code>, <code>quadrant</code>), where two drawn curves cross or one crosses a view's visible edge (<code>intersection</code>), else the nearest point on a curve (<code>nearest</code>). <code>&quot;except&quot;: [&lt;ids&gt;]</code> leaves the items out (the ones being dragged).</p>
+<p><strong><code>add_drawing_annotation</code></strong> without a <code>view</code> (or with <code>&quot;view&quot;: 0</code>), on a <code>sheet</code>, of the type <code>dimension</code>, <code>linear</code>, <code>angle</code>, <code>radius</code>, <code>diameter</code>, <code>center_mark</code> or <code>centerline</code>, takes drawn picks, or sheet points <code>[x, y]</code> found as <code>drawing_pick</code> finds them:</p>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;add_drawing_annotation&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;sheet&quot;: 0,
+ &quot;type&quot;: &quot;dimension&quot;, &quot;picks&quot;: [{&quot;item&quot;: 1}], &quot;at&quot;: [60, 30]}</code></pre>
+<ul>
+<li><code>dimension</code> (Auto): one line, its length (kept as its two ends); one arc, its radius; one circle, its diameter; two crossing lines, their angle; otherwise the distance between the two picks. <code>along</code> (<code>horizontal</code>, <code>vertical</code>, <code>aligned</code>) as for a view's dimensions; by default the place <code>at</code> chooses it.</li>
+<li><code>angle</code> needs two lines that are not parallel; <code>radius</code>, <code>diameter</code> and <code>center_mark</code> a circle or an arc (its center pick counts); <code>centerline</code> two parallel lines or two circles.</li>
+<li>Refused in words: nothing drawn at a point (&quot;nothing drawn on the sheet there: …&quot;), a drawn pick together with a view's pick, a point alone, picks that make no such annotation.</li>
+<li>The undo label: <code>Add dimension &lt;id&gt; to &lt;drawing&gt;</code>.</li></ul>
+<p><strong><code>edit_drawing_annotation</code></strong> of one takes <code>picks</code>, <code>color</code>, <code>along</code>, the value's format and tolerance, <code>line_offset</code>, <code>text_offset</code>, <code>height</code>, <code>at</code>, <code>shift</code>, <code>supplementary</code> and the dimension's own fields of a view's dimension; others are refused in words (&quot;… has a value's format, a tolerance, a height, a color and a place only&quot;).</p>
+<p><strong>Following.</strong> The annotation is laid out from its items each time: a line's ends moved, a rectangle's corner dragged or a circle's radius changed change it. Deleting an item deletes the annotations that pick it; copying annotations without the items they pick is refused; a copied sheet or pasted items carry them with fresh ids. The sheet's entry in the <code>drawing</code> query lists it with <code>&quot;view&quot;: null</code>, its <code>drawn</code> picks, <code>value</code>, <code>label</code> and <code>box</code>; an item gone leaves it <code>broken</code> with the error in words.</p>
+<p>File form: the sheet's <code>drawn_annotations</code>, each <code>{&quot;drawn&quot;: [&lt;drawn picks&gt;], &quot;annotation&quot;: {&lt;a view annotation without picks&gt;}}</code>; files without it read as before.</p>
+<p>The application: app/COMMANDS.md.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.94.0.</footer>
+</body>
+</html>

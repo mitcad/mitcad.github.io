@@ -15,7 +15,16 @@ The fields as the reference lists them; a blank Required means it does not say.
 
 ## Example
 
-The reference has no example of it.
+```json
+{
+  "belt_lengths": [
+    200,
+    280
+  ],
+  "query": "pulley_values",
+  "uid": "F4"
+}
+```
 
 ## Result
 

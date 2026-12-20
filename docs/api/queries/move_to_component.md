@@ -10,7 +10,14 @@ as the command, without the top-level `name` and `names`: `component`, `bodies`,
 
 ## Example
 
-The reference has no example of it.
+```json
+{
+  "bodies": [
+    "F2.b0"
+  ],
+  "query": "move_to_component"
+}
+```
 
 ## Result
 

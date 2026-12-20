@@ -1,6 +1,6 @@
 # MitCad API reference
 
-The model API of MitCad 0.93.0: the commands and queries that scripts, `mitcad-cli` and MCP clients send as JSON, and the feature types they define. Start with the [overview](overview.md).
+The model API of MitCad 0.94.0: the commands and queries that scripts, `mitcad-cli` and MCP clients send as JSON, and the feature types they define. Start with the [overview](overview.md).
 
 ## Commands
 
@@ -470,7 +470,7 @@ The model API of MitCad 0.93.0: the commands and queries that scripts, `mitcad-c
 
 ### Visibility and display › View › Show of the whole design
 
-- [`set_view_show`](commands/set_view_show.md): View > Show of the whole design: shows or hides every origin, construction feature or sketch whatever their own light bulbs say; a kind left out stays as it is.
+- [`set_view_show`](commands/set_view_show.md): View > Show: shows or hides kinds of items whatever their own light bulbs say, in the whole design or, with occurrence, in that occurrence and everything below it (linked components too); a kind left out stays as it is.
 
 ### Visibility and display › The eyes of a component's folders
 
@@ -613,6 +613,10 @@ The model API of MitCad 0.93.0: the commands and queries that scripts, `mitcad-c
 - [`form.crease`](commands/form.crease.md): Creases cage edges and makes vertices corners, or smooths them again; undo step Crease in <Form>.
 - [`form.symmetry`](commands/form.symmetry.md): Makes the cage symmetric about a plane, or takes the symmetry away; refused when a face crosses the plane.
 - [`form.set_cage`](commands/form.set_cage.md): Replaces the cage whole (an editor's own edit, an import), keeping the earlier cage's next ids; undo step Edit Cage in <Form>.
+
+### Form: one edit that turns and moves
+
+- [`form.transform`](commands/form.transform.md): Turns cage vertices, edges and faces about x, then y, then z through a point, then moves them, as one edit (Edit Form's Transform).
 
 ### Flexible subassemblies › Making an occurrence flexible
 
@@ -910,6 +914,166 @@ The model API of MitCad 0.93.0: the commands and queries that scripts, `mitcad-c
 
 - [`move_to_user_parameters`](commands/move_to_user_parameters.md): Moves model parameters (a feature's value, a sketch dimension's) to the user parameters in one undo step that recomputes nothing: each keeps its name, expression and value, and the value that used it uses it by name.
 
+### 2D drafting › `drafting_add`
+
+- [`drafting_add`](commands/drafting_add.md): Adds 2D drafting entities to a drawing's model space, or with sheet to that sheet's paper space, in one undo step.
+
+### 2D drafting › `drafting_modify`
+
+- [`drafting_modify`](commands/drafting_modify.md): Replaces entities of a drawing's model space, or with sheet of that sheet's paper space, in one undo step: each whole, named by its handle, its layer kept when left out.
+
+### 2D drafting › `drafting_erase`
+
+- [`drafting_erase`](commands/drafting_erase.md): Erases entities of a drawing's model space, or with sheet of that sheet's paper space, by their handles, in one undo step.
+
+### 2D drafting › `drafting_units`
+
+- [`drafting_units`](commands/drafting_units.md): Sets a drawing's 2D drafting unit and formats in one undo step: the unit its model space's lengths are in, which the drafting commands and queries take and give (a sheet's paper space stays in…
+
+### 2D drafting › `drafting_command_line`
+
+- [`drafting_command_line`](commands/drafting_command_line.md): Gives the design's drafting command line one input, as a person types it in a drawing: input text starts a command by its id, name or alias (line, l) or answers the running command's prompt (a point…
+
+### 2D drafting › `drafting_aliases`
+
+- [`drafting_aliases`](commands/drafting_aliases.md): Reads a drafting alias file into the design's command line: a line `alias, command` each over the classic aliases; # starts a comment.
+
+### 2D drafting › `drafting_hatch_patterns`
+
+- [`drafting_hatch_patterns`](commands/drafting_hatch_patterns.md): Reads the user's hatch pattern file, a .pat definition file (*NAME, description; then angle, x, y, dx, dy[, dashes] lines in millimetres; ; starts a comment): its patterns are found before MitCad's…
+
+### 2D drafting › `drafting_snap_settings`
+
+- [`drafting_snap_settings`](commands/drafting_snap_settings.md): Sets a drawing's snaps in one undo step: whether the running object snaps are on and which run, object snap tracking, polar tracking and its increment angle, ortho, and snapping to the grid with its spacing.
+
+### 2D drafting › `drafting_add_layer`
+
+- [`drafting_add_layer`](commands/drafting_add_layer.md): Adds a layer to a drawing's 2D drafting, white, continuous, the default line weight, on, thawed, unlocked, plotted, in one undo step.
+
+### 2D drafting › `drafting_edit_layer`
+
+- [`drafting_edit_layer`](commands/drafting_edit_layer.md): Changes a layer of a drawing's 2D drafting in one undo step: the fields given, checked all first.
+
+### 2D drafting › `drafting_current_layer`
+
+- [`drafting_current_layer`](commands/drafting_current_layer.md): Makes a layer of a drawing's 2D drafting current, the layer new entities are drawn on, in one undo step: a layer by name or handle, or the layer of an entity (of sheet's paper space, else the model space).
+
+### 2D drafting › `drafting_isolate_layers`
+
+- [`drafting_isolate_layers`](commands/drafting_isolate_layers.md): Isolates layers of a drawing's 2D drafting in one undo step: the layers given and those of the entities given on and thawed, every other layer off; the current layer becomes the first of them unless it is one.
+
+### 2D drafting › `drafting_unisolate_layers`
+
+- [`drafting_unisolate_layers`](commands/drafting_unisolate_layers.md): Gives a drawing's layers back the states they had before drafting_isolate_layers, in one undo step; refused when no layers are isolated.
+
+### 2D drafting › `drafting_layer_previous`
+
+- [`drafting_layer_previous`](commands/drafting_layer_previous.md): Layer Previous: gives a drawing's layers back the states (on, frozen, locked, plot, color, line type, line weight) and the current layer they had before the last change of their states in this…
+
+### 2D drafting › `drafting_match_layer`
+
+- [`drafting_match_layer`](commands/drafting_match_layer.md): Layer Match: moves entities of a drawing's model space, or with sheet of that sheet's paper space, onto a layer given by name or handle, or onto another entity's layer, in one undo step.
+
+### 2D drafting › `drafting_load_linetype`
+
+- [`drafting_load_linetype`](commands/drafting_load_linetype.md): Loads line types from the drawing's line type library (the ISO set for a metric drawing, the imperial one for inches and feet) by name, in one undo step; one the drawing has already stays.
+
+### 2D drafting › `drafting_line_display`
+
+- [`drafting_line_display`](commands/drafting_line_display.md): Sets a drawing's line type scales and whether line weights are shown, in one undo step.
+
+### 2D drafting › `drafting_viewport_layers`
+
+- [`drafting_viewport_layers`](commands/drafting_viewport_layers.md): Freezes or thaws layers in one model space viewport only, in one undo step: its view's frozen_layers.
+
+### 2D drafting › `drafting_set_properties`
+
+- [`drafting_set_properties`](commands/drafting_set_properties.md): Sets properties of entities of a drawing's model space, or with sheet of that sheet's paper space (the Properties palette), in one undo step: their layer, color, line type, line weight, line type…
+
+### 2D drafting › `drafting_match_properties`
+
+- [`drafting_match_properties`](commands/drafting_match_properties.md): Match Properties: copies a source entity's properties onto entities of the same space, in one undo step: the general ones (layer, color, linetype, lineweight, linetype_scale, transparency,…
+
+### 2D drafting › `drafting_select`
+
+- [`drafting_select`](commands/drafting_select.md): Changes the selection of a drawing's model space or a sheet's paper space, which a drafting command started takes: a click (the entity nearest to at within tolerance; cycle goes through overlapping…
+
+### 2D drafting › `drafting_add_text_style`
+
+- [`drafting_add_text_style`](commands/drafting_add_text_style.md): Adds a text style to a drawing's 2D drafting as Standard is: the sheets' font, each text's own height, width factor 1, upright, in one undo step.
+
+### 2D drafting › `drafting_edit_text_style`
+
+- [`drafting_edit_text_style`](commands/drafting_edit_text_style.md): Changes a text style of a drawing's 2D drafting in one undo step: the fields given, checked all first.
+
+### 2D drafting › `drafting_define_block`
+
+- [`drafting_define_block`](commands/drafting_define_block.md): Defines a 2D drafting block of entities of a drawing's model space or a sheet's paper space, in their draw order, with the base point its references are placed by; its attribute definitions (ATTDEF…
+
+### 2D drafting › `drafting_insert_block`
+
+- [`drafting_insert_block`](commands/drafting_insert_block.md): Inserts a reference of a 2D drafting block on top of a drawing's model space or a sheet's paper space: its insertion point, scale, rotation and a rectangular array of copies, and its attributes'…
+
+### 2D drafting › `drafting_set_attributes`
+
+- [`drafting_set_attributes`](commands/drafting_set_attributes.md): Sets attribute values of a 2D drafting block reference by tag.
+
+### 2D drafting › `drafting_explode`
+
+- [`drafting_explode`](commands/drafting_explode.md): Explodes 2D drafting block references into their blocks' entities, placed where the references show them, every copy of an array, keeping the look: an entity on layer 0 goes onto the reference's…
+
+### 2D drafting › `drafting_edit_block`
+
+- [`drafting_edit_block`](commands/drafting_edit_block.md): Opens a 2D drafting block for editing in place: its entities are copied into the space where a reference shows them (reference), or at the block's own coordinates (block), to edit with every drafting…
+
+### 2D drafting › `drafting_close_block`
+
+- [`drafting_close_block`](commands/drafting_close_block.md): Closes the 2D drafting block edited in place: saved, its working entities and those drawn since it opened become the block's entities and every reference follows; or discarded.
+
+### 2D drafting › `drafting_paste`
+
+- [`drafting_paste`](commands/drafting_paste.md): Pastes a drafting clip (from the drafting_copy query, or the clipboard a drafting_command_line copy gave) into a drawing's model space, or with sheet into that sheet's paper space, as one undo step:…
+
+### 2D drafting › `drafting_annotation_scale`
+
+- [`drafting_annotation_scale`](commands/drafting_annotation_scale.md): Sets a drawing's current annotation scale ($CANNOSCALE) in one undo step: a scale of its scale list, by name or ratio.
+
+### 2D drafting › `drafting_scale_list`
+
+- [`drafting_scale_list`](commands/drafting_scale_list.md): Edits a drawing's scale list in one undo step: the standard list of its measurement back first (reset), then scales added (typed 1:25 or 3/8" = 1'-0") and taken out by name.
+
+### 2D drafting › `drafting_object_scales`
+
+- [`drafting_object_scales`](commands/drafting_object_scales.md): Edits the annotation scales of entities of a drawing's space in one undo step: makes them annotative at the current scale or not, adds scales of the list, takes scales (each keeps one), and puts…
+
+### 2D drafting › `drafting_page_setup`
+
+- [`drafting_page_setup`](commands/drafting_page_setup.md): Sets how a sheet of a drawing plots in Export Drawing's PDF and SVG and in printing, in one undo step: the defaults back first (reset), then a page setup of the drawing's file (from), then the fields given.
+
+### 2D drafting › `drafting_plot_style_table`
+
+- [`drafting_plot_style_table`](commands/drafting_plot_style_table.md): Makes, edits or takes out a plot style table of a drawing, in one undo step: remove, then create, then edit of table (the one made when left out; MitCad's own monochrome.ctb or grayscale.ctb edited…
+
+### 2D drafting › `drafting_edit_dim_style`
+
+- [`drafting_edit_dim_style`](commands/drafting_edit_dim_style.md): Sets dimension variables of a drawing's 2D drafting dimension style in one undo step, by their DXF names: DIMTXT, DIMASZ, DIMEXO, DIMEXE, DIMGAP, DIMSCALE, DIMDEC, DIMZIN, DIMTOL with DIMTP and…
+
+### 2D drafting › `drafting_add_constraint`
+
+- [`drafting_add_constraint`](commands/drafting_add_constraint.md): Adds a constraint to entities of a drawing's 2D drafting and solves its group, one undo step.
+
+### 2D drafting › `drafting_edit_constraint`
+
+- [`drafting_edit_constraint`](commands/drafting_edit_constraint.md): Changes a dimensional constraint of a drawing's 2D drafting, one undo step: its expression (its group solved again with the new value, refused when the geometry cannot reach it), its name (the…
+
+### 2D drafting › `drafting_delete_constraints`
+
+- [`drafting_delete_constraints`](commands/drafting_delete_constraints.md): Deletes constraints of a drawing's 2D drafting, one undo step: those named, and every constraint on the entities given; the entities stay.
+
+### 2D drafting › `drafting_convert_dimensions`
+
+- [`drafting_convert_dimensions`](commands/drafting_convert_dimensions.md): Converts associative dimensions of a drawing's 2D drafting into annotational dimensional constraints of their values, styles and text places, one undo step; the dimensions go.
+
 ### 3D sketch commands › Mirrors and patterns in a 3D sketch
 
 - [`sketch3d.mirror`](commands/sketch3d.mirror.md): Mirrored copies of points and curves across a plane, bound to their originals.
@@ -924,6 +1088,148 @@ The model API of MitCad 0.93.0: the commands and queries that scripts, `mitcad-c
 ### Lines of a view › Hidden and tangent edges per body
 
 - [`edit_drawing_body_edges`](commands/edit_drawing_body_edges.md): Hidden and tangent edges per body in a view: whether the hidden lines and the tangent lines of a body, or of every body an occurrence places, are drawn, whatever the view's Hidden Edges and Tangent Edges say.
+
+### Separating a joint
+
+- [`sketch.separate_point`](commands/sketch.separate_point.md): Separates a joint: the curves whose ends share the point get ends of their own at the same place (all but the first in the sketch's order, or only the curves named; the others keep the point), and…
+
+### Simplify Spline
+
+- [`sketch.simplify_spline`](commands/sketch.simplify_spline.md): Simplify Spline: one open or closed spline (fit points, or control points, rational too) loses the points its shape does not need, changed in place (same id, kind, degree and rationality, no new point).
+
+### Table formats kept in the sheet template
+
+- [`save_drawing_table_format`](commands/save_drawing_table_format.md): Save Format to Template: a Bill of Materials', a Hole Table's or a Bend Table's format (every setting but its place, its dock when docked, its letters' height) kept for its kind in its sheet's copy…
+- [`apply_drawing_table_format`](commands/apply_drawing_table_format.md): Apply Template Format: a table placed before takes its sheet template's format for its kind, every setting and its letters' height, its rows from its own view; it stays where it is unless the format is docked.
+
+### 2D drafting › `drafting_from_sketch`
+
+- [`drafting_from_sketch`](commands/drafting_from_sketch.md): Copies a 2D sketch's curves into a drawing's model space, or with sheet into that sheet's paper space, as one undo step: lines, circles, arcs, ellipses and splines as the drafting entities of their…
+
+### 2D drafting › `drafting_to_sketch`
+
+- [`drafting_to_sketch`](commands/drafting_to_sketch.md): Pastes a drafting clip (from the drafting_copy query, the clipboard a drafting_command_line copy gave, or a sketch_fragment's clip) into a 2D sketch through the sketch's own DXF import, as one undo…
+
+### 2D drafting › `drafting_detach_xref`
+
+- [`drafting_detach_xref`](commands/drafting_detach_xref.md): Detaches an external reference of a drawing's 2D drafting, one undo step: its block, every reference of it in the spaces and the blocks, and the layers, styles and blocks its drawing brought that nothing else uses go.
+
+### 2D drafting › `drafting_set_visibility_state`
+
+- [`drafting_set_visibility_state`](commands/drafting_set_visibility_state.md): Sets the visibility state a dynamic block's reference shows, one undo step: the reference then shows a new anonymous block of the dynamic block's entities that the state shows; the state's name is…
+
+### 2D drafting › `drafting_purge`
+
+- [`drafting_purge`](commands/drafting_purge.md): Removes what nothing in a drawing uses, round after round (a block only an unused block held, then its layers and styles), as one undo step: layers, line types, text, dimension, multiline,…
+
+### 2D drafting › `drafting_audit`
+
+- [`drafting_audit`](commands/drafting_audit.md): Finds what is wrong in a drawing (entities on missing layers or with missing line types, styles or blocks, invalid geometry, blocks holding themselves, references to missing entities, constraints on…
+
+### 2D drafting › `drafting_overkill`
+
+- [`drafting_overkill`](commands/drafting_overkill.md): Removes duplicates among entities of a drawing's model space, or with sheet a sheet's paper space, as one undo step: entities agreeing within tolerance and in their properties (those ignored aside),…
+
+### 2D drafting › `drafting_set_dynamic_value`
+
+- [`drafting_set_dynamic_value`](commands/drafting_set_dynamic_value.md): Sets a dynamic block reference's value of a parameter of its block, one undo step, keeping its other values: a distance, an XY parameter's two, a flip's state, the visibility state or a lookup row.
+
+### 2D drafting › `drafting_delete_layers`
+
+- [`drafting_delete_layers`](commands/drafting_delete_layers.md): Deletes layers of a drawing's 2D drafting in one undo step.
+
+### 2D drafting › `drafting_merge_layers`
+
+- [`drafting_merge_layers`](commands/drafting_merge_layers.md): Merges layers of a drawing's 2D drafting into another in one undo step: their entities of every space and block move to into and the layers are deleted; a merged current layer makes into current.
+
+### 2D drafting › `drafting_layer_state`
+
+- [`drafting_layer_state`](commands/drafting_layer_state.md): Saved layer states of a drawing's 2D drafting, one undo step each, kept in DXF's own form (the layer table's ACAD_LAYERSTATES dictionary). save: every layer's on, frozen, locked, plot, color, line…
+
+### 2D drafting › `drafting_all_layers`
+
+- [`drafting_all_layers`](commands/drafting_all_layers.md): Thaws, turns on or unlocks every layer of a drawing's 2D drafting (Thaw All Layers, Turn All Layers On, Unlock All Layers) in one undo step, one change drafting_layer_previous gives back.
+
+### 2D drafting › `drafting_boundary`
+
+- [`drafting_boundary`](commands/drafting_boundary.md): Makes the boundary of the area around each point, one undo step: the smallest area closed by lines, arcs, circles, polylines, ellipses and splines (regions too) that holds the point, as Hatch finds…
+
+### 2D drafting › `drafting_region`
+
+- [`drafting_region`](commands/drafting_region.md): Makes regions of closed objects, one undo step: each closed polyline, circle, full ellipse and closed spline, and each chain of lines, arcs, open polylines, elliptical arcs and open splines meeting…
+
+### 2D drafting › `drafting_region_boolean`
+
+- [`drafting_region_boolean`](commands/drafting_region_boolean.md): Unites, subtracts or intersects regions, one undo step, also regions that touch or overlap along edges: the result goes into the first region of handles (its handle and properties), the others are…
+
+### 2D drafting › `drafting_clip_image`
+
+- [`drafting_clip_image`](commands/drafting_clip_image.md): Clips an image or a PDF underlay of a drawing's 2D drafting, one undo step: op new gives a new boundary (points: two opposite corners of a rectangle, or a polygon of three points or more, in the…
+
+### 2D drafting › `drafting_adjust_image`
+
+- [`drafting_adjust_image`](commands/drafting_adjust_image.md): Adjusts images and PDF underlays of a drawing's 2D drafting, one undo step; what is left out is kept.
+
+### 2D drafting › `drafting_underlay_layer`, `drafting_detach_image`, `drafting_image_settings`
+
+- [`drafting_underlay_layer`](commands/drafting_underlay_layer.md): Turns a layer of a PDF underlay's page on or off, one undo step; the page's layers: drafting_images.
+- [`drafting_detach_image`](commands/drafting_detach_image.md): Detaches an image file or a PDF page from a drawing's 2D drafting, one undo step: its definition and every image or underlay of it in the spaces and blocks go.
+- [`drafting_image_settings`](commands/drafting_image_settings.md): Sets a drawing's image settings, one undo step: image_frame (IMAGEFRAME) 0 draws no frames, 1 frames shown and plotted, 2 shown and not plotted; underlay_snaps (PDFOSNAP) lets the object snaps find…
+
+### 2D drafting › `drafting_edit_spline`
+
+- [`drafting_edit_spline`](commands/drafting_edit_spline.md): Makes one change of a 2D drafting spline (Edit Spline), one undo step.
+
+### 2D drafting › `drafting_edit_polyline`
+
+- [`drafting_edit_polyline`](commands/drafting_edit_polyline.md): Edits 2D drafting polylines as the command line's Edit Polyline does, one undo step: close, open, join (objects joined end to end, gaps up to fuzz closed by join_type), width (every segment's), fit…
+
+### 2D drafting › `drafting_plot_style_mode`
+
+- [`drafting_plot_style_mode`](commands/drafting_plot_style_mode.md): Converts a drawing's plot styles, in one undo step.
+
+### 2D drafting › `drafting_current_plot_style`
+
+- [`drafting_current_plot_style`](commands/drafting_current_plot_style.md): Sets the plot style new objects of a drawing of named plot styles take (CPLOTSTYLE), in one undo step: ByLayer, ByBlock or a named style (added to the drawing's names when it lacks it).
+
+### 2D drafting › `drafting_clip_xref`
+
+- [`drafting_clip_xref`](commands/drafting_clip_xref.md): Clips a block reference or an external reference of a drawing's 2D drafting, one undo step: a new boundary (two points: a rectangle's corners; three or more: a polygon whose sides do not cross) in…
+
+### 2D drafting › `drafting_set_clip_frame`
+
+- [`drafting_set_clip_frame`](commands/drafting_set_clip_frame.md): Sets a drawing's clip frame, one undo step: whether the boundaries of clipped references are drawn, on the reference's layer: hidden (not shown), plotted (shown and plotted) or shown (shown, not…
+
+### 2D drafting › `drafting_edit_xref`
+
+- [`drafting_edit_xref`](commands/drafting_edit_xref.md): Opens an external reference of a drawing's 2D drafting for editing in place, one undo step: the reference is hidden and its entities copied into the space where it shows them as the working set;…
+
+### 2D drafting › `drafting_close_xref_edit`
+
+- [`drafting_close_xref_edit`](commands/drafting_close_xref_edit.md): Closes the external reference edited in place in a drawing's 2D drafting, one undo step. save false discards the changes and writes nothing.
+
+### 2D drafting › 2D drafting: named views › `drafting_named_view`
+
+- [`drafting_named_view`](commands/drafting_named_view.md): Saves, edits or deletes a named view of a drawing's 2D drafting, one undo step: a window of the model space (or with sheet of that sheet's paper space, millimetres) saved under a name by its center…
+
+### 2D drafting: what new entities take, the drawing panel's defaults › `drafting_set_variables`
+
+- [`drafting_set_variables`](commands/drafting_set_variables.md): Sets variables of a drawing's 2D drafting by name, each value typed and checked as the command line's Variable (setvar) takes it, in one undo step; one refused sets none.
+
+### 2D drafting: the model space on a sheet › `drafting_add_viewport`
+
+- [`drafting_add_viewport`](commands/drafting_add_viewport.md): Puts a window of a drawing's 2D model space on a sheet as a model space viewport, one undo step (Add Model Space View): the window at a scale (sheet millimetres per model millimetre, 0.1 is 1:10)…
+
+### 2D drafting: the model space on a sheet › `drafting_edit_viewport`
+
+- [`drafting_edit_viewport`](commands/drafting_edit_viewport.md): Changes a model space viewport of a sheet, one undo step (Edit Model Space View): window (a new window, the scale kept: the frame follows about its place), scale (the window kept, the frame follows),…
+
+### Display States
+
+- [`add_display_state`](commands/add_display_state.md): Saves the display as it is now as a Display State in the design: View > Show's kinds (the whole design's and each occurrence's), the folders' eyes, Isolate, the Origin folder and the light bulbs of…
+- [`apply_display_state`](commands/apply_display_state.md): Brings a Display State back in one undo step: the display as saved and the saved light bulbs of the items still there; items added after it keep theirs.
+- [`rename_display_state`](commands/rename_display_state.md): Renames a Display State; the named views that bring it follow.
+- [`delete_display_state`](commands/delete_display_state.md): Deletes a Display State; the named views that brought it keep their cameras alone.
 
 ### Print profiles › Import from a slicer
 
@@ -1679,6 +1985,110 @@ The model API of MitCad 0.93.0: the commands and queries that scripts, `mitcad-c
 
 - [`movement_level`](queries/movement_level.md): Gives the window's movement level (play, joints or full), the root's design-policy movement and the highest level that policy allows.
 
+### 2D drafting › `drafting_pick`
+
+- [`drafting_pick`](queries/drafting_pick.md): Gives the 2D drafting entity of a drawing's model space, or of a sheet's paper space, nearest to a point within a tolerance, with its distance: only one of given types if asked, a dimension found on…
+
+### 2D drafting › `drafting_query`
+
+- [`drafting_query`](queries/drafting_query.md): Lists the 2D drafting entities of a drawing's model space, or of a sheet's paper space, inside a window, or with crossing also those it crosses, as the design file keeps them: only those of given…
+
+### 2D drafting › `drafting_commands`
+
+- [`drafting_commands`](queries/drafting_commands.md): Lists the drafting command line's commands with their ids, names and aliases, the running one and the last one started, which Enter repeats, and the session's command history (its last 1000 lines of prompts and answers).
+
+### 2D drafting › `drafting_snap`
+
+- [`drafting_snap`](queries/drafting_snap.md): Gives where a click at a point lands in a drawing's model space or a sheet's paper space: the object snap (endpoint, intersection, …) or the guide (polar, ortho, tracking, grid) that holds it, with…
+
+### 2D drafting › `drafting_layers`
+
+- [`drafting_layers`](queries/drafting_layers.md): Lists a drawing's 2D drafting layers with their colors, line types, line weights, transparency, states and entity counts, the current layer, the saved layer states, the loaded and loadable line…
+
+### 2D drafting › `drafting_properties`
+
+- [`drafting_properties`](queries/drafting_properties.md): Gives the properties 2D drafting entities share (layer, color, line type, line weight, line type scale, transparency; null where they differ) and, for one entity, its own geometry values as the…
+
+### 2D drafting › `drafting_view`
+
+- [`drafting_view`](queries/drafting_view.md): Gives what a window of a drawing's model space, a sheet's paper space or a model space viewport shows at a pixel size, tessellated, as tiles by chunk token, leaving out the tiles of the chunks the…
+
+### 2D drafting › `drafting_selection`
+
+- [`drafting_selection`](queries/drafting_selection.md): Gives the selection of a drawing's model space or a sheet's paper space (count, handles, previous, whether a running command asks for it), the selected entities' grips (up to 100 entities) and, for a…
+
+### 2D drafting › `drafting_text_styles`
+
+- [`drafting_text_styles`](queries/drafting_text_styles.md): Lists a drawing's 2D drafting text styles with their fonts and font kinds, fixed heights, width factors, oblique angles and mirroring, and the current style new texts are written in.
+
+### 2D drafting › `drafting_blocks`
+
+- [`drafting_blocks`](queries/drafting_blocks.md): Lists a drawing's 2D drafting blocks: each one's name, handle, base point, description, entity count, attribute definitions (tag, prompt, default, invisible, constant) and the blocks it holds…
+
+### 2D drafting › `drafting_copy`
+
+- [`drafting_copy`](queries/drafting_copy.md): Copies 2D drafting entities of a drawing's model space, or of a sheet's paper space, with a base point and the layers, styles and blocks they need, as a clip that drafting_paste pastes into any drawing of any design.
+
+### 2D drafting › `drafting_scales`
+
+- [`drafting_scales`](queries/drafting_scales.md): Lists a drawing's annotation scales (name, paper and drawing units, factor) and its current annotation scale, from which annotative text, dimensions, leaders, hatches and block references take the…
+
+### 2D drafting › `drafting_fonts`
+
+- [`drafting_fonts`](queries/drafting_fonts.md): Lists the shape fonts a drawing's text styles and line types name, where each comes from (found, the user's font map, an alternative, the default font, or missing) and every substitution among them with its count.
+
+### 2D drafting › `drafting_plot_setup`
+
+- [`drafting_plot_setup`](queries/drafting_plot_setup.md): Gives each sheet's plot settings (plot style table, plot styles, line weights, paper, fit, quarter turns, display) with its paper, the file's page setups, the plot style tables, whether plot styles…
+
+### 2D drafting › `drafting_dim_styles`
+
+- [`drafting_dim_styles`](queries/drafting_dim_styles.md): Lists a drawing's 2D drafting dimension styles, each with the dimension variables its dimensions are drawn with by their DXF names (DIMTXT, DIMDEC, DIMTOL, DIMTP, DIMTM, DIMLIM, DIMTDEC and the…
+
+### 2D drafting › `drafting_constraints`
+
+- [`drafting_constraints`](queries/drafting_constraints.md): Lists the constraints of a drawing's 2D drafting space (or of the groups of the entities given) with the parts they hold and dimensional ones' names, expressions and values, and how each group…
+
+### 2D drafting › `drafting_clip_outline`
+
+- [`drafting_clip_outline`](queries/drafting_clip_outline.md): Gives what a 2D sketch takes of a drafting clip, in millimeters: its base point, its curves and texts as polylines and its lone points, those it takes as construction geometry apart, for a Paste…
+
+### 2D drafting › `drafting_dynamic_blocks`
+
+- [`drafting_dynamic_blocks`](queries/drafting_dynamic_blocks.md): Lists a drawing's 2D drafting dynamic blocks: their nodes, the parameters (kind, name, label, value list) and actions MitCad decodes, the visibility states with the entities each shows, and for the…
+
+### 2D drafting › `drafting_purgeable`
+
+- [`drafting_purgeable`](queries/drafting_purgeable.md): Lists what a purge of every kind would remove from a drawing, round after round, the drawing left as it is: unused layers, line types, styles and blocks, empty groups, zero-length geometry and empty…
+
+### 2D drafting › `drafting_mtext_format`
+
+- [`drafting_mtext_format`](queries/drafting_mtext_format.md): Turns a multiline text's codes, as a command takes them, into paragraphs with their properties and spans with their formats, as the in-place editor shows them; reads no drawing.
+
+### 2D drafting › `drafting_mtext_codes`
+
+- [`drafting_mtext_codes`](queries/drafting_mtext_codes.md): Turns paragraphs as drafting_mtext_format gives them back into the codes of a multiline text, as a command takes them; reads no drawing.
+
+### 2D drafting › 2D drafting: named views › `drafting_named_views`
+
+- [`drafting_named_views`](queries/drafting_named_views.md): Lists a drawing's 2D drafting named views: each one's name, space (the model space or a sheet's paper space), middle, height, width and window, twist, saved UCS, category, description and layer…
+
+### 2D drafting: live previews of the running command › `drafting_preview`
+
+- [`drafting_preview`](queries/drafting_preview.md): Gives what the running drafting command's next step would add, change and remove with the pointer as its value (a point, a distance or angle from the base point, or the entity under it), drawn as the…
+
+### 2D drafting: the model space on a sheet › `drafting_viewport_fit` query
+
+- [`drafting_viewport_fit`](queries/drafting_viewport_fit.md): Gives the scale (sheet millimetres per model millimetre) and the place at which a window of a drawing's model space fits a frame on a sheet, as drafting_add_viewport's fit takes it, without changing the design.
+
+### 2D drafting: the model space on a sheet › `drafting_extents` query
+
+- [`drafting_extents`](queries/drafting_extents.md): Gives the extents of a drawing's model space, or of a sheet's paper space: two corners round what its entities take, null for an empty space.
+
+### Display States
+
+- [`display_states`](queries/display_states.md): Lists the design's Display States: each saved display with its shown kinds, Isolate, folder eyes and light bulbs, and the named views that bring it.
+
 ## Feature types
 
 - [`align`](features/align.md): An align moves bodies rigidly so that a point, an axis or a plane of theirs lands on another; it keeps the geometry, so the alignment follows edits.
@@ -1703,9 +2113,9 @@ The model API of MitCad 0.93.0: the commands and queries that scripts, `mitcad-c
 - [`composite_curve`](features/composite_curve.md): `composite_curve` joins existing curves of several sources end to end into one curve feature: curves of planar and 3D sketches, named and free edges of one body or several, and whole curve features…
 - [`cone`](features/cone.md): Solid primitives: a box, a cylinder, a cone or frustum, a sphere and a torus, placed on a plane or by `at`, made as a new body or joined to, cut from or intersected with bodies.
 - [`constraint_set`](features/constraint_set.md): The feature type `constraint_set`.
-- [`construction_axis`](features/construction_axis.md): Named `Plane1`, `Axis1`, `Point1`; they make no bodies.
-- [`construction_plane`](features/construction_plane.md): Named `Plane1`, `Axis1`, `Point1`; they make no bodies.
-- [`construction_point`](features/construction_point.md): Named `Plane1`, `Axis1`, `Point1`; they make no bodies.
+- [`construction_axis`](features/construction_axis.md): An axis where two planes meet, here the origin planes XY and XZ (the X axis):
+- [`construction_plane`](features/construction_plane.md): An axis where two planes meet, here the origin planes XY and XZ (the X axis):
+- [`construction_point`](features/construction_point.md): An axis where two planes meet, here the origin planes XY and XZ (the X axis):
 - [`coordinate_system`](features/coordinate_system.md): `coordinate_system` is construction geometry: a frame with its origin at a point and its axes along edges, axes or faces, for sketches, joints, Align and exports.
 - [`curve_on_face`](features/curve_on_face.md): `curve_on_face` makes a free curve through fit points on one face, or on several faces of one body that meet at edges, as one curve:
 - [`curve_through_points`](features/curve_through_points.md): `curve_through_points` makes a curve feature through points taken in order, without a sketch: rails for surfaces, routes for pipes and cables.
@@ -1832,6 +2242,7 @@ The model API of MitCad 0.93.0: the commands and queries that scripts, `mitcad-c
 - [`thread`](features/thread.md): A modelled thread's new faces (flanks, crests and roots) are `thread(<face>)`, the chamfers' cones `thread_chamfer_low(<face>)` and `thread_chamfer_high(<face>)` (the low and high end along the axis…
 - [`torus`](features/torus.md): Solid primitives: a box, a cylinder, a cone or frustum, a sphere and a torus, placed on a plane or by `at`, made as a new body or joined to, cut from or intersected with bodies.
 - [`trim_surface`](features/trim_surface.md): A surface body cut by `tool` and only the pieces kept that the `keep` points (mm, the component's coordinates; at least one) pick, the piece nearest each.
+- [`tube`](features/tube.md): A tube: a cylinder less a coaxial cylinder of its inner diameter, placed, sized and operated as the cylinder of [box, cylinder, cone, sphere, torus](topics/feature-definitions.md#box-cylinder-cone-sphere-torus) is.
 - [`unstitch`](features/unstitch.md): A body taken apart into surface bodies: each face in `faces` its own new body (`<feature>.b0`, `.b1`, … in the order named) and the faces left one surface body that keeps the body's id.
 - [`untrim_surface`](features/untrim_surface.md): A face restored towards its surface: `holes` (the default) takes its holes away, `outer` puts its outer boundary back at the surface's own bounds (a surface without bounds, such as a plane or a…
 - [`web`](features/web.md): Mesh bodies are refused as participants ([Mesh bodies in surface operations](topics/feature-definitions.md#mesh-bodies-in-surface-operations)).
@@ -1885,6 +2296,10 @@ The model API of MitCad 0.93.0: the commands and queries that scripts, `mitcad-c
 - [Sketch commands](topics/sketch-commands.md)
 - [Sketch queries](topics/sketch-queries.md)
 - [Dragging an ellipse's rim](topics/dragging-an-ellipses-rim.md)
+- [Separating a joint](topics/separating-a-joint.md)
+- [Simplify Spline](topics/simplify-spline.md)
+- [Sketch Fillet on a mirrored arc](topics/sketch-fillet-on-a-mirrored-arc.md)
+- [One sketch per DXF layer](topics/one-sketch-per-dxf-layer.md)
 - [Profiles](topics/profiles.md)
 - [Projections](topics/projections.md)
 - [Geometry of other components](topics/geometry-of-other-components.md)
@@ -1918,15 +2333,26 @@ The model API of MitCad 0.93.0: the commands and queries that scripts, `mitcad-c
 - [Continuity analysis](topics/continuity-analysis.md)
 - [Check geometry](topics/check-geometry.md)
 - [Cancelling long analyses](topics/cancelling-long-analyses.md)
+- [Another component's origin planes and axes in a construction plane](topics/another-components-origin-planes-and-axes-in-a-construction-plane.md)
 - [Bodies](topics/bodies.md)
 - [Splits](topics/splits.md)
+- [Points of a move on edges and faces, and the middle of what moves](topics/points-of-a-move-on-edges-and-faces-and-the-middle-of-what-moves.md)
+- [Tool bodies a join leaves apart](topics/tool-bodies-a-join-leaves-apart.md)
+- [Fillet welds round curved faces](topics/fillet-welds-round-curved-faces.md)
+- [The tube primitive: tube](topics/the-tube-primitive-tube.md)
 - [Surface modelling](topics/surface-modelling.md)
 - [Silhouettes of free-form faces](topics/silhouettes-of-free-form-faces.md)
 - [The face merge across a closed surface](topics/the-face-merge-across-a-closed-surface.md)
 - [Thicken hides its surfaces](topics/thicken-hides-its-surfaces.md)
+- [Form: one edit that turns and moves](topics/form-one-edit-that-turns-and-moves.md)
+- [Thicken's trace](topics/thickens-trace.md)
+- [A path that meets itself across its pieces](topics/a-path-that-meets-itself-across-its-pieces.md)
 - [Radius dimensions of a fillet seen from the side](topics/radius-dimensions-of-a-fillet-seen-from-the-side.md)
 - [Draft refusals past features at the drafted faces' edge](topics/draft-refusals-past-features-at-the-drafted-faces-edge.md)
 - [A concave rounding's fill run on past its end](topics/a-concave-roundings-fill-run-on-past-its-end.md)
+- [Narrow faces by the rounding's reach at each place](topics/narrow-faces-by-the-roundings-reach-at-each-place.md)
+- [A smaller rounding ridden over a larger one to a fold](topics/a-smaller-rounding-ridden-over-a-larger-one-to-a-fold.md)
+- [A rounding larger than a face beside its edge](topics/a-rounding-larger-than-a-face-beside-its-edge.md)
 - [Shell where an edge turns back and nothing can follow it](topics/shell-where-an-edge-turns-back-and-nothing-can-follow-it.md)
 - [Offset Face lowering a face between walls](topics/offset-face-lowering-a-face-between-walls.md)
 - [Offset Face past the edge of a narrowing face beside it](topics/offset-face-past-the-edge-of-a-narrowing-face-beside-it.md)
@@ -1943,6 +2369,9 @@ The model API of MitCad 0.93.0: the commands and queries that scripts, `mitcad-c
 - [Mounting holes of hardware fused into a sheet](topics/mounting-holes-of-hardware-fused-into-a-sheet.md)
 - [A modelled thread whose face does not fit its size](topics/a-modelled-thread-whose-face-does-not-fit-its-size.md)
 - [Holes that end on their object](topics/holes-that-end-on-their-object.md)
+- [Cosmetic taper pipe threads measured on their cone](topics/cosmetic-taper-pipe-threads-measured-on-their-cone.md)
+- [Cosmetic threads on a sheet shown flat](topics/cosmetic-threads-on-a-sheet-shown-flat.md)
+- [Tapped holes in a sheet laid flat by Unfold](topics/tapped-holes-in-a-sheet-laid-flat-by-unfold.md)
 - [Sheet-metal bodies](topics/sheet-metal-bodies.md)
 - [Sheet Walls of cuts by other features](topics/sheet-walls-of-cuts-by-other-features.md)
 - [Flat Pattern](topics/flat-pattern.md)
@@ -1969,6 +2398,8 @@ The model API of MitCad 0.93.0: the commands and queries that scripts, `mitcad-c
 - [Gravity](topics/gravity.md)
 - [Hanging cables](topics/hanging-cables.md)
 - [Movement levels of components](topics/movement-levels-of-components.md)
+- [Joints and motion links named after their type](topics/joints-and-motion-links-named-after-their-type.md)
+- [Moving components from the middle of a rigid group](topics/moving-components-from-the-middle-of-a-rigid-group.md)
 - [Linked designs](topics/linked-designs.md)
 - [Faces of a linked design followed when it is read again](topics/faces-of-a-linked-design-followed-when-it-is-read-again.md)
 - [Update Link's preview and Re-attach](topics/update-links-preview-and-re-attach.md)
@@ -1989,6 +2420,7 @@ The model API of MitCad 0.93.0: the commands and queries that scripts, `mitcad-c
 - [Mount Component](topics/mount-component.md)
 - [Mount Component: a shaft into a hole](topics/mount-component-a-shaft-into-a-hole.md)
 - [Paths along curves of another component](topics/paths-along-curves-of-another-component.md)
+- [The linked parameter beside a driven dimension](topics/the-linked-parameter-beside-a-driven-dimension.md)
 - [Drawings in the design](topics/drawings-in-the-design.md)
 - [Drawing settings](topics/drawing-settings.md)
 - [Sheets](topics/sheets.md)
@@ -2030,6 +2462,13 @@ The model API of MitCad 0.93.0: the commands and queries that scripts, `mitcad-c
 - [A table's header row at the bottom and its headers' style](topics/a-tables-header-row-at-the-bottom-and-its-headers-style.md)
 - [A drawing table without a title](topics/a-drawing-table-without-a-title.md)
 - [Linear dimensions parallel or perpendicular to an edge](topics/linear-dimensions-parallel-or-perpendicular-to-an-edge.md)
+- [Text styles and custom tables on drawings](topics/text-styles-and-custom-tables-on-drawings.md)
+- [A dimension's end hidden, and a radius's half](topics/a-dimensions-end-hidden-and-a-radiuss-half.md)
+- [A long table split into blocks side by side](topics/a-long-table-split-into-blocks-side-by-side.md)
+- [Tables docked to the frame and the title block](topics/tables-docked-to-the-frame-and-the-title-block.md)
+- [Annotations of what is drawn on the sheet](topics/annotations-of-what-is-drawn-on-the-sheet.md)
+- [Table formats kept in the sheet template](topics/table-formats-kept-in-the-sheet-template.md)
+- [Notes and balloons on what is drawn on the sheet, and drags that snap](topics/notes-and-balloons-on-what-is-drawn-on-the-sheet-and-drags-that-snap.md)
 - [Import and export](topics/import-and-export.md)
 - [Mesh tools for reverse engineering](topics/mesh-tools-for-reverse-engineering.md)
 - [Point clouds](topics/point-clouds.md)
@@ -2111,6 +2550,8 @@ The model API of MitCad 0.93.0: the commands and queries that scripts, `mitcad-c
 - [Cell Grid](topics/cell-grid.md)
 - [Cuts that keep a solid inside the tool, and thin walls along it](topics/cuts-that-keep-a-solid-inside-the-tool-and-thin-walls-along-it.md)
 - [A slot's floor rounded past a wall low over a stretch](topics/a-slots-floor-rounded-past-a-wall-low-over-a-stretch.md)
+- [A frame along sketch lines](topics/a-frame-along-sketch-lines.md)
+- [A sketch's region as a profile's section](topics/a-sketchs-region-as-a-profiles-section.md)
 - [Visibility and display](topics/visibility-and-display.md)
 - [Acknowledged warnings](topics/acknowledged-warnings.md)
 - [Named views](topics/named-views.md)
@@ -2130,3 +2571,11 @@ The model API of MitCad 0.93.0: the commands and queries that scripts, `mitcad-c
 - [Line art of the design: model_render's SVG](topics/line-art-of-the-design-model_renders-svg.md)
 - [A saved conversation kept outside the project](topics/a-saved-conversation-kept-outside-the-project.md)
 - [A saved conversation kept outside the project: MitCad Cloud and a restore](topics/a-saved-conversation-kept-outside-the-project-mitcad-cloud-and-a-restore.md)
+- [Display States](topics/display-states.md)
+- [2D drafting](topics/2d-drafting.md)
+- [2D drafting: a long multiline text panned](topics/2d-drafting-a-long-multiline-text-panned.md)
+- [2D drafting: a dimension's pick area](topics/2d-drafting-a-dimensions-pick-area.md)
+- [2D drafting: live previews of the running command](topics/2d-drafting-live-previews-of-the-running-command.md)
+- [2D drafting: what new entities take, the drawing panel's defaults](topics/2d-drafting-what-new-entities-take-the-drawing-panels-defaults.md)
+- [2D drafting: a dimension by clicking the line](topics/2d-drafting-a-dimension-by-clicking-the-line.md)
+- [2D drafting: the model space on a sheet](topics/2d-drafting-the-model-space-on-a-sheet.md)

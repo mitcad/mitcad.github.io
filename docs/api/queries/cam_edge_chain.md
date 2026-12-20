@@ -17,7 +17,14 @@ The fields as the reference lists them; a blank Required means it does not say.
 
 ## Example
 
-The reference has no example of it.
+```json
+{
+  "body": "F2.b0",
+  "edge": "E{F2:end_b|F2:side(c1)}",
+  "query": "cam_edge_chain",
+  "setup": 1
+}
+```
 
 ## Result
 

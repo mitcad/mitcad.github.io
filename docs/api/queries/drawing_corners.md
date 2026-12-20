@@ -15,7 +15,13 @@ The fields as the reference lists them; a blank Required means it does not say.
 
 ## Example
 
-The reference has no example of it.
+```json
+{
+  "drawing": "D1",
+  "query": "drawing_corners",
+  "sheet": 0
+}
+```
 
 ## Result
 

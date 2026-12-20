@@ -10,11 +10,15 @@ none
 
 ## Example
 
-The reference has no example of it.
+```json
+{
+  "query": "drawings"
+}
+```
 
 ## Result
 
-the design's drawings and cut sheets, each `drawing`, `name`, `kind` (`drawing` or `cut_sheet`), `component`, `component_name`, `exported`, `sheets`. A drawing's sheet: `name`, `size`, `views` (how many, its linked drawing views too), `frame` and `title_block` (whether its template draws them), `contents` (its views, each `view`, `type`, `parent`, `letter`, `label`, `hidden` and `annotations` (`annotation`, `type`, `hidden`), its linked drawing views with `"type": "linked"`; a view out of date is marked, [Out-of-date views](../topics/views.md#out-of-date-views)) and `out_of_date_views`; a cut sheet's one sheet: `name`, `size` (`600 x 300 mm`) and `views` (its parts)
+the design's drawings and cut sheets, each `drawing`, `name`, `kind` (`drawing` or `cut_sheet`), `component`, `component_name`, `exported`, `sheets`. A drawing's sheet: `name`, `size`, `views` (how many, its linked drawing views too), `frame` and `title_block` (whether its template draws them), `contents` (its views, each `view`, `type`, `parent`, `letter`, `label`, `hidden` and `annotations` (`annotation`, `type`, `hidden`), a base view of a Display State also `display_state` (its name) and `display_state_gone` (true when the design no longer has it), its linked drawing views with `"type": "linked"`; a view out of date is marked, [Out-of-date views](../topics/views.md#out-of-date-views)) and `out_of_date_views`; a cut sheet's one sheet: `name`, `size` (`600 x 300 mm`) and `views` (its parts)
 
 ## Also described in
 
@@ -27,3 +31,4 @@ the design's drawings and cut sheets, each `drawing`, `name`, `kind` (`drawing` 
 - [Views › Hidden views](../topics/views.md#hidden-views)
 - [Import and export › Export Drawing Pack › What a design offers a pack: pack_items](../topics/import-and-export.md#what-a-design-offers-a-pack-pack_items)
 - [Cut sheets](../topics/cut-sheets.md)
+- [Display States › Display States in renders, drawing views and exports](../topics/display-states.md#display-states-in-renders-drawing-views-and-exports)

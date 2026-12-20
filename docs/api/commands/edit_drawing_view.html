@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.94.0</span></header>
 <main>
 <h1 id="edit_drawing_view"><code>edit_drawing_view</code></h1>
 <p>Changes a view; what is given changes. On a cut sheet a part is moved and turned only (place, move, rotation); a view of a linked design's drawing is moved, scaled and hidden only (place, move, scale, hidden).</p>
@@ -62,7 +62,7 @@
 <tr><td><code>section_type</code></td><td>one of <code>view</code>, <code>cross_section</code></td><td></td><td></td><td>no</td><td>A section view or a cross-section (only what lies in the plane); a section view is removed</td></tr>
 <tr><td><code>side</code></td><td>one of <code>right</code>, <code>left</code>, <code>above</code>, <code>below</code>, <code>above_right</code>, <code>above_left</code>, <code>below_right</code>, <code>below_left</code></td><td></td><td></td><td>no</td><td>A projected view's side of its parent</td></tr>
 <tr><td><code>style</code></td><td>object</td><td></td><td></td><td>no</td><td>How the view is drawn</td></tr>
-<tr><td><code>subject</code></td><td>object</td><td></td><td></td><td>no</td><td>What a base view shows: {&quot;type&quot;: &quot;design&quot;} (the bodies shown now), {&quot;type&quot;: &quot;occurrence&quot;, &quot;occurrence&quot;: &quot;O1/O4&quot;} or {&quot;type&quot;: &quot;bodies&quot;, &quot;bodies&quot;: [{&quot;body&quot;: &quot;F2.b0&quot;, &quot;occurrence&quot;: &quot;O1&quot;}]} or a sheet-metal body's Flat Pattern {&quot;type&quot;: &quot;flat_pattern&quot;, &quot;body&quot;: &quot;F3.b0&quot;, &quot;occurrence&quot;: &quot;O1&quot;, &quot;bend_notes&quot;: false, &quot;flipped&quot;: true} (its developed blank seen square on with its bend lines; occurrence, bend_notes and flipped optional; flipped shows the other side of the body's Seen From)</td></tr>
+<tr><td><code>subject</code></td><td>object</td><td>mm</td><td></td><td>no</td><td>What a base view shows: {&quot;type&quot;: &quot;design&quot;} (the bodies shown now), {&quot;type&quot;: &quot;occurrence&quot;, &quot;occurrence&quot;: &quot;O1/O4&quot;} or {&quot;type&quot;: &quot;bodies&quot;, &quot;bodies&quot;: [{&quot;body&quot;: &quot;F2.b0&quot;, &quot;occurrence&quot;: &quot;O1&quot;}]} or a sheet-metal body's Flat Pattern {&quot;type&quot;: &quot;flat_pattern&quot;, &quot;body&quot;: &quot;F3.b0&quot;, &quot;occurrence&quot;: &quot;O1&quot;, &quot;bend_notes&quot;: false, &quot;flipped&quot;: true} (its developed blank seen square on with its bend lines; occurrence, bend_notes and flipped optional; flipped shows the other side of the body's Seen From) or a model space viewport {&quot;type&quot;: &quot;model_space&quot;, &quot;window&quot;: {&quot;min&quot;: [0, 0], &quot;max&quot;: [4000, 3000]}, &quot;scale&quot;: 0.02, &quot;frozen_layers&quot;: [&quot;1A&quot;]} (a window of the drawing's 2D model space, model mm, drawn at scale without the layers of those handles; give the view no scale of its own) or the bodies a display state shows {&quot;type&quot;: &quot;display_state&quot;, &quot;name&quot;: &quot;Review&quot;} (worked out each time the view is drawn, without applying the state; it follows the state's renames)</td></tr>
 <tr><td><code>thread_symbols</code></td><td>boolean</td><td></td><td></td><td>no</td><td>Thread Symbols: its threads drawn by the drawing convention (on) or as their edges show them (off); the view's own, kept through style and orientation changes</td></tr>
 <tr><td><code>warn_out_of_date</code></td><td>boolean</td><td></td><td></td><td>no</td><td>Warn When View Is Out of Date, of a base view placed with the whole component (others are refused): false keeps it off the sheet's marks and warnings; the drawing query still reports it</td></tr>
 </tbody></table></div>
@@ -121,6 +121,6 @@
 <li><a href="../topics/section-hatching-per-body.html">Section hatching per body</a></li>
 <li><a href="../topics/local-sections.html#adding-and-editing-local-sections">Local sections › Adding and editing local sections</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.93.0.</footer>
+<footer>Generated from the sources of MitCad 0.94.0.</footer>
 </body>
 </html>

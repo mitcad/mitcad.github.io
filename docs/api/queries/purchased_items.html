@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.94.0</span></header>
 <main>
 <h1 id="purchased_items"><code>purchased_items</code></h1>
 <p>Lists the purchased items of the design, or of a component inserted with options, with the quantity and length their parameters give or why they give none.</p>
@@ -20,7 +20,10 @@
 </tbody></table></div>
 <p>The fields as the reference lists them; a blank Required means it does not say.</p>
 <h2 id="example">Example</h2>
-<p>The reference has no example of it.</p>
+<pre><code class="language-json">{
+  &quot;component&quot;: &quot;C3&quot;,
+  &quot;query&quot;: &quot;purchased_items&quot;
+}</code></pre>
 <h2 id="result">Result</h2>
 <p>the design's own items (<code>component</code> the root's uid), or with <code>component</code> those of a component made from a design with options (a library part or a linked design inserted with options, a BUILD part) as its options give them, or of a component inserted from a design without options or standing for a component of one (the items its design gave it, written with their values, <code>3</code> and <code>98 mm</code>); <code>component</code>, <code>items</code> in the order added: each <code>designation</code>, <code>quantity</code> and <code>length</code> as written (<code>length</code> null when it has none), <code>supplier</code>, <code>part_number</code>, <code>supplier_url</code>, <code>value</code> (<code>quantity</code>, <code>length</code> in mm or null) and <code>error</code> (why its expressions give nothing, or null; then <code>value</code> is null). Refused for another component (<code>… has no purchased items of its own: …</code>)</p>
 <h2 id="refusals-and-errors">Refusals and errors</h2>
@@ -34,6 +37,6 @@
 <ul>
 <li><a href="../topics/purchased-items-of-a-design.html">Purchased items of a design</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.93.0.</footer>
+<footer>Generated from the sources of MitCad 0.94.0.</footer>
 </body>
 </html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>drafting_purge – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.94.0</span></header>
+<main>
+<h1 id="drafting_purge"><code>drafting_purge</code></h1>
+<p>Removes what nothing in a drawing uses, round after round (a block only an unused block held, then its layers and styles), as one undo step: layers, line types, text, dimension, multiline, multileader and table styles, blocks, empty groups; zero-length geometry and empty texts of the spaces only when asked. Never layer 0, Defpoints, Continuous, the Standard styles, current entries, external references, layers sheets' model space views freeze.</p>
+<p>A command of <a href="../topics/2d-drafting.html#drafting_purge">2D drafting › <code>drafting_purge</code></a>. Run as <code>{&quot;cmd&quot;: &quot;drafting_purge&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>drawing</code></td><td>string</td><td></td><td></td><td>yes</td><td>The drawing, by id (D1) or name</td></tr>
+<tr><td><code>kinds</code></td><td>array of one of <code>layers</code>, <code>linetypes</code>, <code>text_styles</code>, <code>dim_styles</code>, <code>blocks</code>, <code>mline_styles</code>, <code>mleader_styles</code>, <code>table_styles</code>, <code>groups</code>, <code>zero_length</code>, <code>empty_texts</code></td><td></td><td></td><td>no</td><td>What to purge; left out, every named kind (not zero_length or empty_texts)</td></tr>
+<tr><td><code>names</code></td><td>array of string</td><td></td><td></td><td>no</td><td>The names to purge, * and ? wildcards in any case; left out, every name</td></tr>
+</tbody></table></div>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;drafting_purge&quot;,
+  &quot;drawing&quot;: &quot;D1&quot;
+}</code></pre>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;drafting_purge&quot;,
+  &quot;drawing&quot;: &quot;D1&quot;,
+  &quot;kinds&quot;: [
+    &quot;layers&quot;
+  ],
+  &quot;names&quot;: [
+    &quot;Old*&quot;
+  ]
+}</code></pre>
+<h2 id="result">Result</h2>
+<p>drawing, count, removed (by kind, each entry's handle and name).</p>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li>An empty list is refused.</li></ul>
+<h2 id="in-the-reference">In the reference</h2>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;drafting_purge&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;kinds&quot;: [&quot;layers&quot;, &quot;blocks&quot;], &quot;names&quot;: [&quot;Old*&quot;]}</code></pre>
+<ul>
+<li>Removes what nothing in the drawing uses, round after round until nothing more goes: a block only an unused block held goes, then the layers, line types and styles its entities used.</li>
+<li><code>kinds</code> (optional): <code>layers</code>, <code>linetypes</code>, <code>text_styles</code>, <code>dim_styles</code>, <code>blocks</code>, <code>mline_styles</code>, <code>mleader_styles</code>, <code>table_styles</code>, <code>groups</code> (a group none of whose entities is left), <code>zero_length</code> (lines, polylines, circles, arcs, ellipses and splines without extent) and <code>empty_texts</code> (texts and multiline texts with nothing to show); the last two only from the spaces, never from blocks. Left out: every named kind, not the last two. An empty list is refused.</li>
+<li><code>names</code> (optional): the names to purge, <code>*</code> and <code>?</code> wildcards, in any case; left out (or <code>*</code>): every name. Entities have no name: the names leave <code>zero_length</code> and <code>empty_texts</code> alone.</li>
+<li>An entry is used when an entity of a space or a block names it, when an entry that stays names it (a layer's line type, a style's text style or arrow block), when it is current, when data kept as the file has it points at it (objects and entities not read, other programs' extended data, header and dictionary variables) or when a sheet's model space view freezes the layer. A dimension style's child (<code>ISO-25$2</code>) goes and stays with its parent.</li>
+<li>Never purged: layer 0 and <code>Defpoints</code>, <code>Continuous</code>, <code>ByLayer</code> and <code>ByBlock</code>, the styles named <code>Standard</code>, the model and paper space blocks, external references, the block being edited.</li>
+<li>Constraints on the entities erased go with them. Answer: <code>drawing</code>, <code>count</code>, <code>removed</code> (by kind, each entry's <code>handle</code> and <code>name</code>; an entity's name is empty). Undo label <code>Purge Drawing1</code>.</li></ul>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/2d-drafting.html#drafting_purgeable">2D drafting › <code>drafting_purgeable</code></a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.94.0.</footer>
+</body>
+</html>

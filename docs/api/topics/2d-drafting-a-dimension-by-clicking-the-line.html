@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2D drafting: a dimension by clicking the line – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.94.0</span></header>
+<main>
+<h1 id="2d-drafting-a-dimension-by-clicking-the-line">2D drafting: a dimension by clicking the line</h1>
+<p>Linear's and Aligned's first step (<code>First extension line origin or pick an object</code>) is a <code>point</code> step that takes an object too: its prompt has <code>types</code> (<code>[&quot;LINE&quot;, &quot;ARC&quot;, &quot;LWPOLYLINE&quot;]</code>), which at a <code>point</code> step name the objects a click away from a snap point takes instead of the point.</p>
+<ul>
+<li><strong><code>drafting_command_line</code></strong>: an input <code>{&quot;input&quot;: &quot;pick&quot;, &quot;handle&quot;, &quot;at&quot;}</code> at such a step gives the object picked at <code>at</code> (a polyline's side nearest to <code>at</code>): its ends become the extension lines' origins, tied to them, and the step after is <code>Dimension line location</code>. At other point steps a pick still gives its point. Typed coordinates are a point; Enter and <code>Object</code> ask for the object as before.</li>
+<li><strong><code>drafting_snap</code></strong>: at such a step, an answer for a pointer within half the <code>aperture</code> of an object of those types, with no object snap point (an end, a middle, a centre, a node, a quadrant, a crossing, an insertion point) within the <code>aperture</code> of the pointer, has <strong><code>object</code></strong> (its handle) and is the pointer itself (<code>point</code> = <code>at</code>, no <code>snap</code>, no <code>guide</code>): a click there takes the object. A centre found from an arc's curve lies far from the pointer and does not hold. None with the running object snaps off or an override typed for the point.</li>
+<li><strong><code>drafting_preview</code></strong>: <code>handle</code> at such a step is the object <code>drafting_snap</code> named (the step is given it as the click gives it). At any step that takes entities of some types (that step, and the dimensions' entity steps: <code>Object to dimension</code>, Angular's lines, Radius's and Arc Length's arcs, a base dimension) with an entity given, the answer has <strong><code>picked</code></strong> (the entity a click takes, after the types' choice of the nearest one under a dimension) and <strong><code>picked_draw</code></strong> (it drawn as <code>draw</code> is, a polyline's picked side alone): the view draws it in the hover color.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.94.0.</footer>
+</body>
+</html>

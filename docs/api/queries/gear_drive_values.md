@@ -14,7 +14,21 @@ The fields as the reference lists them; a blank Required means it does not say.
 
 ## Example
 
-The reference has no example of it.
+```json
+{
+  "drive": {
+    "face_width": 8,
+    "fixed": "ring",
+    "module": 1,
+    "planet_bore": 6,
+    "planet_teeth": 30,
+    "planets": 3,
+    "sun_teeth": 18,
+    "type": "planetary"
+  },
+  "query": "gear_drive_values"
+}
+```
 
 ## Result
 

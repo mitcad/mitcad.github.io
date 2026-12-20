@@ -13,6 +13,7 @@ A feature definition of type `table_pattern` is the `def` of [add_feature](../co
 | `placement` |  |  |  |  | the columns of each row's place and turn, and the frame and anchor they are measured in. |
 | `variables` |  |  |  |  | columns to parameters, `{"W": "Pocket_W"}`, each under the slot `variables.<column>`. |
 | `suppressed_elements` |  |  |  |  | rows left out, by their numbers (from 1). |
+| `combine`, `combine_any` |  |  |  |  | (bodies, and patterns of bodies among the features): as a rectangular pattern's (Patterns): each row's copy that touches its original is joined to it, the body keeps its id, a copy that touches… |
 
 Lengths are in mm and angles in radians; every length, angle, count and factor is a value (a number or an expression). A blank Required means the reference does not say; `type` is always required.
 
@@ -54,5 +55,6 @@ A copy per row of a design table, at the row's place and built with the row's pa
 - `placement`: the columns of each row's place and turn, and the frame and anchor they are measured in.
 - `variables`: columns to parameters, `{"W": "Pocket_W"}`, each under the slot `variables.<column>`.
 - `suppressed_elements`: rows left out, by their numbers (from 1).
+- `combine` and `combine_any` (bodies, and patterns of bodies among the features): as a rectangular pattern's ([Patterns](../topics/feature-definitions.md#patterns)): each row's copy that touches its original is joined to it, the body keeps its id, a copy that touches nothing stays a body of its own (`<pattern>.b<k>`). Features refuse `combine` (`combine applies to bodies and patterns of bodies only`); `combine_any` needs `combine`.
 
 Row k's copy is `inst<k>`, its mount frame `row<k>`. Fields, rows that fail and limits: docs/table-patterns.md. Its preview lists `element_points` as the other patterns' do. A copy that lands on its original is kept.

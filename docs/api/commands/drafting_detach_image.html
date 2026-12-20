@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>drafting_detach_image – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.94.0</span></header>
+<main>
+<h1 id="drafting_detach_image"><code>drafting_detach_image</code></h1>
+<p>Detaches an image file or a PDF page from a drawing's 2D drafting, one undo step: its definition and every image or underlay of it in the spaces and blocks go.</p>
+<p>A command of <a href="../topics/2d-drafting.html#drafting_underlay_layer-drafting_detach_image-drafting_image_settings">2D drafting › <code>drafting_underlay_layer</code>, <code>drafting_detach_image</code>, <code>drafting_image_settings</code></a>. Run as <code>{&quot;cmd&quot;: &quot;drafting_detach_image&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>drawing</code></td><td>string</td><td></td><td></td><td>yes</td><td>The drawing, by id (D1) or name</td></tr>
+<tr><td><code>image</code></td><td>string</td><td></td><td></td><td>yes</td><td>The image file's or PDF page's name as drafting_images gives it, or its definition's handle</td></tr>
+</tbody></table></div>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;drafting_detach_image&quot;,
+  &quot;drawing&quot;: &quot;D1&quot;,
+  &quot;image&quot;: &quot;site&quot;
+}</code></pre>
+<h2 id="result">Result</h2>
+<p>drawing, definition, removed (how many images or underlays).</p>
+<h2 id="in-the-reference">In the reference</h2>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;drafting_underlay_layer&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;handle&quot;: &quot;2B&quot;, &quot;layer&quot;: &quot;Notes&quot;, &quot;on&quot;: false}
+{&quot;cmd&quot;: &quot;drafting_detach_image&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;image&quot;: &quot;site&quot;}
+{&quot;cmd&quot;: &quot;drafting_image_settings&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;image_frame&quot;: 2, &quot;underlay_snaps&quot;: true}</code></pre>
+<ul>
+<li><code>drafting_underlay_layer</code> turns a layer of an underlay's page off or on for that underlay (<code>ULAYERS</code>; kept in the underlay's <code>MITCAD</code> extended data, 1000 <code>ULAYERS</code> then the layers changed).</li>
+<li><code>drafting_detach_image</code> takes an image file or PDF page out, by its name or its definition's handle, with every image or underlay of it.</li>
+<li><code>drafting_image_settings</code>: <code>image_frame</code> (<code>IMAGEFRAME</code>: 0 no frames, 1 shown and plotted, 2 shown and not plotted), <code>underlay_snaps</code> (<code>PDFOSNAP</code>: the object snaps find the underlays' end points, mid points, centers and nearest points).</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.94.0.</footer>
+</body>
+</html>

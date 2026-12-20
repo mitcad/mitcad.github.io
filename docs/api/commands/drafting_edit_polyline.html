@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>drafting_edit_polyline – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.94.0</span></header>
+<main>
+<h1 id="drafting_edit_polyline"><code>drafting_edit_polyline</code></h1>
+<p>Edits 2D drafting polylines as the command line's Edit Polyline does, one undo step: close, open, join (objects joined end to end, gaps up to fuzz closed by join_type), width (every segment's), fit (two tangent arcs to each frame segment), spline (a quadratic or cubic B-spline of the frame, segments points to a frame segment; the drawing keeps both as $SPLINETYPE and $SPLINESEGS), decurve (the frame back), reverse, ltype_gen; and of one polyline its vertices (from 0; a fitted polyline's frame vertices): insert_vertex (after vertex), move_vertex, remove_vertex, straighten (vertex to to_vertex), break (the segments between vertex and to_vertex taken away), tangent (angle, radians), vertex_width (the segment after vertex), add_vertex (after vertex or in segment, at), convert_segment (an arc through at, a line without at). Lines and arcs given become polylines first unless convert is false. Refused in words, nothing changed.</p>
+<p>A command of <a href="../topics/2d-drafting.html#drafting_edit_polyline">2D drafting › <code>drafting_edit_polyline</code></a>. Run as <code>{&quot;cmd&quot;: &quot;drafting_edit_polyline&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>drawing</code></td><td>string</td><td></td><td></td><td>yes</td><td>The drawing, by id (D1) or name</td></tr>
+<tr><td><code>handles</code></td><td>array of string</td><td></td><td></td><td>yes</td><td>The polylines (lines and arcs become polylines), by handle</td></tr>
+<tr><td><code>operation</code></td><td>one of <code>close</code>, <code>open</code>, <code>join</code>, <code>width</code>, <code>fit</code>, <code>spline</code>, <code>decurve</code>, <code>reverse</code>, <code>ltype_gen</code>, <code>insert_vertex</code>, <code>move_vertex</code>, <code>remove_vertex</code>, <code>straighten</code>, <code>break</code>, <code>tangent</code>, <code>vertex_width</code>, <code>add_vertex</code>, <code>convert_segment</code></td><td></td><td></td><td>yes</td><td>What is done</td></tr>
+<tr><td><code>angle</code></td><td>number</td><td>rad</td><td></td><td>no</td><td>tangent: the direction, radians counter-clockwise</td></tr>
+<tr><td><code>at</code></td><td>array of number</td><td></td><td></td><td>no</td><td>A point: the new vertex's, the moved vertex's place, the point an arc runs through</td></tr>
+<tr><td><code>convert</code></td><td>boolean</td><td></td><td></td><td>no</td><td>Whether a line or an arc given becomes a polyline (default true)</td></tr>
+<tr><td><code>end_width</code></td><td>number</td><td></td><td></td><td>no</td><td>vertex_width: its end width (default start_width)</td></tr>
+<tr><td><code>fuzz</code></td><td>number</td><td></td><td></td><td>no</td><td>join: the widest gap closed (default 0)</td></tr>
+<tr><td><code>join_type</code></td><td>one of <code>extend</code>, <code>add</code>, <code>both</code></td><td></td><td></td><td>no</td><td>join: a gap's end segments extended to meet, a segment added, or extended where they meet and added otherwise (default extend)</td></tr>
+<tr><td><code>objects</code></td><td>array of string</td><td></td><td></td><td>no</td><td>join: lines, arcs and open polylines joined onto the polylines</td></tr>
+<tr><td><code>on</code></td><td>boolean</td><td></td><td></td><td>no</td><td>ltype_gen: the line type's pattern over the vertices as one</td></tr>
+<tr><td><code>segment</code></td><td>integer</td><td></td><td></td><td>no</td><td>A segment, from 0: the one after its vertex</td></tr>
+<tr><td><code>segments</code></td><td>integer</td><td></td><td></td><td>no</td><td>spline: points to a frame segment; the drawing's (8) when left out</td></tr>
+<tr><td><code>sheet</code></td><td>integer</td><td></td><td></td><td>no</td><td>A sheet (from 0): the polylines are in its paper space; left out, in the model space</td></tr>
+<tr><td><code>spline_type</code></td><td>one of <code>quadratic</code>, <code>cubic</code></td><td></td><td></td><td>no</td><td>spline: the B-spline's degree; the drawing's when left out</td></tr>
+<tr><td><code>start_width</code></td><td>number</td><td></td><td></td><td>no</td><td>vertex_width: the segment's start width</td></tr>
+<tr><td><code>to_vertex</code></td><td>integer</td><td></td><td></td><td>no</td><td>straighten's and break's other vertex (default vertex)</td></tr>
+<tr><td><code>vertex</code></td><td>integer</td><td></td><td></td><td>no</td><td>A vertex, from 0 (a fitted polyline's frame vertex)</td></tr>
+<tr><td><code>width</code></td><td>number</td><td></td><td></td><td>no</td><td>width: every segment's</td></tr>
+</tbody></table></div>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;drafting_edit_polyline&quot;,
+  &quot;drawing&quot;: &quot;D1&quot;,
+  &quot;handles&quot;: [
+    &quot;2A&quot;
+  ],
+  &quot;operation&quot;: &quot;close&quot;
+}</code></pre>
+<pre><code class="language-json">{
+  &quot;at&quot;: [
+    50,
+    20
+  ],
+  &quot;cmd&quot;: &quot;drafting_edit_polyline&quot;,
+  &quot;drawing&quot;: &quot;D1&quot;,
+  &quot;handles&quot;: [
+    &quot;2A&quot;
+  ],
+  &quot;operation&quot;: &quot;insert_vertex&quot;,
+  &quot;vertex&quot;: 1
+}</code></pre>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;drafting_edit_polyline&quot;,
+  &quot;drawing&quot;: &quot;D1&quot;,
+  &quot;fuzz&quot;: 2,
+  &quot;handles&quot;: [
+    &quot;2A&quot;,
+    &quot;2B&quot;
+  ],
+  &quot;join_type&quot;: &quot;both&quot;,
+  &quot;operation&quot;: &quot;join&quot;
+}</code></pre>
+<h2 id="result">Result</h2>
+<p>drawing, polylines, converted, erased, added.</p>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li>A line or an arc among them becomes a polyline first (an arc's bulge from its sweep) unless <code>convert</code> is false, which refuses them.</li>
+<li>Refused when nothing joins.</li>
+<li>Refused in words, nothing changed: an object that is no polyline, line or arc, a vertex or segment the polyline has not, a value the operation needs left out (<code>The operation needs a vertex.</code>), a negative width, a vertex edit of several polylines, an arc's point on the segment's line.</li>
+<li>Refused in words, nothing changed.</li></ul>
+<h2 id="in-the-reference">In the reference</h2>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;drafting_edit_polyline&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;handles&quot;: [&quot;2A&quot;],
+ &quot;operation&quot;: &quot;insert_vertex&quot;, &quot;vertex&quot;: 1, &quot;at&quot;: [50, 20]}</code></pre>
+<p>Edits the polylines of <code>handles</code> in the model space (or <code>sheet</code>'s paper space) as one undo step (<code>Edit Polyline (Insert) in the model space of Drawing1</code>). A line or an arc among them becomes a polyline first (an arc's bulge from its sweep) unless <code>convert</code> is false, which refuses them. <code>operation</code>:</p>
+<ul>
+<li><code>close</code> (a segment from the last vertex back to the first), <code>open</code>, <code>reverse</code> (the vertices the other way round, a fitted polyline's frame with them, each tangent turned half a turn), <code>fit</code>, <code>decurve</code> (a fitted polyline's frame back, every segment straight; tangents kept), <code>width</code> (<code>width</code>: every segment's, the vertices' own widths cleared), <code>ltype_gen</code> (<code>on</code>), <code>spline</code> (<code>spline_type</code> <code>quadratic</code> or <code>cubic</code> and <code>segments</code>, points to a frame segment: both kept as the drawing's <code>$SPLINETYPE</code> 5 or 6 and <code>$SPLINESEGS</code>; left out, the drawing's, cubic and 8 by default): on every polyline given.</li>
+<li><code>join</code>: one polyline (open) grown by <code>objects</code> (lines, arcs and open polylines) whose ends meet its ends, each time the nearest, within <code>fuzz</code> (0: within a millionth of the drawing's size); several polylines given are joined among themselves and with <code>objects</code> into chains, each kept in the first of its chain. A gap is closed by <code>join_type</code>: <code>extend</code> (the two end segments run on, or are cut back, to where their lines meet; straight ends only, else a segment is added), <code>add</code> (a straight segment between the ends) or <code>both</code>. The result is closed when its ends meet; the others are erased; a fit is taken off. Refused when nothing joins.</li>
+<li>Of one polyline, by vertex number from 0 (a fitted polyline's frame vertices; the frame is fitted again): <code>insert_vertex</code> (<code>at</code> after <code>vertex</code>, its segment split into two straight ones), <code>move_vertex</code> (<code>vertex</code> to <code>at</code>), <code>remove_vertex</code> (the segment before it runs straight to the next; two vertices stay at least), <code>straighten</code> (<code>vertex</code> to <code>to_vertex</code> one straight segment, the vertices between taken away; one vertex: the segment after it straight; the fit taken off), <code>break</code> (the segments from <code>vertex</code> to <code>to_vertex</code> taken away, a closed polyline opened there; one vertex splits the polyline there; each piece a polyline of its own with the first's properties, the first keeping its handle), <code>tangent</code> (<code>angle</code>, radians, the direction a curve fit leaves <code>vertex</code> in), <code>vertex_width</code> (<code>start_width</code> and <code>end_width</code>, default the start, of the segment after <code>vertex</code>; a constant width goes to every segment first), <code>add_vertex</code> (<code>at</code> after <code>vertex</code>, which splits the segment after it, or after an open polyline's last vertex runs the polyline on to it; or in <code>segment</code>: an arc split into two arcs of its circle) and <code>convert_segment</code> (the <code>segment</code> an arc through <code>at</code>, or straight without <code>at</code>).</li></ul>
+<p>Refused in words, nothing changed: an object that is no polyline, line or arc, a vertex or segment the polyline has not, a value the operation needs left out (<code>The operation needs a vertex.</code>), a negative width, a vertex edit of several polylines, an arc's point on the segment's line. Answer: <code>drawing</code>, <code>polylines</code> (those edited, a break's pieces with them), <code>converted</code>, <code>erased</code>, <code>added</code>.</p>
+<p><strong>On the command line</strong> (<code>drafting_command_line</code>): <strong>Edit Polyline</strong> (<code>pedit</code>, <code>PE</code>) asks <code>Select a polyline</code> (option Multiple); a line or an arc picked asks <code>The object is not a polyline. Turn it into one?</code> (Yes, the default, or No). Then <code>Enter an option</code>, each edit at once, until Enter: Close or Open, Join (one polyline: <code>Objects to join</code>; Multiple: <code>Fuzz distance</code> &lt;0&gt; or Jointype, <code>Join type</code> Extend, Add or Both), Width (<code>New width for all segments</code>), Edit vertex, Fit, Spline (the drawing's <code>$SPLINETYPE</code> and <code>$SPLINESEGS</code>), Decurve, Ltype gen (<code>Line type pattern over the vertices</code> ON or OFF), Reverse and Undo (the last edit of this run back). Edit vertex marks the current vertex in the drawing area (the prompt's <code>mark</code>, painted in the hover color) and asks <code>Enter a vertex editing option</code> &lt;Next&gt;: Next, Previous, Break and Straighten (the vertex they go to marked, Next, Previous, Go or eXit), Insert (<code>Location of the new vertex</code>), Move (<code>New location of the marked vertex</code>), Regen, Tangent (<code>Direction of the vertex tangent</code>), Width (<code>Starting width for the next segment</code>, <code>Ending width for the next segment</code>) and eXit. The whole command is one undo step.</p>
+<p><strong>Grips</strong>: a polyline's grips are its vertices (a fitted one's frame) and the middle of each segment (not of a fitted one's). Dragging a vertex grip moves the vertex; a straight segment's middle moves the segment, an arc's middle makes the arc run through the point. With a grip of a polyline hot, Grip Edit's prompt offers besides its modes Add Vertex (<code>Point of the new vertex</code>) and Remove Vertex on a vertex grip, Add Vertex and Convert to Arc (<code>Point the arc runs through</code>) or Convert to Line on a middle grip.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.94.0.</footer>
+</body>
+</html>

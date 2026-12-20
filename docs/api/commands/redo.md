@@ -40,3 +40,4 @@ label (null when there was none).
 - [Queries](../topics/queries.md)
 - [Commands › Undo, revisions and the saved state](../topics/commands.md#undo-revisions-and-the-saved-state)
 - [Sketch commands › Paste a sketch as a new sketch](../topics/sketch-commands.md#paste-a-sketch-as-a-new-sketch)
+- [2D drafting › 2D drafting: the command line's history, Undo and Redo typed, Line Type, Match Properties, Units and variables](../topics/2d-drafting.md#2d-drafting-the-command-lines-history-undo-and-redo-typed-line-type-match-properties-units-and-variables)

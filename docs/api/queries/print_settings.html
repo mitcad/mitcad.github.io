@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.94.0</span></header>
 <main>
 <h1 id="print_settings"><code>print_settings</code></h1>
 <p>Gives the print settings that apply to a body, an occurrence or a component, level by level, the nearest first, and the printer, process and filament that result.</p>
@@ -21,7 +21,10 @@
 </tbody></table></div>
 <p>The fields as the reference lists them; a blank Required means it does not say.</p>
 <h2 id="example">Example</h2>
-<p>The reference has no example of it.</p>
+<pre><code class="language-json">{
+  &quot;body&quot;: &quot;F2.b0&quot;,
+  &quot;query&quot;: &quot;print_settings&quot;
+}</code></pre>
 <h2 id="result">Result</h2>
 <p><code>levels</code> (<code>owner</code>, <code>level</code>, <code>name</code>: nearest first), <code>plate</code> (<code>{id, name}</code> of the plate it prints on, null without plates), <code>printer</code> and <code>process</code>: <code>profile</code> (<code>id</code>, <code>name</code>, <code>owner</code>, <code>level</code>, <code>owner_name</code>: the nearest chosen) and <code>values</code>, <code>filament</code>: <code>material</code> (<code>id</code>, <code>name</code>), <code>appearance</code> (the one it prints with: its own, else that of the component whose default material it is made of, else the material's default), <code>variant</code> (<code>{&quot;printer&quot;, &quot;nozzle&quot;, &quot;label&quot;, &quot;match&quot;}</code>, <code>label</code> &quot;Bench X, 0.4 mm nozzle&quot;, <code>match</code> <code>exact</code> or <code>printer</code>; null: the base), <code>variants</code> (how many the material has) and <code>values</code>; each value <code>key</code>, <code>name</code>, <code>value</code>, <code>text</code>, <code>unit</code>, <code>from</code> (<code>property</code>: <code>owner</code>, <code>level</code>, <code>owner_name</code>; <code>profile</code>: <code>profile</code>, <code>profile_name</code>, <code>owner</code>, <code>level</code>, <code>owner_name</code>; <code>material</code>: <code>material</code>, <code>material_name</code>; <code>plate</code>: <code>plate</code>, <code>level</code> <code>plate</code>, <code>owner_name</code>), and <code>variant</code> (its label) for a value the variant gives; <code>slicer</code>: each slicer key's <code>slicer</code>, <code>key</code>, <code>value</code> and where it comes from</p>
 <h2 id="in-the-reference">In the reference</h2>
@@ -39,6 +42,6 @@
 <li><a href="../topics/materials.html">Materials</a></li>
 <li><a href="../topics/material-and-process-notes.html">Material and process notes</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.93.0.</footer>
+<footer>Generated from the sources of MitCad 0.94.0.</footer>
 </body>
 </html>

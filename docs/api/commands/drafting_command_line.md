@@ -1,0 +1,93 @@
+# `drafting_command_line`
+
+Gives the design's drafting command line one input, as a person types it in a drawing: input text starts a command by its id, name or alias (line, l) or answers the running command's prompt (a point 10,5 or @20<45, a distance, an option's name, U to take back the last value); point, option, enter, cancel (Esc), back and repeat give the rest. A command typed now starts in the drawing's model space, or with sheet in that sheet's paper space, or with sheet and view in the model space through that model space viewport; a running one goes on in its own. Typed coordinates are read in the place's current UCS (ucs command); * before them gives world coordinates. Each command that changes the drawing is one undo step when it ends.
+
+A command of [2D drafting › `drafting_command_line`](../topics/2d-drafting.md#drafting_command_line). Run as `{"cmd": "drafting_command_line", …}`.
+
+## Fields
+
+| Field | Type | Unit | Default | Required | Description |
+|---|---|---|---|---|---|
+| `drawing` | string |  |  | yes | The drawing, by id (D1) or name |
+| `input` | object |  |  | yes | One input: {input: text, text} typed text; {input: point, at: [x, y]} a clicked point in the space's unit; {input: pick, handle, at} an entity picked at a point (a modify command's object); {input: selection, handles}; {input: option, id}; {input: enter}; {input: cancel}; {input: back}; {input: repeat} |
+| `base` | string |  |  | no | The design's folder, from which External References and Attach External Reference read drawing files. File IO: MCP refuses it; leave it out |
+| `clipboard` | object |  |  | no | A clip for PasteClip, given before the input: what drafting_copy or a copy in another design gave |
+| `sheet` | integer |  |  | no | A sheet (from 0): a command typed now starts in its paper space; left out, in the drawing's model space |
+| `shown` | array of array of number |  |  | no | What the view shows of the space, two opposite corners: the window View's Save saves |
+| `unsaved` | array of string |  |  | no | Drawing files open in the app with changes not saved, which Edit Reference refuses; the app gives them |
+| `view` | integer |  |  | no | A model space viewport of the sheet, by its view's id: a command typed now runs in the model space through it, in its UCS |
+
+## Example
+
+```json
+{
+  "cmd": "drafting_command_line",
+  "drawing": "D1",
+  "input": {
+    "input": "text",
+    "text": "line"
+  }
+}
+```
+
+```json
+{
+  "cmd": "drafting_command_line",
+  "drawing": "D1",
+  "input": {
+    "input": "text",
+    "text": "@40,0"
+  }
+}
+```
+
+```json
+{
+  "cmd": "drafting_command_line",
+  "drawing": "D1",
+  "input": {
+    "at": [
+      20,
+      15
+    ],
+    "input": "point"
+  },
+  "sheet": 0
+}
+```
+
+## Result
+
+command (the running one), prompt (ask, prompt, options, default, base), message (why an input was refused), ended (finished or cancelled), report (what a measure or List reports: rows of key, name, shown value and value), clipboard (the clip a copy that ended gave, for drafting_paste), drawing, undo (the label of the step a command that ended made), history (the lines this input added to the command history: the prompt with its answer, what the line said), undo_request (what U, Undo or Redo typed asks: {action: undo, steps} or {action: redo}; run undo that many times, or redo).
+
+## Refusals and errors
+
+- Result: command (the running one), prompt (ask, prompt, options, default, base), message (why an input was refused), ended (finished or cancelled), report (what a measure or List reports: rows of key, name, shown value and value), clipboard (the clip a copy that ended gave, for drafting_paste), drawing, undo (the label of the step a command that ended made), history (the lines this input added to the command history: the prompt with its answer, what the line said), undo_request (what U, Undo or Redo typed asks: {action: undo, steps} or {action: redo}; run undo that many times, or redo).
+
+## In the reference
+
+```json
+{"cmd": "drafting_command_line", "drawing": "D1", "sheet": 0,
+ "input": {"input": "text", "text": "l"}}
+```
+
+- `drawing`: by id or name. `sheet` (from 0): a command typed now starts in that sheet's paper space; left out, in the drawing's model space. A running command goes on in the space it started in.
+- `input`: one input as "The command line" above writes it.
+- Each input that changes the drawing is recorded at once; when the command ends (finished, Esc, or another started) its steps are merged into one undo step named after it: `Line in the model space of Drawing1`, `Line in the paper space of Sheet1 of Drawing1`. `U` and `back` take back within the command; Undo afterwards takes back the whole command.
+- The command line is the design's: a command runs on one drawing at a time. An input on another drawing ends the running command first (what it did stays); so does anything else that changes the design while it runs (another command, Undo): the next input then starts afresh.
+- Answer: the response of "The command line" (`command`, `outer`, `prompt`, `message`, `ended`) with `drawing` and, when a command ended having changed the drawing, `undo`, the label of its step.
+
+## Also described in
+
+- [2D drafting › Texts, multileaders, tables and text styles](../topics/2d-drafting.md#texts-multileaders-tables-and-text-styles)
+- [2D drafting › Measure, inquiry and the clipboard](../topics/2d-drafting.md#measure-inquiry-and-the-clipboard)
+- [2D drafting › `drafting_set_visibility_state`](../topics/2d-drafting.md#drafting_set_visibility_state)
+- [2D drafting › `drafting_set_dynamic_value`](../topics/2d-drafting.md#drafting_set_dynamic_value)
+- [2D drafting › 2D drafting: the command line's history, Undo and Redo typed, Line Type, Match Properties, Units and variables](../topics/2d-drafting.md#2d-drafting-the-command-lines-history-undo-and-redo-typed-line-type-match-properties-units-and-variables)
+- [2D drafting › `drafting_all_layers`](../topics/2d-drafting.md#drafting_all_layers)
+- [2D drafting › `drafting_region_boolean`](../topics/2d-drafting.md#drafting_region_boolean)
+- [2D drafting › `drafting_edit_spline`](../topics/2d-drafting.md#drafting_edit_spline)
+- [2D drafting › `drafting_edit_polyline`](../topics/2d-drafting.md#drafting_edit_polyline)
+- [2D drafting › `drafting_close_xref_edit`](../topics/2d-drafting.md#drafting_close_xref_edit)
+- [2D drafting › 2D drafting: named views › `drafting_named_views`](../topics/2d-drafting.md#drafting_named_views)
+- [2D drafting: a dimension by clicking the line](../topics/2d-drafting-a-dimension-by-clicking-the-line.md)

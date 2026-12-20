@@ -15,7 +15,13 @@ The fields as the reference lists them; a blank Required means it does not say.
 
 ## Example
 
-The reference has no example of it.
+```json
+{
+  "index": 1,
+  "query": "can_reorder",
+  "uid": "F4"
+}
+```
 
 ## Result
 

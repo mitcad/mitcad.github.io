@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>drafting_object_scales – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.94.0</span></header>
+<main>
+<h1 id="drafting_object_scales"><code>drafting_object_scales</code></h1>
+<p>Edits the annotation scales of entities of a drawing's space in one undo step: makes them annotative at the current scale or not, adds scales of the list, takes scales (each keeps one), and puts moved representations back at the default one's place, in that order. Entities not annotative are passed over.</p>
+<p>A command of <a href="../topics/2d-drafting.html#drafting_object_scales">2D drafting › <code>drafting_object_scales</code></a>. Run as <code>{&quot;cmd&quot;: &quot;drafting_object_scales&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>drawing</code></td><td>string</td><td></td><td></td><td>yes</td><td>The drawing, by id (D1) or name</td></tr>
+<tr><td><code>handles</code></td><td>array of string</td><td></td><td></td><td>yes</td><td>Entities' handles (hexadecimal digits)</td></tr>
+<tr><td><code>add</code></td><td>array of string</td><td></td><td></td><td>no</td><td></td></tr>
+<tr><td><code>annotative</code></td><td>boolean</td><td></td><td></td><td>no</td><td>Makes them annotative at the current scale, or not</td></tr>
+<tr><td><code>remove</code></td><td>array of string</td><td></td><td></td><td>no</td><td></td></tr>
+<tr><td><code>reset_positions</code></td><td>boolean</td><td></td><td></td><td>no</td><td>Every representation back at its default one's place</td></tr>
+<tr><td><code>sheet</code></td><td>integer</td><td></td><td></td><td>no</td><td>A sheet (from 0): its paper space; else the model space</td></tr>
+</tbody></table></div>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;add&quot;: [
+    &quot;1:5&quot;,
+    &quot;1:10&quot;
+  ],
+  &quot;cmd&quot;: &quot;drafting_object_scales&quot;,
+  &quot;drawing&quot;: &quot;D1&quot;,
+  &quot;handles&quot;: [
+    &quot;2A&quot;
+  ]
+}</code></pre>
+<h2 id="result">Result</h2>
+<p>drawing, changed, skipped, entities (handle, annotative, scales).</p>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li>Refused when it asks for no change or names an entity not in the space.</li></ul>
+<h2 id="in-the-reference">In the reference</h2>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;drafting_object_scales&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;handles&quot;: [&quot;2A&quot;],
+ &quot;add&quot;: [&quot;1:5&quot;, &quot;1:10&quot;], &quot;remove&quot;: [&quot;1:20&quot;]}</code></pre>
+<ul>
+<li><code>sheet</code> (from 0): that sheet's paper space, else the model space. In order: <code>annotative</code> true makes the entities annotative at the current scale (kinds that cannot be are passed over), false makes them not (their default representation stays); <code>add</code> adds scales of the list; <code>remove</code> takes scales (each keeps at least one; when its default goes, the next is the default and the entity's fields become it); <code>reset_positions</code> puts every representation back at the default's place. Refused when it asks for no change or names an entity not in the space. One undo step. Answer: <code>drawing</code>, <code>changed</code>, <code>skipped</code>, <code>entities</code> (<code>handle</code>, <code>annotative</code>, <code>scales</code> by name).</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.94.0.</footer>
+</body>
+</html>

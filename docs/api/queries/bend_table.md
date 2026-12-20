@@ -41,5 +41,7 @@ Arguments: `body`, and optional `reference_side` (`front` or `back`, for this an
 - [Flat Pattern views › Flip: the other side of the blank](../topics/flat-pattern-views.md#flip-the-other-side-of-the-blank)
 - [Snap to Grid › What `drawing_snap` snaps](../topics/snap-to-grid.md#what-drawing_snap-snaps)
 - [Annotations on drawing views](../topics/annotations-on-drawing-views.md)
+- [Annotations on drawing views › Colours, letters and hidden annotations](../topics/annotations-on-drawing-views.md#colours-letters-and-hidden-annotations)
 - [Tables on drawing views](../topics/tables-on-drawing-views.md)
 - [Drawing annotations' commands and queries › `drawing_snap` › Snap to Grid](../topics/drawing-annotations-commands-and-queries.md#snap-to-grid)
+- [Table formats kept in the sheet template](../topics/table-formats-kept-in-the-sheet-template.md)

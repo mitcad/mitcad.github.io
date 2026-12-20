@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.94.0</span></header>
 <main>
 <h1 id="assembly_projection_sources"><code>assembly_projection_sources</code></h1>
 <p>Gives, in an assembly, the current curves of the sources that a design's assembly projections were made from, in the design's coordinates, or why each cannot be given; update_assembly_projections takes them.</p>
@@ -21,7 +21,26 @@
 </tbody></table></div>
 <p>The fields as the reference lists them; a blank Required means it does not say.</p>
 <h2 id="example">Example</h2>
-<p>The reference has no example of it.</p>
+<pre><code class="language-json">{
+  &quot;query&quot;: &quot;assembly_projection_sources&quot;,
+  &quot;requests&quot;: [
+    {
+      &quot;body&quot;: &quot;F2.b0&quot;,
+      &quot;component&quot;: &quot;C2&quot;,
+      &quot;design&quot;: &quot;/designs/part.mitcad&quot;,
+      &quot;direction&quot;: [
+        0,
+        0,
+        1
+      ],
+      &quot;edited&quot;: &quot;O1&quot;,
+      &quot;index&quot;: 0,
+      &quot;occurrence&quot;: &quot;O2&quot;,
+      &quot;sketch&quot;: &quot;F3&quot;,
+      &quot;source&quot;: &quot;F2:end_b&quot;
+    }
+  ]
+}</code></pre>
 <h2 id="result">Result</h2>
 <p>Answer: (query of the assembly's document) <code>sources</code>, for each request in its order: <code>sketch</code>, <code>index</code>, <code>curves</code> in the design's coordinates (<code>{&quot;line&quot;: …}</code>, <code>{&quot;conic&quot;: …}</code>, <code>{&quot;point&quot;: …}</code>, as <code>Curve3</code> serializes), <code>transform</code>, or <code>problem</code> in words: the linked component or its placement gone, the design not linked there any more, the placement, body, face or edge gone, a circular reference (below); with <code>check_names</code> also placements of other names</p>
 <h2 id="in-the-reference">In the reference</h2>
@@ -38,6 +57,6 @@
 <li><a href="../topics/geometry-of-other-components.html#assembly-projections-and-freeze-projection">Geometry of other components › Assembly projections and Freeze Projection</a></li>
 <li><a href="../topics/geometry-of-other-components.html#circular-references-through-other-designs">Geometry of other components › Assembly projections and Freeze Projection › Circular references through other designs</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.93.0.</footer>
+<footer>Generated from the sources of MitCad 0.94.0.</footer>
 </body>
 </html>

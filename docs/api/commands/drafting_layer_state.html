@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>drafting_layer_state – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.94.0</span></header>
+<main>
+<h1 id="drafting_layer_state"><code>drafting_layer_state</code></h1>
+<p>Saved layer states of a drawing's 2D drafting, one undo step each, kept in DXF's own form (the layer table's ACAD_LAYERSTATES dictionary). save: every layer's on, frozen, locked, plot, color, line type, line weight, transparency and plot style, the current layer, and with view that viewport's frozen layers as VP Freeze, under a new name with a description. restore: the properties the state was saved with, or those of properties, on each of its layers the drawing has, its current layer when there, with turn_off_others the layers not in it turned off, with view its VP Freeze given to that viewport (one change drafting_layer_previous gives back). rename (new_name), describe (description), delete. import (path, base, names) reads another drawing file and is refused through MCP. Names are matched without case. drafting_layers lists the states.</p>
+<p>A command of <a href="../topics/2d-drafting.html#drafting_layer_state">2D drafting › <code>drafting_layer_state</code></a>. Run as <code>{&quot;cmd&quot;: &quot;drafting_layer_state&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>drawing</code></td><td>string</td><td></td><td></td><td>yes</td><td>The drawing, by id (D1) or name</td></tr>
+<tr><td><code>operation</code></td><td>one of <code>save</code>, <code>restore</code>, <code>rename</code>, <code>delete</code>, <code>describe</code>, <code>import</code></td><td></td><td></td><td>yes</td><td></td></tr>
+<tr><td><code>base</code></td><td>string</td><td></td><td></td><td>no</td><td>import: the design's folder a relative path is against</td></tr>
+<tr><td><code>description</code></td><td>string</td><td></td><td></td><td>no</td><td>save and describe: the state's description</td></tr>
+<tr><td><code>name</code></td><td>string</td><td></td><td></td><td>no</td><td>The state, by name (any case)</td></tr>
+<tr><td><code>names</code></td><td>array of string</td><td></td><td></td><td>no</td><td>import: the file's states, by name; left out, all</td></tr>
+<tr><td><code>new_name</code></td><td>string</td><td></td><td></td><td>no</td><td>rename: the new name</td></tr>
+<tr><td><code>path</code></td><td>string</td><td></td><td></td><td>no</td><td>import: a .dxf or .dwg drawing file (refused through MCP)</td></tr>
+<tr><td><code>properties</code></td><td>array of one of <code>on</code>, <code>frozen</code>, <code>locked</code>, <code>plot</code>, <code>vp_freeze</code>, <code>color</code>, <code>linetype</code>, <code>lineweight</code>, <code>transparency</code>, <code>plot_style</code></td><td></td><td></td><td>no</td><td>restore: the properties set; left out, those the state was saved with</td></tr>
+<tr><td><code>turn_off_others</code></td><td>boolean</td><td></td><td></td><td>no</td><td>restore: turn off the layers the state does not have</td></tr>
+<tr><td><code>view</code></td><td>integer</td><td></td><td></td><td>no</td><td>A model space viewport's view id: save keeps its frozen layers as VP Freeze, restore gives them to it</td></tr>
+</tbody></table></div>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;drafting_layer_state&quot;,
+  &quot;description&quot;: &quot;Walls and doors only&quot;,
+  &quot;drawing&quot;: &quot;D1&quot;,
+  &quot;name&quot;: &quot;Plan&quot;,
+  &quot;operation&quot;: &quot;save&quot;
+}</code></pre>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;drafting_layer_state&quot;,
+  &quot;drawing&quot;: &quot;D1&quot;,
+  &quot;name&quot;: &quot;Plan&quot;,
+  &quot;operation&quot;: &quot;restore&quot;,
+  &quot;properties&quot;: [
+    &quot;on&quot;,
+    &quot;frozen&quot;,
+    &quot;color&quot;
+  ]
+}</code></pre>
+<h2 id="result">Result</h2>
+<p>drawing and, by operation, state, layers, turned_off, message.</p>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li><code>save</code>: every layer's on, frozen, locked, plot, color, line type, line weight, transparency and plot style, and the current layer, as the state <code>name</code> (refused when the drawing has a state of that name in any case, or for a name empty, with a space at either end, starting with <code>*</code> or longer than 255 letters) with <code>description</code>; with <code>view</code> (a model space viewport's view id) the layers frozen there as its <strong>VP Freeze</strong>.</li>
+<li>Saved layer states of a drawing's 2D drafting, one undo step each, kept in DXF's own form (the layer table's ACAD_LAYERSTATES dictionary). save: every layer's on, frozen, locked, plot, color, line type, line weight, transparency and plot style, the current layer, and with view that viewport's frozen layers as VP Freeze, under a new name with a description. restore: the properties the state was saved with, or those of properties, on each of its layers the drawing has, its current layer when there, with turn_off_others the layers not in it turned off, with view its VP Freeze given to that viewport (one change drafting_layer_previous gives back). rename (new_name), describe (description), delete. import (path, base, names) reads another drawing file and is refused through MCP.</li></ul>
+<h2 id="in-the-reference">In the reference</h2>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;drafting_layer_state&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;operation&quot;: &quot;restore&quot;,
+ &quot;name&quot;: &quot;Plan&quot;, &quot;properties&quot;: [&quot;on&quot;, &quot;frozen&quot;, &quot;color&quot;], &quot;view&quot;: 1}</code></pre>
+<p>A drawing's saved layer states, by <code>operation</code>:</p>
+<ul>
+<li><code>save</code>: every layer's on, frozen, locked, plot, color, line type, line weight, transparency and plot style, and the current layer, as the state <code>name</code> (refused when the drawing has a state of that name in any case, or for a name empty, with a space at either end, starting with <code>*</code> or longer than 255 letters) with <code>description</code>; with <code>view</code> (a model space viewport's view id) the layers frozen there as its <strong>VP Freeze</strong>. MitCad has no &quot;frozen in new viewports&quot; setting: a state's VP Freeze is the viewport's it was saved in.</li>
+<li><code>restore</code>: on each of the state's layers the drawing has, the <code>properties</code> given (<code>on</code>, <code>frozen</code>, <code>locked</code>, <code>plot</code>, <code>vp_freeze</code>, <code>color</code>, <code>linetype</code>, <code>lineweight</code>, <code>transparency</code>, <code>plot_style</code>), or those it was saved with; the state's current layer made current when the drawing has it and it is not frozen; the current layer never frozen. <code>turn_off_others</code>: the layers the state does not have turned off, else left as they are. With <code>view</code>, its VP Freeze frozen and thawed in that viewport. One change <code>drafting_layer_previous</code> gives back. Answer: <code>state</code>, <code>layers</code> (how many it set), <code>turned_off</code>, <code>message</code>.</li>
+<li><code>rename</code> (<code>new_name</code>), <code>describe</code> (<code>description</code>), <code>delete</code>.</li>
+<li><code>import</code>: the states of another drawing file (<code>path</code>, <code>.dxf</code> or <code>.dwg</code>, relative to <code>base</code>, the design's folder), <code>names</code> of them or all: each layer matched by name (those this drawing lacks left out), its line type by name; a state of a name the drawing has replaces it. Answer: <code>states</code>, <code>replaced</code>, <code>layers_left_out</code>, <code>message</code>. File IO: the app gives it, an external client (MCP) cannot.</li></ul>
+<p>The states are kept in DXF's own form, as a file has them: the LAYER table's extension dictionary holds <code>ACAD_LAYERSTATES</code>, a dictionary of one <code>XRECORD</code> per state (the properties' mask in 91: 1 on, 2 frozen, 4 locked, 8 plot, 16 VP Freeze, 32 color, 64 line type, 128 line weight, 256 plot style, 1024 transparency; the description in 301, the current layer in 302, then per layer its handle in 330, flags in 90, color index in 62 and a true color in 92, line weight in 370, line type in 331, plot style in 1 or 390, transparency in 440). A file's own states are read so and written back as they were; a state saved or changed in MitCad is written in the same form. The same holds for a <code>.dwg</code> file: the LAYER table's control object keeps its extension dictionary when the DWG writer writes it and the DWG reader reads it, so a <code>.dwg</code> file's own states are the opened drawing's (<code>drafting_import_dwg</code>) and import from it, and a drawing's states are saved in the <code>.dwg</code> it is written to. Undo labels <code>Save layer state Plan of Drawing1</code>, <code>Restore layer state …</code>, <code>Rename …</code>, <code>Describe …</code>, <code>Delete …</code>, <code>Import layer states into Drawing1</code>.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.94.0.</footer>
+</body>
+</html>

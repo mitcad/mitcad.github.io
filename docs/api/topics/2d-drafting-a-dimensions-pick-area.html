@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2D drafting: a dimension's pick area – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.94.0</span></header>
+<main>
+<h1 id="2d-drafting-a-dimensions-pick-area">2D drafting: a dimension's pick area</h1>
+<p>A dimension took the clicks meant for the geometry under it: it was found anywhere in the box round its points, which covers the side it measures, and drawn after the side it won the tie, so Angular picked on a box side that had a dimension took the dimension and refused it.</p>
+<ul>
+<li><strong>A step that asks for an entity of some types names them.</strong> The prompt of the command line's response has <code>types</code> (DXF types) at an <code>entity</code> step that takes only those: Linear's and Aligned's object <code>[&quot;LINE&quot;, &quot;ARC&quot;, &quot;LWPOLYLINE&quot;]</code>, Angular's first pick <code>[&quot;ARC&quot;, &quot;CIRCLE&quot;, &quot;LINE&quot;, &quot;LWPOLYLINE&quot;]</code> and its second line <code>[&quot;LINE&quot;, &quot;LWPOLYLINE&quot;]</code>, Radius's and Diameter's <code>[&quot;ARC&quot;, &quot;CIRCLE&quot;, &quot;LWPOLYLINE&quot;]</code> and Arc Length's <code>[&quot;ARC&quot;, &quot;LWPOLYLINE&quot;]</code> (a polyline's arc segment), Baseline's and Continue's base <code>[&quot;DIMENSION&quot;]</code>; left out where any entity is taken. The view passes them to <code>drafting_pick</code> (its <code>types</code>), so a click takes the nearest entity of those under the pointer. Coordinates typed at such a step pick the nearest of those too, and a <code>pick</code> input on an entity of another type (from a client that does not pass the types) takes the nearest one of those at the same place when there is one there; otherwise the entity given stays and the command refuses it in words as before.</li>
+<li><strong>A dimension is found on its own lines and text</strong>: on its dimension and extension lines, arcs, arrowheads and the box of its text as the dimension layout draws them, for a click's selection, <code>drafting_pick</code> and the typed pick alike; the room between its lines is the geometry's under it. Where a step asks for dimensions (Continue's base) the box round its points still takes it. An annotative dimension, whose other scales' drawings are found as well, keeps its box.</li></ul>
+<p>The spatial index still finds a dimension by the box round its points, so a dimension's text drawn past that box is found only within the box.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.94.0.</footer>
+</body>
+</html>

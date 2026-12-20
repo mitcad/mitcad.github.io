@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.94.0</span></header>
 <main>
 <h1 id="combine"><code>combine</code></h1>
 <p>Joins, cuts or intersects a target body with tool bodies (<code>Combine&lt;n&gt;</code>).</p>
@@ -87,7 +87,7 @@
 <tr><td><code>intersect</code></td><td>the common volume has the target's box and solid count and its volume within the tolerance (a target lying wholly inside the tools)</td><td>&quot;The target body lies wholly inside the tools, so it is unchanged.&quot; With <code>keep_tools</code> false: &quot;…; the tool bodies are removed as Keep Tools is off.&quot;</td></tr>
 </tbody></table></div>
 <ul>
-<li>An overlapping join, a join that fuses some of its bodies and not others, and a cut or an intersection that changes the target say nothing. An intersection the tools miss fails (<code>the target and the tool bodies do not intersect</code>).</li>
+<li>An overlapping join and a cut or an intersection that changes the target say nothing. A join that fuses some of its bodies and leaves tool bodies apart says which (<a href="../topics/tool-bodies-a-join-leaves-apart.html">Tool bodies a join leaves apart</a>). An intersection the tools miss fails (<code>the target and the tool bodies do not intersect</code>).</li>
 <li>An equal volume alone is no proof of an unchanged join (a tool inside the target unites to the target's volume, but to one solid): the solids' count decides, and a kernel that cannot count solids says nothing.</li>
 <li>The tolerance: a volume difference under 1e-6 mm (or the document's join tolerance where larger) times the surface area counts as none.</li>
 <li>A cut's and an intersection's remark has the target's box as its place (<code>{&quot;kind&quot;: &quot;box&quot;}</code>), painted while the pointer is over the message.</li>
@@ -190,6 +190,6 @@ feature there</code></pre>
 <h4 id="joins-of-sheet-metal-bodies">Joins of sheet metal bodies</h4>
 <p>A <code>join</code> whose target and tools (bodies of its own component) are all valid sheets with one set of rules merges each tool into the target's sheet in order, as a joined copy of a pattern is merged (<a href="../topics/feature-definitions.html#mirrors-and-patterns-of-sheet-metal-bodies">Mirrors and patterns of sheet metal bodies</a>): its domains and curves renamed as the combine's, with the tool's body as the copy's key (<code>F11.b0/&lt;identity&gt;</code>); a mirror made as a new body and joined afterwards is one sheet, as with the mirror's own <code>combine</code>. Where they are not one sheet (a tool that overlaps the target, does not touch it, or meets it elsewhere), the combine keeps the joined solid: the sheet rebuild re-derives it where it can (flat material in a panel's plane), else the sheet is invalid with the reason (<code>the joined bodies are not one sheet: F18.b0 cannot be joined to it: the halves overlap: …</code>). A target or tool that is not a valid sheet leaves the join to that rebuild.</p>
 </main>
-<footer>Generated from the sources of MitCad 0.93.0.</footer>
+<footer>Generated from the sources of MitCad 0.94.0.</footer>
 </body>
 </html>

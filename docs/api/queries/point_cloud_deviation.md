@@ -10,7 +10,15 @@ as [Point Cloud Deviation](../topics/point-clouds.md#point-cloud-deviation) belo
 
 ## Example
 
-The reference has no example of it.
+```json
+{
+  "body": "F2.b0",
+  "cloud": "PointCloud1",
+  "query": "point_cloud_deviation",
+  "tolerance": 0.1,
+  "worst": 5
+}
+```
 
 ## Result
 

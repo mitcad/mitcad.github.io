@@ -41,4 +41,5 @@ none; undo step `Hide Plate:1` / `Show Plate:1`, with `expression` `Show Board:1
 - [Bindings: values from expressions](../topics/bindings-values-from-expressions.md)
 - [Components and occurrences › Component commands and queries › Undo steps, visibility and the design file](../topics/components-and-occurrences.md#undo-steps-visibility-and-the-design-file)
 - [Visibility and display](../topics/visibility-and-display.md)
+- [Visibility and display › View › Show of the whole design](../topics/visibility-and-display.md#view--show-of-the-whole-design)
 - [Visibility and display › Transparent bodies and occurrences](../topics/visibility-and-display.md#transparent-bodies-and-occurrences)

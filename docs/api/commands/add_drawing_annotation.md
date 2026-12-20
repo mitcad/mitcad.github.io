@@ -9,16 +9,18 @@ A command of [Drawing annotations' commands and queries › `add_drawing_annotat
 | Field | Type | Unit | Default | Required | Description |
 |---|---|---|---|---|---|
 | `drawing` | string |  |  | yes | The drawing: its id (D1) or name |
-| `type` | string |  |  | yes | Its type: linear, angle, radius, diameter, ordinate, center_mark, centerline, note, datum, frame, finish, hole_table, parts_list, balloon, center_pattern, edge_extension, hole_callout, weld, bend_table, edge_break, dimension (its picks choose the type), text, line, arc or hatch (a closed area of a view) |
+| `type` | string |  |  | yes | Its type: linear, angle, radius, diameter, ordinate, center_mark, centerline, note, datum, frame, finish, hole_table, parts_list, balloon, center_pattern, edge_extension, hole_callout, weld, bend_table, edge_break, dimension (its picks choose the type), text, line, arc, hatch (a closed area of a view) or custom_table (a table filled by hand on a sheet) |
 | `along` | one of `horizontal`, `vertical`, `aligned`, `parallel_to_edge`, `perpendicular_to_edge` |  |  | no | A linear dimension's direction; parallel_to_edge and perpendicular_to_edge measure the picks' distance projected along or square to the straight edge given as reference (an ordinate takes horizontal or vertical only) |
 | `angle` | one of `45`, `135` | ° |  | no | A hatch's angle, degrees (45 when left out) |
 | `at` | array of number | mm |  | no | Where its dimension line or text goes; a text note's place: [x, y] in sheet mm |
 | `balloons` | boolean |  | `false` | no | A parts list's balloons, one on each row's bodies the view shows |
+| `custom_table` | object | mm |  | no | With type custom_table (on a sheet, at its upper left corner): its columns (width mm, align), rows (height mm) and cells (text, align, style); 2 x 2 empty cells, 40 mm by 8 mm, when left out (model_reference {"section": "Text styles and custom tables on drawings"}) |
 | `edge_break` | object |  |  | no | An edge break symbol's type of edge (passing, undercut, either) and signed limits in the drawing's length unit (ISO 13715); an undercut's sign alone when left out (model_reference {"section": "Edge break symbols on drawing views"}) |
 | `finish` | object |  |  | no | A surface finish symbol (model_reference {"section": "Annotations on drawing views"}) |
 | `format` | object |  |  | no | Its value's format: prefix, decimals, own text, fit (model_reference {"section": "Annotations on drawing views"}) |
 | `frame` | object |  |  | no | A feature control frame (model_reference {"section": "Annotations on drawing views"}) |
 | `height` | number | mm |  | no | Its letters' height, mm |
+| `hide_end` | one of `first`, `second` | mm |  | no | One end hidden, its arrow and extension line: a linear's, a diameter's or a radius's seen from the side, by the picks' order (a radius: the centre's end first; a diameter seen end on: the end away from its value first); the line runs from the other arrow to the value and 2 mm past it. Both shown when left out |
 | `letter` | string |  |  | no | A datum label's letter |
 | `on_grid` | boolean |  |  | no | While the drawing's Snap to Grid is on, a linear dimension's line through its view's grid point nearest at and its text, left in the middle, on the grid's line across the dimension line nearest the middle between its extension lines; as placed when left out |
 | `pattern` | one of `continuous`, `dashed`, `chain`, `phantom` |  |  | no | A line's or an arc's pattern (over pen) |
@@ -33,7 +35,8 @@ A command of [Drawing annotations' commands and queries › `add_drawing_annotat
 | `series` | one of `baseline`, `chain` |  |  | no | Linear dimensions made at once: from the first pick to each other one (baseline) or from each to the next (chain) |
 | `sheet` | integer |  |  | no | A text note's, a sheet finish symbol's, a line's or an arc's sheet, from 0 (default 0) |
 | `spacing` | number | mm |  | no | A hatch's spacing, paper mm, 0.5 to 20 (2.5 when left out) |
-| `table` | object |  |  | no | A hole table's, a parts list's or a bend table's settings (at: its place) (model_reference {"section": "Tables on drawing views"}) |
+| `style` | object |  |  | no | A text's or a note's Bold, Italic and Underline (bold, italic, underline: true; Normal when left out) (model_reference {"section": "Text styles and custom tables on drawings"}) |
+| `table` | object |  |  | no | A hole table's, a parts list's or a bend table's settings (at: its place); split_rows, repeat_header, split_side and split_gap split a long table into blocks side by side (model_reference {"section": "Tables on drawing views"}) |
 | `terminator` | one of `triangle`, `dot` |  |  | no | A datum label's terminator; by its pick when left out |
 | `text` | string |  |  | no | A note's or a text's words |
 | `tolerance` | object |  |  | no | Its tolerance (model_reference {"section": "Annotations on drawing views"}) |
@@ -58,44 +61,31 @@ A command of [Drawing annotations' commands and queries › `add_drawing_annotat
 
 ```json
 {
-  "along": "horizontal",
   "at": [
-    120,
-    170
+    20,
+    60
   ],
   "cmd": "add_drawing_annotation",
   "drawing": "D1",
-  "picks": [
-    [
-      100,
-      150
-    ],
-    [
-      140,
-      150
-    ]
-  ],
-  "type": "linear",
-  "view": 1
+  "style": {
+    "bold": true,
+    "underline": true
+  },
+  "text": "NOTES",
+  "type": "text"
 }
 ```
 
 ```json
 {
+  "at": [
+    30,
+    120
+  ],
   "cmd": "add_drawing_annotation",
   "drawing": "D1",
-  "points": [
-    [
-      10,
-      10
-    ],
-    [
-      60,
-      10
-    ]
-  ],
-  "type": "line",
-  "width": "thick"
+  "sheet": 0,
+  "type": "custom_table"
 }
 ```
 

@@ -52,8 +52,10 @@ Notes: splits a curve into pieces that all stay, sharing one point at each split
 
 ## Also described in
 
+- [Feature definitions › sketch › Offsets of a sketch](../topics/feature-definitions.md#offsets-of-a-sketch)
 - [Sketch-wide behaviour › The work steps of a sketch](../topics/sketch-wide-behaviour.md#the-work-steps-of-a-sketch)
 - [Sketch-wide behaviour › Reported designs of sketch, sheet and pattern edits](../topics/sketch-wide-behaviour.md#reported-designs-of-sketch-sheet-and-pattern-edits)
 - [Sketch commands › Trim, Extend and Break](../topics/sketch-commands.md#trim-extend-and-break)
 - [Sketch commands › Trim, Extend and Break › Starting from the sketch as shown](../topics/sketch-commands.md#starting-from-the-sketch-as-shown)
 - [Sketch commands › Trim, Extend and Break › Trim and Extend keep a mirror's copy](../topics/sketch-commands.md#trim-and-extend-keep-a-mirrors-copy)
+- [Separating a joint](../topics/separating-a-joint.md)

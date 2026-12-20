@@ -42,3 +42,5 @@ drawing, sheet (its index).
 - [Sheets › Sheet sizes](../topics/sheets.md#sheet-sizes)
 - [Drawing templates and revisions](../topics/drawing-templates-and-revisions.md)
 - [Sheets and title blocks › `edit_drawing_sheet`](../topics/sheets-and-title-blocks.md#edit_drawing_sheet)
+- [Table formats kept in the sheet template](../topics/table-formats-kept-in-the-sheet-template.md)
+- [2D drafting: the model space on a sheet](../topics/2d-drafting-the-model-space-on-a-sheet.md)

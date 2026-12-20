@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.94.0</span></header>
 <main>
 <h1 id="flexible-subassemblies">Flexible subassemblies</h1>
 <p>An occurrence of a component with components in it or joints of its own (joints, as-built joints, constraint sets) can be made <strong>flexible</strong>: its component's joints then move in its parent too, for this occurrence alone, and the parts those joints do not place are free in the parent (<a href="../topics/flexible-subassemblies.html#free-parts-of-a-flexible-occurrence">Free parts of a flexible occurrence</a>). Other occurrences of the component stay rigid unless they are flexible as well, and the component's design does not change. A linked design kept with its components can be flexible too (<a href="../topics/a-whole-design-linked-with-its-components.html">A whole design linked with its components</a>); an occurrence inside a linked design is flexible only as that design has it. A path through a flexible occurrence to an occurrence its component's joints move, or to a free part of it, moves that occurrence, for the flexible occurrence alone; through a rigid occurrence a joint's path only locates geometry (<a href="../topics/joints.html#what-recompute-does">What recompute does</a>).</p>
@@ -64,6 +64,6 @@
 <li>Every other command that stores occurrence placements does the same for the placements it changes, keeping one off by at most 1e-9 as it is (<code>Arm:1 would be placed by a transform that is not a rotation and a translation</code> refuses it). Commands that take a transform (<code>set_occurrence_transform</code> and the rest) refuse one that is not a rotation and a translation within 1e-6.</li>
 <li>Opening a design straightens an occurrence placement that drifted off a rotation (more than 1e-6) to its nearest rotation, the translation kept, with a warning, <code>the placement of Arm:1 was distorted and has been straightened to a rotation and a translation</code>. Drifted means a positive determinant and every singular value (the stretch along each principal axis) between 0.5 and 1.5; design files can hold placements drifted up to 0.147 off a rotation (determinant 0.853) by many drags. A deliberate scale (2), a mirror, a degenerate transform or a number that is not finite refuses the file. Saving writes the straightened placement, and never one that opening would refuse.</li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.93.0.</footer>
+<footer>Generated from the sources of MitCad 0.94.0.</footer>
 </body>
 </html>

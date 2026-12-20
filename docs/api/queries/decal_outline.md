@@ -22,7 +22,25 @@ The fields as the reference lists them; a blank Required means it does not say.
 
 ## Example
 
-The reference has no example of it.
+```json
+{
+  "at": [
+    20,
+    20,
+    20
+  ],
+  "face": {
+    "body": "F1.b0",
+    "face": "F1:top"
+  },
+  "pixels": [
+    400,
+    200
+  ],
+  "query": "decal_outline",
+  "width": 30
+}
+```
 
 ## Result
 

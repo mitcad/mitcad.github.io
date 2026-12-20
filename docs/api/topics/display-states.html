@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Display States – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.94.0</span></header>
+<main>
+<h1 id="display-states">Display States</h1>
+<p>A Display State is the display saved under a name in the design file, so that everyone who opens the design can bring it back in one undo step: View › Show's kinds of the whole design and of each occurrence (<a href="../topics/visibility-and-display.html#view--show-of-the-whole-design">View › Show of the whole design</a>), the folders' eyes, Isolate, the root's Origin folder and the light bulbs of every feature that has one, every body and every occurrence. The display itself stays per user in a project (<code>.mitcad/local/display/</code>); the states go with the design and are versioned with it.</p>
+<div class="table"><table>
+<thead><tr><th>Command</th><th>Fields</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>add_display_state</code></td><td><code>name</code> (the next free <code>DisplayState&lt;n&gt;</code> when left out), <code>replace</code> (default false: a name in use is refused)</td><td><code>name</code>; undo step <code>Add Display State Review</code> (<code>Change Display State Review</code> when replaced) unless nothing changes</td></tr>
+<tr><td><code>apply_display_state</code></td><td><code>name</code></td><td>undo step <code>Apply Display State Review</code> unless the display is already so</td></tr>
+<tr><td><code>rename_display_state</code></td><td><code>name</code>, <code>new_name</code></td><td>undo step <code>Rename Display State Review</code>; the named views that bring it, and the render shots and drawing views that show by it, follow</td></tr>
+<tr><td><code>delete_display_state</code></td><td><code>name</code></td><td>undo step <code>Delete Display State Review</code>; the named views that brought it keep their cameras alone; with <code>shots</code> and <code>drawing_views</code> (<code>{&quot;drawing&quot;, &quot;view&quot;}</code>) and a warning when render shots or drawing views show by it: they keep its name and show the design's display (<a href="../topics/display-states.html#display-states-in-renders-drawing-views-and-exports">Display States in renders, drawing views and exports</a>)</td></tr>
+</tbody></table></div>
+<div class="table"><table>
+<thead><tr><th>Query</th><th>Fields</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>display_states</code></td><td></td><td>in the order saved: <code>name</code>, <code>origin</code>, <code>isolated</code>, <code>show</code> (every kind and group by its key, as the <code>document</code> query's), <code>scoped</code> (by occurrence path, while any), <code>folders</code> (by component, the folders hidden, while any), <code>features</code>, <code>bodies</code>, <code>occurrences</code> (each light bulb by uid: true shown), <code>named_views</code> (the named views that bring it, while any), <code>shots</code> (the render shots that show by it, by name, while any), <code>drawing_views</code> (<code>{&quot;drawing&quot;, &quot;view&quot;}</code> of the drawing views that show by it, while any)</td></tr>
+</tbody></table></div>
+<ul>
+<li>Applying a state puts back the display as saved and the light bulbs of the features, bodies and occurrences that are still there; what was added after the state was saved keeps its own light bulb. A body or an occurrence whose light bulb changes stops following its Show When, as when its light bulb is clicked. Nothing is recomputed.</li>
+<li>A named view with <code>display_state</code> (<a href="../topics/named-views.html">Named views</a>) brings the state with its camera: the application applies it when the view is shown.</li>
+<li>Kept in the design file as <code>&quot;display_states&quot;: [{&quot;name&quot;: &quot;Review&quot;, &quot;hidden&quot;: {&quot;planes&quot;: true}, &quot;features&quot;: {&quot;F1&quot;: false}, ...}]</code> (left out when there are none); <code>hidden</code> and <code>scoped</code> as <code>display</code> keeps them. Designs saved before have none and read as they were.</li></ul>
+<h2 id="display-states-in-renders-drawing-views-and-exports">Display States in renders, drawing views and exports</h2>
+<p>A Display State can be chosen where a picture or a drawing is made, without applying it: the model works out the bodies the state shows on copies of the display and the light bulbs, the state put in as <code>apply_display_state</code> would put it: View › Show's kinds of the design and of each occurrence, the folders' eyes, Isolate and the light bulbs of the bodies and occurrences. The design's own display stays as it is and no undo step is made. One function serves all of these:</p>
+<div class="table"><table>
+<thead><tr><th>Where</th><th>How</th><th></th></tr></thead>
+<tbody>
+<tr><td><code>instances</code> query</td><td><code>&quot;display_state&quot;: &quot;Review&quot;</code></td><td>the placements the state shows, as <code>&quot;shown&quot;: true</code> lists them once the state is applied; not with <code>hidden</code>. What <code>mitcad-cli render --display-state</code> renders (&quot;Final render&quot;)</td></tr>
+<tr><td>render shot</td><td>the shot's <code>display_state</code> (<a href="../topics/render-settings.html#render-shots">Render shots</a>)</td><td>the bodies a render through the shot shows (<code>mitcad-cli render --shot</code>); a state that is not there is refused when it is set</td></tr>
+<tr><td>drawing view</td><td>a base view's <code>&quot;subject&quot;: {&quot;type&quot;: &quot;display_state&quot;, &quot;name&quot;: &quot;Review&quot;}</code> (<code>drawing-views.md</code>, &quot;Base views&quot;)</td><td>the state's bodies in the drawing's component, worked out each time the view is drawn; its projected, section and detail views show them too</td></tr>
+<tr><td><code>export</code></td><td><code>&quot;display_state&quot;: &quot;Review&quot;</code> (<code>import-export.md</code>, &quot;Export of the visible bodies&quot;)</td><td>the visible bodies as the state shows them; stands for <code>visible</code></td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>Renaming</strong> a state renames it in the named views, the render shots and the drawing views that name it, in the same undo step.</li>
+<li><strong>Saving a state again</strong> (<code>add_display_state</code> with <code>replace</code>) changes what the shots and views that name it show; nothing of theirs changes.</li>
+<li><strong>Deleting</strong> a state is not refused: the named views drop it (they keep their cameras), while the render shots and drawing views keep its name and show the design's display. The <code>delete_display_state</code> answer lists them (<code>shots</code>, <code>drawing_views</code>) with a warning, each drawing view says in its <code>warnings</code> that its display state is gone, and <code>mitcad-cli render --shot</code> warns on stderr. Saving a state of that name again, or choosing another state or none (<code>edit_render_shot</code> with <code>display_state</code> null, <code>edit_drawing_view</code> with another <code>subject</code>), ends it. A shot whose state is gone still takes other edits (its camera).</li>
+<li>The <code>display_states</code> query lists with each state the shots (<code>shots</code>) and drawing views (<code>drawing_views</code>) that show by it.</li>
+<li>The design file keeps a shot's <code>display_state</code> and a view's subject with the rest of them; a design without them reads as before.</li>
+<li>The <code>drawings</code> query's sheet <code>contents</code> give a base view of a state its <code>display_state</code> and, once the state is deleted, <code>&quot;display_state_gone&quot;: true</code>: the application's Drawings card marks such a view. The application chooses the states in the Render workspace's Frame stage, a base view's panel and File › Export (&quot;Display States for shots, drawing views and Export&quot;).</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.94.0.</footer>
+</body>
+</html>

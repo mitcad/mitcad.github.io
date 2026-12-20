@@ -10,7 +10,17 @@ The reference's text below describes its fields.
 
 ## Example
 
-The reference has no example of it.
+```json
+{
+  "input": {
+    "body": "F2.b0",
+    "face": "F2:side(c1)",
+    "kind": "face"
+  },
+  "query": "cam_turn_face",
+  "setup": 2
+}
+```
 
 ## Result
 

@@ -10,7 +10,11 @@ none
 
 ## Example
 
-The reference has no example of it.
+```json
+{
+  "query": "library_parts"
+}
+```
 
 ## Result
 
@@ -23,3 +27,4 @@ The reference has no example of it.
 - [Component libraries › The parts list](../topics/component-libraries.md#the-parts-list)
 - [Print service check](../topics/print-service-check.md)
 - [BUILD: profile assemblies › Sources](../topics/build-profile-assemblies.md#sources)
+- [A sketch's region as a profile's section](../topics/a-sketchs-region-as-a-profiles-section.md)

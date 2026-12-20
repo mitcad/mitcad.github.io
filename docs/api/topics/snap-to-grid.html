@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.94.0</span></header>
 <main>
 <h1 id="snap-to-grid">Snap to Grid</h1>
 <p>A drawing keeps a grid and a switch with its Drawing settings (<code>DrawingDefaults</code>, saved with it): <code>edit_drawing</code> takes <code>grid</code> (the step, paper mm, 0.1 to 100; <code>null</code>: 5 mm) and <code>snap_grid</code> (true or false). Refused in words: <code>a drawing's grid step is 0.1 to 100 mm</code>. The <code>drawing</code> query answers both, <code>grid</code> as the step in use (5 when the drawing has none of its own).</p>
@@ -28,6 +28,6 @@
 <p>A section's label (<code>SECTION A-A</code>), a detail's (<code>DETAIL B (2:1)</code>) and any view's own <code>label</code> is drawn under the middle of the view's box, moved by the view's <code>label_offset</code> (sheet mm), which <code>edit_drawing_view</code> sets: <code>label_move</code> (a drag: added to it) or <code>label_offset</code> (where it goes; <code>[0, 0]</code> puts it back under the view; undo step <code>Move the label of view 2 of Drawing1</code> when nothing else changes). The offset is from the label's own place, so it moves with the view. The <code>drawing</code> query lists each view's <code>label_offset</code> (null when it was not moved) and, on the sheet asked for, its <code>label_box</code> (on the sheet, where the application starts a drag) and <code>label_at</code>: the label's anchor (the middle of its text's baseline, moved by its <code>label_offset</code>). Files: a view's <code>label_offset</code>, left out when none.</p>
 <p>A detail's letter beside its circle on its parent is moved on its own as a section's: <code>edit_drawing_view</code> takes <code>letter_move</code> with <code>end</code> 0 and <code>letter_reset</code> 0 on a detail view (undo <code>Move a letter of view 3 of Drawing1</code>, <code>Reset a letter of view 3 of Drawing1</code>); kept in its <code>letter_offsets</code>' first (the second stays zero), from its place up and right of the circle, so that it follows the circle when the circle or the parent moves; saved with the drawing. Its <code>letter_boxes</code> has one box. Refused in words: end 1 (<code>a detail has one letter, the first</code>), a view without a letter to move (<code>only a section, a detail or an auxiliary view has a letter to move</code>); a file with a detail's second offset not zero: <code>a detail has one letter</code>. The <code>drawing</code> query's views on the sheet asked for give <code>letter_at</code>: a section's two letters' anchors (the line's start's first, as <code>letter_boxes</code>) or a detail's one letter's (<code>[[x, y]]</code>, the start of its text's baseline). A drag snaps by asking <code>drawing_snap</code> the <code>point</code> for the anchor plus the drag and sending the difference as <code>label_move</code> or <code>letter_move</code>'s <code>by</code>.</p>
 </main>
-<footer>Generated from the sources of MitCad 0.93.0.</footer>
+<footer>Generated from the sources of MitCad 0.94.0.</footer>
 </body>
 </html>

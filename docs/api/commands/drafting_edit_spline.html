@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>drafting_edit_spline – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.94.0</span></header>
+<main>
+<h1 id="drafting_edit_spline"><code>drafting_edit_spline</code></h1>
+<p>Makes one change of a 2D drafting spline (Edit Spline), one undo step. A spline through fit points has its control points worked out again from its fit points, end tangents, fit tolerance and kinks after each fit data change; a control point change drops its fit data. edit: close, open, join (objects meeting its ends joined into it and erased), add_fit (at, after index or before it), delete_fit (index), kink (a corner at the spline's point nearest at), move_fit (index to at), purge_fit (fit data dropped, the shape kept), tangents (start_tangent, end_tangent; left out: free of bend), tolerance (value), to_fit (fit points at its knots, the shape kept), add_control (at the spline's point nearest at, the shape kept), delete_control (index), elevate_order (value: the new order, the shape kept), move_control (index to at), weight (index, value), reverse, to_polyline (value: segments per knot span, 0 to 99; the spline's handle becomes the polyline's). Read the spline back with drafting_properties or drafting_query (fit, control, knots, weights, start_tangent, end_tangent, fit_tolerance, kinks).</p>
+<p>A command of <a href="../topics/2d-drafting.html#drafting_edit_spline">2D drafting › <code>drafting_edit_spline</code></a>. Run as <code>{&quot;cmd&quot;: &quot;drafting_edit_spline&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>drawing</code></td><td>string</td><td></td><td></td><td>yes</td><td>The drawing, by id (D1) or name</td></tr>
+<tr><td><code>edit</code></td><td>one of <code>close</code>, <code>open</code>, <code>join</code>, <code>add_fit</code>, <code>delete_fit</code>, <code>kink</code>, <code>move_fit</code>, <code>purge_fit</code>, <code>tangents</code>, <code>tolerance</code>, <code>to_fit</code>, <code>add_control</code>, <code>delete_control</code>, <code>elevate_order</code>, <code>move_control</code>, <code>weight</code>, <code>reverse</code>, <code>to_polyline</code></td><td></td><td></td><td>yes</td><td>The change</td></tr>
+<tr><td><code>spline</code></td><td>string</td><td></td><td></td><td>yes</td><td>The spline, by its handle</td></tr>
+<tr><td><code>at</code></td><td>array of number</td><td></td><td></td><td>no</td><td>A point in the space's coordinates: the new fit point, a point near the spline (kink, add_control) or where the point moves to</td></tr>
+<tr><td><code>before</code></td><td>boolean</td><td></td><td></td><td>no</td><td>add_fit: before index (default: after it)</td></tr>
+<tr><td><code>end_tangent</code></td><td>array of number</td><td></td><td></td><td>no</td><td>tangents: the direction at the end (left out: free of bend)</td></tr>
+<tr><td><code>index</code></td><td>integer</td><td></td><td></td><td>no</td><td>A fit point (add_fit, delete_fit, move_fit) or control point (delete_control, move_control, weight), from 0</td></tr>
+<tr><td><code>objects</code></td><td>array of string</td><td></td><td></td><td>no</td><td>join: the lines, arcs, open polylines and open splines, by their handles</td></tr>
+<tr><td><code>sheet</code></td><td>integer</td><td></td><td></td><td>no</td><td>A sheet (from 0): the spline is in its paper space; left out, in the model space</td></tr>
+<tr><td><code>start_tangent</code></td><td>array of number</td><td></td><td></td><td>no</td><td>tangents: the direction at the start (left out: free of bend)</td></tr>
+<tr><td><code>value</code></td><td>number</td><td></td><td></td><td>no</td><td>tolerance: the fit tolerance (0: through the fit points); weight: above 0; elevate_order: the new order; to_polyline: the precision, 0 to 99</td></tr>
+</tbody></table></div>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;at&quot;: [
+    10,
+    12
+  ],
+  &quot;cmd&quot;: &quot;drafting_edit_spline&quot;,
+  &quot;drawing&quot;: &quot;D1&quot;,
+  &quot;edit&quot;: &quot;move_fit&quot;,
+  &quot;index&quot;: 1,
+  &quot;spline&quot;: &quot;2A&quot;
+}</code></pre>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;drafting_edit_spline&quot;,
+  &quot;drawing&quot;: &quot;D1&quot;,
+  &quot;edit&quot;: &quot;close&quot;,
+  &quot;spline&quot;: &quot;2A&quot;
+}</code></pre>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;drafting_edit_spline&quot;,
+  &quot;drawing&quot;: &quot;D1&quot;,
+  &quot;edit&quot;: &quot;to_polyline&quot;,
+  &quot;spline&quot;: &quot;2A&quot;,
+  &quot;value&quot;: 8
+}</code></pre>
+<h2 id="result">Result</h2>
+<p>drawing, handle, type (SPLINE or LWPOLYLINE), joined, edit.</p>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li>Refused in words, nothing changed: no such spline or point, too few points left, a tolerance below 0, a weight not above 0, an order not above the spline's, objects that do not meet its ends, a direction of no length.</li></ul>
+<h2 id="in-the-reference">In the reference</h2>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;drafting_edit_spline&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;spline&quot;: &quot;2A&quot;,
+ &quot;edit&quot;: &quot;move_fit&quot;, &quot;index&quot;: 1, &quot;at&quot;: [10, 12]}</code></pre>
+<p>Makes one change of the spline <code>spline</code> (in the model space, or <code>sheet</code>'s paper space), one undo step named by it (<code>Edit Spline: Move fit point</code>). <code>edit</code> and its fields:</p>
+<div class="table"><table>
+<thead><tr><th><code>edit</code></th><th>Fields</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>close</code>, <code>open</code></td><td></td><td>A fit spline fitted again closed or open; a spline of control points closed periodic of them (its first <code>degree</code> points wrapped round, uniform knots), opened to the clamped spline of them again (a closed clamped one loses the span that closes it).</td></tr>
+<tr><td><code>join</code></td><td><code>objects</code></td><td>Lines, arcs, open polylines and open splines meeting its ends (within 0.000 001 of the size) become part of it, one spline of their highest degree with a corner at each joint, and are erased; its fit data goes.</td></tr>
+<tr><td><code>add_fit</code></td><td><code>index</code>, <code>at</code>, <code>before</code></td><td>A fit point after the fit point <code>index</code> (before it with <code>before</code>).</td></tr>
+<tr><td><code>delete_fit</code></td><td><code>index</code></td><td>A fit point deleted (two stay, three on a closed spline).</td></tr>
+<tr><td><code>kink</code></td><td><code>at</code></td><td>A corner at the spline's point nearest <code>at</code>: that fit point, or a new one there.</td></tr>
+<tr><td><code>move_fit</code></td><td><code>index</code>, <code>at</code></td><td>A fit point moved.</td></tr>
+<tr><td><code>purge_fit</code></td><td></td><td>The fit data dropped, the control points kept: the shape stays.</td></tr>
+<tr><td><code>tangents</code></td><td><code>start_tangent</code>, <code>end_tangent</code></td><td>The directions at the ends (a closed spline's at its first point); one left out: free of bend.</td></tr>
+<tr><td><code>tolerance</code></td><td><code>value</code></td><td>The fit tolerance (0: through the fit points).</td></tr>
+<tr><td><code>to_fit</code></td><td></td><td>A spline of control points given fit points at its knots, its corners as kinks and its end directions, its control points kept: the shape stays.</td></tr>
+<tr><td><code>add_control</code></td><td><code>at</code></td><td>A control point at the spline's point nearest <code>at</code> (a knot inserted): the shape stays.</td></tr>
+<tr><td><code>delete_control</code></td><td><code>index</code></td><td>A control point and a knot removed (<code>degree + 1</code> stay).</td></tr>
+<tr><td><code>elevate_order</code></td><td><code>value</code></td><td>The order (degree + 1) raised to <code>value</code>, 26 at most: the shape stays.</td></tr>
+<tr><td><code>move_control</code></td><td><code>index</code>, <code>at</code></td><td>A control point moved (a closed spline's twin with it).</td></tr>
+<tr><td><code>weight</code></td><td><code>index</code>, <code>value</code></td><td>A control point's weight, above 0 (all 1: none kept).</td></tr>
+<tr><td><code>reverse</code></td><td></td><td>The spline run the other way: the same shape; its fit points, kinks and tangents reversed.</td></tr>
+<tr><td><code>to_polyline</code></td><td><code>value</code></td><td>The spline replaced by an <code>LWPOLYLINE</code> through points along it, each knot span divided into <code>value</code> (0 to 99; 0 as 1) steps, closed when the spline is; it keeps the spline's handle and properties.</td></tr>
+</tbody></table></div>
+<p>The fit data edits (<code>add_fit</code>, <code>delete_fit</code>, <code>kink</code>, <code>move_fit</code>, <code>purge_fit</code>, <code>tangents</code>, <code>tolerance</code>) need fit points; <code>to_fit</code> a spline without them. Refused in words, nothing changed: no such spline or point, too few points left, a tolerance below 0, a weight not above 0, an order not above the spline's, objects that do not meet its ends, a direction of no length. Answer: <code>drawing</code>, <code>handle</code>, <code>type</code> (<code>SPLINE</code>, or <code>LWPOLYLINE</code> after <code>to_polyline</code>), <code>joined</code> (the handles <code>join</code> erased), <code>edit</code>.</p>
+<p><strong>DXF.</strong> A spline is written with its fit points, <code>fit_tolerance</code> (44, when above 0) and tangents (12 and 13) besides its control data, and read back the same; its kinks are read from its knots.</p>
+<p><strong>On the command line</strong> (<code>drafting_command_line</code>): <strong>Edit Spline</strong> (<code>splinedit</code>, alias <code>SPE</code>) asks <code>Select a spline</code> (a spline selected before it is taken), then <code>Spline option</code> with Close or Open, Join, Fit data (a spline with fit points), Edit vertex, Method (Fit or CV: the spline given fit points at its knots or its fit data purged, its shape kept), Convert to polyline (<code>Precision (0 to 99)</code>, 10 by Enter; the command ends), Reverse, Undo (the command's last edit taken back) and Exit (Enter). Fit data's options: Add, Close or Open, Delete, Kink, Move, Purge, Tangents, Tolerance, Exit; Edit vertex's: Add, Delete, Elevate order, Move, Weight, Exit. The whole command is one undo step (<code>Edit Spline in the model space of Drawing1</code>).</p>
+</main>
+<footer>Generated from the sources of MitCad 0.94.0.</footer>
+</body>
+</html>

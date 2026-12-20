@@ -47,6 +47,8 @@ A dimension on a drawing's view goes from a straight edge to the near or the far
 
 **The right-click menu's choice.** `drawing_pick` with `tangent` (`center`, `near` or `far`) answers for the circle, the arc or the round face a click at `at` finds (as `want` `circle`): `center` its centre (a pick with `point` `center`, as `want` `point` takes it); `near` and `far` its tangent point nearest or furthest from the other pick, `from_edge` else `from` as above. Refused: `Tangent Near and Tangent Far are taken against another pick: pick a straight edge or a point first` (neither given), `the other pick lies at the centre: the circle has no near or far side from it`, and `tangent` with `choices` (`a pick's tangent side is asked of one pick, not of a list`). No round there: `"pick": null`.
 
+**The round picked first.** `tangent` with `pick` (a stored pick, and `view`, in place of `at`) answers that pick the same way when it is a whole circle, arc or round face, against `from_edge` else `from`: the application's Dimension tool with its Type *Tangent Near* or *Tangent Far* and Re-attach's ask it when the round is the first pick and the straight edge or the point comes second. A pick that is no whole round (an edge, a point, a tangent point already): `"pick": null`.
+
 **Square to the edge.** A dimension whose picks choose its type (the Dimension tool's Auto, `"type": "dimension"`) between a straight edge and an extreme point along its normal measures square to the edge wherever it is placed: for a horizontal edge the dimension is vertical, for a vertical edge horizontal, for a slanted edge aligned. An aligned linear dimension with a straight edge measures square to it (`linear_axes`), so Aligned gives the same.
 
 ## Centre lines and centre pattern circles

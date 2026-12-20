@@ -18,7 +18,12 @@ The fields as the reference lists them; a blank Required means it does not say.
 
 ## Example
 
-The reference has no example of it.
+```json
+{
+  "format": "csv",
+  "query": "export_materials"
+}
+```
 
 ## Result
 

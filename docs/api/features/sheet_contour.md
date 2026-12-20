@@ -31,7 +31,7 @@ Contour Flange without an edge: a new sheet bent along an open chain of sketch l
 | Field | Meaning |
 |---|---|
 | `rules` | The `sheet_rules` feature (or its definition inline, above). |
-| `sketch`, `curves` | Sketch lines joined end to end, in the order the chain runs: the first line runs away from the second; a single line runs from its start. A line touching none of the chain before it starts a further chain (below). |
+| `sketch`, `curves` | Sketch lines joined end to end, in the order the chain runs: the first line runs away from the second; a single line runs from its start. A line touching none of the chain before it starts a further chain (below). An arc between two lines is the bend there ([Arcs in a Contour Flange's chain](../topics/sheet-process-profiles.md#arcs-in-a-contour-flanges-chain)). |
 | `width` | The sheet's extent along the sketch's normal (against it with `reverse`); with `symmetric`, its whole width. Above 0. |
 | `side` | `right` (the default) or `left` of travel, seen from the sketch's front: the material's side of the chain; `center`: the lines are the sheet's middle (below). |
 | `reverse` | The width runs against the sketch's normal (with `width2`, both widths turn). |

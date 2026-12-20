@@ -148,7 +148,9 @@ The answer is the `export` answer: `bodies` lists the bodies written. A 3MF file
 
 Visible means shown by the eyes and by Isolate: while something is isolated (`set_isolation`, kept in the design), a placement counts only when the isolation shows it too (the body isolated at that occurrence path, or the path inside an isolated occurrence), as the view draws it; a body isolated at one placement of its component is written at that placement only. An isolation that leaves nothing shown is refused as `there are no visible bodies to export`. Without `visible` the isolation changes nothing: every body is written. The `instances` query with `"shown": true` lists the same placements, which File › Export counts as Visible bodies and which its web page and glTF types write.
 
-In the application: File › Export's **Visible bodies (n)** for STL and 3MF files without plates ("Export: Visible bodies for STL and 3MF").
+`"display_state": "Review"` writes the visible bodies as that Display State shows them, without applying it: its View › Show kinds, folder eyes, isolation and light bulbs decide, the design's own display stays as it is and no undo step is made. It stands for `"visible": true` (giving both is the same), with the same refusals; a state the design does not have is refused (`there is no display state Review`). See [Display States in renders, drawing views and exports](../topics/display-states.md#display-states-in-renders-drawing-views-and-exports).
+
+In the application: File › Export's **Visible bodies (n)** for STL and 3MF files without plates ("Export: Visible bodies for STL and 3MF"). Through MCP: `model_export` of an STL or a 3MF without `bodies`, `plates`, `plate`, `occurrence`, `occurrences` and `whole` sends `"visible": true` (with `dialect` and `on_bed` too); listed `bodies` write hidden ones too, `"bodies": []` every body. The `export` command itself and `mitcad-cli export` keep writing every body when none is listed.
 
 ## STEP files of the component tree
 

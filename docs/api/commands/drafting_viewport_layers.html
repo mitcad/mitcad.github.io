@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>drafting_viewport_layers – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.94.0</span></header>
+<main>
+<h1 id="drafting_viewport_layers"><code>drafting_viewport_layers</code></h1>
+<p>Freezes or thaws layers in one model space viewport only, in one undo step: its view's frozen_layers.</p>
+<p>A command of <a href="../topics/2d-drafting.html#drafting_viewport_layers">2D drafting › <code>drafting_viewport_layers</code></a>. Run as <code>{&quot;cmd&quot;: &quot;drafting_viewport_layers&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>drawing</code></td><td>string</td><td></td><td></td><td>yes</td><td>The drawing, by id (D1) or name</td></tr>
+<tr><td><code>view</code></td><td>integer</td><td></td><td></td><td>yes</td><td>The model space viewport's view id</td></tr>
+<tr><td><code>freeze</code></td><td>array of string</td><td></td><td></td><td>no</td><td>Layers to freeze in it, by name or handle</td></tr>
+<tr><td><code>thaw</code></td><td>array of string</td><td></td><td></td><td>no</td><td>Layers to thaw in it, by name or handle</td></tr>
+</tbody></table></div>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;drafting_viewport_layers&quot;,
+  &quot;drawing&quot;: &quot;D1&quot;,
+  &quot;freeze&quot;: [
+    &quot;Walls&quot;
+  ],
+  &quot;view&quot;: 1
+}</code></pre>
+<h2 id="result">Result</h2>
+<p>drawing, view, frozen_layers.</p>
+<h2 id="in-the-reference">In the reference</h2>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;drafting_viewport_layers&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;view&quot;: 3,
+ &quot;freeze&quot;: [&quot;Walls&quot;], &quot;thaw&quot;: [&quot;Grid&quot;]}</code></pre>
+<ul>
+<li>Freezes and thaws layers (by name or handle) in one model space viewport only: its view's <code>frozen_layers</code>. Answer: <code>drawing</code>, <code>view</code>, <code>frozen_layers</code>.</li></ul>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/2d-drafting-the-model-space-on-a-sheet.html">2D drafting: the model space on a sheet</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.94.0.</footer>
+</body>
+</html>

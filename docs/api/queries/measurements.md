@@ -10,7 +10,11 @@ The reference's text below describes its fields.
 
 ## Example
 
-The reference has no example of it.
+```json
+{
+  "query": "measurements"
+}
+```
 
 ## Refusals and errors
 

@@ -1,0 +1,43 @@
+# `drafting_snap`
+
+Gives where a click at a point lands in a drawing's model space or a sheet's paper space: the object snap (endpoint, intersection, …) or the guide (polar, ortho, tracking, grid) that holds it, with the hint the view shows, from the entities near the point and the running command's base point.
+
+A query of [2D drafting › `drafting_snap`](../topics/2d-drafting.md#drafting_snap). Asked as `{"query": "drafting_snap", …}`.
+
+## Fields
+
+The reference's text below describes its fields.
+
+## Example
+
+```json
+{
+  "aperture": 2.5,
+  "at": [
+    70.4,
+    100.4
+  ],
+  "drawing": "D1",
+  "query": "drafting_snap",
+  "sheet": 0,
+  "time": 12.75
+}
+```
+
+## In the reference
+
+```json
+{"query": "drafting_snap", "drawing": "D1", "sheet": 0, "at": [70.4, 100.4],
+ "aperture": 2.5, "time": 12.75}
+```
+
+- `drawing`; `sheet` (from 0): that sheet's paper space, left out the model space; `at`: the pointer in the space's unit; `aperture`: how far an object snap reaches, in the space's unit (the view: 10 pixels).
+- `time` (seconds, any clock that only goes forward): the pointer's clock; resting on a snap point acquires it for tracking. Left out, nothing is acquired or released.
+- `base`, `snap` and `tracking` (the step's base point, an override and temporary tracking points) are read from the command line while a command runs on that drawing and space; given, they replace them.
+- Answer: `point` (where a click lands), `snap` (the object snap that holds) or `guide` (`polar`, `ortho`, `tracking`, `grid`; neither for a free point), `entities` (the handles it is on), `lines` (the guide, extension, parallel, perpendicular and tangent lines, `from` and `to`), `distance` and `angle` from the base point (radians), `hint` (in English, the guide's distance and angle in the drawing's formats: `Polar: 100.5000 < 0°`), `acquired` (the tracking points, `at` and `snap`) and `looked_at` (how many entities were tested).
+- The acquired points are kept per drawing and space for the session, not saved.
+
+## Also described in
+
+- [2D drafting: live previews of the running command › `drafting_preview`](../topics/2d-drafting-live-previews-of-the-running-command.md#drafting_preview)
+- [2D drafting: a dimension by clicking the line](../topics/2d-drafting-a-dimension-by-clicking-the-line.md)

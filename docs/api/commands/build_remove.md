@@ -55,3 +55,4 @@ removed (components, features, detached, freed), notices. model_reference {"sect
 - [BUILD: timber frames](../topics/build-timber-frames.md)
 - [BUILD: choosing and swapping fasteners](../topics/build-choosing-and-swapping-fasteners.md)
 - [Panel joints](../topics/panel-joints.md)
+- [A frame along sketch lines](../topics/a-frame-along-sketch-lines.md)

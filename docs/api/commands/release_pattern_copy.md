@@ -33,4 +33,5 @@ occurrence, name, pattern.
 
 ## Also described in
 
+- [Splits › Mirrored components of asymmetric components](../topics/splits.md#mirrored-components-of-asymmetric-components)
 - [Datums and patterns of components in an assembly › Release a copy from its pattern](../topics/datums-and-patterns-of-components-in-an-assembly.md#release-a-copy-from-its-pattern)

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>drafting_overkill – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.94.0</span></header>
+<main>
+<h1 id="drafting_overkill"><code>drafting_overkill</code></h1>
+<p>Removes duplicates among entities of a drawing's model space, or with sheet a sheet's paper space, as one undo step: entities agreeing within tolerance and in their properties (those ignored aside), the first in draw order staying; collinear lines and arcs of one circle within another erased, overlapping ones combined (overlaps), meeting ones too (end_to_end). Bound entities stay.</p>
+<p>A command of <a href="../topics/2d-drafting.html#drafting_overkill">2D drafting › <code>drafting_overkill</code></a>. Run as <code>{&quot;cmd&quot;: &quot;drafting_overkill&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>drawing</code></td><td>string</td><td></td><td></td><td>yes</td><td>The drawing, by id (D1) or name</td></tr>
+<tr><td><code>end_to_end</code></td><td>boolean</td><td></td><td></td><td>no</td><td>Whether lines and arcs meeting end to end are combined; left out, false</td></tr>
+<tr><td><code>handles</code></td><td>array of string</td><td></td><td></td><td>no</td><td>The entities to compare; left out, every entity of the space</td></tr>
+<tr><td><code>ignore</code></td><td>array of one of <code>color</code>, <code>layer</code>, <code>linetype</code>, <code>linetype_scale</code>, <code>lineweight</code>, <code>transparency</code>, <code>plot_style</code></td><td></td><td></td><td>no</td><td>Properties left out of the comparison</td></tr>
+<tr><td><code>overlaps</code></td><td>boolean</td><td></td><td></td><td>no</td><td>Whether partly overlapping lines and arcs are combined; left out, true</td></tr>
+<tr><td><code>sheet</code></td><td>integer</td><td></td><td></td><td>no</td><td>A sheet (from 0): its paper space; left out, the model space</td></tr>
+<tr><td><code>tolerance</code></td><td>number</td><td></td><td></td><td>no</td><td>How far numbers may be apart and agree, in the space's unit; left out, 0.000001</td></tr>
+</tbody></table></div>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;drafting_overkill&quot;,
+  &quot;drawing&quot;: &quot;D1&quot;
+}</code></pre>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;drafting_overkill&quot;,
+  &quot;drawing&quot;: &quot;D1&quot;,
+  &quot;end_to_end&quot;: true,
+  &quot;handles&quot;: [
+    &quot;2A&quot;,
+    &quot;2B&quot;
+  ],
+  &quot;ignore&quot;: [
+    &quot;layer&quot;
+  ],
+  &quot;sheet&quot;: 0,
+  &quot;tolerance&quot;: 0.01
+}</code></pre>
+<h2 id="result">Result</h2>
+<p>drawing, duplicates, combined, changed, message.</p>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li>duplicates, of one kind and agreeing within <code>tolerance</code> (0.000001 when left out; a negative one is refused) and in their properties (<code>ignore</code>: <code>color</code>, <code>layer</code>, <code>linetype</code>, <code>linetype_scale</code>, <code>lineweight</code>, <code>transparency</code>, <code>plot_style</code>), a line drawn the other way round too: the first in draw order stays;</li></ul>
+<h2 id="in-the-reference">In the reference</h2>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;drafting_overkill&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;sheet&quot;: 0, &quot;handles&quot;: [&quot;2A&quot;, &quot;2B&quot;],
+ &quot;tolerance&quot;: 0.01, &quot;ignore&quot;: [&quot;layer&quot;], &quot;end_to_end&quot;: true}</code></pre>
+<ul>
+<li>Compares the entities given (<code>handles</code>; every entity of the space when left out; <code>sheet</code> from 0 for a sheet's paper space, else the model space):<ul>
+<li>duplicates, of one kind and agreeing within <code>tolerance</code> (0.000001 when left out; a negative one is refused) and in their properties (<code>ignore</code>: <code>color</code>, <code>layer</code>, <code>linetype</code>, <code>linetype_scale</code>, <code>lineweight</code>, <code>transparency</code>, <code>plot_style</code>), a line drawn the other way round too: the first in draw order stays;</li>
+<li>collinear lines and arcs of one circle: one within another is erased; partly overlapping ones are combined (<code>overlaps</code>, true when left out), and ones meeting end to end too (<code>end_to_end</code>, false when left out); the longest is made to reach over the others; arcs closing the circle become a circle.</li></ul>
+</li>
+<li>An entity bound to others (a hatch's boundary, a dimension's measured entity, an entity under a constraint) is never erased or changed: of two duplicates it stays.</li>
+<li>Answer: <code>drawing</code>, <code>duplicates</code>, <code>combined</code> (erased), <code>changed</code> (grown), <code>message</code>. Undo label <code>Overkill in the model space of Drawing1</code>.</li></ul>
+<p>On the command line: <strong>Purge</strong> asks <code>Unused entries to purge</code> (All, Layers, Line Types, Text Styles, Dimension Styles, Blocks, Multiline Styles, Multileader Styles, Table Styles, Groups, Zero-Length Geometry, Empty Texts; All by Enter, the named kinds), then for table entries <code>Names to purge (* for all)</code>, several separated by commas; the report: <code>Purged</code> and a row per kind. <strong>Audit</strong> asks <code>Fix the defects found?</code> (No by Enter: the check alone); the report: <code>Defects found</code> and a row per defect found, <code>1 found</code>, <code>1 fixed</code>. <strong>Overkill</strong> asks <code>Select entities to remove duplicates from</code>, then <code>Press Enter to remove the duplicates, or change a setting</code> (Tolerance, Ignore, Overlaps, End to End; Ignore lists the properties ignored and switches the one picked); the report: <code>Entities erased</code>, <code>Duplicates</code>, <code>Overlaps combined</code>. Purge keeps the layers the sheets' model space views freeze.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.94.0.</footer>
+</body>
+</html>

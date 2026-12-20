@@ -43,3 +43,4 @@ Notes: a tangent arc with a radius dimension; the old corner stays as a point on
 - [Sketch commands › Sketch Chamfer › Sketch Chamfer at several corners at once](../topics/sketch-commands.md#sketch-chamfer-at-several-corners-at-once)
 - [Sketch commands › Sketch Chamfer and Fillet keep midpoints and equal lengths](../topics/sketch-commands.md#sketch-chamfer-and-fillet-keep-midpoints-and-equal-lengths)
 - [Sketch commands › Sketch offsets › Deleting a derived offset's whole result](../topics/sketch-commands.md#deleting-a-derived-offsets-whole-result)
+- [Sketch Fillet on a mirrored arc](../topics/sketch-fillet-on-a-mirrored-arc.md)

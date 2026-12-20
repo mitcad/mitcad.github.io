@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.94.0</span></header>
 <main>
 <h1 id="move_to_component"><code>move_to_component</code></h1>
 <p>Tells what moving features into a component would do (the component, the bodies it would get and whether the design becomes a hybrid assembly), without changing anything.</p>
@@ -15,7 +15,12 @@
 <h2 id="fields">Fields</h2>
 <p>as the command, without the top-level <code>name</code> and <code>names</code>: <code>component</code>, <code>bodies</code>, <code>features</code>, <code>groups</code>, <code>together</code>, <code>source_occurrence</code>, <code>destination</code></p>
 <h2 id="example">Example</h2>
-<p>The reference has no example of it.</p>
+<pre><code class="language-json">{
+  &quot;bodies&quot;: [
+    &quot;F2.b0&quot;
+  ],
+  &quot;query&quot;: &quot;move_to_component&quot;
+}</code></pre>
 <h2 id="result">Result</h2>
 <p><code>component</code>, <code>name</code>, <code>everything</code>, <code>bodies</code> (the component's at the marker: <code>uid</code>, <code>name</code>), <code>hybrid_assembly</code>, <code>groups</code> (<code>bodies</code> with names, <code>features</code> with <code>uid</code>, <code>name</code>, <code>type</code>), <code>conflicts</code> (<code>feature</code>, <code>name</code>, <code>groups</code> (indices), <code>staying</code> bodies, <code>message</code>), <code>together</code> (the expanded groups, or null), <code>problems</code> (with <code>destination</code>, also its refusal reason), <code>destinations</code> (one row per placed component context, the root included: <code>component</code>, <code>name</code>, <code>occurrence</code>, <code>path</code>, <code>parent_occurrence</code>, <code>eligible</code>, <code>reason</code>, <code>can_create</code>, <code>create_reason</code>), <code>keep_together</code> (the requested boolean)</p>
 <h2 id="refusals-and-errors">Refusals and errors</h2>
@@ -35,6 +40,6 @@
 <li><a href="../topics/moving-features-and-occurrences-between-components.html#body-transfers-body_transfer">Moving features and occurrences between components › Body transfers: body_transfer</a></li>
 <li><a href="../topics/decals.html">Decals</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.93.0.</footer>
+<footer>Generated from the sources of MitCad 0.94.0.</footer>
 </body>
 </html>

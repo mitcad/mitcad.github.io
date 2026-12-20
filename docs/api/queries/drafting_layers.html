@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>drafting_layers – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.94.0</span></header>
+<main>
+<h1 id="drafting_layers"><code>drafting_layers</code></h1>
+<p>Lists a drawing's 2D drafting layers with their colors, line types, line weights, transparency, states and entity counts, the current layer, the saved layer states, the loaded and loadable line types, the standard line weights and the line display; for a viewport also its own frozen layers.</p>
+<p>A query of <a href="../topics/2d-drafting.html#drafting_layers">2D drafting › <code>drafting_layers</code></a>. Asked as <code>{&quot;query&quot;: &quot;drafting_layers&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<p>The reference's text below describes its fields.</p>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;drawing&quot;: &quot;D1&quot;,
+  &quot;query&quot;: &quot;drafting_layers&quot;,
+  &quot;view&quot;: 3
+}</code></pre>
+<h2 id="in-the-reference">In the reference</h2>
+<pre><code class="language-json">{&quot;query&quot;: &quot;drafting_layers&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;view&quot;: 3}</code></pre>
+<ul>
+<li><code>layers</code> (layer <code>0</code> first, then by name): <code>handle</code>, <code>name</code>, <code>color</code>, <code>color_name</code> (<code>Red</code> … <code>White</code>, <code>Color 30</code>, <code>#rrggbb</code>), <code>rgb</code>, <code>linetype</code> (its name), <code>lineweight</code>, <code>lineweight_name</code> (<code>0.35 mm</code>, <code>Default</code>), <code>on</code>, <code>frozen</code>, <code>locked</code>, <code>plot</code>, <code>description</code>, <code>current</code>; with <code>view</code> (a model space viewport) also <code>viewport_frozen</code>.</li>
+<li><code>current</code> (its name), <code>isolated</code>, <code>previous</code> (Layer Previous steps), <code>linetypes</code> (<code>handle</code>, <code>name</code>, <code>description</code>, <code>pattern</code>, <code>elements</code>: a complex line type's shapes and texts), <code>library</code> (the library's names not loaded), <code>lineweights</code> (-3 and the 24 standard weights), <code>ltscale</code>, <code>celtscale</code>, <code>lineweights_shown</code>.</li></ul>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/2d-drafting.html#drafting_load_linetype">2D drafting › <code>drafting_load_linetype</code></a></li>
+<li><a href="../topics/2d-drafting-what-new-entities-take-the-drawing-panels-defaults.html">2D drafting: what new entities take, the drawing panel's defaults</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.94.0.</footer>
+</body>
+</html>

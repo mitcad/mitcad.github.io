@@ -46,7 +46,7 @@ What bodies are made of. A material is an object:
 | `aluminum` |  |  | `aluminum_anodized` |
 | `copper` |  |  | `copper` |
 | `brass` |  |  | `brass_polished` |
-| `titanium` |  |  | `steel_satin` |
+| `titanium` |  | 4.43 | `steel_satin` |
 | `abs` |  |  | `plastic_black` |
 | `pla` | PLA Plastic |  | `plastic_white` |
 | `nylon` |  |  | `plastic_white` |
@@ -55,7 +55,7 @@ What bodies are made of. A material is an object:
 | `water` |  |  | none |
 | `resin_standard` | Resin - Standard | 1.15 | `resin_grey` |
 
-. The plastics have a `filament_type` (`ABS`, `PLA`, `PA`, `PC`), which makes them FDM plastics. Their ids hold `_`, which no library item's id (a slug of its name) and no design's own (`custom1`) does; a design's own material of one of their names (made from the dataset) opens unchanged and keeps changing under its name, while a new one of such a name is refused as for any built-in one.
+. Each has the `properties` and the `reference` of an entry: `steel` ASTM A36's (`carbonsteel/astm_a36/default`), `stainless_steel` AISI 304's, `cast_iron` gray iron G2500's, `aluminum` 6061-T6's, `titanium` Ti-6Al-4V's (its density too) and the plastics the dataset's printing materials'; `copper`, `brass`, `glass`, `water` and `resin_standard` MitCad's own entries of their ids (values from public sources). A value no source gives is not given (material-files.md, "The built-in materials' values"). The plastics have a `filament_type` (`ABS`, `PLA`, `PA`, `PC`), which makes them FDM plastics. Their ids hold `_`, which no library item's id (a slug of its name) and no design's own (`custom1`) does; a design's own material of one of their names (made from the dataset) opens unchanged and keeps changing under its name, while a new one of such a name is refused as for any built-in one.
 
 ## Classes
 

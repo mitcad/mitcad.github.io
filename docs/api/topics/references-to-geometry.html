@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.94.0</span></header>
 <main>
 <h1 id="references-to-geometry">References to geometry</h1>
 <p>Every feature or query that takes a plane, an axis, a point, a face, a body or sketch curves takes it in one form (<code>GeomRef</code>):</p>
@@ -21,11 +21,12 @@
 <tr><td><code>{&quot;body&quot;: &quot;F2.b0&quot;, &quot;edge&quot;: &quot;E{…|…}&quot;}</code></td><td>an edge; an axis (straight: along the edge's curve; circular: through the centre) or a point (a circle's centre, a line's middle)</td></tr>
 <tr><td><code>{&quot;body&quot;: &quot;F2.b0&quot;, &quot;vertex&quot;: &quot;V{…|…|…}&quot;}</code></td><td>a vertex; a point</td></tr>
 <tr><td><code>{&quot;body&quot;: &quot;F2.b0&quot;}</code></td><td>a body (a face feature's tool)</td></tr>
-<tr><td><code>{&quot;sketch&quot;: &quot;F1&quot;, &quot;curve&quot;: &quot;c4&quot;}</code></td><td>a sketch curve; a line is an axis from its start to its end, a circle or an arc (where an axis is wanted: pattern, align, move) the axis through its centre normal to the sketch. <code>&quot;curves&quot;: [&quot;c1&quot;, &quot;c3&quot;]</code> several, neither all (a face feature's tool; open curves too)</td></tr>
+<tr><td><code>{&quot;sketch&quot;: &quot;F1&quot;, &quot;curve&quot;: &quot;c4&quot;}</code></td><td>a sketch curve; a line is an axis from its start to its end, a circle or an arc (where an axis is wanted: pattern, align, move) the axis through its centre normal to the sketch, and where a point is wanted its centre (of a 3D sketch too). <code>&quot;curves&quot;: [&quot;c1&quot;, &quot;c3&quot;]</code> several, neither all (a face feature's tool; open curves too)</td></tr>
 <tr><td><code>{&quot;sketch&quot;: &quot;F1&quot;, &quot;point&quot;: &quot;p3&quot;}</code></td><td>a sketch point</td></tr>
 <tr><td><code>{&quot;origin&quot;: [x, y, z], &quot;normal&quot;: [x, y, z], &quot;x_axis&quot;: [x, y, z]}</code></td><td>a fixed plane (<code>x_axis</code> optional)</td></tr>
 <tr><td><code>{&quot;origin&quot;: [x, y, z], &quot;direction&quot;: [x, y, z]}</code></td><td>a fixed axis</td></tr>
 <tr><td><code>{&quot;point&quot;: [x, y, z]}</code></td><td>a fixed point</td></tr>
+<tr><td><code>{&quot;feature&quot;: &quot;F4&quot;}</code></td><td>a curve feature's curve as a line: where a line or an axis is wanted (a construction plane's, axis's or point's <code>line</code>, <code>line1</code>, <code>line2</code> or <code>edge</code>, a coordinate system's axes), taken when its curve is one straight piece (a Curve Through Points of two points made Straight, a Composite Curve or a Move of one line), from its start to its end. A curve of several pieces or a curved one is refused when the feature computes (&quot;CurveThroughPoints3 is not one straight line&quot;); a feature that makes no curve when it is added</td></tr>
 </tbody></table></div>
 <ul>
 <li>Frames: an origin plane has the frame above. A planar face and a fixed plane without <code>x_axis</code> have the model origin projected onto the plane as origin and the model X axis projected as x axis (Y when the plane faces ±X), with the face's outward normal; sketches on faces, mirror planes, primitives and extents to faces all use it.</li>
@@ -57,6 +58,6 @@
 <p>A Pipe's or Sweep's path (and a sweep's guide rails and auxiliary curve) may also be curves of a 3D sketch: <code>{&quot;spatial_sketch&quot;: &quot;F3&quot;, &quot;curves&quot;: [&quot;c3&quot;, &quot;c6&quot;], &quot;reversed&quot;: false}</code>, with <code>&quot;chain&quot;: true</code> for chain selection (<a href="../topics/feature-definitions.html#3d-sketch-curves-as-paths">Pipe and Sweep along 3D sketch curves</a>); a loft's centre line and rails and the other paths do not take it.</p>
 <p>A path runs from the free end of the first listed curve or edge when it ends the chain, else along the first listed curve's own direction (a closed chain from that curve's start); <code>&quot;reversed&quot;: true</code> runs it the other way. A path may not branch or have gaps; a closed curve is a path by itself. A path pattern's path is a sketch line, arc or circle, a chain of sketch lines and arcs (<code>{&quot;sketch&quot;: &quot;F1&quot;, &quot;curves&quot;: [&quot;c1&quot;, &quot;c2&quot;]}</code>), connected edges of a body (with the pattern's <code>tangent_chain</code>), or a fixed line.</p>
 </main>
-<footer>Generated from the sources of MitCad 0.93.0.</footer>
+<footer>Generated from the sources of MitCad 0.94.0.</footer>
 </body>
 </html>

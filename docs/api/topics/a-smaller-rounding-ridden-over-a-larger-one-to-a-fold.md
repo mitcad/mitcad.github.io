@@ -1,0 +1,3 @@
+# A smaller rounding ridden over a larger one to a fold
+
+Where a smaller rounding ends at a vertex beside a larger one that ends short of it, the smaller one's ball rides over the larger one's blend towards the vertex. It goes on to the furthest section it reaches. Where its contact there comes down to the larger rounding's contact with the face at the end like a square root (a fold), the ride ends on that exact section. Two such corners of a reported design's rounding (48 and 56 edges, radii 0.5 to 5) now build in under a second instead of 12-18 s, with the same faces and volume. A ride whose end is not a fold is searched as before.

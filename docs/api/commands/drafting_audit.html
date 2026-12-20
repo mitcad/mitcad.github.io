@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>drafting_audit – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.94.0</span></header>
+<main>
+<h1 id="drafting_audit"><code>drafting_audit</code></h1>
+<p>Finds what is wrong in a drawing (entities on missing layers or with missing line types, styles or blocks, invalid geometry, blocks holding themselves, references to missing entities, constraints on them, missing layer 0 or current entries, a next handle in use) and fixes it as one undo step; fix false only reports.</p>
+<p>A command of <a href="../topics/2d-drafting.html#drafting_audit">2D drafting › <code>drafting_audit</code></a>. Run as <code>{&quot;cmd&quot;: &quot;drafting_audit&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>drawing</code></td><td>string</td><td></td><td></td><td>yes</td><td>The drawing, by id (D1) or name</td></tr>
+<tr><td><code>fix</code></td><td>boolean</td><td></td><td></td><td>no</td><td>Whether to fix what is found; left out, true; false changes nothing</td></tr>
+</tbody></table></div>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;drafting_audit&quot;,
+  &quot;drawing&quot;: &quot;D1&quot;,
+  &quot;fix&quot;: false
+}</code></pre>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;drafting_audit&quot;,
+  &quot;drawing&quot;: &quot;D1&quot;
+}</code></pre>
+<h2 id="result">Result</h2>
+<p>drawing, count, fixed, found (per defect its count, name in words, handles, left unfixed), message.</p>
+<h2 id="in-the-reference">In the reference</h2>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;drafting_audit&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;fix&quot;: false}</code></pre>
+<ul>
+<li>Finds what is wrong in the drawing and, with <code>fix</code> (true when left out), fixes it; <code>fix: false</code> changes nothing. What it finds, by its id in <code>found</code>, and how it fixes it:<ul>
+<li><code>handle_seed</code>: the next handle already given out; moved past every handle;</li>
+<li><code>missing_layer_zero</code>: layer 0 made again;</li>
+<li><code>missing_current</code>: a current layer, text style or dimension style that does not exist; layer 0 and the <code>Standard</code> styles (made when missing) become current;</li>
+<li><code>self_holding_block</code>: blocks holding themselves, through others or directly; the references closing the circle are erased;</li>
+<li><code>invalid_geometry</code>: a coordinate that is no number, a negative radius, a polyline without vertices, a line through no direction, a reference scaled by zero; erased;</li>
+<li><code>missing_block</code>, <code>missing_image</code>: references to a block, images to a definition that does not exist; erased (a dimension's, table's or multileader's block dropped and drawn from its definition);</li>
+<li><code>missing_layer</code>: moved to layer 0; <code>missing_linetype</code>: by layer; <code>missing_text_style</code>, <code>missing_dim_style</code>: the current one; <code>missing_style</code> (multilines, multileaders, tables): the <code>Standard</code> one or the first, left when there is none;</li>
+<li><code>missing_entry_of_entry</code>: layers and styles naming an entry that does not exist; <code>Continuous</code>, the current text style, by layer, no block;</li>
+<li><code>missing_entity</code>: references to entities that do not exist (a group's members, a hatch's boundary objects, a leader's annotation); dropped; <code>lost_constraint</code>: constraints on them, deleted.</li></ul>
+</li>
+<li>Answer: <code>drawing</code>, <code>count</code>, <code>fixed</code>, <code>found</code> (per defect: <code>count</code>, <code>name</code> in words, as the command line's report shows it, <code>handles</code> of what has it, at most 100, <code>left</code> unfixed), <code>message</code> (<code>Audit found 2 defects and fixed them.</code>). Undo label <code>Audit Drawing1</code>.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.94.0.</footer>
+</body>
+</html>

@@ -10,7 +10,13 @@ the command's
 
 ## Example
 
-The reference has no example of it.
+```json
+{
+  "name": "Image1",
+  "query": "image_reference_trace",
+  "sketch": "F2"
+}
+```
 
 ## Result
 

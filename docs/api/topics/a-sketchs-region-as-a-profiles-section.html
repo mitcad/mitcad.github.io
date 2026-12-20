@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A sketch's region as a profile's section – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.94.0</span></header>
+<main>
+<h1 id="a-sketchs-region-as-a-profiles-section">A sketch's region as a profile's section</h1>
+<p>A profile's section can be a closed region of a sketch of the design instead of a library's component (an angle of unequal legs drawn in a sketch, say): <code>part</code> is <code>{&quot;section&quot;: {&quot;sketch&quot;, &quot;region&quot;}}</code>, the region as a profile reference names it (<code>sketch</code>, the region's key <code>r{…}</code>). No library is needed. Profile's Custom Sketch Profile sends it (&quot;Profile: Custom Sketch Profile&quot;).</p>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;build_place&quot;, &quot;part&quot;: {&quot;section&quot;: {&quot;sketch&quot;: &quot;F1&quot;, &quot;region&quot;: &quot;r{c3,c4,c5,c6,c7,c8}&quot;}},
+ &quot;at&quot;: {&quot;point&quot;: [0, 0, 0]}, &quot;length&quot;: &quot;1000 mm&quot;}
+{&quot;cmd&quot;: &quot;build_place&quot;, &quot;part&quot;: {&quot;section&quot;: {&quot;sketch&quot;: &quot;F1&quot;, &quot;region&quot;: &quot;r{c3,c4,c5,c6,c7,c8}&quot;}},
+ &quot;lines&quot;: {&quot;curves&quot;: [{&quot;sketch&quot;: &quot;F9&quot;, &quot;curve&quot;: &quot;c3&quot;}, {&quot;sketch&quot;: &quot;F9&quot;, &quot;curve&quot;: &quot;c4&quot;}]}}
+{&quot;cmd&quot;: &quot;build_edit&quot;, &quot;component&quot;: &quot;C3&quot;, &quot;part&quot;: {&quot;section&quot;: {&quot;sketch&quot;: &quot;F1&quot;, &quot;region&quot;: &quot;r{c3,c4}&quot;}}}</code></pre>
+<ul>
+<li><strong>The section.</strong> One closed region of a sketch on a plane, with its holes (a hollow section stays hollow), as it is now: a key the sketch does not have (an open outline has no region), a region bounded by a face's edges, a sketch on a curved face and a 3D sketch are refused in words; <code>section</code> beside <code>library</code>, <code>component</code>, <code>source</code>, <code>config</code> or <code>parameters</code> is refused. Its bounding box is centred on the member's axis and the sketch's own x and y axes are the member's X and Y: zero rotation is the sketch's. <code>rotate</code>, <code>flip</code>, the offsets, Along sketch lines' <code>align</code> and every other placement field work from there as for a library's profile.</li>
+<li><strong>Its source.</strong> The first placement adds a source of the design for the region (<code>library_sources</code>, kept in the design file with <code>section</code>), named after the sketch (<code>Sketch1 profile</code>, then <code>Sketch1 profile (2)</code> for another region); each later one of the same region uses it again, so the members of one region share it and two regions never do, even at equal lengths. Its design is made by MitCad: the sketch's curves and points where the sketch solved them, fixed, the region extruded along +Z by its length parameter <code>L</code> (1000 mm by default), the frames <code>end_a</code> and <code>end_b</code> of a library profile. Its <code>build</code> says <code>role: profile</code>, the length parameter and the section's box (<code>section.width</code>, <code>section.height</code>); no system, no slots, no supplier, no material, so the cut list gives no mass. Its designation is <code>&lt;name&gt; L=&lt;length&gt;</code>. It is not a library's part: <code>library_parts</code> leaves it out, <code>update_library_parts</code> refuses it, and <code>build_parts</code> names it in each member's row (<code>section</code>: <code>{sketch, region}</code>, null for a library's part).</li>
+<li><strong>It follows the sketch.</strong> An edit that changes the sketch makes the section's design again from it and recomputes, in that edit's undo step: every member of the section takes the new outline, keeping its length, placement and ends. A member reads the sketch when it is evaluated: when the sketch or the region is gone, or a change split the region, the member fails, saying so (pick the section again; the member keeps no other shape); a change that renamed the region (as Extrude finds a region again) is a warning on the member.</li>
+<li><strong>Everything else as for a profile.</strong> Preview (<code>build_preview</code>) and <code>build_place</code> use the same section and placement; Along sketch lines puts it on each line; <code>build_edit</code> changes its Length, Placement and Ends, and <code>part</code> with <code>section</code> gives a member along a line or an edge, or every member of a frame along sketch lines (<code>set</code>), that section; the cut list groups members by section, length and ends. A copy of a member brought from another design (Insert Component as a copy) keeps the shape its section had there, no longer following a sketch.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.94.0.</footer>
+</body>
+</html>

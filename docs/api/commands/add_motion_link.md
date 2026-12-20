@@ -14,6 +14,7 @@ A command of [Motion links › Motion link commands and queries](../topics/motio
 | `as_built` | boolean |  |  | no | Without an offset: keep the joints where they are (the default for every coupling but a cam) |
 | `component` | string |  |  | no | The component (uid or name) it goes into; the active component when left out |
 | `name` | string |  |  | no | Its name |
+| `name_by_kind` | boolean |  | `false` | no | Without a name: named after its type (Gears1, RackPinion1, Screw1, Ratio1, Cam1) instead of MotionLink<n> |
 | `offset` | number or string | mm or rad |  | no | b's value where a's is zero: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters ("40 mm", "w / 2", "90 deg") |
 | `reverse` | boolean |  | `false` | no | Reverses the following motion |
 
@@ -48,3 +49,4 @@ uid, name, parameters, state, solved.
 - [Commands › Timeline and parameters › Feature names are not unique](../topics/commands.md#feature-names-are-not-unique)
 - [Gears › gear](../topics/gears.md#gear)
 - [Motion links › Motion link commands and queries](../topics/motion-links.md#motion-link-commands-and-queries)
+- [Joints and motion links named after their type](../topics/joints-and-motion-links-named-after-their-type.md)

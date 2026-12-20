@@ -10,7 +10,11 @@ none
 
 ## Example
 
-The reference has no example of it.
+```json
+{
+  "query": "physical_decimals"
+}
+```
 
 ## Result
 

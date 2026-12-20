@@ -42,6 +42,7 @@ Notes: adds the dimension, driving (with a parameter of its own) or driven; the 
 
 - [References between the entries of a command array](../topics/references-between-the-entries-of-a-command-array.md)
 - [Point coordinates as expressions](../topics/point-coordinates-as-expressions.md)
+- [Feature definitions › sketch › Texts of a sketch](../topics/feature-definitions.md#texts-of-a-sketch)
 - [Sketch commands › Sketch dimensions from a line's or an arc's midpoint](../topics/sketch-commands.md#sketch-dimensions-from-a-lines-or-an-arcs-midpoint)
 - [Sketch commands › Partly implied and redundant constraints](../topics/sketch-commands.md#partly-implied-and-redundant-constraints)
 - [Sketch commands › Scaling a sketch](../topics/sketch-commands.md#scaling-a-sketch)

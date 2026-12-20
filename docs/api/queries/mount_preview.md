@@ -14,7 +14,13 @@ The fields as the reference lists them; a blank Required means it does not say.
 
 ## Example
 
-The reference has no example of it.
+```json
+{
+  "base": "/project/designs",
+  "path": "board.mitcad",
+  "query": "mount_preview"
+}
+```
 
 ## Result
 

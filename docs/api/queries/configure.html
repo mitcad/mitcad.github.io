@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.94.0</span></header>
 <main>
 <h1 id="configure"><code>configure</code></h1>
 <p>Tells what choosing configuration options would give (each option's value and allowed values, the matching row, the problems and the rules' warnings), without changing anything: of the design, of an inserted component, or of a library's component before it is inserted.</p>
@@ -15,7 +15,12 @@
 <h2 id="fields">Fields</h2>
 <p>the design's own options: <code>values</code> (optional: values to try, as <code>configure</code>'s, without <code>null</code>); an inserted component's: <code>component</code> with optional <code>parameters</code> and <code>config</code>; a library's component before it is inserted: <code>library</code> with <code>values</code> (<a href="../topics/options-of-inserted-components.html">Options of inserted components</a>)</p>
 <h2 id="example">Example</h2>
-<p>The reference has no example of it.</p>
+<pre><code class="language-json">{
+  &quot;query&quot;: &quot;configure&quot;,
+  &quot;values&quot;: {
+    &quot;Length&quot;: 800
+  }
+}</code></pre>
 <h2 id="result">Result</h2>
 <p>the design's: <code>options</code> (each option in order, after the cascade of <code>values</code>: <code>name</code>, <code>kind</code> (<code>number</code> or <code>text</code>), <code>unit</code>, <code>value</code> (mm or rad, or the text), <code>text</code>, <code>expression</code>, <code>driven</code>, <code>domain</code>, <code>allowed</code>, <code>restricted_by</code> (the rules that narrow it)), <code>row</code> (the combination's row, or null), <code>rows_by_options</code> (true when the options' values choose the row: a closed table whose rows each give its options, but for open ones, a combination of their own; the Configuration bar then shows the row instead of a chooser), <code>designation_values</code> ({option: text} as a designation pattern takes them), <code>moves</code>, <code>refused</code> (as <code>configure</code>'s), <code>problems</code>, <code>warnings</code>. Nothing changes</p>
 <h2 id="refusals-and-errors">Refusals and errors</h2>
@@ -44,6 +49,6 @@
 <li><a href="../topics/component-libraries.html#library-parts">Component libraries › Library parts</a></li>
 <li><a href="../topics/component-libraries.html#parts-cut-to-length">Component libraries › Parts cut to length</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.93.0.</footer>
+<footer>Generated from the sources of MitCad 0.94.0.</footer>
 </body>
 </html>

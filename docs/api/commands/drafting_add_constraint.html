@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>drafting_add_constraint – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.94.0</span></header>
+<main>
+<h1 id="drafting_add_constraint"><code>drafting_add_constraint</code></h1>
+<p>Adds a constraint to entities of a drawing's 2D drafting and solves its group, one undo step. Geometric: coincident, collinear, concentric, fix, parallel, perpendicular, horizontal, vertical, tangent, symmetric (two parts and a line), equal. Dimensional: aligned, horizontal_distance, vertical_distance, angular, radius, diameter, named d1, ang1, rad1, dia1 with an expression of the design's parameters and the drawing's other dimensional constraints (lengths in the drawing's unit, angles in degrees). Refused when it cannot hold with the constraints there or they hold it already.</p>
+<p>A command of <a href="../topics/2d-drafting.html#drafting_add_constraint">2D drafting › <code>drafting_add_constraint</code></a>. Run as <code>{&quot;cmd&quot;: &quot;drafting_add_constraint&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>drawing</code></td><td>string</td><td></td><td></td><td>yes</td><td>The drawing, by id (D1) or name</td></tr>
+<tr><td><code>kind</code></td><td>one of <code>coincident</code>, <code>collinear</code>, <code>concentric</code>, <code>fix</code>, <code>parallel</code>, <code>perpendicular</code>, <code>horizontal</code>, <code>vertical</code>, <code>tangent</code>, <code>symmetric</code>, <code>equal</code>, <code>aligned</code>, <code>horizontal_distance</code>, <code>vertical_distance</code>, <code>angular</code>, <code>radius</code>, <code>diameter</code></td><td></td><td></td><td>yes</td><td></td></tr>
+<tr><td><code>refs</code></td><td>array of object</td><td></td><td></td><td>yes</td><td>The parts it holds, in order</td></tr>
+<tr><td><code>expression</code></td><td>string</td><td></td><td></td><td>no</td><td>A dimensional constraint's value or expression (width/2, d1*2); left out, its value as drawn</td></tr>
+<tr><td><code>form</code></td><td>one of <code>dynamic</code>, <code>annotational</code></td><td></td><td></td><td>no</td><td>Dynamic: shown at a fixed size on the screen, not plotted; annotational: drawn with a dimension style and plotted</td></tr>
+<tr><td><code>name</code></td><td>string</td><td></td><td></td><td>no</td><td>A dimensional constraint's name; left out, the next free one (d3)</td></tr>
+<tr><td><code>sheet</code></td><td>integer</td><td></td><td></td><td>no</td><td>A sheet (from 0): its paper space; left out, the model space</td></tr>
+<tr><td><code>style</code></td><td>string</td><td></td><td></td><td>no</td><td>An annotational constraint's dimension style, by name or handle</td></tr>
+<tr><td><code>text_at</code></td><td>array of number</td><td></td><td></td><td>no</td><td>Where its value is shown, in the space's coordinates</td></tr>
+</tbody></table></div>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;drafting_add_constraint&quot;,
+  &quot;drawing&quot;: &quot;D1&quot;,
+  &quot;kind&quot;: &quot;horizontal&quot;,
+  &quot;refs&quot;: [
+    {
+      &quot;entity&quot;: &quot;2A&quot;
+    }
+  ]
+}</code></pre>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;drafting_add_constraint&quot;,
+  &quot;drawing&quot;: &quot;D1&quot;,
+  &quot;expression&quot;: &quot;width/2&quot;,
+  &quot;kind&quot;: &quot;aligned&quot;,
+  &quot;refs&quot;: [
+    {
+      &quot;entity&quot;: &quot;2A&quot;,
+      &quot;part&quot;: &quot;start&quot;
+    },
+    {
+      &quot;entity&quot;: &quot;2B&quot;,
+      &quot;part&quot;: &quot;end&quot;
+    }
+  ]
+}</code></pre>
+<h2 id="result">Result</h2>
+<p>drawing, constraint, groups (dof, fully_constrained, redundant, conflicting, solved).</p>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li>Refused when it cannot hold with the constraints there or they hold it already.</li></ul>
+<h2 id="in-the-reference">In the reference</h2>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;drafting_add_constraint&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;kind&quot;: &quot;aligned&quot;,
+ &quot;refs&quot;: [{&quot;entity&quot;: &quot;2A&quot;, &quot;part&quot;: &quot;start&quot;}, {&quot;entity&quot;: &quot;2B&quot;, &quot;part&quot;: &quot;end&quot;}],
+ &quot;expression&quot;: &quot;width/2&quot;}</code></pre>
+<ul>
+<li><code>sheet</code> (from 0): its paper space; else the model space. <code>expression</code>, <code>name</code>, <code>form</code>, <code>style</code> (an annotational one's dimension style, by name or handle), <code>text_at</code>: a dimensional one's.</li>
+<li>One undo step, <code>Add Aligned constraint to Drawing1</code>. Answer: <code>drawing</code>, <code>constraint</code> (<code>handle</code>, <code>kind</code>, <code>refs</code>, <code>dimensional</code> with <code>name</code>, <code>expression</code>, <code>value</code>: drawing unit or radians, <code>form</code>), <code>groups</code> (as <code>drafting_constraints</code>).</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.94.0.</footer>
+</body>
+</html>

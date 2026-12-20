@@ -15,14 +15,16 @@ A command of [Sketch commands › Texts in exported files](../topics/sketch-comm
 | `at` | array of number or string | mm |  | no | Where it starts: [x, y], sketch coordinates; each a number in mm, or a parameter or expression ("w / 2") the text follows |
 | `bold` | boolean |  |  | no |  |
 | `cap_height` | boolean |  |  | no |  |
+| `fit_frame` | boolean |  |  | no | Laid out smaller where it would not fit its frame |
 | `flip_x` | boolean |  |  | no |  |
 | `flip_y` | boolean |  |  | no |  |
 | `font` | string |  |  | no | An installed font's family |
 | `font_file` | string |  |  | no | A font file's path; "" leaves the file for font |
+| `frame_margin` | number or string | mm or rad |  | no | A text in a frame: the space kept free inside each side of the frame, mm; a parameter or expression is followed, a number replaces one: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters ("40 mm", "w / 2", "90 deg") |
 | `height` | number or string | mm or rad |  | no | Its height; a parameter or expression is followed, a number replaces one: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters ("40 mm", "w / 2", "90 deg") |
 | `ink_top` | boolean |  |  | no |  |
 | `italic` | boolean |  |  | no |  |
-| `line_spacing` | number |  |  | no | Line spacing |
+| `line_spacing` | number or string | mm or rad |  | no | From one baseline to the next, mm; 0 for the font's; a parameter or expression is followed, a number replaces one: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters ("40 mm", "w / 2", "90 deg") |
 | `no_kerning` | boolean |  |  | no |  |
 | `path` | object |  |  | no | Along a curve |
 | `pen_align` | boolean |  |  | no |  |
@@ -30,6 +32,7 @@ A command of [Sketch commands › Texts in exported files](../topics/sketch-comm
 | `text` | string |  |  | no | Its new text |
 | `valign` | one of `baseline`, `bottom`, `middle`, `top` |  |  | no | Vertical alignment |
 | `value` | number or string | mm or rad |  | no | A text parameter or expression to follow; "" stops it following one: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters ("40 mm", "w / 2", "90 deg") |
+| `width_scale` | number or string | mm or rad |  | no | The characters' width, percent of the font's; a parameter or expression is followed, a number replaces one: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters ("40 mm", "w / 2", "90 deg") |
 | `wrap` | boolean |  |  | no |  |
 
 ## Example

@@ -14,7 +14,21 @@ The fields as the reference lists them; a blank Required means it does not say.
 
 ## Example
 
-The reference has no example of it.
+```json
+{
+  "at": {
+    "point": [
+      200,
+      0,
+      100
+    ]
+  },
+  "part": {
+    "source": "S1"
+  },
+  "query": "build_preview"
+}
+```
 
 ## Result
 
@@ -42,3 +56,4 @@ what the command would do, without changing anything. A placing: `frame` (the ne
 - [BUILD: timber construction › Frames of members](../topics/build-timber-construction.md#frames-of-members)
 - [BUILD: timber construction › Resting, lying as the host, typed corners](../topics/build-timber-construction.md#resting-lying-as-the-host-typed-corners)
 - [BUILD: timber frames](../topics/build-timber-frames.md)
+- [A sketch's region as a profile's section](../topics/a-sketchs-region-as-a-profiles-section.md)

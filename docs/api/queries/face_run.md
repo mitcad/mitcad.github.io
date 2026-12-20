@@ -15,7 +15,13 @@ The fields as the reference lists them; a blank Required means it does not say.
 
 ## Example
 
-The reference has no example of it.
+```json
+{
+  "body": "F2.b0",
+  "face": "F2:end_b",
+  "query": "face_run"
+}
+```
 
 ## Result
 

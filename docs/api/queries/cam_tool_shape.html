@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.94.0</span></header>
 <main>
 <h1 id="cam_tool_shape"><code>cam_tool_shape</code></h1>
 <p>Gives a CAM tool as it would be kept, with the outlines of a turning tool's insert and holder, or a milling tool's outline and its holder of the holder library.</p>
@@ -20,7 +20,18 @@
 </tbody></table></div>
 <p>The fields as the reference lists them; a blank Required means it does not say.</p>
 <h2 id="example">Example</h2>
-<p>The reference has no example of it.</p>
+<pre><code class="language-json">{
+  &quot;query&quot;: &quot;cam_tool_shape&quot;,
+  &quot;tool&quot;: {
+    &quot;diameter&quot;: &quot;6 mm&quot;,
+    &quot;flutes&quot;: 3,
+    &quot;name&quot;: &quot;6 mm flat end mill&quot;,
+    &quot;number&quot;: 3,
+    &quot;shape&quot;: {
+      &quot;kind&quot;: &quot;flat&quot;
+    }
+  }
+}</code></pre>
 <h2 id="result">Result</h2>
 <p><code>{tool, back_angle, insert, holder, nose_radius_from_code, outline: {insert, holder}}</code>: the tool as <code>cam_tool_put</code> would keep it, resolved by the same rules and refused in the same words; for a turning tool or boring bar with an insert, its back angle (180 − approach − tip, degrees: the steepest wall falling towards the chuck it can follow down without its trailing edge cutting the wall behind it), the codes as read (<code>insert</code>: <code>{text, shape, shape_name, tip_angle, clearance, edge_length, inscribed_circle, thickness, nose_radius}</code>, <code>holder</code>: <code>{text, bar, clamping, shape, style, approach_angle, hand, size}</code>, null without a code), whether the nose radius is the insert code's, and the outline of the insert and of its holder as <code>[x, z]</code> polygons from the controlled point: a boring bar below the axis (the bore's side), a left-hand tool towards −Z (<a href="../topics/cam-a-turning-tools-insert-and-holder.html">CAM: a turning tool's insert and holder</a>). For other tools only <code>tool</code>, and for a milling tool <code>profile</code>: its revolved outline as <code>[r, h]</code> points in millimetres from the tip up (tip, neck, shank; null for a router bit), <code>tool_holder</code>: its holder of the holder library as <code>cam_holders</code> gives it (null without one) and <code>holder_note</code>: a shank outside what the holder grips (&quot;BT40-ER16-70 grips shanks of 1 to 10 mm, not 12 mm.&quot;) or a holder named in words (&quot;Shrink fit is not in the holder library: the simulation draws the machine's spindle nose above the tool.&quot;), null otherwise. Nothing is kept, and the design is unchanged</p>
 <h2 id="refusals-and-errors">Refusals and errors</h2>
@@ -31,6 +42,6 @@
 <li><a href="../topics/cam-a-turning-tools-insert-and-holder.html">CAM: a turning tool's insert and holder</a></li>
 <li><a href="../topics/cam-a-lathe-tools-own-offset-number.html">CAM: a lathe tool's own offset number</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.93.0.</footer>
+<footer>Generated from the sources of MitCad 0.94.0.</footer>
 </body>
 </html>

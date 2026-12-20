@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>drafting_preview – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.94.0</span></header>
+<main>
+<h1 id="drafting_preview"><code>drafting_preview</code></h1>
+<p>Gives what the running drafting command's next step would add, change and remove with the pointer as its value (a point, a distance or angle from the base point, or the entity under it), drawn as the view draws them, and the base point, without changing the design.</p>
+<p>A query of <a href="../topics/2d-drafting-live-previews-of-the-running-command.html#drafting_preview">2D drafting: live previews of the running command › <code>drafting_preview</code></a>. Asked as <code>{&quot;query&quot;: &quot;drafting_preview&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<p>The reference's text below describes its fields.</p>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;at&quot;: [
+    120,
+    40
+  ],
+  &quot;drawing&quot;: &quot;D1&quot;,
+  &quot;pixel&quot;: 0.5,
+  &quot;query&quot;: &quot;drafting_preview&quot;,
+  &quot;window&quot;: [
+    [
+      0,
+      0
+    ],
+    [
+      400,
+      300
+    ]
+  ]
+}</code></pre>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li>Answer: <code>drawing</code>; <code>command</code> (the running command's id, or null); <code>ask</code> (what its step asks, as the prompt's <code>ask</code>, or null); <code>base</code> (the step's base point, or null: the view draws the rubber band from it to the pointer); <code>previewed</code> (whether the step was given the pointer: false where no command runs on the space, the command makes no preview, the step takes no pointer — a text, a number, an option, a selection — or a point modifier takes its points); <code>added</code>, <code>changed</code>, <code>removed</code> (handles); <code>draw</code> (the added and changed entities in their new form: <code>lines</code>, <code>fills</code>, <code>dots</code>, <code>texts</code> in one group as <code>drafting_selection</code>'s <code>highlight</code>; the view paints it in its preview color); <code>hide</code> (the changed and removed entities in their current form, in one group: the view paints over them as gone); <code>drawn</code> (how many entities the two groups drew, at most 10 000) and <code>more</code> (some were left out); <code>message</code> where the step refuses the pointer (nothing previewed: the refusal in words, as the command line would say it).</li></ul>
+<h2 id="in-the-reference">In the reference</h2>
+<pre><code class="language-json">{&quot;query&quot;: &quot;drafting_preview&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;at&quot;: [120, 40],
+ &quot;window&quot;: [[0, 0], [400, 300]], &quot;pixel&quot;: 0.5}</code></pre>
+<ul>
+<li><code>drawing</code>, <code>sheet</code> (its paper space), <code>view</code> (a model space viewport of the sheet: the model space) as <code>drafting_view</code>; the preview is made only when the command line runs a command on that space and nothing else changed the design since its last input.</li>
+<li><code>at</code>: the pointer, snapped (<code>drafting_snap</code>'s <code>point</code>), in the space's unit. At a <code>point</code> step it is the point; at a <code>distance</code> or <code>angle</code> step with a base point its distance or direction from the base; at an <code>entity</code> step (Trim, Extend, Fillet, Chamfer, Break, Lengthen, a dimension's object, …) the entity under it.</li>
+<li><code>handle</code> (optional): the entity under the pointer for an <code>entity</code> step, as <code>drafting_pick</code> found it with the prompt's <code>types</code>; left out, the nearest entity of those types within the typed pick's reach of <code>at</code>.</li>
+<li><code>window</code>, <code>pixel</code>, <code>view_height</code> (optional) as <code>drafting_view</code>: what the preview draws is drawn as the view draws it, in the space's coordinates; entities outside the window are counted, not drawn.</li>
+<li>Answer: <code>drawing</code>; <code>command</code> (the running command's id, or null); <code>ask</code> (what its step asks, as the prompt's <code>ask</code>, or null); <code>base</code> (the step's base point, or null: the view draws the rubber band from it to the pointer); <code>previewed</code> (whether the step was given the pointer: false where no command runs on the space, the command makes no preview, the step takes no pointer — a text, a number, an option, a selection — or a point modifier takes its points); <code>added</code>, <code>changed</code>, <code>removed</code> (handles); <code>draw</code> (the added and changed entities in their new form: <code>lines</code>, <code>fills</code>, <code>dots</code>, <code>texts</code> in one group as <code>drafting_selection</code>'s <code>highlight</code>; the view paints it in its preview color); <code>hide</code> (the changed and removed entities in their current form, in one group: the view paints over them as gone); <code>drawn</code> (how many entities the two groups drew, at most 10 000) and <code>more</code> (some were left out); <code>message</code> where the step refuses the pointer (nothing previewed: the refusal in words, as the command line would say it).</li>
+<li><strong>Commands without a preview</strong>: those that act outside the drawing or ask the app to (Plot, Recover, Write Block, the clipboard's copies, the external references' Attach, Open, Edit and Close, the image and PDF attachments, U, Undo and Redo, the view commands); their steps answer <code>previewed</code> false. A command whose step is slow to give again may give its own preview: Hatch finds only the pointer's area (not every area picked before again), and Leader, which draws its leader only at Enter, draws it through its points and the pointer.</li>
+<li><strong>A step that draws nothing yet</strong> (Insert's point before its scale and rotation, a text's point before its height, rotation and text, a multiline text's box before its text) is followed by the next steps as Enter answers them, a text step without a default by the placeholder <code>Text</code>, until something is drawn: the block reference or the text is previewed where it would go. Steps that ask for a point, an entity or a selection are not followed.</li>
+<li><strong>What is no change</strong>: an entity whose drawn form stays (only its reactors or the constraints that hold it changed, as a line a new dimension is tied to) is not in <code>changed</code>.</li>
+<li>The step's work is given again on the command's own copy of the drawing as it started (a copy shares the stores' chunks until they are edited), and only the chunks the step edited are compared with the design's: a large drawing costs the step's own work, never a walk of every entity.</li></ul>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/2d-drafting-a-dimension-by-clicking-the-line.html">2D drafting: a dimension by clicking the line</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.94.0.</footer>
+</body>
+</html>

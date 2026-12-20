@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.94.0</span></header>
 <main>
 <h1 id="the-drawing-book">The drawing book</h1>
 <p>A design keeps a <strong>drawing book</strong>: a print set of drawings that already exist, of the design itself and of the designs it links (its linked components' files; library parts are not offered), in the book's order, with a title and an optional cover page. It keeps references, never copies: each drawing by <code>source</code>, the linked design's file as its link saves it (relative to the design's folder; left out or null for the design's own drawing), and <code>drawing</code>, its id there (<code>D3</code>), with <code>name</code>, its name when it was chosen. Cut sheets are not offered. It is saved with the design (<code>drawing_book</code>, when anything of it is set).</p>
@@ -34,6 +34,6 @@
 <p><code>{&quot;query&quot;: &quot;drawing_book_sheets&quot;, &quot;folder&quot;: &quot;&lt;folder&gt;&quot;, &quot;base&quot;: &quot;…&quot;, &quot;title&quot;: &quot;&lt;the design's name&gt;&quot;}</code> writes every sheet of the book's drawings as an SVG file into <code>folder</code> (made when missing), in the book's order and each drawing's sheets in theirs, drawn as <code>export_drawing</code> draws them: the design's own drawings on a copy of the design (<code>title</code>: their title where they have none of their own), a linked design's on the design read from its file and evaluated on a kernel of its own (its file's name as that title). No design changes. Result: <code>title</code>, <code>cover</code>, <code>drawings</code> (as the <code>drawing_book</code> query's, <code>sheets</code> the sheets written) and <code>files</code> (<code>file</code>, <code>source</code>, <code>design</code>, <code>drawing</code>, <code>name</code>, <code>sheet</code> from 1). Refused while the book is empty (&quot;the drawing book has no drawing; choose its drawings first&quot;) or names a drawing that cannot be printed (&quot;the drawing book cannot be printed: Drawing1 is no longer in b.mitcad&quot;).</p>
 <p>Both queries read other designs' files (API class file IO); the command is the model's own. The application's File › Drawing Book… (&quot;Drawing book&quot;) shows the first query, sets the book and prints the second's sheets with an optional cover page first.</p>
 </main>
-<footer>Generated from the sources of MitCad 0.93.0.</footer>
+<footer>Generated from the sources of MitCad 0.94.0.</footer>
 </body>
 </html>

@@ -41,6 +41,20 @@ The fields as the reference lists them; a blank Required means it does not say.
 }
 ```
 
+```json
+{
+  "at": [
+    60,
+    40.4
+  ],
+  "drawing": "D1",
+  "query": "drawing_pick",
+  "sheet": 0,
+  "view": 0,
+  "want": "dimension"
+}
+```
+
 ## Result
 
 `view`, `pick`, `seen`, `at`, `items`, and what the pick is (below); `"pick": null` where the click picks nothing

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>drafting_edit_constraint – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.94.0</span></header>
+<main>
+<h1 id="drafting_edit_constraint"><code>drafting_edit_constraint</code></h1>
+<p>Changes a dimensional constraint of a drawing's 2D drafting, one undo step: its expression (its group solved again with the new value, refused when the geometry cannot reach it), its name (the expressions that use it follow), its form, dimension style or label place.</p>
+<p>A command of <a href="../topics/2d-drafting.html#drafting_edit_constraint">2D drafting › <code>drafting_edit_constraint</code></a>. Run as <code>{&quot;cmd&quot;: &quot;drafting_edit_constraint&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>constraint</code></td><td>string</td><td></td><td></td><td>yes</td><td>The constraint, by handle or name (d1)</td></tr>
+<tr><td><code>drawing</code></td><td>string</td><td></td><td></td><td>yes</td><td>The drawing, by id (D1) or name</td></tr>
+<tr><td><code>expression</code></td><td>string</td><td></td><td></td><td>no</td><td>Its new value or expression</td></tr>
+<tr><td><code>form</code></td><td>one of <code>dynamic</code>, <code>annotational</code></td><td></td><td></td><td>no</td><td>Dynamic: shown at a fixed size on the screen, not plotted; annotational: drawn with a dimension style and plotted</td></tr>
+<tr><td><code>name</code></td><td>string</td><td></td><td></td><td>no</td><td>Its new name</td></tr>
+<tr><td><code>sheet</code></td><td>integer</td><td></td><td></td><td>no</td><td>A sheet (from 0): its paper space; left out, the model space</td></tr>
+<tr><td><code>style</code></td><td>string</td><td></td><td></td><td>no</td><td>An annotational constraint's dimension style, by name or handle</td></tr>
+<tr><td><code>text_at</code></td><td>array of number</td><td></td><td></td><td>no</td><td>Where its value is shown, in the space's coordinates</td></tr>
+</tbody></table></div>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;drafting_edit_constraint&quot;,
+  &quot;constraint&quot;: &quot;d1&quot;,
+  &quot;drawing&quot;: &quot;D1&quot;,
+  &quot;expression&quot;: &quot;40&quot;
+}</code></pre>
+<h2 id="result">Result</h2>
+<p>drawing, constraint, groups.</p>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li><code>expression</code> (its group solved again; refused when the geometry cannot reach it), <code>name</code> (the expressions that use it follow), <code>form</code>, <code>style</code>, <code>text_at</code>: at least one.</li>
+<li>Changes a dimensional constraint of a drawing's 2D drafting, one undo step: its expression (its group solved again with the new value, refused when the geometry cannot reach it), its name (the expressions that use it follow), its form, dimension style or label place.</li></ul>
+<h2 id="in-the-reference">In the reference</h2>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;drafting_edit_constraint&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;constraint&quot;: &quot;d1&quot;,
+ &quot;expression&quot;: &quot;40&quot;}</code></pre>
+<ul>
+<li><code>constraint</code> by handle or name. <code>expression</code> (its group solved again; refused when the geometry cannot reach it), <code>name</code> (the expressions that use it follow), <code>form</code>, <code>style</code>, <code>text_at</code>: at least one.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.94.0.</footer>
+</body>
+</html>

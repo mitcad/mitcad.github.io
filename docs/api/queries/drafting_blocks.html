@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>drafting_blocks – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.94.0</span></header>
+<main>
+<h1 id="drafting_blocks"><code>drafting_blocks</code></h1>
+<p>Lists a drawing's 2D drafting blocks: each one's name, handle, base point, description, entity count, attribute definitions (tag, prompt, default, invisible, constant) and the blocks it holds references of, and the block being edited in place, if any.</p>
+<p>A query of <a href="../topics/2d-drafting.html#drafting_blocks">2D drafting › <code>drafting_blocks</code></a>. Asked as <code>{&quot;query&quot;: &quot;drafting_blocks&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<p>The reference's text below describes its fields.</p>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;drawing&quot;: &quot;D1&quot;,
+  &quot;query&quot;: &quot;drafting_blocks&quot;
+}</code></pre>
+<h2 id="in-the-reference">In the reference</h2>
+<pre><code class="language-json">{&quot;query&quot;: &quot;drafting_blocks&quot;, &quot;drawing&quot;: &quot;D1&quot;}</code></pre>
+<ul>
+<li>Each block (anonymous ones, such as dimensions' blocks, with <code>&quot;anonymous&quot;: true</code>): <code>name</code>, <code>handle</code>, <code>base</code>, <code>description</code>, <code>entities</code> (how many), <code>attributes</code> (<code>tag</code>, <code>prompt</code>, <code>default</code>, <code>invisible</code>, <code>constant</code>), <code>values</code> (how many values its references carry), <code>blocks</code> (the names of the blocks it holds references of), <code>xref</code>; <code>editing</code>: the block edited in place (<code>block</code>, <code>name</code>, <code>reference</code>, <code>working</code>), or null.</li></ul>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/2d-drafting.html#drafting_edit_xref">2D drafting › <code>drafting_edit_xref</code></a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.94.0.</footer>
+</body>
+</html>

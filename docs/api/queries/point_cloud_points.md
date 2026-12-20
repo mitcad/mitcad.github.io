@@ -15,7 +15,13 @@ The fields as the reference lists them; a blank Required means it does not say.
 
 ## Example
 
-The reference has no example of it.
+```json
+{
+  "max_points": 10000,
+  "name": "PointCloud1",
+  "query": "point_cloud_points"
+}
+```
 
 ## Result
 

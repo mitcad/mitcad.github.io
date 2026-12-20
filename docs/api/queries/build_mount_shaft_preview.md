@@ -14,7 +14,21 @@ The fields as the reference lists them; a blank Required means it does not say.
 
 ## Example
 
-The reference has no example of it.
+```json
+{
+  "component": "Rod",
+  "point": [
+    20,
+    203,
+    1
+  ],
+  "query": "build_mount_shaft_preview",
+  "shaft": {
+    "body": "F4.b0",
+    "face": "F4:side0"
+  }
+}
+```
 
 ## Result
 

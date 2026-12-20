@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.94.0</span></header>
 <main>
 <h1 id="belt_check"><code>belt_check</code></h1>
 <p>Checks a belt for two pulleys already made: the center distance from their axes and the belt lengths that fit.</p>
@@ -22,7 +22,13 @@
 </tbody></table></div>
 <p>The fields as the reference lists them; a blank Required means it does not say.</p>
 <h2 id="example">Example</h2>
-<p>The reference has no example of it.</p>
+<pre><code class="language-json">{
+  &quot;pulleys&quot;: [
+    &quot;F4&quot;,
+    &quot;F7&quot;
+  ],
+  &quot;query&quot;: &quot;belt_check&quot;
+}</code></pre>
 <h2 id="result">Result</h2>
 <p>the same check for a pair of pulleys already made, from their axes as built (their mount frames <code>bore</code>): <code>center_distance</code>, <code>axial_offset</code>, <code>warning</code> (as <code>belt_drive</code>'s, the opposite axes included), <code>belt_length</code>, <code>belt_teeth</code>, <code>wrap_angles</code>, <code>teeth_in_mesh</code>, <code>catalogue</code>, <code>belts</code> with their <code>travel</code> and <code>fit</code>, <code>fit</code> (the first belt's); an error when the pulleys share no belt (different profiles, overlapping pitch circles) or their axes are not parallel</p>
 <h2 id="in-the-reference">In the reference</h2>
@@ -34,6 +40,6 @@
 <li><a href="../topics/placement-by-picked-geometry.html#meshes-and-belts-from-placed-parts">Placement by picked geometry › Meshes and belts from placed parts</a></li>
 <li><a href="../topics/placement-by-picked-geometry.html#belt-drive">Placement by picked geometry › Belt Drive</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.93.0.</footer>
+<footer>Generated from the sources of MitCad 0.94.0.</footer>
 </body>
 </html>

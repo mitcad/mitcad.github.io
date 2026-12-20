@@ -1,6 +1,6 @@
 # `construction_point`
 
-Named `Plane1`, `Axis1`, `Point1`; they make no bodies.
+An axis where two planes meet, here the origin planes XY and XZ (the X axis):
 
 A feature definition of type `construction_point` is the `def` of [add_feature](../commands/add_feature.md) and [edit_feature](../commands/edit_feature.md), and what the `feature` query gives; its section: [Feature definitions › construction_plane, construction_axis, construction_point](../topics/feature-definitions.md#construction_plane-construction_axis-construction_point).
 
@@ -36,6 +36,12 @@ The section below describes its fields.
 {"type": "construction_plane", "definition": {"type": "offset", "plane": "xy", "distance": 10}}
 ```
 
+An axis where two planes meet, here the origin planes XY and XZ (the X axis):
+
+```json
+{"type": "construction_axis", "definition": {"type": "two_planes", "plane1": "xy", "plane2": "xz"}}
+```
+
 Named `Plane1`, `Axis1`, `Point1`; they make no bodies. Their result is a datum, which follows parameter edits and is cached like a body. The `preview` of a construction feature adds its `datum` (the `datum` query's form). Inputs that do not fit (parallel lines, collinear points, lines that pass each other) fail the feature with a message.
 
 | Feature | `definition.type` | Fields | Result |
@@ -62,6 +68,7 @@ Named `Plane1`, `Axis1`, `Point1`; they make no bodies. Their result is a datum,
 | axis | `two_planes` | `plane1`, `plane2` | their intersection, along n1 × n2 |
 | axis | `two_points` | `point1`, `point2` | from the first to the second |
 | axis | `edge` | `edge` (a line) | along the edge |
+| axis | `parallel_through_point` | `line` (an origin or construction axis, a straight edge, a sketch line, a fixed axis), `point` | through the point, along the line's direction; a point on the line gives the same axis as `edge` |
 | axis | `fixed` | `origin`, `direction` | a non-parametric axis |
 | point | `point` | `point` | a vertex or another point |
 | point | `two_edges` | `line1`, `line2` | where the lines (extended) meet |

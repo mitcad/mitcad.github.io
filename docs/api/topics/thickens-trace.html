@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thicken's trace – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.94.0</span></header>
+<main>
+<h1 id="thickens-trace">Thicken's trace</h1>
+<p>With <code>MITCAD_TRACE_THICKEN</code> set (not empty), a <a href="../topics/feature-definitions.html#thicken">thicken</a> says on standard error what it offsets and how long each of its steps takes, in lines <code>thicken: …</code>, written out as they come: the sheet (each face's surface: its kind, a B-spline's degrees, poles, knots and continuity, the face's range on it; and, for each edge two faces share, the largest angle between their normals and the largest distance between the edge's curves on them, at nine points along it), the faces put on their own ranges, the half-way offset of a symmetric thicken, each thick offset with its join (intersection, then arc) and what it gave (done or not, the kernel's error number, its solids and faces), the checks of the solids, and the naming and checks of the result. A step that does not return is the one whose <code>starts</code> line has no <code>done</code> or <code>failed</code> line after it. Nothing else changes.</p>
+<p>The trace showed why a surface loft through smooth closed sections with four rails did not thicken: its faces are tangent at the sections and meet at creases up to 24 degrees between them, along the rails, and the kernel's intersection join, which intersects the faces' offsets along the whole edge where they touch at its ends, ran into the kernel's time limit. Thicken now looks for such creases first (two faces whose normals agree within 1 degree at both ends of their edge and are a tenth of a radian or more apart somewhere along it; a crease sharp at one end and tangent at the other, as a die formed transition's, is not one) and over them joins the wall with arcs at once, rounding each crease on its outside, the half-way offset of a symmetric thicken too. Where that gives no sound solid it fails in words (<code>faces of the surface meet at creases that run out into tangencies at both ends, and the wall could not be joined over them</code>), without trying the intersection join.</p>
+<p>The same loft, once its faces were made to meet tangentially along the rails, thickened to one side but not symmetrically: the trace showed the thick offset of the half-way sheet refused at once with the kernel's error 3 (a C0 surface). Two of the loft's faces are of degree 9 across, with one knot of multiplicity 8 (continuous in the first derivative there), so their half-way offsets are only C0. The split of the half-way sheet at its creases removes such a knot from a copy of the offset's basis instead of cutting the face there (it is smooth to the second derivative within 1e-7 mm), but leaves the offset on the basis it had. Thicken now lowers those knots of the half-way faces' bases itself before that split (<code>offset_bases_lowered</code>, with the split's own tolerance), so the faces are cut only where the basis really bends.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.94.0.</footer>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A dimension's end hidden, and a radius's half – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.94.0</span></header>
+<main>
+<h1 id="a-dimensions-end-hidden-and-a-radiuss-half">A dimension's end hidden, and a radius's half</h1>
+<p>A dimension may hide one of its ends (ISO 129-1, ASME Y14.5: a diameter whose other side lies outside a detail view or past a half section's axis). The end hidden has neither its arrow nor its extension line; the dimension line runs from the other end's arrow to the value and 2 mm past it (under ASME, past the value's break); its value is the whole measure (Ø80, not 40). The end shown keeps its arrow's side (<a href="../topics/annotations-on-drawing-views.html#arrows-inside-or-outside">Arrows inside or outside</a>), the Extension Line Gap and the ASME layout as both would.</p>
+<ul>
+<li><strong><code>hide_end</code></strong>: <code>&quot;first&quot;</code> or <code>&quot;second&quot;</code>, by the picks' order, kept in the file (left out: both shown, as in designs saved before). A radius seen from the side has its axis's end first and the rim's second; a diameter seen from the side the rim against its <code>across</code> first; a diameter of a circle seen end on the end away from its value first. A diameter seen end on with its first end hidden runs its line from the rim on the value's side through the centre and 2 mm past it; with its second end hidden it keeps its line to the value as its leader, or, with its value inside the circle, stops 2 mm past the centre.</li>
+<li>Taken by a linear dimension (horizontal, vertical or aligned), a diameter (seen end on or from the side) and a radius seen from the side; anything else refuses it (<code>only a linear or a diameter dimension, or a radius seen from the side, hides one of its ends</code>), a radius of a circle seen end on too (it has one end only). <code>add_drawing_annotation</code> takes it; <code>edit_drawing_annotation</code> sets it, <code>null</code> shows both ends again, one undo step (<code>Edit dimension 3 of Drawing1</code>). A dimension re-attached as another type that takes none drops it.</li>
+<li>The <code>drawing</code> query's entry of such a dimension gives <code>end_names</code>: its first and its second end as the sheet shows them, <code>top</code> and <code>bottom</code> on an upright line, <code>left</code> and <code>right</code> on a level one (within about a tenth of a degree), else <code>first</code> and <code>second</code>; the application's Ends choice names them so.</li></ul>
+<p>A radius seen from the side (a circle seen edge on, a round face's outline) runs from the axis to the rim on the half its placing click lies on, above or below the axis as the view shows it (<code>at</code> of <code>add_drawing_annotation</code> and <code>edit_drawing_annotation</code>, and <code>drawing_snap</code>'s preview). A drag of its value across the axis (<code>move</code>) takes it to the other half, its value where the drag left it. The file keeps the half as <code>other_half: true</code> when it is the half against the circle's <code>across</code> (left out: the half it was always drawn on). An arc seen from the side keeps its radius on the half it reaches farther, whatever the click, unless it reaches about as far (within 1 % of its radius) into both: then the click's half. A side-on diameter, an end-on radius and the dimensions without these fields are placed and drawn as before.</p>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;edit_drawing_annotation&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;annotation&quot;: 3,
+ &quot;hide_end&quot;: &quot;first&quot;}
+{&quot;cmd&quot;: &quot;edit_drawing_annotation&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;annotation&quot;: 3,
+ &quot;hide_end&quot;: null}</code></pre>
+<p>The application: app/COMMANDS.md.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.94.0.</footer>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Points of a move on edges and faces, and the middle of what moves – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.94.0</span></header>
+<main>
+<h1 id="points-of-a-move-on-edges-and-faces-and-the-middle-of-what-moves">Points of a move on edges and faces, and the middle of what moves</h1>
+<p>The points of a move's motion (<code>point_to_point</code>'s <code>from</code> and <code>to</code>, <code>point_to_position</code>'s <code>point</code>, <code>free_values</code>' <code>pivot_point</code>) take, besides points, vertices, sketch points and circular edges (their centers):</p>
+<ul>
+<li>a straight edge: its middle;</li>
+<li>a planar face: its middle on its plane, the center of its area (all pieces of a split face), the same point as a joint origin's Face center (<a href="../topics/joints.html#joint-origins">Joint origins</a>). A flat face whose surface is stored as a spline (within 1e-6 mm of a plane) is a planar face here too. A face that is not planar is refused when the move is evaluated (&quot;the face is not planar: pick a planar face, an edge or a point&quot;).</li></ul>
+<p>Each may be picked in another component with its <code>*_occurrence</code> path, as any point of a motion (<a href="../topics/feature-definitions.html#points-and-axes-picked-in-other-components">Points and axes picked in other components</a>). Other features that take points keep their own rules: a face is a point only here.</p>
+<p><code>point_to_point</code> takes <code>origin</code>: <code>point</code> (the default, left out of the definition: from <code>from</code>) or <code>middle</code>: the motion starts from the middle of what moves, and <code>from</code> (with <code>from_occurrence</code>) is left out (a definition with both is refused: &quot;a move from the middle of what moves has no origin point&quot;). The middle is that of the box around</p>
+<ul>
+<li>a <code>move</code>'s bodies, where they are before the motion (curves alone have no middle: &quot;what moves has no extent, so it has no middle: pick an origin point&quot;);</li>
+<li>a <code>move_occurrence</code>'s occurrences with what is placed in them, and every occurrence of the same component that a rigid group in effect before the move joins to one of them (<a href="../topics/rigid-groups.html">Rigid groups</a>): one panel of a column of four panels in a rigid group, moved from the middle onto a base's top face, takes the column's middle there, and the other three panels with it. A rigid group inserted before the move later, or a change of its members, evaluates the move again from the new middle.</li></ul>
+<p><code>move_face</code> has no middle (&quot;faces move from a point, not from the middle of what moves: pick an origin point&quot;). <code>along</code> keeps only one axis of the motion as for picked points: with <code>&quot;along&quot;: &quot;x&quot;</code> the column centers over the face in X alone. A preview's <code>motion</code> reports the middle as <code>from</code>.</p>
+<pre><code class="language-json">{&quot;type&quot;: &quot;move_occurrence&quot;, &quot;occurrences&quot;: [&quot;O3&quot;],
+ &quot;transform&quot;: {&quot;type&quot;: &quot;point_to_point&quot;, &quot;origin&quot;: &quot;middle&quot;,
+   &quot;to&quot;: {&quot;body&quot;: &quot;F1.b0&quot;, &quot;face&quot;: &quot;F1:top&quot;}, &quot;to_occurrence&quot;: &quot;O1&quot;}}</code></pre>
+<p>Move/Copy's panel (app/COMMANDS.md, &quot;Move/Copy: points on edges and faces, and the middle of what moves&quot;) gives these points and the Origin choice. Code: <code>MoveOrigin</code>, <code>Moving</code>, <code>middle_of</code>, <code>moved_together</code> and <code>placed_point</code>, <code>resolve_move_point</code>, <code>move_point_in</code>.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.94.0.</footer>
+</body>
+</html>

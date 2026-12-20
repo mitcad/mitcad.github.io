@@ -7,10 +7,10 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header><a href="index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
+<header><a href="index.html">MitCad API reference</a> <span class="version">0.94.0</span></header>
 <main>
 <h1 id="mitcad-api-reference">MitCad API reference</h1>
-<p>The model API of MitCad 0.93.0: the commands and queries that scripts, <code>mitcad-cli</code> and MCP clients send as JSON, and the feature types they define. Start with the <a href="overview.html">overview</a>.</p>
+<p>The model API of MitCad 0.94.0: the commands and queries that scripts, <code>mitcad-cli</code> and MCP clients send as JSON, and the feature types they define. Start with the <a href="overview.html">overview</a>.</p>
 <p><input id="search" type="search" placeholder="Search commands, queries, feature types and topics" aria-label="Search"></p>
 <ul id="results"></ul>
 <div id="lists">
@@ -413,7 +413,7 @@
 <li><a href="commands/find_repeated_parts.html"><code>find_repeated_parts</code></a>: Find Repeated Parts: a base feature's copies of one body become occurrences of one component.</li></ul>
 <h3 id="visibility-and-display--view--show-of-the-whole-design">Visibility and display › View › Show of the whole design</h3>
 <ul>
-<li><a href="commands/set_view_show.html"><code>set_view_show</code></a>: View &gt; Show of the whole design: shows or hides every origin, construction feature or sketch whatever their own light bulbs say; a kind left out stays as it is.</li></ul>
+<li><a href="commands/set_view_show.html"><code>set_view_show</code></a>: View &gt; Show: shows or hides kinds of items whatever their own light bulbs say, in the whole design or, with occurrence, in that occurrence and everything below it (linked components too); a kind left out stays as it is.</li></ul>
 <h3 id="visibility-and-display--the-eyes-of-a-components-folders">Visibility and display › The eyes of a component's folders</h3>
 <ul>
 <li><a href="commands/set_folder_visible.html"><code>set_folder_visible</code></a>: The eye of a component's Bodies, Sketches or Construction folder, of its origin and joint origins (origins), or of the root's Annotations folder: a hidden folder hides all it holds.</li></ul>
@@ -536,6 +536,9 @@
 <li><a href="commands/form.crease.html"><code>form.crease</code></a>: Creases cage edges and makes vertices corners, or smooths them again; undo step Crease in &lt;Form&gt;.</li>
 <li><a href="commands/form.symmetry.html"><code>form.symmetry</code></a>: Makes the cage symmetric about a plane, or takes the symmetry away; refused when a face crosses the plane.</li>
 <li><a href="commands/form.set_cage.html"><code>form.set_cage</code></a>: Replaces the cage whole (an editor's own edit, an import), keeping the earlier cage's next ids; undo step Edit Cage in &lt;Form&gt;.</li></ul>
+<h3 id="form-one-edit-that-turns-and-moves">Form: one edit that turns and moves</h3>
+<ul>
+<li><a href="commands/form.transform.html"><code>form.transform</code></a>: Turns cage vertices, edges and faces about x, then y, then z through a point, then moves them, as one edit (Edit Form's Transform).</li></ul>
 <h3 id="flexible-subassemblies--making-an-occurrence-flexible">Flexible subassemblies › Making an occurrence flexible</h3>
 <ul>
 <li><a href="commands/set_occurrence_flexible.html"><code>set_occurrence_flexible</code></a>: Makes an occurrence flexible (its component's joints move in its parent for it alone) or rigid.</li></ul>
@@ -769,6 +772,126 @@
 <h3 id="parameter-commands-and-queries--move-to-user-parameters">Parameter commands and queries › Move to User Parameters</h3>
 <ul>
 <li><a href="commands/move_to_user_parameters.html"><code>move_to_user_parameters</code></a>: Moves model parameters (a feature's value, a sketch dimension's) to the user parameters in one undo step that recomputes nothing: each keeps its name, expression and value, and the value that used it uses it by name.</li></ul>
+<h3 id="2d-drafting--drafting_add">2D drafting › <code>drafting_add</code></h3>
+<ul>
+<li><a href="commands/drafting_add.html"><code>drafting_add</code></a>: Adds 2D drafting entities to a drawing's model space, or with sheet to that sheet's paper space, in one undo step.</li></ul>
+<h3 id="2d-drafting--drafting_modify">2D drafting › <code>drafting_modify</code></h3>
+<ul>
+<li><a href="commands/drafting_modify.html"><code>drafting_modify</code></a>: Replaces entities of a drawing's model space, or with sheet of that sheet's paper space, in one undo step: each whole, named by its handle, its layer kept when left out.</li></ul>
+<h3 id="2d-drafting--drafting_erase">2D drafting › <code>drafting_erase</code></h3>
+<ul>
+<li><a href="commands/drafting_erase.html"><code>drafting_erase</code></a>: Erases entities of a drawing's model space, or with sheet of that sheet's paper space, by their handles, in one undo step.</li></ul>
+<h3 id="2d-drafting--drafting_units">2D drafting › <code>drafting_units</code></h3>
+<ul>
+<li><a href="commands/drafting_units.html"><code>drafting_units</code></a>: Sets a drawing's 2D drafting unit and formats in one undo step: the unit its model space's lengths are in, which the drafting commands and queries take and give (a sheet's paper space stays in…</li></ul>
+<h3 id="2d-drafting--drafting_command_line">2D drafting › <code>drafting_command_line</code></h3>
+<ul>
+<li><a href="commands/drafting_command_line.html"><code>drafting_command_line</code></a>: Gives the design's drafting command line one input, as a person types it in a drawing: input text starts a command by its id, name or alias (line, l) or answers the running command's prompt (a point…</li></ul>
+<h3 id="2d-drafting--drafting_aliases">2D drafting › <code>drafting_aliases</code></h3>
+<ul>
+<li><a href="commands/drafting_aliases.html"><code>drafting_aliases</code></a>: Reads a drafting alias file into the design's command line: a line <code>alias, command</code> each over the classic aliases; # starts a comment.</li></ul>
+<h3 id="2d-drafting--drafting_hatch_patterns">2D drafting › <code>drafting_hatch_patterns</code></h3>
+<ul>
+<li><a href="commands/drafting_hatch_patterns.html"><code>drafting_hatch_patterns</code></a>: Reads the user's hatch pattern file, a .pat definition file (*NAME, description; then angle, x, y, dx, dy[, dashes] lines in millimetres; ; starts a comment): its patterns are found before MitCad's…</li></ul>
+<h3 id="2d-drafting--drafting_snap_settings">2D drafting › <code>drafting_snap_settings</code></h3>
+<ul>
+<li><a href="commands/drafting_snap_settings.html"><code>drafting_snap_settings</code></a>: Sets a drawing's snaps in one undo step: whether the running object snaps are on and which run, object snap tracking, polar tracking and its increment angle, ortho, and snapping to the grid with its spacing.</li></ul>
+<h3 id="2d-drafting--drafting_add_layer">2D drafting › <code>drafting_add_layer</code></h3>
+<ul>
+<li><a href="commands/drafting_add_layer.html"><code>drafting_add_layer</code></a>: Adds a layer to a drawing's 2D drafting, white, continuous, the default line weight, on, thawed, unlocked, plotted, in one undo step.</li></ul>
+<h3 id="2d-drafting--drafting_edit_layer">2D drafting › <code>drafting_edit_layer</code></h3>
+<ul>
+<li><a href="commands/drafting_edit_layer.html"><code>drafting_edit_layer</code></a>: Changes a layer of a drawing's 2D drafting in one undo step: the fields given, checked all first.</li></ul>
+<h3 id="2d-drafting--drafting_current_layer">2D drafting › <code>drafting_current_layer</code></h3>
+<ul>
+<li><a href="commands/drafting_current_layer.html"><code>drafting_current_layer</code></a>: Makes a layer of a drawing's 2D drafting current, the layer new entities are drawn on, in one undo step: a layer by name or handle, or the layer of an entity (of sheet's paper space, else the model space).</li></ul>
+<h3 id="2d-drafting--drafting_isolate_layers">2D drafting › <code>drafting_isolate_layers</code></h3>
+<ul>
+<li><a href="commands/drafting_isolate_layers.html"><code>drafting_isolate_layers</code></a>: Isolates layers of a drawing's 2D drafting in one undo step: the layers given and those of the entities given on and thawed, every other layer off; the current layer becomes the first of them unless it is one.</li></ul>
+<h3 id="2d-drafting--drafting_unisolate_layers">2D drafting › <code>drafting_unisolate_layers</code></h3>
+<ul>
+<li><a href="commands/drafting_unisolate_layers.html"><code>drafting_unisolate_layers</code></a>: Gives a drawing's layers back the states they had before drafting_isolate_layers, in one undo step; refused when no layers are isolated.</li></ul>
+<h3 id="2d-drafting--drafting_layer_previous">2D drafting › <code>drafting_layer_previous</code></h3>
+<ul>
+<li><a href="commands/drafting_layer_previous.html"><code>drafting_layer_previous</code></a>: Layer Previous: gives a drawing's layers back the states (on, frozen, locked, plot, color, line type, line weight) and the current layer they had before the last change of their states in this…</li></ul>
+<h3 id="2d-drafting--drafting_match_layer">2D drafting › <code>drafting_match_layer</code></h3>
+<ul>
+<li><a href="commands/drafting_match_layer.html"><code>drafting_match_layer</code></a>: Layer Match: moves entities of a drawing's model space, or with sheet of that sheet's paper space, onto a layer given by name or handle, or onto another entity's layer, in one undo step.</li></ul>
+<h3 id="2d-drafting--drafting_load_linetype">2D drafting › <code>drafting_load_linetype</code></h3>
+<ul>
+<li><a href="commands/drafting_load_linetype.html"><code>drafting_load_linetype</code></a>: Loads line types from the drawing's line type library (the ISO set for a metric drawing, the imperial one for inches and feet) by name, in one undo step; one the drawing has already stays.</li></ul>
+<h3 id="2d-drafting--drafting_line_display">2D drafting › <code>drafting_line_display</code></h3>
+<ul>
+<li><a href="commands/drafting_line_display.html"><code>drafting_line_display</code></a>: Sets a drawing's line type scales and whether line weights are shown, in one undo step.</li></ul>
+<h3 id="2d-drafting--drafting_viewport_layers">2D drafting › <code>drafting_viewport_layers</code></h3>
+<ul>
+<li><a href="commands/drafting_viewport_layers.html"><code>drafting_viewport_layers</code></a>: Freezes or thaws layers in one model space viewport only, in one undo step: its view's frozen_layers.</li></ul>
+<h3 id="2d-drafting--drafting_set_properties">2D drafting › <code>drafting_set_properties</code></h3>
+<ul>
+<li><a href="commands/drafting_set_properties.html"><code>drafting_set_properties</code></a>: Sets properties of entities of a drawing's model space, or with sheet of that sheet's paper space (the Properties palette), in one undo step: their layer, color, line type, line weight, line type…</li></ul>
+<h3 id="2d-drafting--drafting_match_properties">2D drafting › <code>drafting_match_properties</code></h3>
+<ul>
+<li><a href="commands/drafting_match_properties.html"><code>drafting_match_properties</code></a>: Match Properties: copies a source entity's properties onto entities of the same space, in one undo step: the general ones (layer, color, linetype, lineweight, linetype_scale, transparency,…</li></ul>
+<h3 id="2d-drafting--drafting_select">2D drafting › <code>drafting_select</code></h3>
+<ul>
+<li><a href="commands/drafting_select.html"><code>drafting_select</code></a>: Changes the selection of a drawing's model space or a sheet's paper space, which a drafting command started takes: a click (the entity nearest to at within tolerance; cycle goes through overlapping…</li></ul>
+<h3 id="2d-drafting--drafting_add_text_style">2D drafting › <code>drafting_add_text_style</code></h3>
+<ul>
+<li><a href="commands/drafting_add_text_style.html"><code>drafting_add_text_style</code></a>: Adds a text style to a drawing's 2D drafting as Standard is: the sheets' font, each text's own height, width factor 1, upright, in one undo step.</li></ul>
+<h3 id="2d-drafting--drafting_edit_text_style">2D drafting › <code>drafting_edit_text_style</code></h3>
+<ul>
+<li><a href="commands/drafting_edit_text_style.html"><code>drafting_edit_text_style</code></a>: Changes a text style of a drawing's 2D drafting in one undo step: the fields given, checked all first.</li></ul>
+<h3 id="2d-drafting--drafting_define_block">2D drafting › <code>drafting_define_block</code></h3>
+<ul>
+<li><a href="commands/drafting_define_block.html"><code>drafting_define_block</code></a>: Defines a 2D drafting block of entities of a drawing's model space or a sheet's paper space, in their draw order, with the base point its references are placed by; its attribute definitions (ATTDEF…</li></ul>
+<h3 id="2d-drafting--drafting_insert_block">2D drafting › <code>drafting_insert_block</code></h3>
+<ul>
+<li><a href="commands/drafting_insert_block.html"><code>drafting_insert_block</code></a>: Inserts a reference of a 2D drafting block on top of a drawing's model space or a sheet's paper space: its insertion point, scale, rotation and a rectangular array of copies, and its attributes'…</li></ul>
+<h3 id="2d-drafting--drafting_set_attributes">2D drafting › <code>drafting_set_attributes</code></h3>
+<ul>
+<li><a href="commands/drafting_set_attributes.html"><code>drafting_set_attributes</code></a>: Sets attribute values of a 2D drafting block reference by tag.</li></ul>
+<h3 id="2d-drafting--drafting_explode">2D drafting › <code>drafting_explode</code></h3>
+<ul>
+<li><a href="commands/drafting_explode.html"><code>drafting_explode</code></a>: Explodes 2D drafting block references into their blocks' entities, placed where the references show them, every copy of an array, keeping the look: an entity on layer 0 goes onto the reference's…</li></ul>
+<h3 id="2d-drafting--drafting_edit_block">2D drafting › <code>drafting_edit_block</code></h3>
+<ul>
+<li><a href="commands/drafting_edit_block.html"><code>drafting_edit_block</code></a>: Opens a 2D drafting block for editing in place: its entities are copied into the space where a reference shows them (reference), or at the block's own coordinates (block), to edit with every drafting…</li></ul>
+<h3 id="2d-drafting--drafting_close_block">2D drafting › <code>drafting_close_block</code></h3>
+<ul>
+<li><a href="commands/drafting_close_block.html"><code>drafting_close_block</code></a>: Closes the 2D drafting block edited in place: saved, its working entities and those drawn since it opened become the block's entities and every reference follows; or discarded.</li></ul>
+<h3 id="2d-drafting--drafting_paste">2D drafting › <code>drafting_paste</code></h3>
+<ul>
+<li><a href="commands/drafting_paste.html"><code>drafting_paste</code></a>: Pastes a drafting clip (from the drafting_copy query, or the clipboard a drafting_command_line copy gave) into a drawing's model space, or with sheet into that sheet's paper space, as one undo step:…</li></ul>
+<h3 id="2d-drafting--drafting_annotation_scale">2D drafting › <code>drafting_annotation_scale</code></h3>
+<ul>
+<li><a href="commands/drafting_annotation_scale.html"><code>drafting_annotation_scale</code></a>: Sets a drawing's current annotation scale ($CANNOSCALE) in one undo step: a scale of its scale list, by name or ratio.</li></ul>
+<h3 id="2d-drafting--drafting_scale_list">2D drafting › <code>drafting_scale_list</code></h3>
+<ul>
+<li><a href="commands/drafting_scale_list.html"><code>drafting_scale_list</code></a>: Edits a drawing's scale list in one undo step: the standard list of its measurement back first (reset), then scales added (typed 1:25 or 3/8&quot; = 1'-0&quot;) and taken out by name.</li></ul>
+<h3 id="2d-drafting--drafting_object_scales">2D drafting › <code>drafting_object_scales</code></h3>
+<ul>
+<li><a href="commands/drafting_object_scales.html"><code>drafting_object_scales</code></a>: Edits the annotation scales of entities of a drawing's space in one undo step: makes them annotative at the current scale or not, adds scales of the list, takes scales (each keeps one), and puts…</li></ul>
+<h3 id="2d-drafting--drafting_page_setup">2D drafting › <code>drafting_page_setup</code></h3>
+<ul>
+<li><a href="commands/drafting_page_setup.html"><code>drafting_page_setup</code></a>: Sets how a sheet of a drawing plots in Export Drawing's PDF and SVG and in printing, in one undo step: the defaults back first (reset), then a page setup of the drawing's file (from), then the fields given.</li></ul>
+<h3 id="2d-drafting--drafting_plot_style_table">2D drafting › <code>drafting_plot_style_table</code></h3>
+<ul>
+<li><a href="commands/drafting_plot_style_table.html"><code>drafting_plot_style_table</code></a>: Makes, edits or takes out a plot style table of a drawing, in one undo step: remove, then create, then edit of table (the one made when left out; MitCad's own monochrome.ctb or grayscale.ctb edited…</li></ul>
+<h3 id="2d-drafting--drafting_edit_dim_style">2D drafting › <code>drafting_edit_dim_style</code></h3>
+<ul>
+<li><a href="commands/drafting_edit_dim_style.html"><code>drafting_edit_dim_style</code></a>: Sets dimension variables of a drawing's 2D drafting dimension style in one undo step, by their DXF names: DIMTXT, DIMASZ, DIMEXO, DIMEXE, DIMGAP, DIMSCALE, DIMDEC, DIMZIN, DIMTOL with DIMTP and…</li></ul>
+<h3 id="2d-drafting--drafting_add_constraint">2D drafting › <code>drafting_add_constraint</code></h3>
+<ul>
+<li><a href="commands/drafting_add_constraint.html"><code>drafting_add_constraint</code></a>: Adds a constraint to entities of a drawing's 2D drafting and solves its group, one undo step.</li></ul>
+<h3 id="2d-drafting--drafting_edit_constraint">2D drafting › <code>drafting_edit_constraint</code></h3>
+<ul>
+<li><a href="commands/drafting_edit_constraint.html"><code>drafting_edit_constraint</code></a>: Changes a dimensional constraint of a drawing's 2D drafting, one undo step: its expression (its group solved again with the new value, refused when the geometry cannot reach it), its name (the…</li></ul>
+<h3 id="2d-drafting--drafting_delete_constraints">2D drafting › <code>drafting_delete_constraints</code></h3>
+<ul>
+<li><a href="commands/drafting_delete_constraints.html"><code>drafting_delete_constraints</code></a>: Deletes constraints of a drawing's 2D drafting, one undo step: those named, and every constraint on the entities given; the entities stay.</li></ul>
+<h3 id="2d-drafting--drafting_convert_dimensions">2D drafting › <code>drafting_convert_dimensions</code></h3>
+<ul>
+<li><a href="commands/drafting_convert_dimensions.html"><code>drafting_convert_dimensions</code></a>: Converts associative dimensions of a drawing's 2D drafting into annotational dimensional constraints of their values, styles and text places, one undo step; the dimensions go.</li></ul>
 <h3 id="3d-sketch-commands--mirrors-and-patterns-in-a-3d-sketch">3D sketch commands › Mirrors and patterns in a 3D sketch</h3>
 <ul>
 <li><a href="commands/sketch3d.mirror.html"><code>sketch3d.mirror</code></a>: Mirrored copies of points and curves across a plane, bound to their originals.</li>
@@ -781,6 +904,114 @@
 <h3 id="lines-of-a-view--hidden-and-tangent-edges-per-body">Lines of a view › Hidden and tangent edges per body</h3>
 <ul>
 <li><a href="commands/edit_drawing_body_edges.html"><code>edit_drawing_body_edges</code></a>: Hidden and tangent edges per body in a view: whether the hidden lines and the tangent lines of a body, or of every body an occurrence places, are drawn, whatever the view's Hidden Edges and Tangent Edges say.</li></ul>
+<h3 id="separating-a-joint">Separating a joint</h3>
+<ul>
+<li><a href="commands/sketch.separate_point.html"><code>sketch.separate_point</code></a>: Separates a joint: the curves whose ends share the point get ends of their own at the same place (all but the first in the sketch's order, or only the curves named; the others keep the point), and…</li></ul>
+<h3 id="simplify-spline">Simplify Spline</h3>
+<ul>
+<li><a href="commands/sketch.simplify_spline.html"><code>sketch.simplify_spline</code></a>: Simplify Spline: one open or closed spline (fit points, or control points, rational too) loses the points its shape does not need, changed in place (same id, kind, degree and rationality, no new point).</li></ul>
+<h3 id="table-formats-kept-in-the-sheet-template">Table formats kept in the sheet template</h3>
+<ul>
+<li><a href="commands/save_drawing_table_format.html"><code>save_drawing_table_format</code></a>: Save Format to Template: a Bill of Materials', a Hole Table's or a Bend Table's format (every setting but its place, its dock when docked, its letters' height) kept for its kind in its sheet's copy…</li>
+<li><a href="commands/apply_drawing_table_format.html"><code>apply_drawing_table_format</code></a>: Apply Template Format: a table placed before takes its sheet template's format for its kind, every setting and its letters' height, its rows from its own view; it stays where it is unless the format is docked.</li></ul>
+<h3 id="2d-drafting--drafting_from_sketch">2D drafting › <code>drafting_from_sketch</code></h3>
+<ul>
+<li><a href="commands/drafting_from_sketch.html"><code>drafting_from_sketch</code></a>: Copies a 2D sketch's curves into a drawing's model space, or with sheet into that sheet's paper space, as one undo step: lines, circles, arcs, ellipses and splines as the drafting entities of their…</li></ul>
+<h3 id="2d-drafting--drafting_to_sketch">2D drafting › <code>drafting_to_sketch</code></h3>
+<ul>
+<li><a href="commands/drafting_to_sketch.html"><code>drafting_to_sketch</code></a>: Pastes a drafting clip (from the drafting_copy query, the clipboard a drafting_command_line copy gave, or a sketch_fragment's clip) into a 2D sketch through the sketch's own DXF import, as one undo…</li></ul>
+<h3 id="2d-drafting--drafting_detach_xref">2D drafting › <code>drafting_detach_xref</code></h3>
+<ul>
+<li><a href="commands/drafting_detach_xref.html"><code>drafting_detach_xref</code></a>: Detaches an external reference of a drawing's 2D drafting, one undo step: its block, every reference of it in the spaces and the blocks, and the layers, styles and blocks its drawing brought that nothing else uses go.</li></ul>
+<h3 id="2d-drafting--drafting_set_visibility_state">2D drafting › <code>drafting_set_visibility_state</code></h3>
+<ul>
+<li><a href="commands/drafting_set_visibility_state.html"><code>drafting_set_visibility_state</code></a>: Sets the visibility state a dynamic block's reference shows, one undo step: the reference then shows a new anonymous block of the dynamic block's entities that the state shows; the state's name is…</li></ul>
+<h3 id="2d-drafting--drafting_purge">2D drafting › <code>drafting_purge</code></h3>
+<ul>
+<li><a href="commands/drafting_purge.html"><code>drafting_purge</code></a>: Removes what nothing in a drawing uses, round after round (a block only an unused block held, then its layers and styles), as one undo step: layers, line types, text, dimension, multiline,…</li></ul>
+<h3 id="2d-drafting--drafting_audit">2D drafting › <code>drafting_audit</code></h3>
+<ul>
+<li><a href="commands/drafting_audit.html"><code>drafting_audit</code></a>: Finds what is wrong in a drawing (entities on missing layers or with missing line types, styles or blocks, invalid geometry, blocks holding themselves, references to missing entities, constraints on…</li></ul>
+<h3 id="2d-drafting--drafting_overkill">2D drafting › <code>drafting_overkill</code></h3>
+<ul>
+<li><a href="commands/drafting_overkill.html"><code>drafting_overkill</code></a>: Removes duplicates among entities of a drawing's model space, or with sheet a sheet's paper space, as one undo step: entities agreeing within tolerance and in their properties (those ignored aside),…</li></ul>
+<h3 id="2d-drafting--drafting_set_dynamic_value">2D drafting › <code>drafting_set_dynamic_value</code></h3>
+<ul>
+<li><a href="commands/drafting_set_dynamic_value.html"><code>drafting_set_dynamic_value</code></a>: Sets a dynamic block reference's value of a parameter of its block, one undo step, keeping its other values: a distance, an XY parameter's two, a flip's state, the visibility state or a lookup row.</li></ul>
+<h3 id="2d-drafting--drafting_delete_layers">2D drafting › <code>drafting_delete_layers</code></h3>
+<ul>
+<li><a href="commands/drafting_delete_layers.html"><code>drafting_delete_layers</code></a>: Deletes layers of a drawing's 2D drafting in one undo step.</li></ul>
+<h3 id="2d-drafting--drafting_merge_layers">2D drafting › <code>drafting_merge_layers</code></h3>
+<ul>
+<li><a href="commands/drafting_merge_layers.html"><code>drafting_merge_layers</code></a>: Merges layers of a drawing's 2D drafting into another in one undo step: their entities of every space and block move to into and the layers are deleted; a merged current layer makes into current.</li></ul>
+<h3 id="2d-drafting--drafting_layer_state">2D drafting › <code>drafting_layer_state</code></h3>
+<ul>
+<li><a href="commands/drafting_layer_state.html"><code>drafting_layer_state</code></a>: Saved layer states of a drawing's 2D drafting, one undo step each, kept in DXF's own form (the layer table's ACAD_LAYERSTATES dictionary). save: every layer's on, frozen, locked, plot, color, line…</li></ul>
+<h3 id="2d-drafting--drafting_all_layers">2D drafting › <code>drafting_all_layers</code></h3>
+<ul>
+<li><a href="commands/drafting_all_layers.html"><code>drafting_all_layers</code></a>: Thaws, turns on or unlocks every layer of a drawing's 2D drafting (Thaw All Layers, Turn All Layers On, Unlock All Layers) in one undo step, one change drafting_layer_previous gives back.</li></ul>
+<h3 id="2d-drafting--drafting_boundary">2D drafting › <code>drafting_boundary</code></h3>
+<ul>
+<li><a href="commands/drafting_boundary.html"><code>drafting_boundary</code></a>: Makes the boundary of the area around each point, one undo step: the smallest area closed by lines, arcs, circles, polylines, ellipses and splines (regions too) that holds the point, as Hatch finds…</li></ul>
+<h3 id="2d-drafting--drafting_region">2D drafting › <code>drafting_region</code></h3>
+<ul>
+<li><a href="commands/drafting_region.html"><code>drafting_region</code></a>: Makes regions of closed objects, one undo step: each closed polyline, circle, full ellipse and closed spline, and each chain of lines, arcs, open polylines, elliptical arcs and open splines meeting…</li></ul>
+<h3 id="2d-drafting--drafting_region_boolean">2D drafting › <code>drafting_region_boolean</code></h3>
+<ul>
+<li><a href="commands/drafting_region_boolean.html"><code>drafting_region_boolean</code></a>: Unites, subtracts or intersects regions, one undo step, also regions that touch or overlap along edges: the result goes into the first region of handles (its handle and properties), the others are…</li></ul>
+<h3 id="2d-drafting--drafting_clip_image">2D drafting › <code>drafting_clip_image</code></h3>
+<ul>
+<li><a href="commands/drafting_clip_image.html"><code>drafting_clip_image</code></a>: Clips an image or a PDF underlay of a drawing's 2D drafting, one undo step: op new gives a new boundary (points: two opposite corners of a rectangle, or a polygon of three points or more, in the…</li></ul>
+<h3 id="2d-drafting--drafting_adjust_image">2D drafting › <code>drafting_adjust_image</code></h3>
+<ul>
+<li><a href="commands/drafting_adjust_image.html"><code>drafting_adjust_image</code></a>: Adjusts images and PDF underlays of a drawing's 2D drafting, one undo step; what is left out is kept.</li></ul>
+<h3 id="2d-drafting--drafting_underlay_layer-drafting_detach_image-drafting_image_settings">2D drafting › <code>drafting_underlay_layer</code>, <code>drafting_detach_image</code>, <code>drafting_image_settings</code></h3>
+<ul>
+<li><a href="commands/drafting_underlay_layer.html"><code>drafting_underlay_layer</code></a>: Turns a layer of a PDF underlay's page on or off, one undo step; the page's layers: drafting_images.</li>
+<li><a href="commands/drafting_detach_image.html"><code>drafting_detach_image</code></a>: Detaches an image file or a PDF page from a drawing's 2D drafting, one undo step: its definition and every image or underlay of it in the spaces and blocks go.</li>
+<li><a href="commands/drafting_image_settings.html"><code>drafting_image_settings</code></a>: Sets a drawing's image settings, one undo step: image_frame (IMAGEFRAME) 0 draws no frames, 1 frames shown and plotted, 2 shown and not plotted; underlay_snaps (PDFOSNAP) lets the object snaps find…</li></ul>
+<h3 id="2d-drafting--drafting_edit_spline">2D drafting › <code>drafting_edit_spline</code></h3>
+<ul>
+<li><a href="commands/drafting_edit_spline.html"><code>drafting_edit_spline</code></a>: Makes one change of a 2D drafting spline (Edit Spline), one undo step.</li></ul>
+<h3 id="2d-drafting--drafting_edit_polyline">2D drafting › <code>drafting_edit_polyline</code></h3>
+<ul>
+<li><a href="commands/drafting_edit_polyline.html"><code>drafting_edit_polyline</code></a>: Edits 2D drafting polylines as the command line's Edit Polyline does, one undo step: close, open, join (objects joined end to end, gaps up to fuzz closed by join_type), width (every segment's), fit…</li></ul>
+<h3 id="2d-drafting--drafting_plot_style_mode">2D drafting › <code>drafting_plot_style_mode</code></h3>
+<ul>
+<li><a href="commands/drafting_plot_style_mode.html"><code>drafting_plot_style_mode</code></a>: Converts a drawing's plot styles, in one undo step.</li></ul>
+<h3 id="2d-drafting--drafting_current_plot_style">2D drafting › <code>drafting_current_plot_style</code></h3>
+<ul>
+<li><a href="commands/drafting_current_plot_style.html"><code>drafting_current_plot_style</code></a>: Sets the plot style new objects of a drawing of named plot styles take (CPLOTSTYLE), in one undo step: ByLayer, ByBlock or a named style (added to the drawing's names when it lacks it).</li></ul>
+<h3 id="2d-drafting--drafting_clip_xref">2D drafting › <code>drafting_clip_xref</code></h3>
+<ul>
+<li><a href="commands/drafting_clip_xref.html"><code>drafting_clip_xref</code></a>: Clips a block reference or an external reference of a drawing's 2D drafting, one undo step: a new boundary (two points: a rectangle's corners; three or more: a polygon whose sides do not cross) in…</li></ul>
+<h3 id="2d-drafting--drafting_set_clip_frame">2D drafting › <code>drafting_set_clip_frame</code></h3>
+<ul>
+<li><a href="commands/drafting_set_clip_frame.html"><code>drafting_set_clip_frame</code></a>: Sets a drawing's clip frame, one undo step: whether the boundaries of clipped references are drawn, on the reference's layer: hidden (not shown), plotted (shown and plotted) or shown (shown, not…</li></ul>
+<h3 id="2d-drafting--drafting_edit_xref">2D drafting › <code>drafting_edit_xref</code></h3>
+<ul>
+<li><a href="commands/drafting_edit_xref.html"><code>drafting_edit_xref</code></a>: Opens an external reference of a drawing's 2D drafting for editing in place, one undo step: the reference is hidden and its entities copied into the space where it shows them as the working set;…</li></ul>
+<h3 id="2d-drafting--drafting_close_xref_edit">2D drafting › <code>drafting_close_xref_edit</code></h3>
+<ul>
+<li><a href="commands/drafting_close_xref_edit.html"><code>drafting_close_xref_edit</code></a>: Closes the external reference edited in place in a drawing's 2D drafting, one undo step. save false discards the changes and writes nothing.</li></ul>
+<h3 id="2d-drafting--2d-drafting-named-views--drafting_named_view">2D drafting › 2D drafting: named views › <code>drafting_named_view</code></h3>
+<ul>
+<li><a href="commands/drafting_named_view.html"><code>drafting_named_view</code></a>: Saves, edits or deletes a named view of a drawing's 2D drafting, one undo step: a window of the model space (or with sheet of that sheet's paper space, millimetres) saved under a name by its center…</li></ul>
+<h3 id="2d-drafting-what-new-entities-take-the-drawing-panels-defaults--drafting_set_variables">2D drafting: what new entities take, the drawing panel's defaults › <code>drafting_set_variables</code></h3>
+<ul>
+<li><a href="commands/drafting_set_variables.html"><code>drafting_set_variables</code></a>: Sets variables of a drawing's 2D drafting by name, each value typed and checked as the command line's Variable (setvar) takes it, in one undo step; one refused sets none.</li></ul>
+<h3 id="2d-drafting-the-model-space-on-a-sheet--drafting_add_viewport">2D drafting: the model space on a sheet › <code>drafting_add_viewport</code></h3>
+<ul>
+<li><a href="commands/drafting_add_viewport.html"><code>drafting_add_viewport</code></a>: Puts a window of a drawing's 2D model space on a sheet as a model space viewport, one undo step (Add Model Space View): the window at a scale (sheet millimetres per model millimetre, 0.1 is 1:10)…</li></ul>
+<h3 id="2d-drafting-the-model-space-on-a-sheet--drafting_edit_viewport">2D drafting: the model space on a sheet › <code>drafting_edit_viewport</code></h3>
+<ul>
+<li><a href="commands/drafting_edit_viewport.html"><code>drafting_edit_viewport</code></a>: Changes a model space viewport of a sheet, one undo step (Edit Model Space View): window (a new window, the scale kept: the frame follows about its place), scale (the window kept, the frame follows),…</li></ul>
+<h3 id="display-states">Display States</h3>
+<ul>
+<li><a href="commands/add_display_state.html"><code>add_display_state</code></a>: Saves the display as it is now as a Display State in the design: View &gt; Show's kinds (the whole design's and each occurrence's), the folders' eyes, Isolate, the Origin folder and the light bulbs of…</li>
+<li><a href="commands/apply_display_state.html"><code>apply_display_state</code></a>: Brings a Display State back in one undo step: the display as saved and the saved light bulbs of the items still there; items added after it keep theirs.</li>
+<li><a href="commands/rename_display_state.html"><code>rename_display_state</code></a>: Renames a Display State; the named views that bring it follow.</li>
+<li><a href="commands/delete_display_state.html"><code>delete_display_state</code></a>: Deletes a Display State; the named views that brought it keep their cameras alone.</li></ul>
 <h3 id="print-profiles--import-from-a-slicer">Print profiles › Import from a slicer</h3>
 <ul>
 <li><a href="commands/import_print_profile.html"><code>import_print_profile</code></a>: <code>import_print_profile</code> reads a slicer's settings, never its geometry:</li>
@@ -1373,6 +1604,84 @@
 <h3 id="movement-levels-of-components">Movement levels of components</h3>
 <ul>
 <li><a href="queries/movement_level.html"><code>movement_level</code></a>: Gives the window's movement level (play, joints or full), the root's design-policy movement and the highest level that policy allows.</li></ul>
+<h3 id="2d-drafting--drafting_pick">2D drafting › <code>drafting_pick</code></h3>
+<ul>
+<li><a href="queries/drafting_pick.html"><code>drafting_pick</code></a>: Gives the 2D drafting entity of a drawing's model space, or of a sheet's paper space, nearest to a point within a tolerance, with its distance: only one of given types if asked, a dimension found on…</li></ul>
+<h3 id="2d-drafting--drafting_query">2D drafting › <code>drafting_query</code></h3>
+<ul>
+<li><a href="queries/drafting_query.html"><code>drafting_query</code></a>: Lists the 2D drafting entities of a drawing's model space, or of a sheet's paper space, inside a window, or with crossing also those it crosses, as the design file keeps them: only those of given…</li></ul>
+<h3 id="2d-drafting--drafting_commands">2D drafting › <code>drafting_commands</code></h3>
+<ul>
+<li><a href="queries/drafting_commands.html"><code>drafting_commands</code></a>: Lists the drafting command line's commands with their ids, names and aliases, the running one and the last one started, which Enter repeats, and the session's command history (its last 1000 lines of prompts and answers).</li></ul>
+<h3 id="2d-drafting--drafting_snap">2D drafting › <code>drafting_snap</code></h3>
+<ul>
+<li><a href="queries/drafting_snap.html"><code>drafting_snap</code></a>: Gives where a click at a point lands in a drawing's model space or a sheet's paper space: the object snap (endpoint, intersection, …) or the guide (polar, ortho, tracking, grid) that holds it, with…</li></ul>
+<h3 id="2d-drafting--drafting_layers">2D drafting › <code>drafting_layers</code></h3>
+<ul>
+<li><a href="queries/drafting_layers.html"><code>drafting_layers</code></a>: Lists a drawing's 2D drafting layers with their colors, line types, line weights, transparency, states and entity counts, the current layer, the saved layer states, the loaded and loadable line…</li></ul>
+<h3 id="2d-drafting--drafting_properties">2D drafting › <code>drafting_properties</code></h3>
+<ul>
+<li><a href="queries/drafting_properties.html"><code>drafting_properties</code></a>: Gives the properties 2D drafting entities share (layer, color, line type, line weight, line type scale, transparency; null where they differ) and, for one entity, its own geometry values as the…</li></ul>
+<h3 id="2d-drafting--drafting_view">2D drafting › <code>drafting_view</code></h3>
+<ul>
+<li><a href="queries/drafting_view.html"><code>drafting_view</code></a>: Gives what a window of a drawing's model space, a sheet's paper space or a model space viewport shows at a pixel size, tessellated, as tiles by chunk token, leaving out the tiles of the chunks the…</li></ul>
+<h3 id="2d-drafting--drafting_selection">2D drafting › <code>drafting_selection</code></h3>
+<ul>
+<li><a href="queries/drafting_selection.html"><code>drafting_selection</code></a>: Gives the selection of a drawing's model space or a sheet's paper space (count, handles, previous, whether a running command asks for it), the selected entities' grips (up to 100 entities) and, for a…</li></ul>
+<h3 id="2d-drafting--drafting_text_styles">2D drafting › <code>drafting_text_styles</code></h3>
+<ul>
+<li><a href="queries/drafting_text_styles.html"><code>drafting_text_styles</code></a>: Lists a drawing's 2D drafting text styles with their fonts and font kinds, fixed heights, width factors, oblique angles and mirroring, and the current style new texts are written in.</li></ul>
+<h3 id="2d-drafting--drafting_blocks">2D drafting › <code>drafting_blocks</code></h3>
+<ul>
+<li><a href="queries/drafting_blocks.html"><code>drafting_blocks</code></a>: Lists a drawing's 2D drafting blocks: each one's name, handle, base point, description, entity count, attribute definitions (tag, prompt, default, invisible, constant) and the blocks it holds…</li></ul>
+<h3 id="2d-drafting--drafting_copy">2D drafting › <code>drafting_copy</code></h3>
+<ul>
+<li><a href="queries/drafting_copy.html"><code>drafting_copy</code></a>: Copies 2D drafting entities of a drawing's model space, or of a sheet's paper space, with a base point and the layers, styles and blocks they need, as a clip that drafting_paste pastes into any drawing of any design.</li></ul>
+<h3 id="2d-drafting--drafting_scales">2D drafting › <code>drafting_scales</code></h3>
+<ul>
+<li><a href="queries/drafting_scales.html"><code>drafting_scales</code></a>: Lists a drawing's annotation scales (name, paper and drawing units, factor) and its current annotation scale, from which annotative text, dimensions, leaders, hatches and block references take the…</li></ul>
+<h3 id="2d-drafting--drafting_fonts">2D drafting › <code>drafting_fonts</code></h3>
+<ul>
+<li><a href="queries/drafting_fonts.html"><code>drafting_fonts</code></a>: Lists the shape fonts a drawing's text styles and line types name, where each comes from (found, the user's font map, an alternative, the default font, or missing) and every substitution among them with its count.</li></ul>
+<h3 id="2d-drafting--drafting_plot_setup">2D drafting › <code>drafting_plot_setup</code></h3>
+<ul>
+<li><a href="queries/drafting_plot_setup.html"><code>drafting_plot_setup</code></a>: Gives each sheet's plot settings (plot style table, plot styles, line weights, paper, fit, quarter turns, display) with its paper, the file's page setups, the plot style tables, whether plot styles…</li></ul>
+<h3 id="2d-drafting--drafting_dim_styles">2D drafting › <code>drafting_dim_styles</code></h3>
+<ul>
+<li><a href="queries/drafting_dim_styles.html"><code>drafting_dim_styles</code></a>: Lists a drawing's 2D drafting dimension styles, each with the dimension variables its dimensions are drawn with by their DXF names (DIMTXT, DIMDEC, DIMTOL, DIMTP, DIMTM, DIMLIM, DIMTDEC and the…</li></ul>
+<h3 id="2d-drafting--drafting_constraints">2D drafting › <code>drafting_constraints</code></h3>
+<ul>
+<li><a href="queries/drafting_constraints.html"><code>drafting_constraints</code></a>: Lists the constraints of a drawing's 2D drafting space (or of the groups of the entities given) with the parts they hold and dimensional ones' names, expressions and values, and how each group…</li></ul>
+<h3 id="2d-drafting--drafting_clip_outline">2D drafting › <code>drafting_clip_outline</code></h3>
+<ul>
+<li><a href="queries/drafting_clip_outline.html"><code>drafting_clip_outline</code></a>: Gives what a 2D sketch takes of a drafting clip, in millimeters: its base point, its curves and texts as polylines and its lone points, those it takes as construction geometry apart, for a Paste…</li></ul>
+<h3 id="2d-drafting--drafting_dynamic_blocks">2D drafting › <code>drafting_dynamic_blocks</code></h3>
+<ul>
+<li><a href="queries/drafting_dynamic_blocks.html"><code>drafting_dynamic_blocks</code></a>: Lists a drawing's 2D drafting dynamic blocks: their nodes, the parameters (kind, name, label, value list) and actions MitCad decodes, the visibility states with the entities each shows, and for the…</li></ul>
+<h3 id="2d-drafting--drafting_purgeable">2D drafting › <code>drafting_purgeable</code></h3>
+<ul>
+<li><a href="queries/drafting_purgeable.html"><code>drafting_purgeable</code></a>: Lists what a purge of every kind would remove from a drawing, round after round, the drawing left as it is: unused layers, line types, styles and blocks, empty groups, zero-length geometry and empty…</li></ul>
+<h3 id="2d-drafting--drafting_mtext_format">2D drafting › <code>drafting_mtext_format</code></h3>
+<ul>
+<li><a href="queries/drafting_mtext_format.html"><code>drafting_mtext_format</code></a>: Turns a multiline text's codes, as a command takes them, into paragraphs with their properties and spans with their formats, as the in-place editor shows them; reads no drawing.</li></ul>
+<h3 id="2d-drafting--drafting_mtext_codes">2D drafting › <code>drafting_mtext_codes</code></h3>
+<ul>
+<li><a href="queries/drafting_mtext_codes.html"><code>drafting_mtext_codes</code></a>: Turns paragraphs as drafting_mtext_format gives them back into the codes of a multiline text, as a command takes them; reads no drawing.</li></ul>
+<h3 id="2d-drafting--2d-drafting-named-views--drafting_named_views">2D drafting › 2D drafting: named views › <code>drafting_named_views</code></h3>
+<ul>
+<li><a href="queries/drafting_named_views.html"><code>drafting_named_views</code></a>: Lists a drawing's 2D drafting named views: each one's name, space (the model space or a sheet's paper space), middle, height, width and window, twist, saved UCS, category, description and layer…</li></ul>
+<h3 id="2d-drafting-live-previews-of-the-running-command--drafting_preview">2D drafting: live previews of the running command › <code>drafting_preview</code></h3>
+<ul>
+<li><a href="queries/drafting_preview.html"><code>drafting_preview</code></a>: Gives what the running drafting command's next step would add, change and remove with the pointer as its value (a point, a distance or angle from the base point, or the entity under it), drawn as the…</li></ul>
+<h3 id="2d-drafting-the-model-space-on-a-sheet--drafting_viewport_fit-query">2D drafting: the model space on a sheet › <code>drafting_viewport_fit</code> query</h3>
+<ul>
+<li><a href="queries/drafting_viewport_fit.html"><code>drafting_viewport_fit</code></a>: Gives the scale (sheet millimetres per model millimetre) and the place at which a window of a drawing's model space fits a frame on a sheet, as drafting_add_viewport's fit takes it, without changing the design.</li></ul>
+<h3 id="2d-drafting-the-model-space-on-a-sheet--drafting_extents-query">2D drafting: the model space on a sheet › <code>drafting_extents</code> query</h3>
+<ul>
+<li><a href="queries/drafting_extents.html"><code>drafting_extents</code></a>: Gives the extents of a drawing's model space, or of a sheet's paper space: two corners round what its entities take, null for an empty space.</li></ul>
+<h3 id="display-states-1">Display States</h3>
+<ul>
+<li><a href="queries/display_states.html"><code>display_states</code></a>: Lists the design's Display States: each saved display with its shown kinds, Isolate, folder eyes and light bulbs, and the named views that bring it.</li></ul>
 <h2 id="feature-types">Feature types</h2>
 <ul>
 <li><a href="features/align.html"><code>align</code></a>: An align moves bodies rigidly so that a point, an axis or a plane of theirs lands on another; it keeps the geometry, so the alignment follows edits.</li>
@@ -1397,9 +1706,9 @@
 <li><a href="features/composite_curve.html"><code>composite_curve</code></a>: <code>composite_curve</code> joins existing curves of several sources end to end into one curve feature: curves of planar and 3D sketches, named and free edges of one body or several, and whole curve features…</li>
 <li><a href="features/cone.html"><code>cone</code></a>: Solid primitives: a box, a cylinder, a cone or frustum, a sphere and a torus, placed on a plane or by <code>at</code>, made as a new body or joined to, cut from or intersected with bodies.</li>
 <li><a href="features/constraint_set.html"><code>constraint_set</code></a>: The feature type <code>constraint_set</code>.</li>
-<li><a href="features/construction_axis.html"><code>construction_axis</code></a>: Named <code>Plane1</code>, <code>Axis1</code>, <code>Point1</code>; they make no bodies.</li>
-<li><a href="features/construction_plane.html"><code>construction_plane</code></a>: Named <code>Plane1</code>, <code>Axis1</code>, <code>Point1</code>; they make no bodies.</li>
-<li><a href="features/construction_point.html"><code>construction_point</code></a>: Named <code>Plane1</code>, <code>Axis1</code>, <code>Point1</code>; they make no bodies.</li>
+<li><a href="features/construction_axis.html"><code>construction_axis</code></a>: An axis where two planes meet, here the origin planes XY and XZ (the X axis):</li>
+<li><a href="features/construction_plane.html"><code>construction_plane</code></a>: An axis where two planes meet, here the origin planes XY and XZ (the X axis):</li>
+<li><a href="features/construction_point.html"><code>construction_point</code></a>: An axis where two planes meet, here the origin planes XY and XZ (the X axis):</li>
 <li><a href="features/coordinate_system.html"><code>coordinate_system</code></a>: <code>coordinate_system</code> is construction geometry: a frame with its origin at a point and its axes along edges, axes or faces, for sketches, joints, Align and exports.</li>
 <li><a href="features/curve_on_face.html"><code>curve_on_face</code></a>: <code>curve_on_face</code> makes a free curve through fit points on one face, or on several faces of one body that meet at edges, as one curve:</li>
 <li><a href="features/curve_through_points.html"><code>curve_through_points</code></a>: <code>curve_through_points</code> makes a curve feature through points taken in order, without a sketch: rails for surfaces, routes for pipes and cables.</li>
@@ -1526,6 +1835,7 @@
 <li><a href="features/thread.html"><code>thread</code></a>: A modelled thread's new faces (flanks, crests and roots) are <code>thread(&lt;face&gt;)</code>, the chamfers' cones <code>thread_chamfer_low(&lt;face&gt;)</code> and <code>thread_chamfer_high(&lt;face&gt;)</code> (the low and high end along the axis…</li>
 <li><a href="features/torus.html"><code>torus</code></a>: Solid primitives: a box, a cylinder, a cone or frustum, a sphere and a torus, placed on a plane or by <code>at</code>, made as a new body or joined to, cut from or intersected with bodies.</li>
 <li><a href="features/trim_surface.html"><code>trim_surface</code></a>: A surface body cut by <code>tool</code> and only the pieces kept that the <code>keep</code> points (mm, the component's coordinates; at least one) pick, the piece nearest each.</li>
+<li><a href="features/tube.html"><code>tube</code></a>: A tube: a cylinder less a coaxial cylinder of its inner diameter, placed, sized and operated as the cylinder of <a href="topics/feature-definitions.html#box-cylinder-cone-sphere-torus">box, cylinder, cone, sphere, torus</a> is.</li>
 <li><a href="features/unstitch.html"><code>unstitch</code></a>: A body taken apart into surface bodies: each face in <code>faces</code> its own new body (<code>&lt;feature&gt;.b0</code>, <code>.b1</code>, … in the order named) and the faces left one surface body that keeps the body's id.</li>
 <li><a href="features/untrim_surface.html"><code>untrim_surface</code></a>: A face restored towards its surface: <code>holes</code> (the default) takes its holes away, <code>outer</code> puts its outer boundary back at the surface's own bounds (a surface without bounds, such as a plane or a…</li>
 <li><a href="features/web.html"><code>web</code></a>: Mesh bodies are refused as participants (<a href="topics/feature-definitions.html#mesh-bodies-in-surface-operations">Mesh bodies in surface operations</a>).</li>
@@ -1578,6 +1888,10 @@
 <li><a href="topics/sketch-commands.html">Sketch commands</a></li>
 <li><a href="topics/sketch-queries.html">Sketch queries</a></li>
 <li><a href="topics/dragging-an-ellipses-rim.html">Dragging an ellipse's rim</a></li>
+<li><a href="topics/separating-a-joint.html">Separating a joint</a></li>
+<li><a href="topics/simplify-spline.html">Simplify Spline</a></li>
+<li><a href="topics/sketch-fillet-on-a-mirrored-arc.html">Sketch Fillet on a mirrored arc</a></li>
+<li><a href="topics/one-sketch-per-dxf-layer.html">One sketch per DXF layer</a></li>
 <li><a href="topics/profiles.html">Profiles</a></li>
 <li><a href="topics/projections.html">Projections</a></li>
 <li><a href="topics/geometry-of-other-components.html">Geometry of other components</a></li>
@@ -1611,15 +1925,26 @@
 <li><a href="topics/continuity-analysis.html">Continuity analysis</a></li>
 <li><a href="topics/check-geometry.html">Check geometry</a></li>
 <li><a href="topics/cancelling-long-analyses.html">Cancelling long analyses</a></li>
+<li><a href="topics/another-components-origin-planes-and-axes-in-a-construction-plane.html">Another component's origin planes and axes in a construction plane</a></li>
 <li><a href="topics/bodies.html">Bodies</a></li>
 <li><a href="topics/splits.html">Splits</a></li>
+<li><a href="topics/points-of-a-move-on-edges-and-faces-and-the-middle-of-what-moves.html">Points of a move on edges and faces, and the middle of what moves</a></li>
+<li><a href="topics/tool-bodies-a-join-leaves-apart.html">Tool bodies a join leaves apart</a></li>
+<li><a href="topics/fillet-welds-round-curved-faces.html">Fillet welds round curved faces</a></li>
+<li><a href="topics/the-tube-primitive-tube.html">The tube primitive: tube</a></li>
 <li><a href="topics/surface-modelling.html">Surface modelling</a></li>
 <li><a href="topics/silhouettes-of-free-form-faces.html">Silhouettes of free-form faces</a></li>
 <li><a href="topics/the-face-merge-across-a-closed-surface.html">The face merge across a closed surface</a></li>
 <li><a href="topics/thicken-hides-its-surfaces.html">Thicken hides its surfaces</a></li>
+<li><a href="topics/form-one-edit-that-turns-and-moves.html">Form: one edit that turns and moves</a></li>
+<li><a href="topics/thickens-trace.html">Thicken's trace</a></li>
+<li><a href="topics/a-path-that-meets-itself-across-its-pieces.html">A path that meets itself across its pieces</a></li>
 <li><a href="topics/radius-dimensions-of-a-fillet-seen-from-the-side.html">Radius dimensions of a fillet seen from the side</a></li>
 <li><a href="topics/draft-refusals-past-features-at-the-drafted-faces-edge.html">Draft refusals past features at the drafted faces' edge</a></li>
 <li><a href="topics/a-concave-roundings-fill-run-on-past-its-end.html">A concave rounding's fill run on past its end</a></li>
+<li><a href="topics/narrow-faces-by-the-roundings-reach-at-each-place.html">Narrow faces by the rounding's reach at each place</a></li>
+<li><a href="topics/a-smaller-rounding-ridden-over-a-larger-one-to-a-fold.html">A smaller rounding ridden over a larger one to a fold</a></li>
+<li><a href="topics/a-rounding-larger-than-a-face-beside-its-edge.html">A rounding larger than a face beside its edge</a></li>
 <li><a href="topics/shell-where-an-edge-turns-back-and-nothing-can-follow-it.html">Shell where an edge turns back and nothing can follow it</a></li>
 <li><a href="topics/offset-face-lowering-a-face-between-walls.html">Offset Face lowering a face between walls</a></li>
 <li><a href="topics/offset-face-past-the-edge-of-a-narrowing-face-beside-it.html">Offset Face past the edge of a narrowing face beside it</a></li>
@@ -1636,6 +1961,9 @@
 <li><a href="topics/mounting-holes-of-hardware-fused-into-a-sheet.html">Mounting holes of hardware fused into a sheet</a></li>
 <li><a href="topics/a-modelled-thread-whose-face-does-not-fit-its-size.html">A modelled thread whose face does not fit its size</a></li>
 <li><a href="topics/holes-that-end-on-their-object.html">Holes that end on their object</a></li>
+<li><a href="topics/cosmetic-taper-pipe-threads-measured-on-their-cone.html">Cosmetic taper pipe threads measured on their cone</a></li>
+<li><a href="topics/cosmetic-threads-on-a-sheet-shown-flat.html">Cosmetic threads on a sheet shown flat</a></li>
+<li><a href="topics/tapped-holes-in-a-sheet-laid-flat-by-unfold.html">Tapped holes in a sheet laid flat by Unfold</a></li>
 <li><a href="topics/sheet-metal-bodies.html">Sheet-metal bodies</a></li>
 <li><a href="topics/sheet-walls-of-cuts-by-other-features.html">Sheet Walls of cuts by other features</a></li>
 <li><a href="topics/flat-pattern.html">Flat Pattern</a></li>
@@ -1662,6 +1990,8 @@
 <li><a href="topics/gravity.html">Gravity</a></li>
 <li><a href="topics/hanging-cables.html">Hanging cables</a></li>
 <li><a href="topics/movement-levels-of-components.html">Movement levels of components</a></li>
+<li><a href="topics/joints-and-motion-links-named-after-their-type.html">Joints and motion links named after their type</a></li>
+<li><a href="topics/moving-components-from-the-middle-of-a-rigid-group.html">Moving components from the middle of a rigid group</a></li>
 <li><a href="topics/linked-designs.html">Linked designs</a></li>
 <li><a href="topics/faces-of-a-linked-design-followed-when-it-is-read-again.html">Faces of a linked design followed when it is read again</a></li>
 <li><a href="topics/update-links-preview-and-re-attach.html">Update Link's preview and Re-attach</a></li>
@@ -1682,6 +2012,7 @@
 <li><a href="topics/mount-component.html">Mount Component</a></li>
 <li><a href="topics/mount-component-a-shaft-into-a-hole.html">Mount Component: a shaft into a hole</a></li>
 <li><a href="topics/paths-along-curves-of-another-component.html">Paths along curves of another component</a></li>
+<li><a href="topics/the-linked-parameter-beside-a-driven-dimension.html">The linked parameter beside a driven dimension</a></li>
 <li><a href="topics/drawings-in-the-design.html">Drawings in the design</a></li>
 <li><a href="topics/drawing-settings.html">Drawing settings</a></li>
 <li><a href="topics/sheets.html">Sheets</a></li>
@@ -1723,6 +2054,13 @@
 <li><a href="topics/a-tables-header-row-at-the-bottom-and-its-headers-style.html">A table's header row at the bottom and its headers' style</a></li>
 <li><a href="topics/a-drawing-table-without-a-title.html">A drawing table without a title</a></li>
 <li><a href="topics/linear-dimensions-parallel-or-perpendicular-to-an-edge.html">Linear dimensions parallel or perpendicular to an edge</a></li>
+<li><a href="topics/text-styles-and-custom-tables-on-drawings.html">Text styles and custom tables on drawings</a></li>
+<li><a href="topics/a-dimensions-end-hidden-and-a-radiuss-half.html">A dimension's end hidden, and a radius's half</a></li>
+<li><a href="topics/a-long-table-split-into-blocks-side-by-side.html">A long table split into blocks side by side</a></li>
+<li><a href="topics/tables-docked-to-the-frame-and-the-title-block.html">Tables docked to the frame and the title block</a></li>
+<li><a href="topics/annotations-of-what-is-drawn-on-the-sheet.html">Annotations of what is drawn on the sheet</a></li>
+<li><a href="topics/table-formats-kept-in-the-sheet-template.html">Table formats kept in the sheet template</a></li>
+<li><a href="topics/notes-and-balloons-on-what-is-drawn-on-the-sheet-and-drags-that-snap.html">Notes and balloons on what is drawn on the sheet, and drags that snap</a></li>
 <li><a href="topics/import-and-export.html">Import and export</a></li>
 <li><a href="topics/mesh-tools-for-reverse-engineering.html">Mesh tools for reverse engineering</a></li>
 <li><a href="topics/point-clouds.html">Point clouds</a></li>
@@ -1804,6 +2142,8 @@
 <li><a href="topics/cell-grid.html">Cell Grid</a></li>
 <li><a href="topics/cuts-that-keep-a-solid-inside-the-tool-and-thin-walls-along-it.html">Cuts that keep a solid inside the tool, and thin walls along it</a></li>
 <li><a href="topics/a-slots-floor-rounded-past-a-wall-low-over-a-stretch.html">A slot's floor rounded past a wall low over a stretch</a></li>
+<li><a href="topics/a-frame-along-sketch-lines.html">A frame along sketch lines</a></li>
+<li><a href="topics/a-sketchs-region-as-a-profiles-section.html">A sketch's region as a profile's section</a></li>
 <li><a href="topics/visibility-and-display.html">Visibility and display</a></li>
 <li><a href="topics/acknowledged-warnings.html">Acknowledged warnings</a></li>
 <li><a href="topics/named-views.html">Named views</a></li>
@@ -1822,10 +2162,18 @@
 <li><a href="topics/new-designs-from-an-agent-document_new.html">New designs from an agent: document_new</a></li>
 <li><a href="topics/line-art-of-the-design-model_renders-svg.html">Line art of the design: model_render's SVG</a></li>
 <li><a href="topics/a-saved-conversation-kept-outside-the-project.html">A saved conversation kept outside the project</a></li>
-<li><a href="topics/a-saved-conversation-kept-outside-the-project-mitcad-cloud-and-a-restore.html">A saved conversation kept outside the project: MitCad Cloud and a restore</a></li></ul>
+<li><a href="topics/a-saved-conversation-kept-outside-the-project-mitcad-cloud-and-a-restore.html">A saved conversation kept outside the project: MitCad Cloud and a restore</a></li>
+<li><a href="topics/display-states.html">Display States</a></li>
+<li><a href="topics/2d-drafting.html">2D drafting</a></li>
+<li><a href="topics/2d-drafting-a-long-multiline-text-panned.html">2D drafting: a long multiline text panned</a></li>
+<li><a href="topics/2d-drafting-a-dimensions-pick-area.html">2D drafting: a dimension's pick area</a></li>
+<li><a href="topics/2d-drafting-live-previews-of-the-running-command.html">2D drafting: live previews of the running command</a></li>
+<li><a href="topics/2d-drafting-what-new-entities-take-the-drawing-panels-defaults.html">2D drafting: what new entities take, the drawing panel's defaults</a></li>
+<li><a href="topics/2d-drafting-a-dimension-by-clicking-the-line.html">2D drafting: a dimension by clicking the line</a></li>
+<li><a href="topics/2d-drafting-the-model-space-on-a-sheet.html">2D drafting: the model space on a sheet</a></li></ul>
 </div>
 </main>
-<footer>Generated from the sources of MitCad 0.93.0.</footer>
+<footer>Generated from the sources of MitCad 0.94.0.</footer>
 <script src="search-index.js"></script>
 <script src="search.js"></script>
 </body>

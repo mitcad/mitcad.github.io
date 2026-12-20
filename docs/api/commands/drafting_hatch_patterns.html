@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>drafting_hatch_patterns – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.94.0</span></header>
+<main>
+<h1 id="drafting_hatch_patterns"><code>drafting_hatch_patterns</code></h1>
+<p>Reads the user's hatch pattern file, a .pat definition file (*NAME, description; then angle, x, y, dx, dy[, dashes] lines in millimetres; ; starts a comment): its patterns are found before MitCad's own of the same name, replacing the file read before.</p>
+<p>A command of <a href="../topics/2d-drafting.html#drafting_hatch_patterns">2D drafting › <code>drafting_hatch_patterns</code></a>. Run as <code>{&quot;cmd&quot;: &quot;drafting_hatch_patterns&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>text</code></td><td>string</td><td></td><td></td><td>yes</td><td>The pattern file's text</td></tr>
+</tbody></table></div>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;drafting_hatch_patterns&quot;,
+  &quot;text&quot;: &quot;*BRICKS, my bricks\n0, 0,0, 0,6\n90, 0,0, 6,6, 6,-6\n&quot;
+}</code></pre>
+<h2 id="result">Result</h2>
+<p>problems (each line it could not read, in words), user (the file's patterns) and patterns (every pattern name there is now).</p>
+<h2 id="in-the-reference">In the reference</h2>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;drafting_hatch_patterns&quot;, &quot;text&quot;: &quot;*BRICKS, my bricks\n0, 0,0, 0,6\n90, 0,0, 6,6, 6,-6\n&quot;}</code></pre>
+<ul>
+<li><code>text</code>: the file's text. A pattern starts with a line <code>*NAME, description</code>; each of its lines is <code>angle, x, y, dx, dy</code> and then its dashes (a positive length drawn, a negative one a gap, 0 a dot), in millimeters and degrees; <code>;</code> starts a comment. On a drawing in another unit the lengths are scaled to it, as MitCad's own patterns are.</li>
+<li>The file replaces the one read before (an empty text drops the user's patterns). The patterns are the application's, for every design; nothing in the design changes (no undo step).</li>
+<li>A line that cannot be read is left out and said in <code>problems</code>, in words: <code>Line 3 of the pattern file is no “angle, x, y, dx, dy” line.</code>, a line before the first pattern's name, a pattern without a name or without lines, lines no distance apart. The rest of the file is read.</li>
+<li>Answer: <code>problems</code>, <code>user</code> (the names of the file's patterns) and <code>patterns</code> (every pattern name there is now: <code>SOLID</code>, <code>_USER</code>, MitCad's own, then the user's that are not MitCad's).</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.94.0.</footer>
+</body>
+</html>

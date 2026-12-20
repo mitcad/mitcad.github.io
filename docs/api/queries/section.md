@@ -16,7 +16,15 @@ The fields as the reference lists them; a blank Required means it does not say.
 
 ## Example
 
-The reference has no example of it.
+```json
+{
+  "bodies": [
+    "F2.b0"
+  ],
+  "plane": "xz",
+  "query": "section"
+}
+```
 
 ## Result
 
@@ -58,4 +66,4 @@ Mesh bodies (triangles without surfaces, from STL, OBJ and the meshes of importe
 - [Section Analysis › Section Analysis off the UI thread](../topics/section-analysis.md#section-analysis-off-the-ui-thread)
 - [Section Analysis › Section Analysis past every body](../topics/section-analysis.md#section-analysis-past-every-body)
 - [Queries › welds](../topics/queries.md#welds)
-- [Feature definitions › pipe](../topics/feature-definitions.md#pipe)
+- [Fillet welds round curved faces](../topics/fillet-welds-round-curved-faces.md)

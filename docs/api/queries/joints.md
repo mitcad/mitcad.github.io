@@ -24,6 +24,7 @@ No fields.
 
 - [Notices](../topics/notices.md)
 - [Design policy](../topics/design-policy.md)
+- [Separating a joint](../topics/separating-a-joint.md)
 - [Gear Drive](../topics/gear-drive.md)
 - [Joints › Joint origins › Origins on a point aimed along a direction](../topics/joints.md#origins-on-a-point-aimed-along-a-direction)
 - [Joints › Joint commands and queries › What each side of a joint is on](../topics/joints.md#what-each-side-of-a-joint-is-on)
@@ -41,4 +42,3 @@ No fields.
 - [Assembly poses and positions › Positions of an assembly › Positions with flexible occurrences](../topics/assembly-poses-and-positions.md#positions-with-flexible-occurrences)
 - [Motion links › Motion link commands and queries](../topics/motion-links.md#motion-link-commands-and-queries)
 - [Movement levels of components](../topics/movement-levels-of-components.md)
-- [A whole design linked with its components › A new linked subassembly starts Flexible](../topics/a-whole-design-linked-with-its-components.md#a-new-linked-subassembly-starts-flexible)

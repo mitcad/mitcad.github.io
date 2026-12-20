@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>drafting_edit_viewport – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.94.0</span></header>
+<main>
+<h1 id="drafting_edit_viewport"><code>drafting_edit_viewport</code></h1>
+<p>Changes a model space viewport of a sheet, one undo step (Edit Model Space View): window (a new window, the scale kept: the frame follows about its place), scale (the window kept, the frame follows), zoom (a factor about the window's middle, the frame kept), pan (moves the window by model units), frame (a new frame on the sheet, the scale kept: the window follows, the model staying where it is on the sheet), place (moves the frame's middle). A viewport whose display is locked refuses window, scale, zoom, pan and frame; place moves it. Its paper space VIEWPORT follows. Result as drafting_add_viewport's.</p>
+<p>A command of <a href="../topics/2d-drafting-the-model-space-on-a-sheet.html#drafting_edit_viewport">2D drafting: the model space on a sheet › <code>drafting_edit_viewport</code></a>. Run as <code>{&quot;cmd&quot;: &quot;drafting_edit_viewport&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>drawing</code></td><td>string</td><td></td><td></td><td>yes</td><td>The drawing, by id (D1) or name</td></tr>
+<tr><td><code>view</code></td><td>integer</td><td></td><td></td><td>yes</td><td>The model space viewport's view id</td></tr>
+<tr><td><code>frame</code></td><td>array of array of number</td><td>mm</td><td></td><td>no</td><td>A new frame on the sheet (two opposite corners, millimetres)</td></tr>
+<tr><td><code>pan</code></td><td>array of number</td><td></td><td></td><td>no</td><td>Moves the window by these model units</td></tr>
+<tr><td><code>place</code></td><td>array of number</td><td>mm</td><td></td><td>no</td><td>A new place of the frame's middle on the sheet, millimetres</td></tr>
+<tr><td><code>scale</code></td><td>number</td><td>mm</td><td></td><td>no</td><td>A new scale, sheet millimetres per model millimetre (0.1 is 1:10)</td></tr>
+<tr><td><code>sheet</code></td><td>integer</td><td></td><td></td><td>no</td><td>The sheet (from 0) the view is on; found by view when left out</td></tr>
+<tr><td><code>window</code></td><td>array of array of number</td><td></td><td></td><td>no</td><td>A new window of the model space (two opposite corners, the drawing's unit)</td></tr>
+<tr><td><code>zoom</code></td><td>number</td><td></td><td></td><td>no</td><td>Zooms about the window's middle by this factor: 2 shows half the window twice as large</td></tr>
+</tbody></table></div>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;drafting_edit_viewport&quot;,
+  &quot;drawing&quot;: &quot;D1&quot;,
+  &quot;scale&quot;: 0.2,
+  &quot;view&quot;: 1
+}</code></pre>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;drafting_edit_viewport&quot;,
+  &quot;drawing&quot;: &quot;D1&quot;,
+  &quot;frame&quot;: [
+    [
+      100,
+      100
+    ],
+    [
+      160,
+      140
+    ]
+  ],
+  &quot;view&quot;: 1
+}</code></pre>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;drafting_edit_viewport&quot;,
+  &quot;drawing&quot;: &quot;D1&quot;,
+  &quot;pan&quot;: [
+    10,
+    0
+  ],
+  &quot;view&quot;: 1,
+  &quot;zoom&quot;: 2
+}</code></pre>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li><strong>Display Locked</strong> refuses <code>window</code>, <code>scale</code>, <code>zoom</code>, <code>pan</code> and <code>frame</code> in words (unlock it in the frame's Properties first); <code>place</code> moves a locked view.</li>
+<li>Refused in words as it is, and for a view that is not a model space viewport, nothing to change, a hidden view.</li>
+<li>A viewport whose display is locked refuses window, scale, zoom, pan and frame; place moves it.</li></ul>
+<h2 id="in-the-reference">In the reference</h2>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;drafting_edit_viewport&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;view&quot;: 1, &quot;scale&quot;: 0.2}
+{&quot;cmd&quot;: &quot;drafting_edit_viewport&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;view&quot;: 1,
+ &quot;frame&quot;: [[100, 100], [160, 140]]}
+{&quot;cmd&quot;: &quot;drafting_edit_viewport&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;view&quot;: 1, &quot;pan&quot;: [10, 0], &quot;zoom&quot;: 2}</code></pre>
+<ul>
+<li><code>view</code>: the model space viewport by its view id; <code>sheet</code> (optional) must be its sheet.</li>
+<li>What changes, in this order: <code>window</code> (a new window, the scale kept: the frame grows or shrinks about the place), <code>scale</code> (the window kept: the frame grows or shrinks about the place), <code>zoom</code> (a positive factor about the window's middle, the frame kept: 2 shows half the window twice as large), <code>pan</code> (<code>[dx, dy]</code> model units: the window moves so, the model the other way on the sheet), <code>frame</code> (two corners of a new frame on the sheet, the scale kept: the window becomes what the new frame covers, so the model stays where it is on the sheet and the place becomes the frame's middle), <code>place</code> (moves the frame, and the model in it, to a new middle). At least one; <code>frame</code> with neither <code>window</code> nor <code>place</code>.</li>
+<li><strong>Display Locked</strong> refuses <code>window</code>, <code>scale</code>, <code>zoom</code>, <code>pan</code> and <code>frame</code> in words (unlock it in the frame's Properties first); <code>place</code> moves a locked view.</li>
+<li>The view's <code>VIEWPORT</code> follows (its middle, width, height, view middle and view height); a view without one (a sheet whose <code>VIEWPORT</code>s were erased) gets one, as <code>drafting_add_viewport</code> makes it.</li>
+<li>One undo step, <code>Edit Model Space View</code>. Answer as <code>drafting_add_viewport</code>'s. Refused in words as it is, and for a view that is not a model space viewport, nothing to change, a hidden view.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.94.0.</footer>
+</body>
+</html>

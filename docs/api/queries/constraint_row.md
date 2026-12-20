@@ -20,7 +20,25 @@ The fields as the reference lists them; a blank Required means it does not say.
 
 ## Example
 
-The reference has no example of it.
+```json
+{
+  "a": {
+    "geometry": {
+      "body": "F2.b0",
+      "face": "F2:end_b"
+    },
+    "occurrence": "O1"
+  },
+  "b": {
+    "geometry": {
+      "body": "F2.b0",
+      "face": "F2:end_a"
+    },
+    "occurrence": "O2"
+  },
+  "query": "constraint_row"
+}
+```
 
 ## Result
 

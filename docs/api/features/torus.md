@@ -39,7 +39,7 @@ Lengths are in mm and angles in radians; every length, angle, count and factor i
 
 ## In the reference
 
-Solid primitives: a box, a cylinder, a cone or frustum, a sphere and a torus, placed on a plane or by `at`, made as a new body or joined to, cut from or intersected with bodies.
+Solid primitives: a box, a cylinder, a cone or frustum, a sphere and a torus, placed on a plane or by `at`, made as a new body or joined to, cut from or intersected with bodies. A cylinder with a bore is a `tube` ([The tube primitive](../topics/the-tube-primitive-tube.md)).
 
 ```json
 {"type": "box", "plane": "xy", "corner": [0, 0],

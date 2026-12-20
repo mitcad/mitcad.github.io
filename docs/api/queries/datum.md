@@ -14,7 +14,12 @@ The fields as the reference lists them; a blank Required means it does not say.
 
 ## Example
 
-The reference has no example of it.
+```json
+{
+  "query": "datum",
+  "uid": "F3"
+}
+```
 
 ## Result
 
@@ -48,7 +53,7 @@ The reference has no example of it.
 - [Annotations on drawing views](../topics/annotations-on-drawing-views.md)
 - [Annotations on drawing views › Picks on drawing views](../topics/annotations-on-drawing-views.md#picks-on-drawing-views)
 - [Annotations on drawing views › Picks on drawing views › What a click picks](../topics/annotations-on-drawing-views.md#what-a-click-picks)
+- [Annotations on drawing views › Colours, letters and hidden annotations](../topics/annotations-on-drawing-views.md#colours-letters-and-hidden-annotations)
 - [Drawing annotations' commands and queries › `drawing_pick`](../topics/drawing-annotations-commands-and-queries.md#drawing_pick)
 - [Drawing annotations' commands and queries › `drawing`](../topics/drawing-annotations-commands-and-queries.md#drawing)
 - [Point clouds › Survey point clouds](../topics/point-clouds.md#survey-point-clouds)
-- [Visibility and display › Display size of construction planes and axes](../topics/visibility-and-display.md#display-size-of-construction-planes-and-axes)

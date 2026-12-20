@@ -31,4 +31,5 @@ undo step `Hide Body1` / `Show Body1`, `Show Body1 When` with `expression`; the 
 - [Bindings: values from expressions](../topics/bindings-values-from-expressions.md)
 - [Feature definitions › thicken › Hiding the thickened surface bodies](../topics/feature-definitions.md#hiding-the-thickened-surface-bodies)
 - [Thicken hides its surfaces](../topics/thicken-hides-its-surfaces.md)
+- [Visibility and display › View › Show of the whole design](../topics/visibility-and-display.md#view--show-of-the-whole-design)
 - [Visibility and display › The eyes of a component's folders](../topics/visibility-and-display.md#the-eyes-of-a-components-folders)

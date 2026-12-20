@@ -10,7 +10,14 @@ The reference's text below describes its fields.
 
 ## Example
 
-The reference has no example of it.
+```json
+{
+  "bodies": [
+    "F2.b0"
+  ],
+  "query": "print_service_check"
+}
+```
 
 ## Result
 

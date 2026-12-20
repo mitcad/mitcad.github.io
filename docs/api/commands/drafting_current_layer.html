@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>drafting_current_layer – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.94.0</span></header>
+<main>
+<h1 id="drafting_current_layer"><code>drafting_current_layer</code></h1>
+<p>Makes a layer of a drawing's 2D drafting current, the layer new entities are drawn on, in one undo step: a layer by name or handle, or the layer of an entity (of sheet's paper space, else the model space). A frozen layer is refused.</p>
+<p>A command of <a href="../topics/2d-drafting.html#drafting_current_layer">2D drafting › <code>drafting_current_layer</code></a>. Run as <code>{&quot;cmd&quot;: &quot;drafting_current_layer&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>drawing</code></td><td>string</td><td></td><td></td><td>yes</td><td>The drawing, by id (D1) or name</td></tr>
+<tr><td><code>entity</code></td><td>string</td><td></td><td></td><td>no</td><td>An entity's handle (hexadecimal digits)</td></tr>
+<tr><td><code>layer</code></td><td>string</td><td></td><td></td><td>no</td><td>A layer, by name (any case) or handle</td></tr>
+<tr><td><code>sheet</code></td><td>integer</td><td></td><td></td><td>no</td><td>A sheet (from 0): the entities of its paper space; left out, of the drawing's model space</td></tr>
+</tbody></table></div>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;drafting_current_layer&quot;,
+  &quot;drawing&quot;: &quot;D1&quot;,
+  &quot;layer&quot;: &quot;Walls&quot;
+}</code></pre>
+<h2 id="result">Result</h2>
+<p>drawing, layer.</p>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li>Refused for a frozen layer.</li>
+<li>A frozen layer is refused.</li></ul>
+<h2 id="in-the-reference">In the reference</h2>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;drafting_current_layer&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;layer&quot;: &quot;Walls&quot;}
+{&quot;cmd&quot;: &quot;drafting_current_layer&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;entity&quot;: &quot;2A&quot;, &quot;sheet&quot;: 0}</code></pre>
+<ul>
+<li>The layer by name or handle, or an entity's layer (Make Layer of Selection Current; of <code>sheet</code>'s paper space, else the model space). Refused for a frozen layer. Answer: <code>drawing</code>, <code>layer</code>.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.94.0.</footer>
+</body>
+</html>

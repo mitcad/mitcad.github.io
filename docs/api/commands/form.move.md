@@ -37,3 +37,7 @@ A command of [Feature definitions › form › Form commands](../topics/feature-
 moved (the stored vertices that moved); undo step Move in <Form>.
 
 `moved`: the stored vertices that moved; undo step `Move in Form1`
+
+## Also described in
+
+- [Form: one edit that turns and moves](../topics/form-one-edit-that-turns-and-moves.md)

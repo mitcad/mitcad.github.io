@@ -15,7 +15,13 @@ The fields as the reference lists them; a blank Required means it does not say.
 
 ## Example
 
-The reference has no example of it.
+```json
+{
+  "id": "my_red",
+  "map": "base_color",
+  "query": "appearance_image"
+}
+```
 
 ## Result
 

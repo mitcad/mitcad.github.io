@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.94.0</span></header>
 <main>
 <h1 id="mount_preview"><code>mount_preview</code></h1>
 <p>Shows a component before it is inserted: its name and mount frames and, with a mount, where the placement would put it and the joint it would make, or why it is refused. Nothing changes.</p>
@@ -20,7 +20,11 @@
 </tbody></table></div>
 <p>The fields as the reference lists them; a blank Required means it does not say.</p>
 <h2 id="example">Example</h2>
-<p>The reference has no example of it.</p>
+<pre><code class="language-json">{
+  &quot;base&quot;: &quot;/project/designs&quot;,
+  &quot;path&quot;: &quot;board.mitcad&quot;,
+  &quot;query&quot;: &quot;mount_preview&quot;
+}</code></pre>
 <h2 id="result">Result</h2>
 <p>the part's <code>name</code> and <code>frames</code> (each <code>frame</code> in the part's coordinates, in those options; a grid's <code>system</code> and a foot's <code>systems</code>); with <code>mount</code> what the placement would do: <code>frame</code>, <code>kind</code>, <code>joint</code>, <code>target</code> (<code>occurrence</code>, <code>path</code>, <code>geometry</code>, <code>frame_override</code> and <code>name</code>: side <code>b</code>), <code>at</code> (where the frame goes, in the design), <code>placement</code> (rows, in the active component), <code>world</code> (4x4, in the design), <code>grid</code> (a foot's: <code>feature</code>, <code>occurrence</code>, <code>path</code>, <code>pitch</code>, <code>cells</code>, <code>cell</code>, <code>footprint</code>, <code>turns</code>, <code>covers</code>: its cells, <code>height</code>: the grid's free height (the number its value gives now) or null, <code>part_height</code>: how high the part reaches above its foot, its foot's <code>height</code> or measured, or null), <code>edge</code> (an edge placement, <a href="../topics/mount-frames.html#edge-to-edge">Edge to edge</a>; null for any other), <code>zones</code> (a foot aimed at a grid, also when refused: <a href="../topics/mount-frames.html#a-foots-cells-and-the-grids-zones">A foot's cells and the grid's zones</a>), or <code>problems</code> with the refusal (a part too tall for the grid's <code>height</code> too); nothing changes</p>
 <h2 id="refusals-and-errors">Refusals and errors</h2>
@@ -42,6 +46,6 @@
 <li><a href="../topics/mount-frames.html#origins-of-inserted-components">Mount frames › Origins of inserted components</a></li>
 <li><a href="../topics/mount-frames.html#a-foots-cells-and-the-grids-zones">Mount frames › A foot's cells and the grid's zones</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.93.0.</footer>
+<footer>Generated from the sources of MitCad 0.94.0.</footer>
 </body>
 </html>

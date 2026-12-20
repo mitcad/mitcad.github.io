@@ -20,7 +20,22 @@ The fields as the reference lists them; a blank Required means it does not say.
 
 ## Example
 
-The reference has no example of it.
+```json
+{
+  "points": [
+    [
+      0,
+      0
+    ],
+    [
+      10,
+      5
+    ]
+  ],
+  "query": "sketch_surface",
+  "sketch": "F3"
+}
+```
 
 ## Result
 

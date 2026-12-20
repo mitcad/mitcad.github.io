@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.94.0</span></header>
 <main>
 <h1 id="move"><code>move</code></h1>
 <p>A move moves bodies, and with <code>copy</code> moves copies of them, by a rigid motion; it also moves the 3D curves of earlier features.</p>
@@ -57,7 +57,7 @@
 <li><code>translate_xyz</code> (<code>x</code>, <code>y</code>, <code>z</code>): along the component's axes.</li>
 <li><code>translate_along</code> (<code>axis</code>, <code>distance</code>, optional <code>axis_occurrence</code>): along an axis (an edge's own direction).</li>
 <li><code>rotate</code> (<code>axis</code>, <code>angle</code>, optional <code>axis_occurrence</code>): about an axis, right-handed.</li>
-<li><code>point_to_point</code> (<code>from</code>, <code>to</code>, optional <code>from_occurrence</code>, <code>to_occurrence</code>, <code>along</code>): takes <code>from</code> onto <code>to</code> (<a href="../topics/feature-definitions.html#point-to-point-along-one-axis">Point to Point along one axis</a>).</li>
+<li><code>point_to_point</code> (<code>from</code>, <code>to</code>, optional <code>from_occurrence</code>, <code>to_occurrence</code>, <code>along</code>, <code>origin</code>): takes <code>from</code> onto <code>to</code> (<a href="../topics/feature-definitions.html#point-to-point-along-one-axis">Point to Point along one axis</a>); with <code>&quot;origin&quot;: &quot;middle&quot;</code> from the middle of what moves, without <code>from</code> (<a href="../topics/points-of-a-move-on-edges-and-faces-and-the-middle-of-what-moves.html">Points of a move on edges and faces, and the middle of what moves</a>).</li>
 <li><code>point_to_position</code> (<code>point</code>, <code>x</code>, <code>y</code>, <code>z</code>, optional <code>point_occurrence</code>): takes <code>point</code> to the position.</li>
 <li><code>frame_to_frame</code> (<code>from</code>, <code>to</code>): takes a start frame onto a target frame (<a href="../topics/feature-definitions.html#coordinate-system-to-coordinate-system">Coordinate System to Coordinate System</a>).</li></ul>
 <p>Distances, angles and coordinates are value slots: a number, a parameter's name or an expression. The <code>*_occurrence</code> fields say in which occurrence a point or an axis was picked (<a href="../topics/feature-definitions.html#points-and-axes-picked-in-other-components">Points and axes picked in other components</a>); they are written only when set.</p>
@@ -84,7 +84,7 @@
 <p><code>frame_to_frame</code> is the rigid motion that takes the start frame <code>from</code> onto the target frame <code>to</code>: its origin onto the target's origin and its X, Y and Z along the target's (a point at (x, y, z) in the start frame goes to (x, y, z) in the target frame). <code>move</code>, <code>move_occurrence</code> and <code>move_face</code> take it. Each frame is either</p>
 <ul>
 <li><code>coordinate_system</code>: a frame picked whole: the datum of a Coordinate System, a joint origin or a construction plane (<code>&quot;F5&quot;</code>), an origin plane (<code>&quot;xy&quot;</code>, its X and Y and normal) or a derived part's mount frame; or</li>
-<li><code>origin</code> with optional <code>z_axis</code> and <code>x_axis</code>, read as a <a href="../topics/feature-definitions.html#coordinate_system">coordinate_system</a> feature reads them: <code>origin</code> a point (a vertex, a construction, origin or sketch point, a circular edge's center), <code>z_axis</code> and <code>x_axis</code> an edge, an axis, a plane's or flat face's normal or a round face's axis (a straight edge pointing away from the origin), X turned square to Z, either left out for the component's own;</li></ul>
+<li><code>origin</code> with optional <code>z_axis</code> and <code>x_axis</code>, read as a <a href="../topics/feature-definitions.html#coordinate_system">coordinate_system</a> feature reads them: <code>origin</code> a point (a vertex, a construction, origin or sketch point, a circular edge's center, a sketch circle's center), <code>z_axis</code> and <code>x_axis</code> an edge, an axis, a plane's or flat face's normal, a round face's axis, a sketch circle's axis, a curve feature's straight curve (<code>{&quot;feature&quot;: &quot;F4&quot;}</code>) or a point, the direction from <code>origin</code> to it (a straight edge pointing away from the origin), X turned square to Z, either left out for the component's own (a frame of Move takes no <code>y_axis</code>);</li></ul>
 <p>and takes</p>
 <ul>
 <li><code>flip_z</code>, <code>flip_x</code> (false by default, left out of the definition): turn that axis round after it is found, Y following, so that the frame stays right-handed;</li>
@@ -137,6 +137,6 @@
 <h4 id="what-a-moves-preview-reports">What a move's preview reports</h4>
 <p>A preview of a <code>move</code> or <code>move_occurrence</code> whose motion is a <code>rotate</code>, <code>point_to_point</code> or <code>point_to_position</code> adds <code>motion</code>: what the motion was worked out from, in the feature's component's coordinates: <code>{&quot;type&quot;: &quot;rotate&quot;, &quot;origin&quot;: [x, y, z], &quot;direction&quot;: [x, y, z]}</code> (the axis it turns right-handed about, a unit direction), <code>{&quot;type&quot;: &quot;point_to_point&quot;, &quot;from&quot;: [...], &quot;to&quot;: [...]}</code> or <code>{&quot;type&quot;: &quot;point_to_position&quot;, &quot;point&quot;: [...]}</code>; a <code>free_values</code> motion about a picked point reports <code>{&quot;type&quot;: &quot;free_pivot&quot;, &quot;pivot&quot;: [x, y, z]}</code> for the panel's handles. The app's drag of the angle or the position moves the shown bodies by it without asking the model again, about the same axis as the result. A <code>move_face</code> reports it alike, from the same resolution of its <code>transform</code>, and so does a preview that failed after its motion was worked out (a motion that moves nothing, faces that cannot follow it), so that the app's Rotate ring keeps turning about the model's axis. A <code>frame_to_frame</code> motion reports none.</p>
 </main>
-<footer>Generated from the sources of MitCad 0.93.0.</footer>
+<footer>Generated from the sources of MitCad 0.94.0.</footer>
 </body>
 </html>

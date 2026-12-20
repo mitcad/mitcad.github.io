@@ -19,7 +19,27 @@ The fields as the reference lists them; a blank Required means it does not say.
 
 ## Example
 
-The reference has no example of it.
+```json
+{
+  "bodies": [
+    "F2.b0"
+  ],
+  "mode": "faces",
+  "query": "symmetry_check",
+  "references": [
+    {
+      "body": "F2.b0",
+      "face": "F2:end_a"
+    },
+    {
+      "body": "F2.b0",
+      "face": "F2:end_b"
+    }
+  ],
+  "tolerance": 0.01,
+  "triangles": false
+}
+```
 
 ## Result
 

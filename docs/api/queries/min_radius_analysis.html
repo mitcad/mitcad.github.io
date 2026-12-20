@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.94.0</span></header>
 <main>
 <h1 id="min_radius_analysis"><code>min_radius_analysis</code></h1>
 <p>Finds the faces of bodies whose radius of curvature is smaller than a limit, such as places a cutter cannot reach.</p>
@@ -23,13 +23,20 @@
 </tbody></table></div>
 <p>The fields as the reference lists them; a blank Required means it does not say.</p>
 <h2 id="example">Example</h2>
-<p>The reference has no example of it.</p>
+<pre><code class="language-json">{
+  &quot;bodies&quot;: [
+    &quot;F2.b0&quot;
+  ],
+  &quot;limit&quot;: 1,
+  &quot;query&quot;: &quot;min_radius_analysis&quot;,
+  &quot;triangles&quot;: false
+}</code></pre>
 <h2 id="result">Result</h2>
 <p><code>smallest</code> (mm, the smallest radius of all, null when no face bends), <code>at</code> (where it is, design coordinates), <code>body</code>, <code>body_name</code>, <code>face</code> (its face's name), <code>limit</code>, <code>under_count</code> and <code>under_area</code> (the faces under the limit, their exact area in mm²), <code>bodies</code>: [{<code>body</code>, <code>name</code>, <code>faces</code> (how many were analysed), <code>smallest</code>, <code>at</code>, <code>face</code>, <code>under_count</code>, <code>under_faces</code> (their names), <code>under_area</code>, <code>triangles</code>: the marked faces' triangles [[x, y, z, x, y, z, x, y, z], …]}]</p>
 <h2 id="also-described-in">Also described in</h2>
 <ul>
 <li><a href="../topics/long-live-queries-as-model-jobs.html">Long live queries as model jobs</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.93.0.</footer>
+<footer>Generated from the sources of MitCad 0.94.0.</footer>
 </body>
 </html>

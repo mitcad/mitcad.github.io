@@ -10,7 +10,17 @@ as `align_point_cloud`
 
 ## Example
 
-The reference has no example of it.
+```json
+{
+  "body": "F2.b0",
+  "faces": [
+    "F2:end(r{c1})"
+  ],
+  "name": "PointCloud1",
+  "query": "point_cloud_alignment",
+  "start": "shape"
+}
+```
 
 ## Result
 

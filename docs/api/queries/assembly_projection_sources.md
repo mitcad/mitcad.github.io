@@ -15,7 +15,28 @@ The fields as the reference lists them; a blank Required means it does not say.
 
 ## Example
 
-The reference has no example of it.
+```json
+{
+  "query": "assembly_projection_sources",
+  "requests": [
+    {
+      "body": "F2.b0",
+      "component": "C2",
+      "design": "/designs/part.mitcad",
+      "direction": [
+        0,
+        0,
+        1
+      ],
+      "edited": "O1",
+      "index": 0,
+      "occurrence": "O2",
+      "sketch": "F3",
+      "source": "F2:end_b"
+    }
+  ]
+}
+```
 
 ## Result
 

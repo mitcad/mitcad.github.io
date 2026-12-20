@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.94.0</span></header>
 <main>
 <h1 id="sketch_surface"><code>sketch_surface</code></h1>
 <p>Gives a sketch's points on the face it lies on, front and back, for the view and the pointer.</p>
@@ -26,7 +26,20 @@
 </tbody></table></div>
 <p>The fields as the reference lists them; a blank Required means it does not say.</p>
 <h2 id="example">Example</h2>
-<p>The reference has no example of it.</p>
+<pre><code class="language-json">{
+  &quot;points&quot;: [
+    [
+      0,
+      0
+    ],
+    [
+      10,
+      5
+    ]
+  ],
+  &quot;query&quot;: &quot;sketch_surface&quot;,
+  &quot;sketch&quot;: &quot;F3&quot;
+}</code></pre>
 <h2 id="result">Result</h2>
 <p>a sketch's points on its face and back, for the view and the pointer; always <code>surface</code> (as the <code>sketch</code> query's; on a plane <code>{&quot;kind&quot;: &quot;plane&quot;, &quot;frame&quot;: …}</code>, a sketch on a plane answering the same way on its plane); <code>points</code>: each <code>{&quot;at&quot;: [x, y, z], &quot;normal&quot;: […]}</code> (the face's outward normal there); <code>rays</code>: each <code>{&quot;hit&quot;: true, &quot;point&quot;: [u, v], &quot;at&quot;: […], &quot;normal&quot;: […], &quot;distance&quot;: d}</code> for the nearest place ahead where the ray meets the unbounded cylinder or cone (a cone's other nappe left out), else <code>{&quot;hit&quot;: false}</code>; <code>near</code>: each the sketch point of the face's point nearest to it, null on the axis (snaps to body vertices and edges); <code>curves</code>: each of the sketch's curves (those of <code>only</code> when given) <code>{&quot;id&quot;: &quot;c3&quot;, &quot;polyline&quot;: [[x, y, z], …], &quot;length&quot;: L}</code> on the face, in pieces at most <code>segment</code> long, with its length on the face; see <a href="../topics/sketch-commands.html#sketches-on-cylindrical-and-conical-faces">Sketches on cylindrical and conical faces</a> and, for general cones and cylinders, <a href="../topics/surface-modelling.html#sketches-on-general-cones-and-cylinders">Surface Loft to a point from curves or edges; sketches on general cones and cylinders</a></p>
 <h2 id="also-described-in">Also described in</h2>
@@ -34,6 +47,6 @@
 <li><a href="../topics/sketch-commands.html#sketches-on-cylindrical-and-conical-faces">Sketch commands › Sketches on cylindrical and conical faces</a></li>
 <li><a href="../topics/surface-modelling.html#sketches-on-general-cones-and-cylinders">Surface modelling › Sketches on general cones and cylinders</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.93.0.</footer>
+<footer>Generated from the sources of MitCad 0.94.0.</footer>
 </body>
 </html>

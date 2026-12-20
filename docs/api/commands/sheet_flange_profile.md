@@ -47,6 +47,7 @@ sketch, plane, added.
 
 ## Refusals and errors
 
+- Unchanged, it gives the flange as it was. (An overhang with a root of 0 runs along the bend line past the boundary, which a profile does not take: such a sketch is refused until its overhangs are stepped up from the bend line.)
 - A sketch that is not on a fixed or `flange_wall` plane of its own is refused.
 
 ## In the reference
@@ -62,7 +63,7 @@ Makes a flange's profile sketch on the wall where the flange puts it (Edit Profi
         "position":"inside"}}
 ```
 
-`def` is a `sheet_flange` definition as `add_feature` takes it (its values may be expressions), read against the sheet at the timeline marker (while a Flange is edited the marker stands just before it). The command adds a hidden `flange_wall` construction plane on the wall and a sketch on it (`Plane1`, `Sketch2`), both at the marker, before the flange, in one undo step `Add Sketch2 as a flange's profile`. The sketch holds the wall the flange's length and width give: a rectangle over the part of the boundary the bend covers (an overhang past the boundary's ends is left to the sketch), its two corners on the bend line fixed there, its sides vertical, its far side horizontal and its length along the wall a dimension (a flange without a wall starts with 10 mm).
+`def` is a `sheet_flange` definition as `add_feature` takes it (its values may be expressions), read against the sheet at the timeline marker (while a Flange is edited the marker stands just before it). The command adds a hidden `flange_wall` construction plane on the wall and a sketch on it (`Plane1`, `Sketch2`), both at the marker, before the flange, in one undo step `Add Sketch2 as a flange's profile`. The sketch holds the wall the flange's length and width give: a rectangle over the part of the boundary the bend covers, its two corners on the bend line fixed there, its sides vertical, its far side horizontal and its length along the wall a dimension (a flange without a wall starts with 10 mm). A width from the middle that passes the boundary's ends gives the wall as the flange builds it: the side on the bend line over the boundary, and beside it each overhang, stepped out at its root (the width's `root`, or the bend relief's depth) and reaching past the end up to the wall's length; 8 lines with both overhangs, 6 with one, each side but the one on the bend line vertical or horizontal, the wall's length the distance from the bend line to the far side. Unchanged, it gives the flange as it was. (An overhang with a root of 0 runs along the bend line past the boundary, which a profile does not take: such a sketch is refused until its overhangs are stepped up from the bend line.)
 
 For a `def` that has a `profile` already, the command makes that profile's plane a `flange_wall` plane (a fixed plane of an older design) with its stored frame where the definition's angle, radius and position put the wall, in one undo step `Move Plane1 onto the flange's wall`; nothing when it is such a plane there already. A sketch that is not on a fixed or `flange_wall` plane of its own is refused. Once the flange is in the timeline, the plane follows the flange as it is there.
 

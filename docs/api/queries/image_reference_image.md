@@ -14,7 +14,12 @@ The fields as the reference lists them; a blank Required means it does not say.
 
 ## Example
 
-The reference has no example of it.
+```json
+{
+  "name": "Image1",
+  "query": "image_reference_image"
+}
+```
 
 ## Result
 

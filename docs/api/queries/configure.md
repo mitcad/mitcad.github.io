@@ -10,7 +10,14 @@ the design's own options: `values` (optional: values to try, as `configure`'s, w
 
 ## Example
 
-The reference has no example of it.
+```json
+{
+  "query": "configure",
+  "values": {
+    "Length": 800
+  }
+}
+```
 
 ## Result
 

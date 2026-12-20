@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>drafting_match_properties – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.94.0</span></header>
+<main>
+<h1 id="drafting_match_properties"><code>drafting_match_properties</code></h1>
+<p>Match Properties: copies a source entity's properties onto entities of the same space, in one undo step: the general ones (layer, color, linetype, lineweight, linetype_scale, transparency, plot_style), or those named, the special ones too, each only between entities of the kinds that have it: text (a text's or multiline text's style and height; a text's width factor and oblique angle from a text), dimension (its style and overrides, laid out again), hatch (pattern, angle, scale and spacing, or the fill; its boundary stays), polyline (its width), viewport (its scale and frozen layers), table (its style), multileader (its style, leader type, arrow, landing, dogleg and gap). Entities on a locked layer are refused.</p>
+<p>A command of <a href="../topics/2d-drafting.html#drafting_match_properties">2D drafting › <code>drafting_match_properties</code></a>. Run as <code>{&quot;cmd&quot;: &quot;drafting_match_properties&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>drawing</code></td><td>string</td><td></td><td></td><td>yes</td><td>The drawing, by id (D1) or name</td></tr>
+<tr><td><code>handles</code></td><td>array of string</td><td></td><td></td><td>yes</td><td>Entities' handles (hexadecimal digits)</td></tr>
+<tr><td><code>source</code></td><td>string</td><td></td><td></td><td>yes</td><td>An entity's handle (hexadecimal digits)</td></tr>
+<tr><td><code>properties</code></td><td>array of one of <code>layer</code>, <code>color</code>, <code>linetype</code>, <code>lineweight</code>, <code>linetype_scale</code>, <code>transparency</code>, <code>plot_style</code>, <code>text</code>, <code>dimension</code>, <code>hatch</code>, <code>polyline</code>, <code>viewport</code>, <code>table</code>, <code>multileader</code></td><td></td><td></td><td>no</td><td>Which properties; left out, the general ones (layer to plot_style)</td></tr>
+<tr><td><code>sheet</code></td><td>integer</td><td></td><td></td><td>no</td><td>A sheet (from 0): the entities of its paper space; left out, of the drawing's model space</td></tr>
+</tbody></table></div>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;drafting_match_properties&quot;,
+  &quot;drawing&quot;: &quot;D1&quot;,
+  &quot;handles&quot;: [
+    &quot;2B&quot;
+  ],
+  &quot;properties&quot;: [
+    &quot;layer&quot;,
+    &quot;color&quot;
+  ],
+  &quot;source&quot;: &quot;2A&quot;
+}</code></pre>
+<h2 id="result">Result</h2>
+<p>drawing, handles, and not_copied: the named special properties no entity took (the source or every entity of another kind).</p>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li>Refused for an entity on a locked layer.</li>
+<li>Entities on a locked layer are refused.</li></ul>
+<h2 id="in-the-reference">In the reference</h2>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;drafting_match_properties&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;source&quot;: &quot;2A&quot;,
+ &quot;handles&quot;: [&quot;2B&quot;], &quot;properties&quot;: [&quot;layer&quot;, &quot;color&quot;]}</code></pre>
+<ul>
+<li>Copies the source's <code>layer</code>, <code>color</code>, <code>linetype</code>, <code>lineweight</code>, <code>linetype_scale</code>, <code>transparency</code> and <code>plot_style</code> (those named, else all) onto the entities. Refused for an entity on a locked layer.</li>
+<li><code>properties</code> takes the special properties of the command line's Match Properties too, copied as it copies them, each only between entities of the kinds that have it: <code>text</code> (a text's or multiline text's style and height; a text's width factor and oblique angle from a text), <code>dimension</code> (its style and overrides, laid out again), <code>hatch</code> (pattern, angle, scale and spacing, or the solid or gradient fill; its boundary stays), <code>polyline</code> (its width), <code>viewport</code> (its scale and frozen layers; its center and size stay), <code>table</code> (its style) and <code>multileader</code> (its style, leader type, arrow and arrow size, landing, dogleg and landing gap). Left out, <code>properties</code> is the general ones only. One undo step. Answer: <code>drawing</code>, <code>handles</code>; <code>not_copied</code> (when there are any) lists the named special properties no entity took, because the source or every entity is of a kind without them.</li></ul>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/2d-drafting.html#2d-drafting-the-command-lines-history-undo-and-redo-typed-line-type-match-properties-units-and-variables">2D drafting › 2D drafting: the command line's history, Undo and Redo typed, Line Type, Match Properties, Units and variables</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.94.0.</footer>
+</body>
+</html>

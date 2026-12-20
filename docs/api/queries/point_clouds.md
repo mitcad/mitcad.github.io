@@ -10,7 +10,11 @@ A query of [Point clouds](../topics/point-clouds.md). Asked as `{"query": "point
 
 ## Example
 
-The reference has no example of it.
+```json
+{
+  "query": "point_clouds"
+}
+```
 
 ## Result
 

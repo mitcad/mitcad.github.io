@@ -15,6 +15,7 @@ A command of [Sheets and title blocks › `edit_drawing_title_block`](../topics/
 | `sheet` | integer |  |  | no | The sheet, from 0 (default 0) |
 | `show_frame` | boolean |  |  | no | Whether the sheet's template draws its frame; as it is when left out |
 | `show_title_block` | boolean |  |  | no | Whether the sheet's template draws its title block, its fields and the revision table; as it is when left out. A sheet without a title block is refused unless this is true |
+| `table_formats` | object | mm |  | no | The template's tables' formats by kind, replacing them ({} for none); as they are when left out. Each is a table's settings as the drawing query lists them, without place, with height (its letters', mm). A new table of that kind on the sheet starts with it |
 
 ## Example
 
@@ -73,3 +74,5 @@ Classes: the model's.
 - [Views › Hidden views](../topics/views.md#hidden-views)
 - [Drawing annotations' commands and queries › `drawing`](../topics/drawing-annotations-commands-and-queries.md#drawing)
 - [Sheets and title blocks › `edit_drawing_title_block`](../topics/sheets-and-title-blocks.md#edit_drawing_title_block)
+- [Text styles and custom tables on drawings](../topics/text-styles-and-custom-tables-on-drawings.md)
+- [Table formats kept in the sheet template](../topics/table-formats-kept-in-the-sheet-template.md)

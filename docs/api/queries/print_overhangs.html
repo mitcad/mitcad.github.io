@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.94.0</span></header>
 <main>
 <h1 id="print_overhangs"><code>print_overhangs</code></h1>
 <p>Finds the faces of bodies that overhang more than an angle in a print direction, with their areas and triangles.</p>
@@ -23,7 +23,17 @@
 </tbody></table></div>
 <p>The fields as the reference lists them; a blank Required means it does not say.</p>
 <h2 id="example">Example</h2>
-<p>The reference has no example of it.</p>
+<pre><code class="language-json">{
+  &quot;bodies&quot;: [
+    &quot;F2.b0&quot;
+  ],
+  &quot;down&quot;: [
+    0,
+    0,
+    -1
+  ],
+  &quot;query&quot;: &quot;print_overhangs&quot;
+}</code></pre>
 <h2 id="result">Result</h2>
 <p><code>down</code> (unit), <code>angle</code>, <code>bodies</code>: [{<code>body</code>, <code>name</code>, <code>area</code> (mm²), <code>overhang_area</code> (mm²), <code>share</code> (0 to 1), <code>triangles</code>: [[x, y, z, x, y, z, x, y, z], …]}], <code>overhang_area</code>, <code>area</code> and <code>share</code> of all of them</p>
 <h2 id="in-the-reference">In the reference</h2>
@@ -35,6 +45,6 @@
 <li><a href="../topics/print-analysis.html">Print analysis</a></li>
 <li><a href="../topics/a-bodys-print-orientation.html">A body's print orientation</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.93.0.</footer>
+<footer>Generated from the sources of MitCad 0.94.0.</footer>
 </body>
 </html>

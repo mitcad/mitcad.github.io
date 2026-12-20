@@ -15,7 +15,32 @@ The fields as the reference lists them; a blank Required means it does not say.
 
 ## Example
 
-The reference has no example of it.
+```json
+{
+  "points": [
+    {
+      "x": 36,
+      "z": 0
+    },
+    {
+      "x": 36,
+      "z": -6
+    },
+    {
+      "angle": "90 deg",
+      "chamfer": true,
+      "corner": 1,
+      "x": 40
+    },
+    {
+      "angle": 180,
+      "z": -10
+    }
+  ],
+  "query": "cam_points_path",
+  "setup": 2
+}
+```
 
 ## Result
 

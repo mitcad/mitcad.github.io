@@ -8,6 +8,7 @@ A command of [Render settings › Render shots](../topics/render-settings.md#ren
 
 | Field | Type | Unit | Default | Required | Description |
 |---|---|---|---|---|---|
+| `display_state` | string or null |  |  | no | The display state whose bodies the image shows, by name, without applying it; null or left out: the bodies the design shows |
 | `eye` | array of number | mm |  | no | Where the camera is, mm |
 | `height` | number | mm |  | no | How much of the design the image shows: its height at the target, mm |
 | `id` | string |  |  | no | Its id (the next free shot<n> when left out) |

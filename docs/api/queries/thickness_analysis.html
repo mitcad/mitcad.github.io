@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.94.0</span></header>
 <main>
 <h1 id="thickness_analysis"><code>thickness_analysis</code></h1>
 <p>Gives the wall thickness behind every face of bodies, as colored pieces for the view, the thinnest and the thickest wall, and the walls under a minimum and over a maximum.</p>
@@ -25,7 +25,15 @@
 </tbody></table></div>
 <p>The fields as the reference lists them; a blank Required means it does not say.</p>
 <h2 id="example">Example</h2>
-<p>The reference has no example of it.</p>
+<pre><code class="language-json">{
+  &quot;bodies&quot;: [
+    &quot;F2.b0&quot;
+  ],
+  &quot;minimum&quot;: 1.5,
+  &quot;query&quot;: &quot;thickness_analysis&quot;,
+  &quot;rules&quot;: false,
+  &quot;triangles&quot;: false
+}</code></pre>
 <h2 id="result">Result</h2>
 <p><code>minimum</code>, <code>minimum_from</code>, <code>maximum</code> (null for none), <code>maximum_from</code>, <code>scale</code>, <code>low</code> and <code>high</code> (the colour scale's ends, mm), <code>thinnest</code> (mm) with <code>thinnest_at</code> (the sample point), <code>thinnest_to</code> (the other side), <code>thinnest_body</code> and <code>thinnest_body_name</code>, <code>thickest</code> likewise, <code>area</code> (mm²), <code>thin_area</code> and <code>thin_regions</code> (the walls under the minimum: their area and connected groups), <code>thick_area</code> and <code>thick_regions</code> (over the maximum; 0 without one), <code>bodies</code>: [{<code>body</code>, <code>name</code>, <code>area</code>, <code>thinnest</code>, <code>thinnest_at</code>, <code>thinnest_to</code>, <code>thickest</code>, <code>thickest_at</code>, <code>thickest_to</code>, <code>thin_area</code>, <code>thin_regions</code>, <code>thin_pieces</code>, <code>thick_area</code>, <code>thick_regions</code>, <code>thick_pieces</code>, <code>pieces</code> (their count), <code>mesh</code>: {<code>positions</code>: 9 numbers per piece, <code>values</code>: each piece's wall in mm, null where its ray met no other side}, <code>thin</code>: the walls under the minimum [[x, y, z, x, y, z, x, y, z], …]}]</p>
 <h2 id="refusals-and-errors">Refusals and errors</h2>
@@ -38,6 +46,6 @@
 <li><a href="../topics/long-live-queries-as-model-jobs.html">Long live queries as model jobs</a></li>
 <li><a href="../topics/thickness-analysis.html">Thickness analysis</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.93.0.</footer>
+<footer>Generated from the sources of MitCad 0.94.0.</footer>
 </body>
 </html>

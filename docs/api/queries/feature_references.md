@@ -14,7 +14,25 @@ The fields as the reference lists them; a blank Required means it does not say.
 
 ## Example
 
-The reference has no example of it.
+```json
+{
+  "def": {
+    "extent": {
+      "distance": 10,
+      "type": "distance"
+    },
+    "operation": "join",
+    "profiles": [
+      {
+        "region": "r{c1}",
+        "sketch": "F1"
+      }
+    ],
+    "type": "extrude"
+  },
+  "query": "feature_references"
+}
+```
 
 ## Result
 

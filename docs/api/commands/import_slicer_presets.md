@@ -20,7 +20,25 @@ The fields as the reference lists them; a blank Required means it does not say.
 
 ## Example
 
-The reference has no example of it.
+```json
+{
+  "cmd": "import_slicer_presets",
+  "dialect": "orcaslicer",
+  "folder": "/slicer/data",
+  "presets": [
+    {
+      "path": "/slicer/data/user/default/filament/Shop PLA.json",
+      "same_name": "copy"
+    }
+  ],
+  "printers": [
+    {
+      "nozzle": 0.4,
+      "printer": "Bench X"
+    }
+  ]
+}
+```
 
 ## Result
 
@@ -36,6 +54,13 @@ as `import_print_profile`'s (into the design `printers`, `processes`, `materials
 ## In the reference
 
 **Reviewed updates of a library's filaments.** `slicer_presets` with `into: "user"` and `review_updates: true` gives each matching filament preset an `update`: it names the destination material and lists its variants with current and incoming settings in My library and any active design copies. Passed as the preset's `review` with `same_name: "update_print_settings"` to `import_slicer_presets` (the `printers` filter chooses the variants), it updates those materials: an outdated review is refused, the changed materials come back in `updated`, and appearances, physical properties, other variants and settings absent from the incoming preset stay. The library and the active design share one undo step; an update with no differences leaves both untouched.
+
+A 3MF project's settings into the design, and a filament preset of an installed slicer, its path as the `slicer_presets` query lists it, for one printer and nozzle:
+
+```json
+{"cmd": "import_print_profile", "path": "plates/plate.3mf", "into": "design"}
+{"cmd": "import_slicer_presets", "dialect": "orcaslicer", "folder": "/slicer/data", "presets": [{"path": "/slicer/data/user/default/filament/Shop PLA.json", "same_name": "copy"}], "printers": [{"printer": "Bench X", "nozzle": 0.4}]}
+```
 
 **Headless MCP import.** `model_command` permits `import_print_profile` and `import_slicer_presets` into the design only (`into` omitted or `design`). `project` paths and library targets are refused. Source paths, including `folder`, selected presets and every inherited preset, must stay inside the configured workspace; relative paths start there. The live connection takes them by the same rules from the folders for designs ("Folders for designs"), its counterpart of the workspace: every source must lie in one of them with its links resolved, `..` is refused, and a relative path starts in the first folder; with no folder allowed, or a source outside them, the import is refused in words and reads nothing. There it is one undo step labelled `(agent)`, and the root chooses the printer and process read as Import from Slicer does. MCP reads neither installed slicer folders nor print libraries. For inherited JSON use `import_slicer_presets` with a copied data folder containing `user/<account>/` and/or `system/`; `import_print_profile` can infer this folder when its preset lies in the same layout. A standalone inherited JSON file or a missing base is refused. All array sources are checked before any entry runs, under the command memory guard. A whole call shares a limit of 4,096 file reads, 4,096 directory entries and 64 MiB of input bytes plus expanded preset snapshots, including repeated sources in an array. The package reader also bounds unpacked entries and reads archives in memory without extracting files.
 

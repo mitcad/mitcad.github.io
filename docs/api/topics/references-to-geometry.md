@@ -11,11 +11,12 @@ Every feature or query that takes a plane, an axis, a point, a face, a body or s
 | `{"body": "F2.b0", "edge": "E{…\|…}"}` | an edge; an axis (straight: along the edge's curve; circular: through the centre) or a point (a circle's centre, a line's middle) |
 | `{"body": "F2.b0", "vertex": "V{…\|…\|…}"}` | a vertex; a point |
 | `{"body": "F2.b0"}` | a body (a face feature's tool) |
-| `{"sketch": "F1", "curve": "c4"}` | a sketch curve; a line is an axis from its start to its end, a circle or an arc (where an axis is wanted: pattern, align, move) the axis through its centre normal to the sketch. `"curves": ["c1", "c3"]` several, neither all (a face feature's tool; open curves too) |
+| `{"sketch": "F1", "curve": "c4"}` | a sketch curve; a line is an axis from its start to its end, a circle or an arc (where an axis is wanted: pattern, align, move) the axis through its centre normal to the sketch, and where a point is wanted its centre (of a 3D sketch too). `"curves": ["c1", "c3"]` several, neither all (a face feature's tool; open curves too) |
 | `{"sketch": "F1", "point": "p3"}` | a sketch point |
 | `{"origin": [x, y, z], "normal": [x, y, z], "x_axis": [x, y, z]}` | a fixed plane (`x_axis` optional) |
 | `{"origin": [x, y, z], "direction": [x, y, z]}` | a fixed axis |
 | `{"point": [x, y, z]}` | a fixed point |
+| `{"feature": "F4"}` | a curve feature's curve as a line: where a line or an axis is wanted (a construction plane's, axis's or point's `line`, `line1`, `line2` or `edge`, a coordinate system's axes), taken when its curve is one straight piece (a Curve Through Points of two points made Straight, a Composite Curve or a Move of one line), from its start to its end. A curve of several pieces or a curved one is refused when the feature computes ("CurveThroughPoints3 is not one straight line"); a feature that makes no curve when it is added |
 
 - Frames: an origin plane has the frame above. A planar face and a fixed plane without `x_axis` have the model origin projected onto the plane as origin and the model X axis projected as x axis (Y when the plane faces ±X), with the face's outward normal; sketches on faces, mirror planes, primitives and extents to faces all use it.
 - The axes of cylinders, cones, tori and circular edges point along their largest component (+Z for a hole along Z).

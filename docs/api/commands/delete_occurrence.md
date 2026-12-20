@@ -29,6 +29,7 @@ deleted (features); notices for the cut-scope exclusions it dropped.
 
 - [Commands › Timeline and parameters](../topics/commands.md#timeline-and-parameters)
 - [Feature definitions › Assembly scope for Extrude Cut](../topics/feature-definitions.md#assembly-scope-for-extrude-cut)
+- [Splits › Mirrored components of asymmetric components](../topics/splits.md#mirrored-components-of-asymmetric-components)
 - [Components and occurrences](../topics/components-and-occurrences.md)
 - [Components and occurrences › Component commands and queries › Occurrences and placements in commands](../topics/components-and-occurrences.md#occurrences-and-placements-in-commands)
 - [Datums and patterns of components in an assembly › Release a copy from its pattern](../topics/datums-and-patterns-of-components-in-an-assembly.md#release-a-copy-from-its-pattern)

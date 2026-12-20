@@ -19,7 +19,16 @@ The fields as the reference lists them; a blank Required means it does not say.
 
 ## Example
 
-The reference has no example of it.
+```json
+{
+  "at": {
+    "done": 120,
+    "fraction": 0.5
+  },
+  "query": "cam_playback",
+  "setup": 1
+}
+```
 
 ## Result
 

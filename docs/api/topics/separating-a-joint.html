@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Separating a joint – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.94.0</span></header>
+<main>
+<h1 id="separating-a-joint">Separating a joint</h1>
+<p>Where the ends of two or more curves are one point (a <code>coincident</code> between two curve ends merged them, a curve was drawn from another's end, <code>sketch.extend</code>, <code>sketch.trim</code> or <code>sketch.break</code> joined them), the curves share that point, and nothing but undo would part them. <code>sketch.separate_point</code> parts them again:</p>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;sketch.separate_point&quot;, &quot;sketch&quot;: &quot;F1&quot;, &quot;point&quot;: &quot;p3&quot;}</code></pre>
+<div class="table"><table>
+<thead><tr><th>Command</th><th>Fields</th><th>Effect</th></tr></thead>
+<tbody>
+<tr><td><code>sketch.separate_point</code></td><td><code>point</code> (the shared point, or a curve's end that point-to-point <code>coincident</code> constraints hold at other curves' ends); <code>curves</code> (optional: only these curves get ends of their own)</td><td>each curve ending at <code>point</code> but the first (in the sketch's order) gets a new end point at the same place, and the point-to-point <code>coincident</code> constraints that hold other curves' ends at <code>point</code> are removed; with <code>curves</code>, only those curves are freed (the others keep the point; naming every curve there frees all but the first) and only the constraints that hold their ends go; result: <code>made</code> (the new points), <code>separated</code>, <code>notes</code>; one undo step (<code>Separate Joint in Sketch1</code>) and a work step <code>separate_point</code></td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>What goes where.</strong> A constraint or a dimension on the point goes with the end of the first curve of the joint it names (in the joint's order): a <code>tangent</code> of the second curve with another curve at the point goes to the second curve's new end. One that names no curve of the joint (a distance to another point, a point on another curve) stays on the point, the first curve's end. A <code>tangent</code> of two curves of the joint stays at the first one's end.</li>
+<li><strong>The answer.</strong> <code>separated</code>: <code>point</code>, <code>freed</code> (<code>{curve, point}</code> for each curve that got an end of its own), <code>released</code> (the <code>coincident</code> constraints removed), <code>moved</code> and <code>stayed</code> (the constraints and dimensions on the point that went with a freed curve's end or stayed). <code>notes</code> say the same in words for the status line (&quot;the joint was separated: a curve got an end of its own where the curves met&quot;, &quot;a constraint or dimension went with the end of the curve it names&quot;).</li>
+<li><strong>Refused</strong> in words for a point where nothing is joined (no other curve ends there and no <code>coincident</code> holds another curve's end there: &quot;nothing is joined at this point&quot;), for a curve in <code>curves</code> that does not end there, and for a shared point of projected geometry, of an offset that follows its source, of a pattern or of a block instance. The sketch's axis lines keep the origin and are never freed.</li>
+<li><strong>Split at Point.</strong> <code>sketch.break</code> with <code>mode</code> <code>point</code> at an end of the curve does the same where curves are joined there: <code>made</code> is the curve and <code>separated</code> the answer above. At a free end it is refused: &quot;the curve already ends there and nothing is joined there&quot;.</li>
+<li><strong>The joints.</strong> The <code>sketch</code> query lists <code>joints</code>: each point where the ends of two or more curves meet that <code>sketch.separate_point</code> separates, <code>{point, curves}</code> with the curves in the sketch's order (not the points of projected geometry, offsets, patterns or blocks, and not the axes' origin alone). Sketch mode draws the Coincident symbol at each; its selection item is <code>joint:&lt;point&gt;</code>, and Delete (the key or the context menu) sends <code>sketch.separate_point</code>. Separate ends that a <code>coincident</code> holds show that constraint's own symbol, whose Delete removes it.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.94.0.</footer>
+</body>
+</html>

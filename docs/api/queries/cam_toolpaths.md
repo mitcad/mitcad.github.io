@@ -15,7 +15,16 @@ The fields as the reference lists them; a blank Required means it does not say.
 
 ## Example
 
-The reference has no example of it.
+```json
+{
+  "operations": [
+    1,
+    2
+  ],
+  "query": "cam_toolpaths",
+  "setup": 1
+}
+```
 
 ## Result
 

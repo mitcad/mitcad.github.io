@@ -16,7 +16,21 @@ The fields as the reference lists them; a blank Required means it does not say.
 
 ## Example
 
-The reference has no example of it.
+```json
+{
+  "analysis": {
+    "bodies": [
+      "F2.b0"
+    ],
+    "direction": "z",
+    "stripes": 12,
+    "type": "zebra",
+    "width": 0.5
+  },
+  "geometry": false,
+  "query": "surface_analysis"
+}
+```
 
 ## Result
 

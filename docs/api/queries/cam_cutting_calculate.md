@@ -10,7 +10,13 @@ a tool's row: `tool` (as `cam_tool_put` takes it), `material`, `machine` (a desi
 
 ## Example
 
-The reference has no example of it.
+```json
+{
+  "operation": 2,
+  "query": "cam_cutting_calculate",
+  "setup": 1
+}
+```
 
 ## Result
 

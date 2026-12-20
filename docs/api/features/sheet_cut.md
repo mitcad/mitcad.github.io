@@ -121,7 +121,22 @@ Refused: no extent (`a straight sheet cut needs an extent`); a `stationary`, `se
  "profiles":[{"sketch":"F12","region":"r{c1}"}]}
 ```
 
-On the sheet of a [sheet_lofted_flange](../topics/feature-definitions.md#sheet_lofted_flange) the lofted flange is the fixed panel (`stationary` names it; left out with `straight`), and `open_bends` must be empty. A developed cut's sketch lies on the front or the back of a flat facet (else refused: `the cut's sketch does not lie on the front or the back of a flat facet of the lofted flange`), and its profiles are cut through the thickness at right angles to that facet. A straight cut sweeps the profiles along the sketch's normal, as on any sheet. Either way the sheet follows the result as for an ordinary feature's cut (holes, cut-outs, notches, walls at right angles through the sheet; the notch rules are in the `sheet_lofted_flange` entry, "Lofted Flange: holes, cuts and notches"); a cut the sheet does not take is refused in words, never kept as an overlay. A cut across a fold onto the next facet has slanted walls there and is refused. A second face is not taken (see "A second face" above).
+On the sheet of a [sheet_lofted_flange](../topics/feature-definitions.md#sheet_lofted_flange) the lofted flange is the fixed panel (`stationary` names it, also when it comes from a pick of any of its front or back faces: [sheet_reference](../topics/queries.md#sheet_reference); left out with `straight`), and `open_bends` must be empty. A developed cut's sketch lies on the front or the back of a flat facet (else refused: `the cut's sketch does not lie on the front or the back of a flat facet of the lofted flange`), and its profiles are cut through the thickness at right angles to that facet. A straight cut sweeps the profiles along the sketch's normal, as on any sheet. Either way the sheet follows the result as for an ordinary feature's cut (holes, cut-outs, notches, walls at right angles through the sheet; the notch rules are in the `sheet_lofted_flange` entry, "Lofted Flange: holes, cuts and notches"); a cut the sheet does not take is refused in words, never kept as an overlay. A cut across a fold onto the next facet has slanted walls there and is refused. A second face is not taken (see "A second face" above).
+
+#### Sheet Cut: on a contour roll's sheet
+
+```json
+{"type":"sheet_cut","body":"F3.b0","stationary":{"feature":"F3","slot":0},
+ "profiles":[{"sketch":"F6","region":"r{c1}"}]}
+{"type":"sheet_cut","body":"F3.b0","mode":"straight","extent":{"type":"through_all"},
+ "profiles":[{"sketch":"F8","region":"r{c1}"}]}
+```
+
+On the sheet of a [sheet_contour_roll](../topics/feature-definitions.md#sheet_contour_roll) of its own (not joined to a sheet's edge) the roll is the fixed panel (`stationary` names it, as a pick of its front or back face gives it; left out with `straight`). The sheet follows the cut as a lofted flange's does: the body is the cut's result, and the cut's walls met on the front are laid into the rolled blank by the chart's map (a straight edge as a line, others as a spline), so [flat_pattern](../topics/queries.md#flat_pattern) and `export_flat_pattern_dxf` show them. Holes and cuts of ordinary features through the roll's thickness (Hole, a cutting Extrude) are taken the same way.
+
+- A developed cut's sketch lies on the front or the back plane of a flat region of the roll, where a line of the profile lies at right angles to the axis (along a path, to the path's plane); its profiles are cut through the thickness at right angles to it. Else refused: `the cut's sketch does not lie on the front or the back of a flat region of the contour roll, where a line of its profile lies at right angles to its axis: a cut on its curved regions would not develop exactly`.
+- `open_bends` is refused (`a sheet cut on a contour roll's sheet opens no bends yet: …`), and so are a second face and a `stationary` of another feature (`… cuts the roll: pick a face of the roll`).
+- The cut's walls run through the thickness at right angles to the sheet (0.01 mm), else `a cut in a contour roll's sheet runs through its thickness at right angles to it: this one is slanted, or does not go through`; a cut that adds material, parts the sheet or takes it all is refused in words.
 
 #### Sheet Cut: To Plane
 

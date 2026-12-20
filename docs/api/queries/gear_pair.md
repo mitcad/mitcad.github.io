@@ -26,7 +26,18 @@ The fields as the reference lists them; a blank Required means it does not say.
 
 ## Example
 
-The reference has no example of it.
+```json
+{
+  "first": {
+    "axis": "F5"
+  },
+  "query": "gear_pair",
+  "ratio": 2,
+  "second": {
+    "axis": "F6"
+  }
+}
+```
 
 ## Result
 

@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.94.0</span></header>
 <main>
 <h1 id="cam_playback"><code>cam_playback</code></h1>
 <p>Gives the stock of a milling setup's program at any place (moves cut and the share of the next), forwards or backwards, from a session the model keeps: a new session's grid, stock, part and findings, then only the heights changed since the last answer, without changing the design.</p>
@@ -25,7 +25,14 @@
 </tbody></table></div>
 <p>The fields as the reference lists them; a blank Required means it does not say.</p>
 <h2 id="example">Example</h2>
-<p>The reference has no example of it.</p>
+<pre><code class="language-json">{
+  &quot;at&quot;: {
+    &quot;done&quot;: 120,
+    &quot;fraction&quot;: 0.5
+  },
+  &quot;query&quot;: &quot;cam_playback&quot;,
+  &quot;setup&quot;: 1
+}</code></pre>
 <h2 id="result">Result</h2>
 <p>A new session (<code>session</code> left out, not the model's, or the design changed): <code>{session, full: true, setup, work, grid, moves, operations: [{id, name, first, moves}], initial, heights, part, remaining, rapid_cuts (with </code>index<code>, the move's in the program), removed, keyframes: {count, interval, bytes}, at, tip}</code>; within it <code>{session, full: false, runs, at, tip}</code>, <code>runs</code> the nodes changed since its last answer (<code>0, -n</code> for unchanged). The stock is what a straight run to the place cuts, bit for bit; the session is built once (keyframes every 32 moves within 256 MB), reports progress and stops on cancel (docs/cam.md &quot;Simulation playback&quot;). A lathe setup (two axes, as <code>cam_timeline</code>): <code>turning: true</code>, <code>section</code> (the nodes' Z), <code>initial</code> and <code>heights</code> as <code>{inner, outer}</code> radii runs, <code>runs</code> the same way, <code>left</code>, <code>left_at</code>, <code>gouges</code>, <code>rapid_cuts</code> (<code>{message, operation, at}</code>), <code>zones</code> and <code>turret</code> per operation as <code>cam_simulate</code> gives them; the end is <code>cam_simulate</code>'s turned stock to the bit. Its <code>problems</code> are what the post gate checks (<a href="../topics/cam-posts-machines-and-tool-libraries.html#cam-the-post-gate">CAM: the post gate</a>)</p>
 <h2 id="also-described-in">Also described in</h2>
@@ -35,6 +42,6 @@
 <li><a href="../topics/cam-posts-machines-and-tool-libraries.html#cam-the-post-gate">CAM: posts, machines and tool libraries › CAM: the post gate</a></li>
 <li><a href="../topics/cam-tool-shapes-holders-machine-tables-and-fixtures.html">CAM: tool shapes, holders, machine tables and fixtures</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.93.0.</footer>
+<footer>Generated from the sources of MitCad 0.94.0.</footer>
 </body>
 </html>

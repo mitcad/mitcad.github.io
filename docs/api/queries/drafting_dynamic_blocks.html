@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>drafting_dynamic_blocks – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.94.0</span></header>
+<main>
+<h1 id="drafting_dynamic_blocks"><code>drafting_dynamic_blocks</code></h1>
+<p>Lists a drawing's 2D drafting dynamic blocks: their nodes, the parameters (kind, name, label, value list) and actions MitCad decodes, the visibility states with the entities each shows, and for the block references given the visibility state and each parameter's value.</p>
+<p>A query of <a href="../topics/2d-drafting.html#drafting_dynamic_blocks">2D drafting › <code>drafting_dynamic_blocks</code></a>. Asked as <code>{&quot;query&quot;: &quot;drafting_dynamic_blocks&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<p>The reference's text below describes its fields.</p>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;drawing&quot;: &quot;D1&quot;,
+  &quot;query&quot;: &quot;drafting_dynamic_blocks&quot;,
+  &quot;references&quot;: [
+    &quot;2A0&quot;
+  ]
+}</code></pre>
+<h2 id="in-the-reference">In the reference</h2>
+<pre><code class="language-json">{&quot;query&quot;: &quot;drafting_dynamic_blocks&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;references&quot;: [&quot;2A0&quot;]}</code></pre>
+<ul>
+<li><code>blocks</code>: each dynamic block (its block record's extension dictionary has <code>ACAD_ENHANCEDBLOCK</code>, an <code>ACAD_EVALUATION_GRAPH</code>): <code>block</code>, <code>name</code> (its <code>AcDbDynamicBlockTrueName</code>, else the block's), <code>guid</code>, <code>graph</code>, <code>read</code> (false: the nodes known by class only, for a DXF file or a drawing before R2010, whose layout no sample shows), <code>nodes</code> (the graph's, in its order: <code>handle</code>, <code>class</code>, <code>kind</code> <code>parameter</code>, <code>action</code>, <code>grip</code> or <code>other</code> by the class's ending, <code>name</code> (the first string), <code>strings</code>, the block's <code>entities</code> and the graph's other <code>nodes</code> it names), <code>visibility</code> (its visibility parameter: <code>node</code>, <code>name</code>, <code>label</code>, <code>description</code>, the <code>entities</code> it governs and its <code>states</code>, each with its <code>name</code>, <code>entities</code> and <code>nodes</code>), <code>parameters</code> and <code>actions</code> (those decoded: &quot;2D drafting: dynamic block values&quot;), <code>kept</code> (the classes whose own data stays as stored, with counts).</li>
+<li><code>references</code> (in the model space, or <code>sheet</code>'s paper space): for each handle given that is a dynamic block's reference, <code>reference</code>, <code>block</code> (the dynamic block), <code>name</code>, <code>representation</code> (the anonymous <code>*U</code> block it shows it as, tagged <code>AcDbBlockRepBTag</code>), <code>visibility_state</code> (from its <code>AcDbBlockRepresentation</code> records) and <code>values</code>.</li></ul>
+<p>The query looks at the drawing's objects, never at every entity.</p>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/2d-drafting-a-long-multiline-text-panned.html#2d-drafting-a-dynamic-blocks-parameters-held-but-not-read">2D drafting: a long multiline text panned › 2D drafting: a dynamic block's parameters held but not read</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.94.0.</footer>
+</body>
+</html>

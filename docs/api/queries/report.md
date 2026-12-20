@@ -37,3 +37,4 @@ No fields.
 - [Import and export › .3dm import](../topics/import-and-export.md#3dm-import)
 - [Import and export › .sldprt and .sldasm import](../topics/import-and-export.md#sldprt-and-sldasm-import)
 - [Print profiles › Import from a slicer](../topics/print-profiles.md#import-from-a-slicer)
+- [2D drafting › Measure, inquiry and the clipboard](../topics/2d-drafting.md#measure-inquiry-and-the-clipboard)

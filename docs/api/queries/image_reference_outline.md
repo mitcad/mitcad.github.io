@@ -18,7 +18,22 @@ The fields as the reference lists them; a blank Required means it does not say.
 
 ## Example
 
-The reference has no example of it.
+```json
+{
+  "at": [
+    0,
+    0,
+    0
+  ],
+  "pixels": [
+    1600,
+    1200
+  ],
+  "plane": "xy",
+  "query": "image_reference_outline",
+  "width": 400
+}
+```
 
 ## Result
 

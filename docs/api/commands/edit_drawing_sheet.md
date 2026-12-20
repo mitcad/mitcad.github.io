@@ -57,3 +57,4 @@ drawing, sheet.
 - [Drawing templates and revisions › Tests of templates and revisions](../topics/drawing-templates-and-revisions.md#tests-of-templates-and-revisions)
 - [How views are projected › Projected once, inside the command](../topics/how-views-are-projected.md#projected-once-inside-the-command)
 - [Sheets and title blocks › `edit_drawing_sheet`](../topics/sheets-and-title-blocks.md#edit_drawing_sheet)
+- [Table formats kept in the sheet template](../topics/table-formats-kept-in-the-sheet-template.md)

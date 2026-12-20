@@ -18,7 +18,29 @@ The fields as the reference lists them; a blank Required means it does not say.
 
 ## Example
 
-The reference has no example of it.
+```json
+{
+  "a": {
+    "joint": "F7",
+    "motion": "rz"
+  },
+  "b": {
+    "joint": "F8",
+    "motion": "tx"
+  },
+  "coupling": {
+    "radius": {
+      "geometry": {
+        "body": "F4.b0",
+        "face": "F4:side(c1)"
+      },
+      "occurrence": "O2"
+    },
+    "type": "rack_pinion"
+  },
+  "query": "motion_link_offset"
+}
+```
 
 ## Result
 

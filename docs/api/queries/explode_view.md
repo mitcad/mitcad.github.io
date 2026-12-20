@@ -16,7 +16,13 @@ The fields as the reference lists them; a blank Required means it does not say.
 
 ## Example
 
-The reference has no example of it.
+```json
+{
+  "name": "Explode1",
+  "query": "explode_view",
+  "time": 1.5
+}
+```
 
 ## Result
 

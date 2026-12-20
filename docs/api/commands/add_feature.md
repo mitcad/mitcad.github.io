@@ -15,6 +15,7 @@ A command of [Commands › Timeline and parameters](../topics/commands.md#timeli
 | `fit_faces` | boolean |  | `false` | no | A thread whose faces do not fit it gets them fitted in the same undo step |
 | `index` | integer |  |  | no | Inserted at this timeline position (the number of features before it) instead of at the marker |
 | `name` | string |  |  | no | The feature's name; default the type's next name (Extrude1) |
+| `name_by_kind` | boolean |  | `false` | no | A joint or motion link without a name is named after its type (Revolute1, RackPinion1) instead of Joint1 or MotionLink1; ignored for other features |
 | `pieces` | array of object |  |  | no | With uid: what the feature remembers of the pieces of its splits, as the design file keeps it (an exported script's split pieces keep their ids) |
 | `placement_sketch` | array of object |  |  | no | A hole only: the places of its holes on one face of a body (each like a hole's at placement: {"face": {"body", "face"}, "edge1", "offset1", "edge2", "offset2"}); a sketch on that face is added with a point at each place and its two distances as dimensions to the edges projected into it, and the hole on every point of that sketch, in one undo step (the reply names the sketch). Not with uid, after, index or fit_faces |
 | `shared` | one of `parameter`, `own` |  |  | no | With fit_faces: change a named parameter used elsewhere too (parameter) or give the dimension its own value (own) |

@@ -14,7 +14,22 @@ The fields as the reference lists them; a blank Required means it does not say.
 
 ## Example
 
-The reference has no example of it.
+```json
+{
+  "clearance": 6,
+  "first": [
+    {
+      "body": "F2.b0"
+    }
+  ],
+  "query": "minimum_distance",
+  "second": [
+    {
+      "occurrence": "O1"
+    }
+  ]
+}
+```
 
 ## Result
 

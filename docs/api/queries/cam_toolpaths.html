@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.94.0</span></header>
 <main>
 <h1 id="cam_toolpaths"><code>cam_toolpaths</code></h1>
 <p>Gives the toolpaths of a CAM setup's operations: their moves, tools, spindle speeds and cut lengths.</p>
@@ -21,7 +21,14 @@
 </tbody></table></div>
 <p>The fields as the reference lists them; a blank Required means it does not say.</p>
 <h2 id="example">Example</h2>
-<p>The reference has no example of it.</p>
+<pre><code class="language-json">{
+  &quot;operations&quot;: [
+    1,
+    2
+  ],
+  &quot;query&quot;: &quot;cam_toolpaths&quot;,
+  &quot;setup&quot;: 1
+}</code></pre>
 <h2 id="result">Result</h2>
 <p><code>{setup, work, operations: [{id, name, state, toolpath: {moves: [{kind: rapid | line | arc, to, feed, center, ccw}]}, tool, spindle_rpm, cut_length, duration, bounds, work_offset, resolved_bottom, bottom_source, warnings, error}], findings, spatial_checks_skipped, checks_partial, spindle_nose}</code>: computed when asked, in work coordinates (<code>work</code> places them in the model); <code>findings</code> the machine check's (<code>{message, operation, at}</code>) of the operations that computed, with <code>checks_partial: true</code> when an operation failed or the program cannot be built (<a href="../topics/cam-posts-machines-and-tool-libraries.html#cam-machines-and-the-machine-check">the machine check</a>); the readouts Simulate shows in <a href="../topics/cam-stock-simulation.html#simulates-readouts">Simulate's readouts</a></p>
 <h2 id="also-described-in">Also described in</h2>
@@ -38,6 +45,6 @@
 <li><a href="../topics/cam-the-sub-spindle.html#live-tools-on-the-sub-spindle">CAM: the sub-spindle › Live tools on the sub-spindle</a></li>
 <li><a href="../topics/cam-the-turrets-body-and-the-zones-in-the-lathe-check.html">CAM: the turret's body and the zones in the lathe check</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.93.0.</footer>
+<footer>Generated from the sources of MitCad 0.94.0.</footer>
 </body>
 </html>

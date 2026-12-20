@@ -15,7 +15,16 @@ The fields as the reference lists them; a blank Required means it does not say.
 
 ## Example
 
-The reference has no example of it.
+```json
+{
+  "bodies": [
+    "F2.b0",
+    "F5.b0"
+  ],
+  "min_volume": 0.001,
+  "query": "interference"
+}
+```
 
 ## Result
 
@@ -39,6 +48,7 @@ The `interference` query, a kept interference check and the `analysis_shape` req
 - [Interference](../topics/interference.md)
 - [Interference › Interference checks kept in the document](../topics/interference.md#interference-checks-kept-in-the-document)
 - [Feature definitions › Assembly scope for Extrude Cut](../topics/feature-definitions.md#assembly-scope-for-extrude-cut)
+- [Feature definitions › Pattern increments, boundary and overrides](../topics/feature-definitions.md#pattern-increments-boundary-and-overrides)
 - [Feature definitions › hole](../topics/feature-definitions.md#hole)
 - [Assembly paths](../topics/assembly-paths.md)
 - [Interference checks](../topics/interference-checks.md)

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cosmetic threads on a sheet shown flat – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.94.0</span></header>
+<main>
+<h1 id="cosmetic-threads-on-a-sheet-shown-flat">Cosmetic threads on a sheet shown flat</h1>
+<p>While a sheet-metal body is shown flat (its Flat Pattern item <code>shown</code> and <code>valid</code>: the view shows the developed solid in the folded body's place), the <code>threads</code> query also gives each of its threads where the Flat Pattern puts it: <code>flat</code> with its <code>start</code> and <code>end</code> on the developed solid, in the body's coordinates as <code>start</code> and <code>end</code> are. The thread's axis is carried with the planar panel whose material it crosses, as that panel is laid out flat (its chart coordinates and depth on the folded panel give the same point of the developed panel), so a tapped hole square to a flange lies at the hole in the flat sheet. <code>flat</code> is null where the Flat Pattern has no place for the thread: the material around it (5 % past a tapped hole's wall, inside a shaft's) is not all on one planar panel (a thread on a bend, or across a panel's edge), it runs along the sheet, or the pattern is laid flat by triangulation, whose points have no exact place. A body not shown flat (no Flat Pattern, one not shown or not valid) has no <code>flat</code>, and its threads are as before.</p>
+<pre><code class="language-json">{&quot;query&quot;: &quot;threads&quot;, &quot;cosmetic&quot;: true}</code></pre>
+<pre><code class="language-json">[{&quot;feature&quot;: &quot;F5&quot;, &quot;body&quot;: &quot;F3.b0&quot;, &quot;face&quot;: &quot;F5:hole0.wall&quot;, &quot;start&quot;: [5, 10, 10],
+  &quot;end&quot;: [3, 10, 10], &quot;flat&quot;: {&quot;start&quot;: [12.654866776461628, 10, -2],
+  &quot;end&quot;: [12.654866776461628, 10, 0]}}]</code></pre>
+<p>(the other fields of a thread left out). The view draws a thread's rings on a body shown flat from <code>flat</code> (none where it is null), at every placement of the body, and from <code>start</code> and <code>end</code> on a folded body; its log line <code>Cosmetic thread rings …</code> ends <code>, on the Flat Pattern</code> for rings drawn there. Modelled threads, punched forms on the Flat Pattern, drawings' Flat Pattern views and the Flat Pattern's geometry and DXF are unchanged. A body developed by Unfold in the timeline is measured on the body at the marker, as before: its threads are where their faces are found there.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.94.0.</footer>
+</body>
+</html>

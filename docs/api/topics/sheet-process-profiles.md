@@ -90,3 +90,15 @@ A cut sheet's part takes `marks` (`add_cut_sheet_parts` with the parts, `edit_cu
 ## Kerf compensation of cut sheets
 
 `add_cut_sheet` and `edit_cut_sheet` take `kerf` (mm, 0 to 10; 0 or left out: none); the `drawing` query of a cut sheet gives it. `export_cut_sheet` moves each loop's path half the kerf away from the material, outer loops out and holes in, so the beam leaves each part at its size: each piece is moved along its normals, a line as a line and an arc as an arc about its centre, other curves as the lines of their points; where two lines meet the corner is mitred, a mitre longer than four times the offset bevelled; where an arc meets another piece the path turns about the corner outside it, or both end where they cross inside it.
+
+## Arcs in a Contour Flange's chain
+
+A [sheet_contour](../topics/feature-definitions.md#sheet_contour)'s `curves` may hold a sketch arc between two of its lines: the arc is the bend at their corner. It has to be tangent to both lines at its ends, the chain running on along it, and to turn as they do (an arc at a chain's end, two arcs in a row, an arc that is not tangent or that runs the long way round are refused in words). The corner is the lines' virtual sharp and the arc is the bend's surface on the chain, so its inside radius is the arc's radius where the chain is the bend's inside (the material on the side away from the arc's centre) and the arc's radius less the thickness where the chain is its outside; with `side: center` the arc is the middle, the inside radius the arc's less half the thickness. An arc not larger than that is refused. The lines' panels are the lines as drawn; `radius` and the rules' bend radius shape only the corners where two lines meet. Panels and bends keep their slots by the lines and corners (an arc takes no slot of its own).
+
+```json
+{"type":"sheet_contour","rules":"F1","sketch":"F2","curves":["c3","c6","c8"],"width":50}
+```
+
+(`c3` a line from (0, 0) to (40, 0), `c6` a quarter arc of radius 10 about (40, 10) on to (50, 10), `c8` a line up to (50, 40): with the material on the right a bend of inside radius 10 at the corner (50, 0), panels 40 and 30.)
+
+The Contour Flange command's *Section* takes such arcs too; on an edge ([sheet_contour_flange](../topics/feature-definitions.md#sheet_contour_flange)) the section stays lines only. The `.sldprt` import reads a base flange whose profile draws an arc between its walls as such a chain.

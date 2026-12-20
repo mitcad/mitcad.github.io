@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.94.0</span></header>
 <main>
 <h1 id="face_run"><code>face_run</code></h1>
 <p>Tells how a face's walls continue and whether the face is a feature's moving end, for Press Pull.</p>
@@ -21,7 +21,11 @@
 </tbody></table></div>
 <p>The fields as the reference lists them; a blank Required means it does not say.</p>
 <h2 id="example">Example</h2>
-<p>The reference has no example of it.</p>
+<pre><code class="language-json">{
+  &quot;body&quot;: &quot;F2.b0&quot;,
+  &quot;face&quot;: &quot;F2:end_b&quot;,
+  &quot;query&quot;: &quot;face_run&quot;
+}</code></pre>
 <h2 id="result">Result</h2>
 <p><code>center</code> (its area centre) and <code>normal</code> (out of the material) of the face, <code>reach</code> (mm, how far its outline reaches from the centre at its farthest point: Scale's angle there is <code>atan(reach (end_scale - 1) / distance)</code>), <code>along</code>: <code>{&quot;kind&quot;: &quot;straight&quot;, &quot;direction&quot;}</code>, <code>{&quot;kind&quot;: &quot;turn&quot;, &quot;origin&quot;, &quot;axis&quot;, &quot;radius&quot;}</code> (the right hand turn about <code>axis</code> goes out of the material; <code>radius</code> the centre's distance from it) or <code>{&quot;kind&quot;: &quot;none&quot;, &quot;refusal&quot;}</code> (the error a person reads, with its places); <code>feature_end</code>: <code>{&quot;uid&quot;, &quot;name&quot;, &quot;type&quot;, &quot;input&quot;}</code> where the face is the moving end of an <code>extrude</code> (Distance's end, both ends of Symmetric, Two Sides' start for <code>distance</code> and end for <code>distance2</code>, the end up to an object), a <code>revolve</code> (<code>angle</code>, <code>angle2</code> alike) or a <code>sweep</code> (<code>fraction</code>, <code>fraction2</code>), the input its panel moves it by (empty: none of its own); or the free end of a cut-to-length BUILD part (<code>derived_part</code>, input <code>length</code>, <code>name</code> the component's name; not the end it is placed from, none while its length is bound: <a href="../topics/build-profile-assemblies.html#a-parts-automatic-name">BUILD: a part's automatic name</a>); else null</p>
 <h2 id="refusals-and-errors">Refusals and errors</h2>
@@ -31,6 +35,6 @@
 <ul>
 <li><a href="../topics/build-profile-assemblies.html#a-parts-automatic-name">BUILD: profile assemblies › A part's automatic name</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.93.0.</footer>
+<footer>Generated from the sources of MitCad 0.94.0.</footer>
 </body>
 </html>

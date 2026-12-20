@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>drafting_query – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.94.0</span></header>
+<main>
+<h1 id="drafting_query"><code>drafting_query</code></h1>
+<p>Lists the 2D drafting entities of a drawing's model space, or of a sheet's paper space, inside a window, or with crossing also those it crosses, as the design file keeps them: only those of given types or on a layer if asked, a page at a time with the total count.</p>
+<p>A query of <a href="../topics/2d-drafting.html#drafting_query">2D drafting › <code>drafting_query</code></a>. Asked as <code>{&quot;query&quot;: &quot;drafting_query&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<p>The reference's text below describes its fields.</p>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;drawing&quot;: &quot;D1&quot;,
+  &quot;query&quot;: &quot;drafting_query&quot;,
+  &quot;window&quot;: [
+    [
+      0,
+      0
+    ],
+    [
+      100,
+      50
+    ]
+  ]
+}</code></pre>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li>Filters and pages: <code>types</code> (DXF types, <code>[&quot;LINE&quot;, &quot;ARC&quot;]</code>, without case) and <code>layer</code> (by name or handle; refused in words for a layer the drawing lacks) keep only those; <code>offset</code> (from 0) and <code>limit</code> give a page of what matches.</li></ul>
+<h2 id="in-the-reference">In the reference</h2>
+<pre><code class="language-json">{&quot;query&quot;: &quot;drafting_query&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;window&quot;: [[0, 0], [100, 50]]}</code></pre>
+<ul>
+<li>The space's <code>entities</code> inside the window (two opposite corners), in draw order; with <code>&quot;crossing&quot;: true</code> also those the window crosses.</li>
+<li>Filters and pages: <code>types</code> (DXF types, <code>[&quot;LINE&quot;, &quot;ARC&quot;]</code>, without case) and <code>layer</code> (by name or handle; refused in words for a layer the drawing lacks) keep only those; <code>offset</code> (from 0) and <code>limit</code> give a page of what matches. With any of them the answer also has <code>total</code> (how many match) and <code>offset</code>. MCP's <code>model_query</code> gives at most 500 entities unless <code>limit</code> is given (2D drafting: agents and mitcad-cli, below).</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.94.0.</footer>
+</body>
+</html>

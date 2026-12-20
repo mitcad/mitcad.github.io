@@ -15,7 +15,19 @@ The fields as the reference lists them; a blank Required means it does not say.
 
 ## Example
 
-The reference has no example of it.
+```json
+{
+  "point": {
+    "at": [
+      150,
+      120
+    ],
+    "drawing": "D1",
+    "view": 1
+  },
+  "query": "drawing_snap"
+}
+```
 
 ## Result
 
@@ -47,3 +59,6 @@ The commands place exactly where they are told; the application asks `drawing_sn
 - [Drawing annotations' commands and queries › `edit_drawing_annotation`](../topics/drawing-annotations-commands-and-queries.md#edit_drawing_annotation)
 - [Drawing annotations' commands and queries › `drawing_snap`](../topics/drawing-annotations-commands-and-queries.md#drawing_snap)
 - [Linear dimensions parallel or perpendicular to an edge](../topics/linear-dimensions-parallel-or-perpendicular-to-an-edge.md)
+- [A dimension's end hidden, and a radius's half](../topics/a-dimensions-end-hidden-and-a-radiuss-half.md)
+- [Tables docked to the frame and the title block](../topics/tables-docked-to-the-frame-and-the-title-block.md)
+- [Notes and balloons on what is drawn on the sheet, and drags that snap](../topics/notes-and-balloons-on-what-is-drawn-on-the-sheet-and-drags-that-snap.md)

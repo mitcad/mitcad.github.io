@@ -17,7 +17,12 @@ The fields as the reference lists them; a blank Required means it does not say.
 
 ## Example
 
-The reference has no example of it.
+```json
+{
+  "designation": "M10x1.5",
+  "query": "thread_undercut"
+}
+```
 
 ## Result
 

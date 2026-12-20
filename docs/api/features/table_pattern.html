@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.94.0</span></header>
 <main>
 <h1 id="table_pattern"><code>table_pattern</code></h1>
 <p>A copy per row of a design table, at the row's place and built with the row's parameter values:</p>
@@ -21,6 +21,7 @@
 <tr><td><code>placement</code></td><td></td><td></td><td></td><td></td><td>the columns of each row's place and turn, and the frame and anchor they are measured in.</td></tr>
 <tr><td><code>variables</code></td><td></td><td></td><td></td><td></td><td>columns to parameters, <code>{&quot;W&quot;: &quot;Pocket_W&quot;}</code>, each under the slot <code>variables.&lt;column&gt;</code>.</td></tr>
 <tr><td><code>suppressed_elements</code></td><td></td><td></td><td></td><td></td><td>rows left out, by their numbers (from 1).</td></tr>
+<tr><td><code>combine</code>, <code>combine_any</code></td><td></td><td></td><td></td><td></td><td>(bodies, and patterns of bodies among the features): as a rectangular pattern's (Patterns): each row's copy that touches its original is joined to it, the body keeps its id, a copy that touches…</td></tr>
 </tbody></table></div>
 <p>Lengths are in mm and angles in radians; every length, angle, count and factor is a value (a number or an expression). A blank Required means the reference does not say; <code>type</code> is always required.</p>
 <h2 id="example">Example</h2>
@@ -52,9 +53,10 @@
 <li><code>table</code>: the name of a table of the design.</li>
 <li><code>placement</code>: the columns of each row's place and turn, and the frame and anchor they are measured in.</li>
 <li><code>variables</code>: columns to parameters, <code>{&quot;W&quot;: &quot;Pocket_W&quot;}</code>, each under the slot <code>variables.&lt;column&gt;</code>.</li>
-<li><code>suppressed_elements</code>: rows left out, by their numbers (from 1).</li></ul>
+<li><code>suppressed_elements</code>: rows left out, by their numbers (from 1).</li>
+<li><code>combine</code> and <code>combine_any</code> (bodies, and patterns of bodies among the features): as a rectangular pattern's (<a href="../topics/feature-definitions.html#patterns">Patterns</a>): each row's copy that touches its original is joined to it, the body keeps its id, a copy that touches nothing stays a body of its own (<code>&lt;pattern&gt;.b&lt;k&gt;</code>). Features refuse <code>combine</code> (<code>combine applies to bodies and patterns of bodies only</code>); <code>combine_any</code> needs <code>combine</code>.</li></ul>
 <p>Row k's copy is <code>inst&lt;k&gt;</code>, its mount frame <code>row&lt;k&gt;</code>. Fields, rows that fail and limits: docs/table-patterns.md. Its preview lists <code>element_points</code> as the other patterns' do. A copy that lands on its original is kept.</p>
 </main>
-<footer>Generated from the sources of MitCad 0.93.0.</footer>
+<footer>Generated from the sources of MitCad 0.94.0.</footer>
 </body>
 </html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>drafting_plot_style_table – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.94.0</span></header>
+<main>
+<h1 id="drafting_plot_style_table"><code>drafting_plot_style_table</code></h1>
+<p>Makes, edits or takes out a plot style table of a drawing, in one undo step: remove, then create, then edit of table (the one made when left out; MitCad's own monochrome.ctb or grayscale.ctb edited as the drawing's copy). A color-dependent table has a style for each of the 255 colors, none added, renamed or deleted; a named one has Normal first. What is wrong is refused in words and nothing changes.</p>
+<p>A command of <a href="../topics/2d-drafting.html#drafting_plot_style_table">2D drafting › <code>drafting_plot_style_table</code></a>. Run as <code>{&quot;cmd&quot;: &quot;drafting_plot_style_table&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>drawing</code></td><td>string</td><td></td><td></td><td>yes</td><td>The drawing, by id (D1) or name</td></tr>
+<tr><td><code>create</code></td><td>object</td><td></td><td></td><td>no</td><td>A new table: a color-dependent one's colors or a named one's Normal, each keeping the object's own</td></tr>
+<tr><td><code>edit</code></td><td>object</td><td></td><td></td><td>no</td><td>What changes, in this order: its description, named styles deleted, renamed and added, then each style's properties</td></tr>
+<tr><td><code>path</code></td><td>string</td><td></td><td></td><td>no</td><td>A .ctb or .stb file to load (refused by MCP)</td></tr>
+<tr><td><code>remove</code></td><td>string</td><td></td><td></td><td>no</td><td>A table of the drawing's own taken out, by file name</td></tr>
+<tr><td><code>save</code></td><td>string</td><td></td><td></td><td>no</td><td>A .ctb or .stb file the table is written to (refused by MCP)</td></tr>
+<tr><td><code>sheet</code></td><td>integer</td><td></td><td></td><td>no</td><td>A sheet (from 0) that plots with the table made (or loaded), in the same undo step; the result then has sheet, settings and warnings as drafting_page_setup's</td></tr>
+<tr><td><code>table</code></td><td>string</td><td></td><td></td><td>no</td><td>The table edited, by file name</td></tr>
+</tbody></table></div>
+<ul>
+<li>MCP refuses path (a table file read) and save (a table file written): files are the user's.</li></ul>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;drafting_plot_style_table&quot;,
+  &quot;create&quot;: {
+    &quot;kind&quot;: &quot;named&quot;,
+    &quot;name&quot;: &quot;Office&quot;
+  },
+  &quot;drawing&quot;: &quot;D1&quot;,
+  &quot;edit&quot;: {
+    &quot;add&quot;: [
+      &quot;Thick&quot;
+    ],
+    &quot;styles&quot;: [
+      {
+        &quot;color&quot;: &quot;#000000&quot;,
+        &quot;lineweight&quot;: 0.7,
+        &quot;style&quot;: &quot;Thick&quot;
+      }
+    ]
+  }
+}</code></pre>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;drafting_plot_style_table&quot;,
+  &quot;drawing&quot;: &quot;D1&quot;,
+  &quot;edit&quot;: {
+    &quot;styles&quot;: [
+      {
+        &quot;lineweight&quot;: 0.5,
+        &quot;screening&quot;: 50,
+        &quot;style&quot;: 1
+      }
+    ]
+  },
+  &quot;table&quot;: &quot;monochrome.ctb&quot;
+}</code></pre>
+<h2 id="result">Result</h2>
+<p>drawing, loaded, removed, created, edited (the table with every style's properties), tables.</p>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li><code>path</code>: a <code>.ctb</code> or <code>.stb</code> file, compressed as written by other programs or as plain text, loaded into the drawing (a table of its file name is replaced); refused in words for a file that cannot be read as one.</li>
+<li>What is wrong is refused in words and nothing changes.</li></ul>
+<h2 id="in-the-reference">In the reference</h2>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;drafting_plot_style_table&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;path&quot;: &quot;/plot styles/pens.ctb&quot;}</code></pre>
+<ul>
+<li><code>path</code>: a <code>.ctb</code> or <code>.stb</code> file, compressed as written by other programs or as plain text, loaded into the drawing (a table of its file name is replaced); refused in words for a file that cannot be read as one. <code>remove</code>: a table of the drawing's own taken out, by file name. One undo step. Answer: <code>drawing</code>, <code>loaded</code> (<code>name</code>, <code>kind</code>: <code>color</code> or <code>named</code>, <code>description</code>, <code>styles</code>, <code>builtin</code>), <code>removed</code>, <code>tables</code> (as <code>drafting_plot_setup</code>).</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.94.0.</footer>
+</body>
+</html>

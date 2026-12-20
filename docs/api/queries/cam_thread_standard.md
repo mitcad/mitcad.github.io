@@ -10,7 +10,13 @@ The reference's text below describes its fields.
 
 ## Example
 
-The reference has no example of it.
+```json
+{
+  "designation": "M10x1.5",
+  "query": "cam_thread_standard",
+  "standard": "iso_metric"
+}
+```
 
 ## Result
 

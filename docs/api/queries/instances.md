@@ -16,7 +16,12 @@ The fields as the reference lists them; a blank Required means it does not say.
 
 ## Example
 
-The reference has no example of it.
+```json
+{
+  "properties": true,
+  "query": "instances"
+}
+```
 
 ## Result
 
@@ -40,6 +45,7 @@ the bodies as placed: `path` (occurrence uids), `occurrence` (path name, empty f
 - [Import and export › Design files of other formats as components](../topics/import-and-export.md#design-files-of-other-formats-as-components)
 - [Import and export › Export of the visible bodies](../topics/import-and-export.md#export-of-the-visible-bodies)
 - [Import and export › IFC import](../topics/import-and-export.md#ifc-import)
+- [Visibility and display › View › Show of the whole design](../topics/visibility-and-display.md#view--show-of-the-whole-design)
 - [Visibility and display › The eyes of a component's folders](../topics/visibility-and-display.md#the-eyes-of-a-components-folders)
 - [Visibility and display › Transparent bodies and occurrences](../topics/visibility-and-display.md#transparent-bodies-and-occurrences)
 - [Surrounding bodies](../topics/surrounding-bodies.md)

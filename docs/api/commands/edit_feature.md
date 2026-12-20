@@ -11,6 +11,7 @@ A command of [Commands › Timeline and parameters](../topics/commands.md#timeli
 | `def` | feature definition |  |  | yes | A feature definition: its `type` and that type's fields; see the [feature types](../index.md#feature-types). |
 | `uid` | string |  |  | yes | The feature (F<number>; a name is refused) |
 | `display_size` | number or null | mm |  | no | A construction plane's square side or axis's length as drawn, mm, set in the same undo step; null clears it (drawn fitted), left out keeps it |
+| `follow_kind` | boolean |  | `false` | no | A joint or motion link whose type the edit changes is renamed after its new type (Revolute1 becomes Rigid1) while its name is automatic, in the same undo step; a name the user gave stays |
 
 ## Example
 

@@ -16,7 +16,16 @@ The fields as the reference lists them; a blank Required means it does not say.
 
 ## Example
 
-The reference has no example of it.
+```json
+{
+  "component": "Bracket",
+  "face": {
+    "body": "F3.b0",
+    "face": "F3:bottom"
+  },
+  "query": "build_mount_holes"
+}
+```
 
 ## Result
 

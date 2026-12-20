@@ -62,6 +62,7 @@ component, name, part, moves, refused and its options as the library_parts query
 - [Queries](../topics/queries.md)
 - [Save targets with a shared source](../topics/save-targets-with-a-shared-source.md)
 - [Options of inserted components](../topics/options-of-inserted-components.md)
+- [Options of inserted components › Which components have options](../topics/options-of-inserted-components.md#which-components-have-options)
 - [Feature definitions › sheet_punch](../topics/feature-definitions.md#sheet_punch)
 - [Components and occurrences › Component commands and queries › Inserting with options, and through MCP](../topics/components-and-occurrences.md#inserting-with-options-and-through-mcp)
 - [Joints › Joints in library designs › Joints of library designs with options](../topics/joints.md#joints-of-library-designs-with-options)

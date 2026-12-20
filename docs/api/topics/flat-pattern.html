@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.93.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.94.0</span></header>
 <main>
 <h1 id="flat-pattern">Flat Pattern</h1>
 <p>A sheet-metal body's Flat Pattern is its developed blank: every bend developed while one panel stays where it is. The <a href="../topics/commands.html#set_flat_pattern">set_flat_pattern</a> and <a href="../topics/commands.html#remove_flat_pattern">remove_flat_pattern</a> commands keep its settings, the <a href="../topics/queries.html#flat_pattern">flat_pattern</a> and <a href="../topics/queries.html#flat_point">flat_point</a> queries read it, <a href="../topics/commands.html#set_bend_order">set_bend_order</a> and <a href="../topics/queries.html#bend_table">bend_table</a> give the order its bends are made in, and the exports below write it to files. To develop a sheet in the timeline itself, use <a href="../topics/feature-definitions.html#sheet_unfold">sheet_unfold</a> and <a href="../topics/feature-definitions.html#sheet_refold">sheet_refold</a>.</p>
@@ -70,6 +70,6 @@
 <p>Writes a UTF-8 CSV or JSON file from the same evaluated Flat Pattern as the DXF export, including its fixed panel and viewed side. An explicit <code>reference_side</code> applies only to this export. The command accepts a body uid or name. Without <code>format</code>, a <code>.json</code> path selects JSON and other paths select CSV. An invalid or blocked sheet gives the Flat Pattern's refusal.</p>
 <p>Each centre-line piece is a row, in the sheet's <a href="../topics/flat-pattern.html#bend-order">bend order</a>. A cut-out that splits a bend gives multiple rows with the same bend id. The columns carry the body and rule names, thickness, K-factor, bend id, signed rotation from flat, direction from the viewed side, inside radius, allowance, line length, start and end coordinates, the included angle between the two sides, and last <code>order</code>, the bend's number in the bend order. Lengths are in millimetres and angles in degrees, as the names <code>thickness_mm</code> and <code>angle_deg</code> indicate; the <code>k_factor</code> and <code>allowance_mm</code> columns follow the rules' allowance method. The JSON file has the number of written bends and a <code>rows</code> array whose <code>bend</code> preserves the Flat Pattern's <code>{feature, slot}</code> id. CSV uses <code>feature:slot</code> for that id. Its text fields are quoted and a leading apostrophe protects names that a spreadsheet could read as formulas. The result gives <code>path</code>, <code>body</code>, <code>format</code>, <code>reference_side</code>, <code>bends</code> (the number of distinct written bends) and <code>rows</code> (the number of line pieces). It is a file IO command; the <a href="../topics/queries.html#bend_table">bend_table</a> query gives the same rows without a file.</p>
 </main>
-<footer>Generated from the sources of MitCad 0.93.0.</footer>
+<footer>Generated from the sources of MitCad 0.94.0.</footer>
 </body>
 </html>

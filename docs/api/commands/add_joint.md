@@ -16,6 +16,7 @@ A command of [Joints › Joint commands and queries](../topics/joints.md#joint-c
 | `flip` | boolean |  | `false` | no | Flips the joint's z axis |
 | `limits` | object | mm or rad |  | no | The free motions' limits, keyed by motion (tx, ty, tz: mm; rx, ry, rz: radians), each a number or an expression ("30 deg"): {"min", "max", "rest"} each, all optional |
 | `name` | string |  |  | no | Its name; default the next Joint<n> |
+| `name_by_kind` | boolean |  | `false` | no | Without a name: named after its kind (Revolute1) instead of Joint<n> |
 | `offset` | number or string | mm or rad |  | no | An offset along the joint's z axis: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters ("40 mm", "w / 2", "90 deg") |
 | `position` | object | mm or rad |  | no | The values the free motions are driven to, keyed by motion (tx, ty, tz: mm; rx, ry, rz: radians), each a number or an expression ("30 deg") |
 | `slide_axis` | one of `x`, `y`, `z` |  | `z` | no | A slider's axis in the joint's frame |
@@ -90,5 +91,6 @@ uid, name, parameters, state, solved.
 - [Joints › The component that holds the picks](../topics/joints.md#the-component-that-holds-the-picks)
 - [Joints › Joint drags › Return to the rest value on release](../topics/joints.md#return-to-the-rest-value-on-release)
 - [Joints › Joints in library designs](../topics/joints.md#joints-in-library-designs)
+- [Joints and motion links named after their type](../topics/joints-and-motion-links-named-after-their-type.md)
 - [Motion study keys for a flexible occurrence](../topics/motion-study-keys-for-a-flexible-occurrence.md)
 - [Mount frames](../topics/mount-frames.md)
