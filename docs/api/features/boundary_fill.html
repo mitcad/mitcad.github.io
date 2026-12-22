@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.94.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.95.0</span></header>
 <main>
 <h1 id="boundary_fill"><code>boundary_fill</code></h1>
 <p>Solids made of the cells that tool bodies (and planes) enclose, with <code>add_feature</code> and <code>edit_feature</code>, preview, Undo and persistence; the application's Boundary Fill command makes and edits it…</p>
@@ -21,6 +21,7 @@
 <tr><td><code>cells</code></td><td></td><td></td><td></td><td></td><td>a point inside each cell to fill, in the coordinates of the feature's component.</td></tr>
 <tr><td><code>operation</code></td><td></td><td></td><td></td><td></td><td><code>new_body</code> (a body per cell, in the order of the points, <code>&lt;feature&gt;.b&lt;i&gt;</code>), <code>new_component</code> (the same in a new component), or <code>join</code>, <code>cut</code> and <code>intersect</code>: the cells together are one tool that works…</td></tr>
 <tr><td><code>remove_tools</code></td><td></td><td></td><td></td><td></td><td>takes the tools out of the design before the operation; a removed tool cannot be a participant.</td></tr>
+<tr><td><code>keep_appearances</code></td><td>boolean</td><td></td><td><code>false</code></td><td>no</td><td>(default false, left out when false; the panel's Keep Appearances): a cell's faces keep the looks of the tools they are pieces of, in the new bodies or the bodies the cells change (Faces that keep…</td></tr>
 </tbody></table></div>
 <p>Lengths are in mm and angles in radians; every length, angle, count and factor is a value (a number or an expression). A blank Required means the reference does not say; <code>type</code> is always required.</p>
 <h2 id="example">Example</h2>
@@ -43,6 +44,7 @@
 <li>The preview's tool is every closed region, which the panel draws see-through.</li>
 <li><code>operation</code>: <code>new_body</code> (a body per cell, in the order of the points, <code>&lt;feature&gt;.b&lt;i&gt;</code>), <code>new_component</code> (the same in a new component), or <code>join</code>, <code>cut</code> and <code>intersect</code>: the cells together are one tool that works on <code>participants</code> as an extrusion's tool does (none: all bodies of the component, the tools that stay among them; a cut that splits a body makes bodies of the pieces, <a href="../topics/splits.html#body-ids-of-a-splits-pieces">Body ids of a split's pieces</a>).</li>
 <li><code>remove_tools</code> takes the tools out of the design before the operation; a removed tool cannot be a participant. Without it the tools stay as they are.</li>
+<li><code>keep_appearances</code> (default false, left out when false; the panel's Keep Appearances): a cell's faces keep the looks of the tools they are pieces of, in the new bodies or the bodies the cells change (<a href="../topics/faces-that-keep-their-tools-appearances.html">Faces that keep their tools' appearances</a>).</li>
 <li>Names: a cell's faces are pieces of the tools' faces and keep their names (<code>F2:top</code>, pieces of one face side by side merged again, others numbered <code>#k</code>), as a boolean keeps them; the fill gives no names of its own.</li>
 <li>Refused: no tools and no planes (<code>no tool bodies or planes selected</code>), a tool or a plane listed twice, a plane reference that is not a plane, fewer than four planes alone (<code>planes alone close off a region only with four or more</code>), no points (<code>no cells picked: a point inside each cell to fill</code>), participants of a new body. Failures: a point inside no tool (<code>the point (50, 50, 50) is inside no tool body: no enclosed cell there</code>) or on a tool's boundary, a point in an open region, a mesh body as a tool, a join, cut or intersection that reaches no participant (<code>the filled cells do not … any participant body</code>).</li>
 <li>The <code>.solidcraft</code> import maps the file's boundary fills onto it.</li></ul>
@@ -58,6 +60,6 @@
    &quot;places&quot;: [{&quot;region&quot;: 0}]}</code></pre>
 <p>Each region has a point inside it (its centre of mass where that is inside), in the order of the points (x, then y, then z). The regions are those of the faces (as with a surface or a plane among the tools) also for solids alone, whose cell holding such a point may be larger.</p>
 </main>
-<footer>Generated from the sources of MitCad 0.94.0.</footer>
+<footer>Generated from the sources of MitCad 0.95.0.</footer>
 </body>
 </html>

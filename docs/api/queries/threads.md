@@ -38,6 +38,8 @@ threads on the bodies (thread features and tapped holes): `feature`, `name`, `bo
 - [Cosmetic taper pipe threads measured on their cone](../topics/cosmetic-taper-pipe-threads-measured-on-their-cone.md)
 - [Cosmetic threads on a sheet shown flat](../topics/cosmetic-threads-on-a-sheet-shown-flat.md)
 - [Tapped holes in a sheet laid flat by Unfold](../topics/tapped-holes-in-a-sheet-laid-flat-by-unfold.md)
+- [Copies of a cosmetic taper pipe thread over the whole face](../topics/copies-of-a-cosmetic-taper-pipe-thread-over-the-whole-face.md)
+- [Recognize Threads](../topics/recognize-threads.md)
 - [Lines of a view › Threads by convention](../topics/lines-of-a-view.md#threads-by-convention)
 - [Exporting drawings](../topics/exporting-drawings.md)
 - [Annotations on drawing views › Picks on drawing views › Picks of drawn lines](../topics/annotations-on-drawing-views.md#picks-of-drawn-lines)

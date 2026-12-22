@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recognize Threads – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.95.0</span></header>
+<main>
+<h1 id="recognize-threads">Recognize Threads</h1>
+<p>A thread modelled as real grooves in a body (a supplier's STEP part, a tapped set screw hole) is plain geometry: a drawing view draws every groove. <code>recognize_threads</code> finds such threads in a body and matches each to a size of the thread table; <code>convert_threads</code> turns the picked ones into cosmetic threads, so that Thread Symbols draws them by the convention. In the application: Recognize Threads… in the Browser's menu of an imported body.</p>
+<pre><code class="language-json">{&quot;query&quot;: &quot;recognize_threads&quot;, &quot;body&quot;: &quot;F1.b0&quot;}
+→ {&quot;body&quot;: &quot;F1.b0&quot;, &quot;threads&quot;: [
+    {&quot;index&quot;: 0, &quot;status&quot;: &quot;matched&quot;, &quot;convertible&quot;: true,
+     &quot;standard&quot;: &quot;iso_metric&quot;, &quot;designation&quot;: &quot;M6x1&quot;,
+     &quot;sizes&quot;: [{&quot;standard&quot;: &quot;iso_metric&quot;, &quot;designation&quot;: &quot;M6x1&quot;, &quot;major_diameter&quot;: 6.0,
+                &quot;minor_diameter&quot;: 4.917468, &quot;pitch&quot;: 1.0}],
+     &quot;internal&quot;: true, &quot;right_handed&quot;: true, &quot;pitch&quot;: 1.0, &quot;lead&quot;: 1.0, &quot;starts&quot;: 1,
+     &quot;major_diameter&quot;: 6.0, &quot;minor_diameter&quot;: 4.917468, &quot;flank_angle&quot;: 60.0,
+     &quot;start&quot;: [6.0, 0, 0], &quot;end&quot;: [15.0, 0, 0], &quot;direction&quot;: [1, 0, 0],
+     &quot;length&quot;: 9.0, &quot;turns&quot;: 9.0, &quot;faces&quot;: [&quot;F1:import(7)&quot;, &quot;F1:import(8)&quot;],
+     &quot;problems&quot;: []}]}
+{&quot;cmd&quot;: &quot;convert_threads&quot;, &quot;body&quot;: &quot;F1.b0&quot;, &quot;threads&quot;: [{&quot;index&quot;: 0}]}
+{&quot;cmd&quot;: &quot;convert_threads&quot;, &quot;body&quot;: &quot;F1.b0&quot;,
+ &quot;threads&quot;: [{&quot;index&quot;: 1, &quot;standard&quot;: &quot;unified&quot;, &quot;designation&quot;: &quot;1/4-20 UNC&quot;}]}
+→ {&quot;body&quot;: &quot;F1.b0&quot;, &quot;converted&quot;: [{&quot;index&quot;: 0, &quot;conversion&quot;: &quot;F2&quot;, &quot;thread&quot;: &quot;F3&quot;,
+    &quot;standard&quot;: &quot;iso_metric&quot;, &quot;designation&quot;: &quot;M6x1&quot;, &quot;internal&quot;: true}]}</code></pre>
+<div class="table"><table>
+<thead><tr><th>Query</th><th>Fields</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>recognize_threads</code></td><td><code>body</code> (uid)</td><td><code>body</code>; <code>threads</code>, each: <code>index</code> (what the command names it by), <code>status</code> (<code>matched</code>: one size fits clearly best; <code>ambiguous</code>: several fit about as well, one must be chosen; <code>unmatched</code>: none fits), <code>convertible</code> (matched and without problems), <code>standard</code> and <code>designation</code> (the matched size, else null), <code>sizes</code> (the sizes that fit, closest first: <code>standard</code>, <code>designation</code>, <code>major_diameter</code>, <code>minor_diameter</code>, <code>pitch</code>), <code>internal</code>, <code>right_handed</code>, <code>pitch</code>, <code>lead</code>, <code>starts</code>, <code>major_diameter</code> and <code>minor_diameter</code> (measured on its faces, mm), <code>flank_angle</code> (degrees, or null), <code>start</code>, <code>end</code> and <code>direction</code> (its span on the axis), <code>length</code>, <code>turns</code>, <code>faces</code> (its flanks, crests and roots: the pieces of a split face each), <code>problems</code> (why it cannot be converted as it is, in words); changes nothing</td></tr>
+</tbody></table></div>
+<div class="table"><table>
+<thead><tr><th>Command</th><th>Fields</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>convert_threads</code></td><td><code>body</code> (uid), <code>threads</code>: each <code>index</code>, with <code>standard</code> (default <code>iso_metric</code>) and <code>designation</code> of one of its <code>sizes</code> when it is ambiguous or another of its sizes is wanted</td><td><code>body</code>, <code>converted</code>: each <code>index</code>, <code>conversion</code> and <code>thread</code> (the features made), <code>standard</code>, <code>designation</code>, <code>internal</code>; one undo step <code>Convert Threads</code></td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>Recognition.</strong> Each face of the body is sampled (its mesh's vertices, the surface's normals). A thread's flanks are helicoids: a screw motion (a turn about an axis with an advance along it) carries them along themselves, so every normal is square to the motion's velocity. The motion fitted to a face's normals gives the axis, the lead and the hand; a surface of revolution (an annular groove, a fillet) fits with no advance and is no thread, and a plane, a cylinder or a prism fits none. Faces of one motion that follow each other along the axis are one thread (a face split at its seam or per turn too); a coaxial cylinder inside the thread's span and radii (a flat crest or root) belongs to it; the bore beyond a thread, a chamfer (a cone) and a cross bore do not.</li>
+<li><strong>Measurements</strong> in the axis's frame: the largest and smallest radius, the span, the side (the normals point out of the material: towards the axis in a hole), the flank angle (the normals' radial over axial part on the flanks, the median), the starts (the profile over one lead repeats every lead / starts) and whether it tapers.</li>
+<li><strong>Sizes.</strong> ISO metric, unified, Whitworth, trapezoidal and tyre valve sizes (not the taper pipe threads, forming screws or custom sizes) fit when the starts are the same, the pitch is within 1 % (and 0.003 mm), the flank angle within 2 degrees, and the diameters within what tolerance classes and modelling allow: a hole's roots from 0.05 P below to 0.3 P past the major diameter and its crests from 0.1 P below to 0.4 P past the minor one; a shaft's crests from 0.3 P below to 0.05 P past the major diameter and its roots from 0.45 P below to 0.15 P past the minor one (each with 0.05 mm more). The size whose major diameter and pitch are closest is the match when no other one is within a pitch of it; otherwise the thread is ambiguous and its sizes are listed.</li>
+<li><strong>Problems</strong> keep a thread from being converted: less than one full turn modelled, not all the way round its axis, tapering, grooves too shallow or too deep for its pitch, flanks that could not be measured, faces that do not lie on one helix, a face without a name.</li>
+<li><strong>The conversion</strong> of each picked thread adds a <code>thread_conversion</code> feature (below), which replaces the grooves by the plain face, and a cosmetic Thread of the size on that face (<code>&lt;conversion&gt;:plain</code>), in the body's component at the timeline marker, all in one undo step. When the geometry refuses a conversion, or a picked thread has a problem, no certain size or a size that does not fit it, the command is refused and nothing changes. The imported base feature stays as it was; deleting the two features or undoing brings the grooves back. A body of a component placed several times is converted once, for every placement.</li></ul>
+<h2 id="thread_conversion">thread_conversion</h2>
+<pre><code class="language-json">{&quot;type&quot;: &quot;thread_conversion&quot;, &quot;body&quot;: &quot;F1.b0&quot;, &quot;faces&quot;: [&quot;F1:import(7)&quot;, &quot;F1:import(8)&quot;],
+ &quot;origin&quot;: [6.0, 0, 0], &quot;direction&quot;: [1, 0, 0], &quot;length&quot;: 9.0, &quot;diameter&quot;: 4.917468,
+ &quot;groove_diameter&quot;: 6.0}</code></pre>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td><code>body</code></td><td>the body</td></tr>
+<tr><td><code>faces</code></td><td>the thread's faces: flanks, crests and roots</td></tr>
+<tr><td><code>origin</code>, <code>direction</code></td><td>the axis where the span starts, and its unit direction to where it ends</td></tr>
+<tr><td><code>length</code></td><td>the span along the axis (mm)</td></tr>
+<tr><td><code>diameter</code></td><td>the plain face's: an internal thread's minor diameter (the tapped hole's bore), an external one's major diameter (mm)</td></tr>
+<tr><td><code>groove_diameter</code></td><td>how far the grooves reach from it: an internal thread's roots, an external one's (mm)</td></tr>
+</tbody></table></div>
+<p>The faces are replaced by the cylinder of <code>diameter</code> about the axis as Replace Face replaces faces with a face of any surface type: the region between them and the cylinder, closed by the neighbouring faces continued along their surfaces, is added or taken away, so a cross bore, a chamfer and every other face beside the grooves stay. The new face is <code>&lt;feature&gt;:plain</code> (pieces <code>#k</code>). It fails, and the body stays as it was, when the new face would not be one cylinder of that diameter about the axis, when a face beside the grooves would go, or when the volume would change by more than the band between the two diameters holds along the span. Its values are measured, not sizes of the user's: none becomes a parameter.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.95.0.</footer>
+</body>
+</html>

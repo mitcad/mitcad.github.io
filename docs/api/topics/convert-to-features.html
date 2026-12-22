@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.94.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.95.0</span></header>
 <main>
 <h1 id="convert-to-features">Convert to Features</h1>
 <p>A placed library part (a <a href="../topics/build-profile-assemblies.html#derived_part"><code>derived_part</code></a>, e.g. a BUILD timber member or profile, or a part linked with options) is made of its source evaluated with its configuration row and parameters; its section cannot be edited. <code>convert_derived_part</code> replaces it in its component with the source's own features, evaluated with the part's row and values, so that it can be edited like any other part, <strong>with the assembly kept as it is</strong>. One undo step, <code>Convert to Features</code>.</p>
@@ -47,6 +47,6 @@
 <li>the part is one part of a library design of several parts: its design would make the other parts' bodies too.</li></ul>
 <p><strong>What is lost.</strong> The component no longer follows its library: its BUILD record, its library record and its link (of a part linked with options) go, so library updates and configuration rows no longer change it, and the BUILD tools that need a member (spacing, fitting fasteners by section, Timber Frame membership, <code>build_edit</code>) no longer treat it as one; it is listed with the other parts. What its lists showed is kept as properties of the component in the <code>Library</code> set (source <code>library</code>): <code>Designation</code>, <code>Supplier</code>, <code>Part number</code>, <code>Material</code>, <code>Grade</code> (a member's), <code>Section</code> (<code>45 x 95 mm</code>) and <code>Length</code>; the parts list reads a stored <code>Designation</code> and <code>Supplier</code> for a component that is no library part. The cut list keeps its row as it was listed (the component's <code>listed</code>, saved with it: its row for itself, the section's area and its source's stock), counted with the part's quantity, and cuts its stock as before the conversion. The component keeps the source's purchased items as the part's values gave them (<a href="../topics/purchased-items-of-a-design.html">Purchased items of a design</a>). A source no derived part uses any more goes with the last one.</p>
 </main>
-<footer>Generated from the sources of MitCad 0.94.0.</footer>
+<footer>Generated from the sources of MitCad 0.95.0.</footer>
 </body>
 </html>

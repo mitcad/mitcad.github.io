@@ -7,10 +7,10 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header><a href="index.html">MitCad API reference</a> <span class="version">0.94.0</span></header>
+<header><a href="index.html">MitCad API reference</a> <span class="version">0.95.0</span></header>
 <main>
 <h1 id="mitcad-api-reference">MitCad API reference</h1>
-<p>The model API of MitCad 0.94.0: the commands and queries that scripts, <code>mitcad-cli</code> and MCP clients send as JSON, and the feature types they define. Start with the <a href="overview.html">overview</a>.</p>
+<p>The model API of MitCad 0.95.0: the commands and queries that scripts, <code>mitcad-cli</code> and MCP clients send as JSON, and the feature types they define. Start with the <a href="overview.html">overview</a>.</p>
 <p><input id="search" type="search" placeholder="Search commands, queries, feature types and topics" aria-label="Search"></p>
 <ul id="results"></ul>
 <div id="lists">
@@ -844,7 +844,7 @@
 <h3 id="2d-drafting--drafting_define_block">2D drafting › <code>drafting_define_block</code></h3>
 <ul>
 <li><a href="commands/drafting_define_block.html"><code>drafting_define_block</code></a>: Defines a 2D drafting block of entities of a drawing's model space or a sheet's paper space, in their draw order, with the base point its references are placed by; its attribute definitions (ATTDEF…</li></ul>
-<h3 id="2d-drafting--drafting_insert_block">2D drafting › <code>drafting_insert_block</code></h3>
+<h3 id="2d-drafting-a-block-from-a-list-or-a-file">2D drafting: a block from a list or a file</h3>
 <ul>
 <li><a href="commands/drafting_insert_block.html"><code>drafting_insert_block</code></a>: Inserts a reference of a 2D drafting block on top of a drawing's model space or a sheet's paper space: its insertion point, scale, rotation and a rectangular array of copies, and its attributes'…</li></ul>
 <h3 id="2d-drafting--drafting_set_attributes">2D drafting › <code>drafting_set_attributes</code></h3>
@@ -1012,6 +1012,21 @@
 <li><a href="commands/apply_display_state.html"><code>apply_display_state</code></a>: Brings a Display State back in one undo step: the display as saved and the saved light bulbs of the items still there; items added after it keep theirs.</li>
 <li><a href="commands/rename_display_state.html"><code>rename_display_state</code></a>: Renames a Display State; the named views that bring it follow.</li>
 <li><a href="commands/delete_display_state.html"><code>delete_display_state</code></a>: Deletes a Display State; the named views that brought it keep their cameras alone.</li></ul>
+<h3 id="appearances-that-follow-a-features-faces">Appearances that follow a feature's faces</h3>
+<ul>
+<li><a href="commands/set_feature_appearance.html"><code>set_feature_appearance</code></a>: Gives features an appearance that follows their faces: the faces each feature makes or changes at the timeline marker (as the feature_faces query lists them) show it, found again after every edit; a…</li></ul>
+<h3 id="sketch-repair-for-imported-outlines">Sketch repair for imported outlines</h3>
+<ul>
+<li><a href="commands/sketch.join_open_ends.html"><code>sketch.join_open_ends</code></a>: Join Open Ends: loose ends of the sketch's own profile curves (not construction, projected, offset, pattern or block geometry) at most tolerance apart become one point, nearest pairs first; a line's…</li>
+<li><a href="commands/sketch.close_with_line.html"><code>sketch.close_with_line</code></a>: Close with a Line: the two loose ends of the open outline a curve is in joined by a new line (ends that meet are only joined).</li>
+<li><a href="commands/sketch.remove_duplicates.html"><code>sketch.remove_duplicates</code></a>: Remove Duplicates: pieces of no length (their ends joined), curves of any kind the same as another, lines lying on or overlapping a collinear one (joined into one); what referred to a removed curve…</li>
+<li><a href="commands/sketch.merge_regions.html"><code>sketch.merge_regions</code></a>: Merge Regions: closed outlines that cross each other are split where they cross and welded into the outline of the area they cover together; the pieces inside go.</li>
+<li><a href="commands/sketch.fit_lines_and_arcs.html"><code>sketch.fit_lines_and_arcs</code></a>: Fit to Lines and Arcs: stretches of curves joined smoothly (turning by at most max_angle where two meet) that have a spline, a conic, an ellipse or an elliptical arc, or three lines or more, become…</li>
+<li><a href="commands/sketch.check.html"><code>sketch.check</code></a>: Check Sketch: the places that keep the sketch's own profile curves from being closed regions: loose_end, crossing (two outlines), self_intersection, duplicate, zero_length, each with a message in…</li>
+<li><a href="commands/sketch.clean_up.html"><code>sketch.clean_up</code></a>: Clean Up: Remove Duplicates, Join Open Ends (tolerance, bridge only when given), Merge Regions (merge_regions) and Fit to Lines and Arcs (fit, with fit_tolerance, max_angle, keep_originals), then…</li></ul>
+<h3 id="recognize-threads">Recognize Threads</h3>
+<ul>
+<li><a href="commands/convert_threads.html"><code>convert_threads</code></a>: Converts threads modeled as grooves in a body, as the recognize_threads query lists them, into cosmetic threads: per thread a Thread Conversion replaces its grooves by the plain hole or shaft face…</li></ul>
 <h3 id="print-profiles--import-from-a-slicer">Print profiles › Import from a slicer</h3>
 <ul>
 <li><a href="commands/import_print_profile.html"><code>import_print_profile</code></a>: <code>import_print_profile</code> reads a slicer's settings, never its geometry:</li>
@@ -1682,6 +1697,21 @@
 <h3 id="display-states-1">Display States</h3>
 <ul>
 <li><a href="queries/display_states.html"><code>display_states</code></a>: Lists the design's Display States: each saved display with its shown kinds, Isolate, folder eyes and light bulbs, and the named views that bring it.</li></ul>
+<h3 id="dependencies-of-a-design-object">Dependencies of a design object</h3>
+<ul>
+<li><a href="queries/dependencies.html"><code>dependencies</code></a>: Lists what a feature, sketch, body, parameter, component, occurrence or origin plane is made from and what is made from it, as expandable paths with each dependency's reason, broken, lost, external…</li></ul>
+<h3 id="appearances-that-follow-a-features-faces-1">Appearances that follow a feature's faces</h3>
+<ul>
+<li><a href="queries/feature_faces.html"><code>feature_faces</code></a>: Lists the faces a feature makes or changes on the bodies at the timeline marker, by body, as the Timeline's hover highlights them and an appearance that follows the feature paints them.</li></ul>
+<h3 id="a-sketchs-curves-listed-alone">A sketch's curves, listed alone</h3>
+<ul>
+<li><a href="queries/sketch_curves.html"><code>sketch_curves</code></a>: Lists a sketch's curves as its last evaluation drew them, each with its id, type and whether it is a construction or centre line, without the rest of the sketch.</li></ul>
+<h3 id="offsets-measured-from-faces--the-joint_offset_snaps-query">Offsets measured from faces › The joint_offset_snaps query</h3>
+<ul>
+<li><a href="queries/joint_offset_snaps.html"><code>joint_offset_snaps</code></a>: Lists the values of a joint's offset at which a planar face of one side lies flush with a parallel face of the other, with the faces.</li></ul>
+<h3 id="recognize-threads-1">Recognize Threads</h3>
+<ul>
+<li><a href="queries/recognize_threads.html"><code>recognize_threads</code></a>: Lists the threads modeled as grooves in a body: each one's axis, span, side, pitch, diameters and flank angle, the thread table's sizes that fit it, whether one size matches, and what keeps it from…</li></ul>
 <h2 id="feature-types">Feature types</h2>
 <ul>
 <li><a href="features/align.html"><code>align</code></a>: An align moves bodies rigidly so that a point, an axis or a plane of theirs lands on another; it keeps the geometry, so the alignment follows edits.</li>
@@ -1798,6 +1828,7 @@
 <li><a href="features/shaft_spline.html"><code>shaft_spline</code></a>: <strong>Sizes.</strong> All diameters are of the basic profile; z teeth, module m.</li>
 <li><a href="features/sheet_bead.html"><code>sheet_bead</code></a>: Bead presses stiffening ribs into a flat face of a sheet-metal body along lines and arcs of a sketch on that face, with <code>add_feature</code> and <code>edit_feature</code>, ordinary parameters, preview, Undo and persistence.</li>
 <li><a href="features/sheet_bend.html"><code>sheet_bend</code></a>: Bend joins two straight boundaries of sheet panels with a bend: two panels of one body at a shared coplanar seam, two separate sheet bodies whose ports are already placed, or two parallel panels of…</li>
+<li><a href="features/sheet_bump_bend.html"><code>sheet_bump_bend</code></a>: Bump Bending makes a smooth turn on a press brake as a series of small bends (hits), every bend line straight and parallel across the whole width of one continuous sheet.</li>
 <li><a href="features/sheet_contour_flange.html"><code>sheet_contour_flange</code></a>: Contour Flange on an edge: the walls and bends of a sketched cross-section added to an existing sheet along a straight free edge, as one feature on the same body, with the sheet's rules (its…</li>
 <li><a href="features/sheet_contour_roll.html"><code>sheet_contour_roll</code></a>: Contour Roll (Sheet Parts › Create › Contour Roll): a rolled sheet made by turning an open profile about an axis, or carrying it along a path: a cylinder or cone segment, a ring with a flared or…</li>
 <li><a href="features/sheet_contour.html"><code>sheet_contour</code></a>: Contour Flange without an edge: a new sheet bent along an open chain of sketch lines.</li>
@@ -1832,6 +1863,7 @@
 <li><a href="features/t_nut_slot.html"><code>t_nut_slot</code></a>: T-Nut Slot: the screw-and-nut joint of laser sheet, beside Mortise and Tenon's tab and slot.</li>
 <li><a href="features/table_pattern.html"><code>table_pattern</code></a>: A copy per row of a design table, at the row's place and built with the row's parameter values:</li>
 <li><a href="features/thicken.html"><code>thicken</code></a>: Each surface body becomes solids by a wall <code>thickness</code> thick along its faces' normals (their orientations applied), against them when negative, or half of it to each side with <code>symmetric</code>.</li>
+<li><a href="features/thread_conversion.html"><code>thread_conversion</code></a>: The faces are replaced by the cylinder of <code>diameter</code> about the axis as Replace Face replaces faces with a face of any surface type: the region between them and the cylinder, closed by the…</li>
 <li><a href="features/thread.html"><code>thread</code></a>: A modelled thread's new faces (flanks, crests and roots) are <code>thread(&lt;face&gt;)</code>, the chamfers' cones <code>thread_chamfer_low(&lt;face&gt;)</code> and <code>thread_chamfer_high(&lt;face&gt;)</code> (the low and high end along the axis…</li>
 <li><a href="features/torus.html"><code>torus</code></a>: Solid primitives: a box, a cylinder, a cone or frustum, a sphere and a torus, placed on a plane or by <code>at</code>, made as a new body or joined to, cut from or intersected with bodies.</li>
 <li><a href="features/trim_surface.html"><code>trim_surface</code></a>: A surface body cut by <code>tool</code> and only the pieces kept that the <code>keep</code> points (mm, the component's coordinates; at least one) pick, the piece nearest each.</li>
@@ -1873,6 +1905,9 @@
 <li><a href="topics/design-policy.html">Design policy</a></li>
 <li><a href="topics/saved-explicit-cut-scopes-read-what-they-name.html">Saved explicit cut scopes read what they name</a></li>
 <li><a href="topics/caches.html">Caches</a></li>
+<li><a href="topics/dependencies-of-a-design-object.html">Dependencies of a design object</a></li>
+<li><a href="topics/drawing-only-designs.html">Drawing Only designs</a></li>
+<li><a href="topics/a-sketchs-brief-definition.html">A sketch's brief definition</a></li>
 <li><a href="topics/save-targets-with-a-shared-source.html">Save targets with a shared source</a></li>
 <li><a href="topics/a-design-opened-with-its-links-as-saved-and-each-steps-answer-of-a-script.html">A design opened with its links as saved, and each step's answer of a script</a></li>
 <li><a href="topics/files-and-version-history.html">Files and version history</a></li>
@@ -1892,6 +1927,9 @@
 <li><a href="topics/simplify-spline.html">Simplify Spline</a></li>
 <li><a href="topics/sketch-fillet-on-a-mirrored-arc.html">Sketch Fillet on a mirrored arc</a></li>
 <li><a href="topics/one-sketch-per-dxf-layer.html">One sketch per DXF layer</a></li>
+<li><a href="topics/open-ends-of-profile-curves.html">Open ends of profile curves</a></li>
+<li><a href="topics/a-sketchs-curves-listed-alone.html">A sketch's curves, listed alone</a></li>
+<li><a href="topics/sketch-repair-for-imported-outlines.html">Sketch repair for imported outlines</a></li>
 <li><a href="topics/profiles.html">Profiles</a></li>
 <li><a href="topics/projections.html">Projections</a></li>
 <li><a href="topics/geometry-of-other-components.html">Geometry of other components</a></li>
@@ -1932,6 +1970,8 @@
 <li><a href="topics/tool-bodies-a-join-leaves-apart.html">Tool bodies a join leaves apart</a></li>
 <li><a href="topics/fillet-welds-round-curved-faces.html">Fillet welds round curved faces</a></li>
 <li><a href="topics/the-tube-primitive-tube.html">The tube primitive: tube</a></li>
+<li><a href="topics/faces-that-keep-their-tools-appearances.html">Faces that keep their tools' appearances</a></li>
+<li><a href="topics/copies-placed-by-their-parameter-steps.html">Copies placed by their parameter steps</a></li>
 <li><a href="topics/surface-modelling.html">Surface modelling</a></li>
 <li><a href="topics/silhouettes-of-free-form-faces.html">Silhouettes of free-form faces</a></li>
 <li><a href="topics/the-face-merge-across-a-closed-surface.html">The face merge across a closed surface</a></li>
@@ -1945,10 +1985,13 @@
 <li><a href="topics/narrow-faces-by-the-roundings-reach-at-each-place.html">Narrow faces by the rounding's reach at each place</a></li>
 <li><a href="topics/a-smaller-rounding-ridden-over-a-larger-one-to-a-fold.html">A smaller rounding ridden over a larger one to a fold</a></li>
 <li><a href="topics/a-rounding-larger-than-a-face-beside-its-edge.html">A rounding larger than a face beside its edge</a></li>
+<li><a href="topics/roundings-wider-than-a-narrow-face-the-middle-line-the-corner-rule-and-the-clean-result-check.html">Roundings wider than a narrow face: the middle line, the corner rule and the clean-result check</a></li>
+<li><a href="topics/a-narrow-strips-pointed-section-swept-round-a-rounded-corner.html">A narrow strip's pointed section swept round a rounded corner</a></li>
 <li><a href="topics/shell-where-an-edge-turns-back-and-nothing-can-follow-it.html">Shell where an edge turns back and nothing can follow it</a></li>
 <li><a href="topics/offset-face-lowering-a-face-between-walls.html">Offset Face lowering a face between walls</a></li>
 <li><a href="topics/offset-face-past-the-edge-of-a-narrowing-face-beside-it.html">Offset Face past the edge of a narrowing face beside it</a></li>
 <li><a href="topics/replace-face-onto-a-face-of-its-own-body.html">Replace Face onto a face of its own body</a></li>
+<li><a href="topics/shell-refused-at-a-corner-is-not-tried-again-with-a-seam-moved.html">Shell refused at a corner is not tried again with a seam moved</a></li>
 <li><a href="topics/clearance-holes-and-recesses-by-screw-size.html">Clearance holes and recesses by screw size</a></li>
 <li><a href="topics/plastic-part-features.html">Plastic part features</a></li>
 <li><a href="topics/gears.html">Gears</a></li>
@@ -1964,6 +2007,8 @@
 <li><a href="topics/cosmetic-taper-pipe-threads-measured-on-their-cone.html">Cosmetic taper pipe threads measured on their cone</a></li>
 <li><a href="topics/cosmetic-threads-on-a-sheet-shown-flat.html">Cosmetic threads on a sheet shown flat</a></li>
 <li><a href="topics/tapped-holes-in-a-sheet-laid-flat-by-unfold.html">Tapped holes in a sheet laid flat by Unfold</a></li>
+<li><a href="topics/copies-of-a-cosmetic-taper-pipe-thread-over-the-whole-face.html">Copies of a cosmetic taper pipe thread over the whole face</a></li>
+<li><a href="topics/recognize-threads.html">Recognize Threads</a></li>
 <li><a href="topics/sheet-metal-bodies.html">Sheet-metal bodies</a></li>
 <li><a href="topics/sheet-walls-of-cuts-by-other-features.html">Sheet Walls of cuts by other features</a></li>
 <li><a href="topics/flat-pattern.html">Flat Pattern</a></li>
@@ -1992,6 +2037,7 @@
 <li><a href="topics/movement-levels-of-components.html">Movement levels of components</a></li>
 <li><a href="topics/joints-and-motion-links-named-after-their-type.html">Joints and motion links named after their type</a></li>
 <li><a href="topics/moving-components-from-the-middle-of-a-rigid-group.html">Moving components from the middle of a rigid group</a></li>
+<li><a href="topics/offsets-measured-from-faces.html">Offsets measured from faces</a></li>
 <li><a href="topics/linked-designs.html">Linked designs</a></li>
 <li><a href="topics/faces-of-a-linked-design-followed-when-it-is-read-again.html">Faces of a linked design followed when it is read again</a></li>
 <li><a href="topics/update-links-preview-and-re-attach.html">Update Link's preview and Re-attach</a></li>
@@ -2037,6 +2083,7 @@
 <li><a href="topics/picks-on-drawing-views.html">Picks on drawing views</a></li>
 <li><a href="topics/snap-to-grid.html">Snap to Grid</a></li>
 <li><a href="topics/inserted-drawings-of-many-segments.html">Inserted drawings of many segments</a></li>
+<li><a href="topics/tangent-lines-of-a-flat-pattern-view.html">Tangent lines of a Flat Pattern view</a></li>
 <li><a href="topics/annotations.html">Annotations</a></li>
 <li><a href="topics/hole-callouts-and-the-reference-look.html">Hole callouts and the reference look</a></li>
 <li><a href="topics/annotations-look-text-height-auto-colour-and-placement.html">Annotations' look: text height, Auto colour and placement</a></li>
@@ -2061,6 +2108,7 @@
 <li><a href="topics/annotations-of-what-is-drawn-on-the-sheet.html">Annotations of what is drawn on the sheet</a></li>
 <li><a href="topics/table-formats-kept-in-the-sheet-template.html">Table formats kept in the sheet template</a></li>
 <li><a href="topics/notes-and-balloons-on-what-is-drawn-on-the-sheet-and-drags-that-snap.html">Notes and balloons on what is drawn on the sheet, and drags that snap</a></li>
+<li><a href="topics/notes-on-sketch-geometry.html">Notes on sketch geometry</a></li>
 <li><a href="topics/import-and-export.html">Import and export</a></li>
 <li><a href="topics/mesh-tools-for-reverse-engineering.html">Mesh tools for reverse engineering</a></li>
 <li><a href="topics/point-clouds.html">Point clouds</a></li>
@@ -2127,6 +2175,7 @@
 <li><a href="topics/a-bodys-print-orientation.html">A body's print orientation</a></li>
 <li><a href="topics/printed-fit-parameters.html">Printed fit parameters</a></li>
 <li><a href="topics/bodies-that-differ-from-their-component.html">Bodies that differ from their component</a></li>
+<li><a href="topics/a-print-projects-bed-surface-and-nozzle-variants.html">A print project's bed surface and nozzle variants</a></li>
 <li><a href="topics/build-profile-assemblies.html">BUILD: profile assemblies</a></li>
 <li><a href="topics/build-timber-construction.html">BUILD: timber construction</a></li>
 <li><a href="topics/build-timber-frames.html">BUILD: timber frames</a></li>
@@ -2164,16 +2213,18 @@
 <li><a href="topics/a-saved-conversation-kept-outside-the-project.html">A saved conversation kept outside the project</a></li>
 <li><a href="topics/a-saved-conversation-kept-outside-the-project-mitcad-cloud-and-a-restore.html">A saved conversation kept outside the project: MitCad Cloud and a restore</a></li>
 <li><a href="topics/display-states.html">Display States</a></li>
+<li><a href="topics/appearances-that-follow-a-features-faces.html">Appearances that follow a feature's faces</a></li>
 <li><a href="topics/2d-drafting.html">2D drafting</a></li>
 <li><a href="topics/2d-drafting-a-long-multiline-text-panned.html">2D drafting: a long multiline text panned</a></li>
 <li><a href="topics/2d-drafting-a-dimensions-pick-area.html">2D drafting: a dimension's pick area</a></li>
 <li><a href="topics/2d-drafting-live-previews-of-the-running-command.html">2D drafting: live previews of the running command</a></li>
 <li><a href="topics/2d-drafting-what-new-entities-take-the-drawing-panels-defaults.html">2D drafting: what new entities take, the drawing panel's defaults</a></li>
 <li><a href="topics/2d-drafting-a-dimension-by-clicking-the-line.html">2D drafting: a dimension by clicking the line</a></li>
-<li><a href="topics/2d-drafting-the-model-space-on-a-sheet.html">2D drafting: the model space on a sheet</a></li></ul>
+<li><a href="topics/2d-drafting-the-model-space-on-a-sheet.html">2D drafting: the model space on a sheet</a></li>
+<li><a href="topics/2d-drafting-a-block-from-a-list-or-a-file.html">2D drafting: a block from a list or a file</a></li></ul>
 </div>
 </main>
-<footer>Generated from the sources of MitCad 0.94.0.</footer>
+<footer>Generated from the sources of MitCad 0.95.0.</footer>
 <script src="search-index.js"></script>
 <script src="search.js"></script>
 </body>

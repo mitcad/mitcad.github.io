@@ -102,3 +102,103 @@ A [sheet_contour](../topics/feature-definitions.md#sheet_contour)'s `curves` may
 (`c3` a line from (0, 0) to (40, 0), `c6` a quarter arc of radius 10 about (40, 10) on to (50, 10), `c8` a line up to (50, 40): with the material on the right a bend of inside radius 10 at the corner (50, 0), panels 40 and 30.)
 
 The Contour Flange command's *Section* takes such arcs too; on an edge ([sheet_contour_flange](../topics/feature-definitions.md#sheet_contour_flange)) the section stays lines only. The `.sldprt` import reads a base flange whose profile draws an arc between its walls as such a chain.
+
+## Unfold and Refold of a Contour Roll, and the faces of its blank
+
+A Contour Roll's Flat Pattern has a face for each straight and each bent region, as a flange's has, and Unfold lays the roll flat whole.
+
+- **The blank's faces.** The developed solid of a Flat Pattern whose sheet has a Contour Roll (of its own, along a path or about an axis, or joined to a sheet's edge) has the roll's front and back faces divided at its bends' tangent lines (the limits of each arc of its section and of its path, where they lie inside the material and once each): each straight and each bent region is a face of its own (`<F>:sheet_front(0)#k`, `sheet_back`), still one blank of the same size, thickness, area and volume. The bends, their lines, the DXF and the bend table are as before.
+- **Unfold with no bends** (`sheet_unfold`, `bends` empty) on a Contour Roll of its own lays the whole roll flat, as its Flat Pattern lays it: the roll's chart keeps its material coordinates (its arcs opened at their developed lengths) in the plane touching the roll where its blank starts, and the sheet records the rolled chart for the Refold (`opened_panels`). `stationary` is the roll's panel (`{"feature": <roll>, "slot": 0}`, which the `sheet_reference` query answers for the roll's front and back faces). The flat sheet then takes the other sheet metal features as any flat sheet does.
+- **Bends.** An Unfold with bends on a roll is refused in words: "a contour roll is unfolded whole: leave Bends empty to lay the whole roll flat; its arcs are opened at their developed lengths". A roll joined to a sheet's edge is refused, as by every sheet metal feature.
+- **Refold** (`sheet_refold` of that Unfold, `bends` empty) gives the rolled body back exactly as it was just before the Unfold and the rolled chart with it. The kernel's sheet construction builds no rolled chart (the roll's feature builds its body), so the sheet must not have changed while it lay flat; a cut, an extension, a flange or a move made in between is refused in words: "the contour roll was changed while it lay flat (cut, extended, given a flange or moved): Refold folds a contour roll back only as the Unfold laid it flat; make the change before the Unfold or after the Refold".
+
+```json
+[{"type":"sheet_unfold","body":"F4.b0","stationary":{"feature":"F4","slot":0},"bends":[]},
+ {"type":"sheet_refold","body":"F4.b0","unfold":"F5"}]
+```
+
+## The Flat Pattern by the picked face
+
+On the sheet of a [sheet_lofted_flange](../topics/feature-definitions.md#sheet_lofted_flange) or a [sheet_contour_roll](../topics/feature-definitions.md#sheet_contour_roll) of its own, the Flat Pattern's blank is laid in the plane of the face picked as its Fixed Face, not in the frame of the body's chart. [set_flat_pattern](../topics/commands.md#set_flat_pattern) keeps the pick in `face` (a face name, saved in the design file with the item); the Flat Pattern command's *Fixed Face* fills it from the pick of a front or back face of either body.
+
+```json
+{"command":"set_flat_pattern","body":"F5.b0","stationary":{"feature":"F5","slot":0},
+ "face":"F5:lofted_front(2)"}
+```
+
+- **The point.** The face's centroid, moved onto the face (the nearest point of it), is the picked point.
+- **A lofted flange.** The facet of the lofted flange holding that point (its triangle of the rulings, within twice the thickness of it) stays where it is: the blank lies in that facet's plane, its x and y axes the facet's, its normal toward the side the face was picked on. A press brake lofted flange picked on its second facet gives a blank in the second facet's plane.
+- **A contour roll.** The blank lies in the plane touching the roll at the picked point: its x axis along the roll's profile there, its y axis along the roll's width, its normal the roll's at that point. A roll picked on a flat region keeps that region in place.
+- **Without `face`** (older designs, or a `stationary` given alone) the blank keeps the chart's own frame as before. A face the body no longer has is left out the same way.
+
+The blank's shape and area do not depend on the face: only its place and frame. Drawings' Flat Pattern views follow the blank's frame ([Seen From and the drawing's frame](../topics/flat-pattern.md#seen-from-and-the-drawings-frame)).
+
+## Across Bends on a lofted flange or a contour roll
+
+A developed [sheet_cut](../topics/feature-definitions.md#sheet_cut) on a lofted flange's sheet or on a contour roll's sheet (a roll of its own about an axis) takes `open_bends`: the folds of the lofted flange or the arcs of the roll's profile the cut crosses, numbered as the Flat Pattern numbers its bends (`{feature, slot}`: the lofted flange's k-th fold line, the roll's k-th arc). A pick of a fold's or an arc's face gives the bend ([sheet_reference](../topics/queries.md#sheet_reference) answers `fold`).
+
+```json
+{"type":"sheet_cut","body":"F5.b0","stationary":{"feature":"F5","slot":0},
+ "open_bends":[{"feature":"F5","slot":0}],
+ "profiles":[{"sketch":"F7","region":"r{c1}"}]}
+```
+
+- **The profile.** The sketch lies on a flat facet of the lofted flange (its front or back plane), or on a flat or curved region of the roll as for a cut within one region. Its profile is laid into the body's chart (by the facet's map, or the region's) and carried on across the listed folds or arcs in the developed blank: lengths along the sheet are the profile's.
+- **The cut.** Each segment of the profile is followed on the sheet by its points on the front and the back (and a little past each), joined into the cut's walls; the walls stand square to the sheet in every region they cross, a fold or an arc included. The body is the part the cut leaves on the stationary side; the sheet is re-derived from it as for any cut, the walls met on the front laid into the blank, so the Flat Pattern shows the profile as drawn.
+- **Refusals.** A cut that runs across a fold or an arc not listed: `the cut runs across a fold of the lofted flange that Across Bends does not list: add that bend, or keep the cut within the facet its sketch lies on` (for a roll, `… an arc of the contour roll's profile …`). A listed bend that is none, or one of another feature: `a bend listed in Across Bends is not a fold of the lofted flange: …` / `… is not an arc of the contour roll's profile: …`. A roll along a path (`a sheet cut on a contour roll along a path does not cross the arcs of its profile: …`) and a roll joined to a sheet (`… does not cross the arcs of its profile or the bend to the sheet: …`) refuse `open_bends`. A cut that adds material, parts the sheet or takes it all is refused in words as within one region.
+
+## Corner Round and Corner Chamfer on a lofted flange or a contour roll
+
+[sheet_corner_round](../topics/feature-definitions.md#sheet_corner_round) and [sheet_corner_chamfer](../topics/feature-definitions.md#sheet_corner_chamfer) take the free corners of a lofted flange's blank and of a contour roll's blank (a roll of its own or one joined to a sheet): the corners are picked on the body as on any sheet, their sides the outline curves of the body's chart.
+
+- The corner's edge through the thickness (from the corner's point on the front to its point on the back, within 0.01 mm) is rounded or bevelled on the body by the round's radius or the chamfer's distances (or distance and angle, from the incoming side), so the trimmed corner stands square through the thickness.
+- The sheet is then re-derived from the body as for a cut: the blank loses the rounded or bevelled corner by the chart's map, and the Flat Pattern shows it.
+- A corner with no straight edge through the thickness is refused: `the corner has no straight edge through the sheet's thickness: a corner of a lofted flange or a contour roll is rounded or bevelled where its sides meet square to the sheet`. A size the corner's sides cannot hold is refused in words as on other sheets.
+
+## A contour roll joined to a sheet: its cuts
+
+A contour roll joined to a sheet's edge (`body` on [sheet_contour_roll](../topics/feature-definitions.md#sheet_contour_roll)) keeps one sheet with the roll's rolled chart and the sheet's flat panels. Sheet Cut, Corner Round, Corner Chamfer and the holes and cuts of ordinary features through the thickness (Hole, a cutting Extrude) take both together:
+
+- A developed `sheet_cut`'s `stationary` is the roll's panel or a flat panel of the sheet; each profile's sketch lies on a flat or curved region of the roll, or on the front or back plane of a flat face of the sheet. The profiles of one cut may lie on both.
+- The body is the cut's result. The sheet is re-derived from it with every chart at once: the walls met on the roll's front are laid into the roll's blank by its map, those on a flat face into that panel; the bend between them is kept. The walls must stand square to the sheet on each (`… a contour roll joined to a sheet …` / `… a flat face of the sheet the contour roll joins …` in the refusals of slanted cuts, of cuts that add material, part the sheet or take it all).
+- `open_bends` is refused (`a sheet cut on a contour roll joined to a sheet does not cross the arcs of its profile or the bend to the sheet: draw each cut within one region of the roll, or on a flat face of the sheet`).
+- Other sheet metal features refuse the joined sheet in words, naming what it takes (`a contour roll joined to a sheet's edge takes Sheet Cut, Corner Round and Corner Chamfer, and holes and cuts through its thickness made by other features, on the roll and on the sheet's flat faces; other sheet metal features do not take it yet: edit the contour roll itself`).
+
+## sheet_bump_bend
+
+Bump Bending makes a smooth turn on a press brake as a series of small bends (hits), every bend line straight and parallel across the whole width of one continuous sheet. The designer gives the turn wanted; MitCad works out the number of hits, each hit's angle, the bend lines' places and spacing, the flats between them and the developed lengths. The target is one of two sources, kept as a live reference (an edit of it rebuilds the hits):
+
+- **An existing bend** (`body`, `bend`): the bend is replaced in its sheet. Its strip and seams go; the two walls beside it stay on their lines and run on to the first and the last hit; the hits and the flats between them are the feature's bends `0..n` and panels `1..n`. The bend must lie between two flat walls, be closed (not unfolded at that point), uninterrupted by holes across its lines, not a kerf bend and turn less than 180 degrees.
+- **A sketched profile** (`rules`, `sketch`, `curves`, `width`, `side`, `reverse`, as a standalone [sheet_contour](../topics/feature-definitions.md#sheet_contour)'s): lines joined end to end, and between two of them a curve tangent to both: an arc, or another open curve that turns one way (an elliptical arc, a spline). The result is a new sheet body (`b0`) whose every such curve is a series of hits; a corner where two lines meet stays a single bend of the rules' radius.
+
+```json
+{"type":"sheet_bump_bend","body":"F3.b0","bend":{"feature":"F4","slot":0},
+ "tooling_radius":2,"count":9}
+{"type":"sheet_bump_bend","rules":"F1","sketch":"F6","curves":["c3","c6","c8"],
+ "width":800,"tooling_radius":2,"max_angle":"10 deg"}
+```
+
+| Field | Meaning |
+|---|---|
+| `body`, `bend` | An existing bend's sheet body and the bend (`{feature, slot}`). |
+| `rules`, `sketch`, `curves`, `width`, `side`, `reverse` | A profile's rules, sketch, curves (in the order the chain runs: the first runs away from the second), the sheet's extent along the sketch normal, the material's side (`right`, default; `left`; `center`) and the width against the normal. |
+| `tooling_radius` | **Tooling Radius**: every hit's inside radius; none: the rules' bend radius. |
+| `min_radius` | **Minimum Inside Radius**: the smallest the tooling makes; a Tooling Radius below it is refused. |
+| `count` | Manual: the **Number of Bends** of each turn, a whole number from 1 to 1000; none: Automatic. |
+| `max_angle` | Automatic: the **Maximum Angle per Bend**, above 0 and below 180 degrees. |
+| `deviation` | **Maximum Deviation** of the formed inside profile from the target's, mm; none: 0.5. |
+| `compare` | Keeps the target's and the formed inside sections as two polylines (the [feature_inputs](../topics/feature-inputs.md) query's `edges`), shown while the feature is selected or hovered on the timeline. Off by default. |
+
+The target's inside radius `R`, total angle `A` and thickness come from the source and the rules: the bend's radius and angle, or the profile's curve, whose inside is the curve itself where the material lies away from its centre, the curve less the thickness where the material lies on the centre's side, less half the thickness for `center`. The flats are fitted tangent to the target's inside, the two end walls kept on their lines, and each corner where two flats meet is rounded at the Tooling Radius `r`. A turn of `n` hits turns `A / n` at each, the sign kept. For a circular target the flats are tangent at equal steps:
+
+- the formed inside lies farthest from the target at the middle of each rounded corner, `(R - r) (sec(A / 2n) - 1)`;
+- every flat between two hits is `2 (R - r) tan(A / 2n)` long on the inside, and each wall runs on `(R - r) tan(A / 2n)` past where the target's turn began;
+- each hit's allowance follows from its angle, radius and the thickness by the rules' allowance method (with a K-factor `(A / n)(r + K t)`), so the developed pitch of the bend lines is a flat plus an allowance.
+
+Along another curve the flats are tangent where the curve's tangent has turned by those equal steps; the deviation is then measured between the formed inside polyline and the curve's inside, both ways, and a turn takes at most 200 hits.
+
+**Automatic** (no `count`) takes the fewest hits that the Maximum Angle per Bend allows whose deviation stays within the Maximum Deviation (up to 1000 hits). **Manual** takes the count and builds it even where it leaves more than the deviation: a warning then says how far. Either way the feature's information says what was made: `8 bends of 11.25° each, 19.3043 mm flats between them; the formed inside profile lies within 0.474 mm of the desired one`. The reported case: a 90 degree turn of 100 mm inside radius with a 2 mm tool leaves 0.620 mm with seven hits and 0.474 mm with eight, so Automatic makes eight hits of 11.25°, nine with a 10° cap; nine hits (Manual) at K 0.44 and 2 mm thickness have flats of 2 x 98 x tan 5° = 17.1478 mm, allowances of (π/18)(2 + 0.88) = 0.5027 mm and a developed pitch of 17.6504 mm.
+
+Each hit is an ordinary bend of the sheet: [Flat Pattern](../topics/flat-pattern.md), [Bend Order](../topics/flat-pattern.md#bend-order), the [bend table](../topics/flat-pattern.md#bend-table-export), a drawing's bend notes and the [DXF export](../topics/flat-pattern.md#dxf-export) list every hit, and the target's own bend is gone from the sheet.
+
+Refused in words, the source left as it was: a Tooling Radius below the Minimum Inside Radius or not smaller than the target's inside radius (the flats would be shorter than the setbacks), flats or walls not longer than their bends' setbacks (a curve tighter in places than the Tooling Radius), no count of hits within the Maximum Deviation, a turn of 180 degrees or more, a curve that is not tangent to its lines, turns back, or ends the profile, two curves in a row, curves not joined as one chain, a closed curve, a profile without a curve, and values out of range (checked when the command is given).

@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.94.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.95.0</span></header>
 <main>
 <h1 id="sheet_reference"><code>sheet_reference</code></h1>
 <p>Tells what a picked face or edge of a sheet-metal body stands for: the panel, bend or wall and the boundary it belongs to.</p>
@@ -39,6 +39,7 @@
 <p>What a face or edge of a sheet body picked in the view stands for, in the form the sheet features store (faces named by their domains: <a href="../topics/sheet-metal-bodies.html">Sheet-metal bodies</a>; the boundary form: <a href="../topics/sheet-metal-bodies.html#boundary-references">Boundary references</a>). Arguments: <code>body</code>, <code>face</code> or <code>edge</code>, optional <code>at</code> (a point of the pick in the body's coordinates) and optional <code>boundary</code> (a stored reference on the same wall, which an edit loads).</p>
 <ul>
 <li>The answer has <code>body</code> and <code>domain</code> (<code>{kind, id}</code>).</li>
+<li>A front or back face of a lofted flange on one of its folds (picked with <code>at</code> within the bend's lines, or beside a sharp fold), or of a contour roll on an arc of its profile, adds <code>fold</code> (<code>{feature, slot}</code>): the bend as the Flat Pattern numbers it, which a Sheet Cut's <code>open_bends</code> takes. That name as a bend's face (<code>F5:sheet_bend_front(0)</code>) answers the lofted flange's or the roll's panel with the same <code>fold</code>, and where the bend lies on the body (an edit loads a Sheet Cut's Across Bends so): a roll's arc as <code>face</code>, the front face of the piece of the roll's section it turns (<code>&lt;F&gt;:side(c&lt;k&gt;)</code>), a lofted flange's fold as <code>at</code>, a point of its front on the fold's line where the blank has material (its middle first, then points nearer its ends). That face, or a front face picked at that point, answers the same <code>fold</code>.</li>
 <li>A wall, or the edge between a wall and its own panel's surface, adds <code>boundary</code> (the Flange/Bend form <code>{panel, curve, piece?}</code>), <code>pieces</code> (how many pieces of the curve the panel has) and <code>straight</code>. For a straight boundary the answer gives its <code>axial</code> start and end, from which a flange's <code>width</code> (<code>middle</code>, <code>before</code>, <code>after</code>) is measured.</li>
 <li>A wall picked with <code>at</code> (a point picked on a straight edge) also answers how far along the edge it lies as <code>along</code> (0 at its start, 1 at its end as the face's outline runs), and gives the straight boundary's ends in its own direction as <code>line</code> (<code>{&quot;start&quot;: [x, y, z], &quot;end&quot;: [x, y, z]}</code>, on the face's front surface). A Rip's <code>single_point</code> <code>at</code> takes <code>along</code> (<a href="../topics/feature-definitions.html#sheet_rip"><code>sheet_rip</code></a>).</li>
 <li>The edge between two walls of one panel adds <code>corner</code> (the Corner Round/Chamfer form, incoming and outgoing in the contour's direction, with pieces when the curves have several) and <code>straight</code>.</li>
@@ -63,8 +64,9 @@
 <li><a href="../topics/feature-definitions.html#sheet_corner_seam">Feature definitions › sheet_corner_seam</a></li>
 <li><a href="../topics/feature-definitions.html#sheet_rip">Feature definitions › sheet_rip</a></li>
 <li><a href="../topics/feature-definitions.html#sheet_contour_flange">Feature definitions › sheet_contour_flange</a></li>
-<li><a href="../topics/queries.html#sheet_corner_edges">Queries › sheet_corner_edges</a></li></ul>
+<li><a href="../topics/queries.html#sheet_corner_edges">Queries › sheet_corner_edges</a></li>
+<li><a href="../topics/sheet-process-profiles.html#unfold-and-refold-of-a-contour-roll-and-the-faces-of-its-blank">Sheet process profiles › Unfold and Refold of a Contour Roll, and the faces of its blank</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.94.0.</footer>
+<footer>Generated from the sources of MitCad 0.95.0.</footer>
 </body>
 </html>

@@ -11,7 +11,8 @@ A `combine` join gives one body per disconnected piece of its union. Where tool 
 - A join that fused nothing and leaves no tool touching says "The bodies do not touch …" as before; one that fused nothing but leaves tools touching says the touching remark (and the apart one for the others).
 - Bodies that are not tools are neither counted nor painted: a body left out of the selection is told from a tool that stayed apart.
 - Nothing changes in the result: no gap is bridged and no tolerance grown; the union fuses what it fuses (bodies within the join tolerance that share a face), and each piece is a body as before. A join kept one body (`one_body`, an import's) and a sheet metal join say nothing of it.
+- A piece that holds one tool alone is that tool as it was, and the target's piece is the union of the target with the tools that fused only: a tool touching the target along a line where their faces are tangent leaves neither body open there (where the union of them all split the narrow band they share between the two). A piece of several tools stays as the union made it; where the target's union made again comes out in a different number of pieces, the first union's pieces stand.
 
 Example: ribs 0.8 thick standing in planes through a funnel's axis, with an edge on its outer wall, touch it along a line (their faces are tangent to the wall there), and a tab extruded into the rim overlaps it. A join of the funnel with three ribs and the tab fuses the tab and leaves the ribs apart, each whole: "3 tool bodies touch the target body only along an edge, a line or at a point, …", the three ribs painted. A rib moved 0.3 mm into the wall fuses.
 
-Code: `tools_left_apart`, `remark_left_apart` and `left_apart_message`.
+Code: `tools_left_apart`, `remark_left_apart`, `left_apart_message` and `apart_kept_whole`.

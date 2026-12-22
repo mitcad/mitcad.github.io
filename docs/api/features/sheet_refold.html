@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.94.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.95.0</span></header>
 <main>
 <h1 id="sheet_refold"><code>sheet_refold</code></h1>
 <p>Refold: closes bends an earlier <a href="../topics/feature-definitions.html#sheet_unfold">sheet_unfold</a> of the same body opened, or folds back the curved panel it laid flat.</p>
@@ -33,6 +33,6 @@
 <p><strong>Bends.</strong> A bend opened by another Unfold, or one not open, is refused. Refold holds the panel that the Unfold held, so it restores the folded placement exactly. It rebuilds the cylinder from the bend's own radius, angle, K and material-side parity at the current material; it never restores an old shape, so material edited while the bend was open is folded with it.</p>
 <p><strong>A curved panel laid flat.</strong> Refold of that Unfold, with <code>bends</code> empty, gives the chart its <code>folded</code> embedding back: what was cut while it lay flat is wrapped onto the face at the same <code>u</code> and <code>v</code>, the same places round and along it, and the Flat Pattern shows it. Editing the cuts earlier in the timeline, undo, redo and reopening give the same correspondence. Refused in words: a Refold with <code>bends</code> of such an Unfold (<code>the Unfold laid a curved face flat and opened no bends: leave the bends empty to fold the face back</code>), of a face that is not the sheet's one face any more (a flange, bend or face added), of a bead or punch pressed into it, of material reaching past the cylinder's development, and of an Unfold whose face is not flat any more.</p>
 </main>
-<footer>Generated from the sources of MitCad 0.94.0.</footer>
+<footer>Generated from the sources of MitCad 0.95.0.</footer>
 </body>
 </html>

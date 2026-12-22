@@ -7,14 +7,14 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.94.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.95.0</span></header>
 <main>
 <h1 id="preview">Preview</h1>
 <p><code>preview</code> takes an <code>add_feature</code> or <code>edit_feature</code> command and evaluates it on a copy of the document without committing it. An <code>add_feature</code>'s <code>component</code> evaluates it in that component, as <code>add_feature</code> would add it there; the active one when left out. The result:</p>
 <pre><code class="language-json">{&quot;uid&quot;: &quot;F5&quot;, &quot;name&quot;: &quot;Extrude3&quot;, &quot;status&quot;: &quot;ok&quot;, &quot;error&quot;: null, &quot;warnings&quot;: [],
  &quot;bodies&quot;: [{&quot;uid&quot;: &quot;F2.b0&quot;, &quot;name&quot;: &quot;Body1&quot;, &quot;changed&quot;: true}], &quot;removed&quot;: [], &quot;tool&quot;: true}</code></pre>
 <ul>
-<li><code>bodies</code>: all bodies at the marker after the command (<code>changed</code>: new or modified by it); <code>removed</code>: the bodies it removes; <code>warnings</code>: what a feature that succeeded built with caveats (the <code>status</code> stays <code>ok</code>).</li>
+<li><code>bodies</code>: all bodies at the marker after the command (<code>changed</code>: new or modified by it; a changed body with faces that keep the look of the body they came from also has <code>face_appearances</code>, as the <code>bodies</code> query's, on the previewed shape: <a href="../topics/faces-that-keep-their-tools-appearances.html">Faces that keep their tools' appearances</a>); <code>removed</code>: the bodies it removes; <code>warnings</code>: what a feature that succeeded built with caveats (the <code>status</code> stays <code>ok</code>).</li>
 <li>A pattern adds <code>elements</code>: every element's transform as 3 rows of 4 by element number, suppressed ones too, and <code>element_points</code>: where each element is, by the same numbers (<a href="../topics/feature-definitions.html#where-a-patterns-elements-are">Where a pattern's elements are</a>). A construction feature adds its <code>datum</code>. A sweep adds <code>sweep_path</code>, where its profile lies on its path (<a href="../topics/feature-definitions.html#sweep">sweep</a>); a pipe too, with the number of its path's sharp corners (<a href="../topics/feature-definitions.html#pipe">pipe</a>).</li>
 <li>A <code>move</code>, <code>move_occurrence</code> or <code>move_face</code> adds <code>motion</code>, what its motion was worked out from (<a href="../topics/feature-definitions.html#what-a-moves-preview-reports">What a move's preview reports</a>).</li>
 <li>A command that places occurrences elsewhere (a joint, a <code>move_occurrence</code>) adds <code>placements</code>: each occurrence whose placement in the design changes, <code>path</code> (uids from the root, <code>O1/O4</code>; an occurrence inside a moved one is listed too) and <code>transform</code> (4x4, in the design), so a preview can show the bodies where it puts them.</li>
@@ -31,6 +31,6 @@
 <li>The report is <code>def</code>'s (<code>uid</code>, <code>name</code>), with the <code>warnings</code>, <code>infos</code> and <code>remarks</code> of every feature of the batch, and its <code>status</code> and <code>error</code> those of the first feature that does not compute. That feature's index is <code>failed_definition</code>: 0 for <code>def</code>, 1 for the first of <code>more</code>; left out when all of them compute. The application names the body of that feature in its message (<code>Body2: …</code>).</li>
 <li><code>more</code> with <code>fit_faces</code> or <code>auto_operation</code> is refused; an empty <code>more</code> is the plain preview.</li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.94.0.</footer>
+<footer>Generated from the sources of MitCad 0.95.0.</footer>
 </body>
 </html>

@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.94.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.95.0</span></header>
 <main>
 <h1 id="drawing-settings">Drawing settings</h1>
 <p><code>edit_drawing</code> sets the drawing's settings (Drawing settings in the application; <code>add_drawing</code> takes <code>decimals</code>, <code>text_height</code> and <code>standard</code>). They are kept in the drawing's <code>defaults</code> in the file, each left out while unset, so that a drawing without them draws as their defaults say; the <code>drawing</code> query gives each under its name (null while unset, where a default is named). Every change is one undo step (<code>Edit Drawing1</code>).</p>
@@ -27,7 +27,7 @@
 <tr><td><code>grid</code>, <code>snap_grid</code></td><td>paper mm, 0.1 to 100 (<code>null</code>: 5); bool</td><td>the sheet's grid and Snap to Grid (<a href="../topics/snap-to-grid.html">Snap to Grid</a>)</td></tr>
 <tr><td><code>label_height</code></td><td>paper mm, 1.8 to 20; <code>null</code>: 5</td><td>View Label Height (<a href="../topics/drawing-settings.html#labels-and-letters-of-views">Labels and letters of views</a>)</td></tr>
 <tr><td><code>paper_units</code></td><td>a length unit; <code>null</code> or <code>&quot;&quot;</code> none</td><td>Paper Units (<a href="../topics/drawing-settings.html#paper-units">below</a>)</td></tr>
-<tr><td><code>line_widths</code></td><td><code>iso_128</code> (0.18, 0.35, 0.7 mm; the default), <code>asme_y14_2</code> (0.3, 0.6, 1.2 mm), <code>custom</code> with <code>thin_width</code>, <code>thick_width</code>, <code>extra_thick_width</code> (paper mm, 0.05 to 2, refused in words outside; <code>null</code> ISO 128's; kept while another set is chosen)</td><td>Line Widths: the widths of every narrow, wide and extra wide line of the drawing; hatching (0.13) and the frame (0.5) keep theirs, and <code>standard</code> does not change them. The <code>drawing</code> query answers <code>line_widths</code>, the three Custom widths and <code>widths</code> (the three it draws with). What follows them: <em>Line Widths</em> in drawing-annotations.md</td></tr>
+<tr><td><code>line_widths</code></td><td><code>iso_128</code> (0.18, 0.35, 0.7 mm; the default), <code>asme_y14_2</code> (ASME Y14.2's thin 0.3 and thick 0.6 mm; the standard has no extra-thick width, so MitCad's own 1.2 mm, twice the thick line), <code>custom</code> with <code>thin_width</code>, <code>thick_width</code>, <code>extra_thick_width</code> (paper mm, 0.05 to 2, refused in words outside; <code>null</code> ISO 128's; kept while another set is chosen)</td><td>Line Widths: the widths of every narrow, wide and extra wide line of the drawing; hatching (0.13) and the frame (0.5) keep theirs, and <code>standard</code> does not change them. The <code>drawing</code> query answers <code>line_widths</code>, the three Custom widths and <code>widths</code> (the three it draws with). What follows them: <em>Line Widths</em> in drawing-annotations.md</td></tr>
 <tr><td><code>length_display</code>, <code>fraction_precision</code></td><td><code>decimal</code> (the default), <code>fractional_inches</code>, <code>feet_inches</code>; 2, 4, 8, 16, 32 or 64 (<code>null</code> and left out: 64; another refused: <code>a fraction precision is 1/2, 1/4, 1/8, 1/16, 1/32 or 1/64 inch</code>)</td><td>Length Display and Fraction Precision: how every sheet whose units are <code>in</code> or <code>ft</code> writes lengths (a metric sheet stays decimal); the <code>drawing</code> query answers both (<code>fraction_precision</code> always a number). What follows them: <em>Fractional inches</em> in drawing-annotations.md</td></tr>
 </tbody></table></div>
 <pre><code class="language-json">{&quot;cmd&quot;: &quot;edit_drawing&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;decimals&quot;: 1, &quot;text_height&quot;: 2.5}
@@ -66,6 +66,6 @@
 <p>The panel: app/COMMANDS.md.</p>
 <p>The application's sheet panel (nothing selected) has the drawing's <em>Decimals</em> and <em>Text Height</em>; an annotation's panel its <em>Text Height</em> (empty: the drawing's) (app/COMMANDS.md, <em>Drawings</em>).</p>
 </main>
-<footer>Generated from the sources of MitCad 0.94.0.</footer>
+<footer>Generated from the sources of MitCad 0.95.0.</footer>
 </body>
 </html>

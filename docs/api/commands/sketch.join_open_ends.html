@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sketch.join_open_ends – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.95.0</span></header>
+<main>
+<h1 id="sketchjoin_open_ends"><code>sketch.join_open_ends</code></h1>
+<p>Join Open Ends: loose ends of the sketch's own profile curves (not construction, projected, offset, pattern or block geometry) at most tolerance apart become one point, nearest pairs first; a line's or spline's end moves onto an arc's, two of one kind meet halfway. Wider gaps up to bridge are closed with lines only when bridge is given. No change: changed false, no undo step.</p>
+<p>A command of <a href="../topics/sketch-repair-for-imported-outlines.html">Sketch repair for imported outlines</a>. Run as <code>{&quot;cmd&quot;: &quot;sketch.join_open_ends&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>sketch</code></td><td>string</td><td></td><td></td><td>yes</td><td>The sketch (a planar sketch's uid)</td></tr>
+<tr><td><code>bridge</code></td><td>number</td><td>mm</td><td></td><td>no</td><td>Wider gaps up to this are closed with lines, mm; none when left out</td></tr>
+<tr><td><code>curves</code></td><td>array of string</td><td></td><td></td><td>no</td><td>Only these curves (c&lt;n&gt;); all the sketch's own profile curves when left out</td></tr>
+<tr><td><code>tolerance</code></td><td>number</td><td>mm</td><td></td><td>no</td><td>Ends at most this far apart are joined, mm; default 0.05</td></tr>
+</tbody></table></div>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;sketch.join_open_ends&quot;,
+  &quot;sketch&quot;: &quot;F1&quot;
+}</code></pre>
+<pre><code class="language-json">{
+  &quot;bridge&quot;: 1.0,
+  &quot;cmd&quot;: &quot;sketch.join_open_ends&quot;,
+  &quot;sketch&quot;: &quot;F1&quot;,
+  &quot;tolerance&quot;: 0.1
+}</code></pre>
+<h2 id="result">Result</h2>
+<p>changed, repair {before, after ({open, closed, loose_ends}), joined [{point, gone, gap, at, place}], bridged (lines), wider (gaps still open up to the larger of 1 mm and 20 tolerances, [{width, at, place, ends}]), tolerance, bridge}.</p>
+<p>What it does: loose ends of different curves at most <code>tolerance</code> apart become one point, nearest pairs first, each end once (a spline's two ends may join; a line's or an arc's may not). A line's or a spline's end moves onto an arc's or an elliptical arc's end, which stays; two ends of one kind meet halfway, the point a constraint or dimension names (else the older) kept; a Bézier's next control point moves with its end. With <code>bridge</code>, the gaps wider than <code>tolerance</code> up to <code>bridge</code> are then closed with lines, nearest first. Refused in words: a <code>tolerance</code> not above 0, a <code>bridge</code> not above <code>tolerance</code></p>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li>Refused in words: a <code>tolerance</code> not above 0, a <code>bridge</code> not above <code>tolerance</code></li></ul>
+<h2 id="in-the-reference">In the reference</h2>
+<p><strong>Answers.</strong> Every repair is worked out on a copy first: when it would change nothing the design stays as it is, with no undo step, and the answer has <code>changed</code> false and <code>made</code> <code>[]</code>. Otherwise it is one undo step (<code>Join Open Ends in Sketch1</code>, <code>Close with a Line in …</code>, <code>Remove Duplicates in …</code>, <code>Merge Regions in …</code>, <code>Fit to Lines and Arcs in …</code>, <code>Check Sketch in …</code>, <code>Clean Up in …</code>) with the editing commands' fields and <code>changed</code> true. <code>repair</code> holds what it did:</p>
+<ul>
+<li><code>sketch.join_open_ends</code>: <code>joined</code> (<code>[{&quot;point&quot;, &quot;gone&quot;, &quot;gap&quot;, &quot;at&quot;, &quot;place&quot;}]</code>), <code>bridged</code> (the lines), <code>wider</code> (the gaps still open between <code>tolerance</code> and the larger of 1 mm, 20 tolerances and <code>bridge</code>, mutual nearest, <code>[{&quot;width&quot;, &quot;at&quot;, &quot;place&quot;, &quot;ends&quot;}]</code>: what a person may bridge), <code>tolerance</code>, <code>bridge</code>;</li></ul>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/sketch-repair-for-imported-outlines.html">Sketch repair for imported outlines</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.95.0.</footer>
+</body>
+</html>

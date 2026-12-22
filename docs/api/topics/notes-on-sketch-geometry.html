@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notes on sketch geometry – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.95.0</span></header>
+<main>
+<h1 id="notes-on-sketch-geometry">Notes on sketch geometry</h1>
+<p>A note's pick (<code>a</code>, only a note's) may name a sketch's curve or point instead of a body or a datum: construction geometry too, of a planar or a 3D sketch.</p>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>sketch</code></td><td>the sketch, its feature's uid (<code>&quot;F3&quot;</code>): a <code>sketch</code> or a <code>spatial_sketch</code></td></tr>
+<tr><td><code>curve</code> / <code>point</code></td><td>one of its curves (<code>&quot;c4&quot;</code>) or points (<code>&quot;p2&quot;</code>)</td></tr>
+<tr><td><code>occurrence</code></td><td>the occurrence that places the sketch's component, as for a body</td></tr>
+<tr><td><code>along</code></td><td>where on the curve the arrow points: the share of the way along the curve's parameter from its start (0) to its end (1; a closed circle once round from its start); its middle when left out. None for a point</td></tr>
+<tr><td><code>gone</code></td><td><code>true</code> once its curve or point was deleted (below); left out otherwise. Set by the model only</td></tr>
+</tbody></table></div>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;add_annotation&quot;, &quot;a&quot;: {&quot;sketch&quot;: &quot;F1&quot;, &quot;curve&quot;: &quot;c3&quot;},
+ &quot;at&quot;: [20, 31, 0], &quot;text&quot;: &quot;Bar length less both clearances&quot;}
+→ {&quot;name&quot;: &quot;Note1&quot;, &quot;kind&quot;: &quot;note&quot;}
+{&quot;query&quot;: &quot;annotations&quot;}
+→ [{&quot;name&quot;: &quot;Note1&quot;, &quot;kind&quot;: &quot;note&quot;,
+    &quot;a&quot;: {&quot;sketch&quot;: &quot;F1&quot;, &quot;curve&quot;: &quot;c3&quot;, &quot;along&quot;: 0.75},
+    &quot;features&quot;: [&quot;F1&quot;], &quot;drawing&quot;: {&quot;arrows&quot;: [{&quot;tip&quot;: [20, 30, 0], …}], …}, …}]</code></pre>
+<ul>
+<li><strong>The click becomes the place along the curve.</strong> <code>add_annotation</code>'s and <code>edit_annotation</code>'s <code>at</code> (in the sketch's component's coordinates, as a body pick's) is turned into the <code>along</code> of the curve's point nearest it and not kept as <code>at</code> (an <code>at</code> with a sketch pick in a file is refused: <em>a note on a sketch's curve keeps its place along the curve, not a point</em>). An edit with <code>at</code> alone moves the arrow along the same curve; with a new <code>a</code>, onto another one. The preview (<code>&quot;preview&quot;: true</code>) does the same.</li>
+<li><strong>Where the sketch solves it.</strong> The arrow is worked out every time from the sketch as its last evaluation solved it, placed by its occurrence: it stays on the curve as the sketch's dimensions, their parameters and its drags change it. The <code>annotations</code> query's cache key holds the solved curve, so the note is laid out again when it changes.</li>
+<li><strong>Only a note's own pick.</strong> A dimension, a datum label, a feature control frame, a hole callout and a material or process note on sketch geometry, a sketch pick as <code>b</code> or as a plane's pick are refused: <em>only a note points at a sketch's curve or point</em>. A sketch pick names one curve or point and nothing of a body or a datum (<em>a sketch pick is a sketch with one curve (c&lt;n&gt;) or point (p&lt;n&gt;), without a body or a datum</em>); a point has no <code>along</code> (<em>a sketch's point has no place along it</em>); <code>along</code> is from 0 to 1. A curve or point the sketch does not have is refused when added (<em>the sketch has no such curve for the note to point at</em>).</li>
+<li><strong>Nothing in the sketch.</strong> Adding, editing and deleting the note change no sketch: no constraint, no dimension, no curve, no profile.</li>
+<li><strong>Shown with its sketch.</strong> <code>features</code> holds the sketch; the entry has <code>geometry_hidden: true</code> while the sketch is not shown (its light bulb, or hidden by default while a feature uses it), its own <code>visible</code> kept.</li>
+<li><strong>Rolled back and broken.</strong> With the timeline marker before the sketch the note is <code>rolled_back</code>, no warning. Its curve or point deleted by an edit of the sketch, the model marks the pick <code>gone</code> in that edit, and the note is broken (<em>the sketch's curve the note points at was deleted</em>) for good, also when a later curve takes the deleted one's id; undoing the deletion brings the pick back. A file read keeps <code>gone</code> as written.</li></ul>
+<p>The application: app/COMMANDS.md.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.95.0.</footer>
+</body>
+</html>

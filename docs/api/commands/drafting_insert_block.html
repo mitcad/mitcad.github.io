@@ -7,11 +7,11 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.94.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.95.0</span></header>
 <main>
 <h1 id="drafting_insert_block"><code>drafting_insert_block</code></h1>
 <p>Inserts a reference of a 2D drafting block on top of a drawing's model space or a sheet's paper space: its insertion point, scale, rotation and a rectangular array of copies, and its attributes' values (those left out take their defaults). The block stays one definition however many references show it. One undo step.</p>
-<p>A command of <a href="../topics/2d-drafting.html#drafting_insert_block">2D drafting › <code>drafting_insert_block</code></a>. Run as <code>{&quot;cmd&quot;: &quot;drafting_insert_block&quot;, …}</code>.</p>
+<p>A command of <a href="../topics/2d-drafting-a-block-from-a-list-or-a-file.html">2D drafting: a block from a list or a file</a>. Run as <code>{&quot;cmd&quot;: &quot;drafting_insert_block&quot;, …}</code>.</p>
 <h2 id="fields">Fields</h2>
 <div class="table"><table>
 <thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
@@ -19,8 +19,11 @@
 <tr><td><code>at</code></td><td>array of number</td><td></td><td></td><td>yes</td><td></td></tr>
 <tr><td><code>block</code></td><td>string</td><td></td><td></td><td>yes</td><td>The block, by name or handle</td></tr>
 <tr><td><code>drawing</code></td><td>string</td><td></td><td></td><td>yes</td><td>The drawing, by id (D1) or name</td></tr>
+<tr><td><code>base</code></td><td>string</td><td></td><td></td><td>no</td><td>The design's folder a relative file is read against. Goes with file; leave it out</td></tr>
 <tr><td><code>column_spacing</code></td><td>number</td><td></td><td></td><td>no</td><td>Between the columns, in the reference's own directions</td></tr>
 <tr><td><code>columns</code></td><td>integer</td><td></td><td></td><td>no</td><td></td></tr>
+<tr><td><code>file</code></td><td>string</td><td></td><td></td><td>no</td><td>A .dxf, .dwg or .mitcad file the block is taken from by its name there, copied in with what it needs. File IO: MCP refuses it; leave it out</td></tr>
+<tr><td><code>file_drawing</code></td><td>string</td><td></td><td></td><td>no</td><td>The drawing of a .mitcad file holding the block, by id or name. Goes with file; leave it out</td></tr>
 <tr><td><code>layer</code></td><td>string</td><td></td><td></td><td>no</td><td>Its layer, by name or handle; left out, the current one</td></tr>
 <tr><td><code>rotation</code></td><td>number</td><td>rad</td><td></td><td>no</td><td>Radians, counter-clockwise</td></tr>
 <tr><td><code>row_spacing</code></td><td>number</td><td></td><td></td><td>no</td><td></td></tr>
@@ -48,15 +51,36 @@
 <p>drawing, handle.</p>
 <h2 id="refusals-and-errors">Refusals and errors</h2>
 <ul>
-<li><code>block</code>: by name or handle; <code>at</code>; <code>scale</code>: one number or <code>[x, y]</code>, not 0, 1 by default; <code>rotation</code> (radians); <code>columns</code>, <code>rows</code> (from 1) and <code>column_spacing</code>, <code>row_spacing</code>; <code>values</code>: attribute values by tag in any case (an unknown tag is refused; those left out take their defaults); <code>layer</code> by name or handle (left out, the current one).</li></ul>
+<li>A block that holds an external reference is refused in words (attach its drawing instead).</li>
+<li><code>file_drawing</code>: a design's drawing, by id or name; left out, the one drawing of the design that has a block of that name (refused in words when several have one).</li>
+<li><code>file_drawing</code> without <code>file</code> is refused.</li>
+<li>With <code>file</code> it reads a file: class file IO (MCP refuses it).</li>
+<li>Refused in words for a file that is not there or not one of these, or that cannot be read.</li></ul>
 <h2 id="in-the-reference">In the reference</h2>
+<p>Insert places a block of the drawing or of another file: a <code>.dxf</code> or <code>.dwg</code> file's drawing, or a drawing of a MitCad design (<code>.mitcad</code>, read only: its saved definitions, nothing built). A file's block is copied into the drawing with the blocks it holds and the layers, line types, text, dimension and other styles they use, merged by name as <code>drafting_bind_xref</code>'s <code>insert</code> mode merges: an entry the drawing has of a name stays the drawing's, a missing one is copied. Nothing stays linked to the file and the file is not changed. A block whose name the drawing has already is the drawing's own (nothing is copied), and the answer says so in words. A block that holds an external reference is refused in words (attach its drawing instead). The reference is scaled from the file's unit to the space's (25.4 for an inch file's block in a millimetre model space; 1 when either is unitless), times the scale given.</p>
+<p>The blocks offered are the named ones: neither anonymous (a dimension's, a hatch's), nor an external reference, nor one an external reference brought (<code>&lt;reference&gt;|&lt;name&gt;</code>). <code>drafting_blocks</code> marks them in the drawing with <code>&quot;insertable&quot;: true</code>.</p>
+<p><code>drafting_insert_block</code> takes three more fields:</p>
 <pre><code class="language-json">{&quot;cmd&quot;: &quot;drafting_insert_block&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;block&quot;: &quot;Door&quot;,
- &quot;at&quot;: [100, 0], &quot;scale&quot;: 2, &quot;rotation&quot;: 1.5707963267948966,
- &quot;values&quot;: {&quot;NUMBER&quot;: &quot;D7&quot;}}</code></pre>
+ &quot;at&quot;: [100, 0], &quot;file&quot;: &quot;library/doors.dxf&quot;, &quot;base&quot;: &quot;/home/me/project&quot;}
+{&quot;cmd&quot;: &quot;drafting_insert_block&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;block&quot;: &quot;Door&quot;,
+ &quot;at&quot;: [100, 0], &quot;file&quot;: &quot;library.mitcad&quot;, &quot;file_drawing&quot;: &quot;Drawing2&quot;,
+ &quot;base&quot;: &quot;/home/me/project&quot;}</code></pre>
 <ul>
-<li><code>block</code>: by name or handle; <code>at</code>; <code>scale</code>: one number or <code>[x, y]</code>, not 0, 1 by default; <code>rotation</code> (radians); <code>columns</code>, <code>rows</code> (from 1) and <code>column_spacing</code>, <code>row_spacing</code>; <code>values</code>: attribute values by tag in any case (an unknown tag is refused; those left out take their defaults); <code>layer</code> by name or handle (left out, the current one).</li>
-<li>On top of the space's draw order. One undo step. Answer: <code>drawing</code>, <code>handle</code>.</li></ul>
+<li><code>file</code>: the <code>.dxf</code>, <code>.dwg</code> or <code>.mitcad</code> file, a relative path against <code>base</code> (the design's folder); <code>block</code> is then the block's name in the file (any case). <code>file_drawing</code>: a design's drawing, by id or name; left out, the one drawing of the design that has a block of that name (refused in words when several have one). <code>file_drawing</code> without <code>file</code> is refused.</li>
+<li>The copy and the reference are one undo step. Answer with <code>file</code>: <code>drawing</code>, <code>handle</code> (the reference), <code>block</code> (the drawing's block placed), <code>kept</code> (the drawing's own block of that name was used) and <code>note</code> (what a person is told then, or null).</li>
+<li>With <code>file</code> it reads a file: class file IO (MCP refuses it).</li></ul>
+<p>The command line's Insert does the same: at <strong>Block name</strong> a file's path (where the app lets the command line read files, <code>drafting_command_line</code>'s <code>base</code>) gives <strong>Drawing of the design</strong> (a design with more than one drawing that has blocks; its id or name) and <strong>Block name in the file</strong> (the file's only block offered as the default), then the insertion point and the rest as for a block of the drawing; its note says when the drawing's own block of the name was placed. A name of the drawing's own blocks is found first, in any case and with spaces around it.</p>
+<h3 id="drafting_file_blocks-query"><code>drafting_file_blocks</code> query</h3>
+<pre><code class="language-json">{&quot;query&quot;: &quot;drafting_file_blocks&quot;, &quot;file&quot;: &quot;library.mitcad&quot;,
+ &quot;base&quot;: &quot;/home/me/project&quot;}</code></pre>
+<ul>
+<li><code>file</code> (a relative path against <code>base</code>): <code>.dxf</code>, <code>.dwg</code> or <code>.mitcad</code>.</li>
+<li>Answer: <code>file</code> (absolute), <code>design</code> (a <code>.mitcad</code> file), <code>drawings</code>: a DXF or DWG file's one (<code>id</code> null, <code>name</code> the file's name without its extension) or each drawing of the design (<code>id</code>, <code>name</code>), each with its <code>blocks</code> (the blocks offered, by name without case): <code>name</code>, <code>description</code>, <code>entities</code> (how many), <code>attributes</code> (how many values a reference asks for), <code>blocks</code> (the names of the blocks it holds).</li>
+<li>Refused in words for a file that is not there or not one of these, or that cannot be read. Class file IO.</li></ul>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/2d-drafting.html#drafting_insert_block">2D drafting › <code>drafting_insert_block</code></a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.94.0.</footer>
+<footer>Generated from the sources of MitCad 0.95.0.</footer>
 </body>
 </html>

@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.94.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.95.0</span></header>
 <main>
 <h1 id="replace_face"><code>replace_face</code></h1>
 <p>Replaces faces of any surface type with a target: a plane (<code>offset</code> moves it along its normal), a face of a body (any surface type; a face of the body itself too) or a body (all its faces, such as a…</p>
@@ -17,6 +17,7 @@
 <thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
 <tbody>
 <tr><td><code>tangent_chain</code></td><td>boolean</td><td></td><td><code>true</code></td><td>no</td><td>(default true) also replaces the faces tangent to the replaced ones, such as the straight sides of a slot with its round end; replacing only the round end needs <code>&quot;tangent_chain&quot;: false</code>.</td></tr>
+<tr><td><code>keep_appearances</code></td><td>boolean</td><td></td><td><code>false</code></td><td>no</td><td>(default false, left out when false; the panel's Keep Appearances): the new face keeps the look of the target face or body it lies on (Faces that keep their tools'…</td></tr>
 </tbody></table></div>
 <p>Lengths are in mm and angles in radians; every length, angle, count and factor is a value (a number or an expression). A blank Required means the reference does not say; <code>type</code> is always required.</p>
 <h2 id="example">Example</h2>
@@ -40,9 +41,10 @@
 <li><strong>Past a face beside them</strong>: planar faces onto a plane or a planar face whose move passes over a face that stays beside them (one sharing an edge with a moved face and lying wholly between its place and its new one along its normal, so that it would shrink to nothing or turn inside out) take the region between them and the target too, and that face goes with it. So a pocket's floor onto the top fills the pocket, and a shell's inner ceiling onto the rim 3 mm below it (or the rim onto the ceiling) removes the wall between them and joins the two in one face.</li>
 <li><strong>Onto a face of the same body</strong>: the target face is continued past its edges on a copy of its surface (a B-spline extended along its open directions); where the target is a face of the replaced faces' own body (rib ends that stick out of a rounding replaced by that rounding), the body's faces on the target's surface move onto the continued copy too, so that the new faces merge with them: the merged face holds the target's name and the new face's (<code>F8:replace(…)</code>). Planar targets merge by their geometry.</li>
 <li><code>tangent_chain</code> (default true) also replaces the faces tangent to the replaced ones, such as the straight sides of a slot with its round end; replacing only the round end needs <code>&quot;tangent_chain&quot;: false</code>.</li>
+<li><code>keep_appearances</code> (default false, left out when false; the panel's Keep Appearances): the new face keeps the look of the target face or body it lies on (<a href="../topics/faces-that-keep-their-tools-appearances.html">Faces that keep their tools' appearances</a>).</li>
 <li><strong><code>carry_tangent</code></strong> (default false, left out when false; the application's Replace Face leaves it off): with it and <code>tangent_chain</code> on, the faces the chain adds are not replaced by the target: they move with the faces replaced, by the same translation, and the faces outside the chain extend or shorten to them as Move Face's neighbours do. A block whose two long top edges are rounded, its top replaced by a plane above it: the top lies on the plane, the rounds are raised with it (same radius), and the long sides tangent to the rounds reach up to them; the volume grows by the block's section times the distance. The faces replaced must be flat, in one plane parallel to the target, which is a plane, a flat face or a body whose faces all lie in one plane; otherwise refused in words (&quot;… only where the replaced faces are flat&quot;, &quot;… only onto a target parallel to them&quot;, &quot;… only onto a plane or a flat face&quot;). Where no face is tangent to the faces replaced, the result is the plain replace's. The <code>.f3d</code> import sets it where the file's replace face has its tangent chain on.</li>
 <li>Refused: <code>the target does not meet the body where the faces are</code>, <code>the target splits the body</code>, <code>face … could not be replaced</code> (the target does not reach all of it), for planar faces onto a plane <code>the target is perpendicular to face …</code>, and, as for Offset Face, &quot;the faces cannot be moved: the body rebuilt around them does not close up …&quot;.</li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.94.0.</footer>
+<footer>Generated from the sources of MitCad 0.95.0.</footer>
 </body>
 </html>

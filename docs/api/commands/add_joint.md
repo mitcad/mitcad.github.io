@@ -18,6 +18,7 @@ A command of [Joints › Joint commands and queries](../topics/joints.md#joint-c
 | `name` | string |  |  | no | Its name; default the next Joint<n> |
 | `name_by_kind` | boolean |  | `false` | no | Without a name: named after its kind (Revolute1) instead of Joint<n> |
 | `offset` | number or string | mm or rad |  | no | An offset along the joint's z axis: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters ("40 mm", "w / 2", "90 deg") |
+| `offset_from` | object |  |  | no | What x_offset, y_offset and offset are measured from, each optional; without one an offset is the plain value along the joint's axis |
 | `position` | object | mm or rad |  | no | The values the free motions are driven to, keyed by motion (tx, ty, tz: mm; rx, ry, rz: radians), each a number or an expression ("30 deg") |
 | `slide_axis` | one of `x`, `y`, `z` |  | `z` | no | A slider's axis in the joint's frame |
 | `start` | object | mm or rad |  | no | The motions' values where the joint starts, keyed by motion (tx, ty, tz: mm; rx, ry, rz: radians), each a number or an expression ("30 deg") (numbers only) |
@@ -92,5 +93,6 @@ uid, name, parameters, state, solved.
 - [Joints › Joint drags › Return to the rest value on release](../topics/joints.md#return-to-the-rest-value-on-release)
 - [Joints › Joints in library designs](../topics/joints.md#joints-in-library-designs)
 - [Joints and motion links named after their type](../topics/joints-and-motion-links-named-after-their-type.md)
+- [Offsets measured from faces](../topics/offsets-measured-from-faces.md)
 - [Motion study keys for a flexible occurrence](../topics/motion-study-keys-for-a-flexible-occurrence.md)
 - [Mount frames](../topics/mount-frames.md)

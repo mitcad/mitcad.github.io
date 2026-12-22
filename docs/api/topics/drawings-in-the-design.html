@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.94.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.95.0</span></header>
 <main>
 <h1 id="drawings-in-the-design">Drawings in the design</h1>
 <p>Drawings are kept in the design, in the root's and each component's Drawings folder. A drawing is a definition only: its sheets and their views, each view with its place on the sheet, scale, style, label and subject. The lines are projected from the model whenever the drawing is asked for, so a drawing follows the model; nothing computed is stored. Dimensions, centre marks, notes and symbols on views: <a href="../topics/annotations-on-drawing-views.html">Annotations on drawing views</a>.</p>
@@ -60,6 +60,6 @@
 <p><code>&quot;drawings&quot;: [{&quot;uid&quot;, &quot;name&quot;, &quot;component&quot; (unless the root's), &quot;exported&quot; (when a layout laid it out), &quot;defaults&quot;, &quot;sheets&quot;: [{&quot;name&quot;, &quot;size&quot;, &quot;orientation&quot;, &quot;projection&quot;, &quot;title_block&quot;, &quot;units&quot;, &quot;annotations&quot;, &quot;template&quot;, &quot;views&quot;: [{&quot;id&quot;, &quot;kind&quot;: {&quot;type&quot;: &quot;base&quot;, &quot;direction&quot;} | {&quot;type&quot;: &quot;projected&quot;, &quot;parent&quot;, &quot;side&quot;} | {&quot;type&quot;: &quot;section&quot;, &quot;parent&quot;, &quot;origin&quot;, &quot;normal&quot;, &quot;span&quot;, &quot;letter&quot;, &quot;hatch&quot;} | {&quot;type&quot;: &quot;detail&quot;, &quot;parent&quot;, &quot;center&quot;, &quot;radius&quot;, &quot;letter&quot;} | {&quot;type&quot;: &quot;auxiliary&quot;, …}, &quot;place&quot;, &quot;scale&quot;, &quot;style&quot;, &quot;label&quot;, &quot;subject&quot;, &quot;breaks&quot;, &quot;aligned&quot;, …}]}]}]</code>, left out when there are none, each field at its default left out; the views' other fields are named in their sections. The comparison of versions lists drawings by id with their changed fields (<code>sheets[0].views[1].place</code>). Every base view (and a laid out section without a parent) is written with its <code>subject</code>; a view placed with the whole component is written as <code>{&quot;type&quot;: &quot;bodies&quot;, &quot;bodies&quot;: [{&quot;body&quot;, &quot;occurrence&quot;}, …]}</code>, which older MitCads read as chosen bodies. A file's base view without a <code>subject</code> is pinned when the design is read and recomputed (<a href="../topics/views.html">What a drawing keeps</a>). Saved, undone, compared and copied with a component's drawings: the whole drawing, its templates and revisions too.</p>
 <p>Classes: the commands and the <code>drawings</code> and <code>drawing</code> queries are the model's. <code>export_drawing</code> with <code>drawing</code> writes a kept drawing, and so does <code>mitcad-cli export-drawing</code> with <code>--drawing</code> (<a href="../topics/exporting-drawings.html">Exporting drawings</a>).</p>
 </main>
-<footer>Generated from the sources of MitCad 0.94.0.</footer>
+<footer>Generated from the sources of MitCad 0.95.0.</footer>
 </body>
 </html>

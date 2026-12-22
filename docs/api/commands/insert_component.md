@@ -76,6 +76,7 @@ component, occurrence, name, bodies, frames, joint and joint_name (a mount place
 
 - [Copied features keep their names](../topics/copied-features-keep-their-names.md)
 - [Queries](../topics/queries.md)
+- [Drawing Only designs](../topics/drawing-only-designs.md)
 - [Options of inserted components](../topics/options-of-inserted-components.md)
 - [Properties › Linked designs' properties](../topics/properties.md#linked-designs-properties)
 - [Feature definitions › Assembly scope for Extrude Cut](../topics/feature-definitions.md#assembly-scope-for-extrude-cut)
@@ -93,4 +94,3 @@ component, occurrence, name, bodies, frames, joint and joint_name (a mount place
 - [Inserting designs as components › A design without components linked in a row says its row](../topics/inserting-designs-as-components.md#a-design-without-components-linked-in-a-row-says-its-row)
 - [Joints › Joints in library designs](../topics/joints.md#joints-in-library-designs)
 - [Joints › Joints in library designs › Joints of library designs with options](../topics/joints.md#joints-of-library-designs-with-options)
-- [Linked designs](../topics/linked-designs.md)

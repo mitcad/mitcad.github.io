@@ -41,6 +41,8 @@ The `drawing` query gives the drawing's `sheets`, each with `name`, `size`, `ori
 ## Also described in
 
 - [Notices](../topics/notices.md)
+- [Design policy › Design presets of new and closed designs](../topics/design-policy.md#design-presets-of-new-and-closed-designs)
+- [Drawing Only designs](../topics/drawing-only-designs.md)
 - [Parameters and properties in drawings' texts › Parameters in drawings' texts](../topics/parameters-and-properties-in-drawings-texts.md#parameters-in-drawings-texts)
 - [Parameters and properties in drawings' texts › Properties in drawings' notes and texts](../topics/parameters-and-properties-in-drawings-texts.md#properties-in-drawings-notes-and-texts)
 - [Feature definitions › Threads on drawings › A thread's lines as a dimension's pick](../topics/feature-definitions.md#a-threads-lines-as-a-dimensions-pick)
@@ -58,5 +60,3 @@ The `drawing` query gives the drawing's `sheets`, each with `name`, `size`, `ori
 - [Drawing settings › The dimensioning standard](../topics/drawing-settings.md#the-dimensioning-standard)
 - [Drawing settings › The decimal separator](../topics/drawing-settings.md#the-decimal-separator)
 - [Drawing settings › Paper units](../topics/drawing-settings.md#paper-units)
-- [Drawing settings › Labels and letters of views](../topics/drawing-settings.md#labels-and-letters-of-views)
-- [Sheets](../topics/sheets.md)

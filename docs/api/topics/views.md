@@ -117,7 +117,7 @@ The `drawing` query lists it among its sheet's views with `type` `"linked"`, `co
 
 A linked view whose view in its design is shaded with `edges` false shows its faces alone on the sheet, in the PDF, the SVG and the print, as there; DXF and DWG write its strokes as for a view of the design's own bodies ([Shaded drawing views](../topics/shaded-drawing-views.md)).
 
-`linked_drawing_views` (file IO) lists the linked designs (`base` as above), each once, read from their files as they are: `{sources: [{source, design, file, components, problem?, drawings: [{drawing, name, component_name, sheets, views: [{view, type, sheet, sheet_name, label}]}]}]}`.
+`linked_drawing_views` (file IO) lists the linked designs (`base` as above), each once, read from their files as they are: `{sources: [{source, design, file, components, problem?, drawings: [{drawing, name, component_name, sheets, views: [{view, type, sheet, sheet_name, label}]}]}]}`. With `file`, this design's own file, the designs of its project that link it follow with `containing: true`, and `add_linked_drawing_view` takes such a source with `containing: true` ([Drawing Only designs](../topics/drawing-only-designs.md)): the view is read from that design's file by its path, with no link to it.
 
 ```json
 {"query": "linked_drawing_views"}

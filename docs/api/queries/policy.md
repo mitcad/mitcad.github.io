@@ -44,6 +44,7 @@ Violations list each object once per setting: for containment the objects direct
 - [Design policy](../topics/design-policy.md)
 - [Design policy › Design presets of new and closed designs](../topics/design-policy.md#design-presets-of-new-and-closed-designs)
 - [Design policy › A project's design policy and own presets](../topics/design-policy.md#a-projects-design-policy-and-own-presets)
+- [Drawing Only designs](../topics/drawing-only-designs.md)
 - [Feature definitions › Patterns › pattern_at_points](../topics/feature-definitions.md#pattern_at_points)
 - [Components and occurrences › Component commands and queries](../topics/components-and-occurrences.md#component-commands-and-queries)
 - [Movement levels of components](../topics/movement-levels-of-components.md)

@@ -1,6 +1,6 @@
 # `drafting_edit_viewport`
 
-Changes a model space viewport of a sheet, one undo step (Edit Model Space View): window (a new window, the scale kept: the frame follows about its place), scale (the window kept, the frame follows), zoom (a factor about the window's middle, the frame kept), pan (moves the window by model units), frame (a new frame on the sheet, the scale kept: the window follows, the model staying where it is on the sheet), place (moves the frame's middle). A viewport whose display is locked refuses window, scale, zoom, pan and frame; place moves it. Its paper space VIEWPORT follows. Result as drafting_add_viewport's.
+Changes a model space viewport of a sheet, one undo step (Edit Model Space View): window (a new window, the scale kept: the frame follows about its place), scale (the window kept, the frame follows), zoom (a factor about the window's middle, the frame kept), pan (moves the window by model units), frame (a new frame on the sheet, the scale kept: the window follows, the model staying where it is on the sheet), place (moves the frame's middle), show_frame (false hides the frame's outline on the sheet, in prints, PDF and SVG, a DXF or DWG file writing it on Defpoints; true shows it again; alone its undo step is Hide or Show Model Space View Frame). A viewport whose display is locked refuses window, scale, zoom, pan and frame; place and show_frame change it. Its paper space VIEWPORT follows. Result as drafting_add_viewport's, with show_frame.
 
 A command of [2D drafting: the model space on a sheet › `drafting_edit_viewport`](../topics/2d-drafting-the-model-space-on-a-sheet.md#drafting_edit_viewport). Run as `{"cmd": "drafting_edit_viewport", …}`.
 
@@ -15,6 +15,7 @@ A command of [2D drafting: the model space on a sheet › `drafting_edit_viewpor
 | `place` | array of number | mm |  | no | A new place of the frame's middle on the sheet, millimetres |
 | `scale` | number | mm |  | no | A new scale, sheet millimetres per model millimetre (0.1 is 1:10) |
 | `sheet` | integer |  |  | no | The sheet (from 0) the view is on; found by view when left out |
+| `show_frame` | boolean |  |  | no | Show Frame: false hides the frame's outline on the sheet and in prints and files, true shows it again |
 | `window` | array of array of number |  |  | no | A new window of the model space (two opposite corners, the drawing's unit) |
 | `zoom` | number |  |  | no | Zooms about the window's middle by this factor: 2 shows half the window twice as large |
 
@@ -64,7 +65,7 @@ A command of [2D drafting: the model space on a sheet › `drafting_edit_viewpor
 
 - **Display Locked** refuses `window`, `scale`, `zoom`, `pan` and `frame` in words (unlock it in the frame's Properties first); `place` moves a locked view.
 - Refused in words as it is, and for a view that is not a model space viewport, nothing to change, a hidden view.
-- A viewport whose display is locked refuses window, scale, zoom, pan and frame; place moves it.
+- A viewport whose display is locked refuses window, scale, zoom, pan and frame; place and show_frame change it.
 
 ## In the reference
 
@@ -78,5 +79,10 @@ A command of [2D drafting: the model space on a sheet › `drafting_edit_viewpor
 - `view`: the model space viewport by its view id; `sheet` (optional) must be its sheet.
 - What changes, in this order: `window` (a new window, the scale kept: the frame grows or shrinks about the place), `scale` (the window kept: the frame grows or shrinks about the place), `zoom` (a positive factor about the window's middle, the frame kept: 2 shows half the window twice as large), `pan` (`[dx, dy]` model units: the window moves so, the model the other way on the sheet), `frame` (two corners of a new frame on the sheet, the scale kept: the window becomes what the new frame covers, so the model stays where it is on the sheet and the place becomes the frame's middle), `place` (moves the frame, and the model in it, to a new middle). At least one; `frame` with neither `window` nor `place`.
 - **Display Locked** refuses `window`, `scale`, `zoom`, `pan` and `frame` in words (unlock it in the frame's Properties first); `place` moves a locked view.
+- `show_frame` (Show Frame): `false` hides the frame's outline, `true` shows it again; the view keeps it as its subject's `hide_frame` (`true`, left out when shown), saved with it. A hidden frame's `VIEWPORT` stays, on its layer: `drafting_view` of the sheet leaves it out (its `style` names the hidden frames, so that an asker holding the sheet's tiles asks again), as do prints and PDF and SVG files; `drafting_export_dxf` writes it on the layer `Defpoints`, which is not plotted (added to the file, not to the drawing, when the drawing has none), and a file read back shows it, on that layer. Alone it is one undo step of its own, `Hide Model Space View Frame` or `Show Model Space View Frame`, and nothing when it is as given; a display locked allows it.
 - The view's `VIEWPORT` follows (its middle, width, height, view middle and view height); a view without one (a sheet whose `VIEWPORT`s were erased) gets one, as `drafting_add_viewport` makes it.
 - One undo step, `Edit Model Space View`. Answer as `drafting_add_viewport`'s. Refused in words as it is, and for a view that is not a model space viewport, nothing to change, a hidden view.
+
+## Also described in
+
+- [2D drafting › `drafting_view`](../topics/2d-drafting.md#drafting_view)

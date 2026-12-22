@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Offsets measured from faces – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.95.0</span></header>
+<main>
+<h1 id="offsets-measured-from-faces">Offsets measured from faces</h1>
+<p>A joint's X Offset, Y Offset and Offset (<code>x_offset</code>, <code>y_offset</code>, <code>offset</code>) are plain distances along the joint's axes. Each may instead be measured between two references: <code>offset_from</code> gives, per offset, a reference <code>a</code> on origin A's component and <code>b</code> on origin B's, and the offset's value is then the distance from <code>b</code> to <code>a</code> along the joint's axis of that offset. 0 mm keeps a face of each component flush, and it stays flush when a component's size changes, a parameter or an edit moving the faces:</p>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;add_joint&quot;, &quot;kind&quot;: &quot;rigid&quot;,
+ &quot;a&quot;: {&quot;occurrence&quot;: &quot;Box:1&quot;, &quot;geometry&quot;: {&quot;body&quot;: &quot;F2.b0&quot;, &quot;vertex&quot;: &quot;V{…}&quot;},
+       &quot;direction&quot;: {&quot;geometry&quot;: {&quot;body&quot;: &quot;F2.b0&quot;, &quot;face&quot;: &quot;F2:bottom&quot;}}},
+ &quot;b&quot;: {&quot;occurrence&quot;: &quot;Plate:1&quot;, &quot;geometry&quot;: {&quot;body&quot;: &quot;F1.b0&quot;, &quot;vertex&quot;: &quot;V{…}&quot;},
+       &quot;direction&quot;: {&quot;geometry&quot;: {&quot;body&quot;: &quot;F1.b0&quot;, &quot;face&quot;: &quot;F1:top&quot;}}},
+ &quot;x_offset&quot;: 0,
+ &quot;offset_from&quot;: {&quot;x_offset&quot;: {&quot;a&quot;: {&quot;occurrence&quot;: &quot;Box:1&quot;, &quot;geometry&quot;: {&quot;body&quot;: &quot;F2.b0&quot;, &quot;face&quot;: &quot;F2:side3&quot;}},
+                              &quot;b&quot;: {&quot;occurrence&quot;: &quot;Plate:1&quot;, &quot;geometry&quot;: {&quot;body&quot;: &quot;F1.b0&quot;, &quot;face&quot;: &quot;F1:side3&quot;}}}}}</code></pre>
+<ul>
+<li><strong>References.</strong> Each of <code>a</code> and <code>b</code> is an origin as a joint's <code>a</code> and <code>b</code> take it (<code>occurrence</code>, <code>geometry</code>), on the same occurrence path as the origin of its side: a planar face, an origin or construction plane, a joint origin, a point (a vertex, a sketch point, a construction point), a circle (its centre) or an axis. A face or a plane must be square to the offset's axis (its normal along it), an axis across it; a point or a circle's centre counts as it is.</li>
+<li><strong>Solved in closed form.</strong> With <code>frame_a = frame_b · Rz(angle) · T(shift) · flip</code> (the free motions at 0) and <code>p_a</code>, <code>p_b</code> the references' points in their components (<code>L_a</code>, <code>L_b</code> the origins' frames there), the plain offset along axis <code>e</code> is <code>value − (flip · L_a⁻¹ · p_a)·e + (Rz(−angle) · L_b⁻¹ · p_b)·e</code>. It does not depend on where the components are, so a recompute after a size change keeps the distance without a solve.</li>
+<li><strong>Refusals, in words.</strong> <code>X Offset: the face on Box:1 is not square to the joint's X axis</code> (<code>edge</code>, <code>sketch line</code>, <code>plane</code>, <code>axis</code> the same), <code>X Offset: the face on Box:1 is curved: pick a planar face, a point, a circle's edge or an axis</code>, <code>Y Offset: the reference on side A is on another component than origin A: pick it on origin A's component</code>, <code>… takes no direction and no frame override</code>, <code>… is no face, plane, point, circle or axis</code>. A reference Replace Component or a linked file found no match for fails the joint: <code>X Offset: the geometry the offset is measured from is gone: …; pick it again in Edit Joint</code>.</li>
+<li><strong>Through the design's changes.</strong> The references are carried as the origins are: Move Features, Reparent, Replace Component (its slots <code>x_offset_from: a</code> and so on), a linked design read again and its envelope, the design file. A design linked with its components fixed takes the plain offsets the joint was placed with.</li>
+<li><strong>The joints query</strong> lists each offset's <code>offset_from</code> (<code>a</code> and <code>b</code> as the sides are listed) and <code>offsets</code>: the plain offsets the joint is placed with.</li></ul>
+<h2 id="the-joint_offset_snaps-query">The joint_offset_snaps query</h2>
+<p><code>{&quot;query&quot;: &quot;joint_offset_snaps&quot;, &quot;a&quot;: &lt;origin&gt;, &quot;b&quot;: &lt;origin&gt;, &quot;field&quot;: &quot;x_offset&quot;, &quot;angle&quot;: 0, &quot;flip&quot;: false, &quot;from&quot;: {&quot;a&quot;, &quot;b&quot;}, &quot;component&quot;: &quot;Root&quot;}</code> gives where a drag of one offset of a joint being made or edited lies flush: <code>{&quot;snaps&quot;: [{&quot;value&quot;, &quot;a&quot;, &quot;b&quot;}], &quot;shift&quot;}</code>. Each snap is the plain offset (mm) at which a planar face of side A's component square to the offset's axis lies in the plane of a parallel planar face of side B's component, with the two faces (<code>a</code>, <code>b</code>: <code>occurrence</code> path and <code>geometry</code>), sorted, each value once; <code>shift</code> is what the offset's reference now (<code>from</code>, left out for a plain offset) adds to its value, so that a panel shows a snap at <code>value − shift</code>. <code>field</code> is <code>x_offset</code>, <code>y_offset</code> or <code>offset</code>; <code>angle</code> (radians) and <code>flip</code> as the joint has them; <code>component</code> where the origins' paths start (the active one when left out). Errors: <code>field: … is none of x_offset, y_offset and offset</code>, <code>angle must be finite</code>, an origin's error prefixed with <code>a:</code> or <code>b:</code>.</p>
+<pre><code class="language-json">{&quot;query&quot;: &quot;joint_offset_snaps&quot;, &quot;a&quot;: {&quot;occurrence&quot;: &quot;Box:1&quot;, &quot;geometry&quot;: &quot;xy&quot;}, &quot;b&quot;: {&quot;occurrence&quot;: &quot;Plate:1&quot;, &quot;geometry&quot;: &quot;xy&quot;}, &quot;field&quot;: &quot;x_offset&quot;, &quot;angle&quot;: 0, &quot;flip&quot;: true}
+→ {&quot;snaps&quot;: [{&quot;value&quot;: 40, &quot;a&quot;: {&quot;occurrence&quot;: &quot;Box:1&quot;, &quot;geometry&quot;: {&quot;body&quot;: &quot;F2.b0&quot;, &quot;face&quot;: …}},
+              &quot;b&quot;: {&quot;occurrence&quot;: &quot;Plate:1&quot;, &quot;geometry&quot;: {&quot;body&quot;: &quot;F1.b0&quot;, &quot;face&quot;: …}}}],
+   &quot;shift&quot;: 0}</code></pre>
+<p>The Joint panel asks it once per state its handles are made in: a drag of an offset's arrow snaps to these places within 10 px, and released there the row takes the two faces as its reference at 0 mm (app/COMMANDS.md, &quot;Joint: face points, offsets from faces and icon rows&quot;). A row measured from two planar faces at a distance d other than 0 also snaps at each <code>value − shift + d</code>, where that snap's faces lie d apart measured the same way, and released there takes them at d (from the same answer, no other query).</p>
+</main>
+<footer>Generated from the sources of MitCad 0.95.0.</footer>
+</body>
+</html>

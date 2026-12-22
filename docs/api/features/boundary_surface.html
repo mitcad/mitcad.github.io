@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.94.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.95.0</span></header>
 <main>
 <h1 id="boundary_surface"><code>boundary_surface</code></h1>
 <p>A new surface body of one face <code>&lt;feature&gt;:boundary</code>, either a filled loop (<code>boundary</code>, Boundary Surface's Type Fill a Loop) or a network (<code>u</code> and <code>v</code>, Type Network).</p>
@@ -153,6 +153,6 @@
 <p>How the surface is made (&quot;A network meeting faces along its outer curves&quot;): the surface through the curves (Coons, Gordon, or the loft without <code>v</code>), made polynomial where it is rational (approximated within 1e-5 mm), then corrected side by side. At stations along each side that meets a face (about one a millimetre, 16 to 200), the slope across the side loses its part along the face's normal (G1), and with <code>g2</code> the bending across is made the face's normal curvature in that direction. The corrections, interpolated along the side, are carried across the surface by quintic Hermite bases that are 0 with their first two derivatives at the next curve of the side's way and beyond, as an exact B-spline added to the surface: the surface still runs through every curve and is as smooth across the next curve as it was. A network without continuity is not corrected. Refused in words (the place painted, the curve and the numbers in the detail): a face that does not run along its curve; a crossing curve that does not leave the face as the continuity asks where it starts on the side (a G1 side needs the crossing curves tangent to the face there, a G2 side also curved as the face across, as a Blend Curve with Curvature ends leaving a straight edge is), which the correction would move off itself by more than 0.001 mm; a side left more than 0.001 rad off its face's tangent plane, or (G2) curved across otherwise than the face by more than 2 % (as Continuity Analysis's default).</p>
 <p>In the application: Boundary Surface's Type Network has an <strong>Own Continuity</strong> list, a row for each outer curve that meets a face (&quot;Boundary Surface: a network meeting faces&quot;).</p>
 </main>
-<footer>Generated from the sources of MitCad 0.94.0.</footer>
+<footer>Generated from the sources of MitCad 0.95.0.</footer>
 </body>
 </html>

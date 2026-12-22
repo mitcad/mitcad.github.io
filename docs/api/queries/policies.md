@@ -23,4 +23,5 @@ every owner: `component`, `name`, `policy`, `violations` (count)
 ## Also described in
 
 - [Queries](../topics/queries.md)
+- [Drawing Only designs](../topics/drawing-only-designs.md)
 - [Movement levels of components](../topics/movement-levels-of-components.md)

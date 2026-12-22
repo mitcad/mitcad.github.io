@@ -23,8 +23,9 @@ The reference's text below describes its fields.
 {"query": "drafting_blocks", "drawing": "D1"}
 ```
 
-- Each block (anonymous ones, such as dimensions' blocks, with `"anonymous": true`): `name`, `handle`, `base`, `description`, `entities` (how many), `attributes` (`tag`, `prompt`, `default`, `invisible`, `constant`), `values` (how many values its references carry), `blocks` (the names of the blocks it holds references of), `xref`; `editing`: the block edited in place (`block`, `name`, `reference`, `working`), or null.
+- Each block (anonymous ones, such as dimensions' blocks, with `"anonymous": true`): `name`, `handle`, `base`, `description`, `entities` (how many), `attributes` (`tag`, `prompt`, `default`, `invisible`, `constant`), `values` (how many values its references carry), `blocks` (the names of the blocks it holds references of), `xref`, `insertable` (offered by Insert's chooser: neither anonymous nor an external reference's); `editing`: the block edited in place (`block`, `name`, `reference`, `working`), or null.
 
 ## Also described in
 
 - [2D drafting › `drafting_edit_xref`](../topics/2d-drafting.md#drafting_edit_xref)
+- [2D drafting: a block from a list or a file](../topics/2d-drafting-a-block-from-a-list-or-a-file.md)

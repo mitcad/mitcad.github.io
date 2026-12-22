@@ -22,3 +22,7 @@ A command of [Appearances › Appearances of faces](../topics/appearances.md#app
 ## Result
 
 undo step `Clear Face Appearances of Body1` unless the body has none
+
+## Also described in
+
+- [Appearances that follow a feature's faces › Filament materials of single faces](../topics/appearances-that-follow-a-features-faces.md#filament-materials-of-single-faces)

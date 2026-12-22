@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dependencies – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.95.0</span></header>
+<main>
+<h1 id="dependencies"><code>dependencies</code></h1>
+<p>Lists what a feature, sketch, body, parameter, component, occurrence or origin plane is made from and what is made from it, as expandable paths with each dependency's reason, broken, lost, external and circular references marked, and what an edit or a deletion of it may affect.</p>
+<p>A query of <a href="../topics/dependencies-of-a-design-object.html">Dependencies of a design object</a>. Asked as <code>{&quot;query&quot;: &quot;dependencies&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>of</code></td><td></td><td></td><td></td><td></td><td>one object, <code>{feature}</code>, <code>{body}</code>, <code>{parameter}</code>, <code>{component}</code>, <code>{occurrence}</code> (a path from the root, <code>O1/O3</code>, or its names), <code>{origin: &quot;xy&quot;|&quot;xz&quot;|&quot;yz&quot;, component}</code> (the root when left out) or…</td></tr>
+<tr><td><code>direction</code></td><td></td><td></td><td></td><td>no</td><td>(<code>both</code>, the default, <code>parents</code> or <code>children</code>)</td></tr>
+<tr><td><code>impact</code></td><td></td><td></td><td></td><td></td><td>(<code>edit</code> or <code>delete</code>)</td></tr>
+<tr><td><code>limit</code></td><td></td><td></td><td><code>500</code></td><td>no</td><td>(the branches a tree lists at most, default 500)</td></tr>
+</tbody></table></div>
+<p>The fields as the reference lists them; a blank Required means it does not say.</p>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;direction&quot;: &quot;both&quot;,
+  &quot;impact&quot;: &quot;delete&quot;,
+  &quot;of&quot;: {
+    &quot;feature&quot;: &quot;F3&quot;
+  },
+  &quot;query&quot;: &quot;dependencies&quot;
+}</code></pre>
+<h2 id="result">Result</h2>
+<p><code>{of, placement, parents, children, truncated, nodes}</code>, with <code>impact</code> when asked. Read-only: no undo step, no recompute, no file read</p>
+<h2 id="in-the-reference">In the reference</h2>
+<pre><code class="language-json">{&quot;query&quot;: &quot;dependencies&quot;, &quot;of&quot;: {&quot;feature&quot;: &quot;F3&quot;}, &quot;direction&quot;: &quot;both&quot;, &quot;impact&quot;: &quot;delete&quot;}</code></pre>
+<p>The application's window: app/COMMANDS.md, &quot;Dependencies of a design object&quot;.</p>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/values.html#formulas-in-the-style-of-spreadsheets">Values › Formulas in the style of spreadsheets</a></li>
+<li><a href="../topics/bindings-values-from-expressions.html">Bindings: values from expressions</a></li>
+<li><a href="../topics/queries.html">Queries</a></li>
+<li><a href="../topics/dependencies-of-a-design-object.html">Dependencies of a design object</a></li>
+<li><a href="../topics/parameters.html#parameter-limits">Parameters › Parameter limits</a></li>
+<li><a href="../topics/components-and-occurrences.html#component-commands-and-queries">Components and occurrences › Component commands and queries</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.95.0.</footer>
+</body>
+</html>

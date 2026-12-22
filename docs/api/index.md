@@ -1,6 +1,6 @@
 # MitCad API reference
 
-The model API of MitCad 0.94.0: the commands and queries that scripts, `mitcad-cli` and MCP clients send as JSON, and the feature types they define. Start with the [overview](overview.md).
+The model API of MitCad 0.95.0: the commands and queries that scripts, `mitcad-cli` and MCP clients send as JSON, and the feature types they define. Start with the [overview](overview.md).
 
 ## Commands
 
@@ -1010,7 +1010,7 @@ The model API of MitCad 0.94.0: the commands and queries that scripts, `mitcad-c
 
 - [`drafting_define_block`](commands/drafting_define_block.md): Defines a 2D drafting block of entities of a drawing's model space or a sheet's paper space, in their draw order, with the base point its references are placed by; its attribute definitions (ATTDEF…
 
-### 2D drafting › `drafting_insert_block`
+### 2D drafting: a block from a list or a file
 
 - [`drafting_insert_block`](commands/drafting_insert_block.md): Inserts a reference of a 2D drafting block on top of a drawing's model space or a sheet's paper space: its insertion point, scale, rotation and a rectangular array of copies, and its attributes'…
 
@@ -1230,6 +1230,24 @@ The model API of MitCad 0.94.0: the commands and queries that scripts, `mitcad-c
 - [`apply_display_state`](commands/apply_display_state.md): Brings a Display State back in one undo step: the display as saved and the saved light bulbs of the items still there; items added after it keep theirs.
 - [`rename_display_state`](commands/rename_display_state.md): Renames a Display State; the named views that bring it follow.
 - [`delete_display_state`](commands/delete_display_state.md): Deletes a Display State; the named views that brought it keep their cameras alone.
+
+### Appearances that follow a feature's faces
+
+- [`set_feature_appearance`](commands/set_feature_appearance.md): Gives features an appearance that follows their faces: the faces each feature makes or changes at the timeline marker (as the feature_faces query lists them) show it, found again after every edit; a…
+
+### Sketch repair for imported outlines
+
+- [`sketch.join_open_ends`](commands/sketch.join_open_ends.md): Join Open Ends: loose ends of the sketch's own profile curves (not construction, projected, offset, pattern or block geometry) at most tolerance apart become one point, nearest pairs first; a line's…
+- [`sketch.close_with_line`](commands/sketch.close_with_line.md): Close with a Line: the two loose ends of the open outline a curve is in joined by a new line (ends that meet are only joined).
+- [`sketch.remove_duplicates`](commands/sketch.remove_duplicates.md): Remove Duplicates: pieces of no length (their ends joined), curves of any kind the same as another, lines lying on or overlapping a collinear one (joined into one); what referred to a removed curve…
+- [`sketch.merge_regions`](commands/sketch.merge_regions.md): Merge Regions: closed outlines that cross each other are split where they cross and welded into the outline of the area they cover together; the pieces inside go.
+- [`sketch.fit_lines_and_arcs`](commands/sketch.fit_lines_and_arcs.md): Fit to Lines and Arcs: stretches of curves joined smoothly (turning by at most max_angle where two meet) that have a spline, a conic, an ellipse or an elliptical arc, or three lines or more, become…
+- [`sketch.check`](commands/sketch.check.md): Check Sketch: the places that keep the sketch's own profile curves from being closed regions: loose_end, crossing (two outlines), self_intersection, duplicate, zero_length, each with a message in…
+- [`sketch.clean_up`](commands/sketch.clean_up.md): Clean Up: Remove Duplicates, Join Open Ends (tolerance, bridge only when given), Merge Regions (merge_regions) and Fit to Lines and Arcs (fit, with fit_tolerance, max_angle, keep_originals), then…
+
+### Recognize Threads
+
+- [`convert_threads`](commands/convert_threads.md): Converts threads modeled as grooves in a body, as the recognize_threads query lists them, into cosmetic threads: per thread a Thread Conversion replaces its grooves by the plain hole or shaft face…
 
 ### Print profiles › Import from a slicer
 
@@ -2089,6 +2107,26 @@ The model API of MitCad 0.94.0: the commands and queries that scripts, `mitcad-c
 
 - [`display_states`](queries/display_states.md): Lists the design's Display States: each saved display with its shown kinds, Isolate, folder eyes and light bulbs, and the named views that bring it.
 
+### Dependencies of a design object
+
+- [`dependencies`](queries/dependencies.md): Lists what a feature, sketch, body, parameter, component, occurrence or origin plane is made from and what is made from it, as expandable paths with each dependency's reason, broken, lost, external…
+
+### Appearances that follow a feature's faces
+
+- [`feature_faces`](queries/feature_faces.md): Lists the faces a feature makes or changes on the bodies at the timeline marker, by body, as the Timeline's hover highlights them and an appearance that follows the feature paints them.
+
+### A sketch's curves, listed alone
+
+- [`sketch_curves`](queries/sketch_curves.md): Lists a sketch's curves as its last evaluation drew them, each with its id, type and whether it is a construction or centre line, without the rest of the sketch.
+
+### Offsets measured from faces › The joint_offset_snaps query
+
+- [`joint_offset_snaps`](queries/joint_offset_snaps.md): Lists the values of a joint's offset at which a planar face of one side lies flush with a parallel face of the other, with the faces.
+
+### Recognize Threads
+
+- [`recognize_threads`](queries/recognize_threads.md): Lists the threads modeled as grooves in a body: each one's axis, span, side, pitch, diameters and flank angle, the thread table's sizes that fit it, whether one size matches, and what keeps it from…
+
 ## Feature types
 
 - [`align`](features/align.md): An align moves bodies rigidly so that a point, an axis or a plane of theirs lands on another; it keeps the geometry, so the alignment follows edits.
@@ -2205,6 +2243,7 @@ The model API of MitCad 0.94.0: the commands and queries that scripts, `mitcad-c
 - [`shaft_spline`](features/shaft_spline.md): **Sizes.** All diameters are of the basic profile; z teeth, module m.
 - [`sheet_bead`](features/sheet_bead.md): Bead presses stiffening ribs into a flat face of a sheet-metal body along lines and arcs of a sketch on that face, with `add_feature` and `edit_feature`, ordinary parameters, preview, Undo and persistence.
 - [`sheet_bend`](features/sheet_bend.md): Bend joins two straight boundaries of sheet panels with a bend: two panels of one body at a shared coplanar seam, two separate sheet bodies whose ports are already placed, or two parallel panels of…
+- [`sheet_bump_bend`](features/sheet_bump_bend.md): Bump Bending makes a smooth turn on a press brake as a series of small bends (hits), every bend line straight and parallel across the whole width of one continuous sheet.
 - [`sheet_contour_flange`](features/sheet_contour_flange.md): Contour Flange on an edge: the walls and bends of a sketched cross-section added to an existing sheet along a straight free edge, as one feature on the same body, with the sheet's rules (its…
 - [`sheet_contour_roll`](features/sheet_contour_roll.md): Contour Roll (Sheet Parts › Create › Contour Roll): a rolled sheet made by turning an open profile about an axis, or carrying it along a path: a cylinder or cone segment, a ring with a flared or…
 - [`sheet_contour`](features/sheet_contour.md): Contour Flange without an edge: a new sheet bent along an open chain of sketch lines.
@@ -2239,6 +2278,7 @@ The model API of MitCad 0.94.0: the commands and queries that scripts, `mitcad-c
 - [`t_nut_slot`](features/t_nut_slot.md): T-Nut Slot: the screw-and-nut joint of laser sheet, beside Mortise and Tenon's tab and slot.
 - [`table_pattern`](features/table_pattern.md): A copy per row of a design table, at the row's place and built with the row's parameter values:
 - [`thicken`](features/thicken.md): Each surface body becomes solids by a wall `thickness` thick along its faces' normals (their orientations applied), against them when negative, or half of it to each side with `symmetric`.
+- [`thread_conversion`](features/thread_conversion.md): The faces are replaced by the cylinder of `diameter` about the axis as Replace Face replaces faces with a face of any surface type: the region between them and the cylinder, closed by the…
 - [`thread`](features/thread.md): A modelled thread's new faces (flanks, crests and roots) are `thread(<face>)`, the chamfers' cones `thread_chamfer_low(<face>)` and `thread_chamfer_high(<face>)` (the low and high end along the axis…
 - [`torus`](features/torus.md): Solid primitives: a box, a cylinder, a cone or frustum, a sphere and a torus, placed on a plane or by `at`, made as a new body or joined to, cut from or intersected with bodies.
 - [`trim_surface`](features/trim_surface.md): A surface body cut by `tool` and only the pieces kept that the `keep` points (mm, the component's coordinates; at least one) pick, the piece nearest each.
@@ -2281,6 +2321,9 @@ The model API of MitCad 0.94.0: the commands and queries that scripts, `mitcad-c
 - [Design policy](topics/design-policy.md)
 - [Saved explicit cut scopes read what they name](topics/saved-explicit-cut-scopes-read-what-they-name.md)
 - [Caches](topics/caches.md)
+- [Dependencies of a design object](topics/dependencies-of-a-design-object.md)
+- [Drawing Only designs](topics/drawing-only-designs.md)
+- [A sketch's brief definition](topics/a-sketchs-brief-definition.md)
 - [Save targets with a shared source](topics/save-targets-with-a-shared-source.md)
 - [A design opened with its links as saved, and each step's answer of a script](topics/a-design-opened-with-its-links-as-saved-and-each-steps-answer-of-a-script.md)
 - [Files and version history](topics/files-and-version-history.md)
@@ -2300,6 +2343,9 @@ The model API of MitCad 0.94.0: the commands and queries that scripts, `mitcad-c
 - [Simplify Spline](topics/simplify-spline.md)
 - [Sketch Fillet on a mirrored arc](topics/sketch-fillet-on-a-mirrored-arc.md)
 - [One sketch per DXF layer](topics/one-sketch-per-dxf-layer.md)
+- [Open ends of profile curves](topics/open-ends-of-profile-curves.md)
+- [A sketch's curves, listed alone](topics/a-sketchs-curves-listed-alone.md)
+- [Sketch repair for imported outlines](topics/sketch-repair-for-imported-outlines.md)
 - [Profiles](topics/profiles.md)
 - [Projections](topics/projections.md)
 - [Geometry of other components](topics/geometry-of-other-components.md)
@@ -2340,6 +2386,8 @@ The model API of MitCad 0.94.0: the commands and queries that scripts, `mitcad-c
 - [Tool bodies a join leaves apart](topics/tool-bodies-a-join-leaves-apart.md)
 - [Fillet welds round curved faces](topics/fillet-welds-round-curved-faces.md)
 - [The tube primitive: tube](topics/the-tube-primitive-tube.md)
+- [Faces that keep their tools' appearances](topics/faces-that-keep-their-tools-appearances.md)
+- [Copies placed by their parameter steps](topics/copies-placed-by-their-parameter-steps.md)
 - [Surface modelling](topics/surface-modelling.md)
 - [Silhouettes of free-form faces](topics/silhouettes-of-free-form-faces.md)
 - [The face merge across a closed surface](topics/the-face-merge-across-a-closed-surface.md)
@@ -2353,10 +2401,13 @@ The model API of MitCad 0.94.0: the commands and queries that scripts, `mitcad-c
 - [Narrow faces by the rounding's reach at each place](topics/narrow-faces-by-the-roundings-reach-at-each-place.md)
 - [A smaller rounding ridden over a larger one to a fold](topics/a-smaller-rounding-ridden-over-a-larger-one-to-a-fold.md)
 - [A rounding larger than a face beside its edge](topics/a-rounding-larger-than-a-face-beside-its-edge.md)
+- [Roundings wider than a narrow face: the middle line, the corner rule and the clean-result check](topics/roundings-wider-than-a-narrow-face-the-middle-line-the-corner-rule-and-the-clean-result-check.md)
+- [A narrow strip's pointed section swept round a rounded corner](topics/a-narrow-strips-pointed-section-swept-round-a-rounded-corner.md)
 - [Shell where an edge turns back and nothing can follow it](topics/shell-where-an-edge-turns-back-and-nothing-can-follow-it.md)
 - [Offset Face lowering a face between walls](topics/offset-face-lowering-a-face-between-walls.md)
 - [Offset Face past the edge of a narrowing face beside it](topics/offset-face-past-the-edge-of-a-narrowing-face-beside-it.md)
 - [Replace Face onto a face of its own body](topics/replace-face-onto-a-face-of-its-own-body.md)
+- [Shell refused at a corner is not tried again with a seam moved](topics/shell-refused-at-a-corner-is-not-tried-again-with-a-seam-moved.md)
 - [Clearance holes and recesses by screw size](topics/clearance-holes-and-recesses-by-screw-size.md)
 - [Plastic part features](topics/plastic-part-features.md)
 - [Gears](topics/gears.md)
@@ -2372,6 +2423,8 @@ The model API of MitCad 0.94.0: the commands and queries that scripts, `mitcad-c
 - [Cosmetic taper pipe threads measured on their cone](topics/cosmetic-taper-pipe-threads-measured-on-their-cone.md)
 - [Cosmetic threads on a sheet shown flat](topics/cosmetic-threads-on-a-sheet-shown-flat.md)
 - [Tapped holes in a sheet laid flat by Unfold](topics/tapped-holes-in-a-sheet-laid-flat-by-unfold.md)
+- [Copies of a cosmetic taper pipe thread over the whole face](topics/copies-of-a-cosmetic-taper-pipe-thread-over-the-whole-face.md)
+- [Recognize Threads](topics/recognize-threads.md)
 - [Sheet-metal bodies](topics/sheet-metal-bodies.md)
 - [Sheet Walls of cuts by other features](topics/sheet-walls-of-cuts-by-other-features.md)
 - [Flat Pattern](topics/flat-pattern.md)
@@ -2400,6 +2453,7 @@ The model API of MitCad 0.94.0: the commands and queries that scripts, `mitcad-c
 - [Movement levels of components](topics/movement-levels-of-components.md)
 - [Joints and motion links named after their type](topics/joints-and-motion-links-named-after-their-type.md)
 - [Moving components from the middle of a rigid group](topics/moving-components-from-the-middle-of-a-rigid-group.md)
+- [Offsets measured from faces](topics/offsets-measured-from-faces.md)
 - [Linked designs](topics/linked-designs.md)
 - [Faces of a linked design followed when it is read again](topics/faces-of-a-linked-design-followed-when-it-is-read-again.md)
 - [Update Link's preview and Re-attach](topics/update-links-preview-and-re-attach.md)
@@ -2445,6 +2499,7 @@ The model API of MitCad 0.94.0: the commands and queries that scripts, `mitcad-c
 - [Picks on drawing views](topics/picks-on-drawing-views.md)
 - [Snap to Grid](topics/snap-to-grid.md)
 - [Inserted drawings of many segments](topics/inserted-drawings-of-many-segments.md)
+- [Tangent lines of a Flat Pattern view](topics/tangent-lines-of-a-flat-pattern-view.md)
 - [Annotations](topics/annotations.md)
 - [Hole callouts and the reference look](topics/hole-callouts-and-the-reference-look.md)
 - [Annotations' look: text height, Auto colour and placement](topics/annotations-look-text-height-auto-colour-and-placement.md)
@@ -2469,6 +2524,7 @@ The model API of MitCad 0.94.0: the commands and queries that scripts, `mitcad-c
 - [Annotations of what is drawn on the sheet](topics/annotations-of-what-is-drawn-on-the-sheet.md)
 - [Table formats kept in the sheet template](topics/table-formats-kept-in-the-sheet-template.md)
 - [Notes and balloons on what is drawn on the sheet, and drags that snap](topics/notes-and-balloons-on-what-is-drawn-on-the-sheet-and-drags-that-snap.md)
+- [Notes on sketch geometry](topics/notes-on-sketch-geometry.md)
 - [Import and export](topics/import-and-export.md)
 - [Mesh tools for reverse engineering](topics/mesh-tools-for-reverse-engineering.md)
 - [Point clouds](topics/point-clouds.md)
@@ -2535,6 +2591,7 @@ The model API of MitCad 0.94.0: the commands and queries that scripts, `mitcad-c
 - [A body's print orientation](topics/a-bodys-print-orientation.md)
 - [Printed fit parameters](topics/printed-fit-parameters.md)
 - [Bodies that differ from their component](topics/bodies-that-differ-from-their-component.md)
+- [A print project's bed surface and nozzle variants](topics/a-print-projects-bed-surface-and-nozzle-variants.md)
 - [BUILD: profile assemblies](topics/build-profile-assemblies.md)
 - [BUILD: timber construction](topics/build-timber-construction.md)
 - [BUILD: timber frames](topics/build-timber-frames.md)
@@ -2572,6 +2629,7 @@ The model API of MitCad 0.94.0: the commands and queries that scripts, `mitcad-c
 - [A saved conversation kept outside the project](topics/a-saved-conversation-kept-outside-the-project.md)
 - [A saved conversation kept outside the project: MitCad Cloud and a restore](topics/a-saved-conversation-kept-outside-the-project-mitcad-cloud-and-a-restore.md)
 - [Display States](topics/display-states.md)
+- [Appearances that follow a feature's faces](topics/appearances-that-follow-a-features-faces.md)
 - [2D drafting](topics/2d-drafting.md)
 - [2D drafting: a long multiline text panned](topics/2d-drafting-a-long-multiline-text-panned.md)
 - [2D drafting: a dimension's pick area](topics/2d-drafting-a-dimensions-pick-area.md)
@@ -2579,3 +2637,4 @@ The model API of MitCad 0.94.0: the commands and queries that scripts, `mitcad-c
 - [2D drafting: what new entities take, the drawing panel's defaults](topics/2d-drafting-what-new-entities-take-the-drawing-panels-defaults.md)
 - [2D drafting: a dimension by clicking the line](topics/2d-drafting-a-dimension-by-clicking-the-line.md)
 - [2D drafting: the model space on a sheet](topics/2d-drafting-the-model-space-on-a-sheet.md)
+- [2D drafting: a block from a list or a file](topics/2d-drafting-a-block-from-a-list-or-a-file.md)

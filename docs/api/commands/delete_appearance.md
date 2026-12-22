@@ -28,3 +28,4 @@ bodies, faces.
 ## Also described in
 
 - [Optimize Design: unused resources](../topics/optimize-design-unused-resources.md)
+- [Appearances that follow a feature's faces](../topics/appearances-that-follow-a-features-faces.md)

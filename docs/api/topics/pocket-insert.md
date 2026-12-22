@@ -24,5 +24,6 @@
 - `part_occurrence`, `part_face`, `part_axis`: the absolute path and the seating face and axis in that component's coordinates. The seat follows those references and the part's solid bodies on recompute.
 - `angle`: about the target's inward axis, radians. `clearance`: the Combine Cut clearance in millimetres, applied to all sides of the tool. Both default to zero.
 - `sweep_from`: `axis` (default) or `back`. `axis` reports when its start section misses part of the insertion silhouette. `back` clears the full insertion path. The section travels out along the exit face's normal, opposite the part's insertion direction.
+- `keep_appearances` (default false, left out when false; the panel's Keep Appearances): the pocket's faces keep the seated part's looks ([Faces that keep their tools' appearances](../topics/faces-that-keep-their-tools-appearances.md)).
 
 An evaluated preview includes `pocket_insert_frame` with its `origin`, `x_axis`, `y_axis` and `z_axis` in design coordinates. The origin includes the offset and the axes describe the zero-angle position of the tool.

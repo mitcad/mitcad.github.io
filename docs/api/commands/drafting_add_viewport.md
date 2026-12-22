@@ -89,10 +89,11 @@ drawing, sheet, view, handle (the frame's VIEWPORT), window, scale, place, frame
 - `sheet` (from 0), `window`: two opposite corners of the model space (the drawing's unit), in any order.
 - `scale` (a positive number) with `place` (the sheet's middle when left out), or `fit`: two opposite corners of a frame on the sheet; the window takes the largest scale at which it fits the frame, its place the frame's middle (the frame made is the window's shape, inside the one given). One of `scale` and `fit`; `place` only with `scale`.
 - `layer`: the frame's `VIEWPORT`'s layer, by name or handle; the current layer (`CLAYER`) when left out. It takes the other properties new entities take.
-- One undo step, `Add Model Space View`. Answer: `drawing`, `sheet`, `view` (the view's id), `handle` (its `VIEWPORT`'s), `window` (two corners, the least first), `scale`, `place`, `frame` (two corners, sheet millimetres) and `locked` (Display Locked).
+- One undo step, `Add Model Space View`. Answer: `drawing`, `sheet`, `view` (the view's id), `handle` (its `VIEWPORT`'s), `window` (two corners, the least first), `scale`, `place`, `frame` (two corners, sheet millimetres), `locked` (Display Locked) and `show_frame` (Show Frame, below).
 - Refused in words: a window or frame of no width or height, a number that is not finite, a scale or a fit that is not positive, both or neither of `scale` and `fit`, `place` with `fit`, a sheet the drawing lacks, a layer it lacks, a drawing without 2D drafting (nothing drawn in it yet) or whose 2D drafting is not read (its files missing).
 
 ## Also described in
 
+- [2D drafting › `drafting_view`](../topics/2d-drafting.md#drafting_view)
 - [2D drafting: the model space on a sheet › `drafting_edit_viewport`](../topics/2d-drafting-the-model-space-on-a-sheet.md#drafting_edit_viewport)
 - [2D drafting: the model space on a sheet › `drafting_viewport_fit` query](../topics/2d-drafting-the-model-space-on-a-sheet.md#drafting_viewport_fit-query)

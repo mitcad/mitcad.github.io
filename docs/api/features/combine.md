@@ -18,6 +18,7 @@ A feature definition of type `combine` is the `def` of [add_feature](../commands
 | `clearance` | value | mm |  |  | (a cut only; mm, a value): the tools cut as copies grown by it on every side ([A Combine cut's clearance](../topics/feature-definitions.md#a-combine-cuts-clearance)). |
 | `cut_scope` |  |  |  |  | (a cut only): in place of `target`, the occurrences and bodies it cuts across the components of an assembly (A Combine Cut across the components of an… |
 | `sheet_walls` |  |  |  |  | (a cut only): `square` or `cutter`, the walls a cut leaves in sheet metal, as an Extrude cut's ([extrude](../topics/feature-definitions.md#extrude)); left out, the tools' own walls. |
+| `keep_appearances` | boolean |  | `false` | no | (default false; the panel's Keep Appearances): the faces the tools leave in the result show the tools' appearances, whether the tools stay or go (Faces that keep their tools' appearances); left out,… |
 
 Lengths are in mm and angles in radians; every length, angle, count and factor is a value (a number or an expression). A blank Required means the reference does not say; `type` is always required.
 
@@ -58,6 +59,7 @@ Joins, cuts or intersects a target body with tool bodies (`Combine<n>`).
 - `clearance` (a cut only; mm, a value): the tools cut as copies grown by it on every side ([A Combine cut's clearance](../topics/feature-definitions.md#a-combine-cuts-clearance)).
 - `cut_scope` (a cut only): in place of `target`, the occurrences and bodies it cuts across the components of an assembly ([A Combine Cut across the components of an assembly](../topics/feature-definitions.md#a-combine-cut-across-the-components-of-an-assembly)).
 - `sheet_walls` (a cut only): `square` or `cutter`, the walls a cut leaves in sheet metal, as an Extrude cut's ([extrude](../topics/feature-definitions.md#extrude)); left out, the tools' own walls.
+- `keep_appearances` (default false; the panel's Keep Appearances): the faces the tools leave in the result show the tools' appearances, whether the tools stay or go ([Faces that keep their tools' appearances](../topics/faces-that-keep-their-tools-appearances.md)); left out, the result shows the target's appearance alone, as before.
 
 What each operation gives:
 
@@ -194,7 +196,7 @@ A join of a tool with the bodies it touches (a Combine's join, a mirror's or a p
 
 ##### Faces on one surface merged
 
-The unions of Combine Join, of a pattern's or a mirror's copies joined to each other, and of a cut's or intersection's tools merge faces as a boolean operation does: faces on one plane, cylinder, cone, sphere or torus within 1e-6 mm and 1e-9 rad, facing the same way and meeting along an edge, become one face holding all their names, so a pick of any of them still finds it, and no line is left across a flat face where two bodies were joined. Only the groups that hold a face the union made or changed are joined; a group whose joined face would not be valid stays apart (the result's shape carries an information saying so, which Combine and Mirror do not show). Real creases, steps and gaps stay; a step closed by a vertex of a large tolerance (as an Offset Face can leave) keeps the faces apart.
+The unions of Combine Join, of a pattern's or a mirror's copies joined to each other, and of a cut's or intersection's tools merge faces as a boolean operation does: faces on one plane, cylinder, cone, sphere or torus within 1e-6 mm and 1e-9 rad (two planes where each face lies within 1e-6 mm of the other's plane over the face, whatever the small angle between them; the sides of two different sketch curves also within 1e-9 rad, so the sides of two lines a sketch draws at a hair's angle stay two faces), facing the same way and meeting along an edge, become one face holding all their names, so a pick of any of them still finds it, and no line is left across a flat face where two bodies were joined. Only the groups that hold a face the union made or changed are joined; a group whose joined face would not be valid stays apart (the result's shape carries an information saying so, which Combine and Mirror do not show). Real creases, steps and gaps stay; a step closed by a vertex of a large tolerance (as an Offset Face can leave) keeps the faces apart.
 
 #### Joins that lose volume
 

@@ -43,6 +43,7 @@ The fields as the reference lists them; a blank Required means it does not say.
 
 ## Also described in
 
+- [A sketch's curves, listed alone](../topics/a-sketchs-curves-listed-alone.md)
 - [Feature definitions › spatial_sketch](../topics/feature-definitions.md#spatial_sketch)
 - [Feature definitions › spatial_sketch › Support, frame and values of a 3D sketch](../topics/feature-definitions.md#support-frame-and-values-of-a-3d-sketch)
 - [Feature definitions › spatial_sketch › Profile regions of a 3D sketch](../topics/feature-definitions.md#profile-regions-of-a-3d-sketch)

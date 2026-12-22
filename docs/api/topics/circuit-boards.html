@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.94.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.95.0</span></header>
 <main>
 <h1 id="circuit-boards">Circuit boards</h1>
 <p>A printed circuit board's <code>.kicad_pcb</code> file comes in as a linked component: the board with its holes, and each footprint of its bill of materials a component placed on it where the file places it, made of the footprint's 3D model. The board shows the clearance its parts take in an enclosure, and the markings an enclosure is checked against.</p>
@@ -115,6 +115,6 @@
 <li><strong>The outline sketch on its plane.</strong> That sketch has a sketch feature (unlike a sketch whose feature reference is null), which no timeline item lists; its plane input names the plane the sketch lies on (the board component's XY origin plane). The decoder keeps that feature for the sketch and reads its plane input, profile source and face input as for any sketch item, and the sketch's light bulb as for a sketch with a feature: the sketch lies on the component's origin plane.</li>
 <li><strong>The packages as their own features.</strong> The packages the board places have features of their own in their packages' components, which no timeline item lists: the extrusion of the package's outline sketch (the sketch's feature is not on the timeline either) and, for a package with a model, a base feature holding the model's bodies (bodies without a history in the file). The design's table of item parts lists them with the board item, as it lists an item's parts in other components. The decoder (<code>part_entries</code>) looks a board's parts up by the board item and gives each package extrusion and package base feature as a part item in its package's component, named by its own item tail (the package's name); each extrusion's outline sketch comes as a sketch item right before it, on the plane its sketch feature names (<code>loose_sketches</code>, as for the board's own outline). A base feature part comes in as the file's own base feature (its stored bodies at its place in the replay). A base feature whose result number names an earlier item's operation is skipped with that reason, as is one whose state the file's history does not change.</li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.94.0.</footer>
+<footer>Generated from the sources of MitCad 0.95.0.</footer>
 </body>
 </html>

@@ -9,10 +9,19 @@ A query of [Queries](../topics/queries.md). Asked as `{"query": "feature", …}`
 | Field | Type | Unit | Default | Required | Description |
 |---|---|---|---|---|---|
 | `uid` |  |  |  |  |  |
+| `brief` |  |  |  | no | (optional, false: a sketch's `def` without what it draws, see [A sketch's brief definition](../topics/a-sketchs-brief-definition.md)) |
 
 The fields as the reference lists them; a blank Required means it does not say.
 
 ## Example
+
+```json
+{
+  "brief": true,
+  "query": "feature",
+  "uid": "F1"
+}
+```
 
 ```json
 {
@@ -37,6 +46,7 @@ The fields as the reference lists them; a blank Required means it does not say.
 - [Errors](../topics/errors.md)
 - [Notices](../topics/notices.md)
 - [Design policy](../topics/design-policy.md)
+- [A sketch's brief definition](../topics/a-sketchs-brief-definition.md)
 - [Parameters › Parameter limits](../topics/parameters.md#parameter-limits)
 - [Parameter commands and queries › Move to User Parameters](../topics/parameter-commands-and-queries.md#move-to-user-parameters)
 - [Parameter commands and queries › Parameters by model location](../topics/parameter-commands-and-queries.md#parameters-by-model-location)
@@ -46,4 +56,3 @@ The fields as the reference lists them; a blank Required means it does not say.
 - [Feature definitions › reference_faces, reference_edges › Linked and detached references](../topics/feature-definitions.md#linked-and-detached-references)
 - [Profiles › Profile references after a sketch change](../topics/profiles.md#profile-references-after-a-sketch-change)
 - [Geometry of other components › Sketch profiles of another component](../topics/geometry-of-other-components.md#sketch-profiles-of-another-component)
-- [Feature definitions › construction_plane, construction_axis, construction_point › Display size and Keep Screen Size](../topics/feature-definitions.md#display-size-and-keep-screen-size)

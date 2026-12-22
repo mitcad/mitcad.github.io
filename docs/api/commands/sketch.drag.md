@@ -45,4 +45,5 @@ Notes: pulls as far as the constraints allow; a derived offset's curve or point 
 - [Sketch commands › Dragging a selection](../topics/sketch-commands.md#dragging-a-selection)
 - [Sketch queries › The sketch query](../topics/sketch-queries.md#the-sketch-query)
 - [Dragging an ellipse's rim](../topics/dragging-an-ellipses-rim.md)
+- [Open ends of profile curves](../topics/open-ends-of-profile-curves.md)
 - [Kinds of sketch dimensions › Placed dimension values follow translated geometry](../topics/kinds-of-sketch-dimensions.md#placed-dimension-values-follow-translated-geometry)

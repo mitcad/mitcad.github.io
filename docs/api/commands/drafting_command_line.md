@@ -91,3 +91,4 @@ command (the running one), prompt (ask, prompt, options, default, base), message
 - [2D drafting › `drafting_close_xref_edit`](../topics/2d-drafting.md#drafting_close_xref_edit)
 - [2D drafting › 2D drafting: named views › `drafting_named_views`](../topics/2d-drafting.md#drafting_named_views)
 - [2D drafting: a dimension by clicking the line](../topics/2d-drafting-a-dimension-by-clicking-the-line.md)
+- [2D drafting: a block from a list or a file](../topics/2d-drafting-a-block-from-a-list-or-a-file.md)

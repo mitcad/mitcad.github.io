@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.94.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.95.0</span></header>
 <main>
 <h1 id="split_face"><code>split_face</code></h1>
 <p>Splits faces of one body along a tool: a plane (<code>offset</code> moves it), a face (grown along its surface with <code>extend</code>), a body or sketch curves swept along <code>direction</code>, as <code>split_body</code> takes them (open…</p>
@@ -41,6 +41,6 @@
 <pre><code class="language-json">{&quot;type&quot;: &quot;split_face&quot;, &quot;body&quot;: &quot;F1.b0&quot;, &quot;faces&quot;: [&quot;F1:side0&quot;], &quot;tool&quot;: {&quot;feature&quot;: &quot;F3&quot;}}</code></pre>
 <p>The tool may also be a <a href="../topics/curve-features.html">curve feature</a>'s curve lying on the faces, <code>{&quot;feature&quot;: &quot;F3&quot;}</code>, as <a href="../topics/feature-definitions.html#trim_surface"><code>trim_surface</code></a> takes it: the named faces are split where it lies, with no sweep (the curve first cut where it crosses the named faces' edges and only its parts on them imprinted, so other faces stay whole), an open curve lengthened with <code>extend</code> along the surface to the boundary of the face it ends on, a curve farther than 0.01 mm from the body refused in words. A face the curve does not divide fails with <code>the curve does not split one of the faces: it must run across the face from edge to edge or close on itself</code> (the face painted), a curve on none of the named faces with <code>the curve does not lie on the faces to split</code>. The pieces split across a cylinder's seam by a curve are not joined. <code>split_body</code>'s tool stays a plane, a face, a body or sketch curves.</p>
 </main>
-<footer>Generated from the sources of MitCad 0.94.0.</footer>
+<footer>Generated from the sources of MitCad 0.95.0.</footer>
 </body>
 </html>

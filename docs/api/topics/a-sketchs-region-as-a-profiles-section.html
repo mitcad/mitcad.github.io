@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.94.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.95.0</span></header>
 <main>
 <h1 id="a-sketchs-region-as-a-profiles-section">A sketch's region as a profile's section</h1>
 <p>A profile's section can be a closed region of a sketch of the design instead of a library's component (an angle of unequal legs drawn in a sketch, say): <code>part</code> is <code>{&quot;section&quot;: {&quot;sketch&quot;, &quot;region&quot;}}</code>, the region as a profile reference names it (<code>sketch</code>, the region's key <code>r{…}</code>). No library is needed. Profile's Custom Sketch Profile sends it (&quot;Profile: Custom Sketch Profile&quot;).</p>
@@ -22,6 +22,6 @@
 <li><strong>It follows the sketch.</strong> An edit that changes the sketch makes the section's design again from it and recomputes, in that edit's undo step: every member of the section takes the new outline, keeping its length, placement and ends. A member reads the sketch when it is evaluated: when the sketch or the region is gone, or a change split the region, the member fails, saying so (pick the section again; the member keeps no other shape); a change that renamed the region (as Extrude finds a region again) is a warning on the member.</li>
 <li><strong>Everything else as for a profile.</strong> Preview (<code>build_preview</code>) and <code>build_place</code> use the same section and placement; Along sketch lines puts it on each line; <code>build_edit</code> changes its Length, Placement and Ends, and <code>part</code> with <code>section</code> gives a member along a line or an edge, or every member of a frame along sketch lines (<code>set</code>), that section; the cut list groups members by section, length and ends. A copy of a member brought from another design (Insert Component as a copy) keeps the shape its section had there, no longer following a sketch.</li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.94.0.</footer>
+<footer>Generated from the sources of MitCad 0.95.0.</footer>
 </body>
 </html>

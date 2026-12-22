@@ -1,0 +1,8 @@
+# Tangent lines of a Flat Pattern view
+
+A Flat Pattern view (and a base view showing a Flat Pattern) draws its bends' tangent lines as thin lines, the pen of edges between faces that meet smoothly, when the view draws tangent edges for its body: the view's Tangent Edges, or the body's own choice of tangent edges. With Tangent Edges off none is drawn; Bend Notes, the bend lines and their notes do not change with it.
+
+- **Which lines.** Each bend's two tangent lines of the Flat Pattern (the lines where its strip meets the flat regions beside it; a Contour Roll's arcs, of its section and of its path, are such bends too), placed through the pattern's frame and the view's placement as its bend lines are. A kerf bend (whose slits stand for it) and a bend of no allowance have none.
+- **Only on the material, each once.** A line is cut where it crosses the outline or a hole and kept only where material lies on both its sides, so that no piece runs over a cut-out or along the outline (a relief's bottom); two bends meeting at one line (two arcs of a path one after the other) draw it once. The kernel's projection of the blank draws none of these lines itself (the developed faces meet in one plane there), so a line is not drawn twice.
+- **The query.** The `drawing` query's `flat_pattern` entry of the view has `tangent_edges` (whether the view draws them for its body) and `tangent_lines`: each line's ends on the sheet (`line`) and its `pen`; empty with Tangent Edges off. Its `bend_lines` are as before.
+- **Everywhere the view goes.** The lines are edges of the view like its projected ones: a detail's circle and breaks cut them, and the sheet, PDF, SVG, print, DXF and DWG draw them.

@@ -88,6 +88,7 @@ The fields as the reference lists them; a blank Required means it does not say.
 
 ## Also described in
 
+- [Drawing Only designs](../topics/drawing-only-designs.md)
 - [Options of inserted components](../topics/options-of-inserted-components.md)
 - [Properties](../topics/properties.md)
 - [Properties › Values that refer to other values](../topics/properties.md#values-that-refer-to-other-values)
@@ -107,4 +108,3 @@ The fields as the reference lists them; a blank Required means it does not say.
 - [Tables on drawing views](../topics/tables-on-drawing-views.md)
 - [Drawing annotations' commands and queries › `drawing_snap` › Snap to Grid](../topics/drawing-annotations-commands-and-queries.md#snap-to-grid)
 - [Bills of Materials](../topics/bills-of-materials.md)
-- [Table formats kept in the sheet template](../topics/table-formats-kept-in-the-sheet-template.md)

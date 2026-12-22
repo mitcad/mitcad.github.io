@@ -160,7 +160,7 @@ The mesh cut by `plane` (an origin plane, a construction plane, a planar face) i
 
 | Command | Fields | Result |
 |---|---|---|
-| `mesh_section` | `body` (a mesh body); `sketch` (into this sketch) or `plane` (a new sketch on it), one of the two; `tolerance` (mm, more than 0, at most 10; 0.05); `count` (1 to 200; 1); `spacing` (mm, not 0 with `count` above 1) | `sketches` (uids, the first first), `names`, `curves`, `lines`, `arcs`, `circles`, `missed` |
+| `mesh_section` | `body` (a mesh body); `sketch` (into this sketch) or `plane` (a new sketch on it), one of the two; `tolerance` (mm, more than 0, at most 10; 0.05); `count` (1 to 200; 1, with `extent` `mesh` 10); `spacing` (mm, not 0 with `count` above 1; not with `extent` `mesh`); `extent` (`plane`, the default: From Plane; `mesh`: Whole Mesh, with `plane` only) | `sketches` (uids, the first first), `names`, `curves`, `lines`, `arcs`, `circles`, `missed` |
 
 `mesh_section` cuts a mesh body by a sketch's plane and puts the section into the sketch as its own lines, arcs and circles; with `count` it makes a series of parallel sections, a sketch each:
 
@@ -174,6 +174,11 @@ The mesh cut by `plane` (an origin plane, a construction plane, a planar face) i
 - The cut: each triangle the plane crosses gives a segment between the two edges it crosses; segments that share an edge join into polylines, closed ones counter-clockwise. A vertex lying in the plane counts as just above it.
 - The fit: a closed polyline of 8 or more points within the tolerance of one circle is that circle. Otherwise it is cut into runs from its sharpest corner on, each as long as a straight line between its ends or an arc through its ends (its centre on their bisector, fitted to the points between) stays within the tolerance of every point; an arc is taken where it runs half as far again as the line and bulges at least half the tolerance from its chord. A closed polyline's last and first curves are one where they are the same line or arc.
 - The curves are the sketch's own (not linked to the mesh; they stay when it changes, as an inserted drawing's do), neighbouring curves sharing their end points. One undo step for all (`Mesh Section`, `Mesh Sections`); a failure takes back what was made. Refused: a body that is no mesh body (`Mesh Section cuts mesh bodies …`; a sketch's Intersect cuts solids and surfaces), a mesh body after the sketch or in another component, a first plane that does not cut the mesh.
+- Whole Mesh, `"extent": "mesh"` (the Mesh Section panel's default Extent): the plane gives only the direction (its normal) and need not cut the mesh. The mesh's extent along the normal is the lowest and highest distance of its triangles' corners from the plane; it is split into `count` equal steps and a section goes through the middle of each (at lowest + (k + 0.5) × height / `count`), so the ends lie half a step inside the mesh (a plane through an extreme would only touch a corner or a flat face). Every section, the first too, is a new sketch on XY of the active component in a frame of its own: the plane's frame moved along its normal. No sketch is made on the plane itself. A plane of the series that gives no curves counts as `missed`. Refused: a `sketch` (`… takes a plane, not a sketch`), a `spacing` (it follows from `count` and the height), a mesh flat across the plane's normal, a curved face's plane.
+
+```json
+{"cmd": "mesh_section", "body": "F2.b0", "plane": "xy", "extent": "mesh", "count": 10}
+```
 
 ## Mesh queries: mesh_stats, mesh_triangles
 

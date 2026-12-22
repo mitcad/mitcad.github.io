@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.94.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.95.0</span></header>
 <main>
 <h1 id="offset-face-past-the-edge-of-a-narrowing-face-beside-it">Offset Face past the edge of a narrowing face beside it</h1>
 <p>Offset Face (and Move Face) of planar faces in one plane moved along their normal, where a face beside them narrows that way: a cone frustum's top moved up, a ball's or a ring's flat moved out. The moved face's edge comes in, and a pad standing near that edge can end up with its outer corner past it. The pad's sides then run on down past the moved face's edge until they meet the cone (or ball, or ring).</p>
@@ -21,6 +21,6 @@
 <p>Round five: the half ring's second division lost the flat's middle, its -X half and one of the strips beside the pad. They came out with one cell on both sides, so they were dropped as inside a cell. The pad is turned 45 degrees with its corner 0.00002 mm inside the flat's outer edge. Its sides, continued, are chords of that edge that end within 0.00002 mm of the points a quarter turn from the pad. A quarter turn from the pad is where the torus's halves parted. So each chord's plane, the flat, and both halves of the torus met at almost one point, and the division did not close the cells there. Now the halves part away from the points where the other faces around cross the moved faces' edges on that wall, and from those edges' ends. When a quarter turn lies within a degree of one of them, the halves part at the turn (in steps of a 32nd of a turn, nearest the quarter turn first) that lies farthest from them. Here that is 45 degrees from the pad. The frustum cases part more than 30 degrees from any such point, so they stay as they were. When the offset is still refused or invalid, the test prints the whole shell trace.</p>
 <p>The bundle check's trace showed the second division keeping the whole flat: every cell to add was valid. But the body with the cells added was not: edges of its shell belonged to more than two faces. With <code>MITCAD_SHELL_TRACE</code>, an invalid body's trace now names each shell edge that belongs to more than two faces, with its surfaces, tolerance and place. Those were the ring's equators and its seam, all on the ring's surface. The cells' faces on the ring lie on copies of the ring's surface, one for each half of the ring. The merge of coincident faces after the fuse joined the ring's half above the flat with the cells' strips below it into faces that shared those edges three and four times. Now, when the merge after adding or removing the cells breaks the body, the fuse and cut are made again without it. The faces that lie on one plane, cylinder, cone, sphere or torus are then joined (the same join the boolean operations use when their merge breaks a result), and that body is taken when it is valid. A body that was valid before stays as it was.</p>
 </main>
-<footer>Generated from the sources of MitCad 0.94.0.</footer>
+<footer>Generated from the sources of MitCad 0.95.0.</footer>
 </body>
 </html>

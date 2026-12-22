@@ -263,7 +263,7 @@
 - `view_height`: the height a point's size in percent (`$PDSIZE` below 0) is of; left out, the window's.
 - `known`: the tokens of the tiles the asker holds; their tiles are left out of the answer.
 - Drawn as the drawing's header has it: dash lengths by `$LTSCALE`, the entity's own scale and `$CELTSCALE`, in a viewport by its scale when `$PSLTSCALE` is on, in the model space by the annotation scale (`$CANNOSCALE`) when `$MSLTSCALE` is on; a pattern finer than the pixel drawn as a continuous line; points by `$PDMODE` and `$PDSIZE`; line weights only with `$LWDISPLAY`. Colors, line types and line weights by layer and by block resolved; block references, dimensions (their blocks), hatches (filled, or their pattern lines clipped to their boundary), texts (as runs), construction lines clipped to the window. A sheet's own items (the sheet's sketch) are left to the `drawing` query.
-- Answer: `drawing`, `units` (the drawing's `DrawingUnits`), `style` (a key of the header and tables the tiles were drawn with: when it changes, every tile is to be asked for again), `chunks` (the tokens of the chunks the window meets, in draw order), `tiles` (those not in `known`: `token`, `position`, `entities` drawn, `groups` by pen: `color` `#rrggbb` or none for the view's ink, `weight` in millimeters with `$LWDISPLAY`, `alpha`, `lines` as flat `[x0, y0, x1, y1, …]` polylines, `fills` as lists of rings, `dots`, `texts` with `at`, `height`, `rotation`, `width`, `text`, and `wipeouts`), `shown`, `culled`, `extents` of the whole space; for a viewport `viewport`: `window`, `middle`, `place` on the sheet and `scale` (sheet millimeters per unit): a model point p lies on the sheet at `place + (p - middle) * scale`.
+- Answer: `drawing`, `units` (the drawing's `DrawingUnits`), `style` (a key of the header and tables the tiles were drawn with: when it changes, every tile is to be asked for again), `chunks` (the tokens of the chunks the window meets, in draw order), `tiles` (those not in `known`: `token`, `position`, `entities` drawn, `groups` by pen: `color` `#rrggbb` or none for the view's ink, `weight` in millimeters with `$LWDISPLAY`, `alpha`, `lines` as flat `[x0, y0, x1, y1, …]` polylines, `fills` as lists of rings, `dots`, `texts` with `at`, `height`, `rotation`, `width`, `text`, and `wipeouts`), `shown`, `culled`, `extents` of the whole space; for a viewport `viewport`: `window`, `middle`, `place` on the sheet and `scale` (sheet millimeters per unit): a model point p lies on the sheet at `place + (p - middle) * scale`; `locked`: whether the view's frame `VIEWPORT` has Display Locked, as `drafting_add_viewport` and `drafting_edit_viewport` answer it.
 
 The `drawing` query's `"drafting_drawn": true` leaves the lines of model space viewports out of the sheet's answer (their groups come with no items and `"drafting": true`): the application draws them from `drafting_view`, and a model space edit leaves the sheet's answer as it was.
 
@@ -360,6 +360,7 @@ A text typed for a multiline text, a multileader or a table cell keeps its forma
 
 - `block`: by name or handle; `at`; `scale`: one number or `[x, y]`, not 0, 1 by default; `rotation` (radians); `columns`, `rows` (from 1) and `column_spacing`, `row_spacing`; `values`: attribute values by tag in any case (an unknown tag is refused; those left out take their defaults); `layer` by name or handle (left out, the current one).
 - On top of the space's draw order. One undo step. Answer: `drawing`, `handle`.
+- `file`, `base` and `file_drawing` take the block from a `.dxf`, `.dwg` or `.mitcad` file: "2D drafting: a block from a list or a file" below.
 
 ## `drafting_set_attributes`
 
@@ -403,7 +404,7 @@ A text typed for a multiline text, a multileader or a table cell keeps its forma
 {"query": "drafting_blocks", "drawing": "D1"}
 ```
 
-- Each block (anonymous ones, such as dimensions' blocks, with `"anonymous": true`): `name`, `handle`, `base`, `description`, `entities` (how many), `attributes` (`tag`, `prompt`, `default`, `invisible`, `constant`), `values` (how many values its references carry), `blocks` (the names of the blocks it holds references of), `xref`; `editing`: the block edited in place (`block`, `name`, `reference`, `working`), or null.
+- Each block (anonymous ones, such as dimensions' blocks, with `"anonymous": true`): `name`, `handle`, `base`, `description`, `entities` (how many), `attributes` (`tag`, `prompt`, `default`, `invisible`, `constant`), `values` (how many values its references carry), `blocks` (the names of the blocks it holds references of), `xref`, `insertable` (offered by Insert's chooser: neither anonymous nor an external reference's); `editing`: the block edited in place (`block`, `name`, `reference`, `working`), or null.
 
 ## Measure, inquiry and the clipboard
 

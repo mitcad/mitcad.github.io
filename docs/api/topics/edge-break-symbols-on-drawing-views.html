@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.94.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.95.0</span></header>
 <main>
 <h1 id="edge-break-symbols-on-drawing-views">Edge break symbols on drawing views</h1>
 <p>A drawing annotation of the type <code>edge_break</code> on a view: the requirement on an edge of undefined shape (an external edge's burr or deburring, an internal corner's rounding or relief) without a fillet or a chamfer in the design (ISO 13715). It is drawn by ISO 13715 whatever the drawing's standard: choosing the type puts that notation on the sheet.</p>
@@ -21,6 +21,6 @@
 <p><strong>How it is drawn</strong>: the arrow on the pick's point nearest where it was clicked, its line to the reference line's start (<code>text_offset</code> from the arrow, paper mm; 10, 8 when not moved), the reference line running away from the arrow. On it the symbol of ISO 13715's basic indication: a line 0.3 letter heights above the reference line, an upright line from its left end (2 letter heights high, 3.3 with two limits), the reference line running on 0.5 letter heights beyond it at the leader's end. In its corner (the standard's area a1), 0.4 letter heights right of the upright line: the sign alone, one limit after its sign (<code>+1</code>, <code>-0.5</code>), equal sizes of <code>either</code> once (<code>±0.05</code>), else the upper limit over the lower, each with its sign (<code>-0.1</code> over <code>-0.5</code>, <code>+0.3</code> over <code>-0.1</code>). Sizes are written with up to four decimals, no trailing zeros, and a hyphen-minus for the minus (the sheet fonts of every export have it). The group's class is <code>edge-break-symbol</code>; every part is a thin line, the filled arrowhead or a text, so the PDF, SVG, DXF and DWG exports and prints carry it as drawn. The <code>drawing</code> query's <code>label</code> writes it in words: <code>undercut -0.1 / -0.5</code>, <code>passing or undercut ±0.05</code>.</p>
 <p>Moved as a weld symbol's reference line is (<code>move</code>, a drag snapping its leader to 45° steps in <code>drawing_snap</code>, <code>at</code>), turned with its view; it follows its pick as every annotation does, and is broken when the pick is gone. Not drawn: ISO 13715's direction of a passing or undercut (its areas a2 and a3) and its general indication for all edges of a part.</p>
 </main>
-<footer>Generated from the sources of MitCad 0.94.0.</footer>
+<footer>Generated from the sources of MitCad 0.95.0.</footer>
 </body>
 </html>

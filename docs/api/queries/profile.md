@@ -35,6 +35,7 @@ The `profiles` of extrude, revolve, sweep and helix select an area of their sket
 
 ## Also described in
 
+- [Dependencies of a design object](../topics/dependencies-of-a-design-object.md)
 - [Properties](../topics/properties.md)
 - [Profiles › Profile selections](../topics/profiles.md#profile-selections)
 - [Profiles › A whole sketch text as one profile](../topics/profiles.md#a-whole-sketch-text-as-one-profile)
@@ -54,4 +55,3 @@ The `profiles` of extrude, revolve, sweep and helix select an area of their sket
 - [Commands › sheet_flange_profile](../topics/commands.md#sheet_flange_profile)
 - [Commands › add_glue_flap](../topics/commands.md#add_glue_flap)
 - [Motion links › Motion link feature: motion_link](../topics/motion-links.md#motion-link-feature-motion_link)
-- [Motion links › Motion link feature: motion_link › Motion link cams](../topics/motion-links.md#motion-link-cams)
