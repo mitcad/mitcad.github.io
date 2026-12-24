@@ -11,7 +11,7 @@ A command of [Sheets and title blocks › `edit_drawing_title_block`](../topics/
 | `drawing` | string |  |  | yes | The drawing: its id (D1) or name |
 | `title_block` | object | mm |  | yes | The title block in the frame's lower right corner, mm from its lower left corner (model_reference {"section": "The title block edited on the sheet"}) |
 | `properties` | array of object |  |  | no | The template's own properties, replacing its list; as they are when left out. Each is filled in per sheet (title_block.properties of add_drawing_sheet and edit_drawing_sheet) and shown by a field's {Name}; a name is not one a field fills in by itself (title, author, …), has no brace and is not taken twice |
-| `revision_table` | object or null | mm |  | no | The template's revision table above the title block, drawn once the drawing has a revision; null removes it, as it is when left out. Its rows and its header (5 mm each) must fit in the frame above the block |
+| `revision_table` | object or null | mm |  | no | The template's revision table, drawn once the drawing has a revision; null removes it, as it is when left out. Its rows and its header (5 mm each) must fit in the frame above the block, or in the frame's upper right corner without overlapping what the block draws |
 | `sheet` | integer |  |  | no | The sheet, from 0 (default 0) |
 | `show_frame` | boolean |  |  | no | Whether the sheet's template draws its frame; as it is when left out |
 | `show_title_block` | boolean |  |  | no | Whether the sheet's template draws its title block, its fields and the revision table; as it is when left out. A sheet without a title block is refused unless this is true |
@@ -72,7 +72,9 @@ Classes: the model's.
 - [Drawing templates and revisions › The title block edited on the sheet](../topics/drawing-templates-and-revisions.md#the-title-block-edited-on-the-sheet)
 - [Drawing templates and revisions › Tests of templates and revisions](../topics/drawing-templates-and-revisions.md#tests-of-templates-and-revisions)
 - [Views › Hidden views](../topics/views.md#hidden-views)
+- [Title block lines' Width, Pattern and Pattern Scale](../topics/title-block-lines-width-pattern-and-pattern-scale.md)
 - [Drawing annotations' commands and queries › `drawing`](../topics/drawing-annotations-commands-and-queries.md#drawing)
 - [Sheets and title blocks › `edit_drawing_title_block`](../topics/sheets-and-title-blocks.md#edit_drawing_title_block)
 - [Text styles and custom tables on drawings](../topics/text-styles-and-custom-tables-on-drawings.md)
 - [Table formats kept in the sheet template](../topics/table-formats-kept-in-the-sheet-template.md)
+- [The revision table's place](../topics/the-revision-tables-place.md)

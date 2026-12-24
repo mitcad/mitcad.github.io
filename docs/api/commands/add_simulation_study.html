@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>add_simulation_study – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.96.0</span></header>
+<main>
+<h1 id="add_simulation_study"><code>add_simulation_study</code></h1>
+<p>Adds a simulation study of bodies of the design: their supports, loads, load cases, material overrides and mesh and solver settings, kept with the design. One undo step that recomputes nothing.</p>
+<p>A command of <a href="../topics/simulation-studies.html">Simulation studies</a>. Run as <code>{&quot;cmd&quot;: &quot;add_simulation_study&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>aerodynamics</code></td><td>object</td><td></td><td></td><td>no</td><td>An aerodynamics study's aircraft, its flight and its mass; the whole object replaces the study's. A body named here that the study does not have joins it; the study's other bodies (a battery, a motor) count in the mass</td></tr>
+<tr><td><code>airflow</code></td><td>object</td><td></td><td></td><td>no</td><td>An airflow study's wind; the whole object replaces the study's, each value left out takes its default</td></tr>
+<tr><td><code>auto_contacts</code></td><td>boolean</td><td></td><td><code>true</code></td><td>no</td><td>Whether touching faces are found again when the study's bodies or contact tolerance change</td></tr>
+<tr><td><code>bodies</code></td><td>array of string</td><td></td><td></td><td>no</td><td>The study's bodies by uid (F1.b0) or name</td></tr>
+<tr><td><code>bolts</code></td><td>array of object</td><td></td><td></td><td>no</td><td>Bolts preloaded before the loads: the solve's first case is the preload, every load case follows it with the bolts locked; each given list replaces the study's</td></tr>
+<tr><td><code>contact_tolerance</code></td><td>number</td><td>mm</td><td><code>0.1</code></td><td>no</td><td>The distance (mm) within which faces of different bodies are bonded</td></tr>
+<tr><td><code>contacts</code></td><td>array of object</td><td></td><td></td><td>no</td><td>Contacts between the bodies; each given list replaces the study's</td></tr>
+<tr><td><code>convergence</code></td><td>boolean or object</td><td></td><td></td><td>no</td><td>A static study's mesh convergence: true for the defaults, false to turn it off, or its settings</td></tr>
+<tr><td><code>eigen</code></td><td>object</td><td></td><td></td><td>no</td><td>A modal or buckling study's settings; left out: the defaults</td></tr>
+<tr><td><code>fatigue</code></td><td>object</td><td></td><td></td><td>no</td><td>A fatigue study's static study, how its loads repeat and what makes the part weaker than the material's smooth specimen; the whole object replaces the study's, each value left out takes its default. A fatigue study has no bodies, supports, loads or mesh of its own</td></tr>
+<tr><td><code>flight</code></td><td>object</td><td></td><td></td><td>no</td><td>How an aerodynamics study's test flight starts; the whole object replaces the study's and changing it keeps the results current</td></tr>
+<tr><td><code>idealisations</code></td><td>array of object</td><td></td><td></td><td>no</td><td>Bodies of a static study modelled as beams (along their long axis, their section the body cut across its middle) or shells (on their mid-surface, of the given thickness) instead of solids; the list given replaces the study's, an empty one makes every body solid again</td></tr>
+<tr><td><code>infill</code></td><td>boolean or object</td><td></td><td></td><td>no</td><td>A print strength study's infill optimisation: the wall loops and the infill in zones that make the part stiffest for its loads at the mass its own print has. Takes a study of one body without gravity. true: the defaults (or the settings it has); false: off; the whole object replaces the study's</td></tr>
+<tr><td><code>kind</code></td><td>one of <code>static</code>, <code>modal</code>, <code>buckling</code>, <code>thermal</code>, <code>thermal_stress</code>, <code>nonlinear</code>, <code>topology</code>, <code>print_strength</code>, <code>propeller</code>, <code>airflow</code>, <code>pump</code>, <code>aerodynamics</code>, <code>fatigue</code></td><td></td><td></td><td>no</td><td>The analysis (default static): linear static, modal, buckling, thermal, thermal stress, nonlinear, topology, print strength, a propeller's performance, the airflow around the bodies, a pump impeller's performance, an aircraft's aerodynamics, or the fatigue of a static study's bodies under repeated loads</td></tr>
+<tr><td><code>load_cases</code></td><td>array of object</td><td></td><td></td><td>no</td><td>Load cases: loads with factors; none: one case of every load</td></tr>
+<tr><td><code>loads</code></td><td>array of object</td><td></td><td></td><td>no</td><td>The loads</td></tr>
+<tr><td><code>materials</code></td><td>array of object</td><td></td><td></td><td>no</td><td>Material overrides: a body by uid or name and a material id of the design</td></tr>
+<tr><td><code>mesh</code></td><td>object</td><td></td><td></td><td>no</td><td>The mesh's sizes (the analysis mesher)</td></tr>
+<tr><td><code>name</code></td><td>string</td><td></td><td></td><td>no</td><td>The study's name; left out: its type's next free name, Static1, Modal1, Thermal2 when Thermal1 exists</td></tr>
+<tr><td><code>nonlinear</code></td><td>object</td><td></td><td></td><td>no</td><td>A nonlinear study's load steps, displacements and plastic bodies; the whole object replaces the study's</td></tr>
+<tr><td><code>over_time</code></td><td>one of <code>false</code> or object</td><td></td><td></td><td>no</td><td>A thermal study's warming up and cooling down over time, or false: steady (the default); the whole object replaces the study's. Each body's material then needs its density and specific heat</td></tr>
+<tr><td><code>print</code></td><td>object</td><td></td><td></td><td>no</td><td>A print strength study's own print values; each one left out comes from the first body's print settings (the build direction from its print orientation, else +Z); the whole object replaces the study's, {} takes every value from the print settings again</td></tr>
+<tr><td><code>probes</code></td><td>array of object</td><td></td><td></td><td>no</td><td>Points whose values the results view labels and the report lists; the list given replaces the study's, an empty one clears them; changing them keeps the results current</td></tr>
+<tr><td><code>propeller</code></td><td>object</td><td></td><td></td><td>no</td><td>A propeller study's operating point and what may be set right about the blades found; the whole object replaces the study's</td></tr>
+<tr><td><code>pump</code></td><td>object</td><td></td><td></td><td>no</td><td>A pump study's operating point; the whole object replaces the study's</td></tr>
+<tr><td><code>solver</code></td><td>object</td><td></td><td></td><td>no</td><td>The linear solver</td></tr>
+<tr><td><code>supports</code></td><td>array of object</td><td></td><td></td><td>no</td><td>The supports</td></tr>
+<tr><td><code>temperatures</code></td><td>object</td><td></td><td></td><td>no</td><td>A thermal stress study's temperatures: a thermal study's (study) or one for every body (uniform)</td></tr>
+<tr><td><code>thermal</code></td><td>array of object</td><td></td><td></td><td>no</td><td>A thermal study's conditions</td></tr>
+<tr><td><code>topology</code></td><td>object</td><td></td><td></td><td>no</td><td>A topology study's settings: minimum compliance for a target share of the design space's volume (or a target mass), with kept regions, obstacles and manufacturing constraints; the whole object replaces the study's</td></tr>
+</tbody></table></div>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;bodies&quot;: [
+    &quot;Body1&quot;
+  ],
+  &quot;cmd&quot;: &quot;add_simulation_study&quot;,
+  &quot;loads&quot;: [
+    {
+      &quot;faces&quot;: [
+        &quot;F1:side1&quot;
+      ],
+      &quot;force&quot;: [
+        0,
+        0,
+        -100
+      ],
+      &quot;name&quot;: &quot;Tip&quot;,
+      &quot;type&quot;: &quot;force&quot;
+    }
+  ],
+  &quot;mesh&quot;: {
+    &quot;max_size&quot;: 2.5
+  },
+  &quot;name&quot;: &quot;Bracket&quot;,
+  &quot;supports&quot;: [
+    {
+      &quot;faces&quot;: [
+        &quot;F1:side3&quot;
+      ],
+      &quot;name&quot;: &quot;Wall&quot;,
+      &quot;type&quot;: &quot;fixed&quot;
+    }
+  ]
+}</code></pre>
+<h2 id="result">Result</h2>
+<p>name.</p>
+<p><code>name</code>; undo step <code>Add Bracket</code></p>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/modal-and-buckling-studies.html">Modal and buckling studies</a></li>
+<li><a href="../topics/simulation-studies-contacts-between-bodies.html">Simulation studies: contacts between bodies</a></li>
+<li><a href="../topics/simulation-studies-mesh-convergence-and-the-mortar-tie.html">Simulation studies: mesh convergence and the mortar tie</a></li>
+<li><a href="../topics/nonlinear-simulation-studies.html">Nonlinear simulation studies</a></li>
+<li><a href="../topics/simulation-studies-contacts-that-open-and-slide-bolt-preload.html">Simulation studies: contacts that open and slide, bolt preload</a></li>
+<li><a href="../topics/simulation-studies-bolts-found-on-the-design.html">Simulation studies: bolts found on the design</a></li>
+<li><a href="../topics/topology-studies.html">Topology studies</a></li>
+<li><a href="../topics/simulation-studies-beams-shells-and-mixed-models.html">Simulation studies: beams, shells and mixed models</a></li>
+<li><a href="../topics/simulation-studies-bodies-where-their-occurrences-place-them.html">Simulation studies: bodies where their occurrences place them</a></li>
+<li><a href="../topics/simulation-studies-a-component-placed-more-than-once.html">Simulation studies: a component placed more than once</a></li>
+<li><a href="../topics/simulation-studies-glyphs-probes-sections-whole-body-mesh-sizes-and-the-meshers-reference.html">Simulation studies: glyphs, probes, sections, whole-body mesh sizes and the mesher's reference</a></li>
+<li><a href="../topics/simulation-studies-build-joints-sheet-metal-shells-and-member-diagrams.html">Simulation studies: BUILD joints, sheet metal shells and member diagrams</a></li>
+<li><a href="../topics/thermal-simulation-studies.html">Thermal simulation studies</a></li>
+<li><a href="../topics/simulation-studies-print-strength.html">Simulation studies: print strength</a></li>
+<li><a href="../topics/simulation-studies-an-optimized-infill.html">Simulation studies: an optimized infill</a></li>
+<li><a href="../topics/simulation-studies-propeller-performance.html">Simulation studies: propeller performance</a></li>
+<li><a href="../topics/simulation-studies-airflow.html">Simulation studies: airflow</a></li>
+<li><a href="../topics/simulation-studies-pump-performance.html">Simulation studies: pump performance</a></li>
+<li><a href="../topics/simulation-studies-aerodynamics-of-an-aircraft.html">Simulation studies: aerodynamics of an aircraft</a></li>
+<li><a href="../topics/simulation-studies-test-flight.html">Simulation studies: test flight</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.96.0.</footer>
+</body>
+</html>

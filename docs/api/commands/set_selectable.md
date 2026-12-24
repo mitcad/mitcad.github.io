@@ -51,3 +51,4 @@ undo step `Make Body1 Unselectable` / `Make Body1 Selectable` (`Make Part:1 Unse
 ## Also described in
 
 - [Components and occurrences › Selectable of a whole occurrence](../topics/components-and-occurrences.md#selectable-of-a-whole-occurrence)
+- [Convert to Features](../topics/convert-to-features.md)

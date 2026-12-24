@@ -26,7 +26,7 @@ A Display State can be chosen where a picture or a drawing is made, without appl
 | `instances` query | `"display_state": "Review"` | the placements the state shows, as `"shown": true` lists them once the state is applied; not with `hidden`. What `mitcad-cli render --display-state` renders ("Final render") |
 | render shot | the shot's `display_state` ([Render shots](../topics/render-settings.md#render-shots)) | the bodies a render through the shot shows (`mitcad-cli render --shot`); a state that is not there is refused when it is set |
 | drawing view | a base view's `"subject": {"type": "display_state", "name": "Review"}` (`drawing-views.md`, "Base views") | the state's bodies in the drawing's component, worked out each time the view is drawn; its projected, section and detail views show them too |
-| `export` | `"display_state": "Review"` (`import-export.md`, "Export of the visible bodies") | the visible bodies as the state shows them; stands for `visible` |
+| `export` | `"display_state": "Review"` (`import-export.md`, "Export of the visible bodies") | the visible bodies as the state shows them; stands for `visible`. MCP's `model_export` takes it too |
 
 - **Renaming** a state renames it in the named views, the render shots and the drawing views that name it, in the same undo step.
 - **Saving a state again** (`add_display_state` with `replace`) changes what the shots and views that name it show; nothing of theirs changes.

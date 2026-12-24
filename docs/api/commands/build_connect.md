@@ -1,6 +1,6 @@
 # `build_connect`
 
-Connects the members of a junction with a connector or fastener, or cuts joinery.
+Connects the members of a junction with a connector or fastener, or cuts joinery. A slot connector's fasteners go into its holes, moved along elongated ones so that their heads keep clear of each other.
 
 A command of [BUILD: profile assemblies › Commands](../topics/build-profile-assemblies.md#commands). Run as `{"cmd": "build_connect", …}`.
 
@@ -46,9 +46,9 @@ A command of [BUILD: profile assemblies › Commands](../topics/build-profile-as
 
 ## Result
 
-component, occurrence, adds, warnings (and cuts with joint; members and count with slot each). model_reference {"section": "BUILD: profile assemblies"} (its Commands and Placement).
+component, occurrence, adds, warnings (and cuts with joint; members and count with slot each; clashes with the fasteners that still touch and their overlap in mm). model_reference {"section": "BUILD: profile assemblies"} (its Commands and Placement).
 
-`component`, `occurrence`, `adds`, `warnings` (a fastener that cannot be read is left out with a warning); with `slot` `each` also `members` and `count`; with `joint` `component` null, `features` and `cuts`; undo step `Connect <designation>` (joinery's `Connect <kind>`)
+`component`, `occurrence`, `adds`, `warnings` (a fastener that cannot be read is left out with a warning); fasteners that still touch each other: `clashes` ([A connector's fasteners keep clear of each other](../topics/a-sketchs-region-as-a-profiles-section.md#a-connectors-fasteners-keep-clear-of-each-other)); with `slot` `each` also `members` and `count`; with `joint` `component` null, `features` and `cuts`; undo step `Connect <designation>` (joinery's `Connect <kind>`)
 
 ## Refusals and errors
 
@@ -71,3 +71,5 @@ component, occurrence, adds, warnings (and cuts with joint; members and count wi
 - [BUILD: timber construction › Brackets, hangers and post bases](../topics/build-timber-construction.md#brackets-hangers-and-post-bases)
 - [BUILD: timber construction › Joinery](../topics/build-timber-construction.md#joinery)
 - [BUILD: choosing and swapping fasteners](../topics/build-choosing-and-swapping-fasteners.md)
+- [A sketch's region as a profile's section › A connector's fasteners keep clear of each other](../topics/a-sketchs-region-as-a-profiles-section.md#a-connectors-fasteners-keep-clear-of-each-other)
+- [A sketch's region as a profile's section › A connector's fasteners taken off and put in again](../topics/a-sketchs-region-as-a-profiles-section.md#a-connectors-fasteners-taken-off-and-put-in-again)

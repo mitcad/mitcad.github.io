@@ -36,7 +36,7 @@ The reference's text below describes its fields.
 ```
 
 - `drawing`, `sheet` as above. What is gone or can no longer be selected leaves the selection once after each change of the design (the selection is walked, not the space).
-- Answer: `drawing`, `count`, `handles`, `previous`, `selecting`; `grips` (`handle`, `at`, `kind`: `end`, `mid`, `center`, `quadrant`, `vertex`, `control`, `insertion`, and a dimension's `definition` and `text`) when at most 100 entities are selected; with `window` and `pixel`, the `highlight` of the selected entities the window shows as `drafting_view` draws them (`lines`, `fills`, `dots`, `texts`, in one group: the view paints it in its selection color), how many it `drawn` (at most 10 000) and `more` when some were left out.
+- Answer: `drawing`, `count`, `handles`, `previous`, `selecting`; `grips` (`handle`, `at`, `kind`: `end`, `mid`, `center`, `quadrant`, `vertex`, `control`, `insertion`, and a dimension's `definition` and `text`) when at most 100 entities are selected; with `window` and `pixel`, the `highlight` of the selected entities the window shows as `drafting_view` draws them (`lines`, `fills`, `bands`, `dots`, `texts`, in one group: the view paints it in its selection color; a wide polyline with the line along its middle too), how many it `drawn` (at most 10 000) and `more` when some were left out.
 
 ## Also described in
 

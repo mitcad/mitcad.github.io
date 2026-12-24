@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Topology studies: directions, milling, the safety factor and occurrences – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.96.0</span></header>
+<main>
+<h1 id="topology-studies-directions-milling-the-safety-factor-and-occurrences">Topology studies: directions, milling, the safety factor and occurrences</h1>
+<ul>
+<li><strong>Directions off the axes:</strong> <code>extrusion</code>, <code>milling</code> and <code>overhang</code>'s <code>build</code> take a vector <code>[x, y, z]</code> in the design's coordinates (its length does not matter; a zero one is refused: <code>Arm: the milling direction must not be zero</code>) besides the axis names, which stay as they were: <code>{&quot;extrusion&quot;: [1, 0, 1], &quot;milling&quot;: [0, 0.5, -1], &quot;overhang&quot;: {&quot;build&quot;: [0, 1, 1], &quot;angle&quot;: 45}}</code>. On the voxels a direction runs through layers across the grid axis it runs most along; an extruded design is the same along lines of that direction, a milled one grows along them, and a printed voxel rests on the voxels of the layer below within the overhang cone about the build direction. The build plate is the plane across the build direction through the design space's lowest voxel.</li>
+<li><strong>Two-sided milling:</strong> <code>&quot;two_sided_milling&quot;: true</code> beside <code>milling</code>: the tool comes from both ends of the direction, so every void opens towards one of them (along each line the density rises and then falls). Without <code>milling</code> it is refused (<code>Arm: two-sided milling needs a milling direction</code>).</li>
+<li><strong>Minimum safety factor as a constraint:</strong> <code>min_safety_factor</code> holds the design's stresses under the material's yield strength over it during the optimisation: the design voxels' von Mises stresses (the solid's scaled by the square root of the density, so that a void carries none), their P-norm (P = 8) scaled to the largest, as a constraint beside the volume, with sensitivities by one more solve per load case, and the method of moving asymptotes as the update (<code>update</code> <code>mma</code>). The voxels kept around the supports and loads are left out (their held and loaded points have no finite stress). The results give each iteration's largest stress (<code>history[].stress</code>) and the limit (<code>stress_limit</code>); the checked shape's <code>min_safety_factor</code> says whether the body made of it reaches the factor. The volume and the stress are both constraints the method may relax (its elastic variables): when the limit cannot be met within the volume fraction, the design takes more material than the fraction rather than stopping, and the history shows both. A material without a yield strength is refused (<code>a minimum safety factor needs the material's yield strength</code>, in <code>simulation_check</code> and when solving).</li>
+<li><strong>Kept bodies and obstacles by their occurrences</strong> (as the study's bodies are): an obstacle is where its occurrence places it: the path given (<code>{&quot;body&quot;: &quot;F9.b0&quot;, &quot;occurrence&quot;: &quot;O1/O4&quot;}</code>), else its component's first placement; so a component placed twice may be studied in one placement and kept empty in the other. An obstacle in a placement the study analyses is refused (<code>Arm: obstacle Bolt is one of the study's bodies in the same placement: keep it out of the study</code>). A kept body without a path keeps the body in every placement the study has it in, with one only that placement (<code>Arm: kept body Arm is not one of the study's bodies in that placement</code> when the study does not have it there). Moving an obstacle's occurrence makes the results out of date.</li>
+<li><strong>The shape's check</strong> is unchanged: the body is compared with the design cut at the threshold on its voxels (<code>check.voxel_compliance</code>).</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.96.0.</footer>
+</body>
+</html>

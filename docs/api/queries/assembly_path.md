@@ -87,3 +87,4 @@ The `assembly_path` query checks the way a body goes into place, where `interfer
 - [Interference](../topics/interference.md)
 - [Assembly paths](../topics/assembly-paths.md)
 - [Interference checks › Interference where the design places the bodies](../topics/interference-checks.md#interference-where-the-design-places-the-bodies)
+- [Pairs whose overlap could not be computed](../topics/pairs-whose-overlap-could-not-be-computed.md)

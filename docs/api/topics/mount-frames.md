@@ -47,8 +47,9 @@ So a part dropped in is joined later with `add_joint` by a frame as by any joint
 ```
 
 - `frame`: the part's frame (its name; the first frame when left out).
-- `at`: what was picked, as a joint's origin from the active component: `occurrence` (a path, uids or names; empty: its own geometry), `geometry`, the click's `point` and the way `toward` the viewer, both in the active component's coordinates.
+- `at`: what was picked, as a joint's origin from the active component: `occurrence` (a path, uids or names; empty: its own geometry), `geometry`, the click's `point` and the way `toward` the viewer, both in the active component's coordinates; or `frame`, the name of one of its mount frames, instead of `geometry` ([Placing on a hole frame](../topics/placing-on-a-hole-frame.md)).
 - `rotate` (an angle about the frame's z; a number is radians), `offset` (a length along it: a gap) and `flip` (the target turned over: a plane's other side, a hole's other end).
+- `size`: `"by_diameter"`, the part's size from the diameter of the hole it goes into ([Placing on a hole frame](../topics/placing-on-a-hole-frame.md)); left out: as its row and options say.
 
 The part goes into the active component as without `mount`, placed where its frame meets the target face to face, and a joint of the frame's `joint` is made in the active component: `a` the new occurrence's frame, `b` the target, `flip` true, `angle` and `offset` the values given, its free motions driven at 0 (`position`) there. So the part moves with what it stands on (a planar joint does not slide when its face moves) and a drag still moves it as the joint lets it (`drag_occurrence` drives the new values). One undo step, `Insert <name>`.
 

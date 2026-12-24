@@ -8,8 +8,9 @@ A command of [Sketch commands › Texts in exported files](../topics/sketch-comm
 
 | Field | Type | Unit | Default | Required | Description |
 |---|---|---|---|---|---|
+| `drawing_sketch` | object | mm |  | yes, or `sketch` | In place of sketch: a sketch under a drawing view, which the command edits as it edits a design sketch, in the sketch's own coordinates (true size, mm), changing nothing of the design; give either sketch or drawing_sketch, not both |
 | `radius` | number or string | mm or rad |  | yes | The radius: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters ("40 mm", "w / 2", "90 deg") |
-| `sketch` | string |  |  | yes | The sketch (a planar sketch's uid) |
+| `sketch` | string |  |  | yes, or `drawing_sketch` | The sketch (a planar sketch's uid); give either sketch or drawing_sketch, not both |
 | `a` | string |  |  | no | A curve of the corner (c<n>) |
 | `b` | string |  |  | no | The other curve |
 | `curves` | array of string |  |  | no | Several corners: where two of these lines end together |

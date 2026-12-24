@@ -58,6 +58,7 @@ setups (each with its operations' state, cut_length, duration, moves and error, 
 - [CAM: Rest Machining](../topics/cam-rest-machining.md)
 - [CAM: posts, machines and tool libraries](../topics/cam-posts-machines-and-tool-libraries.md)
 - [CAM: posts, machines and tool libraries › CAM: machines and the machine check](../topics/cam-posts-machines-and-tool-libraries.md#cam-machines-and-the-machine-check)
+- [CAM: turning on a lathe › Turning operations](../topics/cam-turning-on-a-lathe.md#turning-operations)
 - [CAM: turning on a lathe › Lathe toolpaths, programs and simulation](../topics/cam-turning-on-a-lathe.md#lathe-toolpaths-programs-and-simulation)
 - [CAM: points profiles for turning › A lathe setup without bodies](../topics/cam-points-profiles-for-turning.md#a-lathe-setup-without-bodies)
 - [CAM: live tools on a lathe's C axis](../topics/cam-live-tools-on-a-lathes-c-axis.md)
@@ -66,3 +67,5 @@ setups (each with its operations' state, cut_length, duration, moves and error, 
 - [CAM: the sub-spindle › Operations on the main spindle after the sub-spindle's](../topics/cam-the-sub-spindle.md#operations-on-the-main-spindle-after-the-sub-spindles)
 - [CAM: the turret's body and the zones in the lathe check](../topics/cam-the-turrets-body-and-the-zones-in-the-lathe-check.md)
 - [CAM: tool shapes, holders, machine tables and fixtures](../topics/cam-tool-shapes-holders-machine-tables-and-fixtures.md)
+- [CAM: Trace](../topics/cam-trace.md)
+- [CAM: V-Carve](../topics/cam-v-carve.md)

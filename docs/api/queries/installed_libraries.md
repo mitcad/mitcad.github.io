@@ -18,9 +18,11 @@ none
 
 ## Result
 
-`libraries`: each library on this computer at its newest version, never fetched: `id`, `name`, `url`, `rev`, `label`, `components` (`id`, `name`, `category`, `configurable`, `options`, `published`, `rows`, `default_row`)
+`libraries`: each library on this computer at its newest version, never fetched: `id`, `name`, `url`, `rev`, `label`, `license`, `access` ([Libraries for Pro and Enterprise subscribers](../topics/libraries-for-pro-and-enterprise-subscribers.md)), `components` (`id`, `name`, `category`, `configurable`, `options`, `published`, `rows`, `default_row`)
 
 ## Also described in
 
 - [Components and occurrences › Component commands and queries › Inserting with options, and through MCP](../topics/components-and-occurrences.md#inserting-with-options-and-through-mcp)
 - [Component libraries › Parts cut to length](../topics/component-libraries.md#parts-cut-to-length)
+- [The index of a library](../topics/the-index-of-a-library.md)
+- [Libraries for Pro and Enterprise subscribers](../topics/libraries-for-pro-and-enterprise-subscribers.md)

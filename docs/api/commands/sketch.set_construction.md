@@ -9,7 +9,8 @@ A command of [Sketch commands › Texts in exported files](../topics/sketch-comm
 | Field | Type | Unit | Default | Required | Description |
 |---|---|---|---|---|---|
 | `curves` | array of string |  |  | yes | The curves (c<n>) |
-| `sketch` | string |  |  | yes | The sketch (a planar sketch's uid) |
+| `drawing_sketch` | object | mm |  | yes, or `sketch` | In place of sketch: a sketch under a drawing view, which the command edits as it edits a design sketch, in the sketch's own coordinates (true size, mm), changing nothing of the design; give either sketch or drawing_sketch, not both |
+| `sketch` | string |  |  | yes, or `drawing_sketch` | The sketch (a planar sketch's uid); give either sketch or drawing_sketch, not both |
 | `construction` | boolean |  | `true` | no | Construction |
 
 ## Example

@@ -9,7 +9,8 @@ A command of [Sketch commands › Texts in exported files](../topics/sketch-comm
 | Field | Type | Unit | Default | Required | Description |
 |---|---|---|---|---|---|
 | `dimension` | object |  |  | yes | What the dimension measures, as in the sketch definition, without id, value and driven; model_reference {"feature": "sketch"} gives each type's fields |
-| `sketch` | string |  |  | yes | The sketch (a planar sketch's uid) |
+| `drawing_sketch` | object | mm |  | yes, or `sketch` | In place of sketch: a sketch under a drawing view, which the command edits as it edits a design sketch, in the sketch's own coordinates (true size, mm), changing nothing of the design; give either sketch or drawing_sketch, not both |
+| `sketch` | string |  |  | yes, or `drawing_sketch` | The sketch (a planar sketch's uid); give either sketch or drawing_sketch, not both |
 | `driven` | boolean |  | `false` | no | Only measures |
 | `scale_sketch` | boolean |  | `false` | no | The first driving dimension scales the sketch to itself |
 | `text` | array of number | mm |  | no | Where its value is shown: [x, y] in mm, sketch coordinates (numbers only) |
@@ -57,3 +58,4 @@ Notes: adds the dimension, driving (with a parameter of its own) or driven; the 
 - [Kinds of sketch dimensions › A full circle keeps its cap past the radius](../topics/kinds-of-sketch-dimensions.md#a-full-circle-keeps-its-cap-past-the-radius)
 - [Kinds of sketch dimensions › Placed dimension values follow translated geometry](../topics/kinds-of-sketch-dimensions.md#placed-dimension-values-follow-translated-geometry)
 - [Equal spacing in sketches](../topics/equal-spacing-in-sketches.md)
+- [Drawing sketches › The design sketch's commands on a drawing sketch](../topics/drawing-sketches.md#the-design-sketchs-commands-on-a-drawing-sketch)

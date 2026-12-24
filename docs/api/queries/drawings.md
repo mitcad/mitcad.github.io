@@ -18,7 +18,7 @@ none
 
 ## Result
 
-the design's drawings and cut sheets, each `drawing`, `name`, `kind` (`drawing` or `cut_sheet`), `component`, `component_name`, `exported`, `sheets`. A drawing's sheet: `name`, `size`, `views` (how many, its linked drawing views too), `frame` and `title_block` (whether its template draws them), `contents` (its views, each `view`, `type`, `parent`, `letter`, `label`, `hidden` and `annotations` (`annotation`, `type`, `hidden`), a base view of a Display State also `display_state` (its name) and `display_state_gone` (true when the design no longer has it), its linked drawing views with `"type": "linked"`; a view out of date is marked, [Out-of-date views](../topics/views.md#out-of-date-views)) and `out_of_date_views`; a cut sheet's one sheet: `name`, `size` (`600 x 300 mm`) and `views` (its parts)
+the design's drawings and cut sheets, each `drawing`, `name`, `kind` (`drawing` or `cut_sheet`), `component`, `component_name`, `exported`, `sheets`. A drawing's sheet: `name`, `size`, `views` (how many, its linked drawing views too), `frame` and `title_block` (whether its template draws them), `contents` (its views, each `view`, `type`, `parent`, `letter`, `label`, `hidden` and `annotations` (`annotation`, `type`, `hidden`), a base view of a Display State also `display_state` (its name) and `display_state_gone` (true when the design no longer has it), a model space view (a base view of the drawing's 2D model space) `"model_space": true` and `model_space_number` (the application names it Model Space View with that number, not Base View: [Model space view numbers](../topics/model-space-view-numbers.md)), its linked drawing views with `"type": "linked"`; a view out of date is marked, [Out-of-date views](../topics/views.md#out-of-date-views)) and `out_of_date_views`; a cut sheet's one sheet: `name`, `size` (`600 x 300 mm`) and `views` (its parts)
 
 ## Also described in
 
@@ -30,6 +30,7 @@ the design's drawings and cut sheets, each `drawing`, `name`, `kind` (`drawing` 
 - [Views › Linked drawing views](../topics/views.md#linked-drawing-views)
 - [Views › Out-of-date views](../topics/views.md#out-of-date-views)
 - [Views › Hidden views](../topics/views.md#hidden-views)
+- [Model space view numbers](../topics/model-space-view-numbers.md)
 - [Import and export › Export Drawing Pack › What a design offers a pack: pack_items](../topics/import-and-export.md#what-a-design-offers-a-pack-pack_items)
 - [Cut sheets](../topics/cut-sheets.md)
 - [Display States › Display States in renders, drawing views and exports](../topics/display-states.md#display-states-in-renders-drawing-views-and-exports)

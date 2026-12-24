@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.95.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.96.0</span></header>
 <main>
 <h1 id="display-states">Display States</h1>
 <p>A Display State is the display saved under a name in the design file, so that everyone who opens the design can bring it back in one undo step: View › Show's kinds of the whole design and of each occurrence (<a href="../topics/visibility-and-display.html#view--show-of-the-whole-design">View › Show of the whole design</a>), the folders' eyes, Isolate, the root's Origin folder and the light bulbs of every feature that has one, every body and every occurrence. The display itself stays per user in a project (<code>.mitcad/local/display/</code>); the states go with the design and are versioned with it.</p>
@@ -36,7 +36,7 @@
 <tr><td><code>instances</code> query</td><td><code>&quot;display_state&quot;: &quot;Review&quot;</code></td><td>the placements the state shows, as <code>&quot;shown&quot;: true</code> lists them once the state is applied; not with <code>hidden</code>. What <code>mitcad-cli render --display-state</code> renders (&quot;Final render&quot;)</td></tr>
 <tr><td>render shot</td><td>the shot's <code>display_state</code> (<a href="../topics/render-settings.html#render-shots">Render shots</a>)</td><td>the bodies a render through the shot shows (<code>mitcad-cli render --shot</code>); a state that is not there is refused when it is set</td></tr>
 <tr><td>drawing view</td><td>a base view's <code>&quot;subject&quot;: {&quot;type&quot;: &quot;display_state&quot;, &quot;name&quot;: &quot;Review&quot;}</code> (<code>drawing-views.md</code>, &quot;Base views&quot;)</td><td>the state's bodies in the drawing's component, worked out each time the view is drawn; its projected, section and detail views show them too</td></tr>
-<tr><td><code>export</code></td><td><code>&quot;display_state&quot;: &quot;Review&quot;</code> (<code>import-export.md</code>, &quot;Export of the visible bodies&quot;)</td><td>the visible bodies as the state shows them; stands for <code>visible</code></td></tr>
+<tr><td><code>export</code></td><td><code>&quot;display_state&quot;: &quot;Review&quot;</code> (<code>import-export.md</code>, &quot;Export of the visible bodies&quot;)</td><td>the visible bodies as the state shows them; stands for <code>visible</code>. MCP's <code>model_export</code> takes it too</td></tr>
 </tbody></table></div>
 <ul>
 <li><strong>Renaming</strong> a state renames it in the named views, the render shots and the drawing views that name it, in the same undo step.</li>
@@ -46,6 +46,6 @@
 <li>The design file keeps a shot's <code>display_state</code> and a view's subject with the rest of them; a design without them reads as before.</li>
 <li>The <code>drawings</code> query's sheet <code>contents</code> give a base view of a state its <code>display_state</code> and, once the state is deleted, <code>&quot;display_state_gone&quot;: true</code>: the application's Drawings card marks such a view. The application chooses the states in the Render workspace's Frame stage, a base view's panel and File › Export (&quot;Display States for shots, drawing views and Export&quot;).</li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.95.0.</footer>
+<footer>Generated from the sources of MitCad 0.96.0.</footer>
 </body>
 </html>

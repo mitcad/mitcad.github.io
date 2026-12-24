@@ -16,6 +16,7 @@ Analyses kept in the document: the browser's Analysis folder. Each is a `def` wi
 | `thickness` | `Thickness1`, … | a [thickness analysis](../topics/thickness-analysis.md) | `limits` |
 | `curvature_comb` | `CurvatureComb1`, … | a [curvature comb](../topics/curvature-comb.md) | — |
 | `symmetry` | `Symmetry1`, … | a [symmetry check](../topics/symmetry-check.md) | `plane` {`origin`, `normal`} |
+| `surface_type` | `SurfaceType1`, … | a [surface type analysis](../topics/surface-type-analysis.md): its bodies and faces | — |
 
 Each analysis gets `error` in the `analyses` query instead, in words, while what it needs is not there at the marker (a body, a face, a reference, an obstacle, a cloud); the analysis stays and the application shows it red with the reason. Each kind's own section says which.
 

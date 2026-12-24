@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modal and buckling studies – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.96.0</span></header>
+<main>
+<h1 id="modal-and-buckling-studies">Modal and buckling studies</h1>
+<p>A study's <code>kind</code> is <code>static</code> (the default), <code>modal</code> or <code>buckling</code> (or <code>thermal</code> and <code>thermal_stress</code>: <a href="../topics/thermal-simulation-studies.html">Thermal simulation studies</a>), given by <code>add_simulation_study</code> and changed by <code>edit_simulation_study</code> (<code>&quot;kind&quot;</code>); its <code>eigen</code> settings (left out when they are the defaults) say what it computes:</p>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;add_simulation_study&quot;, &quot;name&quot;: &quot;Vibration&quot;, &quot;kind&quot;: &quot;modal&quot;, &quot;bodies&quot;: [&quot;Body1&quot;],
+ &quot;eigen&quot;: {&quot;modes&quot;: 8}}
+{&quot;cmd&quot;: &quot;edit_simulation_study&quot;, &quot;name&quot;: &quot;Vibration&quot;,
+ &quot;eigen&quot;: {&quot;min_frequency&quot;: 100, &quot;max_frequency&quot;: 2000, &quot;load_case&quot;: &quot;Preload&quot;}}
+{&quot;cmd&quot;: &quot;add_simulation_study&quot;, &quot;name&quot;: &quot;Column&quot;, &quot;kind&quot;: &quot;buckling&quot;, &quot;bodies&quot;: [&quot;Body1&quot;],
+ &quot;supports&quot;: [{&quot;name&quot;: &quot;Foot&quot;, &quot;faces&quot;: [&quot;F1:side3&quot;], &quot;type&quot;: &quot;fixed&quot;}],
+ &quot;loads&quot;: [{&quot;name&quot;: &quot;Push&quot;, &quot;faces&quot;: [&quot;F1:side1&quot;], &quot;type&quot;: &quot;force&quot;, &quot;force&quot;: [-1000, 0, 0]}],
+ &quot;eigen&quot;: {&quot;modes&quot;: 4}}</code></pre>
+<ul>
+<li><code>modes</code>: how many modes (modal; default 8) or load multipliers (buckling; default 4), 1 to 200.</li>
+<li><code>min_frequency</code>, <code>max_frequency</code> (Hz, modal only): every mode in the range instead of a number of modes (<code>min_frequency</code> defaults to 0 and needs <code>max_frequency</code>); a range holding more than 200 modes is refused in words (&quot;narrow the range&quot;).</li>
+<li><code>load_case</code>: a modal study's prestress (the static state of that load case stiffens or softens the model: <code>K + K_G</code>; none: no prestress); a buckling study's load (none: its first load case, or every load when it has no cases). It must name one of the study's <code>load_cases</code>.</li></ul>
+<p><strong>Modal:</strong> the generalised eigenproblem <code>K φ = ω² M φ</code> with the consistent mass matrix, solved by shift-invert block Lanczos with the Sturm sequence check (no mode below the last one found is missed). A modal study needs no supports and no loads: a free body's rigid motions come out as modes of about 0 Hz, marked <code>rigid</code>. Every body's material needs a density. A prestressed study needs supports and loads; a prestress at or past the model's buckling load is refused in words. <strong>Buckling:</strong> <code>(K + λ K_G) φ = 0</code> with the geometric stiffness of the load case's static state, in which its pressures (a liquid's too) stay square to the walls as these move, so do a prestress' pressures; a pressed area that ends at a free edge leaves out that edge's part, which is not symmetric. The answer: the load multipliers smallest in size and their shapes; a negative multiplier means the model buckles under the load reversed (<code>reversed</code>). When all the ones asked for are reversed, the lowest one in the direction of the loads up to 100 is added as one more mode; when there is none either, the answer has <code>&quot;no_multiplier_up_to&quot;: 100</code>. It needs supports and loads like a static study. In both, bonded contacts tie their bodies as in a static study (the bodies bonded together have six rigid motions as one, and one held only by its contact is held); contacts that open and slide are refused. Both use the direct solver (a study forced onto the iterative one is refused) and refuse a model whose factor does not fit in memory.</p>
+<p><code>simulation_check</code> of a modal study does not ask for supports or loads unless it is prestressed (<code>a prestressed study needs supports</code>); a buckling study's names them as a static study's does. Its <code>notes</code> say of a modal or buckling study with a frictionless support that the modes that move across it are not found (half a frame on its symmetry plane does not sway). The results key covers <code>kind</code> and <code>eigen</code>.</p>
+<p>The results: each mode is one of the results' cases, named <code>Mode 1</code>, <code>Mode 2</code>, ... in ascending frequency (or size of the multiplier), so <code>simulation_field</code> (<code>load_case: &quot;Mode 2&quot;</code>), probes and the VTK file show a mode shape like a load case: its displacement scaled to a largest value of 1 mm (its largest component positive), its strains and stresses those of that shape (relative values; no safety factor, no reactions). The answers of <code>solve_simulation_study</code> and <code>simulation_results</code> add:</p>
+<pre><code class="language-json">{&quot;analysis&quot;: &quot;modal&quot;, &quot;load_case&quot;: null,
+ &quot;total_mass&quot;: [3.14e-4, 3.14e-4, 3.14e-4, 5.2e-3, 4.19, 4.19],
+ &quot;centre_of_mass&quot;: [200, 5, 5],
+ &quot;units&quot;: {&quot;length&quot;: &quot;mm&quot;, &quot;force&quot;: &quot;N&quot;, &quot;stress&quot;: &quot;MPa&quot;, &quot;frequency&quot;: &quot;Hz&quot;, &quot;mass&quot;: &quot;t&quot;},
+ &quot;modes&quot;: [{&quot;name&quot;: &quot;Mode 1&quot;, &quot;frequency&quot;: 52.2, &quot;eigenvalue&quot;: 107573.0, &quot;rigid&quot;: false,
+            &quot;participation&quot;: [0.0, 0.0139, 0.0, 0.0, 0.0, 0.0],
+            &quot;effective_mass&quot;: [0.0, 1.93e-4, 0.0, 0.0, 0.0, 0.0],
+            &quot;mass_fraction&quot;: [0.0, 0.613, 0.0, 0.0, 0.0, 0.0]}]}
+{&quot;analysis&quot;: &quot;buckling&quot;, &quot;load_case&quot;: &quot;Load case 1&quot;,
+ &quot;modes&quot;: [{&quot;name&quot;: &quot;Mode 1&quot;, &quot;multiplier&quot;: 2.6987, &quot;reversed&quot;: false}]}</code></pre>
+<p><code>analysis</code> is <code>static</code> for a static, thermal or thermal stress study's results. The participation factors <code>Γ = φᵀ M r</code> are of the mass-normalised mode for the unit translations along X, Y, Z and the unit rotations about X, Y, Z through the centre of mass; the effective masses are <code>Γ²</code> (tonnes, and t·mm² for the rotations), <code>mass_fraction</code> their shares of <code>total_mass</code> (the model's mass and moments of inertia). The results file's format is version 3 (the eigen section after the mesh's information).</p>
+</main>
+<footer>Generated from the sources of MitCad 0.96.0.</footer>
+</body>
+</html>

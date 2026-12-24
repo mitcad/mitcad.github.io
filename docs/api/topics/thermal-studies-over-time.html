@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thermal studies over time – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.96.0</span></header>
+<main>
+<h1 id="thermal-studies-over-time">Thermal studies over time</h1>
+<p>A study of the kind <code>thermal</code> with <code>over_time</code> is solved from a starting temperature to an end time; without it, or with <code>false</code>, it is steady as <a href="../topics/thermal-simulation-studies.html">above</a>. Times are in seconds, temperatures in °C.</p>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;add_simulation_study&quot;, &quot;name&quot;: &quot;Cooling&quot;, &quot;kind&quot;: &quot;thermal&quot;, &quot;bodies&quot;: [&quot;Body1&quot;],
+ &quot;thermal&quot;: [
+   {&quot;name&quot;: &quot;Air&quot;, &quot;bodies&quot;: [&quot;F1.b0&quot;], &quot;type&quot;: &quot;convection&quot;, &quot;coefficient&quot;: 25, &quot;ambient&quot;: 20},
+   {&quot;name&quot;: &quot;Coil&quot;, &quot;type&quot;: &quot;heat_generation&quot;, &quot;power&quot;: 50000,
+    &quot;time_table&quot;: [[0, 1], [600, 1], [600, 0]]}],
+ &quot;over_time&quot;: {&quot;end&quot;: 3600, &quot;start&quot;: 20}}
+{&quot;cmd&quot;: &quot;edit_simulation_study&quot;, &quot;name&quot;: &quot;Cooling&quot;, &quot;over_time&quot;: false}
+{&quot;query&quot;: &quot;simulation_results&quot;, &quot;study&quot;: &quot;Cooling&quot;, &quot;time&quot;: 600}
+{&quot;query&quot;: &quot;simulation_field&quot;, &quot;study&quot;: &quot;Cooling&quot;, &quot;quantity&quot;: &quot;time_to_reach&quot;, &quot;reach&quot;: 60}</code></pre>
+<ul>
+<li><strong><code>over_time</code></strong> (<code>add_simulation_study</code>, <code>edit_simulation_study</code>; the whole object replaces the study's): <code>end</code>, the end time; <code>step</code>, a fixed time step (left out: chosen by an error estimate, 0.1 % of the range of temperatures); <code>start</code>, the temperature every body starts from (default 20), or <code>start_study</code>, a steady thermal study whose conditions are solved on this study's mesh for it. A change to another kind drops it.</li>
+<li><strong><code>time_table</code></strong> of a thermal condition: rows of a time (never falling) and a factor (0 or more), linear between them, the first and the last held before and after; two rows of one time are a jump. The factor multiplies a flux, a power, a convection's coefficient and an emissivity (at most 1 with it). A fixed temperature goes from the place's starting temperature (0) to the condition's (1), and the place is let go for as long as the factor stays 0. Without a table a condition is constant. A steady study does not read the tables.</li>
+<li><strong><code>temperatures.time</code></strong> of a thermal stress study: the time whose temperatures it takes when its thermal study goes over time; the end time when left out.</li>
+<li><strong>Check:</strong> each body's material needs its density and its specific heat (<code>body Body1: specific heat not given for Steel</code>), the starting study must be there and steady, and a chosen time within the thermal study's. A study over time needs no condition that sets a temperature level.</li>
+<li><strong>Results</strong> (<code>simulation_results</code>, the solve's answer): <code>thermal</code> is of the last time solved, or of the query's <code>time</code> (between the solved ones, linear between the kept times), with <code>time</code> and <code>over_time</code>: <code>end</code>, <code>completed</code> (false when it was cancelled on the way), <code>automatic</code>, <code>steps</code>, <code>first_order_steps</code>, <code>step_range</code>, <code>factorisations</code>, the kept <code>times</code>, the <code>highest</code> and the <code>lowest</code> temperature of the whole time (<code>value</code>, <code>time</code>, <code>at</code>), <code>stored</code> (J, what the bodies hold more than at the start), <code>brought</code> (J by condition, their sum is <code>stored</code>) and <code>probes</code> (the study's, each with its <code>temperatures</code> at the kept times, null outside the bodies) and <code>warnings</code> (typed steps far too long, in words). A probe (<code>at</code>) adds <code>over_time</code>, rows of <code>time</code> and <code>temperature</code>.</li>
+<li><strong>Field</strong> (<code>simulation_field</code>): <code>time</code> for a temperature or a heat flux (the last one when left out), given back as <code>time</code> with the study's <code>end</code>. The quantity <code>time_to_reach</code> with <code>reach</code> (°C) is the time (s) each place first has that temperature, from below or above; <code>not_reached</code> counts the nodes that never do, which are valued with the last time.</li>
+<li><strong>VTK file:</strong> <code>solve_simulation_study</code> takes <code>time</code> for it, and <code>mitcad-cli simulate … --vtk &lt;file&gt; --time &lt;seconds&gt;</code>.</li>
+<li><strong>Cancel</strong> keeps the steps solved: the results are shown as they are, and Solve solves again. At most 200 times are kept (fewer of a mesh of more than 100 000 nodes, at least 10): every second one goes when there are more, and <code>steps</code> says how many were solved.</li>
+<li><strong>Key:</strong> the results key also follows the end, the step and the start, the tables, the heat capacities and the starting study's own key.</li>
+<li><strong>Not part of it:</strong> melting and boiling, and values that change with the temperature.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.96.0.</footer>
+</body>
+</html>

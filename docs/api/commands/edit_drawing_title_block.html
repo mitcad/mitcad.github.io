@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.95.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.96.0</span></header>
 <main>
 <h1 id="edit_drawing_title_block"><code>edit_drawing_title_block</code></h1>
 <p>Sets a sheet's title block as the title block editor leaves it: its size, lines, fields and images, kept in the sheet's copy of its template, whether the template draws its frame and its title block, and its revision table.</p>
@@ -19,7 +19,7 @@
 <tr><td><code>drawing</code></td><td>string</td><td></td><td></td><td>yes</td><td>The drawing: its id (D1) or name</td></tr>
 <tr><td><code>title_block</code></td><td>object</td><td>mm</td><td></td><td>yes</td><td>The title block in the frame's lower right corner, mm from its lower left corner (model_reference {&quot;section&quot;: &quot;The title block edited on the sheet&quot;})</td></tr>
 <tr><td><code>properties</code></td><td>array of object</td><td></td><td></td><td>no</td><td>The template's own properties, replacing its list; as they are when left out. Each is filled in per sheet (title_block.properties of add_drawing_sheet and edit_drawing_sheet) and shown by a field's {Name}; a name is not one a field fills in by itself (title, author, …), has no brace and is not taken twice</td></tr>
-<tr><td><code>revision_table</code></td><td>object or null</td><td>mm</td><td></td><td>no</td><td>The template's revision table above the title block, drawn once the drawing has a revision; null removes it, as it is when left out. Its rows and its header (5 mm each) must fit in the frame above the block</td></tr>
+<tr><td><code>revision_table</code></td><td>object or null</td><td>mm</td><td></td><td>no</td><td>The template's revision table, drawn once the drawing has a revision; null removes it, as it is when left out. Its rows and its header (5 mm each) must fit in the frame above the block, or in the frame's upper right corner without overlapping what the block draws</td></tr>
 <tr><td><code>sheet</code></td><td>integer</td><td></td><td></td><td>no</td><td>The sheet, from 0 (default 0)</td></tr>
 <tr><td><code>show_frame</code></td><td>boolean</td><td></td><td></td><td>no</td><td>Whether the sheet's template draws its frame; as it is when left out</td></tr>
 <tr><td><code>show_title_block</code></td><td>boolean</td><td></td><td></td><td>no</td><td>Whether the sheet's template draws its title block, its fields and the revision table; as it is when left out. A sheet without a title block is refused unless this is true</td></tr>
@@ -69,11 +69,13 @@
 <li><a href="../topics/drawing-templates-and-revisions.html#the-title-block-edited-on-the-sheet">Drawing templates and revisions › The title block edited on the sheet</a></li>
 <li><a href="../topics/drawing-templates-and-revisions.html#tests-of-templates-and-revisions">Drawing templates and revisions › Tests of templates and revisions</a></li>
 <li><a href="../topics/views.html#hidden-views">Views › Hidden views</a></li>
+<li><a href="../topics/title-block-lines-width-pattern-and-pattern-scale.html">Title block lines' Width, Pattern and Pattern Scale</a></li>
 <li><a href="../topics/drawing-annotations-commands-and-queries.html#drawing">Drawing annotations' commands and queries › <code>drawing</code></a></li>
 <li><a href="../topics/sheets-and-title-blocks.html#edit_drawing_title_block">Sheets and title blocks › <code>edit_drawing_title_block</code></a></li>
 <li><a href="../topics/text-styles-and-custom-tables-on-drawings.html">Text styles and custom tables on drawings</a></li>
-<li><a href="../topics/table-formats-kept-in-the-sheet-template.html">Table formats kept in the sheet template</a></li></ul>
+<li><a href="../topics/table-formats-kept-in-the-sheet-template.html">Table formats kept in the sheet template</a></li>
+<li><a href="../topics/the-revision-tables-place.html">The revision table's place</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.95.0.</footer>
+<footer>Generated from the sources of MitCad 0.96.0.</footer>
 </body>
 </html>

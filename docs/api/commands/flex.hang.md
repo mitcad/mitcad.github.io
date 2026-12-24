@@ -50,6 +50,7 @@ the hanging item (below); an item that hung before is put back first. Refused wi
 {"cmd": "flex.hang", "flex": "F7", "pins": ["n1", "n4"], "damping": 0.6}
 {"cmd": "flex.hang_step", "grab": {"point": [40, 0, 10], "target": [40, 20, 30]}}
 {"cmd": "flex.hang_set", "length": 320}
+{"cmd": "flex.hang_set", "restart": true}
 ```
 
 The hanging item, points in the item's component's coordinates (as the `flex` query's):

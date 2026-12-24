@@ -41,3 +41,7 @@ drawing, adjusted (how many).
 ```
 
 - An image's `brightness`, `contrast` and `fade` are 0 to 100 (50, 50 and 0 as attached); `transparent` leaves its background pixels out (`TRANSPARENCY`). An underlay's `contrast` is 20 to 100, its `fade` 0 to 80, `monochrome` draws it in its pen's color. What is left out is kept; other entities among `handles` are left as they are. Result: `adjusted` (how many).
+
+## Also described in
+
+- [2D drafting: the Quick Select and Image Adjust dialogs](../topics/2d-drafting-the-quick-select-and-image-adjust-dialogs.md)

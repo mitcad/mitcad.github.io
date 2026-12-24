@@ -9,7 +9,7 @@ A command of [Components and occurrences › Component commands and queries](../
 | Field | Type | Unit | Default | Required | Description |
 |---|---|---|---|---|---|
 | `occurrence` | string |  |  | yes | The occurrence: its uid (O3), name (Bracket:1) or path from the root (O1/O4) |
-| `expression` | string |  |  | no | Instead of visible: a condition it is shown while it holds (Holes = 'Yes'); "" removes it |
+| `expression` | string |  |  | no | Instead of visible: a condition it is shown while it holds (Holes == 'Yes'); "" removes it |
 | `visible` | boolean |  |  | no | Shown or hidden |
 
 - One of visible and expression, not both.

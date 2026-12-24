@@ -42,6 +42,7 @@ The `drawing` query gives the drawing's `sheets`, each with `name`, `size`, `ori
 
 - [Notices](../topics/notices.md)
 - [Design policy › Design presets of new and closed designs](../topics/design-policy.md#design-presets-of-new-and-closed-designs)
+- [Design policy › A project's design policy and own presets](../topics/design-policy.md#a-projects-design-policy-and-own-presets)
 - [Drawing Only designs](../topics/drawing-only-designs.md)
 - [Parameters and properties in drawings' texts › Parameters in drawings' texts](../topics/parameters-and-properties-in-drawings-texts.md#parameters-in-drawings-texts)
 - [Parameters and properties in drawings' texts › Properties in drawings' notes and texts](../topics/parameters-and-properties-in-drawings-texts.md#properties-in-drawings-notes-and-texts)
@@ -59,4 +60,3 @@ The `drawing` query gives the drawing's `sheets`, each with `name`, `size`, `ori
 - [Drawing settings](../topics/drawing-settings.md)
 - [Drawing settings › The dimensioning standard](../topics/drawing-settings.md#the-dimensioning-standard)
 - [Drawing settings › The decimal separator](../topics/drawing-settings.md#the-decimal-separator)
-- [Drawing settings › Paper units](../topics/drawing-settings.md#paper-units)

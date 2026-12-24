@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>drafting_quick_select_choices – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.96.0</span></header>
+<main>
+<h1 id="drafting_quick_select_choices"><code>drafting_quick_select_choices</code></h1>
+<p>Gives what Quick Select offers in a drawing's model space or a sheet's paper space for the choices made so far: how many entities are selected, the object types there, the chosen type's properties, the operators that compare the chosen property and the values it can be chosen from.</p>
+<p>A query of <a href="../topics/2d-drafting-the-quick-select-and-image-adjust-dialogs.html#drafting_quick_select_choices-query">2D drafting: the Quick Select and Image Adjust dialogs › <code>drafting_quick_select_choices</code> query</a>. Asked as <code>{&quot;query&quot;: &quot;drafting_quick_select_choices&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<p>The reference's text below describes its fields.</p>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;drawing&quot;: &quot;D1&quot;,
+  &quot;property&quot;: &quot;layer&quot;,
+  &quot;query&quot;: &quot;drafting_quick_select_choices&quot;,
+  &quot;scope&quot;: &quot;space&quot;,
+  &quot;type&quot;: &quot;CIRCLE&quot;
+}</code></pre>
+<h2 id="in-the-reference">In the reference</h2>
+<pre><code class="language-json">{&quot;query&quot;: &quot;drafting_quick_select_choices&quot;, &quot;drawing&quot;: &quot;D1&quot;,
+ &quot;scope&quot;: &quot;space&quot;, &quot;type&quot;: &quot;CIRCLE&quot;, &quot;property&quot;: &quot;layer&quot;}</code></pre>
+<ul>
+<li><code>drawing</code>, <code>sheet</code> (its paper space; left out, the model space) as <code>drafting_select</code>; <code>scope</code> (<code>space</code>, the default, or <code>selection</code>), <code>type</code> (a DXF type; left out or <code>multiple</code>, every type) and <code>property</code> (left out, or one the type has not: the type's first) as Quick Select's <code>filter</code> has them.</li>
+<li>Answer: <code>drawing</code>; <code>selected</code> (how many entities are selected in the space: <em>Current Selection</em> is offered when there are some); <code>scope</code>; <code>types</code> (the object types of the space or the selection, each <code>type</code> and <code>name</code> as the Properties palette names it); <code>type</code> (the type chosen, null for every type); <code>properties</code> (<code>id</code>, <code>label</code>: the common ones, the type's name or style, its own values); <code>property</code> (the one chosen); <code>operators</code> (<code>id</code>, <code>label</code>: those that compare it); <code>values</code> (the texts the value can be chosen from, each as Quick Select reads it: the drawing's layers; <code>ByLayer</code>, <code>ByBlock</code> and the line types; the line weights <code>ByLayer</code>, <code>ByBlock</code>, <code>Default</code> and the standard weights in millimeters; the colors <code>ByLayer</code>, <code>ByBlock</code>, the standard colors by name and the other colors the entities of the type there have; a transparency's <code>ByLayer</code> and <code>ByBlock</code>; a block reference's blocks, a hatch's patterns, an image's files; the type's styles; empty where the value is typed: numbers, texts, points, more than 1 000 values).</li>
+<li>It changes nothing and makes no undo step.</li></ul>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/2d-drafting-the-quick-select-and-image-adjust-dialogs.html">2D drafting: the Quick Select and Image Adjust dialogs</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.96.0.</footer>
+</body>
+</html>

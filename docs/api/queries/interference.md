@@ -1,6 +1,6 @@
 # `interference`
 
-Finds the pairs of bodies that pass through each other and the volume each pair shares, each body where the design places it: once per occurrence that shows it, so that occurrences of one component are checked against each other.
+Finds the pairs of bodies that pass through each other and the volume each pair shares, each body once per occurrence that shows it, so that occurrences of one component are checked against each other. Pairs whose overlap could not be computed are listed apart, in uncomputed.
 
 A query of [Interference](../topics/interference.md). Asked as `{"query": "interference", …}`.
 
@@ -28,7 +28,7 @@ The fields as the reference lists them; a blank Required means it does not say.
 
 ## Result
 
-`bodies` (count of the placements checked), `pairs`: `a`, `b` (body uids), `names`, `volume`, and where a component places either body `occurrences` (the two paths by ids, `""` for a root body) and `occurrence_names` (the same by names); `warning` (text for an agent) when no `bodies` were given and the design's bodies make more than 1000 pairs
+`bodies` (count of the placements checked), `pairs`: `a`, `b` (body uids), `names`, `volume`, and where a component places either body `occurrences` (the two paths by ids, `""` for a root body) and `occurrence_names` (the same by names); `uncomputed` (the same fields without `volume`), only when there are [pairs whose overlap could not be computed](../topics/pairs-whose-overlap-could-not-be-computed.md); `warning` (text for an agent) when there are such pairs, or when no `bodies` were given and the design's bodies make more than 1000 pairs
 
 ## In the reference
 
@@ -41,6 +41,7 @@ The `interference` query, a kept interference check and the `analysis_shape` req
 ## Also described in
 
 - [Long live queries as model jobs](../topics/long-live-queries-as-model-jobs.md)
+- [Scripts](../topics/scripts.md)
 - [Measure](../topics/measure.md)
 - [Physical Properties › How volumes and areas are computed](../topics/physical-properties.md#how-volumes-and-areas-are-computed)
 - [Analyses](../topics/analyses.md)
@@ -54,4 +55,5 @@ The `interference` query, a kept interference check and the `analysis_shape` req
 - [Interference checks](../topics/interference-checks.md)
 - [Interference checks › Interference where the design places the bodies](../topics/interference-checks.md#interference-where-the-design-places-the-bodies)
 - [Interference checks › Interference checks kept as analyses](../topics/interference-checks.md#interference-checks-kept-as-analyses)
+- [Pairs whose overlap could not be computed](../topics/pairs-whose-overlap-could-not-be-computed.md)
 - [Narrow gaps between bodies printed in place](../topics/narrow-gaps-between-bodies-printed-in-place.md)

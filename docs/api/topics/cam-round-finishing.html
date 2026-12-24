@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAM: Round Finishing – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.96.0</span></header>
+<main>
+<h1 id="cam-round-finishing">CAM: Round Finishing</h1>
+<p>A 3-axis operation (the others in <a href="../topics/cam-3-axis-operations.html">CAM: 3-axis operations</a>, whose bodies, boundary, defaults and refusals it shares) that finishes round shapes: domes, bowls, bosses, wheels.</p>
+<p><code>{&quot;type&quot;: &quot;round_finish&quot;, &quot;pattern&quot;, &quot;center&quot;, &quot;outside_in&quot;, &quot;stepover_radius&quot;, &quot;slope&quot;}</code>:</p>
+<ul>
+<li><code>pattern</code>: <code>spiral</code> (the default), one continuous pass, its turns evenly at most the operation's <code>stepover</code> apart; or <code>radial</code>, passes along radii at most the stepover apart at the boundary's farthest point, thinned toward the center so that none comes closer to another than 0.4 of the stepover.</li>
+<li><code>center</code>: a <code>{&quot;kind&quot;: &quot;point&quot;, &quot;at&quot;, &quot;occurrence&quot;}</code> input (a vertex, a circular edge's center, a sketch point, a point); the middle of the box round the boundary when left out. On a nest's sheet each boundary takes the nearest copy's center.</li>
+<li><code>outside_in</code>: true runs from the edge to the center (radial passes too), left out from the center out.</li>
+<li><code>stepover_radius</code> (a length, more than 0; radial): how far from the center the radii are the stepover apart.</li>
+<li><code>slope</code>: cut only where the surface is at most this steep (degrees from the horizontal); every slope when left out.</li></ul>
+<p>The operation's <code>stepover</code> is a tenth of the diameter when left out, <code>direction</code> is climb or conventional (climb: the material not finished yet on the right of the travel), <code>depths.bottom</code> the lowest the tool goes where nothing is under it; <code>depths.step_down</code> is not used. Radial passes are all cut the same way, so the tool goes up to the retract height between them. The tool: a flat, ball or bull nose end mill. A center whose point moves marks the toolpath out of date.</p>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;cam_operation_add&quot;, &quot;setup&quot;: 1, &quot;operation&quot;: {&quot;kind&quot;: {&quot;type&quot;: &quot;round_finish&quot;, &quot;pattern&quot;: &quot;radial&quot;, &quot;center&quot;: {&quot;kind&quot;: &quot;point&quot;, &quot;at&quot;: {&quot;sketch&quot;: &quot;F3&quot;, &quot;point&quot;: &quot;p1&quot;}}}, &quot;tool&quot;: 3, &quot;stepover&quot;: 0.4, &quot;inputs&quot;: [{&quot;kind&quot;: &quot;face&quot;, &quot;body&quot;: &quot;F2.b0&quot;, &quot;face&quot;: &quot;F2:end(r1)&quot;}]}}</code></pre>
+<p>Refused in words: a center that is not a point (&quot;The Center of a Round Finishing is a point: pick a vertex, a round edge or a sketch point.&quot;), a stepover radius not more than 0, nothing to cut (&quot;The round finishing has nothing to cut within its boundary.&quot;), on a nest's sheet a center on none of its parts, or on several copies without a boundary to tell them by.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.96.0.</footer>
+</body>
+</html>

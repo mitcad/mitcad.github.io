@@ -52,3 +52,4 @@ In the application: Inspect › Symmetry Check (app/COMMANDS.md "Symmetry Check"
 ## Also described in
 
 - [Symmetry Check](../topics/symmetry-check.md)
+- [The symmetry test of mirrored components](../topics/the-symmetry-test-of-mirrored-components.md)

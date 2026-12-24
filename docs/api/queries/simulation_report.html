@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>simulation_report – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.96.0</span></header>
+<main>
+<h1 id="simulation_report"><code>simulation_report</code></h1>
+<p>Gives a simulation study's report as an HTML page: its bodies, materials, supports, loads, contacts and mesh, and its results with reactions, probes and the convergence history.</p>
+<p>A query of <a href="../topics/simulation-studies-show-mesh-markers-and-the-report.html">Simulation studies: Show Mesh, markers and the report</a>. Asked as <code>{&quot;query&quot;: &quot;simulation_report&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>study</code></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td><code>units</code></td><td></td><td></td><td></td><td></td><td>(<code>metric</code> or <code>inch</code>)</td></tr>
+<tr><td><code>probes</code></td><td>value</td><td>mm</td><td></td><td></td><td>(points, mm)</td></tr>
+<tr><td><code>pictures</code></td><td></td><td></td><td></td><td></td><td>(<code>{title, src}</code>)</td></tr>
+</tbody></table></div>
+<p>The fields as the reference lists them; a blank Required means it does not say.</p>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;pictures&quot;: [
+    {
+      &quot;src&quot;: &quot;data:image/png;base64,...&quot;,
+      &quot;title&quot;: &quot;Von Mises stress&quot;
+    }
+  ],
+  &quot;probes&quot;: [
+    [
+      50,
+      5,
+      5
+    ]
+  ],
+  &quot;query&quot;: &quot;simulation_report&quot;,
+  &quot;study&quot;: &quot;Bracket&quot;,
+  &quot;units&quot;: &quot;inch&quot;
+}</code></pre>
+<h2 id="result">Result</h2>
+<p><code>study</code>, <code>solved</code>, <code>current</code>, <code>title</code>, <code>html</code></p>
+<h2 id="in-the-reference">In the reference</h2>
+<pre><code class="language-json">{&quot;query&quot;: &quot;simulation_report&quot;, &quot;study&quot;: &quot;Bracket&quot;, &quot;units&quot;: &quot;inch&quot;,
+ &quot;probes&quot;: [[50, 5, 5]], &quot;pictures&quot;: [{&quot;title&quot;: &quot;Von Mises stress&quot;, &quot;src&quot;: &quot;data:image/png;base64,...&quot;}]}</code></pre>
+<ul>
+<li><strong>The report</strong> (<code>simulation_report</code>): one HTML page with its style inside (<code>html</code>) and its <code>title</code> (<code>Bracket: simulation report</code>): the analysis and the units; the set-up (each body's material with its Young's modulus, Poisson's ratio, yield strength, density, a thermal study's conductivity and expansion and the values' source, <code>not given</code> for a value the material lacks; the supports, loads and thermal conditions with their type, what they are applied to as counts — <code>2 faces</code>, <code>every body</code> for gravity, never the entities' names — and their values with units; the load cases with their factors; the contacts and the contact tolerance; the mesh and solver settings with the local sizes and the mesh convergence); with results the mesh (nodes, elements, the solver's unknowns, per body its element size, volume against the body's, node distance, dihedral angles, radius ratios, slivers and faces left out), the results (per load case the largest displacement and von Mises stress with their places, the lowest safety factor and each support's reaction force and moment; a modal or buckling study's modes with their frequencies or load multipliers; a thermal study's temperatures, heat flux and heat per condition; a nonlinear study's steps), the mesh convergence history, the <code>probes</code> (points in mm: per load case the displacement's size and the von Mises stress there, or <code>outside the bodies</code>) and the <code>pictures</code> (each <code>title</code> and <code>src</code>, an image URL the caller gives: a data URL, or a name its viewer resolves) at the end. <code>units</code>: <code>metric</code> (mm, N, MPa, N·mm, mm/s², g/cm³; the default) or <code>inch</code> (in, lbf, psi, lbf·in, in/s², lb/in³); temperatures in °C and the heat's values in the model's units in both. A study without results in the session gets its set-up alone and says it has not been solved; one whose results are of another design says they are out of date.</li></ul>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/simulation-studies-the-reports-chosen-views-and-a-re-solve.html">Simulation studies: the report's chosen views and a re-solve</a></li>
+<li><a href="../topics/simulation-studies-show-mesh-markers-and-the-report.html">Simulation studies: Show Mesh, markers and the report</a></li>
+<li><a href="../topics/simulation-studies-bodies-where-their-occurrences-place-them.html">Simulation studies: bodies where their occurrences place them</a></li>
+<li><a href="../topics/simulation-studies-pump-performance.html">Simulation studies: pump performance</a></li>
+<li><a href="../topics/simulation-studies-fatigue.html">Simulation studies: fatigue</a></li>
+<li><a href="../topics/simulation-studies-experimental.html">Simulation studies: experimental</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.96.0.</footer>
+</body>
+</html>

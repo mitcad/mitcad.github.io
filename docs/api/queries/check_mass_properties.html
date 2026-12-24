@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>check_mass_properties – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.96.0</span></header>
+<main>
+<h1 id="check_mass_properties"><code>check_mass_properties</code></h1>
+<p>Tells what override_mass_properties would refuse of a mass, a center of mass and moments of inertia, each value by itself, in words. Nothing changes.</p>
+<p>A query of <a href="../topics/mass-property-overrides.html">Mass property overrides</a>. Asked as <code>{&quot;query&quot;: &quot;check_mass_properties&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<p>the values of <code>override_mass_properties</code>, each optional: <code>mass</code> with <code>unit</code>, <code>center</code>, <code>inertia</code>; no target</p>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;inertia&quot;: {
+    &quot;ixx&quot;: 1,
+    &quot;iyy&quot;: 1,
+    &quot;izz&quot;: 3
+  },
+  &quot;mass&quot;: 0.75,
+  &quot;query&quot;: &quot;check_mass_properties&quot;
+}</code></pre>
+<h2 id="result">Result</h2>
+<p><code>problems</code>: <code>[{&quot;field&quot;, &quot;message&quot;}]</code>, at most one for each of <code>mass</code>, <code>center</code> and <code>inertia</code> (<code>field</code>), with the words the command refuses it with; empty when the command would take the values. Nothing changes</p>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li><strong>Checks.</strong> Refused in words: a mass that is not a number greater than zero, a coordinate or a moment that is not finite, and moments no object has (a negative principal moment, or one larger than the other two together).</li>
+<li>A target the design does not have, the root component, a body not at the marker and an occurrence that does not place the body are refused too.</li>
+<li><code>problems</code>: <code>[{&quot;field&quot;, &quot;message&quot;}]</code>, at most one for each of <code>mass</code>, <code>center</code> and <code>inertia</code> (<code>field</code>), with the words the command refuses it with; empty when the command would take the values.</li>
+<li>Tells what override_mass_properties would refuse of a mass, a center of mass and moments of inertia, each value by itself, in words.</li></ul>
+<h2 id="in-the-reference">In the reference</h2>
+<pre><code class="language-json">{&quot;query&quot;: &quot;check_mass_properties&quot;, &quot;mass&quot;: 0.75, &quot;inertia&quot;: {&quot;ixx&quot;: 1, &quot;iyy&quot;: 1, &quot;izz&quot;: 3}}</code></pre>
+<ul>
+<li><strong>Checks.</strong> Refused in words: a mass that is not a number greater than zero, a coordinate or a moment that is not finite, and moments no object has (a negative principal moment, or one larger than the other two together). A target the design does not have, the root component, a body not at the marker and an occurrence that does not place the body are refused too. <code>check_mass_properties</code> runs the same checks of the values without a target and without changing anything, for a dialog that checks them while they are typed.</li></ul>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/mass-property-overrides.html">Mass property overrides</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.96.0.</footer>
+</body>
+</html>

@@ -54,3 +54,7 @@ A drafting clip into a 2D sketch.
 - `at` (optional): where its base point goes, in millimeters of the sketch; at the base point itself when left out.
 - Refused in words when nothing of the clip is left for a sketch.
 - One undo step, `Paste into Sketch1`. Answer: the sketch edit's report (`entities`, `texts`, `status`, …) with `made` (its new curves, points and texts, to select), `curves`, `points`, `text_count`, of them `construction` (curves), `center_lines` and `construction_points`, `left_out`, `skipped` (what the import skipped, each with its entity's place) and, when it skipped any, a warning that counts them in words (`warnings`, with `warning_messages` as a sketch command's).
+
+## Also described in
+
+- [Insert Sheet Parts › Insert Sheet Parts: the source sketch](../topics/insert-sheet-parts.md#insert-sheet-parts-the-source-sketch)

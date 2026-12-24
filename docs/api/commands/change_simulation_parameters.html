@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>change_simulation_parameters – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.96.0</span></header>
+<main>
+<h1 id="change_simulation_parameters"><code>change_simulation_parameters</code></h1>
+<p>Changes parameters a flow study lists: the ordinary parameter edit, so the design itself changes and the study's results are out of date. One undo step for all of them (none when nothing changes).</p>
+<p>A command of <a href="../topics/simulation-studies-parameters-kept-results-and-ranges.html">Simulation studies: parameters, kept results and ranges</a>. Run as <code>{&quot;cmd&quot;: &quot;change_simulation_parameters&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>name</code></td><td>string</td><td></td><td></td><td>yes</td><td>The propeller, pump, airflow or aerodynamics study</td></tr>
+<tr><td><code>values</code></td><td>object</td><td></td><td></td><td>yes</td><td>The new value of each parameter by its name</td></tr>
+</tbody></table></div>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;change_simulation_parameters&quot;,
+  &quot;name&quot;: &quot;Propeller1&quot;,
+  &quot;values&quot;: {
+    &quot;Pitch&quot;: &quot;160 mm&quot;
+  }
+}</code></pre>
+<h2 id="result">Result</h2>
+<p>changed (the parameters whose values changed, those that follow among them).</p>
+<p><code>changed</code></p>
+</main>
+<footer>Generated from the sources of MitCad 0.96.0.</footer>
+</body>
+</html>

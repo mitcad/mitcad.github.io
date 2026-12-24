@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.95.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.96.0</span></header>
 <main>
 <h1 id="curvature-comb">Curvature comb</h1>
 <p>How sharply curves bend, for checking the smoothness of splines and of edges: along each curve, teeth at right angles to it, equally far apart along it, each as long as the curvature there (1/mm) times a scale and standing on the curve's outer side (away from its centre of curvature); the line through the teeth's tips is the comb's envelope. Where the bend turns from one side to the other the comb changes sides: an inflection point, found to the parameter by halving between the samples where d1 × d2 turns round. A straight curve (a line, a spline whose control points lie on a line) has no comb. Each comb gives its tightest bend, the answer the smallest radius of all, the portions under a radius limit and the radius at one place. It is an analysis only: nothing in the design changes; a Curvature Comb can be kept as an analysis (below).</p>
@@ -35,6 +35,6 @@
 <p><strong>Kept as an analysis</strong> (<code>add_analysis</code>, <code>edit_analysis</code>; files): <code>{&quot;type&quot;: &quot;curvature_comb&quot;, &quot;curves&quot;: [...], &quot;teeth&quot;: 50, &quot;size&quot;: 1, &quot;limit&quot;: 5}</code>, named <code>CurvatureComb&lt;n&gt;</code>: <code>curves</code> sketch curves (<code>{&quot;sketch&quot;, &quot;curve&quot;}</code>, of 2D or 3D sketches) and edges (<code>{&quot;body&quot;, &quot;edge&quot;}</code>), each with its <code>occurrence</code> when its component is placed more than once; <code>teeth</code> (2 to 1000) and <code>size</code> (above 0) left out of files at their defaults, <code>limit</code> left out when none. It is drawn while shown (one shown at a time, as every drawn analysis); the <code>analyses</code> query's <code>error</code> says, in words, how many of its curves are not in the design at the timeline marker (a sketch not computed there or without the curve, a body without the edge, an occurrence that no longer places its component). A reorientation keeps it; moving an occurrence into another component rewrites its curves' occurrence paths.</p>
 <p>In the application: Inspect › Curvature Comb for picked sketch curves and edges, and sketch mode's Curvature comb option (app/COMMANDS.md &quot;Curvature Comb&quot;).</p>
 </main>
-<footer>Generated from the sources of MitCad 0.95.0.</footer>
+<footer>Generated from the sources of MitCad 0.96.0.</footer>
 </body>
 </html>

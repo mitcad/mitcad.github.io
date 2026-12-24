@@ -31,6 +31,9 @@ A command of [Drawings in the design](../topics/drawings-in-the-design.md). Run 
 | `frame` | one of `component`, `assembly` |  |  | no | What a base view is oriented in: component (the shown occurrence's own origin and axes, so it keeps its orientation when the occurrence moves or turns; only for an occurrence subject) or assembly (the drawing's component's); the default is component for an occurrence subject and assembly otherwise. Its direction's axes are this frame's |
 | `hatch` | boolean |  |  | no | A section's cut faces hatched |
 | `hidden` | boolean |  |  | no | Hidden on the sheet (kept with its annotations and links, not drawn, exported or printed), or shown again |
+| `hidden_placements` | array of object |  |  | no | The bodies and components this view alone hides, all of them (an empty list shows them all again); each must be in the view |
+| `hide_placements` | array of object |  |  | no | Bodies and components hidden in the view, or in the views in_views says; they stay in its Bill of Materials |
+| `in_views` | one of `this`, `all`, `others` |  | `this` | no | The views hide_placements and show_placements change: this view alone, every view of the drawing that draws what is named (on all its sheets), or all of them but this one; one undo step |
 | `inherit_breaks` | boolean |  |  | no | Inherit Break of a projected view in line with its parent: on, its own breaks across the shared axis give way to the parent's; off, the parent's bands it took stay as its own |
 | `label` | string |  |  | no | Its label; "" for the default |
 | `label_move` | array of number | mm |  | no | Its label moved by this on the sheet (a drag): [x, y] in sheet mm |
@@ -52,6 +55,7 @@ A command of [Drawings in the design](../topics/drawings-in-the-design.md). Run 
 | `rotation` | number | ° |  | no | How far it is turned on the sheet, degrees counter-clockwise |
 | `scale` | string or number |  |  | no | "1:2", "2:1", an architectural scale ("3/4\" = 1'", "5/8\" = 1'", "1 1/2\" = 1'-0\""; its label and the title block then write it so) or a positive number; "parent" for its parent's; "fit" for one that fits the sheet (a base view's) |
 | `section_type` | one of `view`, `cross_section` |  |  | no | A section view or a cross-section (only what lies in the plane); a section view is removed |
+| `show_placements` | array of object |  |  | no | Hidden bodies and components shown again, a component with what is hidden within it |
 | `side` | one of `right`, `left`, `above`, `below`, `above_right`, `above_left`, `below_right`, `below_left` |  |  | no | A projected view's side of its parent |
 | `style` | object |  |  | no | How the view is drawn |
 | `subject` | object | mm |  | no | What a base view shows: {"type": "design"} (the bodies shown now), {"type": "occurrence", "occurrence": "O1/O4"} or {"type": "bodies", "bodies": [{"body": "F2.b0", "occurrence": "O1"}]} or a sheet-metal body's Flat Pattern {"type": "flat_pattern", "body": "F3.b0", "occurrence": "O1", "bend_notes": false, "flipped": true} (its developed blank seen square on with its bend lines; occurrence, bend_notes and flipped optional; flipped shows the other side of the body's Seen From) or a model space viewport {"type": "model_space", "window": {"min": [0, 0], "max": [4000, 3000]}, "scale": 0.02, "frozen_layers": ["1A"]} (a window of the drawing's 2D model space, model mm, drawn at scale without the layers of those handles; give the view no scale of its own; "hide_frame": true hides its frame, Show Frame off) or the bodies a display state shows {"type": "display_state", "name": "Review"} (worked out each time the view is drawn, without applying the state; it follows the state's renames) |
@@ -59,6 +63,20 @@ A command of [Drawings in the design](../topics/drawings-in-the-design.md). Run 
 | `warn_out_of_date` | boolean |  |  | no | Warn When View Is Out of Date, of a base view placed with the whole component (others are refused): false keeps it off the sheet's marks and warnings; the drawing query still reports it |
 
 ## Example
+
+```json
+{
+  "cmd": "edit_drawing_view",
+  "drawing": "D1",
+  "hide_placements": [
+    {
+      "occurrence": "O2"
+    }
+  ],
+  "in_views": "others",
+  "view": 2
+}
+```
 
 ```json
 {
@@ -80,15 +98,6 @@ A command of [Drawings in the design](../topics/drawings-in-the-design.md). Run 
     10,
     0
   ],
-  "view": 1
-}
-```
-
-```json
-{
-  "cmd": "edit_drawing_view",
-  "drawing": "D1",
-  "frame": "assembly",
   "view": 1
 }
 ```

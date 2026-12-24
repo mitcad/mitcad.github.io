@@ -7,10 +7,10 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.95.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.96.0</span></header>
 <main>
 <h1 id="flexhang_set"><code>flex.hang_set</code></h1>
-<p>Changes the hanging item's pins, length or damping (one or more of them); changes only the session (no undo step).</p>
+<p>Changes the hanging item's pins, length or damping, or lets it hang again from its route (one or more of them); changes only the session (no undo step).</p>
 <p>A command of <a href="../topics/hanging-cables.html#hanging-cable-commands-and-query">Hanging cables › Hanging cable commands and query</a>. Run as <code>{&quot;cmd&quot;: &quot;flex.hang_set&quot;, …}</code>.</p>
 <h2 id="fields">Fields</h2>
 <div class="table"><table>
@@ -19,6 +19,7 @@
 <tr><td><code>damping</code></td><td>number</td><td></td><td></td><td>no</td><td>How strongly the air holds it back, 0 to 1</td></tr>
 <tr><td><code>length</code></td><td>number</td><td>mm</td><td></td><td>no</td><td>The item's length, mm</td></tr>
 <tr><td><code>pins</code></td><td>array of string</td><td></td><td></td><td>no</td><td>The nodes pinned; the others are let go</td></tr>
+<tr><td><code>restart</code></td><td>boolean</td><td></td><td><code>false</code></td><td>no</td><td>Puts the item back along its route and lets it hang again from there; its pins, length and damping stay unless given</td></tr>
 </tbody></table></div>
 <h2 id="example">Example</h2>
 <pre><code class="language-json">{
@@ -32,16 +33,21 @@
     &quot;n1&quot;
   ]
 }</code></pre>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;flex.hang_set&quot;,
+  &quot;restart&quot;: true
+}</code></pre>
 <h2 id="result">Result</h2>
 <p>the hanging item (flex, length, segment, at_rest, time, taut, grabbed, damping, polyline, normals, touching, nodes). model_reference {&quot;section&quot;: &quot;Hanging cables&quot;}.</p>
-<p>the hanging item: a new length spreads the chain evenly along where it is, its pinned points where they are; a new damping holds it back from the next step on. Refused with none of them (<code>flex.hang_set takes pins, a length, a damping or more of them</code>), for a damping outside 0 to 1 (<code>the damping must be from 0 to 1, got 1.5</code>) and for a length not greater than zero</p>
+<p>the hanging item: <code>restart</code> puts the chain back along the route it was let hang from, still, each node where it was there, before the others given; its pins, length and damping stay (the panel's Drop Again); a new length spreads the chain evenly along where it is, its pinned points where they are; a new damping holds it back from the next step on. Refused with none of them (<code>flex.hang_set takes a restart, pins, a length, a damping or more of them</code>), for a damping outside 0 to 1 (<code>the damping must be from 0 to 1, got 1.5</code>) and for a length not greater than zero</p>
 <h2 id="refusals-and-errors">Refusals and errors</h2>
 <ul>
-<li>Refused with none of them (<code>flex.hang_set takes pins, a length, a damping or more of them</code>), for a damping outside 0 to 1 (<code>the damping must be from 0 to 1, got 1.5</code>) and for a length not greater than zero</li></ul>
+<li>Refused with none of them (<code>flex.hang_set takes a restart, pins, a length, a damping or more of them</code>), for a damping outside 0 to 1 (<code>the damping must be from 0 to 1, got 1.5</code>) and for a length not greater than zero</li></ul>
 <h2 id="in-the-reference">In the reference</h2>
 <pre><code class="language-json">{&quot;cmd&quot;: &quot;flex.hang&quot;, &quot;flex&quot;: &quot;F7&quot;, &quot;pins&quot;: [&quot;n1&quot;, &quot;n4&quot;], &quot;damping&quot;: 0.6}
 {&quot;cmd&quot;: &quot;flex.hang_step&quot;, &quot;grab&quot;: {&quot;point&quot;: [40, 0, 10], &quot;target&quot;: [40, 20, 30]}}
-{&quot;cmd&quot;: &quot;flex.hang_set&quot;, &quot;length&quot;: 320}</code></pre>
+{&quot;cmd&quot;: &quot;flex.hang_set&quot;, &quot;length&quot;: 320}
+{&quot;cmd&quot;: &quot;flex.hang_set&quot;, &quot;restart&quot;: true}</code></pre>
 <p>The hanging item, points in the item's component's coordinates (as the <code>flex</code> query's):</p>
 <h2 id="also-described-in">Also described in</h2>
 <ul>
@@ -49,6 +55,6 @@
 <li><a href="../topics/hanging-cables.html#the-hanging-session">Hanging cables › The hanging session</a></li>
 <li><a href="../topics/hanging-cables.html#hanging-cable-commands-and-query">Hanging cables › Hanging cable commands and query</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.95.0.</footer>
+<footer>Generated from the sources of MitCad 0.96.0.</footer>
 </body>
 </html>

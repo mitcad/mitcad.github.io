@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAM: Thread Milling – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.96.0</span></header>
+<main>
+<h1 id="cam-thread-milling">CAM: Thread Milling</h1>
+<p>A Thread Milling cuts a thread in drilled holes or on round bosses with a thread mill going round on the thread's helix, in passes of growing depth.</p>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;cam_operation_add&quot;, &quot;setup&quot;: 1, &quot;operation&quot;: {
+  &quot;kind&quot;: {&quot;type&quot;: &quot;thread_mill&quot;}, &quot;tool&quot;: 7,
+  &quot;inputs&quot;: [{&quot;kind&quot;: &quot;point&quot;, &quot;at&quot;: {&quot;body&quot;: &quot;F1.b0&quot;, &quot;face&quot;: &quot;F2:hole0.wall&quot;}}]}}</code></pre>
+<h2 id="a-thread-millings-kind">A Thread Milling's kind</h2>
+<ul>
+<li>The thread, one of:<ul>
+<li>nothing: the one the Hole feature of the picked holes gives (its size, hand and depth);</li>
+<li><code>thread</code> <code>{standard, designation}</code>: a size of the thread table (<code>thread_sizes</code>);</li>
+<li><code>diameter</code> (the major diameter) and <code>pitch</code>, with <code>starts</code> (1).</li></ul>
+</li>
+<li><code>side</code> <code>inside</code> or <code>outside</code>; left out: outside when the pick is a boss's wall, else inside. <code>left_hand</code> true or false; left out: the hole's own thread's hand, else right.</li>
+<li><code>depth</code> (a length on the radius): left out, what Turn Threading cuts for the thread and the cutter (<code>cam_thread_standard</code>). <code>tip_radius</code>: a partial-profile cutter's, in place of the tool's.</li>
+<li><code>passes</code> (1 to 50; left out: by the stock's material and the tool's diameter), <code>constant_area</code> (each pass cuts as much instead of going in as deep), <code>spring_passes</code>.</li>
+<li><code>break_through</code> (a length): how far a through hole's thread goes on; left out: a pitch.</li>
+<li><code>holes</code>: more holes by a rule, as a Drill's (<a href="../topics/cam-drill-and-holes.html#hole-selection-on-drill">Hole Selection on Drill</a>); <code>same_thread</code> takes the holes tapped alike.</li>
+<li><code>already_drilled</code>: the holes, or the room round the bosses, are there though no earlier operation of the setup cuts them.</li>
+<li>Of the operation's own fields it uses <code>depths</code> <code>top</code> and <code>bottom</code>, <code>heights</code>, <code>stock_to_leave</code> (the Allowance on the depth, less than 0 for a looser thread) and <code>direction</code>. It has no <code>step_down</code> or <code>stepover</code>.</li>
+<li>The tool is a <code>thread_mill</code>: with a <code>pitch</code> its rows of teeth cut that many threads a turn. The spindle turns the way its <code>left_hand</code> says.</li></ul>
+<p>Inputs are a Helical Bore's (<a href="../topics/cam-helical-bore.html#a-helical-bores-holes-and-their-bottoms">its holes</a>) and round bosses' walls, not both in one operation.</p>
+<h2 id="a-thread-millings-worked-out-values">A Thread Milling's worked out values</h2>
+<p><code>cam_operation_auto</code> gives <code>thread_name</code> <code>{value, source, inside, left_hand}</code> (<code>source</code> <code>model</code>, <code>table</code> or <code>set</code>), <code>thread_diameter</code>, <code>thread_crest</code> (the diameter it starts from) and <code>thread_pitch</code>, <code>thread_depth</code> (<code>thread</code> or <code>set</code>), <code>thread_passes</code> <code>{value, each, source}</code> (<code>material</code> or <code>set</code>) and <code>bottom</code> (<code>thread</code>, <code>set</code>, or <code>{min, max, source: &quot;picks_by_hole&quot;}</code>).</p>
+<h2 id="what-a-thread-milling-refuses">What a Thread Milling refuses</h2>
+<ul>
+<li>A pick without a thread when none is given, holes of different threads, holes and bosses together, a taper pipe thread.</li>
+<li>A tool that is no thread mill, one as wide as the hole, one whose rows are of another pitch, one that sticks out less than the thread is deep, and one whose shank is as wide as the hole and starts above less than that depth.</li>
+<li>Holes not drilled, or a boss's surroundings not cut, by the setup's operations before it, unless <code>already_drilled</code>.</li>
+<li>A narrower step above the thread, a round edge or a sketch circle without <code>depths.bottom</code>, a lathe setup.</li></ul>
+<p>The operation's <code>notes</code> tell of a cutter's angle that is not the thread's, a hole or boss far from the thread's size, and a shank that can rub on the thread.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.96.0.</footer>
+</body>
+</html>

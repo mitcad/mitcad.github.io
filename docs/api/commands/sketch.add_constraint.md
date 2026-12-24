@@ -9,7 +9,8 @@ A command of [Sketch commands › Texts in exported files](../topics/sketch-comm
 | Field | Type | Unit | Default | Required | Description |
 |---|---|---|---|---|---|
 | `constraint` | object |  |  | yes | A constraint as in the sketch definition, without id; model_reference {"feature": "sketch"} gives each type's fields |
-| `sketch` | string |  |  | yes | The sketch (a planar sketch's uid) |
+| `drawing_sketch` | object | mm |  | yes, or `sketch` | In place of sketch: a sketch under a drawing view, which the command edits as it edits a design sketch, in the sketch's own coordinates (true size, mm), changing nothing of the design; give either sketch or drawing_sketch, not both |
+| `sketch` | string |  |  | yes, or `drawing_sketch` | The sketch (a planar sketch's uid); give either sketch or drawing_sketch, not both |
 | `auto` | boolean |  | `false` | no | Only when safe: refused when the others imply it, it conflicts or the solve moves anything |
 | `check` | boolean |  | `false` | no | Nothing changes: answers {"check": true} when the constraint would be added, else refused as it would be |
 | `near` | array of number | mm |  | no | Where the curves were picked, a sketch point (mm): a perpendicular of a line and a spline holds its right angle at the crossing nearest the spline's point there; other constraints ignore it |

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sketch_plane_def – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.96.0</span></header>
+<main>
+<h1 id="sketch_plane_def"><code>sketch_plane_def</code></h1>
+<p>Gives where a sketch lies as its definition stores it: its plane or face, a plane of another component, its own frame, its origin and its placement on the plane, without its geometry.</p>
+<p>A query of <a href="../topics/a-sketchs-plane-read-alone.html">A sketch's plane, read alone</a>. Asked as <code>{&quot;query&quot;: &quot;sketch_plane_def&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>uid</code></td><td></td><td></td><td></td><td></td><td>(a 2D sketch)</td></tr>
+</tbody></table></div>
+<p>The fields as the reference lists them; a blank Required means it does not say.</p>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;query&quot;: &quot;sketch_plane_def&quot;,
+  &quot;uid&quot;: &quot;F3&quot;
+}</code></pre>
+<h2 id="result">Result</h2>
+<p><code>uid</code>, <code>type</code> (<code>&quot;sketch&quot;</code>), <code>plane</code> (an origin plane, a construction plane, a face), and where the definition has them <code>plane_link</code> (a plane of another component), <code>frame</code> (the sketch's own frame), <code>origin</code> (the origin chosen on the plane) and <code>placement</code> (<code>offset</code>, <code>x</code>, <code>y</code>, <code>angle</code>, <code>flip</code>, as Redefine Sketch Plane stores them; a value that follows a parameter by the parameter's name): each as the <code>feature</code> query's <code>def</code> has it. A 3D sketch, which lies on no plane, and any other feature are refused</p>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li>A 3D sketch, which lies on no plane, and any other feature are refused</li></ul>
+<h2 id="in-the-reference">In the reference</h2>
+<p>The <code>sketch_plane_def</code> query gives what a 2D sketch's definition stores of where it lies, and nothing of its geometry: what the selection card, the Timeline's and the Browser's tooltips and the Sketch Palette need to say what the sketch lies on. The <code>feature</code> query gives the same fields inside its <code>def</code>, with every entity, constraint and dimension of the sketch: for a dense drawing that is written out and read again at each selection of the sketch and each entry into sketch mode.</p>
+<pre><code class="language-json">{&quot;query&quot;: &quot;sketch_plane_def&quot;, &quot;uid&quot;: &quot;F3&quot;}</code></pre>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/a-sketchs-plane-read-alone.html">A sketch's plane, read alone</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.96.0.</footer>
+</body>
+</html>

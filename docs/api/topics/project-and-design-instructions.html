@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project and Design Instructions – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.96.0</span></header>
+<main>
+<h1 id="project-and-design-instructions">Project and Design Instructions</h1>
+<p>Guidance for AI assistants written once, the way a software project keeps an agents file: modelling conventions, design intent, working practices. <strong>Project Instructions</strong> apply to every design of a project: Markdown in the project's shared settings (the marker, <code>set_project_settings</code> with <code>shared.instructions</code>, versioned like the other shared settings; empty or null clears them). <strong>Design Instructions</strong> go with the design file, also a design in no project, as a supplement to the project's. Neither is a comment: no target, no status, no author, no replies; they cannot be addressed or resolved.</p>
+<div class="table"><table>
+<thead><tr><th>Command</th><th>Fields</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>set_design_instructions</code></td><td><code>text</code> (Markdown; empty or null clears them; line ends kept as <code>\n</code>, trailing blank lines dropped; at most 100,000 characters, no control characters but line ends and tabs)</td><td><code>changed</code>, <code>empty</code>, <code>characters</code> (never the text); undo step <code>Design Instructions</code> (<code>Clear Design Instructions</code>) unless nothing changes; nothing is recomputed</td></tr>
+</tbody></table></div>
+<div class="table"><table>
+<thead><tr><th>Query</th><th>Fields</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>design_instructions</code></td><td></td><td><code>text</code>, <code>empty</code>, <code>characters</code>. Through MCP: the scope's status as <code>agent_instructions</code> gives it (below), the text only when approved</td></tr>
+<tr><td><code>agent_instructions</code></td><td></td><td>the instructions that apply, each scope apart: <code>{&quot;document&quot;: &quot;D1&quot;, &quot;project&quot;: {&quot;status&quot;: &quot;approved&quot;, &quot;text&quot;: &quot;…&quot;}, &quot;design&quot;: {&quot;status&quot;: &quot;pending&quot;}}</code>. The model alone answers it without any text (<code>project</code> <code>unavailable</code>, <code>design</code> <code>none</code> or <code>pending</code>); MCP answers it from the user's approvals</td></tr>
+</tbody></table></div>
+<p>A scope's <code>status</code>: <code>approved</code> (with <code>text</code>), <code>pending</code> (never approved, or <code>&quot;changed&quot;: true</code> when approved before with other text), <code>disabled</code> (Open Without AI Instructions; kept out whatever was approved), <code>none</code> (no text; for the project also a design in no project) or <code>unavailable</code> (no approvals could be read).</p>
+<p>The design file keeps <code>&quot;design_instructions&quot;: &quot;&lt;Markdown&gt;&quot;</code> (left out when empty); the project marker <code>&quot;instructions&quot;</code>. Neither ever holds an approval.</p>
+<h2 id="ai-assistant-content-what-an-assistant-may-read">AI assistant content: what an assistant may read</h2>
+<p>Instructions, comments, replies, resolutions and comment images are text and pictures from whoever wrote the design or the project, and may hold indirect prompt injections. MitCad discloses none of it to an assistant (external MCP clients, the integrated chat, the headless server) until the user approved that exact content on this computer:</p>
+<ul>
+<li><strong>Items</strong>: the project's instructions, the design's instructions, a comment's text with its images (<code>comment:C1</code>), its resolution (<code>resolution:C1</code>) and each reply with its images (<code>reply:C1/2</code>). An item's digest is the SHA-256 of its text, author and its images' names and SHA-256s.</li>
+<li><strong>Approvals</strong> bind the item's source (the design's file or the project's folder on this computer, never an id written in the file), the item and its digest. They are kept in the user's own file (<code>agent-approvals.json</code> in MitCad's configuration folder, or <code>MITCAD_AGENT_APPROVALS</code>), never in a design or a project, and never published. A copy, a download or a publication is another source: nothing approved. Changed text (an <code>edit_comment</code> keeps the author, so an author never vouches for the text), a synchronized change, a new reply or image: a new digest, pending again. Moving a comment's target or any geometry edit changes no item.</li>
+<li><strong>No tool or command approves</strong>: approvals are made and revoked only by the user, in the application's review (Review Content), with Share with AI assistants as they write, or with <code>mitcad-cli ai-content</code> at a terminal, which no MCP tool can run. Approval grants no tool, folder, setting or permission.</li>
+<li><strong>Checked at delivery</strong>: <code>mitcad://comments</code>, the <code>comments</code>, <code>design_instructions</code> and <code>agent_instructions</code> queries, <code>comment_attachment</code> (by id), <code>mitcad://project/instructions</code>, the chat's attached comments and every subscriber notification follow the approvals as they are when the answer is sent, so an answer asked before a revocation is withheld when it arrives.</li>
+<li><strong>Withheld pieces</strong> keep their id, status, target, <code>label</code> and <code>place</code> and say <code>&quot;content&quot;: &quot;pending&quot;</code> (a resolution: <code>resolution</code> null and <code>&quot;resolution_content&quot;: &quot;pending&quot;</code>); the <code>comments</code> answer counts them in <code>withheld</code>. An image not approved is refused in words.</li></ul>
+<p>MCP's resource <code>mitcad://project/instructions</code> (live) answers as <code>agent_instructions</code> for the design the connection uses; a subscriber hears when an approval, a revocation, an edit or the design used changes it. The headless server reads the same approvals file for designs opened from files: without an approval there, nothing is disclosed.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.96.0.</footer>
+</body>
+</html>

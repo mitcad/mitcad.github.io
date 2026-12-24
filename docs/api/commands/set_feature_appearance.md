@@ -42,4 +42,5 @@ undo step `Set Appearance of Emboss1` / `Set Appearance of 2 Features` / `Clear 
 ## Also described in
 
 - [Discard History](../topics/discard-history.md)
+- [Convert to Features](../topics/convert-to-features.md)
 - [Appearances that follow a feature's faces](../topics/appearances-that-follow-a-features-faces.md)

@@ -8,7 +8,7 @@ A query of [Drawing annotations' commands and queries › `drawing_snap`](../top
 
 | Field | Type | Unit | Default | Required | Description |
 |---|---|---|---|---|---|
-| `command` |  |  |  |  | an `add_drawing_annotation` with its `at`, an `edit_drawing_annotation` with its `move`, or an `edit_drawing_view` with its `move`, or `point`: `{"drawing", "at": [x, y], "view"?: id, "along"?: "x" \| "y"}` |
+| `command` |  |  |  |  | an `add_drawing_annotation` with its `at`, an `edit_drawing_annotation` with its `move`, an `add_drawing_view` with its `at` or an `edit_drawing_view` with its `move` or its `arrow_move` (Snap to… |
 | `free` |  |  |  |  | (false): placed as given, only the result's description |
 
 The fields as the reference lists them; a blank Required means it does not say.
@@ -19,11 +19,14 @@ The fields as the reference lists them; a blank Required means it does not say.
 {
   "point": {
     "at": [
-      150,
-      120
+      232.4,
+      177.1
     ],
     "drawing": "D1",
-    "view": 1
+    "slide": [
+      0,
+      1
+    ]
   },
   "query": "drawing_snap"
 }
@@ -48,6 +51,7 @@ The commands place exactly where they are told; the application asks `drawing_sn
 - [Picks on drawing views › Where a Break's clicks snap](../topics/picks-on-drawing-views.md#where-a-breaks-clicks-snap)
 - [Snap to Grid › What `drawing_snap` snaps](../topics/snap-to-grid.md#what-drawing_snap-snaps)
 - [Snap to Grid › Labels and letters moved](../topics/snap-to-grid.md#labels-and-letters-moved)
+- [A point that slides along a line to the grid](../topics/a-point-that-slides-along-a-line-to-the-grid.md)
 - [Annotations on drawing views](../topics/annotations-on-drawing-views.md)
 - [Annotations on drawing views › Dimensions › Dimensions chosen by their picks](../topics/annotations-on-drawing-views.md#dimensions-chosen-by-their-picks)
 - [Annotations on drawing views › Dimensions › Linear and ordinate dimensions](../topics/annotations-on-drawing-views.md#linear-and-ordinate-dimensions)

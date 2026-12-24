@@ -1,0 +1,9 @@
+# Linked designs and the result store
+
+Reading a linked design evaluates its timeline. With a result store on the document that reads it, the reading takes the linked design's results from the store and writes what it evaluated there, as opening that design alone does, so a linked design that changed is not built again feature by feature each time the design that uses it opens.
+
+- **Which readings.** Every reading of a linked design: `update_links`, `update_link` and `link_update_preview`, an insert, Edit in Place taken back, `link_parts`; of a plain link, chosen parts, an envelope, a design linked with its components, one linked for its sketches and construction geometry, and a design read for its mount frames. A linked design whose file did not change is not read, and `run --open --keep-links` reads none.
+- **The same results.** The store finds a result by the feature and what it read, not by the file, so the results stored when the linked design was opened alone fit, and the other way round. The reading starts as opening the design does, with what its file keeps of its edges.
+- A cancel stops the reading, also between two writes.
+- **What it took.** `update_links` answers `linked_designs`: `reads` (the evaluations of a linked design; one design may take more than one), the features `restored` from the store and `evaluated`, the results `stored` with their `bytes`, `errors` (why results could not be written) and `ms` (restoring, evaluating and storing). All are 0 when no linked design was read. `mitcad-cli` adds them to its `Result store:` line and the application logs them (`Linked designs of asm.mitcad: restored 23, …`).
+- Without a store every reading evaluates the whole design. A derived part's design (a library part linked with options) is evaluated as part of that feature, without the store.

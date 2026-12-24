@@ -51,5 +51,6 @@ feature (the position captured on the timeline, or null).
 - [Rigid groups › How rigid groups hold](../topics/rigid-groups.md#how-rigid-groups-hold)
 - [Flexible subassemblies › Placements kept rigid](../topics/flexible-subassemblies.md#placements-kept-rigid)
 - [Movement levels of components](../topics/movement-levels-of-components.md)
+- [Asking before moving components off assembly constraints](../topics/asking-before-moving-components-off-assembly-constraints.md)
 - [A whole design linked with its components](../topics/a-whole-design-linked-with-its-components.md)
 - [Import and export › Design files of other formats as components](../topics/import-and-export.md#design-files-of-other-formats-as-components)

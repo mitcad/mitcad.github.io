@@ -12,6 +12,7 @@ A command of [Nest Parts](../topics/nest-parts.md). Run as `{"cmd": "nest_parts"
 | `name` | string |  |  | no | Its name; Nest 1, Nest 2, ... for a new nest |
 | `nest` | integer |  |  | no | The nest to nest again; a new nest when left out |
 | `parts` | array of object |  |  | no | The parts with their counts |
+| `places` | array of object | mm |  | no | Fixed places, one per copy of each part: nothing is packed, every copy lies on one sheet of the first stock (a rectangle) where its place puts it. Each {part (the part's index), middle ([x, y] mm from the stock's lower left corner: where the middle of the copy's outline box goes), rotation (degrees counter-clockwise about that middle, 0 when left out)}. An empty list takes the places away; left out, a nest nested again keeps them unless parts are given |
 | `spacing` | number | mm |  | no | Between parts, mm; 6 when left out |
 | `stocks` | array of object |  |  | no | The stock: rectangles and offcuts |
 | `template` | integer or string |  |  | no | A setup (its id or name) whose machine, post settings and operations the new sheets' setups copy |
@@ -69,5 +70,6 @@ nest, thickness, sheets, setups, copies, issues, warnings.
 ## Also described in
 
 - [Commands › nest_cut_sheet](../topics/commands.md#nest_cut_sheet)
+- [Insert Sheet Parts › Insert Sheet Parts: Keep Layout](../topics/insert-sheet-parts.md#insert-sheet-parts-keep-layout)
 - [Nest Parts](../topics/nest-parts.md)
 - [Nest Parts › A nest's layout](../topics/nest-parts.md#a-nests-layout)

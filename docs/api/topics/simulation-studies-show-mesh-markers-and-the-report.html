@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulation studies: Show Mesh, markers and the report – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.96.0</span></header>
+<main>
+<h1 id="simulation-studies-show-mesh-markers-and-the-report">Simulation studies: Show Mesh, markers and the report</h1>
+<pre><code class="language-json">{&quot;query&quot;: &quot;simulation_report&quot;, &quot;study&quot;: &quot;Bracket&quot;, &quot;units&quot;: &quot;inch&quot;,
+ &quot;probes&quot;: [[50, 5, 5]], &quot;pictures&quot;: [{&quot;title&quot;: &quot;Von Mises stress&quot;, &quot;src&quot;: &quot;data:image/png;base64,...&quot;}]}</code></pre>
+<ul>
+<li><strong>Show Mesh</strong> (<code>simulation_mesh</code>): the outside of the session's mesh of the study, each boundary face of an element as four flat triangles of its own valued by the element's <strong>radius ratio</strong> (three times the inscribed sphere's radius over the circumscribed one's: 1 for a regular tetrahedron, near 0 for a flat one), undeformed, in the form <code>simulation_field</code> answers (<code>points</code>, <code>values</code>, <code>triangles</code>, <code>min</code>, <code>max</code>; <code>quantity</code> <code>element_quality</code>, no unit), with <code>edges</code> (the element edges on the outside, corner to mid-edge node to corner, two point indices each, every edge once), <code>worst</code> (the <code>worst</code> elements of the lowest radius ratio, 10 when left out, at most 100, worst first: <code>body</code>, <code>radius_ratio</code>, <code>min_dihedral</code> and <code>max_dihedral</code>, the interior angles between its faces in degrees, and <code>at</code>, its corners' middle in mm) and <code>mesh</code> (as <code>simulation_results</code> gives it, each body's checks after meshing). <code>solved: false</code> without results in the session; <code>current</code> as <code>simulation_results</code>'.</li>
+<li><strong>Markers:</strong> <code>simulation_field</code> also answers <code>min_at</code> and <code>max_at</code>, the places of the lowest and the highest value among its points as they are drawn (moved by the scale; null without points): the results view marks them.</li>
+<li><strong>The report</strong> (<code>simulation_report</code>): one HTML page with its style inside (<code>html</code>) and its <code>title</code> (<code>Bracket: simulation report</code>): the analysis and the units; the set-up (each body's material with its Young's modulus, Poisson's ratio, yield strength, density, a thermal study's conductivity and expansion and the values' source, <code>not given</code> for a value the material lacks; the supports, loads and thermal conditions with their type, what they are applied to as counts — <code>2 faces</code>, <code>every body</code> for gravity, never the entities' names — and their values with units; the load cases with their factors; the contacts and the contact tolerance; the mesh and solver settings with the local sizes and the mesh convergence); with results the mesh (nodes, elements, the solver's unknowns, per body its element size, volume against the body's, node distance, dihedral angles, radius ratios, slivers and faces left out), the results (per load case the largest displacement and von Mises stress with their places, the lowest safety factor and each support's reaction force and moment; a modal or buckling study's modes with their frequencies or load multipliers; a thermal study's temperatures, heat flux and heat per condition; a nonlinear study's steps), the mesh convergence history, the <code>probes</code> (points in mm: per load case the displacement's size and the von Mises stress there, or <code>outside the bodies</code>) and the <code>pictures</code> (each <code>title</code> and <code>src</code>, an image URL the caller gives: a data URL, or a name its viewer resolves) at the end. <code>units</code>: <code>metric</code> (mm, N, MPa, N·mm, mm/s², g/cm³; the default) or <code>inch</code> (in, lbf, psi, lbf·in, in/s², lb/in³); temperatures in °C and the heat's values in the model's units in both. A study without results in the session gets its set-up alone and says it has not been solved; one whose results are of another design says they are out of date.</li>
+<li><strong><code>solve_simulation_study</code> with <code>report</code></strong> writes the report of the results it answers (metric) to that HTML file after the solve and answers <code>report</code>; <code>mitcad-cli simulate &lt;design&gt; &lt;study&gt; --report &lt;file.html&gt;</code> does it headless.</li></ul>
+<div class="table"><table>
+<thead><tr><th>Extends</th><th>Fields</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>solve_simulation_study</code></td><td>also <code>report</code> (an HTML file)</td><td>also <code>report</code>: the file written</td></tr>
+</tbody></table></div>
+<div class="table"><table>
+<thead><tr><th>Query</th><th>Fields</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>simulation_mesh</code></td><td><code>study</code>, <code>worst</code> (how many of the worst elements, 10 when left out, at most 100)</td><td><code>study</code>, <code>solved</code>, <code>current</code>, <code>quantity</code> (<code>element_quality</code>), <code>unit</code>, <code>scale</code> (0), <code>min</code>, <code>max</code>, <code>points</code>, <code>values</code>, <code>triangles</code>, <code>edges</code>, <code>worst</code>, <code>mesh</code></td></tr>
+<tr><td><code>simulation_report</code></td><td><code>study</code>, <code>units</code> (<code>metric</code> or <code>inch</code>), <code>probes</code> (points, mm), <code>pictures</code> (<code>{title, src}</code>)</td><td><code>study</code>, <code>solved</code>, <code>current</code>, <code>title</code>, <code>html</code></td></tr>
+</tbody></table></div>
+<div class="table"><table>
+<thead><tr><th>Extends</th><th>Fields</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>simulation_field</code></td><td>as before</td><td>also <code>min_at</code>, <code>max_at</code></td></tr>
+</tbody></table></div>
+</main>
+<footer>Generated from the sources of MitCad 0.96.0.</footer>
+</body>
+</html>

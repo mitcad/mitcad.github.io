@@ -1,6 +1,6 @@
 # `rename_component`
 
-Renames a component, by a name or by a text formula (one of the two). With a name, its only body, default-named, is renamed with it and the component's formula is taken off; a formula's value becomes the name and follows its parameters.
+Renames a component, by a name or by a text formula (one of the two). With a name, its only body, default-named (Body<n>) or named as the component is now, is renamed with it and the component's formula is taken off; a formula's value becomes the name and follows its parameters.
 
 A command of [Components and occurrences › Component commands and queries](../topics/components-and-occurrences.md#component-commands-and-queries). Run as `{"cmd": "rename_component", …}`.
 

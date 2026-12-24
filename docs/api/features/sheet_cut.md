@@ -10,7 +10,8 @@ A feature definition of type `sheet_cut` is the `def` of [add_feature](../comman
 |---|---|---|---|---|---|
 | `developed` |  |  |  | no | (the default; Type Profiles): closed regions of sketches cut through the sheet with the named bends developed, so the cut follows the material across bends; |
 | `straight` |  |  |  |  | (Type Straight): an extrusion's cut, the profiles swept along the sketch's normal and cut from the folded sheet; |
-| `plane` |  |  |  |  | (Type To Plane): the free ends of flat faces trimmed to a plane. |
+| `plane` |  |  |  |  | (Type To Plane): the free ends of flat faces trimmed to a plane; |
+| `projected` |  |  |  |  | (Type Projected): the profiles projected along the sketch's normal onto the folded sheet and cut there square to the material ([Sheet Cut: Projected](../topics/insert-sheet-parts.md#sheet-cut-projected)). |
 
 Lengths are in mm and angles in radians; every length, angle, count and factor is a value (a number or an expression). A blank Required means the reference does not say; `type` is always required.
 
@@ -44,11 +45,12 @@ Lengths are in mm and angles in radians; every length, angle, count and factor i
 
 ## In the reference
 
-Sheet Cut removes material of a sheet-metal body through its thickness. Its `mode` (the panel's Type) is one of three:
+Sheet Cut removes material of a sheet-metal body through its thickness. Its `mode` (the panel's Type) is one of four:
 
 - `developed` (the default; Type Profiles): closed regions of sketches cut through the sheet with the named bends developed, so the cut follows the material across bends;
 - `straight` (Type Straight): an extrusion's cut, the profiles swept along the sketch's normal and cut from the folded sheet;
-- `plane` (Type To Plane): the free ends of flat faces trimmed to a plane.
+- `plane` (Type To Plane): the free ends of flat faces trimmed to a plane;
+- `projected` (Type Projected): the profiles projected along the sketch's normal onto the folded sheet and cut there square to the material ([Sheet Cut: Projected](../topics/insert-sheet-parts.md#sheet-cut-projected)).
 
 ```json
 {"type":"sheet_cut","body":"F3.b0","stationary":{"feature":"F3","slot":0},
@@ -59,15 +61,16 @@ Sheet Cut removes material of a sheet-metal body through its thickness. Its `mod
 | Field | Meaning |
 |---|---|
 | `body` | the sheet-metal body |
-| `mode` | `developed` (default), `straight` or `plane` |
-| `profiles` | closed regions of sketches (`developed`: of one or several sketches; `straight`: of one sketch) |
+| `mode` | `developed` (default), `straight`, `plane` or `projected` |
+| `profiles` | closed regions of sketches (`developed`: of one or several sketches; `straight` and `projected`: of one sketch) |
 | `stationary` | `developed`, needed: the flat panel that stays fixed while the bends are developed |
 | `second_stationary` | `developed`, optional, saved only when set: a second flat panel cut from the same profiles |
 | `open_bends` | `developed`: the bends developed for the cut (bends already open stay open) |
-| `extent` | `straight`, needed: `{"type": "distance", "distance": d}`, `{"type": "through_all"}` or `{"type": "symmetric"}` |
-| `flip` | `straight`: sweep against the sketch's normal; `plane`: take away the other side of the plane |
+| `extent` | `straight` and `projected`, needed: `{"type": "distance", "distance": d}`, `{"type": "through_all"}` or `{"type": "symmetric"}` |
+| `flip` | `straight` and `projected`: sweep against the sketch's normal; `plane`: take away the other side of the plane |
 | `plane` | `plane`, needed: an origin or construction plane or a planar face |
 | `panels` | `plane`, needed: the flat faces to trim, at least one, each once |
+| `surface` | `projected`: the surface the profiles meet, `front` (default), `middle` or `back` |
 
 Refused for every mode by the definition's check, in words: no profiles (`no profiles selected`) outside the mode `plane`; a `plane` or `panels` outside it (`only a sheet cut to a plane names a plane and faces to trim`).
 

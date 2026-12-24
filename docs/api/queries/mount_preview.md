@@ -48,3 +48,4 @@ A number stays a number (in the file too, `[3, 2]`); an expression becomes a par
 - [Mount frames › Edge to edge](../topics/mount-frames.md#edge-to-edge)
 - [Mount frames › Origins of inserted components](../topics/mount-frames.md#origins-of-inserted-components)
 - [Mount frames › A foot's cells and the grid's zones](../topics/mount-frames.md#a-foots-cells-and-the-grids-zones)
+- [Placing on a hole frame](../topics/placing-on-a-hole-frame.md)

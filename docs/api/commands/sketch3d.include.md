@@ -31,4 +31,5 @@ A command of [3D sketch commands › Linked references of 3D sketches](../topics
 
 ## Also described in
 
+- [Geometry a later feature moves](../topics/geometry-a-later-feature-moves.md)
 - [Feature definitions › equation_curve › An equation curve through a Move or a projection, and a Pipe's near pass](../topics/feature-definitions.md#an-equation-curve-through-a-move-or-a-projection-and-a-pipes-near-pass)

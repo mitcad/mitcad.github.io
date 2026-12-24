@@ -98,7 +98,7 @@ The parameters are exported to and imported from CSV. The CSV is the text of the
 
 | Query | Fields | Result |
 |---|---|---|
-| `parameters_csv` |  | `csv`: MitCad's table of all parameters, `parameters`: their number |
+| `parameters_csv` | `kinds` (optional: a list of `user`, `model` and `reference`; only the parameters of these kinds, all when left out) | `csv`: MitCad's table of the parameters, `parameters`: the number of rows written; with `kinds` also `use_left_out`: how many of the written parameters use, in their expression or limits, a parameter the table leaves out |
 | `parameters_csv_preview` | `csv` | what `import_parameters_csv` would do (the answer below); nothing changes |
 
 | Command | Fields | Result |
@@ -109,6 +109,14 @@ Both formats are UTF-8 (a byte order mark is skipped) with RFC 4180 quoting: a f
 
 - **MitCad's table**, header `name,kind,unit,expression,value,comment,favorite,min,max,step,strict`: one row per parameter in creation order, its kind (`user`, `model`, `reference`), its unit as the `parameters` query gives it (`""` for unitless, `Text` for a [text parameter](../topics/parameters.md#text-parameters), whose value column is its text as it is), its expression, its value as a number in its unit (the shortest decimal that gives the value back: `12.5`, `90` for `90 deg`; the limited value), its comment, `true` or `false` for a favourite, and its [limits](../topics/parameters.md#parameter-limits): `min`, `max` and `step` as written (`10`, `count * 20 mm`, `0.5 mm`; empty when not set) and `true` or `false` for `strict`.
 - **The parameter table CSV of the `.f3d` application**, header `Name,Unit,Expression,Value,Comments,Favorite` exactly: an empty unit for unitless parameters, `°` for degrees, `Text` for text parameters (with expressions such as `'6qt'`). The import reads it directly; MitCad does not write it. Its expressions are in the language of [Values](../topics/values.md), which reads those of `.f3d` designs.
+
+To take the shared values of one design to another without the parameters of its features, export the user parameters alone:
+
+```json
+{"query": "parameters_csv", "kinds": ["user"]}
+```
+
+The header, the columns and the rows are those of the whole table, so the import reads the text as any other. A parameter counted in `use_left_out` uses a name the other design may lack (the import then takes its `value`) or have as its own parameter (the import then uses that one).
 
 An import takes the rows as the `.f3d` import takes a design's parameters:
 

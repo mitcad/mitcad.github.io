@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.95.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.96.0</span></header>
 <main>
 <h1 id="image-references">Image references</h1>
 <p>Images placed in the design to model from, such as a photo of a part or a scanned drawing: the browser's Images folder. An image reference keeps the image file's bytes (PNG, JPEG, BMP, WebP or HEIF, at most 32 MB and 32768 pixels on a side) embedded in the design, no path; it changes no geometry, and every command below is an undo step that recomputes nothing.</p>
@@ -80,7 +80,7 @@
 <tr><td><code>constraints</code></td><td>true</td><td>Relations where they are evident: a line within three degrees and the tolerance of the sketch's horizontal or vertical is constrained so; an arc or spline that joins its neighbour smoothly (no corner, within ten degrees) is tangent to it; a closed spline is smooth where it closes. Neighbouring curves share their end points always. When the sketch does not solve with the relations, the curves are added without them and a warning says so</td></tr>
 </tbody></table></div>
 <p>The fit: a closed path whose points all lie within the tolerance of one circle is a circle. Otherwise the path is cut at its corners, and each stretch between them into runs from its start on, each as long as a straight line between its ends or an arc through its ends (its centre on their bisector) stays within the tolerance of every point; the arc is taken where it reaches clearly further. A line is then the best line through its points (total least squares); two lines meeting at a corner end where they cross; a line and an arc that join smoothly end where the line touches the arc's circle, both fitted without the few points a run reaches past its curve. A closed path without corners starts where it bends most, and once more inside its last piece when that piece and its first are one line or arc.</p>
-<p>Images: PNG (every colour type, depth and interlacing), BMP (1 to 32 bits, RLE) and baseline JPEG are decoded by the model itself; colours count by their brightness, transparent pixels as white paper. A progressive JPEG, WebP and HEIF image is refused in words (insert it as a PNG or baseline JPEG image). An image of more than 16 million pixels is traced whole at a whole fraction of its size (a note says so); a region, the magnetic path and a corridor are traced at full size in the part of the image around them.</p>
+<p>Images: PNG (every colour type, depth and interlacing), BMP (1 to 32 bits, RLE) and JPEG (baseline and progressive) are decoded by the model itself; colours count by their brightness, transparent pixels as white paper. A WebP or HEIF image is refused in words (insert it as a PNG or JPEG image). An image of more than 16 million pixels is traced whole at a whole fraction of its size (a note says so); a region, the magnetic path and a corridor are traced at full size in the part of the image around them.</p>
 <p>Refused in words: an image reference or a sketch that is not there, an image on a plane that is not parallel to the sketch's (&quot;the image does not lie on the sketch's plane or a plane parallel to it&quot;), a mode without its inputs, a tolerance or brush width not greater than zero, a sensitivity or level outside 0 to 1, a corner angle outside 1 to 179 degrees, and a trace that finds nothing (&quot;the image has no outlines or lines to trace&quot;, &quot;the region holds no outlines or lines to trace&quot;, &quot;no edge was found between the points&quot;, &quot;no edge or stroke runs along the corridor&quot;; for the whole image and a region, followed by &quot;all it has (holds) is smaller than the least size&quot; when that is why).</p>
 <pre><code class="language-json">{&quot;cmd&quot;: &quot;trace_image_reference&quot;, &quot;name&quot;: &quot;Image1&quot;, &quot;sketch&quot;: &quot;F2&quot;}
 {&quot;cmd&quot;: &quot;trace_image_reference&quot;, &quot;name&quot;: &quot;Image1&quot;, &quot;sketch&quot;: &quot;F2&quot;, &quot;mode&quot;: &quot;region&quot;, &quot;box&quot;: [[0, 0], [60, 40]], &quot;tolerance&quot;: 0.2}
@@ -89,6 +89,6 @@
 <p>The sketch's <strong>Trace Image</strong> command (<code>sketch.trace_image</code>, app/COMMANDS.md &quot;Trace Image&quot;) previews the command with its panel's settings and keeps it on OK; the live piece of its magnetic path, from the last point to the pointer, is <code>image_reference_trace</code> with two <code>points</code>, <code>least_size</code> 0 and <code>constraints</code> false, read at each move of the pointer. The image decoded last is kept by its format and its file's SHA-256, so that tracing the same image again does not decode it again.</p>
 <p>Classes: both are the model's own.</p>
 </main>
-<footer>Generated from the sources of MitCad 0.95.0.</footer>
+<footer>Generated from the sources of MitCad 0.96.0.</footer>
 </body>
 </html>

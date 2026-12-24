@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Infill Zones: infill_zones – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.96.0</span></header>
+<main>
+<h1 id="infill-zones-infill_zones">Infill Zones: infill_zones</h1>
+<p>An <code>infill_zones</code> feature gives zones of a solid or mesh body infill densities of their own, for the slicer. The feature changes no geometry: the body stays as it is. A print strength study's <a href="../topics/simulation-studies-an-optimized-infill.html"><code>use_simulation_infill</code></a> makes it, a 3MF import of a slicer's modifier volumes makes it, and it can be written with <code>add_feature</code> and <code>edit_feature</code>.</p>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;add_feature&quot;, &quot;def&quot;: {&quot;type&quot;: &quot;infill_zones&quot;, &quot;body&quot;: &quot;F2.b0&quot;,
+  &quot;zones&quot;: [{&quot;density&quot;: 40, &quot;share&quot;: 0.25,
+             &quot;vertices&quot;: [[0, 0, 0], [10, 0, 0], [0, 10, 0], [0, 0, 10]],
+             &quot;triangles&quot;: [[0, 2, 1], [0, 1, 3], [0, 3, 2], [1, 2, 3]]}]}}</code></pre>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td><code>body</code></td><td>a solid or mesh body</td></tr>
+<tr><td><code>zones</code></td><td>1 to 20 zones, in order: where two overlap the later one counts</td></tr>
+<tr><td><code>zones[].density</code></td><td>the infill density, 0 to 100 %</td></tr>
+<tr><td><code>zones[].share</code></td><td>its part of the infill's volume, 0 to 1, for the estimate; left out, worked out from the zones' volumes</td></tr>
+<tr><td><code>zones[].vertices</code>, <code>zones[].triangles</code></td><td>a closed mesh facing outwards, mm in the body's component's coordinates</td></tr>
+</tbody></table></div>
+<p>It is refused in words: no zone or too many, a density or share out of range, a mesh that is not closed or faces inwards (&quot;zone 2: its mesh is not closed&quot;), a body that is neither a solid nor a mesh body.</p>
+<p><strong>Which zones count.</strong> The body's last Infill Zones feature that is built, not suppressed and before the timeline marker. Outside its zones the body's own <code>fill_density</code> stays. The zones go with the body and its plate; they stay where they were made when a later feature changes the body. <code>print_settings</code> of the body gives them as <code>infill_zones</code> (<code>{feature, name, zones: [{density, share}], mean}</code>), and <code>print_estimate</code> counts them and gives the same per body.</p>
+<p><strong>Shown in the view.</strong> The build keeps contour lines of the zones as the feature's inputs (<code>feature_inputs</code>, <code>edges</code>), of every zone but the first when there are several (the first is most often the whole part); a preview gives them as <code>support_outlines</code>. The timeline's entry has <code>infill_zones</code> (<code>{body, densities}</code>).</p>
+<p><strong>The 3MF export</strong> with a <code>dialect</code> writes each zone as the slicer's modifier volume, which sets the density alone:</p>
+<div class="table"><table>
+<thead><tr><th><code>dialect</code></th><th>The zone</th><th>Its density</th></tr></thead>
+<tbody>
+<tr><td><code>prusaslicer</code></td><td>a <code>&lt;volume&gt;</code> of the object with <code>volume_type</code> <code>ParameterModifier</code> in <code>Metadata/Slic3r_PE_model.config</code></td><td><code>fill_density</code></td></tr>
+<tr><td><code>bambu_studio</code>, <code>orcaslicer</code>, <code>qidi_studio</code></td><td>a mesh object of its own, a <code>&lt;part subtype=&quot;modifier_part&quot;&gt;</code> in <code>Metadata/model_settings.config</code></td><td><code>sparse_infill_density</code></td></tr>
+<tr><td><code>cura</code></td><td>a mesh object with <code>cura:infill_mesh</code>, its place in the order in <code>cura:infill_mesh_order</code>, no walls, top or bottom of its own</td><td><code>cura:infill_sparse_density</code></td></tr>
+</tbody></table></div>
+<p>A 3MF without a dialect is written without the zones and says so in the export's <code>warnings</code>; STL and OBJ have none.</p>
+<p><strong>Read back.</strong> A 3MF import takes modifier volumes that set an infill density out of the bodies and makes them Infill Zones of the body they belong to, in the import's undo step; zones the feature refuses (a mesh that is not closed) are left out with a warning.</p>
+<p>Limits: in the Bambu family's slicers and in Cura a modifier also changes another part it overlaps in the same object, and a zone may reach a voxel outside its body; a modifier volume without an infill density is read as before.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.96.0.</footer>
+</body>
+</html>

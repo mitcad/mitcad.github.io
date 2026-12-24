@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.95.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.96.0</span></header>
 <main>
 <h1 id="motion-studies-and-contact-sets">Motion studies and contact sets</h1>
 <p>Both are definition state, not timeline features: saved in the design file (<code>motion_studies</code>, <code>contact_sets</code>, left out when there are none), changed by undoable commands that recompute nothing, deleted with what they name (a study's keys of a joint that is deleted or loses the motion; a set's occurrences that are gone), and moved with an occurrence that moves to another parent.</p>
@@ -22,7 +22,7 @@
 <li><strong>Contact set:</strong> a name, two or more occurrence paths from the root (each once; the root is not one), <code>suppressed</code>. Its bodies are the visible bodies placed in the design whose instance paths start with one of the paths (a body belongs to the innermost one); the pairs checked are bodies of different occurrences of one set, once each however many sets hold them.</li>
 <li>Pairs that already pass through each other where a motion starts are left out (parts can move apart). Shapes are those at the marker: a feature whose body depends on placements is not built again while the joints move.</li>
 <li><strong>Motions that stop at contact:</strong> <code>drive_joint</code>, <code>drag_occurrence</code> and the <code>joint_drag</code> query, <code>play_study</code>, and the <a href="../topics/motion-studies-and-contact-sets.html#motion-previews">previews</a>. A motion is sampled from where it starts (Drive Joint and a study's straight path: every 5° of a turn and 1 mm of a slide, at most 64 samples; a drag: every 2 mm of the grabbed point, at most 16; a study's playback: every step), each sample the document's state with the joints driven there and recomputed (the joints solved as Drive Joint solves them, so constraints and other joints follow), and at the first sample with a contact the step before it is bisected 14 times: the motion stops at the last state without one. Values are held within the joints' limits. Without contact sets nothing is sampled.</li>
-<li><strong>A stopped motion's answer</strong> has <code>contact</code>: <code>set</code>, <code>bodies</code> (each <code>body</code>, <code>name</code>, <code>occurrence</code> (path name), <code>path</code>), <code>fraction</code> (how far it went, 0 to 1; not for drags) and <code>message</code> (<code>stopped at contact: Body2 (Pin:1) and Body3 (Wall:1) in Contact1</code>). <code>drive_joint</code> also gives the message in <code>warnings</code> (a panel shows it) and keeps the value where it stopped as the joint's position (a number, not the expression given).</li></ul>
+<li><strong>A stopped motion's answer</strong> has <code>contact</code>: <code>set</code>, <code>bodies</code> (each <code>body</code>, <code>name</code>, <code>occurrence</code> (path name), <code>path</code>), <code>fraction</code> (how far it went, 0 to 1; not for drags) and <code>message</code> (<code>stopped at contact: Pin (Pin:1) and Wall (Wall:1) in Contact1</code>). <code>drive_joint</code> also gives the message in <code>warnings</code> (a panel shows it) and keeps the value where it stopped as the joint's position (a number, not the expression given).</li></ul>
 <h2 id="motion-study-and-contact-set-commands-and-queries">Motion study and contact set commands and queries</h2>
 <div class="table"><table>
 <thead><tr><th>Command</th><th>Fields</th><th>Result</th></tr></thead>
@@ -55,6 +55,6 @@
 <li><code>{&quot;cmd&quot;: &quot;play_study&quot;, &quot;study&quot;, &quot;step&quot;, &quot;from&quot;}</code>: the study at <code>step</code>, along the study from step <code>from</code> (the application's playback, frame by frame), else from where the joints are.</li>
 <li><code>{&quot;cmd&quot;: &quot;drive_joint&quot;, &quot;joint&quot;, &quot;values&quot;: {&quot;tx&quot;: 12}, &quot;from&quot;: {&quot;tx&quot;: 8}}</code>: the joint driven to the values from <code>from</code> (Animate Joint's frames while a contact set applies; without one they come from the <code>joint_poses</code> query, <a href="../topics/joints.html#animate-joints-frames">Animate Joint's frames</a>), else from where it is. A <code>drive_joint</code> preview with <code>occurrence</code> (a joint driven for a flexible occurrence alone) is previewed as any command.</li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.95.0.</footer>
+<footer>Generated from the sources of MitCad 0.96.0.</footer>
 </body>
 </html>

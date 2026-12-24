@@ -1,6 +1,6 @@
 # `cam_setup_sheet`
 
-Gives a setup's sheet for the operator as one HTML page to print: machine, work zero and offset, stock, the tools in load order with stick-out and holder, the operations with speeds, times and notes, and the totals, without changing the design.
+Gives a setup's sheet for the operator as one HTML page to print: setup facts, the program's code and when it was posted, the tools in load order, the operations with speeds, feeds, depths and notes, manual stops and pattern copies, without changing the design.
 
 A query of [CAM: setups, operations and machines › CAM setup and operation queries](../topics/cam-setups-operations-and-machines.md#cam-setup-and-operation-queries). Asked as `{"query": "cam_setup_sheet", …}`.
 

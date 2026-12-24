@@ -15,7 +15,7 @@ A command of [2D drafting › `drafting_snap_settings`](../topics/2d-drafting.md
 | `ortho` | boolean |  |  | no | Ortho: points held to the axes through the base point |
 | `polar` | boolean |  |  | no | Polar tracking from the base point |
 | `polar_angle` | number | rad |  | no | The polar increment angle, radians |
-| `running` | array of one of `endpoint`, `midpoint`, `center`, `node`, `quadrant`, `intersection`, `apparent_intersection`, `extension`, `insertion`, `perpendicular`, `tangent`, `nearest`, `parallel` |  |  | no | The running object snaps |
+| `running` | array of one of `endpoint`, `midpoint`, `center`, `node`, `quadrant`, `intersection`, `apparent_intersection`, `extension`, `insertion`, `perpendicular`, `tangent`, `nearest`, `parallel`, `origin` |  |  | no | The running object snaps |
 | `tracking` | boolean |  |  | no | Object snap tracking: points acquired by resting on them send horizontal and vertical paths |
 
 ## Example
@@ -48,7 +48,7 @@ drawing, snaps.
  "running": ["endpoint", "midpoint", "intersection"], "polar_angle": 0.5235987755982988}
 ```
 
-- `drawing`: by id or name. Each field given replaces the drawing's: `object_snaps` (the running snaps on or off), `running` (the snap names above), `tracking`, `polar`, `polar_angle` (radians, above 0 and at most a turn), `ortho`, `grid_snap`, `grid` (`[x, y]`, above 0). Defaults: object snaps on with `endpoint`, `center`, `intersection` and `extension`; tracking and polar on at 90°; ortho and grid snap off; grid 10 by 10.
+- `drawing`: by id or name. Each field given replaces the drawing's: `object_snaps` (the running snaps on or off), `running` (the snap names above), `tracking`, `polar`, `polar_angle` (radians, above 0 and at most a turn), `ortho`, `grid_snap`, `grid` (`[x, y]`, above 0). Defaults: object snaps on with `endpoint`, `center`, `intersection`, `extension` and `origin`; a drawing saved with settings of its own keeps its running list; tracking and polar on at 90°; ortho and grid snap off; grid 10 by 10.
 - The settings are the drawing's, saved with it (not written to DXF).
 - One undo step, `Change the snaps of Drawing1`; refused, with nothing changed, for a polar angle or a grid spacing out of range.
 - Answer: `drawing`, `snaps` (all the settings). The `drawing` query gives them too, as `drafting_snaps` (the defaults for a drawing without drafting).

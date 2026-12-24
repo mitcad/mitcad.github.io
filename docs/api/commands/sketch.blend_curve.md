@@ -53,3 +53,4 @@ Notes: Blend Curve: a spline from one curve end to the other, its ends the curve
 
 - [Sketch commands › Blend Curve in a sketch](../topics/sketch-commands.md#blend-curve-in-a-sketch)
 - [Projections › Projecting an open edge of a surface body](../topics/projections.md#projecting-an-open-edge-of-a-surface-body)
+- [Geometry a later feature moves](../topics/geometry-a-later-feature-moves.md)

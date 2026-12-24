@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>build_clashes – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.96.0</span></header>
+<main>
+<h1 id="build_clashes"><code>build_clashes</code></h1>
+<p>Lists the nuts, screws and washers of the slot connectors that touch each other, their connector or other fasteners, with how far they overlap in mm.</p>
+<p>A query of <a href="../topics/a-sketchs-region-as-a-profiles-section.html#a-connectors-fasteners-keep-clear-of-each-other">A sketch's region as a profile's section › A connector's fasteners keep clear of each other</a>. Asked as <code>{&quot;query&quot;: &quot;build_clashes&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<p>The reference's text below describes its fields.</p>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;components&quot;: [
+    &quot;C5&quot;
+  ],
+  &quot;query&quot;: &quot;build_clashes&quot;
+}</code></pre>
+<h2 id="in-the-reference">In the reference</h2>
+<p>The two screws of a small angle bracket stand square to each other in one corner, and their heads can meet there. A slot connector's fasteners are held <strong>0.2 mm</strong> apart; touching is a clash.</p>
+<p>Which commands check, and what:</p>
+<ul>
+<li>the fasteners placed: <code>build_connect</code>, and <code>build_preview</code> of it;</li>
+<li>a connector's fasteners placed anew: <code>build_edit</code> with its <code>flip</code>, <code>slot</code> or <code>fasteners</code> true;</li>
+<li>all fasteners of the connector when one of them gets another size: <code>build_edit</code> of the fastener with <code>config</code> or <code>parameters</code>, and <code>build_swap_fasteners</code>;</li>
+<li>the fasteners put into holes on opening: <code>build_upgrade</code>'s last step.</li></ul>
+<p>Each moves them as below and answers <code>clashes</code> for those no move clears. A new size works the places of all the connector's fasteners out anew from their holes' centres, so they stand as if placed in that size (back in the middle when a smaller head needs no move), in the command's own undo step.</p>
+<ul>
+<li><strong>What is compared.</strong> A screw's head and a washer as cylinders, a nut in its slot as a box, each from its part's box and the frame it is held by; the fasteners in one hole go together. They are compared with those in the connector's other holes, with the fasteners other connectors and mounted components brought, with those of the other connectors of <code>slot</code> <code>each</code>, and a head or a washer with the connector's own body (rays from its axis, where the kernel casts them). The distances need no interference check of the kernel's.</li>
+<li><strong>The move.</strong> A fastener in an elongated hole (a hole frame with a <code>length</code>) that runs along its slot moves along the hole, with everything in that hole: the least move that clears, both of two moving as far when both can, rounded up to 0.01 mm. It stays within the hole's length less the screw's shank (measured on the screw; the hole's own <code>diameter</code> where the kernel cannot), half of it each way, and over the slot. Fasteners already placed by another connector do not move.</li>
+<li><strong>Where it is kept.</strong> In the joints of the hole's nut, screw and washer: a <code>shift</code> along x in the <code>frame_override</code> of side <code>b</code>, the connector's hole frame. A recompute, a save and a reopen and <code>build_upgrade</code> leave it as it is; <code>flip</code> and <code>slot</code> work it out anew.</li>
+<li><strong>Where no move clears</strong> (round holes, too little play), the fasteners of that clash stay on their holes' centres and the answer says so: a warning in words in <code>warnings</code> and <code>notices</code>, whose <code>places</code> are the fasteners' occurrences (in <code>build_preview</code>, which has no parts yet, the heads' boxes), and <code>clashes</code>, a list of <code>{&quot;with&quot;, &quot;fasteners&quot;, &quot;frames&quot;, &quot;overlap&quot;}</code>: <code>with</code> is <code>heads</code> (two screw heads), <code>fasteners</code> (other hardware of the connector), <code>connector</code> (its body) or <code>others</code> (another part's fasteners); <code>fasteners</code> the components placed, <code>frames</code> the connector's frames its own ones are on, <code>overlap</code> how far they reach into each other in mm (0 when they only touch or have less than 0.2 mm between them). Without a clash the answer has no <code>clashes</code>.</li></ul>
+<p>A connector placed before this keeps its fasteners where they are until its Flip or Slot, or the size of one of them, is edited. A fastener whose joint was given another <code>frame_override</code> than such a <code>shift</code> stays where that puts it, with the others in its hole.</p>
+<p>The <code>build_clashes</code> query tells which fasteners touch as they stand, for example after several commands. <code>components</code> (optional) names connectors or fasteners of theirs, left out every connector of the design. It answers <code>clashes</code>, <code>warnings</code> and <code>notices</code> as above, all three empty without a clash; a pair of two connectors is listed once.</p>
+<pre><code class="language-json">{&quot;query&quot;: &quot;build_clashes&quot;, &quot;components&quot;: [&quot;C5&quot;]}</code></pre>
+<pre><code class="language-json">{&quot;clashes&quot;: [{&quot;with&quot;: &quot;heads&quot;, &quot;fasteners&quot;: [&quot;C7&quot;, &quot;C9&quot;], &quot;frames&quot;: [&quot;mount_a_hole_1&quot;, &quot;mount_b_hole_1&quot;], &quot;overlap&quot;: 1.5}],
+ &quot;warnings&quot;: [&quot;The screw heads of the connector touch each other: use screws with smaller heads&quot;]}</code></pre>
+</main>
+<footer>Generated from the sources of MitCad 0.96.0.</footer>
+</body>
+</html>

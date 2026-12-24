@@ -61,3 +61,4 @@ The application: the Make tab's body card shows and sets it (**On the bed**, **L
 ## Also described in
 
 - [A body's print orientation](../topics/a-bodys-print-orientation.md)
+- [Simulation studies: print strength](../topics/simulation-studies-print-strength.md)

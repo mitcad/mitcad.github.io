@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Model space view numbers – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.96.0</span></header>
+<main>
+<h1 id="model-space-view-numbers">Model space view numbers</h1>
+<p>A model space view (a base view whose subject is <code>model_space</code>) has a number of its own, <code>model_space_number</code>, by which the application names it: Model Space View 1 is the drawing's first one, whatever views of the 3D model the drawing has. The other views are named by their ids. The same value is in the <code>drawings</code> query's <code>contents</code> (beside <code>model_space</code>), in the <code>drawing</code> query's <code>views</code>, in <code>linked_drawing_views</code> and, as <code>source_model_space_number</code>, on a linked view of one.</p>
+<ul>
+<li>It is not the view's id: every command and query takes <code>view</code>, the id.</li>
+<li>It is given when the view is made and kept while other views are added, hidden or deleted; undo gives a deleted view its number back. A new view, a copied one too, takes the number after the drawing's largest.</li>
+<li>The undo steps of a view's edits name it by this number (<code>Hide Model Space View 1 of Drawing1</code>, <code>Change the layers of Model Space View 1 of Drawing1</code>), another view by its id (<code>Hide view 1 of Drawing1</code>).</li>
+<li>A design file keeps it with the view. One saved before it opens with its model space views numbered 1, 2, … in the order of their ids, over all sheets of the drawing.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.96.0.</footer>
+</body>
+</html>

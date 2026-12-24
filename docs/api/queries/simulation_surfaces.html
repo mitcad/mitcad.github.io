@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>simulation_surfaces – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.96.0</span></header>
+<main>
+<h1 id="simulation_surfaces"><code>simulation_surfaces</code></h1>
+<p>Gives the aircraft MitCad finds on an aerodynamics study's bodies, before any solve: its axes, each wing, tailplane and fin with its measures, sections and twist, the control surfaces with their ends and hinges, the fuselage, and the mass, center of gravity and inertia, with what to check in words.</p>
+<p>A query of <a href="../topics/simulation-studies-aerodynamics-of-an-aircraft.html">Simulation studies: aerodynamics of an aircraft</a>. Asked as <code>{&quot;query&quot;: &quot;simulation_surfaces&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<p>The reference's text below describes its fields.</p>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;query&quot;: &quot;simulation_surfaces&quot;,
+  &quot;study&quot;: &quot;Aerodynamics1&quot;
+}</code></pre>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li>A study of another kind refuses it.</li>
+<li>What is no wing is refused in words: bodies that are not closed, pieces above each other, no thin trailing edge, a direction of flight that cannot be told.</li>
+<li>What the chosen source cannot tell is refused in words, and <code>notes</code> say when the trained model does not know an outline.</li></ul>
+<h2 id="in-the-reference">In the reference</h2>
+<p>A study of the kind <code>aerodynamics</code> tells how a modelled fixed-wing model aircraft flies: the stall speed and where the wing stalls first, level flight and the glide by speed, the neutral point and the stability margin, the curves by angle of attack, the control surfaces' effect, and the lift along the span. MitCad reads the wing, the tail and the fin off the study's bodies itself: span, chord, twist, sweep, dihedral and the section at each place. The bodies may be solids or meshes, hollow or with ribs inside: only their outside counts. It needs no support, load or mesh; the materials give the mass.</p>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;add_simulation_study&quot;, &quot;kind&quot;: &quot;aerodynamics&quot;, &quot;bodies&quot;: [&quot;Battery&quot;],
+ &quot;aerodynamics&quot;: {
+   &quot;surfaces&quot;: [{&quot;name&quot;: &quot;Wing&quot;, &quot;role&quot;: &quot;wing&quot;, &quot;bodies&quot;: [&quot;Wing&quot;]},
+                {&quot;name&quot;: &quot;Tailplane&quot;, &quot;role&quot;: &quot;tailplane&quot;, &quot;bodies&quot;: [&quot;Tail&quot;]},
+                {&quot;name&quot;: &quot;Fin&quot;, &quot;role&quot;: &quot;fin&quot;, &quot;bodies&quot;: [&quot;Fin&quot;]}],
+   &quot;controls&quot;: [{&quot;name&quot;: &quot;Elevator&quot;, &quot;kind&quot;: &quot;elevator&quot;, &quot;surface&quot;: &quot;Tailplane&quot;, &quot;bodies&quot;: [&quot;Elevator&quot;]},
+                {&quot;name&quot;: &quot;Ailerons&quot;, &quot;kind&quot;: &quot;aileron&quot;, &quot;surface&quot;: &quot;Wing&quot;,
+                 &quot;from&quot;: 0.55, &quot;to&quot;: 0.95, &quot;hinge&quot;: 0.75}],
+   &quot;fuselage&quot;: [&quot;Fuselage&quot;], &quot;speed&quot;: 9}}</code></pre>
+<p>A body is given by its uid or name, or as <code>{body, occurrence}</code>. One that <code>aerodynamics</code> names and the study does not have joins the study; the study's other bodies (a battery, a motor) count in the mass only. The whole object replaces the study's in <code>edit_simulation_study</code>. A study of another kind refuses it.</p>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Meaning</th><th>When left out</th></tr></thead>
+<tbody>
+<tr><td><code>surfaces</code></td><td>each <code>name</code>, <code>role</code> (<code>wing</code>, <code>tailplane</code>, <code>fin</code>) and <code>bodies</code>, without its control surfaces</td><td>no wing: Check says so</td></tr>
+<tr><td><code>surfaces[].mirror</code></td><td>only one half is modelled, the other is its mirror image (it counts in the mass too)</td><td>false</td></tr>
+<tr><td><code>surfaces[].stations</code></td><td>values typed over the ones read: <code>at</code> from the root (0) to the tip (1), <code>chord</code> (mm), <code>twist</code> (degrees, nose up)</td><td>as read</td></tr>
+<tr><td><code>surfaces[].section</code></td><td>a table of the section's <code>reynolds</code>, <code>angle</code> (degrees), <code>lift</code>, <code>drag</code> and <code>moment</code> coefficients; on a swept wing those of the section across the sweep</td><td>from the outlines by <code>section_source</code></td></tr>
+<tr><td><code>surfaces[].section_source</code></td><td>what gives the sections' coefficients from the outlines: <code>model</code>, a trained model, or <code>estimate</code>, formulas fitted to measured airfoils</td><td><code>model</code> for a wing, <code>estimate</code> for a tailplane and a fin</td></tr>
+<tr><td><code>controls</code></td><td>each <code>name</code>, <code>kind</code> (<code>elevator</code>, <code>aileron</code>, <code>rudder</code>), its <code>surface</code>, and its <code>bodies</code> (one, or the left and the right one) or <code>from</code>, <code>to</code> and <code>hinge</code></td><td>none</td></tr>
+<tr><td><code>controls[].from</code>, <code>to</code>, <code>hinge</code></td><td>its ends from the root (0) to the tip (1) and the hinge's place along the chord (0.3 to 0.98; 0: the whole section turns)</td><td>read off its bodies: the gap is the hinge</td></tr>
+<tr><td><code>fuselage</code></td><td>its bodies</td><td>none: a warning says what is missing</td></tr>
+<tr><td><code>forward</code>, <code>up</code></td><td>directions in the design's coordinates</td><td>found: the tail lies behind the wing, the fin stands up, else by the wing's section</td></tr>
+<tr><td><code>speed</code></td><td>m/s, up to 100</td><td>the flight with the highest lift-to-drag ratio</td></tr>
+<tr><td><code>height</code>, <code>temperature</code></td><td>above the sea, m, and the air's there, °C</td><td>0 and 15</td></tr>
+<tr><td><code>mass</code></td><td>the whole flying aircraft, kg; the bodies are counted heavier or lighter to match it</td><td>the bodies' by their materials, and the added masses</td></tr>
+<tr><td><code>center_of_gravity</code></td><td>in the design's coordinates (mm)</td><td>from the masses</td></tr>
+<tr><td><code>added_masses</code></td><td>what is not modelled: <code>name</code>, <code>mass</code> (kg), <code>at</code> (mm)</td><td>none</td></tr>
+<tr><td><code>rough_surface</code></td><td>the skin is rough from the nose on, as a 3D printed one: more drag; the highest lift stays a smooth wing's, and <code>warnings</code> say that the real stall speed can be 10 to 20 % higher</td><td>false</td></tr>
+<tr><td><code>extra_drag_area</code></td><td>the drag of a landing gear or wires as an area, mm²</td><td>0</td></tr>
+<tr><td><code>target_margin</code></td><td>the stability margin wanted, by the mean chord (0 to 0.5), for the results' <code>balance_advice</code>; it changes no result and keeps them current</td><td>0.1</td></tr>
+</tbody></table></div>
+<p><code>simulation_surfaces</code> gives the aircraft as read, before any solve:</p>
+<pre><code class="language-json">{&quot;query&quot;: &quot;simulation_surfaces&quot;, &quot;study&quot;: &quot;Aerodynamics1&quot;}
+→ {&quot;study&quot;: &quot;Aerodynamics1&quot;,
+   &quot;axes&quot;: {&quot;forward&quot;: [-1, 0, 0], &quot;right&quot;: [0, 1, 0], &quot;up&quot;: [0, 0, 1], &quot;origin&quot;: [0, 0, 0]},
+   &quot;surfaces&quot;: [{&quot;name&quot;: &quot;Wing&quot;, &quot;role&quot;: &quot;wing&quot;, &quot;span&quot;: 1600, &quot;area&quot;: 297131, &quot;aspect_ratio&quot;: 8.62,
+                 &quot;mean_chord&quot;: 187.0, &quot;sweep&quot;: 1.1, &quot;dihedral&quot;: 5, &quot;mirrored&quot;: true, &quot;section_data&quot;: &quot;model&quot;,
+                 &quot;stations&quot;: [{&quot;at&quot;: 0, &quot;leading_edge&quot;: [0, 0, 0], &quot;chord&quot;: 200, &quot;twist&quot;: 2,
+                               &quot;thickness&quot;: 0.1, &quot;camber&quot;: 0.04, &quot;outline&quot;: [[1, 0], …],
+                               &quot;typed&quot;: {&quot;chord&quot;: false, &quot;twist&quot;: false}}, …],
+                 &quot;notes&quot;: []}, …],
+   &quot;controls&quot;: [{&quot;name&quot;: &quot;Elevator&quot;, &quot;kind&quot;: &quot;elevator&quot;, &quot;surface&quot;: &quot;Tailplane&quot;,
+                 &quot;from&quot;: 0, &quot;to&quot;: 1, &quot;hinge&quot;: 0.7}, …],
+   &quot;fuselage&quot;: {&quot;length&quot;: 900, &quot;volume&quot;: 2540000, &quot;fineness&quot;: 15},
+   &quot;mirrored_bodies&quot;: [],
+   &quot;balance&quot;: {&quot;mass&quot;: 0.6, &quot;center_of_gravity&quot;: [75, 0, 0], &quot;inertia&quot;: [[…], …], &quot;notes&quot;: []},
+   &quot;notes&quot;: []}</code></pre>
+<p>Lengths are in mm, areas in mm², angles in degrees; <code>thickness</code> and <code>camber</code> are shares of the chord, <code>outline</code> the section with its chord from 0 to 1, <code>section_data</code> where the sections' coefficients come from (<code>table</code>, <code>model</code> or <code>estimate</code>), <code>mirrored_bodies</code> the bodies (<code>body</code>, and <code>occurrence</code> when the study names one) of the surfaces with <code>mirror</code>, which the aircraft has a second time, mirrored in the plane through <code>axes.origin</code> across <code>axes.right</code>, <code>inertia</code> in kg·m² about the center of gravity along aft, right and up. <code>notes</code> say in words what to check. What is no wing is refused in words: bodies that are not closed, pieces above each other, no thin trailing edge, a direction of flight that cannot be told.</p>
+<p><code>solve_simulation_study</code> calculates it (with <code>cache</code> and <code>report</code>; it has no mesh to write with <code>vtk</code>), <code>simulation_check</code> names a missing wing and bodies that are gone, and <code>simulation_results</code> gives:</p>
+<ul>
+<li><code>mass</code>, <code>center_of_gravity</code>, <code>inertia</code>, <code>density</code> (of the air), <code>speed</code> (the speed the stability, the curves by angle and the strips belong to), <code>reference</code> (the wing's <code>area</code>, <code>span</code> and mean <code>chord</code>) and <code>axes</code>;</li>
+<li><code>stall</code>: <code>speed</code>, <code>lift</code> (the highest lift coefficient of the balanced aircraft), <code>angle</code>, <code>first</code> (where the wing stalls first, in words) and <code>elevator_ends</code> (the elevator's largest deflection, 25°, ends slow flight before the wing stalls);</li>
+<li><code>level</code> (at <code>speed</code>) and <code>best_glide</code> (with the highest lift-to-drag ratio), and <code>speeds</code>, a row for each of up to 16 speeds: <code>speed</code>, <code>angle</code>, <code>elevator</code> (degrees, trailing edge down positive), <code>drag</code> (N: the thrust level flight needs), <code>lift_to_drag</code>, <code>sink_rate</code> and <code>glide_angle</code> without thrust, and <code>used</code>, the most any section uses of its highest lift;</li>
+<li><code>neutral_point</code> (in the design), <code>ahead_of_neutral_point</code> (mm the center of gravity lies in front of it), <code>stability_margin</code> (the same by the mean chord), <code>stable</code>, <code>fuselage_margin</code> (what the fuselage takes from it) and <code>usual_center</code>, the foremost and the rearmost center of gravity that model aircraft usually fly well with (a margin of 15 and 5 %);</li>
+<li><code>section_data</code>, for each <code>surface</code> the <code>source</code> of its sections' coefficients: <code>model</code>, <code>estimate</code> or <code>table</code>;</li>
+<li><code>neutral_spread</code>, how far the neutral point is uncertain: the same flight with every section by the trained model (<code>by_model</code>) and with every one by the estimate (<code>by_estimate</code>), the <code>front</code> and the <code>rear</code> one of these and of <code>neutral_point</code> (all in the design), and how far these are <code>apart</code> (mm). Null when they lie within 3 % of the mean chord. Else <code>warnings</code> say so, and <code>usual_center</code> and <code>balance_advice</code> are counted from the <code>front</code> one, the safe side;</li>
+<li><code>balance_advice</code>, what gives the study's <code>target_margin</code>: <code>center_of_gravity</code>, where it must be (in the design), and <code>aft</code>, how far toward the tail that is (mm; toward the nose negative); <code>move_mass</code>, the added mass to move, with its <code>name</code>, <code>mass</code>, <code>aft</code> (mm) and its place then, <code>to</code>: the one named battery, else the heaviest that stays between the fuselage's ends; <code>enough</code> (false when no single added mass is enough, null when nobody can tell: no added mass, or no fuselage); and all of it in words in <code>text</code>, with a <code>note</code> when it is counted from the front one of several neutral points. Null without a mass and when the results are not current;</li>
+<li><code>angles</code>: by <code>angle</code> of attack until past the stall, the coefficients <code>lift</code>, <code>induced_drag</code>, <code>profile_drag</code>, <code>body_drag</code>, <code>drag</code> and <code>moment</code> (about the center of gravity, nose up), and <code>lift_to_drag</code>;</li>
+<li><code>derivatives</code> (per radian) and <code>controls</code> (each one's <code>lift</code>, <code>side</code>, <code>roll</code>, <code>pitch</code> and <code>yaw</code> for a degree; roll to the right and yaw with the nose to the right are positive);</li>
+<li><code>flight</code> and <code>at_stall</code>: their <code>speed</code>, <code>angle</code> and <code>strips</code>, each with its <code>surface</code>, <code>at</code> (in the design), <code>width</code>, <code>chord</code>, <code>lift_per_span</code> (N/m), <code>lift</code>, <code>drag</code>, <code>moment</code>, <code>angle</code>, <code>reynolds</code>, <code>stall_margin</code> (the part of its highest lift it has left) and <code>trusted</code>;</li>
+<li><code>notes</code>, <code>warnings</code> (what makes these numbers less sure, or an aircraft that is not stable or cannot be balanced) and <code>limits</code>, what the method leaves out, in words.</li></ul>
+<p><code>simulation_field</code> colors the wing, the tail and the fin by <code>stall_margin</code> (the default), <code>section_lift</code> or <code>lift_per_span</code>, with <code>load_case</code> <code>flight</code> (the default) or <code>stall</code>; the bodies without a value are apart in <code>plain</code> (<code>points</code>, <code>triangles</code>). A surface with <code>mirror</code> has both halves here, the one that is not modelled as the other's mirror image. Its <code>along</code> gives three numbers for each point: the places in the results' <code>strips</code> of the two strips it lies between and the share of the way from the first to the second, so that the strips of <code>simulation_air_forces</code> color the same points in another flight. <code>simulation_studies</code> gives a solved study's <code>aerodynamics_results</code> (<code>stall_speed</code>, <code>lift_to_drag</code>, <code>stability_margin</code>, <code>current</code>). The results folder keeps them in <code>&lt;key&gt;.aero.json</code>, counted and cleared with the other results; the key follows the shapes, their places, their densities and the study's values, not its name.</p>
+<p><strong>Method.</strong> A vortex lattice over all surfaces, solved once; each strip is then corrected until it carries the lift its own section has at its angle and its Reynolds number, so that the drag of the sections, the stall, the balance and the stability come out of one calculation. The fuselage adds its friction and what it takes from the stability. Each section's lift, drag and moment over every angle come from its own outline or the table given. On a swept wing the outline, cut along the flight, is taken as the air across the sweep meets it: thicker and more bent by 1/cos of the sweep, at most as for 45 degrees. The coefficients come by a trained model for a wing and by an estimate for a tailplane and a fin, whose thin symmetric sections it gives better, unless a surface's <code>section_source</code> says otherwise. What the chosen source cannot tell is refused in words, and <code>notes</code> say when the trained model does not know an outline. The trained model is NeuralFoil (P. Sharpe, MIT licence): its released numbers, evaluated by MitCad's own code.</p>
+<p>Limits, also in <code>limits</code>: an estimate for fixed-wing models in air up to the first stall, below 0.3 times the speed of sound, with rigid wings; whole aircraft were not compared with measurements. Against measured airfoils at model sizes the sections' drag was about 10 % off and their highest lift about 0.1 too high, so the real stall speed can be higher than told, by about 5 % with sections of 4 to 6 % camber and 10 to 15 % with little or none: the unsafe side. Against large measured wings the highest lift came out 7 to 23 % too high, the most with sections over 18 % thick (<code>notes</code> say so), and the lift-to-drag ratio 5 to 15 % too high. The lift of thin symmetric sections at small angles, as in a tail, is less sure, and the neutral point with it: on a glider of 1.6 m it lies at 80 mm with every section by the trained model, at 112 mm by the estimate and at 99 mm with the usual sources (<code>neutral_spread</code>). The estimate puts the drag about 30 % too high and the highest lift about 0.14 too low. Below a Reynolds number of 60,000 (the estimate: 100,000) the drag and the stall are uncertain, below 20,000 there is no result. A wing swept by more than 15 degrees without a tailplane balances at less lift in reality than told, up to about 30 % faster; <code>notes</code> say so. Left out: the propeller's stream, the ground, the flow where wing and fuselage meet, flutter.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.96.0.</footer>
+</body>
+</html>

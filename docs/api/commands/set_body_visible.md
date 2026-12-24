@@ -9,7 +9,7 @@ A command of [Visibility and display](../topics/visibility-and-display.md). Run 
 | Field | Type | Unit | Default | Required | Description |
 |---|---|---|---|---|---|
 | `uid` | string |  |  | yes | The body (its uid, F2.b0) |
-| `expression` | string |  |  | no | Instead of visible: a condition the visibility follows (Lid = 'Yes'); "" removes it |
+| `expression` | string |  |  | no | Instead of visible: a condition the visibility follows (Lid == 'Yes'); "" removes it |
 | `visible` | boolean |  |  | no | Shown or hidden |
 
 ## Example
@@ -19,6 +19,14 @@ A command of [Visibility and display](../topics/visibility-and-display.md). Run 
   "cmd": "set_body_visible",
   "uid": "F2.b0",
   "visible": false
+}
+```
+
+```json
+{
+  "cmd": "set_body_visible",
+  "expression": "Lid == 'Yes'",
+  "uid": "F2.b0"
 }
 ```
 

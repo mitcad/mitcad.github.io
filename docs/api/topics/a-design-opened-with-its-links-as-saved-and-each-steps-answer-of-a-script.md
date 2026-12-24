@@ -7,7 +7,7 @@
 - `update_link` with `"hold_if_breaking": true` holds an update that would leave items broken (`"held": true`, the design unchanged);
 - `--save` writes the design as saved plus what the script changed.
 
-`mitcad-cli run --answers <answers.json>` writes each script step's answer to the file, in the order of the steps, as a JSON array: a command's result (as `run_command` gives it), a preview step's report, `null` for a comment or an expectation. A script that fails at a step writes no file. `run`'s report (text or `--json`) is the same with or without it.
+`mitcad-cli run --answers <answers.json>` writes each script step's answer to the file, in the order of the steps, as a JSON array: a command's result (as `run_command` gives it), a preview step's report, a query step's answer, `null` for a comment or an expectation. A script that fails at a step writes no file. `run`'s report (text or `--json`) is the same with or without it.
 
 ```sh
 mitcad-cli run empty.json --open asm.mitcad --keep-links --query preview.json answer.json

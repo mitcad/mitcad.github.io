@@ -28,6 +28,7 @@ the design's form: `fields`, `sections`, `rows`, `row`, `problems` ([Parameter f
 ## Also described in
 
 - [Files and version history › Comparison of versions](../topics/files-and-version-history.md#comparison-of-versions)
+- [MitCad Cloud: links to a library's component](../topics/mitcad-cloud-links-to-a-librarys-component.md)
 - [Parameters › Typed parameters and parameter forms](../topics/parameters.md#typed-parameters-and-parameter-forms)
 - [Configurations: options, rows and rules › Rules](../topics/configurations-options-rows-and-rules.md#rules)
 - [Options of inserted components](../topics/options-of-inserted-components.md)
@@ -43,5 +44,6 @@ the design's form: `fields`, `sections`, `rows`, `row`, `problems` ([Parameter f
 - [Feature definitions › sheet_punch](../topics/feature-definitions.md#sheet_punch)
 - [Queries › flat_pattern](../topics/queries.md#flat_pattern)
 - [Components and occurrences › Component commands and queries › Options of inserted components in the components query](../topics/components-and-occurrences.md#options-of-inserted-components-in-the-components-query)
+- [Order lists](../topics/order-lists.md)
+- [XT import](../topics/xt-import.md)
 - [2D drafting › `drafting_add_constraint`](../topics/2d-drafting.md#drafting_add_constraint)
-- [2D drafting › `drafting_edit_constraint`](../topics/2d-drafting.md#drafting_edit_constraint)

@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.95.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.96.0</span></header>
 <main>
 <h1 id="parameter-commands-and-queries">Parameter commands and queries</h1>
 <h2 id="move-to-user-parameters">Move to User Parameters</h2>
@@ -85,7 +85,7 @@
 <div class="table"><table>
 <thead><tr><th>Query</th><th>Fields</th><th>Result</th></tr></thead>
 <tbody>
-<tr><td><code>parameters_csv</code></td><td></td><td><code>csv</code>: MitCad's table of all parameters, <code>parameters</code>: their number</td></tr>
+<tr><td><code>parameters_csv</code></td><td><code>kinds</code> (optional: a list of <code>user</code>, <code>model</code> and <code>reference</code>; only the parameters of these kinds, all when left out)</td><td><code>csv</code>: MitCad's table of the parameters, <code>parameters</code>: the number of rows written; with <code>kinds</code> also <code>use_left_out</code>: how many of the written parameters use, in their expression or limits, a parameter the table leaves out</td></tr>
 <tr><td><code>parameters_csv_preview</code></td><td><code>csv</code></td><td>what <code>import_parameters_csv</code> would do (the answer below); nothing changes</td></tr>
 </tbody></table></div>
 <div class="table"><table>
@@ -97,6 +97,9 @@
 <ul>
 <li><strong>MitCad's table</strong>, header <code>name,kind,unit,expression,value,comment,favorite,min,max,step,strict</code>: one row per parameter in creation order, its kind (<code>user</code>, <code>model</code>, <code>reference</code>), its unit as the <code>parameters</code> query gives it (<code>&quot;&quot;</code> for unitless, <code>Text</code> for a <a href="../topics/parameters.html#text-parameters">text parameter</a>, whose value column is its text as it is), its expression, its value as a number in its unit (the shortest decimal that gives the value back: <code>12.5</code>, <code>90</code> for <code>90 deg</code>; the limited value), its comment, <code>true</code> or <code>false</code> for a favourite, and its <a href="../topics/parameters.html#parameter-limits">limits</a>: <code>min</code>, <code>max</code> and <code>step</code> as written (<code>10</code>, <code>count * 20 mm</code>, <code>0.5 mm</code>; empty when not set) and <code>true</code> or <code>false</code> for <code>strict</code>.</li>
 <li><strong>The parameter table CSV of the <code>.f3d</code> application</strong>, header <code>Name,Unit,Expression,Value,Comments,Favorite</code> exactly: an empty unit for unitless parameters, <code>°</code> for degrees, <code>Text</code> for text parameters (with expressions such as <code>'6qt'</code>). The import reads it directly; MitCad does not write it. Its expressions are in the language of <a href="../topics/values.html">Values</a>, which reads those of <code>.f3d</code> designs.</li></ul>
+<p>To take the shared values of one design to another without the parameters of its features, export the user parameters alone:</p>
+<pre><code class="language-json">{&quot;query&quot;: &quot;parameters_csv&quot;, &quot;kinds&quot;: [&quot;user&quot;]}</code></pre>
+<p>The header, the columns and the rows are those of the whole table, so the import reads the text as any other. A parameter counted in <code>use_left_out</code> uses a name the other design may lack (the import then takes its <code>value</code>) or have as its own parameter (the import then uses that one).</p>
 <p>An import takes the rows as the <code>.f3d</code> import takes a design's parameters:</p>
 <ul>
 <li><strong>Names.</strong> A name MitCad cannot use (a unit such as <code>mil</code>, a function, other characters) gets a free one as the <code>.f3d</code> import gives it (<code>mil_1</code>, <code>a b</code> as <code>a_b</code>, <code>2nd</code> as <code>p_2nd</code>), chosen among the table's other names so that importing the same table again finds it; the expressions that use it follow (whole names). A second row of a name and a row without a name are refused.</li>
@@ -126,6 +129,6 @@
 <tr><td><code>notes</code></td><td>what else stayed (<code>a model parameter keeps its unit mm, its comment</code>)</td></tr>
 </tbody></table></div>
 </main>
-<footer>Generated from the sources of MitCad 0.95.0.</footer>
+<footer>Generated from the sources of MitCad 0.96.0.</footer>
 </body>
 </html>

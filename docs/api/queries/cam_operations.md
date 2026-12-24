@@ -31,3 +31,4 @@ The fields as the reference lists them; a blank Required means it does not say.
 - [CAM: setups, operations and machines › Out of date, failed operations and a setup's error](../topics/cam-setups-operations-and-machines.md#out-of-date-failed-operations-and-a-setups-error)
 - [CAM: Contour › A Contour's outlines and their sides](../topics/cam-contour.md#a-contours-outlines-and-their-sides)
 - [CAM: the sub-spindle › Operations on the main spindle after the sub-spindle's](../topics/cam-the-sub-spindle.md#operations-on-the-main-spindle-after-the-sub-spindles)
+- [CAM: V-Carve's whole sketches, typed text and letters](../topics/cam-v-carves-whole-sketches-typed-text-and-letters.md)

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XT import – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.96.0</span></header>
+<main>
+<h1 id="xt-import">XT import</h1>
+<ul>
+<li><strong>Bodies:</strong> a file whose root is a body, or a partition of bodies: every body read and built by the B-rep builder of the imports (<code>build_xt_bodies</code>, shared with the <code>.sldprt</code> import: each body on a thread of its own under the kernel's time limit, exact B-rep, never a mesh), one base feature named after the file (source the file's name). A body's colour is its colour attribute, else the colour most of its faces have; faces of other colours get face appearances (when every stored face was built). One undo step.</li>
+<li><strong>Assembly:</strong> a file whose root is an assembly: each part it instances a component, imported once (a body part's body its base feature, a sub-assembly's instances placed in it), each instance an occurrence at its transform (<code>x' = (R x + t) * scale</code>, metres become mm; one that is not rigid is placed at the origin with a warning). One undo step.</li>
+<li><strong>Names:</strong> a body's, part's or assembly's name attribute (<code>SDL/TYSA_NAME</code>), else the file's stem (<code>&lt;stem&gt; n</code> for several bodies; <code>&lt;stem&gt; n</code> for the n-th part of an assembly).</li>
+<li><strong>Refused, in words:</strong> a file that is no XT data, data in a machine-dependent binary form (<code>not neutral binary XT data (a machine-dependent binary form)</code>), a transmit of the changes between two states of a model, damaged data; data of a modeler version no file has been checked to read names that version (<code>XT data of modeler version N, which this import does not read</code>).</li>
+<li><strong>Checks</strong> (<code>checks</code>, <code>pass</code>): bodies stored, every body built, every solid valid, each body's box holding its own geometry; for an assembly also every instance placed.</li>
+<li><strong>Report</strong> (<code>report</code>): <code>file</code>, <code>format</code> (<code>xt</code>), <code>form</code> (<code>text</code>, <code>binary</code>), <code>modeller_version</code>, <code>schema</code>, <code>transmit</code> (<code>part</code>, <code>partition</code>), <code>assembly</code>, <code>nodes</code>, <code>bodies</code> (as the <code>.sldprt</code> part's, with <code>colour</code>, <code>coloured_faces</code> and, in an assembly, <code>component</code>), <code>components</code> (<code>name</code>, <code>kind</code>: <code>part</code> or <code>assembly</code>, <code>component</code>, <code>occurrences</code>), <code>occurrences</code> (<code>name</code>, <code>component</code>, <code>parent</code>, <code>instance_name</code>, <code>rows</code>: the placement in mm), <code>sub_assemblies</code>, <code>bounds</code>, <code>checks</code>, <code>pass</code>, <code>warnings</code> (each body's geometry not read as <code>&lt;body&gt;: not read: &lt;what&gt;</code>, a body not built or not valid, an instance not placed), <code>items</code>, <code>outcomes</code>, <code>notices</code>, <code>seconds</code>. The command's result: <code>file</code>, <code>format</code>, <code>notices</code>, <code>report</code>.</li>
+<li><strong>Options:</strong> <code>text</code>, <code>report_path</code>.</li></ul>
+<p><code>mitcad-cli import-xt &lt;file&gt; [--save] [--report] [--json] [--check]</code>; <code>--write-test &lt;folder&gt;</code> writes the import's test files (<code>xt_write_test_files</code>). File › Open and Import take <code>.x_t</code> and <code>.x_b</code> in either case.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.96.0.</footer>
+</body>
+</html>

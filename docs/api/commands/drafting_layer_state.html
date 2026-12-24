@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.95.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.96.0</span></header>
 <main>
 <h1 id="drafting_layer_state"><code>drafting_layer_state</code></h1>
 <p>Saved layer states of a drawing's 2D drafting, one undo step each, kept in DXF's own form (the layer table's ACAD_LAYERSTATES dictionary). save: every layer's on, frozen, locked, plot, color, line type, line weight, transparency and plot style, the current layer, and with view that viewport's frozen layers as VP Freeze, under a new name with a description. restore: the properties the state was saved with, or those of properties, on each of its layers the drawing has, its current layer when there, with turn_off_others the layers not in it turned off, with view its VP Freeze given to that viewport (one change drafting_layer_previous gives back). rename (new_name), describe (description), delete. import (path, base, names) reads another drawing file and is refused through MCP. Names are matched without case. drafting_layers lists the states.</p>
@@ -64,6 +64,6 @@
 <li><code>import</code>: the states of another drawing file (<code>path</code>, <code>.dxf</code> or <code>.dwg</code>, relative to <code>base</code>, the design's folder), <code>names</code> of them or all: each layer matched by name (those this drawing lacks left out), its line type by name; a state of a name the drawing has replaces it. Answer: <code>states</code>, <code>replaced</code>, <code>layers_left_out</code>, <code>message</code>. File IO: the app gives it, an external client (MCP) cannot.</li></ul>
 <p>The states are kept in DXF's own form, as a file has them: the LAYER table's extension dictionary holds <code>ACAD_LAYERSTATES</code>, a dictionary of one <code>XRECORD</code> per state (the properties' mask in 91: 1 on, 2 frozen, 4 locked, 8 plot, 16 VP Freeze, 32 color, 64 line type, 128 line weight, 256 plot style, 1024 transparency; the description in 301, the current layer in 302, then per layer its handle in 330, flags in 90, color index in 62 and a true color in 92, line weight in 370, line type in 331, plot style in 1 or 390, transparency in 440). A file's own states are read so and written back as they were; a state saved or changed in MitCad is written in the same form. The same holds for a <code>.dwg</code> file: the LAYER table's control object keeps its extension dictionary when the DWG writer writes it and the DWG reader reads it, so a <code>.dwg</code> file's own states are the opened drawing's (<code>drafting_import_dwg</code>) and import from it, and a drawing's states are saved in the <code>.dwg</code> it is written to. Undo labels <code>Save layer state Plan of Drawing1</code>, <code>Restore layer state …</code>, <code>Rename …</code>, <code>Describe …</code>, <code>Delete …</code>, <code>Import layer states into Drawing1</code>.</p>
 </main>
-<footer>Generated from the sources of MitCad 0.95.0.</footer>
+<footer>Generated from the sources of MitCad 0.96.0.</footer>
 </body>
 </html>

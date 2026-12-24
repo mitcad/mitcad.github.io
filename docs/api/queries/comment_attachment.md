@@ -26,3 +26,7 @@ The fields as the reference lists them; a blank Required means it does not say.
 ## Result
 
 an image's fields (below) with `comment` and `data`, the file's bytes in base64, as they were attached. Through MCP's `model_query` the bytes come as an image block with its `mimeType` instead of `data`
+
+## Also described in
+
+- [Project and Design Instructions › AI assistant content: what an assistant may read](../topics/project-and-design-instructions.md#ai-assistant-content-what-an-assistant-may-read)

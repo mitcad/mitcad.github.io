@@ -98,6 +98,7 @@ The panels lie with the width along x, the depth along y (the front at y = 0, th
 
 ## Also described in
 
+- [Ground first component](../topics/ground-first-component.md)
 - [BUILD: profile assemblies › Classes](../topics/build-profile-assemblies.md#classes)
 - [Casework](../topics/casework.md)
 - [Casework › A cabinet's drawers](../topics/casework.md#a-cabinets-drawers)

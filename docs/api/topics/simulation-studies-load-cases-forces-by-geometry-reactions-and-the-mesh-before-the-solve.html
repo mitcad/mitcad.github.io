@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulation studies: load cases, forces by geometry, reactions and the mesh before the solve – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.96.0</span></header>
+<main>
+<h1 id="simulation-studies-load-cases-forces-by-geometry-reactions-and-the-mesh-before-the-solve">Simulation studies: load cases, forces by geometry, reactions and the mesh before the solve</h1>
+<div class="table"><table>
+<thead><tr><th>Command</th><th>Fields</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>mesh_simulation_study</code></td><td><code>name</code></td><td><code>study</code>, <code>nodes</code>, <code>elements</code>, <code>bodies</code> (each body's checks), <code>idealised</code>, <code>from_cache</code></td></tr>
+</tbody></table></div>
+<div class="table"><table>
+<thead><tr><th>Query</th><th>Fields</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>simulation_mesh_estimate</code></td><td><code>study</code>, <code>mesh</code> (mesh settings in place of the study's)</td><td><code>study</code>, <code>elements</code>, <code>at_least</code>, <code>nodes</code>, <code>bodies</code> (<code>name</code>, <code>elements</code>, <code>at_least</code>, <code>refused</code>), <code>idealised</code>, <code>memory</code> (<code>needed</code>, <code>limit</code>, bytes), <code>fits</code></td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>Load cases follow the loads.</strong> An <code>edit_simulation_study</code> that gives <code>loads</code> and not <code>load_cases</code> keeps the cases in step in the same undo step: a load that has another name is renamed in them, and one that is gone leaves them. A renamed load is the new one that applies the same in the same places, else, when no load came or went, the new one of the same type in its place in the list. An edit that gives <code>load_cases</code> is taken as it is and refused when a case names a load the study does not have. A case that has another name in its place in the list is still the one <code>eigen</code> or <code>nonlinear</code> solves, and the one a fatigue study's load cycles name.</li>
+<li><strong>A load in no case</strong> is a <code>note</code> of <code>simulation_check</code>, and so is a case without loads: neither keeps the study from being solved.</li>
+<li><strong>A force by geometry:</strong> a <code>force</code>, <code>remote</code> or <code>bearing</code> load takes <code>direction</code>; the length of its <code>force</code> is then its size, and the direction says where it points.<ul>
+<li><code>{&quot;type&quot;: &quot;normal&quot;}</code>, a <code>force</code> on flat faces only: straight into its own faces (with an <code>area</code> and no faces, those the area lies on), as a pressure pushes; <code>&quot;flip&quot;: true</code> pulls. Faces that point in different directions are refused, and so is a curved face, which a <code>pressure</code> suits.</li>
+<li><code>{&quot;type&quot;: &quot;along&quot;, &quot;reference&quot;: ...}</code>: along a straight edge, an axis, a sketch line, a round face's axis, or the normal of a flat face or a plane, in a feature's form (<code>{&quot;body&quot;: &quot;F1.b0&quot;, &quot;face&quot;: &quot;F1:top&quot;}</code>, <code>&quot;z&quot;</code>, <code>&quot;F5&quot;</code>); <code>occurrence</code> where the reference is, when its component is placed more than once; <code>flip</code>. The direction is worked out on the design as it is, so it turns with the design and the results are then out of date. Geometry that is gone is a problem of <code>simulation_check</code>; adding or changing the load itself is refused then. A load with <code>direction</code> takes no <code>frame</code>, except a <code>remote</code> load, whose point and moment are given in it. A load without <code>direction</code> is written and read as before.</li></ul>
+</li>
+<li><strong>Reactions beside the loads:</strong> each case of <code>simulation_results</code> (and of the solve's answer) has <code>reactions_sum</code> and <code>applied</code>, the supports' sum and the loads' sum, each a <code>force</code> (N) and its <code>moment</code> about the origin (N·mm). The two are equal and opposite. <code>applied</code> is what the mesh carries of the loads, a rotation's and a gravity's share among them; contact and bolt forces are inside the assembly and are left out. A nonlinear study's is the load at the step. A mode's shape has neither.</li>
+<li><strong>Generate Mesh:</strong> <code>mesh_simulation_study</code> meshes the study's bodies without solving. It needs no support and no load. The mesh is the session's, and <code>solve_simulation_study</code> uses it body by body as long as the body's shape, its place and the study's mesh sizes on it stay as they are; a load, a support or a material changes no mesh, except a load's <code>area</code>, which the mesh is finer on. A study without a mesh (a propeller's, a pump's, an airflow's, an aircraft's) is refused. Beams and shells are divided by the solve and are listed in <code>idealised</code>.</li>
+<li><strong><code>simulation_mesh</code></strong> answers that mesh, with <code>meshed</code> true, <code>solved</code> false and no <code>solver</code>, when the study has no current results; else its results' mesh, <code>meshed</code> and <code>solved</code> true. With <code>&quot;brief&quot;: true</code> it answers what the mesh is without its surface, edges and worst elements.</li>
+<li><strong>The estimate</strong> counts the elements the mesh sizes give on each body's surface and inside it, without meshing. <code>at_least</code>: counting stopped there. <code>refused</code>: why a body's sizes could not be read. <code>memory.needed</code> is about what the study's analysis takes for so many elements, null for a topology study, which solves on a grid of its own; <code>fits</code> is false when that is more than <code>memory.limit</code>, half of the computer's free memory and at least 1 GiB. The solve decides by its own mesh.</li></ul>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;edit_simulation_study&quot;, &quot;name&quot;: &quot;Bracket&quot;,
+ &quot;loads&quot;: [{&quot;name&quot;: &quot;Push&quot;, &quot;faces&quot;: [&quot;F1:side2&quot;], &quot;type&quot;: &quot;force&quot;, &quot;force&quot;: [250, 0, 0],
+            &quot;direction&quot;: {&quot;type&quot;: &quot;normal&quot;}}],
+ &quot;load_cases&quot;: [{&quot;name&quot;: &quot;Working&quot;, &quot;loads&quot;: [[&quot;Push&quot;, 1]]},
+                {&quot;name&quot;: &quot;Limit&quot;, &quot;loads&quot;: [[&quot;Push&quot;, 1.5]]}]}
+{&quot;query&quot;: &quot;simulation_mesh_estimate&quot;, &quot;study&quot;: &quot;Bracket&quot;, &quot;mesh&quot;: {&quot;max_size&quot;: 2}}
+{&quot;cmd&quot;: &quot;mesh_simulation_study&quot;, &quot;name&quot;: &quot;Bracket&quot;}</code></pre>
+</main>
+<footer>Generated from the sources of MitCad 0.96.0.</footer>
+</body>
+</html>

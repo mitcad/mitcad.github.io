@@ -9,6 +9,7 @@ A command of [Commands › Timeline and parameters](../topics/commands.md#timeli
 | Field | Type | Unit | Default | Required | Description |
 |---|---|---|---|---|---|
 | `position` | integer |  |  | yes | The number of features before the marker |
+| `hold_placements` | boolean |  | `false` | no | For a sketch edit, with what hold_results does: the occurrences are shown where they were before the move until the marker leaves the sketch, also those only a rolled-back joint places |
 | `hold_results` | boolean |  | `false` | no | For a sketch edit: the results of the features rolled back stay in memory until the marker is back where it was, so moving it back evaluates none of them again |
 | `temporary` | boolean |  | `false` | no | For a command's preview only: no undo step, no new revision; the marker must be put back before anything is committed or saved |
 
@@ -30,3 +31,5 @@ A command of [Commands › Timeline and parameters](../topics/commands.md#timeli
 - [Commands](../topics/commands.md)
 - [Commands › Timeline and parameters](../topics/commands.md#timeline-and-parameters)
 - [Sketch-wide behaviour › A sketch edit's rolled-back results held](../topics/sketch-wide-behaviour.md#a-sketch-edits-rolled-back-results-held)
+- [Where a sketch edit shows the components](../topics/where-a-sketch-edit-shows-the-components.md)
+- [Geometry a later feature moves](../topics/geometry-a-later-feature-moves.md)

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Placing on a hole frame – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.96.0</span></header>
+<main>
+<h1 id="placing-on-a-hole-frame">Placing on a hole frame</h1>
+<p>A component with a <code>shaft</code> mount frame (a pin's axis) goes on a <code>hole</code> mount frame of another component, and one with a <code>hole</code> frame (a hub, a nut) on a <code>shaft</code> frame, as on a hole's rim or a shaft's round face: the axes meet, the placed frame's origin is on the other's and its z the opposite way, so a pin starts at the hole's face and points into it. <code>offset</code> leaves a gap along the axis, <code>flip</code> turns the placed component over at the same face, <code>rotate</code> turns it about the axis.</p>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;insert_component&quot;, &quot;library&quot;: {&quot;id&quot;: &quot;test-pins&quot;, &quot;url&quot;: &quot;...&quot;, &quot;rev&quot;: &quot;v1.0.0&quot;, &quot;component&quot;: &quot;round-pin&quot;, &quot;config&quot;: &quot;6x40&quot;},
+ &quot;mount&quot;: {&quot;frame&quot;: &quot;outside&quot;, &quot;at&quot;: {&quot;occurrence&quot;: &quot;Clevis:1&quot;, &quot;frame&quot;: &quot;pin&quot;}, &quot;size&quot;: &quot;by_diameter&quot;}}</code></pre>
+<p><code>at</code> names the hole's frame in one of these ways, for <code>insert_component</code> and <code>mount_preview</code> alike:</p>
+<div class="table"><table>
+<thead><tr><th><code>at</code></th><th>The frame</th></tr></thead>
+<tbody>
+<tr><td><code>frame</code>: its name, without <code>geometry</code></td><td>the mount frame of that name of the occurrence's component or of one placed in it (the <code>mount_frames</code> query lists them); a <code>face</code>, <code>grid</code> or <code>foot</code> frame can be named so too, for a frame that goes on it</td></tr>
+<tr><td><code>geometry</code>: its joint origin (<code>&quot;F9&quot;</code>)</td><td>that frame; also the joint origin on a derived part's frame (<code>{&quot;mount&quot;: &quot;F7:mount(hole)&quot;}</code>)</td></tr>
+<tr><td><code>geometry</code>: the hole's rim or round wall</td><td>the <code>hole</code> frame of the component at the end of the hole the pin goes in from (<code>toward</code>, the other end with <code>flip</code>), when one lies there within 0.01 mm with its z out of the hole; without one, the rim or the wall itself. A <code>shaft</code> frame only</td></tr>
+</tbody></table></div>
+<p>With neither or both of <code>geometry</code> and <code>frame</code> the placement is refused. So is a frame of the wrong kind (<code>Pin goes into a hole: the mount frame picked is no hole's</code>) and a name the component has not (<code>Clevis has no mount frame eye (its frames: pin and base)</code>).</p>
+<p>The joint's side <code>b</code> is the frame's joint origin, so the placement follows the hole's component when it moves and the frame when the component changes size: a clevis made one size larger takes its pin to its new face.</p>
+<p><strong>The size by the hole.</strong> <code>size</code>: <code>&quot;by_diameter&quot;</code> chooses the size of a component placed by a <code>shaft</code> frame from the diameter of the hole: its mount frame's <code>diameter</code>, else that of the wall or the rim picked. The component's <code>shaft</code> frame gives the diameter of each size. The largest size that goes into the hole with at most 0.5 mm to spare is taken (the clearance <code>build_mount_shaft</code> allows without a warning), and only the option that sets the diameter changes: the length asked for in <code>config</code> or <code>parameters</code> stays. In a closed table that is a row, in an open one a listed value of the option. Refused in words, the document as it was:</p>
+<div class="table"><table>
+<thead><tr><th>Message</th><th>When</th></tr></thead>
+<tbody>
+<tr><td><code>no size of Pin fits the hole, which is 7 mm in diameter</code></td><td>no size has such a diameter</td></tr>
+<tr><td><code>Pin has a size for this hole, but not with the other options chosen: change them or choose the size</code></td><td>the diameter is there, not in the length asked for (or a rule forbids it)</td></tr>
+<tr><td><code>more than one size of Pin fits this hole: choose the size</code></td><td>several rows with the diameter and the other options asked for</td></tr>
+<tr><td><code>the hole's diameter is not known, so By Diameter cannot choose a size: click the hole's rim or choose the size</code></td><td>the frame gives no <code>diameter</code> and no wall or rim was picked</td></tr>
+<tr><td><code>Pin does not give its diameter, so By Diameter cannot choose its size: choose the size</code></td><td>the component's own frame has no <code>diameter</code></td></tr>
+<tr><td><code>By Diameter sizes a component that goes into a hole, and Hub does not go into one by this mount frame</code></td><td>the frame it is placed by is no <code>shaft</code></td></tr>
+</tbody></table></div>
+<p>The size is chosen once, when the component is placed: a hole made larger later moves the pin with it but does not change the pin's size (<code>set_component_parameters</code> and <code>update_library_parts</code> do).</p>
+<p>The answers of <code>insert_component</code> (in <code>mount</code>) and <code>mount_preview</code> have, when known, <code>target.frame</code> (the name of the frame it goes on), <code>target.diameter</code> (the hole's or the shaft's, mm) and <code>size</code>: <code>by</code> (<code>diameter</code>), <code>hole</code> and <code>diameter</code> (mm), <code>config</code> (the row, or null) and <code>options</code> (the options that set the diameter with their values as texts, <code>{&quot;Size&quot;: &quot;8&quot;}</code>). The preview's frames and shape are those of the size chosen.</p>
+<p><strong>Mount Component</strong> (<a href="../topics/mount-component-a-shaft-into-a-hole.html">a shaft into a hole</a>) takes a <code>hole</code> frame too: <code>hole</code> with <code>geometry</code> its joint origin, or with <code>frame</code> its name instead of <code>geometry</code>. The mount's record keeps the joint origin. A component held by its <code>shaft</code> frame (no <code>shaft</code> given) whose hole's rim or wall is picked goes on the hole's own frame when one lies at its mouth. The frame's <code>diameter</code> is the hole's for the warnings; without one there is none, and a frame tells no depth, so nothing is said of a blind hole.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.96.0.</footer>
+</body>
+</html>

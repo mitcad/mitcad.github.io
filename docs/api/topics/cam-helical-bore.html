@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAM: Helical Bore – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.96.0</span></header>
+<main>
+<h1 id="cam-helical-bore">CAM: Helical Bore</h1>
+<p>A Helical Bore mills round holes and round pockets to size: in each hole the tool goes down a helix from the top to the bottom and once round level there. A hole too wide for one helix is cleared by helices from the middle out, so no core is left standing in a blind hole; a finishing pass, when asked for, is one more helix at the wall after them.</p>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;cam_operation_add&quot;, &quot;setup&quot;: 1, &quot;operation&quot;: {
+  &quot;kind&quot;: {&quot;type&quot;: &quot;helical_bore&quot;, &quot;pitch&quot;: 1, &quot;finish&quot;: {&quot;stock&quot;: 0.1, &quot;feed&quot;: 400},
+           &quot;holes&quot;: {&quot;mode&quot;: &quot;diameter_range&quot;, &quot;min&quot;: 8, &quot;max&quot;: 30}},
+  &quot;tool&quot;: 1}}</code></pre>
+<h2 id="a-helical-bores-kind">A Helical Bore's kind</h2>
+<ul>
+<li><code>pitch</code> (Pitch, a length): the most each turn goes down. <code>angle</code> (Ramping Angle, degrees): the steepest the tool's center goes down. Both are limits: with both given the shallower holds, turn by turn the same. With no <code>pitch</code> a turn goes down at most the smaller of the tool's flute length and diameter; with neither the angle is 3 degrees; a <code>pitch</code> alone has no limit of angle.</li>
+<li><code>finish</code> (Finishing Pass; left out: none) <code>{stock, feed}</code>: what the roughing leaves on the wall for it (0.1 mm when left out, at most a quarter of the room beside the tool) and its feed (the cutting feed when left out). <code>{}</code> is a finishing pass with both by default.</li>
+<li><code>holes</code>: more holes by a rule, as a Drill's (<a href="../topics/cam-drill-and-holes.html#hole-selection-on-drill">Hole Selection on Drill</a>).</li>
+<li>Of the operation's own fields it uses <code>depths</code> <code>top</code> and <code>bottom</code>, <code>heights</code>, <code>stepover</code> (how much wider each next helix is; 0.4 of the width the tool's end cuts flat when left out), <code>stock_to_leave</code> (the walls), <code>axial_stock_to_leave</code> (the floor) and <code>direction</code> (climb: counter-clockwise). It has no <code>step_down</code>, entry, leads or tabs (&quot;A Helical Bore has no Stepdown: its Pitch and Ramping Angle set how deep each turn goes.&quot;).</li></ul>
+<p>The holes are cut the nearest next, from the work zero. The tool feeds down only over a hole, from the Feed Height to the top; every move down in the material is a helix. Down it goes no faster than the Plunge Feed: a steep helix is slowed to it. After the level turn it leaves the wall in a half circle and lifts in the middle.</p>
+<h2 id="a-helical-bores-holes-and-their-bottoms">A Helical Bore's holes and their bottoms</h2>
+<ul>
+<li>Inputs: <code>point</code> inputs at a hole's wall (a cylindrical face), a circular edge or a sketch circle (<code>{&quot;sketch&quot;: &quot;F3&quot;, &quot;curve&quot;: &quot;c1&quot;}</code>); also <code>edges</code> and <code>curves</code> that are whole circles, and a <code>face</code> or <code>region</code> whose outline is one circle. A hole is as wide as what is picked.</li>
+<li>With <code>depths.bottom</code> left out each hole goes to its own bottom: a wall to where it ends, a hole through the setup's bodies to the stock's bottom, a circular edge that is no hole's to the level floor inside it. A sketch circle does not tell (&quot;A sketch circle does not tell how deep its hole is: set Bottom for this selection.&quot;).</li>
+<li><code>cam_operation_auto</code> gives <code>bottom</code> as <code>{value, source}</code> (<code>blind_hole</code>, <code>stock_cutout</code>, <code>picked_floor</code>) or, for holes of different depths, <code>{min, max, source: &quot;picks_by_hole&quot;}</code>; and <code>bore_angle</code> (<code>default</code>, or <code>{source: &quot;none&quot;}</code> beside a <code>pitch</code>), <code>bore_pitch</code> (<code>angle</code>: what the angle gives in the widest hole) and <code>bore_finish_stock</code> (<code>default</code>).</li>
+<li>A change of a body or sketch the holes are read from puts the toolpath out of date.</li></ul>
+<h2 id="what-a-helical-bore-refuses">What a Helical Bore refuses</h2>
+<ul>
+<li>A tool as wide as a hole or wider (&quot;The tool is as wide as the hole or wider: a helical bore needs a tool narrower than the hole.&quot;, with the hole's place).</li>
+<li>A pitch longer than the flutes (&quot;Each turn of the helix goes deeper than the tool's flutes are long: make the pitch smaller.&quot;), a hole deeper than the tool sticks out of its holder.</li>
+<li>A tool other than a flat or bull nose end mill.</li>
+<li>A stock to leave or a finishing stock that takes all the room beside the tool, a stepover wider than the tool's flat, a helix of more than 10 000 turns.</li>
+<li>A pick that is no round hole along the tool, a covered hole or material in the way inside it (&quot;Material of the part is in the way inside a picked hole.&quot;), a boss inside a picked circle.</li>
+<li>A <code>bottom</code> deeper than a blind hole that <code>holes</code> found (&quot;Hole Selection found a hole less deep than the Bottom: leave the Bottom empty, so that each hole is cut to its own.&quot;).</li>
+<li>A lathe setup, live tools too, in the words of any milling operation that does not go there.</li></ul>
+<h2 id="helical-bore-in-make-hole-operations">Helical Bore in Make Hole Operations</h2>
+<p>In <code>cam_hole_plan</code> a group without a thread that no drill at hand fits has <code>bore</code>: <code>{number, name, from, place, diameter}</code>, the end mill of the setup or the machine that bores it (the widest up to 0.8 of the hole, else the widest that fits, reaching the floor). The group is planned as a Helical Bore (<code>operation: &quot;helical_bore&quot;</code>, named <code>Bore Ø…</code>, with a finishing pass, each hole to its own bottom) when <code>tools</code> chooses an end mill for it, and without a choice when its holes are larger than every drill. It gets no Spot.</p>
+<h2 id="the-helix-in-the-programs">The helix in the programs</h2>
+<p>The moves are whole turns with Z going down: one G2 or G3 line a turn on every milling post that writes arcs (two half turns where the controller takes no whole turn), short lines where the setup's post has <code>arcs</code> off. Simulate, the collision check and the program check read them as any toolpath's.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.96.0.</footer>
+</body>
+</html>

@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.95.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.96.0</span></header>
 <main>
 <h1 id="sheet_cut"><code>sheet_cut</code></h1>
 <p>Sheet Cut removes material of a sheet-metal body through its thickness.</p>
@@ -18,7 +18,8 @@
 <tbody>
 <tr><td><code>developed</code></td><td></td><td></td><td></td><td>no</td><td>(the default; Type Profiles): closed regions of sketches cut through the sheet with the named bends developed, so the cut follows the material across bends;</td></tr>
 <tr><td><code>straight</code></td><td></td><td></td><td></td><td></td><td>(Type Straight): an extrusion's cut, the profiles swept along the sketch's normal and cut from the folded sheet;</td></tr>
-<tr><td><code>plane</code></td><td></td><td></td><td></td><td></td><td>(Type To Plane): the free ends of flat faces trimmed to a plane.</td></tr>
+<tr><td><code>plane</code></td><td></td><td></td><td></td><td></td><td>(Type To Plane): the free ends of flat faces trimmed to a plane;</td></tr>
+<tr><td><code>projected</code></td><td></td><td></td><td></td><td></td><td>(Type Projected): the profiles projected along the sketch's normal onto the folded sheet and cut there square to the material (<a href="../topics/insert-sheet-parts.html#sheet-cut-projected">Sheet Cut: Projected</a>).</td></tr>
 </tbody></table></div>
 <p>Lengths are in mm and angles in radians; every length, angle, count and factor is a value (a number or an expression). A blank Required means the reference does not say; <code>type</code> is always required.</p>
 <h2 id="example">Example</h2>
@@ -46,11 +47,12 @@
   }
 }</code></pre>
 <h2 id="in-the-reference">In the reference</h2>
-<p>Sheet Cut removes material of a sheet-metal body through its thickness. Its <code>mode</code> (the panel's Type) is one of three:</p>
+<p>Sheet Cut removes material of a sheet-metal body through its thickness. Its <code>mode</code> (the panel's Type) is one of four:</p>
 <ul>
 <li><code>developed</code> (the default; Type Profiles): closed regions of sketches cut through the sheet with the named bends developed, so the cut follows the material across bends;</li>
 <li><code>straight</code> (Type Straight): an extrusion's cut, the profiles swept along the sketch's normal and cut from the folded sheet;</li>
-<li><code>plane</code> (Type To Plane): the free ends of flat faces trimmed to a plane.</li></ul>
+<li><code>plane</code> (Type To Plane): the free ends of flat faces trimmed to a plane;</li>
+<li><code>projected</code> (Type Projected): the profiles projected along the sketch's normal onto the folded sheet and cut there square to the material (<a href="../topics/insert-sheet-parts.html#sheet-cut-projected">Sheet Cut: Projected</a>).</li></ul>
 <pre><code class="language-json">{&quot;type&quot;:&quot;sheet_cut&quot;,&quot;body&quot;:&quot;F3.b0&quot;,&quot;stationary&quot;:{&quot;feature&quot;:&quot;F3&quot;,&quot;slot&quot;:0},
  &quot;open_bends&quot;:[{&quot;feature&quot;:&quot;F4&quot;,&quot;slot&quot;:0}],
  &quot;profiles&quot;:[{&quot;sketch&quot;:&quot;F8&quot;,&quot;region&quot;:&quot;r{c1[c4,c2],c2[c1,c3],c3[c2,c4],c4[c3,c1]}&quot;}]}</code></pre>
@@ -58,15 +60,16 @@
 <thead><tr><th>Field</th><th>Meaning</th></tr></thead>
 <tbody>
 <tr><td><code>body</code></td><td>the sheet-metal body</td></tr>
-<tr><td><code>mode</code></td><td><code>developed</code> (default), <code>straight</code> or <code>plane</code></td></tr>
-<tr><td><code>profiles</code></td><td>closed regions of sketches (<code>developed</code>: of one or several sketches; <code>straight</code>: of one sketch)</td></tr>
+<tr><td><code>mode</code></td><td><code>developed</code> (default), <code>straight</code>, <code>plane</code> or <code>projected</code></td></tr>
+<tr><td><code>profiles</code></td><td>closed regions of sketches (<code>developed</code>: of one or several sketches; <code>straight</code> and <code>projected</code>: of one sketch)</td></tr>
 <tr><td><code>stationary</code></td><td><code>developed</code>, needed: the flat panel that stays fixed while the bends are developed</td></tr>
 <tr><td><code>second_stationary</code></td><td><code>developed</code>, optional, saved only when set: a second flat panel cut from the same profiles</td></tr>
 <tr><td><code>open_bends</code></td><td><code>developed</code>: the bends developed for the cut (bends already open stay open)</td></tr>
-<tr><td><code>extent</code></td><td><code>straight</code>, needed: <code>{&quot;type&quot;: &quot;distance&quot;, &quot;distance&quot;: d}</code>, <code>{&quot;type&quot;: &quot;through_all&quot;}</code> or <code>{&quot;type&quot;: &quot;symmetric&quot;}</code></td></tr>
-<tr><td><code>flip</code></td><td><code>straight</code>: sweep against the sketch's normal; <code>plane</code>: take away the other side of the plane</td></tr>
+<tr><td><code>extent</code></td><td><code>straight</code> and <code>projected</code>, needed: <code>{&quot;type&quot;: &quot;distance&quot;, &quot;distance&quot;: d}</code>, <code>{&quot;type&quot;: &quot;through_all&quot;}</code> or <code>{&quot;type&quot;: &quot;symmetric&quot;}</code></td></tr>
+<tr><td><code>flip</code></td><td><code>straight</code> and <code>projected</code>: sweep against the sketch's normal; <code>plane</code>: take away the other side of the plane</td></tr>
 <tr><td><code>plane</code></td><td><code>plane</code>, needed: an origin or construction plane or a planar face</td></tr>
 <tr><td><code>panels</code></td><td><code>plane</code>, needed: the flat faces to trim, at least one, each once</td></tr>
+<tr><td><code>surface</code></td><td><code>projected</code>: the surface the profiles meet, <code>front</code> (default), <code>middle</code> or <code>back</code></td></tr>
 </tbody></table></div>
 <p>Refused for every mode by the definition's check, in words: no profiles (<code>no profiles selected</code>) outside the mode <code>plane</code>; a <code>plane</code> or <code>panels</code> outside it (<code>only a sheet cut to a plane names a plane and faces to trim</code>).</p>
 <h4 id="sheet-cut-a-developed-cut-across-bends">Sheet Cut: a developed cut across bends</h4>
@@ -126,6 +129,6 @@
 <p>Refused in words by the definition's check: <code>profiles</code>, <code>stationary</code>, <code>second_stationary</code>, <code>open_bends</code> or an <code>extent</code> (<code>a sheet cut to a plane takes no profiles, fixed face, bends or extent</code>); no plane (<code>a sheet cut to a plane needs its plane</code>); no panels (<code>a sheet cut to a plane needs the flat faces to trim</code>); a panel twice (<code>a face to trim is selected more than once</code>). Refused when it is built, with the face painted: a plane whose taken side reaches the panel's bend (<code>the plane would cut into the bend of a selected face; Sheet Cut to a plane trims only the free ends of flat faces, so pick a plane that leaves the bend whole, or turn Flip to keep the bend's side of it</code>) or a seam to another panel (<code>the plane would cut where a selected face joins the rest of the sheet; Sheet Cut to a plane trims only the free ends of flat faces</code>), and a plane that would leave a panel nothing, such as a panel parallel to the plane past it or through its thickness (<code>the plane would remove a selected face whole; Sheet Cut to a plane trims only the free ends of flat faces, so turn Flip to keep the face's side of the plane, or pick another plane</code>). A panel the plane does not reach, or one parallel to it on its kept side, stays as it is with a warning (<code>the plane does not reach the material of a selected face; it stays as it is</code>, <code>a selected face lies parallel to the plane on its kept side; it stays as it is</code>).</p>
 <p>The command: Sheet Cut's Type To Plane.</p>
 </main>
-<footer>Generated from the sources of MitCad 0.95.0.</footer>
+<footer>Generated from the sources of MitCad 0.96.0.</footer>
 </body>
 </html>

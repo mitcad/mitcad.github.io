@@ -10,7 +10,8 @@ A command of [Sketch commands › Texts in exported files](../topics/sketch-comm
 |---|---|---|---|---|---|
 | `at` | array or string |  |  | yes | The pick [x, y]; with mode point also an existing point id (p<n>) that becomes the shared end |
 | `curve` | string |  |  | yes | The curve (c<n>) |
-| `sketch` | string |  |  | yes | The sketch (a planar sketch's uid) |
+| `drawing_sketch` | object | mm |  | yes, or `sketch` | In place of sketch: a sketch under a drawing view, which the command edits as it edits a design sketch, in the sketch's own coordinates (true size, mm), changing nothing of the design; give either sketch or drawing_sketch, not both |
+| `sketch` | string |  |  | yes, or `drawing_sketch` | The sketch (a planar sketch's uid); give either sketch or drawing_sketch, not both |
 | `mode` | one of `crossings`, `point` |  |  | no | crossings (default): at the crossings around the pick; point: at the curve point nearest the pick |
 
 ## Example

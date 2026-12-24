@@ -45,7 +45,7 @@ The section below describes its fields.
 
 The first body of a placed part's component (named `Part<n>`). To make it, the model:
 
-1. evaluates the source's design with the configuration row `config` (the source's default when left out) and `parameters` set ({the source's user parameter: a [value](../topics/values.md)}; a cut-to-length part always lists its length parameter);
+1. evaluates the source's design with the configuration row `config` (the source's default when left out) and `parameters` set ({the source's user parameter: a [value](../topics/values.md)}; a cut-to-length part always lists its length parameter); in a closed table an option in `parameters` chooses the row, with the row's other parameters ([Options of inserted components](../topics/options-of-inserted-components.md), "The rows of a closed table");
 1. copies its visible bodies in (with `bodies`, only those);
 1. cuts its ends.
 

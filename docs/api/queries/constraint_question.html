@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>constraint_question – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.96.0</span></header>
+<main>
+<h1 id="constraint_question"><code>constraint_question</code></h1>
+<p>Gives whether the window asks before keeping a change that moves components off assembly constraints that hold now, and the constraint rows the last refused change would have moved off. Nothing changes.</p>
+<p>A query of <a href="../topics/asking-before-moving-components-off-assembly-constraints.html">Asking before moving components off assembly constraints</a>. Asked as <code>{&quot;query&quot;: &quot;constraint_question&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<p>none</p>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;query&quot;: &quot;constraint_question&quot;
+}</code></pre>
+<h2 id="result">Result</h2>
+<p><code>ask</code>; <code>breaks</code>, the rows the last command (when it was refused for them) would have moved off, in timeline order of the sets: <code>set</code>, <code>set_name</code>, <code>component</code> and <code>component_name</code> (the set's), <code>row</code> (from 1), <code>type</code> (the row's stored key, as <code>insert_axis</code>), <code>by</code> and <code>by_name</code> (the feature that moves it off, the change's new one too), <code>occurrences</code> (the moved occurrences' names from the set's component) and <code>paths</code> (their uids, <code>O2/O5</code>); <code>message</code> while there are any</p>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li><code>ask</code>; <code>breaks</code>, the rows the last command (when it was refused for them) would have moved off, in timeline order of the sets: <code>set</code>, <code>set_name</code>, <code>component</code> and <code>component_name</code> (the set's), <code>row</code> (from 1), <code>type</code> (the row's stored key, as <code>insert_axis</code>), <code>by</code> and <code>by_name</code> (the feature that moves it off, the change's new one too), <code>occurrences</code> (the moved occurrences' names from the set's component) and <code>paths</code> (their uids, <code>O2/O5</code>); <code>message</code> while there are any</li>
+<li>Gives whether the window asks before keeping a change that moves components off assembly constraints that hold now, and the constraint rows the last refused change would have moved off.</li></ul>
+<h2 id="in-the-reference">In the reference</h2>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;set_constraint_questions&quot;, &quot;ask&quot;: true}
+{&quot;cmd&quot;: &quot;add_feature&quot;, &quot;component&quot;: &quot;Frame&quot;,
+ &quot;def&quot;: {&quot;type&quot;: &quot;move_occurrence&quot;, &quot;occurrences&quot;: [&quot;O3&quot;],
+         &quot;transform&quot;: {&quot;type&quot;: &quot;translate_xyz&quot;, &quot;x&quot;: 145, &quot;y&quot;: -200, &quot;z&quot;: 0}}}
+{&quot;query&quot;: &quot;constraint_question&quot;}
+→ {&quot;ask&quot;: true, &quot;message&quot;: &quot;This change moves components off 2 rows of assembly constraints that hold now.&quot;,
+   &quot;breaks&quot;: [{&quot;set&quot;: &quot;F4&quot;, &quot;set_name&quot;: &quot;Constraint1&quot;, &quot;row&quot;: 1, &quot;type&quot;: &quot;align&quot;,
+               &quot;component&quot;: &quot;C1&quot;, &quot;component_name&quot;: &quot;Frame&quot;, &quot;by&quot;: &quot;F6&quot;, &quot;by_name&quot;: &quot;Move2&quot;,
+               &quot;occurrences&quot;: [&quot;Second:1&quot;], &quot;paths&quot;: [&quot;O3&quot;]}, …]}
+{&quot;cmd&quot;: &quot;break_constraints&quot;, &quot;command&quot;: {&quot;cmd&quot;: &quot;add_feature&quot;, &quot;component&quot;: &quot;Frame&quot;, &quot;def&quot;: {…}}}
+→ {&quot;uid&quot;: &quot;F6&quot;, &quot;name&quot;: &quot;Move2&quot;, …}</code></pre>
+<p>The application tells the document to ask (app/COMMANDS.md, &quot;Asking before moving components off assembly constraints&quot;) and shows the question; Continue sends <code>break_constraints</code>.</p>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/asking-before-moving-components-off-assembly-constraints.html">Asking before moving components off assembly constraints</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.96.0.</footer>
+</body>
+</html>

@@ -40,5 +40,7 @@ The fields as the reference lists them; a blank Required means it does not say.
 - [A filament's variants per printer and nozzle](../topics/a-filaments-variants-per-printer-and-nozzle.md)
 - [A filament's colour is its appearance](../topics/a-filaments-colour-is-its-appearance.md)
 - [Print plates](../topics/print-plates.md)
+- [Infill Zones: infill_zones](../topics/infill-zones-infill_zones.md)
 - [Materials](../topics/materials.md)
 - [Material and process notes](../topics/material-and-process-notes.md)
+- [Simulation studies: print strength](../topics/simulation-studies-print-strength.md)

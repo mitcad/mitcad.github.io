@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Title block lines' Width, Pattern and Pattern Scale – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.96.0</span></header>
+<main>
+<h1 id="title-block-lines-width-pattern-and-pattern-scale">Title block lines' Width, Pattern and Pattern Scale</h1>
+<p>A line of a template's title block has the Width and the Pattern a line drawn on a sheet has, and a Pattern Scale of its own:</p>
+<ul>
+<li><strong>In the template.</strong> A thin continuous line of scale 1 is its four numbers, <code>[x0, y0, x1, y1]</code>, as every line before, so that existing templates, designs and the built-in ones read, write and draw as before. Any other line is an object: <code>{&quot;points&quot;: [x0, y0, x1, y1], &quot;width&quot;: &quot;thick&quot;, &quot;pattern&quot;: &quot;dashed&quot;, &quot;pattern_scale&quot;: 2}</code>, <code>width</code> <code>thin</code> (left out), <code>thick</code> or <code>extra_thick</code>, <code>pattern</code> <code>continuous</code> (left out), <code>dashed</code>, <code>chain</code> (Center Line) or <code>phantom</code> (Long Dash Double Dot), <code>pattern_scale</code> more than 0 and at most 100 (1, left out). <code>edit_drawing_title_block</code>, <code>save_drawing_template</code>, the libraries' files, <code>drawing_templates</code> and the <code>drawing</code> query's <code>title_block_layout</code> keep them so; anything else is refused (another width or pattern, another key, a scale of 0 or more than 100).</li>
+<li><strong>Drawn.</strong> Each line with the pen a sheet's Line of that Width and Pattern takes (<code>sketch_pen</code>: <code>dashed_thick</code>, <code>chain</code>, …), the drawing's Line Widths applying; its dashes and gaps <code>pattern_scale</code> times its pen's. The <code>drawing</code> query gives a scaled line its <code>dash_scale</code> beside its <code>pen</code> (left out at 1; the application multiplies the pen's <code>dashes</code> by it), the PDF and the SVG (which print uses) write the dashes scaled, the DXF writes the line on its pen's layer with its own linetype scale (group 48). A continuous line has no dashes: its scale draws nothing. The frame and the block's outline keep their 0.5 mm Frame pen.</li>
+<li><strong>Import Template….</strong> A line of the drawing read takes its Pattern from its layer's line type (DASHED or HIDDEN: Dashed; CENTER, CHAIN or DASHDOT: Center Line; PHANTOM, DIVIDE or DASHDOTDOT: Long Dash Double Dot) and its Width from its layer's line weight (up to 0.3 mm Thin, up to 0.6 mm Thick, more Extra Thick), so that a sheet MitCad exported reads back as it was drawn; its scale is 1.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.96.0.</footer>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulation studies: the GPU – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.96.0</span></header>
+<main>
+<h1 id="simulation-studies-the-gpu">Simulation studies: the GPU</h1>
+<p>The GPU is used for a model the iterative solver solves with at least 200 000 unknowns when the computer has a GPU that computes and the solve allows it; smaller models, the direct solver, meshing and assembly stay on the CPU, and so does a model larger than the GPU's buffers or memory. The results and their key do not depend on where they were computed.</p>
+<div class="table"><table>
+<thead><tr><th>Extends</th><th>Fields</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>solve_simulation_study</code></td><td>also <code>gpu</code> (default true; false: the iterative solver stays on the CPU; the app passes Preferences' <em>Use the GPU for large simulations</em>)</td><td>as before; a GPU that stops while solving refuses the solve in words (<code>the GPU stopped while solving: turn off the GPU for simulation in Preferences to solve on the CPU</code>)</td></tr>
+</tbody></table></div>
+<p><code>mitcad-cli simulate … --cpu</code> sends <code>&quot;gpu&quot;: false</code>. Why the GPU stopped, in the device's own words, is written on standard error (<code>GPU stopped: …</code>) and in the app's log.</p>
+<p>A machine with no GPU adapter at all skips those comparisons.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.96.0.</footer>
+</body>
+</html>

@@ -34,6 +34,7 @@ No fields.
 - [Components and occurrences › Selectable of a whole occurrence](../topics/components-and-occurrences.md#selectable-of-a-whole-occurrence)
 - [Moving features and occurrences between components › Moving features into components](../topics/moving-features-and-occurrences-between-components.md#moving-features-into-components)
 - [Joints › Joints drawn in the view](../topics/joints.md#joints-drawn-in-the-view)
+- [An occurrence's origin drawn by its eye](../topics/an-occurrences-origin-drawn-by-its-eye.md)
 - [Mount frames › Origins of inserted components](../topics/mount-frames.md#origins-of-inserted-components)
 - [Import and export › .f3d import with the timeline › Components of other documents in an .f3d design](../topics/import-and-export.md#components-of-other-documents-in-an-f3d-design)
 - [Visibility and display](../topics/visibility-and-display.md)

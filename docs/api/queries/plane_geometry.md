@@ -33,4 +33,5 @@ The reference's text below describes its fields.
 - [Scripts](../topics/scripts.md)
 - [Sketch commands › Sketches on cylindrical and conical faces](../topics/sketch-commands.md#sketches-on-cylindrical-and-conical-faces)
 - [Body geometry in a sketch's plane › The key of a sketch's body geometry](../topics/body-geometry-in-a-sketchs-plane.md#the-key-of-a-sketchs-body-geometry)
+- [Geometry a later feature moves](../topics/geometry-a-later-feature-moves.md)
 - [Components and occurrences › Selectable of a whole occurrence](../topics/components-and-occurrences.md#selectable-of-a-whole-occurrence)

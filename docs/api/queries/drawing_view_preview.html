@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>drawing_view_preview – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.96.0</span></header>
+<main>
+<h1 id="drawing_view_preview"><code>drawing_view_preview</code></h1>
+<p>Works out the view an add_drawing_view command would add, placed as the command places it, and gives its place, scale, box and visible lines without changing the design.</p>
+<p>A query of <a href="../topics/previews-of-views-being-placed.html">Previews of views being placed</a>. Asked as <code>{&quot;query&quot;: &quot;drawing_view_preview&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<p>The reference's text below describes its fields.</p>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cached&quot;: false,
+  &quot;command&quot;: {
+    &quot;at&quot;: [
+      200,
+      120
+    ],
+    &quot;cmd&quot;: &quot;add_drawing_view&quot;,
+    &quot;drawing&quot;: &quot;D1&quot;,
+    &quot;on_grid&quot;: true,
+    &quot;parent&quot;: 1,
+    &quot;type&quot;: &quot;projected&quot;
+  },
+  &quot;limit&quot;: 20000,
+  &quot;pixel&quot;: 0.25,
+  &quot;query&quot;: &quot;drawing_view_preview&quot;
+}</code></pre>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li><code>command</code>: the <code>add_drawing_view</code> command, with <code>at</code>; refused for any other command (<code>drawing_view_preview previews an add_drawing_view</code>) and as the command itself is refused (a cut sheet, a linked view's parent, nothing of the design shown, …).</li></ul>
+<h2 id="in-the-reference">In the reference</h2>
+<p>The <code>drawing_view_preview</code> query answers the view an <code>add_drawing_view</code> command would add, worked out and placed exactly as the command does it (the same code: its subject, direction or camera, frame, explode, style, scale with <code>&quot;fit&quot;</code>, a projected view's side from <code>at</code>, a section's plane, a detail's circle, an auxiliary view's edge, <code>on_grid</code> and the alignment with its parent), without keeping anything: no view, no undo step. The application draws it under the pointer while a view tool places a view.</p>
+<pre><code class="language-json">{&quot;query&quot;: &quot;drawing_view_preview&quot;,
+ &quot;command&quot;: {&quot;cmd&quot;: &quot;add_drawing_view&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;type&quot;: &quot;projected&quot;, &quot;parent&quot;: 1,
+             &quot;at&quot;: [200, 120], &quot;on_grid&quot;: true},
+ &quot;pixel&quot;: 0.25, &quot;limit&quot;: 20000, &quot;cached&quot;: false}</code></pre>
+<ul>
+<li><code>command</code>: the <code>add_drawing_view</code> command, with <code>at</code>; refused for any other command (<code>drawing_view_preview previews an add_drawing_view</code>) and as the command itself is refused (a cut sheet, a linked view's parent, nothing of the design shown, …).</li>
+<li><code>pixel</code> (sheet mm, 0.2 when left out, above zero): the lines' points lie that close to their curves, points closer than it to the one kept before are merged, and a line inside one pixel is left out. <code>limit</code> (20 000 when left out): past that many points the shortest lines are left out (<code>thinned</code>).</li>
+<li><code>cached</code>: only from the projection cache; <code>{&quot;uncached&quot;: true}</code> when the view (or a view it comes from) would need the kernel, which is not asked. The application asks so first, then without it in a job.</li></ul>
+<p>The answer: <code>drawing</code>, <code>sheet</code>, <code>view</code> (the id it would get), <code>type</code>, <code>place</code> (its place, as the command would keep it), <code>scale</code> (sheet mm per model mm), <code>box</code> (its box on the sheet, two corners), <code>lines</code> (its visible edges and its cut faces' outlines, each a polyline of sheet points relative to <code>place</code>; no hidden edges, no shading), <code>points</code>, <code>thinned</code>, <code>offset</code> (its place before the grid and its line, less <code>at</code>), <code>motion</code> (<code>free</code>; <code>along</code>, with <code>along</code> a unit direction on the sheet: kept in line with its parent, it moves along the line through <code>place</code> only; <code>fixed</code>: a revolved cross-section on its line), <code>grid</code> (the step its place was snapped to, when it was), a projected view's <code>side</code>, and <code>projections</code> as a drawing command's.</p>
+<p><strong>Moved without asking again.</strong> For another <code>at</code> with the same key (the command's other fields; for a projected view the same <code>side</code>, for an auxiliary view the same side of its edge) the view lands at <code>at + offset</code>, on the grid of step <code>grid</code> through the sheet's origin when the answer has one, then on the line through <code>place</code> along <code>along</code> (<code>motion: along</code>) or at <code>place</code> (<code>fixed</code>): where <code>add_drawing_view</code> puts it, with the same <code>lines</code> about its place. The projection's cache key has no place in it, so asking again at another point, and the command after the preview, project nothing again (the projections say <code>cached</code>). Nothing of the sheet is shaded for a preview: shading is no part of a projection's key.</p>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/snap-to-grid-for-a-new-views-place-and-a-viewing-arrow.html">Snap to Grid for a new view's place and a viewing arrow</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.96.0.</footer>
+</body>
+</html>

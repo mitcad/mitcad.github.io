@@ -57,3 +57,4 @@ The definition (`drive`): lengths in mm, angles in radians, tooth counts whole n
 ## Also described in
 
 - [Gear Drive](../topics/gear-drive.md)
+- [Ground first component](../topics/ground-first-component.md)

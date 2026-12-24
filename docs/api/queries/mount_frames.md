@@ -42,3 +42,4 @@ A number stays a number (in the file too, `[3, 2]`); an expression becomes a par
 - [Component libraries › Library designs of several parts](../topics/component-libraries.md#library-designs-of-several-parts)
 - [Mount frames](../topics/mount-frames.md)
 - [Mount frames › Systems](../topics/mount-frames.md#systems)
+- [Placing on a hole frame](../topics/placing-on-a-hole-frame.md)

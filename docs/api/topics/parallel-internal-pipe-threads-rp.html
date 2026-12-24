@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parallel internal pipe threads Rp – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.96.0</span></header>
+<main>
+<h1 id="parallel-internal-pipe-threads-rp">Parallel internal pipe threads Rp</h1>
+<p>ISO 7-1 has two internal pipe threads for its one external thread, the taper <code>R</code>: the taper <code>Rc</code> and the parallel <code>Rp</code>. The <code>standard</code> <code>iso_parallel</code> is the parallel one, <code>Rp 1/16</code> to <code>Rp 6</code>, in a <code>hole</code>'s <code>thread</code> and in a <a href="../topics/feature-definitions.html#thread">thread</a> feature on a hole's wall:</p>
+<pre><code class="language-json">{&quot;type&quot;: &quot;hole&quot;, &quot;…&quot;: &quot;…&quot;,
+ &quot;thread&quot;: {&quot;standard&quot;: &quot;iso_parallel&quot;, &quot;designation&quot;: &quot;Rp 1/2&quot;, &quot;modeled&quot;: true}}</code></pre>
+<ul>
+<li><strong>Sizes:</strong> the gauge plane's diameters of ISO 7-1, the same as <code>Rc</code>'s there, along the whole thread: <code>Rp 1/2</code> has the major diameter 20.955, the pitch diameter 19.793 and the minor diameter 18.631 mm at 14 threads per inch, on the 55-degree profile (modelled with flat crests and roots, as <code>G</code> and <code>Rc</code>). A tapped hole's bore is the minor diameter; <code>taper</code> is refused, and there is no tap drill to choose.</li>
+<li><strong>Inside only.</strong> On a shaft it fails with the thread to use: &quot;Rp 1/2 is an internal thread; use R 1/2 for a shaft&quot;. The <code>thread_sizes</code> query gives the standard <code>&quot;internal_only&quot;: true</code>; the Thread panel does not offer it once a shaft is picked, nor Threading (turning) while its Side is Outside.</li>
+<li><strong>Class:</strong> none in the standard; <code>class</code> is left out or <code>Standard</code>, the panels' label for a standard without classes. A hole callout does not write that label: <code>Rp 1/2</code>, and <code>1/2-14 NPT</code> or <code>Rc 1/2</code> likewise.</li>
+<li><code>Rp</code> and <code>G</code> (ISO 228-1, <code>whitworth</code>) have the same basic diameters. <code>G</code> threads seal with a gasket or a ring, not on the thread; <code>Rp</code> seals on it with a taper <code>R</code> screwed in.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.96.0.</footer>
+</body>
+</html>

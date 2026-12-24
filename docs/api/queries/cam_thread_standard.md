@@ -28,3 +28,7 @@ A standard thread's numbers as Threading's panel fills them: `designation`, `for
 
 - A standard thread's numbers as Threading's panel fills them: `designation`, `form` (`iso`, `whitworth`, `npt`, `trapezoidal`), `angle` (the form's), `pitch`, `diameter` (X1: the major diameter outside, the basic minor diameter inside, `d - P` for a trapezoidal nut; a taper pipe thread's at its small end outside and its opening inside), `diameter_end` (X2 over `length`), `length` (none for a straight thread given none), `taper` (the change of the diameter per mm along the axis: 0.0625, or 0), `full_depth` (a full-profile insert's at `pitch`), `depth` (the depth the generation takes when it is left out) or, when the generation would refuse it, `depth_problem` (why, in words: also a `tip_radius` below 0, the other numbers still given).
 - Refused in words: a size not in the table, a multi-start thread, `custom`, a `length` not above zero
+
+## Also described in
+
+- [CAM: Thread Milling › A Thread Milling's kind](../topics/cam-thread-milling.md#a-thread-millings-kind)

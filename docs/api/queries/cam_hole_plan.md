@@ -17,6 +17,8 @@ A query of [CAM: setups, operations and machines › CAM setup and operation que
 | `skip_groups` |  |  |  |  | (group indices unticked) |
 | `tools` |  |  |  |  | (`[{group, tool}]`: a group's tool chosen by its machine number) |
 | `spot_tool` |  |  |  |  |  |
+| `tap` |  |  |  |  | (tap the tapped groups after their drills; on when left out) |
+| `tap_clearance` | value | mm |  |  | (mm a tap keeps above a blind hole's bottom; left out, at least three pitches above the last of the hole's full width) |
 | `material` |  |  |  |  | (the material a made tool's speeds are for when the setup has none; the setup is not changed) |
 
 The fields as the reference lists them; a blank Required means it does not say.
@@ -43,3 +45,4 @@ The fields as the reference lists them; a blank Required means it does not say.
 ## Also described in
 
 - [CAM: Drill and holes › Make Hole Operations](../topics/cam-drill-and-holes.md#make-hole-operations)
+- [CAM: Helical Bore › Helical Bore in Make Hole Operations](../topics/cam-helical-bore.md#helical-bore-in-make-hole-operations)

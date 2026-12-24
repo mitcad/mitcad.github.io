@@ -24,9 +24,12 @@ The fields as the reference lists them; a blank Required means it does not say.
 
 ```json
 {
+  "dialect": "richauto_dsp",
+  "operations": [
+    2
+  ],
   "query": "cam_post",
-  "setup": 1,
-  "units": "millimetres"
+  "setup": 1
 }
 ```
 
@@ -51,6 +54,8 @@ The fields as the reference lists them; a blank Required means it does not say.
 - [CAM: posts, machines and tool libraries › CAM: posts of your own](../topics/cam-posts-machines-and-tool-libraries.md#cam-posts-of-your-own)
 - [CAM: posts, machines and tool libraries › CAM: Haas pre-NGC and the example machine](../topics/cam-posts-machines-and-tool-libraries.md#cam-haas-pre-ngc-and-the-example-machine)
 - [CAM: posts, machines and tool libraries › CAM: MASSO G3](../topics/cam-posts-machines-and-tool-libraries.md#cam-masso-g3)
+- [CAM: posts, machines and tool libraries › CAM: RichAuto DSP](../topics/cam-posts-machines-and-tool-libraries.md#cam-richauto-dsp)
+- [CAM: turning on a lathe › Turning operations](../topics/cam-turning-on-a-lathe.md#turning-operations)
 - [CAM: turning on a lathe › Lathe toolpaths, programs and simulation](../topics/cam-turning-on-a-lathe.md#lathe-toolpaths-programs-and-simulation)
 - [CAM: turning into undercuts › Turn Finishing into undercuts](../topics/cam-turning-into-undercuts.md#turn-finishing-into-undercuts)
 - [CAM: turning into undercuts › Turn Roughing into undercuts](../topics/cam-turning-into-undercuts.md#turn-roughing-into-undercuts)
@@ -59,5 +64,3 @@ The fields as the reference lists them; a blank Required means it does not say.
 - [CAM: live tools on a lathe's C axis](../topics/cam-live-tools-on-a-lathes-c-axis.md)
 - [CAM: the Y axis and the B head on a lathe](../topics/cam-the-y-axis-and-the-b-head-on-a-lathe.md)
 - [CAM: the sub-spindle › Handing the part over to the sub-spindle](../topics/cam-the-sub-spindle.md#handing-the-part-over-to-the-sub-spindle)
-- [CAM: the sub-spindle › Live tools on the sub-spindle](../topics/cam-the-sub-spindle.md#live-tools-on-the-sub-spindle)
-- [CAM: the sub-spindle › A control that mirrors only Z on the sub-spindle](../topics/cam-the-sub-spindle.md#a-control-that-mirrors-only-z-on-the-sub-spindle)

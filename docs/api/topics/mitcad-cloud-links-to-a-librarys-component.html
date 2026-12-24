@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MitCad Cloud: links to a library's component – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.96.0</span></header>
+<main>
+<h1 id="mitcad-cloud-links-to-a-librarys-component">MitCad Cloud: links to a library's component</h1>
+<p>The buttons of a component's page in the Community library on the web hand the component to MitCad with</p>
+<p><code>mitcad://library/insert?library=&lt;id&gt;&amp;version=&lt;v&gt;&amp;component=&lt;id&gt;[&amp;row=&lt;name&gt;][&amp;copy=1]</code>,</p>
+<p>read by the links' parser (MitCad Cloud: links, the same refusals): <code>library</code> 2 to 64 of <code>a-z</code>, <code>0-9</code> and <code>-</code>; <code>version</code> one to four numbers of at most nine digits, also after a <code>v</code>, with a label after <code>-</code> (<code>2.0.0-rc1</code>); <code>component</code> 1 to 64 letters, digits, <code>.</code>, <code>_</code> and <code>-</code>, starting with a letter or digit; <code>row</code> the name of a row of its size table, 1 to 120 characters without control characters, form-encoded as the web page writes it (<code>M5+%C3%97+16</code> is <code>M5 × 16</code>; letters, digits and <code>-._*~</code> stand for themselves); <code>copy</code> only as <code>1</code>. The codes of a refused value: <code>library</code>, <code>version</code>, <code>component</code>, <code>row</code>, <code>copy</code>. Percent-encoding anywhere but in <code>row</code> is refused (<code>encoded</code>), and so are a hand-over id and every other parameter (<code>unknown</code>). Such a link may be 2000 bytes long, for the encoded row.</p>
+<p><code>link_parse</code> answers <code>link</code> with <code>form</code> <code>library/insert</code>, <code>library</code>, <code>version</code>, <code>component</code>, <code>row</code> (decoded, or null) and <code>copy</code>. <code>link_target</code> reads the library's page and the version's manifest, without a sign-in and without fetching a file of the library, and answers <code>target</code>: <code>kind</code> <code>library_component</code>, <code>title</code> (the component's name), <code>author</code> (the publisher's), <code>library</code> (<code>key</code>, <code>name</code>, <code>versions</code> as <code>library_info</code> lists them), <code>component</code> (as an item of <code>library_components</code>, at the link's version), <code>version</code>, <code>row</code> and <code>copy</code>. It is <code>not_found</code> with <code>detail.code</code> <code>library_missing</code>, <code>version_missing</code> (not there, in review, rejected or hidden) or <code>component_missing</code> (not in that version). The row is not checked: the size table is in the component's design, which is fetched only by <code>community_library_fetch</code>.</p>
+<p>In the application the link opens Insert from Library on that component, which fetches and inserts only when the user chooses Insert there (app/COMMANDS.md &quot;Insert links of the Community library&quot;).</p>
+</main>
+<footer>Generated from the sources of MitCad 0.96.0.</footer>
+</body>
+</html>

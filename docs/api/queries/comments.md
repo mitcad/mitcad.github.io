@@ -42,4 +42,6 @@ The fields as the reference lists them; a blank Required means it does not say.
 ## Also described in
 
 - [Properties › Design properties](../topics/properties.md#design-properties)
+- [CAM: posts, machines and tool libraries › CAM: RichAuto DSP](../topics/cam-posts-machines-and-tool-libraries.md#cam-richauto-dsp)
 - [Comments](../topics/comments.md)
+- [Project and Design Instructions › AI assistant content: what an assistant may read](../topics/project-and-design-instructions.md#ai-assistant-content-what-an-assistant-may-read)

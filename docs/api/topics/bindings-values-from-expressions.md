@@ -13,8 +13,14 @@ An occurrence's visibility takes a condition the same way: [`set_occurrence_visi
 
 A feature's suppression follows a condition the same way: `suppress_feature` with `expression` ([Timeline and parameters](../topics/commands.md#timeline-and-parameters)), undo step `Suppress Extrude2 When`.
 
+```json
+{"cmd": "suppress_feature", "uid": "F3", "expression": "Holes == 'No'"}
+{"cmd": "set_body_visible", "uid": "F2.b0", "expression": "Lid == 'Yes'"}
+{"cmd": "set_occurrence_visible", "occurrence": "O1", "expression": "w > 40 mm"}
+```
+
 - **The value and the expression are alternatives.** A command gives one of them; both are refused. Setting the value by hand removes the expression in the same undo step (`Hide Body1`, `Unsuppress Extrude2`). An empty `expression` removes the expression and keeps the value it gave (`Clear Appearance Expression of Body1`, `Clear Show When of Board:1`, `Clear Suppress When of Extrude2`). The same expression again is no undo step.
-- **Checked when set.** The expression must evaluate with the design's parameters: an appearance's or a material's must give a text, a condition a number (true when it is not 0: `Color = 'Black'`, `Length > 1 m`, `and(Tables = 1; Power = 1)`). A text that names no appearance or material is accepted and gives the warning below.
+- **Checked when set.** The expression must evaluate with the design's parameters: an appearance's or a material's must give a text, a condition a number (true when it is not 0: `Color == 'Black'`, `Length > 1 m`, `and(Tables == 1; Power == 1)`). A condition compares with `==`; a single `=` outside parentheses is refused (`use '==' to compare, not '='`). A text that names no appearance or material is accepted and gives the warning below.
 - **Values follow.** Every command settles the bound values after its edit, in the same undo step: changing `Color` in Change Parameters, a configuration row, a CSV import or undo all switch the look. The value is stored next to the expression, so readers that ignore bindings (the exports, older versions) see the value as if it were set by hand.
   - A changed suppression recomputes from that feature on, as `suppress_feature` does; the features before it keep their results.
   - Appearance, material and visibility recompute nothing.

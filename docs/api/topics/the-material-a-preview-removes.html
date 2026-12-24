@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The material a preview removes – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.96.0</span></header>
+<main>
+<h1 id="the-material-a-preview-removes">The material a preview removes</h1>
+<p>An <code>add_feature</code> or <code>edit_feature</code> command given to <a href="../topics/preview.html"><code>preview</code></a> with <code>&quot;removed_material&quot;: true</code> also has the model work out what the feature removes from each body it changes: the body before the feature minus what the feature left of it. The report gets</p>
+<pre><code class="language-json">{&quot;removed_material&quot;: [{&quot;body&quot;: &quot;F1.b0&quot;, &quot;shown&quot;: [&quot;F1.b0&quot;], &quot;amount&quot;: 320.0},
+                      {&quot;body&quot;: &quot;F3.b0&quot;, &quot;shown&quot;: [&quot;F7.b1000000&quot;], &quot;amount&quot;: 320.0, &quot;occurrence&quot;: &quot;O2&quot;}],
+ &quot;removed_material_unknown&quot;: [&quot;F9.b0&quot;]}</code></pre>
+<ul>
+<li>One entry for each body that loses material; a body the tool passes through that the feature leaves alone (left out of a <code>cut_scope</code>, not among the <code>participants</code>) has none, and neither has a tool body a <code>combine</code> takes away.</li>
+<li><code>shown</code>: the bodies whose occurrences lose it: what the feature leaves of the body, or the body itself when nothing is left. With <code>occurrence</code> (uids from the root) it was machined in that occurrence only, else every occurrence that shows one of them loses it.</li>
+<li><code>amount</code>: its volume in mm³, of a surface body the area in mm².</li>
+<li><code>preview_removed_shape(index)</code> returns the material of entry <code>index</code>, in the coordinates of the body's component.</li>
+<li><code>removed_material_unknown</code> (when there are any): bodies the feature changed whose removed material the kernel could not work out, or whose amounts before, after and removed do not agree. The preview's <code>status</code> stays as it is.</li></ul>
+<p>Without the flag, or when the feature fails, the report has neither key. A cancelled preview gives no report. The shapes are the preview's and go with it; nothing of them is stored.</p>
+<p>An Extrude's or Revolve's cut of its own component's bodies removes what each body shares with the feature's tool, so that is worked out first, but not for a sheet metal body, whose walls may be cut square; else the kernel's <code>removed_material</code> around the faces that differ, else a cut of the whole bodies, each checked by the amounts before, after and removed. With <code>MITCAD_LOG_TIMING</code> its time is a line on standard error with its parts (<code>Timing removed material: 84.20 ms, Extrude2, 1 bodies: amounts 3.10 ms, share of the tool 80.90 ms (gave 1 of 1), …</code>).</p>
+</main>
+<footer>Generated from the sources of MitCad 0.96.0.</footer>
+</body>
+</html>

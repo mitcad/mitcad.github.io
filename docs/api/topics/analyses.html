@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.95.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.96.0</span></header>
 <main>
 <h1 id="analyses">Analyses</h1>
 <p>Analyses kept in the document: the browser's Analysis folder. Each is a <code>def</code> with a <code>type</code>:</p>
@@ -26,6 +26,7 @@
 <tr><td><code>thickness</code></td><td><code>Thickness1</code>, …</td><td>a <a href="../topics/thickness-analysis.html">thickness analysis</a></td><td><code>limits</code></td></tr>
 <tr><td><code>curvature_comb</code></td><td><code>CurvatureComb1</code>, …</td><td>a <a href="../topics/curvature-comb.html">curvature comb</a></td><td>—</td></tr>
 <tr><td><code>symmetry</code></td><td><code>Symmetry1</code>, …</td><td>a <a href="../topics/symmetry-check.html">symmetry check</a></td><td><code>plane</code> {<code>origin</code>, <code>normal</code>}</td></tr>
+<tr><td><code>surface_type</code></td><td><code>SurfaceType1</code>, …</td><td>a <a href="../topics/surface-type-analysis.html">surface type analysis</a>: its bodies and faces</td><td>—</td></tr>
 </tbody></table></div>
 <p>Each analysis gets <code>error</code> in the <code>analyses</code> query instead, in words, while what it needs is not there at the marker (a body, a face, a reference, an obstacle, a cloud); the analysis stays and the application shows it red with the reason. Each kind's own section says which.</p>
 <div class="table"><table>
@@ -47,6 +48,6 @@
 <li>Analyses change no geometry and recompute nothing. They are saved in the design file (<code>&quot;analyses&quot;: [...]</code>, each in its file form with <code>&quot;visible&quot;</code> only when false, left out when there are none; files without it have none), and the comparison of versions lists them by name.</li>
 <li>A reference of a definition (a face, an edge, a plane) follows the model by its topological name, as features' do. A reference's <code>occurrence</code> is a path from the root (<code>&quot;O1/O3&quot;</code>): a component's face, edge or datum is moved through it into design coordinates; left out for the root, or inferred when the component is placed once (a component placed more than once needs it). Assembly moves rewrite the paths.</li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.95.0.</footer>
+<footer>Generated from the sources of MitCad 0.96.0.</footer>
 </body>
 </html>

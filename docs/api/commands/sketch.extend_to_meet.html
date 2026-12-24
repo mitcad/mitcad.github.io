@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.95.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.96.0</span></header>
 <main>
 <h1 id="sketchextend_to_meet"><code>sketch.extend_to_meet</code></h1>
 <p>Extend to Meet: two curves (line + line, line + arc, arc + arc) extended or shortened to a point where their whole lines and circles meet, the two ends becoming one shared point. Each curve keeps the part around its pick; of the meeting points the one nearest the picks is taken (result 0), and result counts round through the others (an arc can reach a point in its gap either way round). Constraints and dimensions on the curves stay: a length or an arc length takes the new value. Refused in words for parallel or collinear lines, circles that do not meet or share a centre, and projected curves.</p>
@@ -20,7 +20,8 @@
 <tr><td><code>at_a</code></td><td>array of number</td><td>mm</td><td></td><td>yes</td><td>The pick on the first curve: the part that stays: [x, y] in mm, sketch coordinates (numbers only)</td></tr>
 <tr><td><code>at_b</code></td><td>array of number</td><td>mm</td><td></td><td>yes</td><td>The pick on the second curve: the part that stays: [x, y] in mm, sketch coordinates (numbers only)</td></tr>
 <tr><td><code>b</code></td><td>string</td><td></td><td></td><td>yes</td><td>The second curve (c&lt;n&gt;)</td></tr>
-<tr><td><code>sketch</code></td><td>string</td><td></td><td></td><td>yes</td><td>The sketch (a planar sketch's uid)</td></tr>
+<tr><td><code>drawing_sketch</code></td><td>object</td><td>mm</td><td></td><td>yes, or <code>sketch</code></td><td>In place of sketch: a sketch under a drawing view, which the command edits as it edits a design sketch, in the sketch's own coordinates (true size, mm), changing nothing of the design; give either sketch or drawing_sketch, not both</td></tr>
+<tr><td><code>sketch</code></td><td>string</td><td></td><td></td><td>yes, or <code>drawing_sketch</code></td><td>The sketch (a planar sketch's uid); give either sketch or drawing_sketch, not both</td></tr>
 <tr><td><code>result</code></td><td>integer</td><td></td><td></td><td>no</td><td>Which result, nearest the picks first (0, the default), counted round</td></tr>
 </tbody></table></div>
 <h2 id="example">Example</h2>
@@ -52,6 +53,6 @@
 <li><a href="../topics/sketch-commands.html#starting-from-the-sketch-as-shown">Sketch commands › Trim, Extend and Break › Starting from the sketch as shown</a></li>
 <li><a href="../topics/sketch-commands.html#extend-to-meet-in-a-sketch">Sketch commands › Extend to Meet in a sketch</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.95.0.</footer>
+<footer>Generated from the sources of MitCad 0.96.0.</footer>
 </body>
 </html>

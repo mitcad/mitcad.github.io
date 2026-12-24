@@ -22,7 +22,7 @@ A placed library part (a [`derived_part`](../topics/build-profile-assemblies.md#
 - Every `mount:<name>` joint origin of the source copied with its name: the component's own mount frames, at the same places, on the copied features.
 - A source without a section to extrude (no extrusion: an imported part's base feature, primitives) becomes a plain body of the component (`history` false): one base feature holding the evaluated bodies, its faces `<base>:import(<j>)` in the bodies' face order, and its mount frames as fixed joint origins `mount:<name>` where they are.
 
-**References follow, nothing is made again.** Every reference to the part's geometry in the design is rewritten in place: joints, assembly constraints, rigid groups, motion links, bound lengths, fasteners' joints, other components' sketch planes, projections, construction planes and paths, and what the design keeps besides features: annotations, drawings, CAM setups, analyses, image references, print plates, filament changes, comments, the other BUILD parts' records and faces' appearances. A bare `<F>` (a comment on the part) becomes the feature of its first body; an asymmetric fillet's or chamfer's edges whose new names sort their faces the other way keep their sides (their set split and flipped, as Paste New does):
+**References follow, nothing is made again.** Every reference to the part's geometry in the design is rewritten in place: joints, assembly constraints, rigid groups, motion links, bound lengths, fasteners' joints, other components' sketch planes, projections, construction planes and paths, and what the design keeps besides features: annotations, drawings, CAM setups, analyses, image references, print plates, filament changes, comments, the directions and axes of explode view steps, the other BUILD parts' records and faces' appearances. A bare `<F>` (a comment on the part) becomes the feature of its first body; an asymmetric fillet's or chamfer's edges whose new names sort their faces the other way keep their sides (their set split and flipped, as Paste New does):
 
 | The part's | Becomes |
 |---|---|
@@ -32,7 +32,11 @@ A placed library part (a [`derived_part`](../topics/build-profile-assemblies.md#
 | `{"mount": "<F>:mount(<name>)"}` | the copied joint origin (`"F23"`) |
 | `<F>.b<i>` | the copied features' i-th body |
 
-Joint values, limits, links and the solved placements stay as they were. A bound length may end at a joint origin as it ends at a part's frame (`to`: the plane through its origin across its z axis; `centre` and `through` measure the bodies of its component). The names of the part's bodies, their attributes and properties go to the bodies that took their place.
+A saved [Display State](../topics/display-states.md) keeps the light bulbs and the isolation of the part's bodies for the bodies that took their place, and a body's place in a construction set is that of the body it became. An appearance given to the part's feature ([`set_feature_appearance`](../topics/appearances-that-follow-a-features-faces.md)) goes to each new feature that makes or changes faces, before any the source gave them, so the faces it painted show it still. The part's feature in a selection set becomes the feature of its first body, as a comment on it does.
+
+Joint values, limits, links and the solved placements stay as they were. A bound length may end at a joint origin as it ends at a part's frame (`to`: the plane through its origin across its z axis; `centre` and `through` measure the bodies of its component). The names of the part's bodies with the formulas they follow, their attributes, properties and flat patterns, their mass overrides (at one placement too) and their places in selection sets go to the bodies that took their place.
+
+A step of an [explode view](../topics/exploded-views.md#explode-view-steps) that moves a body of the part moves the body that took its place, along and about the same geometry. A view isolated to a body of the part is isolated to the body it became, and a body the view does not pick (`set_selectable`) is still not picked, in each occurrence. A step whose direction or axis was already gone before the conversion does not refuse it: the step reports it as before.
 
 **Refused, not half done.** The command changes nothing when:
 

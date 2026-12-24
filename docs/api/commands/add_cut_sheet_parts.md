@@ -38,5 +38,6 @@ parts (their ids), warnings.
 ## Also described in
 
 - [Sheet process profiles › Marks and profile layers](../topics/sheet-process-profiles.md#marks-and-profile-layers)
+- [Insert Sheet Parts › Insert Sheet Parts: Keep Layout](../topics/insert-sheet-parts.md#insert-sheet-parts-keep-layout)
 - [Bills of Materials](../topics/bills-of-materials.md)
 - [Cut sheets › Flat Pattern parts, marks and tears](../topics/cut-sheets.md#flat-pattern-parts-marks-and-tears)

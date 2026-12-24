@@ -7,10 +7,10 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.95.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.96.0</span></header>
 <main>
 <h1 id="tool-bodies-a-join-leaves-apart">Tool bodies a join leaves apart</h1>
-<p>A <code>combine</code> join gives one body per disconnected piece of its union. Where tool bodies end up in pieces of their own, the combine says which: a remark as <a href="../topics/feature-definitions.html#combine">above</a> (the preview's <code>remarks</code> and <code>info</code> notices, the result of <code>add_feature</code> and <code>edit_feature</code>; no warning, nothing on a recompute), one per kind, each with the boxes of the pieces it is about as its places (<code>{&quot;kind&quot;: &quot;box&quot;}</code>), painted while the pointer is over the message. A tool belongs to the piece holding most of its named faces; a piece that holds no tool (a solid of a target that was several before) is not said. Each piece of tools is measured against the target's piece:</p>
+<p>A <code>combine</code> join gives one body per disconnected piece of its union. Where tool bodies end up in pieces of their own, the combine says which: a remark as <a href="../topics/feature-definitions.html#combine">above</a> (the preview's <code>remarks</code> and <code>info</code> notices, the result of <code>add_feature</code> and <code>edit_feature</code>; no warning, nothing on a recompute), one per kind, each with the boxes of the pieces it is about as its places (<code>{&quot;kind&quot;: &quot;box&quot;}</code>), painted while the pointer is over the message. A tool belongs to the piece holding most of its named faces; a piece that holds no tool (a solid of a target that was several before) is not said. Each piece of tools is asked whether it touches the target's piece (Join's own contact test, which measures only faces near each other; not how far apart they are, which is costly for a target of thousands of faces):</p>
 <div class="table"><table>
 <thead><tr><th>Kind</th><th>When</th><th>Remark (one tool; several: &quot;3 tool bodies …, so they stay separate bodies …&quot;)</th></tr></thead>
 <tbody>
@@ -22,10 +22,10 @@
 <li>A join that fused nothing and leaves no tool touching says &quot;The bodies do not touch …&quot; as before; one that fused nothing but leaves tools touching says the touching remark (and the apart one for the others).</li>
 <li>Bodies that are not tools are neither counted nor painted: a body left out of the selection is told from a tool that stayed apart.</li>
 <li>Nothing changes in the result: no gap is bridged and no tolerance grown; the union fuses what it fuses (bodies within the join tolerance that share a face), and each piece is a body as before. A join kept one body (<code>one_body</code>, an import's) and a sheet metal join say nothing of it.</li>
-<li>A piece that holds one tool alone is that tool as it was, and the target's piece is the union of the target with the tools that fused only: a tool touching the target along a line where their faces are tangent leaves neither body open there (where the union of them all split the narrow band they share between the two). A piece of several tools stays as the union made it; where the target's union made again comes out in a different number of pieces, the first union's pieces stand.</li></ul>
+<li>A piece that holds one tool alone is that tool as it was, and the target's piece is the union of the target with the tools that fused only: a tool touching the target along a line where their faces are tangent leaves neither body open there (where the union of them all split the narrow band they share between the two). A piece of several tools stays as the union made it; where the target's union made again comes out in a different number of pieces, the first union's pieces stand. Where no piece of tools touches the target's, the first union split nothing between them: the target's piece is that union's, and the union is made once.</li></ul>
 <p>Example: ribs 0.8 thick standing in planes through a funnel's axis, with an edge on its outer wall, touch it along a line (their faces are tangent to the wall there), and a tab extruded into the rim overlaps it. A join of the funnel with three ribs and the tab fuses the tab and leaves the ribs apart, each whole: &quot;3 tool bodies touch the target body only along an edge, a line or at a point, …&quot;, the three ribs painted. A rib moved 0.3 mm into the wall fuses.</p>
 <p>Code: <code>tools_left_apart</code>, <code>remark_left_apart</code>, <code>left_apart_message</code> and <code>apart_kept_whole</code>.</p>
 </main>
-<footer>Generated from the sources of MitCad 0.95.0.</footer>
+<footer>Generated from the sources of MitCad 0.96.0.</footer>
 </body>
 </html>

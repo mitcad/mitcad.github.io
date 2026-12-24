@@ -8,8 +8,9 @@ A command of [Separating a joint](../topics/separating-a-joint.md). Run as `{"cm
 
 | Field | Type | Unit | Default | Required | Description |
 |---|---|---|---|---|---|
+| `drawing_sketch` | object | mm |  | yes, or `sketch` | In place of sketch: a sketch under a drawing view, which the command edits as it edits a design sketch, in the sketch's own coordinates (true size, mm), changing nothing of the design; give either sketch or drawing_sketch, not both |
 | `point` | string |  |  | yes | The shared point, or a curve end held at others by a Coincident (p<n>) |
-| `sketch` | string |  |  | yes | The sketch (a planar sketch's uid) |
+| `sketch` | string |  |  | yes, or `drawing_sketch` | The sketch (a planar sketch's uid); give either sketch or drawing_sketch, not both |
 | `curves` | array of string |  |  | no | Only these curves (c<n>) get ends of their own; all but the first when left out |
 
 ## Example

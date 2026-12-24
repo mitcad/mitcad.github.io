@@ -1,6 +1,6 @@
 # `design_properties`
 
-Gives the design's summary properties, such as its title, author and keywords, and its statistics, such as when it was created and last saved.
+Gives the design's summary properties, such as its title, author and keywords, and its statistics, such as when it was created and last saved and how long it has been open and worked on.
 
 A query of [Properties › Design properties](../topics/properties.md#design-properties). Asked as `{"query": "design_properties", …}`.
 
@@ -18,7 +18,7 @@ No fields.
 
 ## Result
 
-`set` (`Summary`), `summary`: `title`, `subject`, `author`, `keywords`, `comments` (empty where not set), `statistics`: `created`, `last_saved`, `last_saved_by`, `last_saved_with` (null where not known)
+`set` (`Summary`), `summary`: `title`, `subject`, `author`, `keywords`, `comments` (empty where not set), `statistics`: `created`, `last_saved`, `last_saved_by`, `last_saved_with` (null where not known), `open_seconds`, `active_seconds` (the totals up to the last save; 0 where the file has none); `session_counted`: `open_seconds`, `active_seconds` (what of the session open now those totals hold)
 
 ## Also described in
 

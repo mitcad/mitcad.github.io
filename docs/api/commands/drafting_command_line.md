@@ -2,7 +2,7 @@
 
 Gives the design's drafting command line one input, as a person types it in a drawing: input text starts a command by its id, name or alias (line, l) or answers the running command's prompt (a point 10,5 or @20<45, a distance, an option's name, U to take back the last value); point, option, enter, cancel (Esc), back and repeat give the rest. A command typed now starts in the drawing's model space, or with sheet in that sheet's paper space, or with sheet and view in the model space through that model space viewport; a running one goes on in its own. Typed coordinates are read in the place's current UCS (ucs command); * before them gives world coordinates. Each command that changes the drawing is one undo step when it ends.
 
-A command of [2D drafting › `drafting_command_line`](../topics/2d-drafting.md#drafting_command_line). Run as `{"cmd": "drafting_command_line", …}`.
+A command of [2D drafting: Sketch Mode's Dimension on the Model tab](../topics/2d-drafting-sketch-modes-dimension-on-the-model-tab.md). Run as `{"cmd": "drafting_command_line", …}`.
 
 ## Fields
 
@@ -62,23 +62,35 @@ command (the running one), prompt (ask, prompt, options, default, base), message
 
 ## Refusals and errors
 
+- A value the objects cannot take is refused in words and asked again.
 - Result: command (the running one), prompt (ask, prompt, options, default, base), message (why an input was refused), ended (finished or cancelled), report (what a measure or List reports: rows of key, name, shown value and value), clipboard (the clip a copy that ended gave, for drafting_paste), drawing, undo (the label of the step a command that ended made), history (the lines this input added to the command history: the prompt with its answer, what the line said), undo_request (what U, Undo or Redo typed asks: {action: undo, steps} or {action: redo}; run undo that many times, or redo).
 
 ## In the reference
 
+The Model tab's **Sketch Mode** (app/COMMANDS.md "2D drafting: Sketch Mode on the Model tab") offers the Design sketch's tools on the drawing's own model space entities: its drawing and modify tools are the drafting commands (`line`, `rectangle`, `circle`, `arc`, `trim`, `offset`, …), its constraints `geometric_constraint` with the kind given as the first step's option, and its Dimension the command **`sketch_dimension`** (Sketch Dimension) on `drafting_command_line`. No sketch object, feature or copy is made: the entities and constraints are the drawing's, saved with it, and any drafting command edits them.
+
+`sketch_dimension` measures what is picked, as the sketch's Dimension:
+
+1. *Select a line, a circle or an arc* (`LINE`, `CIRCLE`, `ARC`, `LWPOLYLINE`): a line or a polyline's straight segment gives its length (`aligned`), a circle its diameter (`diameter`), an arc or a polyline's arc segment its radius (`radius`). Option **Points** (`points`): the distance between two points picked (an end, a middle, a center nearest to each pick).
+1. *Click where the dimension goes*: the label's place (`text_at`). After a line, a second line clicked here (a `pick` on a `LINE` or `LWPOLYLINE`) gives the angle between the two (`angular`), placed next.
+1. *Value or expression*: a number in the drawing's unit (degrees for an angle) or an expression of the drawing's other dimensional constraints and the design's parameters; Enter keeps the value as drawn. A value the objects cannot take is refused in words and asked again.
+
 ```json
-{"cmd": "drafting_command_line", "drawing": "D1", "sheet": 0,
- "input": {"input": "text", "text": "l"}}
+{"cmd": "drafting_command_line", "drawing": "D1",
+ "input": {"input": "text", "text": "sketch_dimension"}}
+{"cmd": "drafting_command_line", "drawing": "D1",
+ "input": {"input": "pick", "handle": "2A", "at": [15, 0]}}
+{"cmd": "drafting_command_line", "drawing": "D1",
+ "input": {"input": "point", "at": [15, 8]}}
+{"cmd": "drafting_command_line", "drawing": "D1",
+ "input": {"input": "text", "text": "2*6"}}
 ```
 
-- `drawing`: by id or name. `sheet` (from 0): a command typed now starts in that sheet's paper space; left out, in the drawing's model space. A running command goes on in the space it started in.
-- `input`: one input as "The command line" above writes it.
-- Each input that changes the drawing is recorded at once; when the command ends (finished, Esc, or another started) its steps are merged into one undo step named after it: `Line in the model space of Drawing1`, `Line in the paper space of Sheet1 of Drawing1`. `U` and `back` take back within the command; Undo afterwards takes back the whole command.
-- The command line is the design's: a command runs on one drawing at a time. An input on another drawing ends the running command first (what it did stays); so does anything else that changes the design while it runs (another command, Undo): the next input then starts afresh.
-- Answer: the response of "The command line" (`command`, `outer`, `prompt`, `message`, `ended`) with `drawing` and, when a command ended having changed the drawing, `undo`, the label of its step.
+The constraint it adds is a dimensional constraint as Dimensional Constraint's (`dimensional_constraint`, `DCON`), named `d1`, `ang1`, `rad1`, `dia1` as those are, but always **annotational** (`"form": "annotational"` in `drafting_constraints`), the one exception to the dynamic form `DCON` and `drafting_add_constraint` give by default: it is drawn as a dimension of the current dimension style, its label *name=value* (an expression as typed, `d1=2*6`), in the annotational constraints' tile (`constraints-<n>`) that the Model tab, the sheets' model space views (`drafting_add_viewport`, a `model_space` view of `add_drawing_view`), Print and the exported PDF draw, once per view and at the view's scale, with the true value measured in the model space. A model space view never draws the constraints' marks (geometric symbols, dynamic constraints). `drafting_edit_constraint` changes its value, expression, name, form, style or label place; undo, redo, save and open keep it as any constraint.
 
 ## Also described in
 
+- [2D drafting › `drafting_command_line`](../topics/2d-drafting.md#drafting_command_line)
 - [2D drafting › Texts, multileaders, tables and text styles](../topics/2d-drafting.md#texts-multileaders-tables-and-text-styles)
 - [2D drafting › Measure, inquiry and the clipboard](../topics/2d-drafting.md#measure-inquiry-and-the-clipboard)
 - [2D drafting › `drafting_set_visibility_state`](../topics/2d-drafting.md#drafting_set_visibility_state)
@@ -92,3 +104,4 @@ command (the running one), prompt (ask, prompt, options, default, base), message
 - [2D drafting › 2D drafting: named views › `drafting_named_views`](../topics/2d-drafting.md#drafting_named_views)
 - [2D drafting: a dimension by clicking the line](../topics/2d-drafting-a-dimension-by-clicking-the-line.md)
 - [2D drafting: a block from a list or a file](../topics/2d-drafting-a-block-from-a-list-or-a-file.md)
+- [2D drafting: the Quick Select and Image Adjust dialogs](../topics/2d-drafting-the-quick-select-and-image-adjust-dialogs.md)

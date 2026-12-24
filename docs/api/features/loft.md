@@ -66,7 +66,7 @@ A loft runs through two or more sections in order, smooth or ruled, open or clos
 - `point` (`{"type": "point", "point": …}`: the origin, a construction point, a vertex, a sketch point `{"sketch": "F3", "point": "p5"}` or a fixed point): only first or last (`section 2: a point can only be the first or the last section`), never in a `closed` loft (`section 1: a closed loft has no point sections`); not every section a point (`a loft needs a section that is not a point`).
 - Curve sections, surface lofts only ([Surface lofts](../topics/feature-definitions.md#surface-lofts)): `curves` (sketch curves), `edges` (a chain of a body's edges, free edges too) and `feature_curve` (a curve feature's curve).
 
-Sections of different numbers of edges are matched by the kernel. A face with holes lofts its outer boundary: the loft is solid across its holes, its `tangent` and `smooth` conditions follow the faces next to that boundary, and the body keeps its face as it is.
+Sections of different numbers of edges are matched by the kernel. A face with holes lofts its outer boundary: the loft is solid across its holes, its `tangent` and `smooth` conditions follow the faces next to that boundary, and the body keeps its face as it is. Two faces of one opening each loft their openings through as well with `keep_opening` ([Keep Opening: a loft between two faces' openings](../topics/keep-opening-a-loft-between-two-faces-openings.md)).
 
 #### Hollow lofts and holes left out
 

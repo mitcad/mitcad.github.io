@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.95.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.96.0</span></header>
 <main>
 <h1 id="the-linked-parameter-beside-a-driven-dimension">The linked parameter beside a driven dimension</h1>
 <p>A design linked for its sketches (a design of common parameters, <a href="../topics/bodies.html#designs-without-bodies-linked-for-their-sketches-and-construction-geometry">skeletons</a>) brings its sketches in as fixed geometry, without their dimensions. A driven dimension that measures a circle or an arc projected from one of them with Projection Link on names the parameter that drives that curve in the linked design: the <code>parameters</code> query gives its row <code>source_parameter</code> (the parameter's exact name there) and <code>source_component</code> (the linked component's name), and Edit Parameters shows <code>from &lt;name&gt;</code> beside the local name, in TextSecondary, with the whole text in the Name cell's tooltip (<code>d1 measures Tube_Diameter of the linked component Common</code>). The local name stays the parameter's; only it is renamed, and the dimension's value, expression and comment are as before.</p>
@@ -20,6 +20,6 @@
 <li><strong>When it is read.</strong> The design's driving dimensions are read with it: on insert, Update Link, Update All Links and Edit in Place, kept in the link's record in memory, never in the file. Opening the design reads them from the linked file when it is the revision the link holds (its digest), so projects saved by earlier versions name them too; a file that cannot be read, or that changed and was not taken, names nothing. A parameter renamed in the linked design shows its new name once the link takes the file again, also when no value changed; Undo of that Update Link shows the old one.</li>
 <li><strong>While a formula is built.</strong> The formula fields read the same two fields: an expression field's suggestions and fx list, Edit Formula's completions and the view's dimension labels show <code>from &lt;name&gt;</code> after the local name, and the help of a reference already in a formula (the field's tooltip, Edit Formula's inspected part) adds the sentence. A reference is the <code>formula_help</code> answer's <code>selection</code> when that is exactly one of its <code>tokens</code> of kind <code>name</code> (a <code>LET</code>'s own name is <code>local</code>), looked up by that name in the <code>parameters</code> answer, never by value. Only the local name is put into the formula (app/COMMANDS.md).</li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.95.0.</footer>
+<footer>Generated from the sources of MitCad 0.96.0.</footer>
 </body>
 </html>

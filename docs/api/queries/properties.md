@@ -43,6 +43,7 @@ The fields as the reference lists them; a blank Required means it does not say.
 - [Physical Properties › Volume, Area and Mass of a component](../topics/physical-properties.md#volume-area-and-mass-of-a-component)
 - [Physical Properties › How volumes and areas are computed](../topics/physical-properties.md#how-volumes-and-areas-are-computed)
 - [Center of Mass](../topics/center-of-mass.md)
+- [Mass property overrides](../topics/mass-property-overrides.md)
 - [Components and occurrences › Component commands and queries](../topics/components-and-occurrences.md#component-commands-and-queries)
 - [Component libraries › The parts list](../topics/component-libraries.md#the-parts-list)
 - [Drawings in the design › A sheet's setup](../topics/drawings-in-the-design.md#a-sheets-setup)
@@ -52,4 +53,3 @@ The fields as the reference lists them; a blank Required means it does not say.
 - [Sheets and title blocks › `edit_drawing_title_block`](../topics/sheets-and-title-blocks.md#edit_drawing_title_block)
 - [Bills of Materials](../topics/bills-of-materials.md)
 - [Import and export › URDF](../topics/import-and-export.md#urdf)
-- [Import and export › .rvt import › The .rvt import's result](../topics/import-and-export.md#the-rvt-imports-result)

@@ -30,3 +30,4 @@ No fields.
 - [Physical Properties › Placed bodies, boxes and topology](../topics/physical-properties.md#placed-bodies-boxes-and-topology)
 - [Physical Properties › How volumes and areas are computed](../topics/physical-properties.md#how-volumes-and-areas-are-computed)
 - [Center of Mass](../topics/center-of-mass.md)
+- [Mass property overrides](../topics/mass-property-overrides.md)

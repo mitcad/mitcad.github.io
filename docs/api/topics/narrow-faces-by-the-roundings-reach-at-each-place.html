@@ -7,13 +7,13 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.95.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.96.0</span></header>
 <main>
 <h1 id="narrow-faces-by-the-roundings-reach-at-each-place">Narrow faces by the rounding's reach at each place</h1>
 <p>A fillet wider than a face beside its edge takes that face away (the ways past narrow faces). A face counts as narrow only where its far edge lies within the rounding's reach at its nearest place of the edge: r tan(a / 2) there, a the angle between the faces' normals at that place, at least the radius. That reach is capped by the selection's largest reach (the largest over every edge, measured at the ends and the middle of each), which also bounds the search for the space past the far edges. A chain where a slanted cylinder runs nearly tangent into a loft at one spot reaches 6.9 mm along its faces with a rounding of 1 mm at that spot only: a face along the rest of the chain, wider than the rounding reaches beside it, is not named. Where the reach changes along the edge, the refusal's places hold the place of the edge where the rounding reaches past the far edge (a point), its detail that point. A chamfer's reach is its leg on each face.</p>
 <p>Where the geometry kernel fails with no narrow face, a fillet's error never shows the kernel's raw text. Its message says that the geometry kernel cannot build the rounding of the selected edges, with those edges as places. Where their faces meet at under 30 degrees somewhere, it names the angle and how far the rounding reaches there, that place painted. The opening clause (<code>fillet failed; </code>, <code>fillet: </code>) stays and the kernel's text goes to the detail. An exception of the kernel's own inside the fillet runs the ways round a failure and the search for a cause as any other failure.</p>
 <p>Code: <code>place_reach</code>, <code>narrow_face_where</code>, <code>past_narrow_faces</code>, <code>kernel_failure_as_error</code> and <code>kernel_text_worded</code>, <code>overflow_failure</code> with its <code>OverflowReachAt</code> and <code>reached_across</code>.</p>
 </main>
-<footer>Generated from the sources of MitCad 0.95.0.</footer>
+<footer>Generated from the sources of MitCad 0.96.0.</footer>
 </body>
 </html>

@@ -1,6 +1,6 @@
 # `build_swap_fasteners`
 
-Swaps fasteners in place for another fastener.
+Swaps fasteners in place for another fastener; a connector's keep clear of each other along elongated holes.
 
 A command of [BUILD: choosing and swapping fasteners](../topics/build-choosing-and-swapping-fasteners.md). Run as `{"cmd": "build_swap_fasteners", …}`.
 
@@ -31,7 +31,7 @@ A command of [BUILD: choosing and swapping fasteners](../topics/build-choosing-a
 
 ## Result
 
-the swapped components, their sizes, warnings and designation. model_reference {"section": "BUILD: choosing and swapping fasteners"}.
+the swapped components, their sizes, warnings and designation, and clashes with the fasteners that still touch. model_reference {"section": "BUILD: choosing and swapping fasteners"}.
 
 ## Refusals and errors
 
@@ -41,7 +41,7 @@ the swapped components, their sizes, warnings and designation. model_reference {
 
 The wood fastener of a timber frame and of a spacing set, its size and count, and fasteners of a design made from another fastener where they are. The app's Timber tool chooses them in its Frame and Spacing modes, Swap Fastener swaps them (*Timber* and *Swap Fastener*).
 
-**A frame's fastener.** `build_frame` (and a frame's `build_edit`) takes `fastener` (a wood screw or nail, *Wood fasteners*) and `fastener_count` (how many at each junction, default 2). With a row in `fastener.config` every junction gets that size (a nail `3.1x90`); without one each junction's are sized from its members, as `build_connect` sizes them. The definition keeps both: a frame laid out again drives the same fastener, size and count. The warnings are `build_connect`'s (the first ten).
+**A frame's fastener.** `build_frame` (and a frame's `build_edit`) takes `fastener` (a wood screw or nail, *Wood fasteners*) and `fastener_count` (how many at each junction, default 2). With a row in `fastener.config` every junction gets that size (a nail `3.1x90`); without one each junction's are sized from its members, as `build_connect` sizes them. The definition keeps both: a frame laid out again drives the same fastener, size and count. The warnings are `build_connect`'s (the first ten). The fasteners of all the junctions are placed together and the design is computed once for them; a frame, or a spacing set, that is cancelled while they are computed is not placed at all.
 
 **The default fastener**. The model takes the fastener it is given; without `fastener` a frame has none. The app's Timber tool sends, until the user chooses another, the library's default wood fastener: the one marked `wood.default` (*Timber parts*; `library_build_candidates` with `kind: wood` lists it first). MitCad's library marks **Wood screw, countersunk**, seated by its head's top (flush with the wood, *Seating* below), not the pan-head **Connector screw** (`head_underside`, for a metal connector's plate), which by name came first and stood proud of every default frame. Without a mark the app takes the first screw seated by its head's top.
 
@@ -58,8 +58,10 @@ The wood fastener of a timber frame and of a spacing set, its size and count, an
 - **Which can replace which.** A wood screw or nail (a `wood` block) only another wood fastener (`... is no wood screw or nail: C41 is driven into timber`); a connector's nut, screw or washer only another fastener without `wood`, and when both name slot `systems`, one that fits (`the systems do not fit: ...`). Another part is refused (`... is no fastener`).
 - **The size.** `part.config` names the row. Left out, a wood fastener at a junction is sized from the junction's members as `build_connect` sizes it (once per junction); one without a junction (a hanger's screws) and a connector's fastener take the source's default row.
 - **The warnings** of each wood fastener at its junction for the new size, as `build_connect` gives them (embedment, edges, the member's end, through), numbered by the fastener's place at its junction.
-- The answer: `swapped` (the components), `count`, `designation`, `sizes` (`[{component, config, diameter, length}]`, the diameter and length a wood fastener's) and `warnings`.
+- **Clear of each other.** A connector's fasteners move along elongated holes where the new size would touch another, in the same undo step ([A connector's fasteners keep clear of each other](../topics/a-sketchs-region-as-a-profiles-section.md#a-connectors-fasteners-keep-clear-of-each-other)).
+- The answer: `swapped` (the components), `count`, `designation`, `sizes` (`[{component, config, diameter, length}]`, the diameter and length a wood fastener's) and `warnings`; `clashes` and `notices` when a connector's fasteners still touch.
 
 ## Also described in
 
 - [BUILD: profile assemblies › Classes](../topics/build-profile-assemblies.md#classes)
+- [A sketch's region as a profile's section › A connector's fasteners keep clear of each other](../topics/a-sketchs-region-as-a-profiles-section.md#a-connectors-fasteners-keep-clear-of-each-other)

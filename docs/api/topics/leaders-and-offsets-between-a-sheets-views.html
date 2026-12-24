@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leaders and offsets between a sheet's views – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.96.0</span></header>
+<main>
+<h1 id="leaders-and-offsets-between-a-sheets-views">Leaders and offsets between a sheet's views</h1>
+<p>A sheet's <strong>links</strong> hold what two of its views show together: a design view of the model and a model space view of the 2D drafting (Plot to Sheet, Model Space View), two of either, or one of them and the sheet. A <strong>linked leader</strong> points from a symbol of the drafting at a part of the model (or the other way): a thin line from its second point to an arrowhead on its first, with its text, if it has one, beside the second. An <strong>offset</strong> places one view by another: its second point's view moves along the sheet's x or y so that the second point lies the offset's distance from the first, and stays so whenever the drawing changes (after every command, within that command's undo step: the first reference stays, the second view follows it). Two offsets of a view, one along x and one along y, hold it in place. A dimension placed between views measures them as before and moves nothing.</p>
+<p>Each point is one of:</p>
+<ul>
+<li>a <strong>design view's pick</strong> (<code>{&quot;view&quot;: 1, &quot;pick&quot;: {…}}</code>, as the <code>drawing_pick</code> query answers it, a point along a centerline too), or a click on it (<code>{&quot;view&quot;: 1, &quot;at&quot;: [x, y]}</code>: the pick nearest it); found again through the view's projection whenever it is used, so it follows the model and the view;</li>
+<li>a <strong>point of the drafting</strong> a model space view shows: a drafted item of the model space by its handle and its point there (<code>{&quot;view&quot;: 2, &quot;entity&quot;: &quot;2A&quot;, &quot;point&quot;: [x, y]}</code>, the drawing's unit), or a click on the view (<code>{&quot;view&quot;: 2, &quot;at&quot;: [x, y]}</code>: the drafting's snap point nearest it, as <code>drafting_viewport_snap</code> finds it). Block references count with the entities of their blocks. The point is kept in the item's own frame (a block reference's block, a text's insertion point, another item's lower left corner), so that it follows the item when it is moved, and a block reference's when it is turned or scaled; it must lie inside what the view shows;</li>
+<li>a <strong>point of the sheet</strong> (<code>{&quot;at&quot;: [x, y]}</code>, sheet millimetres).</li></ul>
+<p>An offset's <strong>distance</strong> is a length of its first point's space: the drafting's unit at its model space view's scale (at 1:10 a plan's 1000 mm is 100 mm on paper), the model's millimetres at a design view's scale, paper millimetres on the sheet; signed, from the first point to the second along the axis. Changing the first view's scale changes the paper distance; the second view follows. <code>drawing_link_distance</code> writes and reads it in the units and format of that space.</p>
+<p>A link whose view or item is gone, hidden, or outside what its view shows, is kept and said to be lost (<code>drawing_links</code>, the <code>drawing</code> query's sheet warnings): nothing moves and no other item is taken. An offset that cannot hold (its view kept in line with its parent along that axis, or offsets that contradict one another) is said so too.</p>
+<h2 id="add_drawing_link"><code>add_drawing_link</code></h2>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;add_drawing_link&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;sheet&quot;: 0, &quot;type&quot;: &quot;leader&quot;,
+ &quot;first&quot;: {&quot;view&quot;: 1, &quot;at&quot;: [120, 140]},
+ &quot;second&quot;: {&quot;view&quot;: 2, &quot;entity&quot;: &quot;2A&quot;, &quot;point&quot;: [10, 5]}, &quot;text&quot;: &quot;V1&quot;}
+{&quot;cmd&quot;: &quot;add_drawing_link&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;sheet&quot;: 0, &quot;type&quot;: &quot;offset&quot;,
+ &quot;first&quot;: {&quot;view&quot;: 2, &quot;entity&quot;: &quot;2A&quot;, &quot;point&quot;: [0, 0]},
+ &quot;second&quot;: {&quot;view&quot;: 1, &quot;at&quot;: [120, 140]}, &quot;axis&quot;: &quot;x&quot;, &quot;distance&quot;: 1000}</code></pre>
+<ul>
+<li><code>type</code>: <code>leader</code> or <code>offset</code>; <code>first</code> and <code>second</code> the two points as above, on views of <code>sheet</code>.</li>
+<li>A leader: <code>text</code> (optional), no <code>axis</code> or <code>distance</code>.</li>
+<li>An offset: <code>axis</code> (<code>x</code> or <code>y</code>) and <code>distance</code>; left out, the distance there is now (a view dropped in place and then held there). Its second point is on the view it moves, not on the first point's view.</li>
+<li>Refused in words: an offset of a view kept in line with its parent along that axis (a projected view beside or above it: hold it along the other axis or turn its alignment off), one held along that axis by another offset already, an offset whose first point would move with the view it moves (the view itself, a view from it, or one held to it), a point that is not found (nothing to hold on to near a click, an item gone, a point outside the view's window).</li>
+<li>One undo step, <code>Add Linked Leader</code> or <code>Add Offset</code>; the view moved by the offset with it. Answer: <code>drawing</code>, <code>sheet</code>, <code>link</code> (its id, the drawing's own, apart from its annotations' and views') and <code>entry</code> (as <code>drawing_links</code> lists it).</li></ul>
+<h2 id="edit_drawing_link"><code>edit_drawing_link</code></h2>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;edit_drawing_link&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;link&quot;: 1, &quot;distance&quot;: 1200}
+{&quot;cmd&quot;: &quot;edit_drawing_link&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;link&quot;: 2, &quot;text&quot;: &quot;&quot;}</code></pre>
+<p><code>first</code>, <code>second</code> (picked again), a leader's <code>text</code> (an empty one takes it away), an offset's <code>axis</code> and <code>distance</code>; at least one. The view moves to hold the offset as edited. One undo step, <code>Edit Linked Leader</code> or <code>Edit Offset</code>. Refused as <code>add_drawing_link</code> is, and for an axis or a distance of a leader, a text of an offset.</p>
+<h2 id="delete_drawing_link"><code>delete_drawing_link</code></h2>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;delete_drawing_link&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;link&quot;: 1}</code></pre>
+<p>Removes it; the views stay where they are. One undo step, <code>Delete Linked Leader</code> or <code>Delete Offset</code>. Answer: <code>drawing</code>, <code>sheet</code>, <code>deleted</code>.</p>
+<h2 id="drawing_links-query"><code>drawing_links</code> query</h2>
+<pre><code class="language-json">{&quot;query&quot;: &quot;drawing_links&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;sheet&quot;: 0}</code></pre>
+<p>The sheet's leaders and offsets (<code>links</code>), each as it is kept (<code>id</code>, <code>type</code>, <code>first</code>, <code>second</code>, <code>text</code>, <code>axis</code>, <code>distance</code>) with <code>ends</code> (its two points on the sheet now, sheet millimetres, <code>null</code> for one lost), an offset's <code>scale</code> (paper millimetres per unit of its distance), <code>paper</code> (its distance on the paper) and <code>measured</code> (the distance there is now, in its unit), <code>held</code> and, when it is false, <code>error</code> (why: lost, or not holding).</p>
+<h2 id="drawing_link_distance-query"><code>drawing_link_distance</code> query</h2>
+<pre><code class="language-json">{&quot;query&quot;: &quot;drawing_link_distance&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;link&quot;: 1, &quot;text&quot;: &quot;12'6\&quot;&quot;}
+{&quot;query&quot;: &quot;drawing_link_distance&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;sheet&quot;: 0,
+ &quot;first&quot;: {&quot;view&quot;: 2, &quot;entity&quot;: &quot;2A&quot;, &quot;point&quot;: [0, 0]},
+ &quot;second&quot;: {&quot;view&quot;: 1, &quot;at&quot;: [120, 140]}, &quot;axis&quot;: &quot;x&quot;}</code></pre>
+<p>An offset's distance as the space it is measured in writes it, and one typed as it is read there: of an offset of the drawing (<code>link</code>: the distance it holds), or of one to be made (<code>first</code>, <code>second</code> and <code>axis</code> as <code>add_drawing_link</code> takes them: the distance there is now). Changes nothing. Answer:</p>
+<ul>
+<li><code>distance</code>: in the offset's own measure, as the commands take it (the drafting's unit from a plan, the model's millimetres from a design view, paper millimetres from the sheet);</li>
+<li><code>shown</code>: written so that it can be typed again: from a plan in the drawing's drafting unit and length format (<code>12'-6&quot;</code>), from a design view in the design's length unit and Length Display, from the sheet as decimals of the drawing's Paper Units, else the sheet's Units, else the design's;</li>
+<li><code>unit</code>: the unit a plain number is typed in there (<code>inches</code>, <code>millimeters</code>, …);</li>
+<li><code>typed</code>, with <code>text</code>: the distance typed, in the same measure as <code>distance</code>; <code>null</code> for a text that is no length. Read as the drafting commands read a length: a number or a fraction in that unit, or feet and inches in any (<code>12'6&quot;</code>, <code>1'-6 1/2&quot;</code>, <code>6&quot;</code>), signed.</li></ul>
+<p>Refused for a leader, which has no distance, and where a point is not found.</p>
+<h2 id="drafting_viewport_snap-query"><code>drafting_viewport_snap</code> query</h2>
+<pre><code class="language-json">{&quot;query&quot;: &quot;drafting_viewport_snap&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;view&quot;: 2, &quot;at&quot;: [150, 120]}</code></pre>
+<p>The point of the drafting a click on a model space view takes, as a link's point does: the nearest end, middle, centre, quadrant, node, crossing or insertion point of the drafting it shows (the entities of block references too) within <code>aperture</code> paper millimetres (2 when left out). Answer: <code>entity</code> (the drafted item's handle; a block reference's own for a point of its block; <code>null</code> where nothing is near), <code>point</code> (the model space point, the drawing's unit), <code>at</code> (where it is on the sheet) and <code>snap</code> (its object snap). Refused for a view that shows no drafting.</p>
+<p>A model space view is placed by one of its points too: <code>anchor</code> (<code>{&quot;model&quot;: [x, y], &quot;at&quot;: [x, y]}</code>) of <code>drafting_add_viewport</code> and <code>drafting_edit_viewport</code> puts that point of the model space on that sheet point, instead of the view's middle on <code>place</code> (<a href="../topics/2d-drafting-the-model-space-on-a-sheet.html">the model space on a sheet</a>). It places once: the view can be moved freely afterwards, unless an offset holds it.</p>
+<p>The application: app/COMMANDS.md.</p>
+<h2 id="circles-seen-tilted">Circles seen tilted</h2>
+<p>A circle or an arc whose plane is neither square to the line of sight nor along it (any circle of an isometric view that is not square to it, a hole in an inclined face) is drawn as an ellipse, or an arc's part of one, and seen as that ellipse (<code>SeenEllipse</code>; a plane within 1e-4 of the line of sight, as a sine, is edge on):</p>
+<ul>
+<li><strong>Picked</strong> on the ellipse, all the way round, within the reach of an edge (<a href="../topics/annotations-on-drawing-views.html#what-a-click-picks">What a click picks</a>); an arc only where it is drawn. A click inside the ellipse, on its long axis too, is not on it.</li>
+<li><strong>Marked</strong> by the ellipse: <code>drawing_pick</code> answers <code>&quot;seen&quot;: &quot;circle&quot;</code> and one item, <code>{&quot;polyline&quot;: [[x, y], …], &quot;closed&quot;, &quot;pen&quot;}</code>: points of the outline whose chords lie within 0.01 mm of paper of it, <code>closed</code> true for a whole circle (its first point is not repeated) and false for an arc, from one end to the other. Its centre is not among the <code>items</code>.</li>
+<li><strong>Leaders</strong> (a note's or a balloon's arrow, a datum label's triangle) stand on the outline, at its point nearest the click, and slide along it.</li>
+<li><strong>Radii and diameters</strong> keep the circle's true size and lie along the ellipse's long axis, where the diameter is seen at full length. A tangent or an extreme point of it is an end of that axis.</li>
+<li><strong>Edit Line</strong> finds the ellipse's lines as the edge's.</li>
+<li>It counts by its centre in a centerline, makes no angle, and takes no crossing with another edge.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.96.0.</footer>
+</body>
+</html>

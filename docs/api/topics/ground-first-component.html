@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ground first component – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.96.0</span></header>
+<main>
+<h1 id="ground-first-component">Ground first component</h1>
+<p>Preferences › Design › Ground first component (off by default) grounds the first component of a design, so that it is not dragged away from the design origin by mistake. Two places use it:</p>
+<ul>
+<li><strong>A new design</strong> made with it starts with its Component1:1 grounded, as its initial state: no undo step, not modified, and still as empty as a new design (<code>has_content</code> is false, so an import into it asks nothing). The presets that start with the root alone (Assembly, Component, Drawing Only, an own preset) have nothing to ground.</li>
+<li>One undo step takes back both. An occurrence the edit only moved into the root, one placed beside another occurrence of the root or inside another component, and every later one stay as they are. <code>ground_occurrence</code> frees it as any other.</li>
+<li><strong>Not the Build tab's commands</strong> (<code>build_place</code> and the other <code>build_…</code> commands, <code>add_casework</code>, <code>add_gear_drive</code>): they ground what they place by their own rule, the flag on or off. The first part placed without <code>at.geometry</code> is grounded; one on a plane, a point or a face is held by its joint and follows it; a timber frame, a casework and a gear drive are not grounded.</li></ul>
+<p>The flag is runtime context of the document (<code>ground_first_component</code>), never saved or undone, off by default. The application sets it for the whole process with the bridge's <code>set_ground_first_component(on)</code> (at start and when the preference changes); each document <code>command</code> then takes it, except a file's import (<code>import_f3d</code> and the others the memory guard knows as imports, and <code>import_file</code>), which replays the file's design as it is. Opened designs are not changed by it.</p>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;new_design&quot;, &quot;path&quot;: &quot;Bracket.mitcad&quot;, &quot;units&quot;: &quot;mm&quot;, &quot;ground_first&quot;: true}</code></pre>
+<p>A move of the grounded occurrence is refused as for any grounded one (<code>Component1:1 is grounded</code>).</p>
+</main>
+<footer>Generated from the sources of MitCad 0.96.0.</footer>
+</body>
+</html>

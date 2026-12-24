@@ -78,6 +78,7 @@ changed (the parameters whose values changed).
 - [Values › Refused expressions in words](../topics/values.md#refused-expressions-in-words)
 - [Commands](../topics/commands.md)
 - [Commands › Timeline and parameters](../topics/commands.md#timeline-and-parameters)
+- [Scripts](../topics/scripts.md)
 - [Parameters › Parameter limits](../topics/parameters.md#parameter-limits)
 - [Parameters › Allowed values](../topics/parameters.md#allowed-values)
 - [Parameters › Text parameters](../topics/parameters.md#text-parameters)
@@ -93,4 +94,3 @@ changed (the parameters whose values changed).
 - [Profiles › A whole sketch text as one profile](../topics/profiles.md#a-whole-sketch-text-as-one-profile)
 - [Feature definitions › envelope › Envelope's box shape](../topics/feature-definitions.md#envelopes-box-shape)
 - [Lines of linked designs read again in an edit](../topics/lines-of-linked-designs-read-again-in-an-edit.md)
-- [BUILD: profile assemblies › A part's automatic name](../topics/build-profile-assemblies.md#a-parts-automatic-name)

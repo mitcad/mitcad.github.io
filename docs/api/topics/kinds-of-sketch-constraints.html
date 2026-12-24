@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.95.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.96.0</span></header>
 <main>
 <h1 id="kinds-of-sketch-constraints">Kinds of sketch constraints</h1>
 <h2 id="coincident-of-a-point-and-a-circle-an-arc-or-an-ellipse">Coincident of a point and a circle, an arc or an ellipse</h2>
@@ -36,6 +36,7 @@
 <li>Two lines: each end of one is opposite an end of the other, the ends paired as they are nearest when the constraint is added (four degrees of freedom). Two endpoint pairs constrained one by one give the same relation; the lines' Symmetry about the same center after them is then refused as over-constraining.</li>
 <li>Two circles: the centers opposite and the radii equal; two arcs: the centers and the starts opposite, the end in the turned direction (a half turn keeps an arc's direction, so a start pairs with the other's start). With <code>radii: false</code>, chosen as for a line (see <a href="../topics/kinds-of-sketch-constraints.html#symmetry-of-circles-with-fixed-radii">Symmetry of circles with fixed radii</a>) when other constraints fix both radii already, only the centers and the end directions.</li>
 <li>Two arcs: an arc's end (without <code>radii</code> also its start) is held by its direction from the center, as the wrapped oriented angle to the turned direction. It has no solution at the opposite direction, so a drag that turns one arc's end by more than a quarter turn at once does not flip the other arc's end to the far side of its circle.</li>
+<li>An ellipse's or elliptical arc's own point is a center too: the end of its major axis (its <code>major</code> point) or a point held on it by a Coincident. The point goes to the middle of the two and the ellipse changes its size to follow. Where the point was held on the line between the two, the Symmetry implies that Coincident, which goes in its favour (<code>implied_removed</code>). A radius dimension of the ellipse, or anything else that keeps the point off the middle, refuses the Symmetry and is named and listed as in every conflict.</li>
 <li>Refused: a center that is one of the two points (<code>an entity is constrained to itself</code>), a curve other than a line as <code>axis</code>, two curves of different kinds, ellipses and splines (as about a line).</li>
 <li>Merging the two points of a Symmetry about a center makes the point coincident with the center. The conflict and partly-redundant texts name it &quot;the Symmetry between two points about a point&quot;.</li>
 <li><code>sketch3d.convert</code> keeps a Symmetry about a point as an in-plane relation of the sketch plane (listed in <code>kept</code> and <code>in_plane</code>): the pairs stay a half turn apart about the center when the 3D sketch's points are dragged, and <code>sketch3d.convert_to_2d</code> gives the same <code>symmetric</code> constraints back. A Symmetry about a line's or an arc's midpoint (<code>c4:mid</code>) is refused as every relation on a midpoint is: &quot;hold a point there with Midpoint before the conversion&quot;.</li>
@@ -73,6 +74,6 @@
 {&quot;cmd&quot;: &quot;sketch.add_dimension&quot;, &quot;sketch&quot;: &quot;F1&quot;, &quot;dimension&quot;: {&quot;type&quot;: &quot;handle_angle&quot;, &quot;handle&quot;: &quot;c4:p2:after&quot;, &quot;to&quot;: &quot;c4:p1:after&quot;}, &quot;value&quot;: &quot;60 deg&quot;}</code></pre>
 <p>In the application the Dimension tool and the constraint tools (Horizontal, Vertical, Parallel, Perpendicular, Equal) show and pick the handles of every editable Fit Point Spline as they pick lines: one handle gives a length, a handle and a line or another handle an angle; the labels and glyphs sit on the handle.</p>
 </main>
-<footer>Generated from the sources of MitCad 0.95.0.</footer>
+<footer>Generated from the sources of MitCad 0.96.0.</footer>
 </body>
 </html>

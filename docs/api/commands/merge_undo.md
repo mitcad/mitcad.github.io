@@ -55,3 +55,4 @@ undo_depth.
 - [Import and export › Design files of other formats as components](../topics/import-and-export.md#design-files-of-other-formats-as-components)
 - [Materials › Material targets](../topics/materials.md#material-targets)
 - [Comments](../topics/comments.md)
+- [2D drafting: the Quick Select and Image Adjust dialogs](../topics/2d-drafting-the-quick-select-and-image-adjust-dialogs.md)

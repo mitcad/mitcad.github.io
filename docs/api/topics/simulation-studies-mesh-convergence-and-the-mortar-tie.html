@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulation studies: mesh convergence and the mortar tie – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.96.0</span></header>
+<main>
+<h1 id="simulation-studies-mesh-convergence-and-the-mortar-tie">Simulation studies: mesh convergence and the mortar tie</h1>
+<p>Mesh convergence and the mortar tie.</p>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;edit_simulation_study&quot;, &quot;name&quot;: &quot;Bracket&quot;,
+ &quot;convergence&quot;: {&quot;refinement&quot;: &quot;local&quot;, &quot;watch&quot;: &quot;max_von_mises&quot;,
+                 &quot;tolerance&quot;: 0.02, &quot;max_solves&quot;: 5}}</code></pre>
+<ul>
+<li><strong>Mesh convergence</strong> (<code>convergence</code> of a static or thermal stress study, left out when off): <code>refinement</code> (<code>global</code>, the default: every size times 0.7 for each new mesh, the largest and smallest element, the local sizes, the arc an element spans on a curved face, the elements along the body's short edges and in thin tubes, and the growth between them; <code>local</code>: where the Zienkiewicz–Zhu estimate finds the error large, boxes around those elements with the sizes that halve the estimated error, kept for the meshes after), <code>watch</code> (<code>max_von_mises</code>, the default; <code>max_displacement</code>; <code>probe</code>: the von Mises stress at <code>probe</code>, a point in mm), <code>tolerance</code> (the watched value has settled when it changes less than this share between two solves; 0.02 when left out), <code>max_solves</code> (2 to 10, the first included; 5 when left out). In a command <code>true</code> turns it on with its defaults (or the settings it had) and <code>false</code> turns it off. Refused in words: on a study that is neither (<code>Bracket: mesh convergence is for static and thermal stress studies</code>), a tolerance outside 0 to 100 %, a number of solves outside 2 to 10, a probe without its point or a point without the probe. The setting is part of the results' key.</li>
+<li><strong>In the solve</strong> the bodies are meshed and solved, meshed again finer from their surfaces and solved again until the watched value of every load case settles or the solves run out; a thermal stress study's temperatures are solved again on each mesh. With <code>global</code> a stress counts as settled only when the elements round its place did become smaller. The results are the last solve's; <code>simulation_results</code> (and the solve's answer) adds <code>convergence</code>: <code>refinement</code>, <code>watch</code>, <code>probe</code>, <code>tolerance</code>, <code>load_case</code> (the one that changed the most, whose values <code>steps</code> gives; null when the study has one), <code>converged</code>, <code>left</code> (about how much more still finer meshes would change the value, a share, by its last two changes; null when they do not tell), <code>stopped</code> (why no finer mesh could be made or solved, the results then being the last mesh's that was; else null), <code>rising</code> (the watched value kept rising in the last two refinements without its change shrinking: a stress singularity, a re-entrant corner or a point load, whose peak does not converge; read the results away from it) and <code>steps</code>, each solve's <code>nodes</code>, <code>elements</code>, <code>dofs</code>, <code>value</code> (MPa or mm), <code>change</code> (the share it changed from the solve before; null for the first), <code>refined</code> (the size of the elements round the value's place against theirs in the solve before; null for the first, a displacement and <code>local</code>) and <code>error</code> (the estimated relative error in the energy norm: of the energy of the whole mesh, not of a stress, and often about a third too low). The mesh's checks in <code>mesh</code> are the last mesh's. A study of bodies given already meshed cannot converge (<code>Bracket: mesh convergence needs the geometry of body Bracket to mesh it again</code>).</li>
+<li><strong>The mortar tie</strong> of bonded contacts: the slave side equals the master side in an integral sense, <code>∫ ψ_j (u_s − u_m) dΓ = 0</code> for every slave node, with the dual basis <code>ψ</code> of the slave faces' quadratic shape functions (transformed so that every one integrates to a positive value), integrated exactly on the pieces each slave triangle and the master triangles projected into its plane cut each other into. Each slave node whose faces the master side covers (at least half of them) follows a sparse combination of master nodes, eliminated as before. A uniform stress passes non-matching meshes exactly (the patch test). Where the master side covers a slave triangle in part (a lap joint's edge between the mesh lines), <code>ψ</code> is dual on the covered part, so that a rotation passes too and the tie keeps the forces' moments.</li>
+<li>Not in every check.</li></ul>
+<div class="table"><table>
+<thead><tr><th>Extends</th><th>Fields</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>add_simulation_study</code>, <code>edit_simulation_study</code></td><td>also <code>convergence</code> (the settings above, <code>true</code> or <code>false</code>)</td><td>as above</td></tr>
+<tr><td><code>simulation_results</code>, <code>solve_simulation_study</code></td><td>as before</td><td>also <code>convergence</code> when the study was solved with it</td></tr>
+</tbody></table></div>
+</main>
+<footer>Generated from the sources of MitCad 0.96.0.</footer>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keep Opening: a loft between two faces' openings – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.96.0</span></header>
+<main>
+<h1 id="keep-opening-a-loft-between-two-faces-openings">Keep Opening: a loft between two faces' openings</h1>
+<pre><code class="language-json">{&quot;type&quot;: &quot;loft&quot;, &quot;operation&quot;: &quot;new_body&quot;, &quot;tangent_edges&quot;: &quot;merge&quot;, &quot;keep_opening&quot;: true,
+ &quot;end_condition&quot;: {&quot;type&quot;: &quot;tangent&quot;, &quot;weight&quot;: 1},
+ &quot;sections&quot;: [{&quot;type&quot;: &quot;face&quot;, &quot;body&quot;: &quot;F2.b0&quot;, &quot;face&quot;: &quot;F4:split&quot;},
+              {&quot;type&quot;: &quot;face&quot;, &quot;body&quot;: &quot;F4.b0&quot;, &quot;face&quot;: &quot;F4:split&quot;}]}</code></pre>
+<p><code>keep_opening</code> (left out: false) makes a solid loft between two faces of one opening each hollow, as two sketch rings are (<a href="../topics/feature-definitions.html#hollow-lofts-and-holes-left-out">Hollow lofts and holes left out</a>): the faces' outer boundaries are lofted into the outside, their openings into a passage through it, and the passage is cut out of the outside. Without it a face lofts its outer boundary, solid across its opening (<a href="../topics/feature-definitions.html#loft-sections">Loft sections</a>), as lofts saved before it do. A tube split in two whose one half is turned about an outer edge of the split, lofted from one split face to the other, so bridges the bend with a passage all the way through.</p>
+<ul>
+<li><strong>Sections:</strong> exactly two, each a <code>face</code> (<code>section 1: keeping the opening needs a face of a body</code>; <code>sections 1, 2 and 3: keeping the opening needs exactly two sections</code>), each planar with one opening; the kernel names the face that is not (<code>section 2: keeping the opening needs a planar face</code>, <code>section 2: the face has no opening to keep</code>, <code>section 2: the face has more than one opening; keeping the opening needs one</code>), so an earlier edit that fills or splits an opening fails the loft there instead of filling it.</li>
+<li><strong>Ends:</strong> both free, or <code>tangent</code> (to the faces next to the section, no <code>face</code> of its own) at the first or the last section; any other combination is refused (<code>keeping the opening takes free ends or a tangent end at one of them</code>). A Tangent end continues the outer walls across the outer boundary and the opening's walls across the opening: the loft leaves (or arrives) tangent to both. Each point's takeoff is <code>weight</code> times the distance from that point to its corresponding point on the other section (not the mean distance between the sections' corresponding vertices that a face loft's Tangent end takes), and the free end's rule (<a href="../topics/feature-definitions.html#loft-end-conditions">Loft end conditions</a>) is measured the same way; so two faces turned about an edge they share loft into the faces' shape scaled from that edge at every place along the loft, and the passage stays inside the walls all the way. <code>ruled</code> goes with free ends.</li>
+<li><strong>Not with:</strong> <code>surface</code> (<code>a surface loft has no opening to keep</code>), <code>closed</code>, <code>rails</code> or <code>centerline</code> (<code>keeping the opening needs an open loft without rails or a center line</code>).</li>
+<li><strong>An edge the faces share:</strong> where both sections run along one edge (the edge a half was turned about), the loft has no side face there: the caps meet along the edge, and nothing reaches out past it. The passage must stay inside the walls between the sections, else the loft fails (<code>the loft's opening runs through its outer wall between the sections</code>).</li>
+<li><strong>Faces:</strong> <code>side(E{…})</code> after the first section's edges, the outer boundary's and the opening's (none for a shared edge), and the caps <code>start(&lt;face&gt;)</code> and <code>end(&lt;face&gt;)</code>, each a ring of the face's outline and opening. The source bodies stay as they are.</li></ul>
+<p>The panel's Loft has <strong>Keep Opening</strong> below <strong>Profiles</strong> (app/COMMANDS.md).</p>
+</main>
+<footer>Generated from the sources of MitCad 0.96.0.</footer>
+</body>
+</html>

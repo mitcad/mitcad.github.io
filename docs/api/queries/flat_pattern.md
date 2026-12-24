@@ -56,4 +56,5 @@ Measure shows them under Bodies as the group **Body 1: Flat Pattern** with **Tot
 - [Picks on drawing views › Edges and faces stored as splines](../topics/picks-on-drawing-views.md#edges-and-faces-stored-as-splines)
 - [Tangent lines of a Flat Pattern view](../topics/tangent-lines-of-a-flat-pattern-view.md)
 - [Annotations on drawing views › Picks on drawing views › What a click picks](../topics/annotations-on-drawing-views.md#what-a-click-picks)
+- [A quote package for a manufacturing service](../topics/a-quote-package-for-a-manufacturing-service.md)
 - [Tear slits in Flat Pattern views](../topics/tear-slits-in-flat-pattern-views.md)

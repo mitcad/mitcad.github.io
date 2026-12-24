@@ -33,4 +33,5 @@ undo step `Hide Sketches` / `Show Bodies` / `Hide Construction` / `Hide Annotati
 ## Also described in
 
 - [Joints › Joints drawn in the view](../topics/joints.md#joints-drawn-in-the-view)
+- [An occurrence's origin drawn by its eye](../topics/an-occurrences-origin-drawn-by-its-eye.md)
 - [Mount frames › Origins of inserted components](../topics/mount-frames.md#origins-of-inserted-components)

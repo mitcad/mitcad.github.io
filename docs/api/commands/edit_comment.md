@@ -61,3 +61,4 @@ changed (false when nothing changes), and attachments (the new images' ids) when
 ## Also described in
 
 - [Comments](../topics/comments.md)
+- [Project and Design Instructions › AI assistant content: what an assistant may read](../topics/project-and-design-instructions.md#ai-assistant-content-what-an-assistant-may-read)

@@ -13,7 +13,7 @@ A command of [Mount Component: a shaft into a hole](../topics/mount-component-a-
 | `clearance` | number or string | mm or rad |  | no | How much smaller than the hole the shaft may be without a warning, mm (0.5 when left out): a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters ("40 mm", "w / 2", "90 deg") |
 | `depth` | number or string | mm or rad |  | no | How far the tip goes into the hole past its mouth, mm; negative: out of it; 0 (flush) when left out: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters ("40 mm", "w / 2", "90 deg") |
 | `flip` | boolean |  | `false` | no | The round face's other end into the hole |
-| `hole` | object |  |  | no | The hole: {"occurrence" (the path from the Build host to the hole's component, "" for the host's own bodies), "geometry" (the hole's round face or its rim), "point" (the click in the Build host, which picks the end of a hole open at both ends)}; an edit keeps its record's when left out |
+| `hole` | object |  |  | no | The hole: {"occurrence" (the path from the Build host to the hole's component, "" for the host's own bodies), "geometry" (the hole's round face, its rim or the joint origin of its mount frame) or "frame" (the name of its mount frame), "point" (the click in the Build host, which picks the end of a hole open at both ends)}; an edit keeps its record's when left out |
 | `joint` | one of `revolute`, `rigid` |  |  | no | revolute (the shaft turns freely about its axis, the default) or rigid |
 | `point` | array of number |  |  | no | The preview's only; the command refuses it |
 | `shaft` | object |  |  | no | The shaft's round face on the component ({"body", "face"}); left out: its shaft mount frame, or in an edit the face its record keeps |
@@ -59,3 +59,4 @@ as `build_mount`'s: `component`, `occurrence`, `joint`, empty `points`, `holes` 
 
 - [Mount Component](../topics/mount-component.md)
 - [Mount Component: a shaft into a hole](../topics/mount-component-a-shaft-into-a-hole.md)
+- [Placing on a hole frame](../topics/placing-on-a-hole-frame.md)

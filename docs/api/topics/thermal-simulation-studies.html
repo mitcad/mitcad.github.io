@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thermal simulation studies – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.96.0</span></header>
+<main>
+<h1 id="thermal-simulation-studies">Thermal simulation studies</h1>
+<p>A thermal study is steady unless it has <code>over_time</code> (<a href="../topics/thermal-studies-over-time.html">below</a>). Two more <code>kind</code>s of the studies above, with the same commands, queries, results folder and undo:</p>
+<ul>
+<li><strong><code>thermal</code>:</strong> steady conduction on the same quadratic tetrahedra, under the study's <code>thermal</code> conditions; it takes no supports, loads or load cases. Each body's material needs its thermal conductivity (<code>thermal_conductivity</code>, <a href="../topics/material-properties.html">Material properties</a>).</li>
+<li><strong><code>thermal_stress</code>:</strong> a static study (supports, loads and load cases as above) whose bodies also expand by <code>α (T − T_ref)</code>: the thermal strain combined with the structural loads, in every load case. Its <code>temperatures</code> say where <code>T</code> comes from: <code>{&quot;study&quot;: &quot;Heat&quot;}</code> (a thermal study of the design: its conditions solved again on this study's mesh, its materials' conductivities) or <code>{&quot;uniform&quot;: 120}</code> (°C, every body), and <code>reference</code> (°C, the strain-free temperature, default 20). Each body's material needs its elastic values and its coefficient of thermal expansion (<code>thermal_expansion</code>); it needs no loads.</li></ul>
+<pre><code class="language-json">{&quot;name&quot;: &quot;Heat&quot;, &quot;kind&quot;: &quot;thermal&quot;, &quot;bodies&quot;: [{&quot;body&quot;: &quot;F1.b0&quot;}],
+ &quot;materials&quot;: [{&quot;body&quot;: &quot;F1.b0&quot;, &quot;material&quot;: &quot;shop_steel&quot;}],
+ &quot;thermal&quot;: [
+   {&quot;name&quot;: &quot;Hot&quot;, &quot;faces&quot;: [&quot;F1:side3&quot;], &quot;type&quot;: &quot;temperature&quot;, &quot;temperature&quot;: 100},
+   {&quot;name&quot;: &quot;Air&quot;, &quot;faces&quot;: [&quot;F1:side1&quot;], &quot;type&quot;: &quot;convection&quot;, &quot;coefficient&quot;: 25, &quot;ambient&quot;: 20},
+   {&quot;name&quot;: &quot;Sun&quot;, &quot;faces&quot;: [&quot;F1:top&quot;], &quot;type&quot;: &quot;heat_flux&quot;, &quot;flux&quot;: 800},
+   {&quot;name&quot;: &quot;Coil&quot;, &quot;type&quot;: &quot;heat_generation&quot;, &quot;power&quot;: 50000, &quot;bodies&quot;: [&quot;F1.b0&quot;]},
+   {&quot;name&quot;: &quot;Glow&quot;, &quot;faces&quot;: [&quot;F1:side0&quot;], &quot;type&quot;: &quot;radiation&quot;, &quot;emissivity&quot;: 0.9, &quot;ambient&quot;: 20}]}
+{&quot;name&quot;: &quot;Expansion&quot;, &quot;kind&quot;: &quot;thermal_stress&quot;, &quot;bodies&quot;: [{&quot;body&quot;: &quot;F1.b0&quot;}],
+ &quot;supports&quot;: [{&quot;name&quot;: &quot;Wall&quot;, &quot;faces&quot;: [&quot;F1:side3&quot;], &quot;type&quot;: &quot;fixed&quot;}],
+ &quot;temperatures&quot;: {&quot;study&quot;: &quot;Heat&quot;, &quot;reference&quot;: 20}}</code></pre>
+<ul>
+<li><strong>Thermal conditions</strong> (<code>name</code>, <code>type</code>, and the entities): <code>temperature</code> (faces, edges or vertices held at <code>temperature</code>, °C); <code>heat_flux</code> (faces, <code>flux</code> W/m² into the bodies, negative out); <code>heat_generation</code> (no entities: <code>power</code> W/m³ in <code>bodies</code>, uids, every body of the study when left out); <code>convection</code> (faces, <code>coefficient</code> W/(m²·K) above 0, <code>ambient</code> °C: <code>h (T − T∞)</code> leaves each face); <code>radiation</code> (faces, <code>emissivity</code> above 0 and at most 1, <code>ambient</code> °C: <code>ε σ (T⁴ − T∞⁴)</code> in kelvins leaves each face, nonlinear, solved by Newton's method to a change below 1e-10 of the largest absolute temperature, at most 50 iterations). Faces with no condition are insulated. Names are unique in the study; temperatures above absolute zero.</li>
+<li><strong>Units:</strong> temperatures °C, the conductivity W/(m·K), fluxes W/m², heat W (the solver works in mm and mW: 1 W/m² is 0.001 mW/mm²).</li>
+<li><strong>Check</strong> (<code>simulation_check</code>), besides the faces, edges and vertices the conditions name: a thermal study's body without a conductivity (<code>body Body1: thermal conductivity not given for Steel</code>), a study without conditions or without a fixed temperature, convection or radiation (then its temperature is not determined); a thermal stress study's body without its elastic values or its expansion, its temperatures' study gone or of another kind (<code>there is no thermal study Heat to take the temperatures from</code>), that study's conditions on faces this study's bodies do not have (<code>the temperatures' study Heat: Hot: face F9:top is on none of the study's bodies</code>), a study without supports. <code>add_simulation_study</code> and <code>edit_simulation_study</code> refuse a <code>temperatures.study</code> that names no thermal study, thermal conditions on another kind, supports or loads on a thermal study, and a thermal stress study without <code>temperatures</code> (<code>uniform</code> or <code>study</code>, not both).</li>
+<li><strong>Commands:</strong> <code>add_simulation_study</code> and <code>edit_simulation_study</code> take <code>thermal</code> (the conditions) and <code>temperatures</code>; <code>edit_simulation_study</code> also <code>kind</code> (changing a study to another kind drops <code>temperatures</code> unless it becomes a thermal stress study; its parts must suit the new kind).</li>
+<li><strong>Key:</strong> a thermal or thermal stress study's results key also follows each body's conductivity and expansion, the conditions solved and the key of the thermal study its temperatures come from: changing that study puts the thermal stress study's results out of date.</li>
+<li><strong>Results</strong> (<code>simulation_results</code>, the solve's answer): <code>units</code> adds <code>temperature</code> (°C), <code>heat_flux</code> (W/m²) and <code>heat</code> (W); <code>thermal</code> (null for a static study and a thermal stress study at one temperature) holds <code>min_temperature</code> and <code>max_temperature</code> (each <code>value</code>, <code>at</code>), <code>max_heat_flux</code> (<code>value</code> W/m², <code>at</code>), <code>heat</code> (per condition its <code>condition</code> and the <code>heat</code> W flowing into the bodies through it; a fixed temperature's is the balance at its nodes, and the heats sum to zero) and <code>iterations</code> (Newton's, 1 without radiation). A thermal study has no <code>cases</code>; a thermal stress study's cases are static results whose stresses are those of the strain less the thermal strain (the strains are the total ones). A probe (<code>at</code>) adds <code>temperature</code> and <code>heat_flux</code>.</li>
+<li><strong>Field</strong> (<code>simulation_field</code>): <code>quantity</code> <code>temperature</code> (°C, the default of a thermal study), <code>heat_flux</code> (its size, W/m², averaged at the nodes), <code>heat_flux_x</code>, <code>heat_flux_y</code>, <code>heat_flux_z</code>; undeformed, <code>load_case</code> null. A study without temperatures refuses them in words.</li>
+<li><strong>VTK file:</strong> a thermal study's <code>vtk</code> holds <code>temperature</code> and <code>heat_flux</code> (W/m²) at the nodes; a thermal stress study's is its load case's, as a static study's.</li>
+<li><strong>Results file:</strong> version 3 of the results format adds the heat conduction's results after the load cases (results of the earlier versions have another key and are solved again).</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.96.0.</footer>
+</body>
+</html>

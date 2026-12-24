@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A quote package for a manufacturing service – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.96.0</span></header>
+<main>
+<h1 id="a-quote-package-for-a-manufacturing-service">A quote package for a manufacturing service</h1>
+<p><code>export_quote_package</code> writes one Zip of what a manufacturing service's online quote needs of the bodies: <code>{&quot;cmd&quot;: &quot;export_quote_package&quot;, &quot;path&quot;: &quot;vise.zip&quot;, &quot;bodies&quot;: [&quot;Jaw&quot;], &quot;process&quot;: &quot;machining&quot;, &quot;formats&quot;: [&quot;step&quot;, &quot;pdf&quot;], &quot;max_bytes&quot;: 100000000}</code>. It is not an undo step and changes nothing in the design.</p>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>path</code></td><td>the <code>.zip</code> file, written over; whole or not at all</td></tr>
+<tr><td><code>bodies</code></td><td>the bodies to send, by uid or name, each once</td></tr>
+<tr><td><code>process</code></td><td><code>machining</code> (the default): solids; <code>sheet_metal</code>: sheet-metal bodies, with their Flat Patterns</td></tr>
+<tr><td><code>formats</code></td><td>the formats the service takes, of <code>step</code>, <code>pdf</code> and <code>dxf</code>; all three when left out. <code>step</code> is required</td></tr>
+<tr><td><code>max_bytes</code></td><td>the Zip must be smaller than this; no limit when left out</td></tr>
+<tr><td><code>title</code></td><td>the title of a drawing that has none, as <code>export_drawing</code>'s</td></tr>
+</tbody></table></div>
+<p><strong>The files</strong>, in this order in the Zip:</p>
+<ul>
+<li>a STEP file of each body, in millimeters, in its own component's coordinates: a body placed many times is one part. It is named after the body; characters that file systems refuse become dashes, and a second body of the same name gets <code>Jaw (2).step</code>;</li>
+<li>with <code>sheet_metal</code> and <code>dxf</code>, each body's Flat Pattern as DXF (<code>export_flat_pattern_dxf</code>) in millimeters, named as its STEP file;</li>
+<li>with <code>pdf</code>, the drawings of the bodies. A sheet goes along when its views show at least one of the bodies and no other body, and none is a view of another design. When every sheet of a drawing does, the drawing is one PDF, else each such sheet is one. The only PDF of one body is named as its STEP file (<code>Jaw.pdf</code>); one of several is <code>&lt;body&gt; &lt;drawing&gt;</code> and a drawing of several bodies <code>&lt;drawing&gt;</code>, with the sheet's name after it for a sheet written alone. Cut sheets are not sent.</li></ul>
+<p><strong>Refused in words</strong>, and then no file is written: no body, an open surface, a mesh, an empty body, with <code>sheet_metal</code> a body that is not sheet metal (each with the body's box as the place), and a Zip that would not be smaller than <code>max_bytes</code>.</p>
+<p><strong>The answer:</strong> <code>path</code>, <code>size</code> (bytes) and <code>files</code>, each with its <code>name</code> in the Zip and its <code>kind</code>: <code>step</code> and <code>flat_pattern</code> with <code>body</code>, <code>drawing</code> with <code>drawing</code> (uid) and, for a sheet written alone, <code>sheet</code> (index).</p>
+<p>Which service it is the model does not know: the application's table of services gives the process, the formats and the limit (Send to a manufacturing service).</p>
+</main>
+<footer>Generated from the sources of MitCad 0.96.0.</footer>
+</body>
+</html>

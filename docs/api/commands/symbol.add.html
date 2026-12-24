@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>symbol.add – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.96.0</span></header>
+<main>
+<h1 id="symboladd"><code>symbol.add</code></h1>
+<p>Export as Symbol: saves 2D geometry of a sketch (sketch and items) or of a drawing (drawing, sheet and handles) in a symbol library, where it is found by its name, group and search words and placed again with symbol.place. What was drawn stays as it is. One undo step for This Design; My Library is outside the design's undo.</p>
+<p>A command of <a href="../topics/the-symbol-library.html">The Symbol Library</a>. Run as <code>{&quot;cmd&quot;: &quot;symbol.add&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>name</code></td><td>string</td><td></td><td></td><td>yes</td><td>The symbol's name, unique in its library (any case)</td></tr>
+<tr><td><code>base</code></td><td>array of number</td><td></td><td></td><td>no</td><td>The base point, in the selection's coordinates; its middle when left out</td></tr>
+<tr><td><code>drawing</code></td><td>string</td><td></td><td></td><td>no</td><td>A drawing, by id (D1) or name</td></tr>
+<tr><td><code>group</code></td><td>string</td><td></td><td></td><td>no</td><td>Its group; / makes a subgroup. Left out, a replaced symbol keeps its own</td></tr>
+<tr><td><code>handles</code></td><td>array of string</td><td></td><td></td><td>no</td><td>The drawing's entities</td></tr>
+<tr><td><code>items</code></td><td>array of string</td><td></td><td></td><td>no</td><td>The sketch's points, curves and texts (p3, c4, t5)</td></tr>
+<tr><td><code>library</code></td><td>one of <code>design</code>, <code>my</code></td><td></td><td></td><td>no</td><td>This Design's library (design) or My Library (my)</td></tr>
+<tr><td><code>replace</code></td><td>boolean</td><td></td><td></td><td>no</td><td>Replaces the library's symbol of that name, refused else; symbols placed before do not change</td></tr>
+<tr><td><code>sheet</code></td><td>integer</td><td></td><td></td><td>no</td><td>A sheet of the drawing (from 0): its paper space; left out, the model space</td></tr>
+<tr><td><code>size</code></td><td>one of <code>true</code>, <code>paper</code></td><td></td><td></td><td>no</td><td>true (the default, or the replaced symbol's own): drawn at its real size; paper: the same size on paper at every scale</td></tr>
+<tr><td><code>sketch</code></td><td>string</td><td></td><td></td><td>no</td><td>A 2D sketch's feature id (F1)</td></tr>
+<tr><td><code>words</code></td><td>string</td><td></td><td></td><td>no</td><td>Search words besides the name. Left out, a replaced symbol keeps its own</td></tr>
+</tbody></table></div>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;base&quot;: [
+    0,
+    0
+  ],
+  &quot;cmd&quot;: &quot;symbol.add&quot;,
+  &quot;drawing&quot;: &quot;D1&quot;,
+  &quot;group&quot;: &quot;Hydraulic&quot;,
+  &quot;handles&quot;: [
+    &quot;2A&quot;,
+    &quot;2B&quot;
+  ],
+  &quot;name&quot;: &quot;Pump&quot;,
+  &quot;size&quot;: &quot;paper&quot;
+}</code></pre>
+<h2 id="result">Result</h2>
+<p>library, id, version, name, group, words, size, base, replaced, left_out.</p>
+<p>Does: Export as Symbol: saves the selection; what was drawn stays. A name the library has is refused unless <code>replace</code> is true; the replaced symbol keeps its <code>group</code>, <code>words</code> and <code>size</code> where they are left out. One block reference or instance alone gives its block</p>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li>A name the library has is refused unless <code>replace</code> is true; the replaced symbol keeps its <code>group</code>, <code>words</code> and <code>size</code> where they are left out.</li></ul>
+<h2 id="in-the-reference">In the reference</h2>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;symbol.add&quot;, &quot;name&quot;: &quot;Pump&quot;, &quot;group&quot;: &quot;Hydraulic&quot;, &quot;size&quot;: &quot;paper&quot;,
+ &quot;drawing&quot;: &quot;D1&quot;, &quot;handles&quot;: [&quot;2A&quot;, &quot;2B&quot;], &quot;base&quot;: [0, 0]}
+{&quot;cmd&quot;: &quot;symbol.place&quot;, &quot;symbol&quot;: &quot;mitcad:Lamp&quot;, &quot;drawing&quot;: &quot;D1&quot;,
+ &quot;at&quot;: [50, 40], &quot;values&quot;: {&quot;TAG&quot;: &quot;H1&quot;}}
+{&quot;cmd&quot;: &quot;symbol.place&quot;, &quot;symbol&quot;: &quot;Pump&quot;, &quot;sketch&quot;: &quot;F1&quot;, &quot;at&quot;: [20, 0]}
+{&quot;cmd&quot;: &quot;symbol.update&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;handle&quot;: &quot;2C&quot;}</code></pre>
+<p>Results: <code>symbol.add</code> gives <code>library</code>, <code>id</code>, <code>version</code>, <code>name</code>, <code>group</code>, <code>words</code>, <code>size</code>, <code>base</code>, <code>replaced</code> and <code>left_out</code>; <code>symbol.place</code> in a drawing <code>drawing</code>, <code>handle</code>, <code>block</code>, <code>view_scale</code> (the scale of the view beside it on a sheet, at which a True Size symbol is drawn) and <code>symbol</code>, in a sketch the sketch edit's with <code>block</code>, <code>instance</code>, <code>left_out</code> and <code>symbol</code>; <code>symbol.update</code> <code>updated</code> (false when it was up to date) and <code>symbol</code>, in a sketch also <code>lost</code> (constraints and dimensions on geometry the new form no longer has) and <code>left_out</code>; <code>symbol.edit</code> <code>symbols</code>; <code>symbol.delete</code> <code>deleted</code>; <code>symbol.copy</code> and <code>symbol.import</code> <code>added</code>, <code>replaced</code> and <code>skipped</code>; <code>symbol.export</code> <code>exported</code> and <code>path</code>.</p>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/the-symbol-library.html">The Symbol Library</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.96.0.</footer>
+</body>
+</html>

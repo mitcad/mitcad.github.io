@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boundary Surface through chains of tangent curves – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.96.0</span></header>
+<main>
+<h1 id="boundary-surface-through-chains-of-tangent-curves">Boundary Surface through chains of tangent curves</h1>
+<p>A curve entry of a <a href="../topics/feature-definitions.html#boundary_surface">boundary_surface</a> network (<code>u</code> and <code>v</code>, and the curves of a one-way surface, <code>u</code> alone) may be a chain of curves that meet tangentially, such as a line, an arc and a line. Each run of such curves (their ends within 1e-6 mm, their tangents within the model's angular tolerance) becomes one curve by arc length, continuous in its first derivative across the joins, as a Loft's <code>tangent_edges</code> <code>merge</code> joins a run (a polynomial B-spline within 1e-8 mm of the curves). The face stays one face through every curve, and it is continuous in its first derivative across the joins' lines, which the geometry kernel's offset needs: Offset Surface, Thicken and Shell take it (a chain joined at each curve's own parameter speed, a line's length and an arc's angle, would be tangent at its joins but only C0 in its parameter, and so would the face). Chains whose curves meet at a corner keep it (the face is C0 there, the curves' own geometry), and a single curve is used as it is.</p>
+<p>When the kernel's offset refuses a face because its surface is only C0 somewhere (<code>BRepOffset_C0Geometry</code>), Offset Surface and Thicken say so: <code>offset surface: the faces could not be offset: a face has a crease (its surface is continuous only in position there), which the geometry kernel's offset does not take</code> (Thicken: <code>thicken failed; the surface could not be thickened: a face has a crease …</code>, or <code>… could not be offset by half the thickness: …</code> for a symmetric thicken), the creased faces painted and named in the detail. Other refusals keep their words (<code>a face may be more tightly curved than the distance</code>).</p>
+</main>
+<footer>Generated from the sources of MitCad 0.96.0.</footer>
+</body>
+</html>

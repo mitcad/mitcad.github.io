@@ -37,3 +37,5 @@ none
 - [Components and occurrences › Component commands and queries › Occurrences and placements in commands](../topics/components-and-occurrences.md#occurrences-and-placements-in-commands)
 - [Joints › What recompute does](../topics/joints.md#what-recompute-does)
 - [Joints › Joints in library designs](../topics/joints.md#joints-in-library-designs)
+- [Ground first component](../topics/ground-first-component.md)
+- [The first inserted occurrence grounded](../topics/the-first-inserted-occurrence-grounded.md)

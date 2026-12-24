@@ -42,7 +42,7 @@ A command of [Components and occurrences › Component commands and queries](../
 
 component, occurrence, name; placed_in, instead_of and placement_warning when it went beside an active component that takes no components.
 
-`component`, `occurrence`, `name`; `placed_in`, `instead_of`, `placement_warning` when it went beside an active component that takes no components ([Design policy](../topics/design-policy.md))
+`component`, `occurrence`, `name`; `placed_in`, `instead_of`, `placement_warning` when it went beside an active component that takes no components ([Design policy](../topics/design-policy.md)); `first` (true) when it is the only occurrence of the component it went into ([The first inserted occurrence grounded](../topics/the-first-inserted-occurrence-grounded.md))
 
 ## Also described in
 
@@ -55,4 +55,6 @@ component, occurrence, name; placed_in, instead_of and placement_warning when it
 - [Joints › Joints in library designs](../topics/joints.md#joints-in-library-designs)
 - [Assembly poses and positions › Assembly Pose](../topics/assembly-poses-and-positions.md#assembly-pose)
 - [Movement levels of components](../topics/movement-levels-of-components.md)
+- [Ground first component](../topics/ground-first-component.md)
+- [The first inserted occurrence grounded](../topics/the-first-inserted-occurrence-grounded.md)
 - [Visibility and display › New content under hidden parents and in an isolation](../topics/visibility-and-display.md#new-content-under-hidden-parents-and-in-an-isolation)

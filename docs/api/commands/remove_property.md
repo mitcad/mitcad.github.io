@@ -33,4 +33,5 @@ A command of [Properties](../topics/properties.md). Run as `{"cmd": "remove_prop
 
 ## Also described in
 
+- [Order lists](../topics/order-lists.md)
 - [Print profiles › The Print property sets](../topics/print-profiles.md#the-print-property-sets)

@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.95.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.96.0</span></header>
 <main>
 <h1 id="mirror"><code>mirror</code></h1>
 <p>A mirror makes the mirror image of bodies, features, faces or components about a plane: a pattern of one copy, element 1, whose faces are named <code>&lt;mirror&gt;:inst1(&lt;face&gt;)</code>.</p>
@@ -90,7 +90,7 @@
 <pre><code class="language-json">{&quot;type&quot;: &quot;mirror&quot;, &quot;objects&quot;: {&quot;type&quot;: &quot;components&quot;, &quot;occurrences&quot;: [&quot;O1/O3&quot;]},
  &quot;plane&quot;: &quot;yz&quot;, &quot;about_centre&quot;: true}</code></pre>
 <p>Each copy of a mirror of components is an occurrence placed by <code>R ∘ P ∘ S_c</code>: <code>R</code> the mirror, <code>P</code> the source's placement in the mirror's component, <code>S_c</code> the reflection in one of the component's own planes through <code>c</code>, the centre of the bounding box of its bodies and its occurrences' bodies at that point of the timeline (in its own coordinates; its origin when it has none). Two reflections make the placement rigid, and the copy's <code>step</code> is <code>[1, 0, 0]</code>. The copy fills the box the mirror image fills, whatever the plane (XY, XZ, YZ, a plane of another occurrence with <code>plane_occurrence</code>): a component made by Extrude with New component, which keeps its parent's origin, is mirrored where its contents' image is. The mirror reads the component's bodies through the evaluation, so the copy follows when they change.</p>
-<p>Which of its planes <code>S_c</code> reflects in decides how the copy is turned: the copy is the exact mirror image of contents symmetric about that plane. The mirror tests the component's planes through <code>c</code> with the Symmetry Check's face classes (on all the bodies of the contents together, as placed in the component) and takes the first that every face is symmetric about within the design's tolerance (its join tolerance where it has one, else 0.01 mm):</p>
+<p>Which of its planes <code>S_c</code> reflects in decides how the copy is turned: the copy is the exact mirror image of contents symmetric about that plane. The mirror tests the component's planes through <code>c</code> with the Symmetry Check's rules (on all the bodies of the contents together, as placed in the component) and takes the first that every face is symmetric about within the design's tolerance (its join tolerance where it has one, else 0.01 mm):</p>
 <ol>
 <li>the plane at right angles to the local axis least aligned with the mirror normal (X, then Y, then Z on a tie): a copy that already was the exact mirror image keeps its placement;</li>
 <li>then the X, Y and Z planes, in that order.</li></ol>
@@ -99,6 +99,6 @@
 <p><code>about_centre</code> (<code>true</code>, <code>false</code> or left out) chooses that rule: a mirror of components added or edited by a command without it gets <code>true</code>; a mirror read from a design file without it, and one with <code>false</code>, turns its copies about the component's own origin plane at right angles to the mirror plane, which mirrors only the component's origin (joints on the copies keep their places on opening). A mirror of bodies, features or faces keeps no <code>about_centre</code>.</p>
 <p>Rectangular, Circular and Path Pattern and Pattern at Points of components, the <code>.f3d</code> import's component mirrors (which mirror bodies) and a Build mount's mirrored copy of a bracket centred on its origin do not use this rule.</p>
 </main>
-<footer>Generated from the sources of MitCad 0.95.0.</footer>
+<footer>Generated from the sources of MitCad 0.96.0.</footer>
 </body>
 </html>

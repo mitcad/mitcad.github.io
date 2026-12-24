@@ -28,12 +28,13 @@ The fields as the reference lists them; a blank Required means it does not say.
 
 ## Result
 
-`plane`, per body `edges`, `faces`, `length`, `area`, `clip`, and the totals with `cut`, `kept` and `removed` ([Section Analysis past every body](../topics/section-analysis.md#section-analysis-past-every-body))
+`plane`, per body `edges`, `faces`, `length`, `area`, `holes` (the faces' inner loops: one for each opening or passage the plane passes through, so a ring is 1 face with 1 hole), `clip`, and the totals with `cut`, `kept` and `removed` ([Section Analysis past every body](../topics/section-analysis.md#section-analysis-past-every-body))
 
 ## Refusals and errors
 
 - The path must own the body; one that does not is refused with the paths that do ([Selections by names and as entities](../topics/measure.md#selections-by-names-and-as-entities)).
 - A body that mixes mesh faces with faces on surfaces is an error.
+- The `clip` shape tries its next way of cutting then, as when a boolean fails, and is an error when none works.
 
 ## In the reference
 
@@ -45,6 +46,8 @@ The `section` and `clip` shape requests accept an optional `occurrence` UID path
 
 Mesh bodies (triangles without surfaces, from STL, OBJ and the meshes of imported models) are sectioned and clipped triangle by triangle: the `section` edges are one straight edge per triangle the plane crosses (an edge of triangles lying in the plane counts once), and it has faces and an area only when the mesh is closed. The `clip` shape keeps the triangles behind the plane, cut along it, with the section faces as planar caps when the mesh is closed; when the plane removes nothing it is the body itself. A body that mixes mesh faces with faces on surfaces is an error.
 
+When the kernel cannot intersect the plane with a face it crosses, the `section` query and shape fail with `the section could not be computed: the plane could not be intersected with one of the faces` instead of giving a section without that face's curve (its faces and area wrong or missing). A failed intersection with a face the plane only touches, or does not reach within the face's own boundary, changes nothing. The `clip` shape tries its next way of cutting then, as when a boolean fails, and is an error when none works.
+
 ## Also described in
 
 - [Sketch-wide behaviour › The work steps of a sketch](../topics/sketch-wide-behaviour.md#the-work-steps-of-a-sketch)
@@ -55,6 +58,7 @@ Mesh bodies (triangles without surfaces, from STL, OBJ and the meshes of importe
 - [Projections › Projections of a part of an edge](../topics/projections.md#projections-of-a-part-of-an-edge)
 - [Projections › Projecting an open edge of a surface body](../topics/projections.md#projecting-an-open-edge-of-a-surface-body)
 - [Projections › Projected curves as construction geometry](../topics/projections.md#projected-curves-as-construction-geometry)
+- [Geometry a later feature moves](../topics/geometry-a-later-feature-moves.md)
 - [Feature definitions › construction_plane, construction_axis, construction_point › Construction planes, axes and points as sketch references](../topics/feature-definitions.md#construction-planes-axes-and-points-as-sketch-references)
 - [Measure](../topics/measure.md)
 - [Measure › Selections by names and as entities](../topics/measure.md#selections-by-names-and-as-entities)
@@ -66,4 +70,3 @@ Mesh bodies (triangles without surfaces, from STL, OBJ and the meshes of importe
 - [Section Analysis › Section Analysis off the UI thread](../topics/section-analysis.md#section-analysis-off-the-ui-thread)
 - [Section Analysis › Section Analysis past every body](../topics/section-analysis.md#section-analysis-past-every-body)
 - [Queries › welds](../topics/queries.md#welds)
-- [Fillet welds round curved faces](../topics/fillet-welds-round-curved-faces.md)

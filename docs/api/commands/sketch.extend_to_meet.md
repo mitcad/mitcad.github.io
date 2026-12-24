@@ -12,7 +12,8 @@ A command of [Sketch commands › Texts in exported files](../topics/sketch-comm
 | `at_a` | array of number | mm |  | yes | The pick on the first curve: the part that stays: [x, y] in mm, sketch coordinates (numbers only) |
 | `at_b` | array of number | mm |  | yes | The pick on the second curve: the part that stays: [x, y] in mm, sketch coordinates (numbers only) |
 | `b` | string |  |  | yes | The second curve (c<n>) |
-| `sketch` | string |  |  | yes | The sketch (a planar sketch's uid) |
+| `drawing_sketch` | object | mm |  | yes, or `sketch` | In place of sketch: a sketch under a drawing view, which the command edits as it edits a design sketch, in the sketch's own coordinates (true size, mm), changing nothing of the design; give either sketch or drawing_sketch, not both |
+| `sketch` | string |  |  | yes, or `drawing_sketch` | The sketch (a planar sketch's uid); give either sketch or drawing_sketch, not both |
 | `result` | integer |  |  | no | Which result, nearest the picks first (0, the default), counted round |
 
 ## Example

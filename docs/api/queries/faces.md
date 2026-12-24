@@ -49,6 +49,7 @@ per face: `names`, `surface` (`plane`, `cylinder`, …), `area`; with `"geometry
 - [Feature definitions › curve_on_face › Curve on Face across several faces](../topics/feature-definitions.md#curve-on-face-across-several-faces)
 - [Feature definitions › curve_on_face › Curve on Face carried through copies, moves, saves and replacements](../topics/feature-definitions.md#curve-on-face-carried-through-copies-moves-saves-and-replacements)
 - [Feature definitions › construction_plane, construction_axis, construction_point › How the references read edges and faces](../topics/feature-definitions.md#how-the-references-read-edges-and-faces)
+- [Measure › Selections by names and as entities](../topics/measure.md#selections-by-names-and-as-entities)
 - [Physical Properties](../topics/physical-properties.md)
 - [Physical Properties › Placed bodies, boxes and topology](../topics/physical-properties.md#placed-bodies-boxes-and-topology)
 - [Section Analysis › The section query and the shapes](../topics/section-analysis.md#the-section-query-and-the-shapes)
@@ -58,4 +59,3 @@ per face: `names`, `surface` (`plane`, `cylinder`, …), `area`; with `"geometry
 - [Symmetry Check](../topics/symmetry-check.md)
 - [Continuity analysis](../topics/continuity-analysis.md)
 - [Check geometry](../topics/check-geometry.md)
-- [Feature definitions › Patterns › Fillets and chamfers among the features](../topics/feature-definitions.md#fillets-and-chamfers-among-the-features)

@@ -9,7 +9,8 @@ A command of [Sketch commands › Texts in exported files](../topics/sketch-comm
 | Field | Type | Unit | Default | Required | Description |
 |---|---|---|---|---|---|
 | `distance` | number or string | mm or rad |  | yes | The distance along a (at several corners: along the line from which a counter-clockwise turn of less than 180 degrees reaches the other): a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters ("40 mm", "w / 2", "90 deg") |
-| `sketch` | string |  |  | yes | The sketch (a planar sketch's uid) |
+| `drawing_sketch` | object | mm |  | yes, or `sketch` | In place of sketch: a sketch under a drawing view, which the command edits as it edits a design sketch, in the sketch's own coordinates (true size, mm), changing nothing of the design; give either sketch or drawing_sketch, not both |
+| `sketch` | string |  |  | yes, or `drawing_sketch` | The sketch (a planar sketch's uid); give either sketch or drawing_sketch, not both |
 | `a` | string |  |  | no | A line of the corner (c<n>) |
 | `angle` | number or string | mm or rad |  | no | Instead of distance2: the angle: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters ("40 mm", "w / 2", "90 deg") |
 | `b` | string |  |  | no | The other line |

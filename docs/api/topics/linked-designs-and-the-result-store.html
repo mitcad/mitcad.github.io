@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linked designs and the result store – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.96.0</span></header>
+<main>
+<h1 id="linked-designs-and-the-result-store">Linked designs and the result store</h1>
+<p>Reading a linked design evaluates its timeline. With a result store on the document that reads it, the reading takes the linked design's results from the store and writes what it evaluated there, as opening that design alone does, so a linked design that changed is not built again feature by feature each time the design that uses it opens.</p>
+<ul>
+<li><strong>Which readings.</strong> Every reading of a linked design: <code>update_links</code>, <code>update_link</code> and <code>link_update_preview</code>, an insert, Edit in Place taken back, <code>link_parts</code>; of a plain link, chosen parts, an envelope, a design linked with its components, one linked for its sketches and construction geometry, and a design read for its mount frames. A linked design whose file did not change is not read, and <code>run --open --keep-links</code> reads none.</li>
+<li><strong>The same results.</strong> The store finds a result by the feature and what it read, not by the file, so the results stored when the linked design was opened alone fit, and the other way round. The reading starts as opening the design does, with what its file keeps of its edges.</li>
+<li>A cancel stops the reading, also between two writes.</li>
+<li><strong>What it took.</strong> <code>update_links</code> answers <code>linked_designs</code>: <code>reads</code> (the evaluations of a linked design; one design may take more than one), the features <code>restored</code> from the store and <code>evaluated</code>, the results <code>stored</code> with their <code>bytes</code>, <code>errors</code> (why results could not be written) and <code>ms</code> (restoring, evaluating and storing). All are 0 when no linked design was read. <code>mitcad-cli</code> adds them to its <code>Result store:</code> line and the application logs them (<code>Linked designs of asm.mitcad: restored 23, …</code>).</li>
+<li>Without a store every reading evaluates the whole design. A derived part's design (a library part linked with options) is evaluated as part of that feature, without the store.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.96.0.</footer>
+</body>
+</html>

@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.95.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.96.0</span></header>
 <main>
 <h1 id="2d-drafting-a-block-from-a-list-or-a-file">2D drafting: a block from a list or a file</h1>
 <p>Insert places a block of the drawing or of another file: a <code>.dxf</code> or <code>.dwg</code> file's drawing, or a drawing of a MitCad design (<code>.mitcad</code>, read only: its saved definitions, nothing built). A file's block is copied into the drawing with the blocks it holds and the layers, line types, text, dimension and other styles they use, merged by name as <code>drafting_bind_xref</code>'s <code>insert</code> mode merges: an entry the drawing has of a name stays the drawing's, a missing one is copied. Nothing stays linked to the file and the file is not changed. A block whose name the drawing has already is the drawing's own (nothing is copied), and the answer says so in words. A block that holds an external reference is refused in words (attach its drawing instead). The reference is scaled from the file's unit to the space's (25.4 for an inch file's block in a millimetre model space; 1 when either is unitless), times the scale given.</p>
@@ -31,6 +31,6 @@
 <li>Answer: <code>file</code> (absolute), <code>design</code> (a <code>.mitcad</code> file), <code>drawings</code>: a DXF or DWG file's one (<code>id</code> null, <code>name</code> the file's name without its extension) or each drawing of the design (<code>id</code>, <code>name</code>), each with its <code>blocks</code> (the blocks offered, by name without case): <code>name</code>, <code>description</code>, <code>entities</code> (how many), <code>attributes</code> (how many values a reference asks for), <code>blocks</code> (the names of the blocks it holds).</li>
 <li>Refused in words for a file that is not there or not one of these, or that cannot be read. Class file IO.</li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.95.0.</footer>
+<footer>Generated from the sources of MitCad 0.96.0.</footer>
 </body>
 </html>

@@ -53,6 +53,6 @@ The fields as the reference lists them; a blank Required means it does not say.
 - [Parameter commands and queries › A parameter's range tried on a copy](../topics/parameter-commands-and-queries.md#a-parameters-range-tried-on-a-copy)
 - [Sketch commands › Texts in exported files](../topics/sketch-commands.md#texts-in-exported-files)
 - [Sketch queries › The sketch query](../topics/sketch-queries.md#the-sketch-query)
+- [A sketch's plane, read alone](../topics/a-sketchs-plane-read-alone.md)
 - [Feature definitions › reference_faces, reference_edges › Linked and detached references](../topics/feature-definitions.md#linked-and-detached-references)
 - [Profiles › Profile references after a sketch change](../topics/profiles.md#profile-references-after-a-sketch-change)
-- [Geometry of other components › Sketch profiles of another component](../topics/geometry-of-other-components.md#sketch-profiles-of-another-component)

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>set_design_instructions – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.96.0</span></header>
+<main>
+<h1 id="set_design_instructions"><code>set_design_instructions</code></h1>
+<p>Sets the design's instructions for AI assistants (Markdown kept in the design file), or clears them with empty text. One undo step unless nothing changes. Text an agent writes is never shared with agents until the user reviews and approves it on this computer.</p>
+<p>A command of <a href="../topics/project-and-design-instructions.html">Project and Design Instructions</a>. Run as <code>{&quot;cmd&quot;: &quot;set_design_instructions&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>text</code></td><td>string or null</td><td></td><td></td><td>no</td><td>The instructions as Markdown; empty or null clears them</td></tr>
+</tbody></table></div>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;set_design_instructions&quot;,
+  &quot;text&quot;: &quot;- Keep a draft of at least 2 degrees.&quot;
+}</code></pre>
+<h2 id="result">Result</h2>
+<p>changed, empty, characters.</p>
+<p><code>changed</code>, <code>empty</code>, <code>characters</code> (never the text); undo step <code>Design Instructions</code> (<code>Clear Design Instructions</code>) unless nothing changes; nothing is recomputed</p>
+</main>
+<footer>Generated from the sources of MitCad 0.96.0.</footer>
+</body>
+</html>

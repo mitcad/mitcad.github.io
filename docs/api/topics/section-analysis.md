@@ -35,7 +35,7 @@ For the first two the axis points along its largest component (as an [axis refer
 
 | Query | Fields | Result |
 |---|---|---|
-| `section` | `plane`, `bodies` (default all), `world` (default false) | `plane`, per body `edges`, `faces`, `length`, `area`, `clip`, and the totals with `cut`, `kept` and `removed` ([Section Analysis past every body](../topics/section-analysis.md#section-analysis-past-every-body)) |
+| `section` | `plane`, `bodies` (default all), `world` (default false) | `plane`, per body `edges`, `faces`, `length`, `area`, `holes` (the faces' inner loops: one for each opening or passage the plane passes through, so a ring is 1 face with 1 hole), `clip`, and the totals with `cut`, `kept` and `removed` ([Section Analysis past every body](../topics/section-analysis.md#section-analysis-past-every-body)) |
 
 By default the `section` query and the `section`/`clip` shapes work in component-local coordinates. With `world:true`, the `section` query resolves its plane in design coordinates and measures each visible occurrence separately; entries also include `occurrence` (UID path) and `component`. Repeated bodies contribute once per visible occurrence. Resolve an ambiguous plane reference with `section_plane` first and pass its fixed `origin`/`normal` to this query. A section `plane` is a plane reference; a section's `area` is integrated as [How volumes and areas are computed](../topics/physical-properties.md#how-volumes-and-areas-are-computed) says.
 
@@ -52,6 +52,8 @@ The `section` and `clip` shape requests accept an optional `occurrence` UID path
 
 Mesh bodies (triangles without surfaces, from STL, OBJ and the meshes of imported models) are sectioned and clipped triangle by triangle: the `section` edges are one straight edge per triangle the plane crosses (an edge of triangles lying in the plane counts once), and it has faces and an area only when the mesh is closed. The `clip` shape keeps the triangles behind the plane, cut along it, with the section faces as planar caps when the mesh is closed; when the plane removes nothing it is the body itself. A body that mixes mesh faces with faces on surfaces is an error.
 
+When the kernel cannot intersect the plane with a face it crosses, the `section` query and shape fail with `the section could not be computed: the plane could not be intersected with one of the faces` instead of giving a section without that face's curve (its faces and area wrong or missing). A failed intersection with a face the plane only touches, or does not reach within the face's own boundary, changes nothing. The `clip` shape tries its next way of cutting then, as when a boolean fails, and is an error when none works.
+
 ## Section Analysis of many bodies
 
 The result has one entry per body in the request's order (`count`, `shape(i)`, `error(i)`): the clipped shape, or null with the error the `clip` request would give that body (an unknown body, an occurrence that does not own it, a failed boolean); one body's error does not stop the others. Section Analysis and Hide Above Sketch clip the bodies shown with it.
@@ -64,7 +66,7 @@ The section worker of the application runs them. What they hold is detached from
 
 ## Section Analysis over a feature preview
 
-`{"plane": {"origin": [10, 0, 0], "normal": [1, 0, 0]}, "bodies": [{"body": "F2.b0", "preview": true, "transform": {"linear": [[1, 0, 0], [0, 1, 0], [0, 0, 1]], "translation": [0, 0, 0]}}]}`. The application clips the bodies a feature preview draws with their new shapes or placements this way while Section Analysis or Hide Above Sketch is on, prepared while the document holds the preview and run on the section worker.
+`{"plane": {"origin": [10, 0, 0], "normal": [1, 0, 0]}, "bodies": [{"body": "F2.b0", "preview": true, "transform": {"linear": [[1, 0, 0], [0, 1, 0], [0, 0, 1]], "translation": [0, 0, 0]}}]}`. The application clips the bodies a feature preview draws with their new shapes or placements this way while Section Analysis is on or the Sketch Palette's Above Sketch is cleared, prepared while the document holds the preview and run on the section worker.
 
 ## Section Analysis past every body
 

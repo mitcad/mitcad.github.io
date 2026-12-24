@@ -1,0 +1,10 @@
+# CAM: Horizontal Finishing
+
+`{"type": "horizontal_finish"}` finishes the level areas of the bodies, each at its own height, after 3D Roughing (the design in docs/cam.md, "3-axis machining"). It is added and edited with `cam_operation_add` and `cam_operation_edit` like the other [3-axis operations](../topics/cam-3-axis-operations.md) and has no fields of its kind.
+
+- **Inputs:** `body` for each body machined (the setup's bodies when none is given); `face`, the floors to finish (every level area when none); `region` (sketch profiles), the boundary the tool's center stays within (none: anywhere). A face names a floor and does not keep the center inside it, unlike the other 3-axis operations' Boundary faces; it must be planar and level with the work plane, else generating fails in words.
+- **Fields:** `stepover` (at most the width the tool's end cuts flat; 40 % of it when left out), `stock_to_leave` (the walls'), `axial_stock_to_leave` (the floors'; 0), `direction`, `depths.top` (the stock's top) and `depths.bottom` (the stock's bottom; areas below it are not cut), `heights`, `cutting`. No `step_down`: one pass over each area.
+- **What it does:** each level area facing up between the bottom and the top gets a pocket's loops where the tool rests no higher than the area and the flat of its end reaches it: off the walls by the stock to leave, up to where a fillet at the floor's edge begins, and out over an open edge by the tool's radius. Between loops the tool goes straight at the floor where that way is clear, else over the retract height and down at the plunge feed. Highest areas first. A level strip that is only a piece of a curved face's mesh is no level area.
+- **Tools:** a flat or bull nose end mill; a ball end mill is refused: "The operation needs a flat or bull nose end mill; this tool's end is not flat."
+- **Said in the operation's `notes`:** "At least one level area is too narrow for the tool and is left as it is: finish it with a smaller tool."
+- **Refused in words:** no level area between the top and the bottom, none the tool fits onto, none within the boundary; ramp and helix entries.

@@ -7,16 +7,16 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.95.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.96.0</span></header>
 <main>
 <h1 id="open-ends-of-profile-curves">Open ends of profile curves</h1>
-<p>The <code>sketch</code> query's <code>open_ends</code> lists each end of a profile curve that no other profile curve meets: <code>{&quot;point&quot;: [x, y], &quot;curve&quot;: &quot;c10&quot;}</code>, the end in sketch coordinates and the curve that ends there, in the order of the curves. One such end keeps the curves round it from closing a region; sketch mode's <strong>Show Open Ends</strong> marks each with a hollow red square and counts them (<strong>Open ends: 6</strong>).</p>
+<p>The <code>sketch</code> query's <code>open_ends</code> lists each end of a profile curve that no other profile curve meets: <code>{&quot;point&quot;: [x, y], &quot;curve&quot;: &quot;c10&quot;}</code>, the end in sketch coordinates and the curve that ends there, in the order of the curves. One such end keeps the curves round it from closing a region; the Sketch Palette's <strong>Open Ends</strong> marks each with a hollow red square and counts them (<strong>Open ends: 6</strong>).</p>
 <ul>
 <li><strong>Found with the regions.</strong> The ends are the vertices of the regions' own arrangement that exactly one piece ends at, taken before the pieces with a free end are dropped: the same cuts, the same merged points, the same overlap handling and tolerances as the profiles. A line that ends within the contact tolerance of another curve meets it (<code>RESOLUTION</code>, 1e-5 mm); a T-junction's stem meets the bar; a curve drawn twice over itself has its two ends once; the joins inside a chain are not open, its two extremities are.</li>
 <li><strong>What has none.</strong> Points and construction curves are not profile curves; closed curves (circles, ellipses, closed splines) have no ends. In a sketch on a face, a line that ends on the face's edge meets it, as it does for the region it closes with the edge; the face's edges and the outline projected when the sketch was made (the automatic boundaries) show no open ends of their own.</li>
 <li><strong>One answer.</strong> The list comes from the sketch's evaluation and changes with each edit, Undo and Redo; the application reads it, it does not intersect the curves again. It repairs nothing.</li></ul>
 <p>Example: a slot of two lines and two arcs whose upper line stops 0.1 mm short of its arc, and two lines on their own, has six open ends: the line's end, the arc's end, and the four ends of the two lines. Dragging the line's end onto the arc's (<code>sketch.drag</code>) leaves four, and the slot's region is there; <code>undo</code> gives six again.</p>
 </main>
-<footer>Generated from the sources of MitCad 0.95.0.</footer>
+<footer>Generated from the sources of MitCad 0.96.0.</footer>
 </body>
 </html>

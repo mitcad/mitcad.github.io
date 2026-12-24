@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.95.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.96.0</span></header>
 <main>
 <h1 id="mount-frames">Mount frames</h1>
 <p>Any part may say where it mounts (the library's side in docs/libraries.md, the app's Place Part in app/COMMANDS.md): a joint origin with a <code>mount</code> is a <strong>mount frame</strong> of its design.</p>
@@ -44,8 +44,9 @@
            &quot;rotate&quot;: &quot;90 deg&quot;, &quot;offset&quot;: 0, &quot;flip&quot;: false}}</code></pre>
 <ul>
 <li><code>frame</code>: the part's frame (its name; the first frame when left out).</li>
-<li><code>at</code>: what was picked, as a joint's origin from the active component: <code>occurrence</code> (a path, uids or names; empty: its own geometry), <code>geometry</code>, the click's <code>point</code> and the way <code>toward</code> the viewer, both in the active component's coordinates.</li>
-<li><code>rotate</code> (an angle about the frame's z; a number is radians), <code>offset</code> (a length along it: a gap) and <code>flip</code> (the target turned over: a plane's other side, a hole's other end).</li></ul>
+<li><code>at</code>: what was picked, as a joint's origin from the active component: <code>occurrence</code> (a path, uids or names; empty: its own geometry), <code>geometry</code>, the click's <code>point</code> and the way <code>toward</code> the viewer, both in the active component's coordinates; or <code>frame</code>, the name of one of its mount frames, instead of <code>geometry</code> (<a href="../topics/placing-on-a-hole-frame.html">Placing on a hole frame</a>).</li>
+<li><code>rotate</code> (an angle about the frame's z; a number is radians), <code>offset</code> (a length along it: a gap) and <code>flip</code> (the target turned over: a plane's other side, a hole's other end).</li>
+<li><code>size</code>: <code>&quot;by_diameter&quot;</code>, the part's size from the diameter of the hole it goes into (<a href="../topics/placing-on-a-hole-frame.html">Placing on a hole frame</a>); left out: as its row and options say.</li></ul>
 <p>The part goes into the active component as without <code>mount</code>, placed where its frame meets the target face to face, and a joint of the frame's <code>joint</code> is made in the active component: <code>a</code> the new occurrence's frame, <code>b</code> the target, <code>flip</code> true, <code>angle</code> and <code>offset</code> the values given, its free motions driven at 0 (<code>position</code>) there. So the part moves with what it stands on (a planar joint does not slide when its face moves) and a drag still moves it as the joint lets it (<code>drag_occurrence</code> drives the new values). One undo step, <code>Insert &lt;name&gt;</code>.</p>
 <div class="table"><table>
 <thead><tr><th>The frame</th><th>Takes</th><th>Side <code>b</code></th></tr></thead>
@@ -88,6 +89,6 @@
 <li>A joint origin on a fixed point or the origin point of the link goes on into the new occurrence with its direction when that is a fixed or origin axis.</li>
 <li>A mount frame is a frame, not an axis, so a direction along one is refused when the joint is made (<code>… is a construction plane, not an axis, …</code>) and when a file is read: a point cannot go on into the new occurrence while its direction stays on the frame. Should a direction that stays with the linked component be there all the same, <code>deepen_fixed_origins</code> marks it as Replace Component marks a direction it finds no match for (on a face of the one component's bodies no face is): the joint keeps its direction field and fails with <code>the geometry its direction was along is gone: …</code>, and the update's line lists it (<code>&lt;joint&gt;: its point goes on into &lt;component&gt;, but the geometry its direction is along stays with &lt;link&gt;; the direction is lost, and the joint fails until it is given a new one</code>). Joint directions through Replace Component: <a href="../topics/joints.html#joint-references-through-copies-and-replacements">Joint directions through Replace Component and re-pointing</a>.</li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.95.0.</footer>
+<footer>Generated from the sources of MitCad 0.96.0.</footer>
 </body>
 </html>

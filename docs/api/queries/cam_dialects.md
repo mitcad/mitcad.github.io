@@ -25,6 +25,7 @@ No fields.
 - [CAM: posts, machines and tool libraries › CAM: posts of your own](../topics/cam-posts-machines-and-tool-libraries.md#cam-posts-of-your-own)
 - [CAM: posts, machines and tool libraries › CAM: Haas pre-NGC and the example machine](../topics/cam-posts-machines-and-tool-libraries.md#cam-haas-pre-ngc-and-the-example-machine)
 - [CAM: posts, machines and tool libraries › CAM: MASSO G3](../topics/cam-posts-machines-and-tool-libraries.md#cam-masso-g3)
+- [CAM: posts, machines and tool libraries › CAM: RichAuto DSP](../topics/cam-posts-machines-and-tool-libraries.md#cam-richauto-dsp)
 - [CAM: turning on a lathe › Lathe machines](../topics/cam-turning-on-a-lathe.md#lathe-machines)
 - [CAM: lathe posts › LinuxCNC (turning)](../topics/cam-lathe-posts.md#linuxcnc-turning)
 - [CAM: lathe posts › LinuxCNC with a remapped T word](../topics/cam-lathe-posts.md#linuxcnc-with-a-remapped-t-word)

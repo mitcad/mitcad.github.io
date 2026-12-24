@@ -45,3 +45,7 @@ drawing, constraint, groups.
 ```
 
 - `constraint` by handle or name. `expression` (its group solved again; refused when the geometry cannot reach it), `name` (the expressions that use it follow), `form`, `style`, `text_at`: at least one.
+
+## Also described in
+
+- [2D drafting: Sketch Mode's Dimension on the Model tab](../topics/2d-drafting-sketch-modes-dimension-on-the-model-tab.md)

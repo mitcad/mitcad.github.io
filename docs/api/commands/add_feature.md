@@ -54,11 +54,16 @@ uid, name, parameters created.
 
 - `def`, `name` (optional), `component` (optional: a component's uid or name; the active component when left out), `after` or `index` (optional: where in the timeline, see [Adding a feature in the middle of the timeline](../topics/adding-a-feature-in-the-middle-of-the-timeline.md)); `fit_faces` and `shared` (a thread, at the marker: its faces fitted to it in the same undo step, [Fitting the face to the thread](../topics/feature-definitions.md#fitting-the-face-to-the-thread)); `uid` (optional: the feature's uid instead of the next one, refused when a feature has it; counting goes on after the larger of the two, Scripts from the timeline); `pieces` (optional, with `uid`: what the feature remembers of the pieces of its splits, as the design file's `split_pieces`); `display_size` (optional, mm: a `construction_plane`'s or `construction_axis`'s drawn size, greater than 0 and at most 1 000 000; left out or null: none; refused on another feature type before anything is added, [A construction plane's or axis's display size with its feature](../topics/feature-definitions.md#display-size-and-keep-screen-size))
 
+## In the reference
+
+- After a command, new bodies get display names (`Body1`, `Body2`, … the next free number), which are saved. After an `add_feature` or `edit_feature` (sent itself, not run by another command), a new body that would get a `Body<n>` and is the only body of its component takes the component's name instead (New Component named Bracket, then an Extrude in it, makes the body Bracket), unless the component is the root, still has a default `Component<n>` name, is named by a formula, is linked (or in a linked design) or a library part, the body is a `base` or `derived_part` body, or another body has the name. Opening a design, Recompute All, Update Link, imports, links and the copy commands (Paste New, Make Unique) name new bodies `Body<n>` as before; the name comes and goes with the command's undo step. A second body in the component takes the next free `Body<n>`.
+
 ## Also described in
 
 - [Values](../topics/values.md)
 - [Feature definitions](../topics/feature-definitions.md)
 - [Commands](../topics/commands.md)
+- [Commands › Timeline and parameters](../topics/commands.md#timeline-and-parameters)
 - [Commands › Timeline and parameters › Feature names are not unique](../topics/commands.md#feature-names-are-not-unique)
 - [Adding a feature in the middle of the timeline](../topics/adding-a-feature-in-the-middle-of-the-timeline.md)
 - [Preview](../topics/preview.md)
@@ -66,6 +71,7 @@ uid, name, parameters created.
 - [Scripts › A preview's answer from mitcad-cli run](../topics/scripts.md#a-previews-answer-from-mitcad-cli-run)
 - [References between the entries of a command array](../topics/references-between-the-entries-of-a-command-array.md)
 - [Design policy](../topics/design-policy.md)
+- [The material a preview removes](../topics/the-material-a-preview-removes.md)
 - [Sketch-wide behaviour › The work steps of a sketch](../topics/sketch-wide-behaviour.md#the-work-steps-of-a-sketch)
 - [Sketch commands](../topics/sketch-commands.md)
 - [Geometry of other components › Sketch profiles of another component](../topics/geometry-of-other-components.md#sketch-profiles-of-another-component)
@@ -74,5 +80,3 @@ uid, name, parameters created.
 - [Feature definitions › equation_curve](../topics/feature-definitions.md#equation_curve)
 - [Feature definitions › curve_on_face › Curve on Face's held ends](../topics/feature-definitions.md#curve-on-faces-held-ends)
 - [Feature definitions › construction_plane, construction_axis, construction_point › Path limits in the preview](../topics/feature-definitions.md#path-limits-in-the-preview)
-- [Feature definitions › construction_plane, construction_axis, construction_point › Display size and Keep Screen Size](../topics/feature-definitions.md#display-size-and-keep-screen-size)
-- [Feature definitions › measured_parameter](../topics/feature-definitions.md#measured_parameter)

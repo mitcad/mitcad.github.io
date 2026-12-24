@@ -46,17 +46,23 @@ parameters created.
 
 - `uid`, `def` (same type); `display_size` (optional, mm, as for `add_feature`: null clears it, left out keeps it; refused before the feature changes)
 
+## In the reference
+
+- After a command, new bodies get display names (`Body1`, `Body2`, … the next free number), which are saved. After an `add_feature` or `edit_feature` (sent itself, not run by another command), a new body that would get a `Body<n>` and is the only body of its component takes the component's name instead (New Component named Bracket, then an Extrude in it, makes the body Bracket), unless the component is the root, still has a default `Component<n>` name, is named by a formula, is linked (or in a linked design) or a library part, the body is a `base` or `derived_part` body, or another body has the name. Opening a design, Recompute All, Update Link, imports, links and the copy commands (Paste New, Make Unique) name new bodies `Body<n>` as before; the name comes and goes with the command's undo step. A second body in the component takes the next free `Body<n>`.
+
 ## Also described in
 
 - [Values](../topics/values.md)
 - [Feature definitions](../topics/feature-definitions.md)
 - [Commands](../topics/commands.md)
+- [Commands › Timeline and parameters](../topics/commands.md#timeline-and-parameters)
 - [Features that follow an operation change](../topics/features-that-follow-an-operation-change.md)
 - [Failed features in command results](../topics/failed-features-in-command-results.md)
 - [Preview](../topics/preview.md)
 - [Scripts](../topics/scripts.md)
 - [Scripts › A preview's answer from mitcad-cli run](../topics/scripts.md#a-previews-answer-from-mitcad-cli-run)
 - [Design policy](../topics/design-policy.md)
+- [The material a preview removes](../topics/the-material-a-preview-removes.md)
 - [Parameter commands and queries › Move to User Parameters](../topics/parameter-commands-and-queries.md#move-to-user-parameters)
 - [Sketch commands](../topics/sketch-commands.md)
 - [Feature definitions › reference_faces, reference_edges › Linked and detached references](../topics/feature-definitions.md#linked-and-detached-references)
@@ -66,5 +72,3 @@ parameters created.
 - [Feature definitions › construction_plane, construction_axis, construction_point › Path limits in the preview](../topics/feature-definitions.md#path-limits-in-the-preview)
 - [Feature definitions › construction_plane, construction_axis, construction_point › Display size and Keep Screen Size](../topics/feature-definitions.md#display-size-and-keep-screen-size)
 - [Feature definitions › extrude › Extrude's start and extents](../topics/feature-definitions.md#extrudes-start-and-extents)
-- [Feature definitions › extrude › Extrude's automatic operation](../topics/feature-definitions.md#extrudes-automatic-operation)
-- [Feature definitions › Patterns › rectangular_pattern](../topics/feature-definitions.md#rectangular_pattern)

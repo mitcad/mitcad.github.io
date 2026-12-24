@@ -122,4 +122,4 @@ On a cut sheet ([Cut sheets](../topics/cut-sheets.md)) the generic commands work
 - [The model's items in drawing views](../topics/the-models-items-in-drawing-views.md)
 - [Snap to Grid › New views on the grid](../topics/snap-to-grid.md#new-views-on-the-grid)
 - [Snap to Grid › Labels and letters moved](../topics/snap-to-grid.md#labels-and-letters-moved)
-- [Drawing settings that annotations follow](../topics/drawing-settings-that-annotations-follow.md)
+- [Previews of views being placed](../topics/previews-of-views-being-placed.md)

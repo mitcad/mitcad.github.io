@@ -38,6 +38,32 @@ A command of [CAM: setups, operations and machines › CAM setup and operation c
 }
 ```
 
+```json
+{
+  "changes": {
+    "tabs": {
+      "height": "2 mm",
+      "positions": [
+        {
+          "at": {
+            "point": [
+              20,
+              0,
+              10
+            ]
+          },
+          "kind": "point"
+        }
+      ],
+      "shape": "triangular",
+      "width": "6 mm"
+    }
+  },
+  "cmd": "cam_operation_edit",
+  "operation": 4
+}
+```
+
 ## Result
 
 `{}`; undo `Edit CAM Operation`. `{"visible"}` alone is the operation's [eye](../topics/cam-setups-operations-and-machines.md#the-setups-and-an-operations-eye). A change of `inputs` without `flipped_outlines` carries the flips by outline ([a Contour's outlines](../topics/cam-contour.md#a-contours-outlines-and-their-sides))
@@ -57,3 +83,5 @@ A command of [CAM: setups, operations and machines › CAM setup and operation c
 - [CAM: posts, machines and tool libraries](../topics/cam-posts-machines-and-tool-libraries.md)
 - [CAM: the sub-spindle › Live tools on the sub-spindle](../topics/cam-the-sub-spindle.md#live-tools-on-the-sub-spindle)
 - [Router Edge milling](../topics/router-edge-milling.md)
+- [Waterline Finishing's Ramp](../topics/waterline-finishings-ramp.md)
+- [CAM: Horizontal Finishing](../topics/cam-horizontal-finishing.md)

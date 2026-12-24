@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>print_appearance – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.96.0</span></header>
+<main>
+<h1 id="print_appearance"><code>print_appearance</code></h1>
+<p>Tells what a print appearance, the body's own or one asked about, does on a body's faces: how many get relief and how many stay smooth and why, how many each kind of feature leaves out, the depth its appearances offer and about how many triangles it makes, with the relief's mesh when asked.</p>
+<p>A query of <a href="../topics/print-appearances.html">Print appearances</a>. Asked as <code>{&quot;query&quot;: &quot;print_appearance&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<p>The reference's text below describes its fields.</p>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;body&quot;: &quot;F1.b0&quot;,
+  &quot;mesh&quot;: 50000,
+  &quot;query&quot;: &quot;print_appearance&quot;,
+  &quot;setting&quot;: {
+    &quot;depth&quot;: 0.4,
+    &quot;detail&quot;: 1
+  }
+}</code></pre>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li><strong><code>export</code></strong> with <code>&quot;print_textures&quot;: true</code> (3MF and STL; another format refuses it) writes the relief, with plates, print projects, colors and support regions too.</li>
+<li>An image file beside the design is found by <code>design_folder</code>; MCP's <code>model_export</code> refuses a design that needs one, as its other exports of external images do.</li>
+<li>More than 8 million triangles on a body, and a relief that is open or crosses itself, are refused with the body's name in words; nothing is written then.</li></ul>
+<h2 id="in-the-reference">In the reference</h2>
+<p>A body's print appearance brings the height images of its faces' appearances (<a href="../topics/appearances.html#texture-map-sets">Texture map sets</a>, <code>displacement</code>) into the 3D print as relief. It is an attribute of the body, kept as its print orientation is: saved with the design, undone in one step, no feature of the timeline and nothing recomputed. The relief is made on the exported mesh only, when an export asks for it with <code>print_textures</code>; volumes, drawings and every other export are as without it.</p>
+<div class="table"><table>
+<thead><tr><th>Command</th><th>Fields</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>set_print_appearance</code></td><td><code>uid</code> (a solid body), <code>setting</code> (below; null or left out takes the body's own away)</td><td><code>print_appearance</code> as the <code>bodies</code> query gives it; one undo step unless nothing changes</td></tr>
+</tbody></table></div>
+<p><code>setting</code>:</p>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td><code>depth</code></td><td>mm, 0 to 20: how high the image's brightest place stands above the face; its darkest place lies on the face. 0: no relief</td></tr>
+<tr><td><code>detail</code></td><td>mm, 0.05 to 10, default 0.4: the longest side of the grid of triangles on faces with relief</td></tr>
+<tr><td><code>scope</code></td><td><code>all_but</code> (default: every face of the body but <code>faces</code>, so faces a later edit makes too) or <code>only</code> (<code>faces</code> alone)</td></tr>
+<tr><td><code>faces</code></td><td>topological names of faces, followed through later edits as a face's appearance is; default none</td></tr>
+<tr><td><code>exclude</code></td><td>the kinds of faces that stay smooth; default the first five below</td></tr>
+</tbody></table></div>
+<div class="table"><table>
+<thead><tr><th>Kind</th><th>The faces</th></tr></thead>
+<tbody>
+<tr><td><code>holes</code></td><td>of Hole features, and every hollow cylinder or cone that goes half way round its axis or more, whatever made it</td></tr>
+<tr><td><code>threads</code></td><td>of modeled threads, and faces with a cosmetic one, outside threads too</td></tr>
+<tr><td><code>machine_elements</code></td><td>of gears, pulleys, bearings and shaft splines</td></tr>
+<tr><td><code>fits_and_joints</code></td><td>of snap fits, lips and grooves, finger joints, mortises and tenons, T-nut slots and wood joints</td></tr>
+<tr><td><code>print_bed_face</code></td><td>the body lies on as the export lays it on the bed</td></tr>
+<tr><td><code>fillets_and_chamfers</code></td><td>of fillets and chamfers</td></tr>
+<tr><td><code>emboss</code></td><td>of embosses</td></tr>
+</tbody></table></div>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;set_print_appearance&quot;, &quot;uid&quot;: &quot;F1.b0&quot;, &quot;setting&quot;: {&quot;depth&quot;: 0.4, &quot;faces&quot;: [&quot;F1:top&quot;]}}
+{&quot;cmd&quot;: &quot;set_print_appearance&quot;, &quot;uid&quot;: &quot;F1.b0&quot;}
+{&quot;query&quot;: &quot;print_appearance&quot;, &quot;body&quot;: &quot;F1.b0&quot;, &quot;setting&quot;: {&quot;depth&quot;: 0.4, &quot;detail&quot;: 1}, &quot;mesh&quot;: 50000}
+{&quot;cmd&quot;: &quot;export&quot;, &quot;path&quot;: &quot;plate.3mf&quot;, &quot;bodies&quot;: [&quot;F1.b0&quot;], &quot;print_textures&quot;: true}</code></pre>
+<ul>
+<li><strong>Which faces have relief</strong> is decided when the relief is made, by the features that made a face (through patterns, mirrors and splits) and its geometry, so a hole added after the setting stays smooth. Only planes and cylinders have relief; the others stay smooth whatever is excluded.</li>
+<li><strong>The relief</strong> stands outwards from the modeled face. A plane takes the image where the rendered view shows it; a cylinder is unrolled round its axis, the repeat of a full one adjusted to a whole number round it. The image's own darkest to brightest value is stretched over the depth, so the relief is as high as <code>depth</code> says whatever the image's contrast; an image of one brightness gives none. Points on an edge between a face with relief and a smooth one stay where they are to the last digit, and the body stays closed.</li>
+<li><strong><code>bodies</code></strong> lists <code>print_appearance</code> for a body with relief: the setting's fields and <code>own</code> (false for one it takes from the body it was made from or its linked source). A pattern's copy takes its source's; a linked design's body and a library part's bring theirs, until one is set here.</li>
+<li><strong><code>print_appearance</code></strong> (query) says what a setting does, before or after it is set: <code>body</code>; optional <code>setting</code> (in place of the body's own), <code>appearance</code> (an id: the picked faces asked about in another appearance), <code>design_folder</code> (for images beside the design) and <code>mesh</code> (the most triangles of the mesh wanted; none without it). It answers <code>body</code>, <code>name</code>, <code>on</code>, <code>setting</code>, the numbers of faces <code>faces</code>, <code>picked</code>, <code>relief</code>, <code>left_out</code> (excluded), <code>curved</code> (neither plane nor cylinder), <code>no_image</code> and <code>flat</code>, <code>kinds</code> (picked faces of each kind, excluded or not), <code>without_image</code> and <code>flat_images</code> (<code>[{&quot;appearance&quot;, &quot;name&quot;}]</code>, an empty id for a face without one), <code>amounts</code> (<code>[{&quot;appearance&quot;, &quot;name&quot;, &quot;amount&quot;}]</code>, the images' own depths, mm), <code>triangles</code> (about how many the export writes) and with <code>mesh</code> <code>mesh</code>: <code>detail</code> (the one used, coarser than asked when the mesh would be larger), <code>placements</code> (twelve numbers each, three rows of a matrix with its translation last) and <code>groups</code> (<code>state</code>: <code>relief</code>, <code>smooth</code> or <code>not_picked</code>, <code>color</code>, and <code>positions</code>, nine numbers a triangle in the body's coordinates).</li>
+<li><strong><code>export</code></strong> with <code>&quot;print_textures&quot;: true</code> (3MF and STL; another format refuses it) writes the relief, with plates, print projects, colors and support regions too. A body without a print appearance, and every export without the field, is written byte for byte as before. A body that <code>merge</code> joins with others is written smooth, with a warning (<a href="../topics/bodies-sent-as-one-part.html">Bodies sent as one part</a>). Warnings name the bodies whose appearance has no height image or a flat one. An image file beside the design is found by <code>design_folder</code>; MCP's <code>model_export</code> refuses a design that needs one, as its other exports of external images do. More than 8 million triangles on a body, and a relief that is open or crosses itself, are refused with the body's name in words; nothing is written then.</li>
+<li><strong>Images</strong> are PNG or JPEG (baseline and progressive), decoded in the core, at most 2^26 pixels.</li></ul>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/queries.html">Queries</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.96.0.</footer>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>simulation_flight – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.96.0</span></header>
+<main>
+<h1 id="simulation_flight"><code>simulation_flight</code></h1>
+<p>Flies the aircraft of an aerodynamics study by control inputs over time (elevator, ailerons, rudder, throttle) and gives its states (place, attitude, speed, height, angle of attack), the stalls and the touch of the ground, and why the flight ended. The design is not changed.</p>
+<p>A query of <a href="../topics/simulation-studies-test-flight.html">Simulation studies: test flight</a>. Asked as <code>{&quot;query&quot;: &quot;simulation_flight&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>study</code></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td><code>seconds</code></td><td></td><td></td><td></td><td></td><td>(at most 600)</td></tr>
+<tr><td><code>controls</code></td><td></td><td></td><td></td><td></td><td>(rows <code>{t, elevator, ailerons, rudder, throttle}</code> with growing <code>t</code>, straight between two rows; none: hands off)</td></tr>
+<tr><td><code>every</code></td><td></td><td></td><td></td><td></td><td>(seconds between the states given, 0.1; at most 20,000 states)</td></tr>
+<tr><td><code>start</code></td><td></td><td></td><td></td><td></td><td>(a <code>flight</code> object in place of the study's)</td></tr>
+</tbody></table></div>
+<p>The fields as the reference lists them; a blank Required means it does not say.</p>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;controls&quot;: [
+    {
+      &quot;t&quot;: 0
+    },
+    {
+      &quot;elevator&quot;: 0.3,
+      &quot;t&quot;: 2
+    },
+    {
+      &quot;t&quot;: 3
+    }
+  ],
+  &quot;every&quot;: 0.5,
+  &quot;query&quot;: &quot;simulation_flight&quot;,
+  &quot;seconds&quot;: 20,
+  &quot;start&quot;: {
+    &quot;height&quot;: 50,
+    &quot;wind_speed&quot;: 3
+  },
+  &quot;study&quot;: &quot;Aerodynamics1&quot;
+}</code></pre>
+<h2 id="result">Result</h2>
+<p><code>trim</code> (null when the aircraft cannot be balanced, then <code>no_trim</code> says why), <code>states</code>, <code>events</code> (<code>stall</code>, <code>stall_end</code>, <code>ground</code> with its <code>speed</code>; each with its <code>time</code>), <code>end</code> (<code>reason</code>: <code>time</code>, <code>ground</code> or <code>broken</code>; <code>text</code>), <code>notes</code></p>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li>A study keeps how its flight starts in <code>flight</code>, given to <code>add_simulation_study</code> and <code>edit_simulation_study</code> (the whole object replaces the study's; changing it keeps the results current; a study of another kind refuses it: <code>Bracket: only an aerodynamics study takes flight settings</code>):</li></ul>
+<h2 id="in-the-reference">In the reference</h2>
+<p>A study keeps how its flight starts in <code>flight</code>, given to <code>add_simulation_study</code> and <code>edit_simulation_study</code> (the whole object replaces the study's; changing it keeps the results current; a study of another kind refuses it: <code>Bracket: only an aerodynamics study takes flight settings</code>):</p>
+<pre><code class="language-json">{&quot;query&quot;: &quot;simulation_flight&quot;, &quot;study&quot;: &quot;Aerodynamics1&quot;, &quot;seconds&quot;: 20, &quot;every&quot;: 0.5,
+ &quot;controls&quot;: [{&quot;t&quot;: 0}, {&quot;t&quot;: 2, &quot;elevator&quot;: 0.3}, {&quot;t&quot;: 3}],
+ &quot;start&quot;: {&quot;height&quot;: 50, &quot;wind_speed&quot;: 3}}</code></pre>
+<p>Limits, also in <code>notes</code>: rigid fixed-wing models at low speed; stall is quasi-steady, so stall and spin are indicative only and spins are not validated; the downwash is good to about 15 to 20 degrees of angle of attack; the air that moves with the wing is left out (told when it is above 10 % of the aircraft's mass); the air is the study's at every height (at 1000 m its speeds are about 5 % too low, by the standard atmosphere of ISO 2533); no ground effect, take-off, landing roll, propeller wash, gusts or thermals.</p>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/simulation-studies-test-flight.html">Simulation studies: test flight</a></li>
+<li><a href="../topics/simulation-studies-experimental.html">Simulation studies: experimental</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.96.0.</footer>
+</body>
+</html>

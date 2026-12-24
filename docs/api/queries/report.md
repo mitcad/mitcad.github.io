@@ -23,6 +23,7 @@ No fields.
 ## Also described in
 
 - [Queries](../topics/queries.md)
+- [Scripts](../topics/scripts.md)
 - [Feature definitions › A curved edge ending on a lower rim](../topics/feature-definitions.md#a-curved-edge-ending-on-a-lower-rim)
 - [Import and export › .f3d import with the timeline](../topics/import-and-export.md#f3d-import-with-the-timeline)
 - [Import and export › Import reports › Row statuses and the verdict](../topics/import-and-export.md#row-statuses-and-the-verdict)
@@ -36,5 +37,8 @@ No fields.
 - [Import and export › .dwg import](../topics/import-and-export.md#dwg-import)
 - [Import and export › .3dm import](../topics/import-and-export.md#3dm-import)
 - [Import and export › .sldprt and .sldasm import](../topics/import-and-export.md#sldprt-and-sldasm-import)
+- [XT import](../topics/xt-import.md)
 - [Print profiles › Import from a slicer](../topics/print-profiles.md#import-from-a-slicer)
-- [2D drafting › Measure, inquiry and the clipboard](../topics/2d-drafting.md#measure-inquiry-and-the-clipboard)
+- [Simulation studies: Show Mesh, markers and the report](../topics/simulation-studies-show-mesh-markers-and-the-report.md)
+- [Simulation studies: propeller performance](../topics/simulation-studies-propeller-performance.md)
+- [Simulation studies: aerodynamics of an aircraft](../topics/simulation-studies-aerodynamics-of-an-aircraft.md)

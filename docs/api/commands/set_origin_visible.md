@@ -26,4 +26,5 @@ the root's Origin folder shown or hidden; undo step `Show Origin` / `Hide Origin
 
 ## Also described in
 
+- [An occurrence's origin drawn by its eye](../topics/an-occurrences-origin-drawn-by-its-eye.md)
 - [Visibility and display › View › Show of the whole design](../topics/visibility-and-display.md#view--show-of-the-whole-design)

@@ -41,7 +41,7 @@ The fields as the reference lists them; a blank Required means it does not say.
 
 ## Result
 
-what `build_mount` would do, nothing changed: `component`, `name`, `profile`, `side`, `face`, `from`, `offset`, `lift`, `placement` (`origin`, `x`, `y`, `z` in the design), `holes` (each `frame`, `diameter`, `kind`, `size`, `drill`, `thread`, `depth`, `over_slot`, `at`, `screw_length`, `crossings`, `hardware`, `rivet_nut`), `warnings`; `moved` and `occurrence` for a component in the design; `copies` with `repeat` ([The preview](../topics/mount-component.md#the-preview))
+what `build_mount` would do, nothing changed: `component`, `name`, `profile`, `side`, `face`, `from`, `offset`, `from_ends` (`{a, b}`: where the profile's end A and end B are), `lift`, `placement` (`origin`, `x`, `y`, `z` in the design), `holes` (each `frame`, `diameter`, `kind`, `size`, `drill`, `thread`, `depth`, `over_slot`, `at`, `screw_length`, `crossings`, `hardware`, `rivet_nut`), `warnings`; `moved` and `occurrence` for a component in the design; `copies` with `repeat` ([The preview](../topics/mount-component.md#the-preview))
 
 ## Also described in
 

@@ -33,6 +33,7 @@ the bodies as placed: `path` (occurrence uids), `occurrence` (path name, empty f
 - [Preview](../topics/preview.md)
 - [Sketch commands › Sketch blocks](../topics/sketch-commands.md#sketch-blocks)
 - [Sketch queries](../topics/sketch-queries.md)
+- [Where a sketch edit shows the components](../topics/where-a-sketch-edit-shows-the-components.md)
 - [Body geometry in a sketch's plane](../topics/body-geometry-in-a-sketchs-plane.md)
 - [Physical Properties › How volumes and areas are computed](../topics/physical-properties.md#how-volumes-and-areas-are-computed)
 - [Feature definitions › Patterns › pattern_at_points](../topics/feature-definitions.md#pattern_at_points)
@@ -48,4 +49,3 @@ the bodies as placed: `path` (occurrence uids), `occurrence` (path name, empty f
 - [Visibility and display › View › Show of the whole design](../topics/visibility-and-display.md#view--show-of-the-whole-design)
 - [Visibility and display › The eyes of a component's folders](../topics/visibility-and-display.md#the-eyes-of-a-components-folders)
 - [Visibility and display › Transparent bodies and occurrences](../topics/visibility-and-display.md#transparent-bodies-and-occurrences)
-- [Surrounding bodies](../topics/surrounding-bodies.md)

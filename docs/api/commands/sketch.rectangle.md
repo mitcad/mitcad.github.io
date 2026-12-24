@@ -8,8 +8,9 @@ A command of [Sketch commands › Texts in exported files](../topics/sketch-comm
 
 | Field | Type | Unit | Default | Required | Description |
 |---|---|---|---|---|---|
+| `drawing_sketch` | object | mm |  | yes, or `sketch` | In place of sketch: a sketch under a drawing view, which the command edits as it edits a design sketch, in the sketch's own coordinates (true size, mm), changing nothing of the design; give either sketch or drawing_sketch, not both |
 | `mode` | one of `two_point`, `three_point`, `center` |  |  | yes | two_point (a, b: opposite corners), three_point (side a-b, c on the opposite side) or center (center, corner) |
-| `sketch` | string |  |  | yes | The sketch (a planar sketch's uid) |
+| `sketch` | string |  |  | yes, or `drawing_sketch` | The sketch (a planar sketch's uid); give either sketch or drawing_sketch, not both |
 | `a` | string or array of number or string | mm |  | no | A corner: an existing point "p<n>", or [x, y] for a new point; a coordinate is a number (mm) or a text, an expression of parameters ("w", "w/2", "h + 3"), kept as a dimension from the sketch's origin so that the point follows the parameters (model_reference {"section": "Point coordinates as expressions"}) |
 | `b` | string or array of number or string | mm |  | no | A corner: an existing point "p<n>", or [x, y] for a new point; a coordinate is a number (mm) or a text, an expression of parameters ("w", "w/2", "h + 3"), kept as a dimension from the sketch's origin so that the point follows the parameters (model_reference {"section": "Point coordinates as expressions"}) |
 | `c` | array of number | mm |  | no | three_point: a place on the opposite side: [x, y] in mm, sketch coordinates (numbers only) |

@@ -44,3 +44,4 @@ pulls the points and the end tangents toward the targets as far as the relations
 
 - [Scripts](../topics/scripts.md)
 - [3D sketch commands › Editing 3D sketches › Editing in the application](../topics/3d-sketch-commands.md#editing-in-the-application)
+- [Moving and copying 3D sketch geometry](../topics/moving-and-copying-3d-sketch-geometry.md)

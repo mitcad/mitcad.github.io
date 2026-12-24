@@ -31,3 +31,4 @@ The reference's text below describes its fields.
 ## Also described in
 
 - [2D drafting › `drafting_add_constraint`](../topics/2d-drafting.md#drafting_add_constraint)
+- [2D drafting: Sketch Mode's Dimension on the Model tab](../topics/2d-drafting-sketch-modes-dimension-on-the-model-tab.md)

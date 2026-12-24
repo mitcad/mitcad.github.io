@@ -44,3 +44,7 @@ A command of [Visibility and display › View › Show of the whole design](../t
 ## Result
 
 undo step `Hide All Construction` / `Show All Sketches`, with an occurrence `Hide Planes in Arm:1` (several joined by `, `)
+
+## Also described in
+
+- [An occurrence's origin drawn by its eye](../topics/an-occurrences-origin-drawn-by-its-eye.md)

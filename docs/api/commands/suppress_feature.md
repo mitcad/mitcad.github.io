@@ -10,7 +10,7 @@ A command of [Commands › Timeline and parameters](../topics/commands.md#timeli
 |---|---|---|---|---|---|
 | `uid` | string |  |  | yes | The feature |
 | `dependents` | boolean |  | `false` | no | When suppressing: also suppress the active features that depend on it, in the same undo step; one whose suppression follows a condition is left to it. Not with suppressed false or expression |
-| `expression` | string |  |  | no | Instead of suppressed: a condition the suppression follows (Holes = 'No'); "" removes it |
+| `expression` | string |  |  | no | Instead of suppressed: a condition the suppression follows (Holes == 'No'); "" removes it |
 | `suppressed` | boolean |  | `true` | no | true suppresses, false takes the suppression away |
 
 ## Example
@@ -25,7 +25,7 @@ A command of [Commands › Timeline and parameters](../topics/commands.md#timeli
 ```json
 {
   "cmd": "suppress_feature",
-  "suppressed": false,
+  "expression": "Holes == 'No'",
   "uid": "F3"
 }
 ```

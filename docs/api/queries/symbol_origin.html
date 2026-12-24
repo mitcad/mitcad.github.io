@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>symbol_origin – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.96.0</span></header>
+<main>
+<h1 id="symbol_origin"><code>symbol_origin</code></h1>
+<p>Tells which of the selected block references or sketch block instances were placed from a symbol library, with the symbol's version when placed and its latest version.</p>
+<p>A query of <a href="../topics/the-symbol-library.html#symbol_origin-query">The Symbol Library › <code>symbol_origin</code> query</a>. Asked as <code>{&quot;query&quot;: &quot;symbol_origin&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<p>The reference's text below describes its fields.</p>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;drawing&quot;: &quot;D1&quot;,
+  &quot;handles&quot;: [
+    &quot;2C&quot;
+  ],
+  &quot;query&quot;: &quot;symbol_origin&quot;
+}</code></pre>
+<h2 id="in-the-reference">In the reference</h2>
+<p>Where placed blocks come from.</p>
+<pre><code class="language-json">{&quot;query&quot;: &quot;symbol_origin&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;handles&quot;: [&quot;2C&quot;]}</code></pre>
+<ul>
+<li><code>sketch</code> and <code>instances</code>, or <code>drawing</code>, <code>sheet</code> and <code>handles</code>.</li>
+<li>Answer: <code>placed</code>, one for each that was placed from a library: <code>handle</code> or <code>instance</code>, <code>library</code>, <code>id</code>, <code>version</code> (as placed), <code>name</code> and <code>latest</code> (its library's version now; null when the library has it no more).</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.96.0.</footer>
+</body>
+</html>

@@ -8,7 +8,7 @@ A command of [Analyses](../topics/analyses.md). Run as `{"cmd": "edit_analysis",
 
 | Field | Type | Unit | Default | Required | Description |
 |---|---|---|---|---|---|
-| `def` | object |  |  | yes | What the analysis is, by its type: section, print, draft, point_cloud_deviation, min_radius, minimum_distance, zebra, curvature, isocurve, environment, accessibility, interference, thickness, curvature_comb or symmetry |
+| `def` | object |  |  | yes | What the analysis is, by its type: section, print, draft, point_cloud_deviation, min_radius, minimum_distance, zebra, curvature, isocurve, environment, accessibility, interference, thickness, curvature_comb, symmetry or surface_type |
 | `name` | string |  |  | yes | The analysis by its name |
 | `visible` | boolean |  |  | no | Shows it (hiding the others) or hides it; as it was when left out; an interference check cannot be shown |
 
@@ -46,5 +46,6 @@ undo step `Edit Section1` unless nothing changes
 - [Symmetry Check](../topics/symmetry-check.md)
 - [Curvature comb](../topics/curvature-comb.md)
 - [Interference › Interference checks kept in the document](../topics/interference.md#interference-checks-kept-in-the-document)
+- [Surface type analysis](../topics/surface-type-analysis.md)
 - [Interference checks › Interference checks kept as analyses](../topics/interference-checks.md#interference-checks-kept-as-analyses)
 - [Print analysis](../topics/print-analysis.md)

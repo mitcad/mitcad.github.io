@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pairs whose overlap could not be computed – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.96.0</span></header>
+<main>
+<h1 id="pairs-whose-overlap-could-not-be-computed">Pairs whose overlap could not be computed</h1>
+<p>The <code>interference</code> query (<a href="../topics/interference-checks.html">Interference checks</a>) answers for every pair it can. A pair is one it could not compute when its boolean fails, or when the common volume comes out empty although a point lies more than 0.002 mm inside both bodies. Both are answered the same way, and the other pairs are still checked and listed:</p>
+<pre><code class="language-json">{&quot;bodies&quot;: 3,
+ &quot;pairs&quot;: [{&quot;a&quot;: &quot;F2.b0&quot;, &quot;b&quot;: &quot;F4.b0&quot;, &quot;names&quot;: [&quot;Body1&quot;, &quot;Body2&quot;], &quot;volume&quot;: 500.0}],
+ &quot;uncomputed&quot;: [{&quot;a&quot;: &quot;F4.b0&quot;, &quot;b&quot;: &quot;F6.b0&quot;, &quot;names&quot;: [&quot;Body2&quot;, &quot;Body3&quot;]}],
+ &quot;warning&quot;: &quot;The overlap of Body2 and Body3 could not be computed: they are not known to be clear of each other.&quot;}</code></pre>
+<ul>
+<li><code>uncomputed</code> has the fields of <code>pairs</code> without <code>volume</code> (<code>occurrences</code> and <code>occurrence_names</code> where a component places either body). It is there only when there is such a pair, so an answer without it is complete. Empty <code>pairs</code> beside <code>uncomputed</code> do not mean that the bodies are clear of each other.</li>
+<li><code>warning</code> names the two bodies of each such pair, a body of a component with its occurrence (<code>Body1 (Pin:2)</code>). The warning about a check of the whole design over more than 1000 pairs follows it when both apply.</li>
+<li>The text form (<code>mitcad-cli</code>'s analysis output) ends with the same warning.</li>
+<li>A script's expectation of an <code>interference</code> answer that gives <code>pairs</code> and no <code>uncomputed</code> fails when the answer has <code>uncomputed</code>.</li>
+<li>What needs every pair's answer is refused instead (<code>the overlap of two of the bodies could not be computed</code>): the <code>analysis_shape</code> request <code>interference</code>, the <code>assembly_path</code> query, and the folded sheet's check of an extended edge against the body.</li></ul>
+<p>The application lists the other pairs and shows a warning that names these (app/COMMANDS.md, &quot;Interference: pairs whose overlap could not be computed&quot;).</p>
+</main>
+<footer>Generated from the sources of MitCad 0.96.0.</footer>
+</body>
+</html>

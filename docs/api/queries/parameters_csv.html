@@ -7,20 +7,35 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.95.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.96.0</span></header>
 <main>
 <h1 id="parameters_csv"><code>parameters_csv</code></h1>
-<p>Gives all the parameters as a CSV table.</p>
+<p>Gives the parameters as a CSV table: all of them, or only those of the kinds asked for, such as the user parameters.</p>
 <p>A query of <a href="../topics/parameter-commands-and-queries.html#parameters-as-csv">Parameter commands and queries › Parameters as CSV</a>. Asked as <code>{&quot;query&quot;: &quot;parameters_csv&quot;, …}</code>.</p>
 <h2 id="fields">Fields</h2>
-<p>No fields.</p>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>kinds</code></td><td></td><td></td><td></td><td>no</td><td>(optional: a list of <code>user</code>, <code>model</code> and <code>reference</code>; only the parameters of these kinds, all when left out)</td></tr>
+</tbody></table></div>
+<p>The fields as the reference lists them; a blank Required means it does not say.</p>
 <h2 id="example">Example</h2>
 <pre><code class="language-json">{
+  &quot;kinds&quot;: [
+    &quot;user&quot;
+  ],
   &quot;query&quot;: &quot;parameters_csv&quot;
 }</code></pre>
 <h2 id="result">Result</h2>
-<p><code>csv</code>: MitCad's table of all parameters, <code>parameters</code>: their number</p>
+<p><code>csv</code>: MitCad's table of the parameters, <code>parameters</code>: the number of rows written; with <code>kinds</code> also <code>use_left_out</code>: how many of the written parameters use, in their expression or limits, a parameter the table leaves out</p>
+<h2 id="in-the-reference">In the reference</h2>
+<p>To take the shared values of one design to another without the parameters of its features, export the user parameters alone:</p>
+<pre><code class="language-json">{&quot;query&quot;: &quot;parameters_csv&quot;, &quot;kinds&quot;: [&quot;user&quot;]}</code></pre>
+<p>The header, the columns and the rows are those of the whole table, so the import reads the text as any other. A parameter counted in <code>use_left_out</code> uses a name the other design may lack (the import then takes its <code>value</code>) or have as its own parameter (the import then uses that one).</p>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/parameter-commands-and-queries.html#parameters-as-csv">Parameter commands and queries › Parameters as CSV</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.95.0.</footer>
+<footer>Generated from the sources of MitCad 0.96.0.</footer>
 </body>
 </html>

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The first inserted occurrence grounded – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.96.0</span></header>
+<main>
+<h1 id="the-first-inserted-occurrence-grounded">The first inserted occurrence grounded</h1>
+<p>The first component a person inserts into an empty assembly is grounded as the base the rest is joined to: <code>insert_component</code> with <code>&quot;ground_first&quot;: true</code>, which the application's inserts send (Insert Component of one design or several, a design dropped in, a file imported into the design, From an Open Design…, Insert from Library, Place Component's drop-in, Insert from Community). Scripts and agents that leave it out place as before.</p>
+<ul>
+<li><strong>When.</strong> The placement is free (no <code>mount</code>; a mount's placement is its joint's) and the active component has no occurrences placed directly in it, hidden ones included: the Root of an Assembly design, Component1 of a Hybrid design, an empty subassembly, also after its last occurrence was deleted. An occurrence that was ungrounded still counts, so Unground never brings the grounding back; a refused or canceled insert changes nothing and the next one is still the first.</li>
+<li><strong>What.</strong> Only the insert's own occurrence, where the insert put it (at its <code>transform</code>), as <code>ground_occurrence</code> grounds it; the other parts of a library design of several parts, the occurrences inside the source and their grounding stay as they came. Another occurrence of a component the design has (a reused one) qualifies the same way.</li>
+<li><strong>One step.</strong> The grounding is part of the insert's undo step and keeps its label: undo takes both back, redo brings both. The design file stores it as any grounding (<code>grounded</code>), so saving and opening keep it and a later Unground; opening a design grounds nothing.</li>
+<li><strong>Answer.</strong> <code>first</code> (true) for a free placement into a component that had no occurrences, with or without <code>ground_first</code>; <code>grounded</code> (<code>occurrence</code>, <code>name</code>, the Browser's name such as <code>Base:1</code>) when <code>ground_first</code> asked for it and it is grounded: by that, or by the flag of <a href="../topics/ground-first-component.html">Ground first component</a>, which grounds the root's first occurrence in the insert's own edit. An insert without <code>ground_first</code> and a mount's placement have no <code>grounded</code>, whatever the flag. <code>create_component</code> answers <code>first</code> too when the new component's occurrence is the only one where it went: Component from Web, which places a download with Move/Copy first, grounds it with <code>ground_occurrence</code> once it is placed and joins that to the insert's step when nothing came between. One the flag grounded is freed in that step before Move/Copy starts, so that its placement joins the step too.</li></ul>
+<p>The application says it once, as information: “Base:1 is grounded as the base. To free it, choose Unground in the Browser.” A later insert, a refused or canceled one and a Ground from the Browser say nothing.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.96.0.</footer>
+</body>
+</html>

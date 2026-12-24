@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where a sketch edit shows the components – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.96.0</span></header>
+<main>
+<h1 id="where-a-sketch-edit-shows-the-components">Where a sketch edit shows the components</h1>
+<p>A component can be placed by a feature after its sketch: a joint, a Move. Edit Sketch rolls the timeline back to just after the sketch, so at the marker the component is where the features before the joint leave it, usually at the design's origin. <code>set_marker</code> with <code>hold_placements</code> true keeps showing every occurrence where it was before the move:</p>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;set_marker&quot;, &quot;position&quot;: 3, &quot;hold_placements&quot;: true}
+→ {&quot;recomputed&quot;: 0, &quot;error&quot;: null, …}
+{&quot;query&quot;: &quot;components&quot;}
+→ {&quot;occurrences&quot;: [{&quot;name&quot;: &quot;Pulley:1&quot;, &quot;world&quot;: [[1, 0, 0, 60], …], …}], …}</code></pre>
+<ul>
+<li>It also holds the results, as <code>hold_results</code> does (<a href="../topics/sketch-wide-behaviour.html#a-sketch-edits-rolled-back-results-held">A sketch edit's rolled-back results held</a>).</li>
+<li>Everything that says where the design shows something reads the held placements: <code>components</code> (<code>transform</code>, <code>world</code>), <code>instances</code>, and the queries that place their answer in the design. An occurrence that a rolled-back feature makes (a component pattern's) is not there.</li>
+<li>What features evaluate is not changed by it. A sketch's plane and its linked projections on another component's geometry take the placements at the sketch's point of the timeline, before the joint, as they do once the timeline is rolled forward. What is picked meanwhile is where it is shown (<a href="../topics/geometry-a-later-feature-moves.html">Geometry a later feature moves</a>).</li>
+<li>The hold ends when the marker leaves the sketch (the move back, its undo, any other move) or the sketch is deleted; Recompute All keeps it. A move forward, or to where the marker is, holds nothing. It is not part of the design: never saved, no undo step of its own.</li>
+<li>Left out, a marker move shows the occurrences where the timeline has them at the marker.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.96.0.</footer>
+</body>
+</html>

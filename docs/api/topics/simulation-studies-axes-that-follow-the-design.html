@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulation studies: axes that follow the design – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.96.0</span></header>
+<main>
+<h1 id="simulation-studies-axes-that-follow-the-design">Simulation studies: axes that follow the design</h1>
+<p>A <code>pin</code> support and a <code>moment</code>, <code>bearing</code> or <code>rotation</code> load take <code>axis_reference</code>, the geometry their axis is taken from:</p>
+<pre><code class="language-json">{&quot;name&quot;: &quot;Spin&quot;, &quot;type&quot;: &quot;rotation&quot;, &quot;speed&quot;: 10000,
+ &quot;axis&quot;: {&quot;origin&quot;: [0, 0, 0], &quot;direction&quot;: [0, 0, 1]},
+ &quot;axis_reference&quot;: {&quot;reference&quot;: {&quot;body&quot;: &quot;F1.b0&quot;, &quot;face&quot;: &quot;F1:side0&quot;}, &quot;occurrence&quot;: &quot;O1&quot;}}</code></pre>
+<ul>
+<li><strong><code>reference</code></strong> is a round face (its axis), an axis, a straight or a circular edge, in a feature's form. <strong><code>occurrence</code></strong> is where it was picked when its component is placed more than once; without it the reference is where the study has its body.</li>
+<li>The axis is worked out on the design as it is when the study is keyed, solved, drawn and reported. A rotor that was moved still turns about itself, and its results are out of date. <code>axis</code> is still required: it keeps the numbers of the pick and does not count beside a reference.</li>
+<li>Geometry that is gone is a problem of <code>simulation_check</code> (<code>load Spin: its axis: ...</code>); adding or changing the axis itself is refused then. An item without an axis takes none.</li>
+<li><strong>An axis that is numbers only</strong> stays where it was typed, as before. The <code>notes</code> of <code>simulation_check</code> say so of a rotation, and of a pin or a bearing load on cylindrical faces when its axis is that of none of them (more than 0.01 mm off).</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.96.0.</footer>
+</body>
+</html>

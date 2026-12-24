@@ -31,6 +31,17 @@ The reference's text below describes its fields.
 }
 ```
 
+```json
+{
+  "blank_at": [
+    493.5,
+    8
+  ],
+  "body": "F4.b0",
+  "query": "sheet_reference"
+}
+```
+
 ## Refusals and errors
 
 - With no point picked, a given `boundary` chooses the piece (the answer's `boundary` is the stored one) or the query refuses a stored piece that is gone (`the selected piece of the sheet's edge is no longer there: select the edge again`); without either, `piece` is left out, `straight` says whether the pieces are all straight (so the Flange's own refusal reaches the panel), and the feature reports the ambiguity.
@@ -42,9 +53,9 @@ The reference's text below describes its fields.
 {"query": "sheet_reference","body":"F3.b0","edge":"E{F3:sheet_front(0)|F3:sheet_side0(F2:sheet_curve(c2[c1,c3]))}","at":[5,10,0]}
 ```
 
-What a face or edge of a sheet body picked in the view stands for, in the form the sheet features store (faces named by their domains: [Sheet-metal bodies](../topics/sheet-metal-bodies.md); the boundary form: [Boundary references](../topics/sheet-metal-bodies.md#boundary-references)). Arguments: `body`, `face` or `edge`, optional `at` (a point of the pick in the body's coordinates) and optional `boundary` (a stored reference on the same wall, which an edit loads).
+What a face or edge of a sheet body picked in the view stands for, in the form the sheet features store (faces named by their domains: [Sheet-metal bodies](../topics/sheet-metal-bodies.md); the boundary form: [Boundary references](../topics/sheet-metal-bodies.md#boundary-references)). Arguments: `body`, `face` or `edge`, optional `at` (a point of the pick in the body's coordinates) and optional `boundary` (a stored reference on the same wall, which an edit loads). On a contour roll `blank_at` (`[x, y]`, a point of its blank) instead of `face` and `edge` asks where that point lies on the body.
 
-- The answer has `body` and `domain` (`{kind, id}`).
+- The answer has `body` and `domain` (`{kind, id}`). Only the walls along a contour roll with a section of arcs alone have no `domain`: they answer `wall` and the arc the roll runs along as `bend` ([picking an arc](../topics/insert-sheet-parts.md#unfold-and-refold-of-chosen-arcs-of-a-contour-roll)).
 - A front or back face of a lofted flange on one of its folds (picked with `at` within the bend's lines, or beside a sharp fold), or of a contour roll on an arc of its profile, adds `fold` (`{feature, slot}`): the bend as the Flat Pattern numbers it, which a Sheet Cut's `open_bends` takes. That name as a bend's face (`F5:sheet_bend_front(0)`) answers the lofted flange's or the roll's panel with the same `fold`, and where the bend lies on the body (an edit loads a Sheet Cut's Across Bends so): a roll's arc as `face`, the front face of the piece of the roll's section it turns (`<F>:side(c<k>)`), a lofted flange's fold as `at`, a point of its front on the fold's line where the blank has material (its middle first, then points nearer its ends). That face, or a front face picked at that point, answers the same `fold`.
 - A wall, or the edge between a wall and its own panel's surface, adds `boundary` (the Flange/Bend form `{panel, curve, piece?}`), `pieces` (how many pieces of the curve the panel has) and `straight`. For a straight boundary the answer gives its `axial` start and end, from which a flange's `width` (`middle`, `before`, `after`) is measured.
 - A wall picked with `at` (a point picked on a straight edge) also answers how far along the edge it lies as `along` (0 at its start, 1 at its end as the face's outline runs), and gives the straight boundary's ends in its own direction as `line` (`{"start": [x, y, z], "end": [x, y, z]}`, on the face's front surface). A Rip's `single_point` `at` takes `along` ([`sheet_rip`](../topics/feature-definitions.md#sheet_rip)).
@@ -72,5 +83,7 @@ It is an MCP read-only query.
 - [Feature definitions › sheet_corner_seam](../topics/feature-definitions.md#sheet_corner_seam)
 - [Feature definitions › sheet_rip](../topics/feature-definitions.md#sheet_rip)
 - [Feature definitions › sheet_contour_flange](../topics/feature-definitions.md#sheet_contour_flange)
+- [Feature definitions › sheet_unfold](../topics/feature-definitions.md#sheet_unfold)
 - [Queries › sheet_corner_edges](../topics/queries.md#sheet_corner_edges)
 - [Sheet process profiles › Unfold and Refold of a Contour Roll, and the faces of its blank](../topics/sheet-process-profiles.md#unfold-and-refold-of-a-contour-roll-and-the-faces-of-its-blank)
+- [Insert Sheet Parts › Unfold and Refold of chosen arcs of a Contour Roll](../topics/insert-sheet-parts.md#unfold-and-refold-of-chosen-arcs-of-a-contour-roll)

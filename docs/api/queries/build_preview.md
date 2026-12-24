@@ -57,3 +57,4 @@ what the command would do, without changing anything. A placing: `frame` (the ne
 - [BUILD: timber construction › Resting, lying as the host, typed corners](../topics/build-timber-construction.md#resting-lying-as-the-host-typed-corners)
 - [BUILD: timber frames](../topics/build-timber-frames.md)
 - [A sketch's region as a profile's section](../topics/a-sketchs-region-as-a-profiles-section.md)
+- [A sketch's region as a profile's section › A connector's fasteners keep clear of each other](../topics/a-sketchs-region-as-a-profiles-section.md#a-connectors-fasteners-keep-clear-of-each-other)

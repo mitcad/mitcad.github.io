@@ -31,3 +31,7 @@ the built-in materials the design does not replace, in their order, then the des
 - [A filament's colour is its appearance](../topics/a-filaments-colour-is-its-appearance.md)
 - [Print jobs: geometry only or a print project](../topics/print-jobs-geometry-only-or-a-print-project.md)
 - [Material properties](../topics/material-properties.md)
+- [Simulation studies: a component placed more than once](../topics/simulation-studies-a-component-placed-more-than-once.md)
+- [Simulation studies](../topics/simulation-studies.md)
+- [Simulation studies: the material each study uses for a body](../topics/simulation-studies-the-material-each-study-uses-for-a-body.md)
+- [Simulation studies: print strength](../topics/simulation-studies-print-strength.md)

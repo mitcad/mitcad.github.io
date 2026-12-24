@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snap to Grid for a new view's place and a viewing arrow – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.96.0</span></header>
+<main>
+<h1 id="snap-to-grid-for-a-new-views-place-and-a-viewing-arrow">Snap to Grid for a new view's place and a viewing arrow</h1>
+<p><a href="../topics/drawing-annotations-commands-and-queries.html#drawing_snap"><code>drawing_snap</code></a> answers two more commands, so that the application shows where a click or a drag lands before it runs the command:</p>
+<ul>
+<li><strong>A new view's placing click</strong>: an <code>add_drawing_view</code> with its <code>at</code> (Base View, Flat Pattern View, a projected, an auxiliary, a section or a detail view). The view is worked out exactly as the command works it out (the same function, <code>define_added_view</code>, which the <code>drawing_view_preview</code> query shares), with <code>on_grid</code> unless <code>free</code>, and nothing is stored. Answer: <code>place</code> (the view's place: on the sheet's grid while the drawing's Snap to Grid is on, an aligned view's along its parent only, in line with it), <code>box</code> (<code>[[x0, y0], [x1, y1]]</code>, its box on the sheet as the drawing's <code>box</code> then has it), <code>at</code> (the box's middle), <code>snapped</code> (whether the grid took part; false while Snap to Grid is off, with <code>free</code> and for a revolved cross-section, which stays on its line) and, when snapped, <code>grid</code> (the step, mm). The command with the same fields and <code>&quot;on_grid&quot;: true</code> stores the view at that <code>place</code> with that <code>box</code>. The view is projected as the command projects it; the projection is kept in the drawing's projection cache, so the click's command reuses it. A command without <code>at</code> is refused (<em>drawing_snap snaps a placing click: the command has no <code>at</code></em>), and so is anything the command itself refuses.</li>
+<li><strong>A viewing arrow's drag</strong>: an <code>edit_drawing_view</code> with its <code>arrow_move</code> (<code>{&quot;end&quot;, &quot;by&quot;}</code>: a section's arrow, or an auxiliary view's viewing arrow, moved along its leg). While Snap to Grid is on and it is not <code>free</code>, <code>by</code> becomes the nearest whole number of grid steps (a drag of less than half a step moves it by 0). Answer: <code>{&quot;arrow_move&quot;: {&quot;end&quot;, &quot;by&quot;}, &quot;snapped&quot;, &quot;grid&quot;}</code>; while Snap to Grid is off or <code>free</code>, <code>by</code> as given and <code>&quot;snapped&quot;: false</code>. A view the drawing does not have is refused (<em>… has no view N</em>), as is a <code>by</code> that is not a number. <code>move</code> takes precedence when both are given.</li></ul>
+<p>The application: app/COMMANDS.md.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.96.0.</footer>
+</body>
+</html>

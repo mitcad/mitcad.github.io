@@ -70,3 +70,7 @@ drawing, constraint, groups (dof, fully_constrained, redundant, conflicting, sol
 
 - `sheet` (from 0): its paper space; else the model space. `expression`, `name`, `form`, `style` (an annotational one's dimension style, by name or handle), `text_at`: a dimensional one's.
 - One undo step, `Add Aligned constraint to Drawing1`. Answer: `drawing`, `constraint` (`handle`, `kind`, `refs`, `dimensional` with `name`, `expression`, `value`: drawing unit or radians, `form`), `groups` (as `drafting_constraints`).
+
+## Also described in
+
+- [2D drafting: Sketch Mode's Dimension on the Model tab](../topics/2d-drafting-sketch-modes-dimension-on-the-model-tab.md)

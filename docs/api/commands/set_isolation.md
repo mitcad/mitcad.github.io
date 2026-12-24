@@ -47,3 +47,4 @@ undo step `Isolate 2 item(s)` / `Unisolate`; an occurrence that is not there is 
 - [Body geometry in a sketch's plane › Out of the plane](../topics/body-geometry-in-a-sketchs-plane.md#out-of-the-plane)
 - [Import and export › Export of the visible bodies](../topics/import-and-export.md#export-of-the-visible-bodies)
 - [Visibility and display › New content under hidden parents and in an isolation](../topics/visibility-and-display.md#new-content-under-hidden-parents-and-in-an-isolation)
+- [Simulation studies: a component placed more than once](../topics/simulation-studies-a-component-placed-more-than-once.md)

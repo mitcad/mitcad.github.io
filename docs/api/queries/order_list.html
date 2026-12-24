@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>order_list – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.96.0</span></header>
+<main>
+<h1 id="order_list"><code>order_list</code></h1>
+<p>Gives the Bill of Materials as one supplier's order: a line per article with its pieces summed, the parts that wait for a choice between several articles, the lines that wait for their packs when the supplier's part numbers mean packs, and the parts to buy that the supplier does not sell.</p>
+<p>A query of <a href="../topics/order-lists.html">Order lists</a>. Asked as <code>{&quot;query&quot;: &quot;order_list&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>supplier</code></td><td></td><td></td><td></td><td></td><td>(an id or a name of a supplier; left out: of <code>shops</code> the one that sells the most of the parts, else of all)</td></tr>
+<tr><td><code>shops</code></td><td></td><td></td><td></td><td></td><td>(the ids of the suppliers bought from)</td></tr>
+<tr><td><code>region</code></td><td></td><td></td><td></td><td></td><td>(<code>FI</code>: the articles and links of that region; left out: every article, no links)</td></tr>
+<tr><td><code>packs</code></td><td></td><td></td><td></td><td></td><td>(<code>[{&quot;part_number&quot;, &quot;packs&quot;, &quot;pieces&quot;}]</code>: the packs to order of a supplier whose part numbers mean packs, below)</td></tr>
+<tr><td><code>pack_suppliers</code></td><td></td><td></td><td></td><td></td><td>(ids or names of further suppliers whose part numbers mean packs, for one that MitCad's list does not have)</td></tr>
+<tr><td><code>kind</code></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td><code>bom_structure</code></td><td></td><td></td><td></td><td></td><td><code>view</code> as <code>parts_list</code> has them</td></tr>
+<tr><td><code>form</code></td><td></td><td></td><td></td><td></td><td>(the id of one of the answer's <code>forms</code>) and <code>file_name</code> (without a type; <code>order</code> when empty)</td></tr>
+</tbody></table></div>
+<p>The fields as the reference lists them; a blank Required means it does not say.</p>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">[
+  {
+    &quot;query&quot;: &quot;order_list&quot;,
+    &quot;region&quot;: &quot;FI&quot;,
+    &quot;supplier&quot;: &quot;wurth&quot;
+  },
+  {
+    &quot;cmd&quot;: &quot;set_property&quot;,
+    &quot;key&quot;: &quot;wurth&quot;,
+    &quot;owner&quot;: &quot;C5&quot;,
+    &quot;set&quot;: &quot;Order Articles&quot;,
+    &quot;value&quot;: &quot;0096 6 20&quot;
+  },
+  {
+    &quot;pack_suppliers&quot;: [
+      &quot;Acme&quot;
+    ],
+    &quot;packs&quot;: [
+      {
+        &quot;packs&quot;: 3,
+        &quot;part_number&quot;: &quot;R-4&quot;,
+        &quot;pieces&quot;: 25
+      }
+    ],
+    &quot;query&quot;: &quot;order_list&quot;,
+    &quot;supplier&quot;: &quot;Acme&quot;
+  }
+]</code></pre>
+<h2 id="result">Result</h2>
+<p><code>supplier</code> (<code>id</code>, <code>name</code>, <code>parts</code>: how many of the parts it sells, <code>numbers_are_packs</code>; null when no supplier sells any), <code>region</code>, <code>suppliers</code> (those to choose from, the most parts first), <code>lines</code>, <code>unresolved</code>, <code>left_out</code>, <code>totals</code> (<code>lines</code>, <code>pieces</code>, <code>unresolved</code>, <code>left_out</code>), <code>forms</code> (<code>id</code>, <code>name</code>, <code>extension</code>), with <code>form</code> also <code>files</code> (<code>name</code>, <code>text</code>)</p>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li>A supplier that sells none of the parts and names none of them, a region that is no code and a form the supplier does not have are refused in words.</li></ul>
+<h2 id="in-the-reference">In the reference</h2>
+<pre><code class="language-json">[{&quot;query&quot;: &quot;order_list&quot;, &quot;supplier&quot;: &quot;wurth&quot;, &quot;region&quot;: &quot;FI&quot;},
+ {&quot;cmd&quot;: &quot;set_property&quot;, &quot;owner&quot;: &quot;C5&quot;, &quot;set&quot;: &quot;Order Articles&quot;, &quot;key&quot;: &quot;wurth&quot;, &quot;value&quot;: &quot;0096 6 20&quot;},
+ {&quot;query&quot;: &quot;order_list&quot;, &quot;supplier&quot;: &quot;Acme&quot;, &quot;pack_suppliers&quot;: [&quot;Acme&quot;],
+  &quot;packs&quot;: [{&quot;part_number&quot;: &quot;R-4&quot;, &quot;packs&quot;: 3, &quot;pieces&quot;: 25}]}]</code></pre>
+<p>A supplier that sells none of the parts and names none of them, a region that is no code and a form the supplier does not have are refused in words.</p>
+<p><strong>Rows of several designs.</strong> <code>parts_list</code> with <code>order</code> (true) adds <code>order_parts</code> to each row: the parts it stands for with their quantities in the whole design, their articles and choices, whatever the view and <code>group_identical</code>. The library command <code>order_list</code> (<code>library_command</code>) takes such <code>rows</code>, each with its <code>design</code> (a name) and <code>design_path</code> when they come from several designs, with <code>supplier</code>, <code>shops</code>, <code>region</code>, <code>packs</code>, <code>pack_suppliers</code>, <code>form</code> and <code>file_name</code>, and answers as the query; a <code>choice</code> then has its <code>design_path</code>, and <code>parts</code> and <code>unresolved</code> their <code>design</code>. The Bill of Materials window makes its list this way from the rows it shows.</p>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/order-lists.html">Order lists</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.96.0.</footer>
+</body>
+</html>

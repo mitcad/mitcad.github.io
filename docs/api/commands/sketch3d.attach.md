@@ -12,6 +12,7 @@ A command of [3D sketch commands › Linked references of 3D sketches](../topics
 | `sketch` | string |  |  | yes | The 3D sketch (its uid) |
 | `source` | string or object |  |  | yes | The source: "origin", or an object that names its kind by its keys ({"body", "vertex"}, {"body", "edge", "at"}, {"body", "face"}, {"sketch", "point"}, {"sketch", "curve", "at"}, {"feature"}), with "occurrence" (and "context") for another component's geometry |
 | `projected` | boolean |  | `false` | no | The source projected onto the sketch's plane instead of in true 3D |
+| `unlink_if_moved` | boolean |  | `false` | no | While the sketch is edited: a source that a later feature (a joint) moves relative to the sketch's component is left out and the point stays where it is given, instead of refused; notes say so |
 
 ## Example
 
@@ -35,5 +36,6 @@ a source point: an attachment; a source curve: a Point on Curve relation on its 
 
 ## Also described in
 
+- [Geometry a later feature moves](../topics/geometry-a-later-feature-moves.md)
 - [3D sketch commands › Drawing in a 3D sketch › The application's drawing tools](../topics/3d-sketch-commands.md#the-applications-drawing-tools)
 - [3D sketch commands › Editing 3D sketches › Editing in the application](../topics/3d-sketch-commands.md#editing-in-the-application)
