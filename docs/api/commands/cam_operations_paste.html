@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cam_operations_paste – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.97.0</span></header>
+<main>
+<h1 id="cam_operations_paste"><code>cam_operations_paste</code></h1>
+<p>Puts copies of CAM operations into a setup, as one undo step: this design's (operations) with their picks (a points profile only within its setup), or another design's (copied) without what names something of that design (picks but the stock, holding tabs at picked positions, a points profile; an operation that cuts a Router Edge is left out). Copies made together follow each other (a rest machining its chosen operation, a V-Carve Clearance its V-Carve); beside its original a copy keeps following the same operation, else it follows none. Give operations or copied.</p>
+<p>A command of <a href="../topics/cam-copies-of-operations-and-setups.html">CAM: Copies of operations and setups</a>. Run as <code>{&quot;cmd&quot;: &quot;cam_operations_paste&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>setup</code></td><td>integer or string</td><td></td><td></td><td>yes</td><td>The setup the copies go into: its id (a number) or its name</td></tr>
+<tr><td><code>copied</code></td><td>array of object</td><td></td><td></td><td>no</td><td>Operations of another design, each whole as that design's cam_operations gives it (its id is only for what follows it); its tool is a number on this setup's machine</td></tr>
+<tr><td><code>index</code></td><td>integer</td><td></td><td></td><td>no</td><td>The first copy's place in the setup's order, from 0; last when left out</td></tr>
+<tr><td><code>machine</code></td><td>object</td><td></td><td></td><td>no</td><td>A machine with its tools put into the design first, as cam_machine_put puts it: the one the pasted operations cut on</td></tr>
+<tr><td><code>operations</code></td><td>array of integer</td><td></td><td></td><td>no</td><td>Operations of this design by their ids; pasted in their setups' order</td></tr>
+</tbody></table></div>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;cam_operations_paste&quot;,
+  &quot;operations&quot;: [
+    3,
+    4
+  ],
+  &quot;setup&quot;: 2
+}</code></pre>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;cam_operations_paste&quot;,
+  &quot;copied&quot;: [
+    {
+      &quot;id&quot;: 3,
+      &quot;kind&quot;: {
+        &quot;type&quot;: &quot;pocket&quot;
+      },
+      &quot;name&quot;: &quot;Pocket 1&quot;,
+      &quot;tool&quot;: 1
+    }
+  ],
+  &quot;index&quot;: 0,
+  &quot;setup&quot;: 1
+}</code></pre>
+<h2 id="result">Result</h2>
+<p>setup, operations (the copies' ids), and by name follows_none (choose the operation to follow), needs_picks, needs_tabs, left_out (model_reference {&quot;section&quot;: &quot;CAM: setups, operations and machines&quot;})</p>
+<p><code>{setup, operations, follows_none, needs_picks, needs_tabs, left_out}</code>; undo <code>Paste CAM Operations</code></p>
+<h2 id="in-the-reference">In the reference</h2>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;cam_operations_paste&quot;, &quot;setup&quot;: 2, &quot;operations&quot;: [3, 4]}
+{&quot;cmd&quot;: &quot;cam_setup_paste&quot;, &quot;setup&quot;: 1, &quot;name&quot;: &quot;Setup 1 (copy)&quot;}</code></pre>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/cam-setups-operations-and-machines.html#duplicating-an-operation">CAM: setups, operations and machines › Duplicating an operation</a></li>
+<li><a href="../topics/cam-points-profiles-for-turning.html#operations-that-follow-a-points-profile">CAM: points profiles for turning › Operations that follow a points profile</a></li>
+<li><a href="../topics/cam-copies-of-operations-and-setups.html">CAM: Copies of operations and setups</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.97.0.</footer>
+</body>
+</html>

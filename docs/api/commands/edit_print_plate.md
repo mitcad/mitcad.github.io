@@ -1,6 +1,6 @@
 # `edit_print_plate`
 
-Renames a print plate and sets or takes away its own print process values.
+Renames a print plate, sets or takes away its own print process values, and assigns its filaments to nozzles by hand.
 
 A command of [Print plates](../topics/print-plates.md). Run as `{"cmd": "edit_print_plate", …}`.
 
@@ -8,8 +8,9 @@ A command of [Print plates](../topics/print-plates.md). Run as `{"cmd": "edit_pr
 
 | Field | Type | Unit | Default | Required | Description |
 |---|---|---|---|---|---|
-| `plate` | string |  |  | yes | A print plate by its id (plate2) or name |
 | `name` | string |  |  | no | Its new name |
+| `nozzles` | array or null |  |  | no | The whole list of the plate's nozzle assignments, for a printer of several nozzles and a Bambu Studio project; null or [] takes them away, and the project's own mode decides again |
+| `plate` | string |  |  | no | A print plate by id (plate1) or name; left out only with nozzles alone, for the build of a design that has no print plates |
 | `values` | object |  |  | no | Print Process values by their keys in the key map's JSON form (spiral_vase, layer_height, perimeter_generator; model_reference {"query": "print_keys"}); a key's null takes its value away |
 
 ## Example
@@ -23,6 +24,19 @@ A command of [Print plates](../topics/print-plates.md). Run as `{"cmd": "edit_pr
     "layer_height": null,
     "spiral_vase": true
   }
+}
+```
+
+```json
+{
+  "cmd": "edit_print_plate",
+  "nozzles": [
+    {
+      "material": "pla",
+      "nozzle": 1
+    }
+  ],
+  "plate": "Vase"
 }
 ```
 
@@ -51,7 +65,7 @@ Commands, each one undo step that recomputes nothing (a plate by its id or name)
 {"cmd": "remove_from_plates", "items": [{"occurrence": "O1"}]} "Take Arm:1 off Vase"
 ```
 
-`name` left out is `Plate <n>`. `edit_print_plate` renames (`Rename …`), sets values and takes them away (a key's `null`); one value alone is `Set Layer height of Vase` or `Clear Layer height of Vase`. A body is given by uid or name (a printed body at the marker: a solid or a mesh body), an occurrence by its path of uids or names; `count` is 1 to 999, left out the count the item has (here or on the plate it leaves), else 1. What is on a deleted plate goes on no plate (the first one's). Nothing changing is no undo step.
+`name` left out is `Plate <n>`. `edit_print_plate` renames (`Rename …`), sets values and takes them away (a key's `null`); one value alone is `Set Layer height of Vase` or `Clear Layer height of Vase`. A body is given by uid or name (a printed body at the marker: a solid or a mesh body), an occurrence by its path of uids or names; `count` is 1 to 999, left out the count the item has (here or on the plate it leaves), else 1. What is on a deleted plate goes on no plate (the first one's). Nothing changing is no undo step. `nozzles` assigns the plate's filaments to nozzles ([Nozzle assignments of print plates](../topics/nozzle-assignments-of-print-plates.md)).
 
 `remove_from_plates` takes items off: what it takes off goes back to the first plate in its shown placements. A body or occurrence that is no plate's item refuses the whole call (also when it names items too), changing nothing and making no undo step, a line for each such target:
 
@@ -76,7 +90,7 @@ Body2 is not placed on a plate by itself: what no plate names prints on the firs
 
 Queries:
 
-- `{"query": "print_plates"}` → `{"plates": [{"id", "name", "index", "items": [{"body" | "occurrence", "name", "count", "missing": true when gone}], "values": [{"key", "name", "value", "text"}], "pieces", "bodies": [{"body", "name", "occurrence", "occurrence_name"}]}], "unplaced": [{"body", "name", "occurrence", "occurrence_name"}]}`: `pieces` the objects the plate prints (the first plate's with the placements on no plate), `bodies` each placement it prints once, as the export makes them (a body item's first shown placement, an occurrence item's bodies by their paths, `occurrence` empty for a body not placed; `print_settings` of each gives the settings the export gives it), `unplaced` the placements on no plate.
+- `{"query": "print_plates"}` → `{"plates": [{"id", "name", "index", "items": [{"body" | "occurrence", "name", "count", "missing": true when gone}], "values": [{"key", "name", "value", "text"}], "pieces", "bodies": [{"body", "name", "occurrence", "occurrence_name"}]}], "unplaced": [{"body", "name", "occurrence", "occurrence_name"}]}`: `pieces` the objects the plate prints (the first plate's with the placements on no plate), `bodies` each placement it prints once, as the export makes them (a body item's first shown placement, an occurrence item's bodies by their paths, `occurrence` empty for a body not placed; `print_settings` of each gives the settings the export gives it), `unplaced` the placements on no plate. Nozzle assignments add `nozzles`, `filaments` and `printer_nozzles` ([Nozzle assignments of print plates](../topics/nozzle-assignments-of-print-plates.md)).
 - `{"query": "plate_layout", "plate": "Vase"}` → `{"plate", "name", "index", "bed": [[x, y], …], "shift": [x, y], "pieces", "bodies": [{"body", "name", "transforms": [[[a, b, c, t] × 3], …]}], "warnings"}`: how the plate's pieces lie, drawn beside the design (the bed's left edge a fifth of its width right of the shown bodies, its middle level with theirs; without shown bodies centred on the origin): the bed's outline and each body's placements there from its component's coordinates, the plate's coordinates (the printer's `bed_shape`, else 256 × 256 mm) moved by `shift`. Meshed coarsely.
 - `print_settings` takes `"plate"` (id or name): the settings on that plate; left out, a body's or an occurrence's own plate.
 
@@ -93,3 +107,4 @@ The result adds `"plates": [{"id", "name", "path" (null for an empty plate of a 
 ## Also described in
 
 - [Slicer keys in print values](../topics/slicer-keys-in-print-values.md)
+- [Nozzle assignments of print plates](../topics/nozzle-assignments-of-print-plates.md)

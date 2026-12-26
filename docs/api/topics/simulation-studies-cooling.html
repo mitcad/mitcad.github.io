@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulation studies: cooling – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.97.0</span></header>
+<main>
+<h1 id="simulation-studies-cooling">Simulation studies: cooling</h1>
+<p>The kind <code>cooling</code> gives the temperatures of bodies that give their heat to still or moving air: heat sinks, cases, boards, with or without a fan. It takes no support, load or mesh; <code>mitcad-flow</code> solves the air and the heat in cells (its README, &quot;Cooling&quot;). Each body's material needs its <code>thermal_conductivity</code>. Without a name it is <code>Cooling1</code>, <code>Cooling2</code>, ….</p>
+<p><code>add_simulation_study</code> and <code>edit_simulation_study</code> take <code>cooling</code>; the whole object replaces the study's, and a value left out takes its default:</p>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Meaning</th><th>Default</th></tr></thead>
+<tbody>
+<tr><td><code>ambient</code></td><td>the surrounding air's temperature, °C; walls and things around have it too</td><td>20</td></tr>
+<tr><td><code>height</code></td><td>above the sea, m; thins the air</td><td>0</td></tr>
+<tr><td><code>wind</code></td><td><code>{&quot;direction&quot;, &quot;speed&quot;}</code>: where it blows to, any length, and m/s</td><td>none: still air</td></tr>
+<tr><td><code>down</code></td><td>where things fall to, in the design; warm air rises the other way</td><td><code>[0, 0, -1]</code></td></tr>
+<tr><td><code>heat</code></td><td>the bodies that are heated: <code>{&quot;body&quot;, &quot;power&quot;}</code> (W, made evenly in it) or <code>{&quot;body&quot;, &quot;temperature&quot;}</code> (°C, held)</td><td>none</td></tr>
+<tr><td><code>emissivities</code></td><td><code>{&quot;body&quot;, &quot;emissivity&quot;}</code>, 0 to 1</td><td>0.2 for metals, 0.9 for the rest</td></tr>
+<tr><td><code>fans</code></td><td><code>{&quot;name&quot;, &quot;face&quot;, &quot;curve&quot;, &quot;inward&quot;}</code>: a flat face the fan blows through, its curve as rows of flow (m³/h) and pressure (Pa) with the flow rising; it blows out of the face unless <code>inward</code></td><td>none</td></tr>
+<tr><td><code>vents</code></td><td><code>{&quot;name&quot;, &quot;face&quot;, &quot;open&quot;}</code>: a flat face with holes and its open share, above 0 to 1</td><td>none</td></tr>
+<tr><td><code>detail</code></td><td><code>quick</code>, <code>normal</code>, <code>fine</code>: 40, 64 or 100 cells across the bodies' middle dimension</td><td><code>normal</code></td></tr>
+<tr><td><code>cell_size</code></td><td>the cells at the bodies, mm, in place of <code>detail</code></td><td>none</td></tr>
+</tbody></table></div>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;add_simulation_study&quot;, &quot;kind&quot;: &quot;cooling&quot;, &quot;bodies&quot;: [&quot;Case&quot;, &quot;Chip&quot;],
+ &quot;cooling&quot;: {&quot;ambient&quot;: 30, &quot;heat&quot;: [{&quot;body&quot;: &quot;Chip&quot;, &quot;power&quot;: 12}],
+             &quot;fans&quot;: [{&quot;name&quot;: &quot;Fan&quot;, &quot;face&quot;: &quot;F1:side1&quot;, &quot;curve&quot;: [[0, 25], [36, 0]]}],
+             &quot;vents&quot;: [{&quot;name&quot;: &quot;Grille&quot;, &quot;face&quot;: &quot;F1:side3&quot;, &quot;open&quot;: 0.6}]}}</code></pre>
+<p>A <code>body</code> is a uid or a name. A body the study has in several places takes <code>occurrence</code> in <code>heat</code>, <code>fans</code> and <code>vents</code>: a heat without one is every placement's, a face without one the first's. Fans and vents are laid into the case's wall as it is modeled, closed: the study opens the wall there. Cooling on another kind of study is refused, and changing the kind drops it. Bodies that touch pass heat on as one piece.</p>
+<p><strong>Check</strong> (<code>simulation_check</code>) names a body without a conductivity, a fan's or vent's face that is on none of the study's bodies, a study that nothing heats, and a wind too fast.</p>
+<p><strong>What it will take.</strong> <code>simulation_cooling_estimate</code> <code>{study, gpu, cooling}</code> lays the cells out without solving, with <code>cooling</code> in place of the study's (which stays as it is): <code>cells</code>, <code>cell_size</code> (mm), <code>cells_across</code>, <code>memory</code> (bytes), <code>device</code>, <code>seconds</code> (the longest solve, from the last cooling on the same kind of device since MitCad was started; null before one), <code>power</code> (W), <code>area</code> (mm²), <code>height</code> (mm), <code>expected_warmth</code> (K, by a hand's rule, not a result), <code>warnings</code> (walls under two cells, gaps under four, that it is not checked) and <code>limits</code>.</p>
+<p><strong>Solving.</strong> <code>solve_simulation_study</code> without <code>load_case</code>; <code>gpu</code> false keeps it on the CPU. It ends when the temperatures have settled (the last two changes under 0.5 % of the warmth, what may still come under 1 %, the heat given within 1 % of the heat made), at the latest after the air has had time to pass the bodies 160 times. Stopped, it keeps what there is once the air has passed 8 times. A prepared solve's progress has <code>cooling</code>: <code>travel</code>, <code>seconds_left</code> (at most) and <code>highest</code> (°C so far). <code>vtk</code> names a <code>.vtm</code> file; the cells' boxes and the surface, with <code>temperature</code>, are written beside it. The results folder keeps <code>&lt;key&gt;.cooling</code> files. The key follows the study's values, the bodies' shapes and places, and what they conduct and radiate.</p>
+<p><strong>Results.</strong> <code>simulation_results</code> has <code>analysis</code> <code>cooling</code> and <code>cooling</code>:</p>
+<ul>
+<li><code>highest</code> (°C), <code>thermal_resistance</code> (K/W: the highest warmth over all the heat given), <code>power</code>, <code>to_air</code>, <code>radiated</code> (W), <code>balance</code> (heat given over heat made, less 1), <code>change</code> (between the last two windows, over the warmth), <code>ambient</code>;</li>
+<li><code>bodies</code>: <code>body</code>, <code>heated</code> (<code>power</code>, <code>temperature</code>, <code>no</code>), <code>highest</code>, <code>mean</code> (°C), <code>power</code> (W made, or what keeps it at its temperature), <code>to_air</code>, <code>radiated</code>, <code>to_bodies</code> (W passed on to bodies it touches), <code>thermal_resistance</code>;</li>
+<li><code>faces</code>: <code>body</code>, <code>face</code> (null when the design changed since), <code>area</code> (mm²), <code>mean</code> (°C), <code>to_air</code>, <code>radiated</code> (W), <code>coefficient</code> and <code>coefficient_with_radiation</code> (W/(m²·K), over the surrounding air; null where the face takes heat from air it is warmer than);</li>
+<li><code>fans</code> and <code>vents</code>: <code>name</code>, <code>flow</code> (m³/h; a fan's the way it blows, a vent's out of its face) and <code>pressure</code> (Pa). A fan's two numbers are its operating point;</li>
+<li><code>checked</code>, <code>settled</code>, <code>ended</code>, <code>travel</code>, <code>rayleigh</code>, <code>wind</code>, <code>reference_speed</code>, <code>cells</code>, <code>cell_size</code>, <code>cells_across</code>, <code>device</code>, <code>seconds</code>, <code>history</code> (<code>travel</code>, <code>highest</code>, <code>to_air</code>, <code>radiated</code>).</li></ul>
+<p><code>warnings</code> and <code>limits</code> are beside it, in words. <strong><code>checked</code> is false for every result today:</strong> the comparison with measured heat sinks has not run. It will be true only for heat sinks in still air like the measured ones.</p>
+<p>With <code>at</code>, <code>probe</code> has the <code>temperature</code> there, in the air or in a body, and in the air <code>velocity</code>, <code>air_speed</code> (m/s) and <code>pressure</code> (Pa).</p>
+<p><strong>Pictures.</strong> <code>simulation_field</code> takes <code>temperature</code> (°C, the default), <code>air_speed</code> and <code>pressure</code>; <code>section</code> adds a plane, for the temperature through the bodies too. <code>simulation_flow_lines</code> gives each line's <code>temperatures</code> beside its <code>speeds</code>. Both show the mean of the last window; <code>moment</code> <code>last</code> is refused.</p>
+<p><strong>In a thermal study.</strong> <code>use_simulation_cooling</code> <code>{name, thermal, radiation}</code> gives the thermal study <code>thermal</code> a convection for each face with a coefficient, named <code>Cooling1 air 1</code> and on, with the surrounding air's temperature. What the face radiates is counted in it unless <code>radiation</code> is false: the thermal study then needs a radiation of its own. A second use replaces the first's; other conditions stay. One undo step. It answers <code>study</code>, <code>conditions</code>, <code>replaced</code>, <code>faces</code> and <code>left_out</code> (faces as warm as the air, warmed by it, or of a body the thermal study does not have), and is refused while the results are out of date. A face of a body in several places gets the mean by area.</p>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;use_simulation_cooling&quot;, &quot;name&quot;: &quot;Cooling1&quot;, &quot;thermal&quot;: &quot;Heat&quot;}</code></pre>
+<p><strong>Limits</strong>, also in the results and the report: the temperatures at the end, not the time it takes; the air's viscosity, conductivity and density are the surrounding air's; joints without resistance; surfaces radiate to the surroundings only, not to each other or inside a case; eddies smaller than the cells are left out; a fan blows evenly and straight; walls and gaps thinner than the cells are not seen as they are. Results cannot be kept and compared, and a parameter's range is not solved.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.97.0.</footer>
+</body>
+</html>

@@ -95,7 +95,7 @@ A profile swept along a path. Sweeps, lofts, pipes, coils, ribs and webs share t
 
 #### Sweep faces
 
-`side(<segment>)` from each profile segment, `#k` pieces where the path has several curves; `start(<region>)` and `end(<region>)`: with the profile at an end of the swept part `start` is at the profile, otherwise `start` ends side one (beyond the profile) and `end` side two, as for extrusions. A sweep round a whole closed path has no caps. With the `parallel` orientation, where the path turns back through the profile's plane the copy there is a face of its own, `turn(<region>)` (`#k` when it turns back several times).
+`side(<segment>)` from each profile segment, `#k` pieces where the path has several curves; `start(<region>)` and `end(<region>)`: with the profile at an end of the swept part `start` is at the profile, otherwise `start` ends side one (beyond the profile) and `end` side two, as for extrusions; the same where part of a closed path is swept on over the path's start point. A sweep round a whole closed path has no caps. With the `parallel` orientation, where the path turns back through the profile's plane the copy there is a face of its own, `turn(<region>)` (`#k` when it turns back several times).
 
 #### Sweep Taper Angle
 

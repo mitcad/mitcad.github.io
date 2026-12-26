@@ -13,8 +13,8 @@ A command of [Simulation studies](../topics/simulation-studies.md). Run as `{"cm
 | `gpu` | boolean |  | `true` | no | Whether the solver may run on the GPU (a large model or an airflow, a GPU that computes); false: the CPU only |
 | `load_case` | string |  |  | no | The VTK file's load case; the first when left out |
 | `report` | string |  |  | no | An HTML file to write the study's report to: its set-up, mesh and results in millimeters, newtons and megapascals (writes a file) |
-| `time` | number |  |  | no | The VTK file's time (s) in a thermal study over time; the last one solved when left out |
-| `vtk` | string |  |  | no | A .vtu file to write a load case's results to (writes a file); an airflow study's .vtm file, its boxes of cells and its surface beside it |
+| `time` | number |  |  | no | The VTK file's time (s) in a thermal study over time (the last one solved when left out) or in a drop study (the highest stress of the whole time when left out) |
+| `vtk` | string |  |  | no | A .vtu file to write a load case's results to (writes a file); an airflow or cooling study's .vtm file, its boxes of cells and its surface beside it |
 
 ## Example
 
@@ -27,7 +27,7 @@ A command of [Simulation studies](../topics/simulation-studies.md). Run as `{"cm
 
 ## Result
 
-study, from_cache, file, vtk, report, and the results in brief as simulation_results gives them (the mesh with each body's checks, the solver, per load case the largest displacement and von Mises stress, the lowest safety factor and the reactions). An airflow study is not meshed: the air around its bodies is solved in cells until the drag settles, minutes on a GPU, and its result has the airflow part.
+study, from_cache, file, vtk, report, and the results in brief as simulation_results gives them (the mesh with each body's checks, the solver, per load case the largest displacement and von Mises stress, the lowest safety factor and the reactions). An airflow study is not meshed: the air around its bodies is solved in cells until the drag settles, minutes on a GPU, and its result has the airflow part. Nor is a cooling study: its air is solved in cells until the temperatures settle, minutes to hours, and its result has the cooling part.
 
 `study`, `from_cache`, `file` (the results file written), `vtk`, and the results in brief as `simulation_results` gives them; refused in words while the check finds problems
 

@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.96.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.97.0</span></header>
 <main>
 <h1 id="add_feature"><code>add_feature</code></h1>
 <p>Adds a feature at the timeline marker (or after/index) and recomputes.</p>
@@ -56,7 +56,7 @@
 <li><code>def</code>, <code>name</code> (optional), <code>component</code> (optional: a component's uid or name; the active component when left out), <code>after</code> or <code>index</code> (optional: where in the timeline, see <a href="../topics/adding-a-feature-in-the-middle-of-the-timeline.html">Adding a feature in the middle of the timeline</a>); <code>fit_faces</code> and <code>shared</code> (a thread, at the marker: its faces fitted to it in the same undo step, <a href="../topics/feature-definitions.html#fitting-the-face-to-the-thread">Fitting the face to the thread</a>); <code>uid</code> (optional: the feature's uid instead of the next one, refused when a feature has it; counting goes on after the larger of the two, Scripts from the timeline); <code>pieces</code> (optional, with <code>uid</code>: what the feature remembers of the pieces of its splits, as the design file's <code>split_pieces</code>); <code>display_size</code> (optional, mm: a <code>construction_plane</code>'s or <code>construction_axis</code>'s drawn size, greater than 0 and at most 1 000 000; left out or null: none; refused on another feature type before anything is added, <a href="../topics/feature-definitions.html#display-size-and-keep-screen-size">A construction plane's or axis's display size with its feature</a>)</li></ul>
 <h2 id="in-the-reference">In the reference</h2>
 <ul>
-<li>After a command, new bodies get display names (<code>Body1</code>, <code>Body2</code>, … the next free number), which are saved. After an <code>add_feature</code> or <code>edit_feature</code> (sent itself, not run by another command), a new body that would get a <code>Body&lt;n&gt;</code> and is the only body of its component takes the component's name instead (New Component named Bracket, then an Extrude in it, makes the body Bracket), unless the component is the root, still has a default <code>Component&lt;n&gt;</code> name, is named by a formula, is linked (or in a linked design) or a library part, the body is a <code>base</code> or <code>derived_part</code> body, or another body has the name. Opening a design, Recompute All, Update Link, imports, links and the copy commands (Paste New, Make Unique) name new bodies <code>Body&lt;n&gt;</code> as before; the name comes and goes with the command's undo step. A second body in the component takes the next free <code>Body&lt;n&gt;</code>.</li></ul>
+<li>After a command, new bodies get display names (<code>Body1</code>, <code>Body2</code>, … the next free number), which are saved. After an <code>add_feature</code> or <code>edit_feature</code> (sent itself, not run by another command), a new body that would get a <code>Body&lt;n&gt;</code> and is the only body of its component takes the component's name instead (New Component named Bracket, then an Extrude in it, makes the body Bracket), unless the component is the root, still has a default <code>Component&lt;n&gt;</code> name, is named by a formula, is linked (or in a linked design) or a library part, the body is a <code>base</code> or <code>derived_part</code> body, or another body has the name. Opening a design, Recompute All, Update Link, imports, links and the copy commands (Paste New, Make Unique) name new bodies <code>Body&lt;n&gt;</code> as before; the name comes and goes with the command's undo step. A second body in the component takes the next free <code>Body&lt;n&gt;</code>. A solid weld's bead is named <code>WeldBody&lt;n&gt;</code> instead, numbered with the other bodies (<code>Body1</code>, <code>Body2</code>, <code>WeldBody3</code>, <code>Body4</code>), and never takes the component's name.</li></ul>
 <h2 id="also-described-in">Also described in</h2>
 <ul>
 <li><a href="../topics/values.html">Values</a></li>
@@ -73,13 +73,13 @@
 <li><a href="../topics/the-material-a-preview-removes.html">The material a preview removes</a></li>
 <li><a href="../topics/sketch-wide-behaviour.html#the-work-steps-of-a-sketch">Sketch-wide behaviour › The work steps of a sketch</a></li>
 <li><a href="../topics/sketch-commands.html">Sketch commands</a></li>
+<li><a href="../topics/airfoils-in-a-sketch.html#an-airfoil-from-a-file">Airfoils in a sketch › An airfoil from a file</a></li>
 <li><a href="../topics/geometry-of-other-components.html#sketch-profiles-of-another-component">Geometry of other components › Sketch profiles of another component</a></li>
 <li><a href="../topics/feature-definitions.html#spatial_sketch">Feature definitions › spatial_sketch</a></li>
 <li><a href="../topics/feature-definitions.html#curves-of-a-3d-sketch-that-grow-walls-and-surfaces">Feature definitions › spatial_sketch › Curves of a 3D sketch that grow walls and surfaces</a></li>
 <li><a href="../topics/feature-definitions.html#equation_curve">Feature definitions › equation_curve</a></li>
-<li><a href="../topics/feature-definitions.html#curve-on-faces-held-ends">Feature definitions › curve_on_face › Curve on Face's held ends</a></li>
-<li><a href="../topics/feature-definitions.html#path-limits-in-the-preview">Feature definitions › construction_plane, construction_axis, construction_point › Path limits in the preview</a></li></ul>
+<li><a href="../topics/feature-definitions.html#curve-on-faces-held-ends">Feature definitions › curve_on_face › Curve on Face's held ends</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.96.0.</footer>
+<footer>Generated from the sources of MitCad 0.97.0.</footer>
 </body>
 </html>

@@ -26,7 +26,7 @@ The fields as the reference lists them; a blank Required means it does not say.
 
 ## Result
 
-`name`, `component`, `seconds`, `time`; `steps`: each with `fraction` (how far it has gone at the time), `distance` (mm), `direction`, `angle` (radians) and `angle_degrees`, `axis` (`point`, `direction`), `translation`, and `offsets` (each part it moves with the step's motion as a 4 x 4 `transform`); `parts`: each part the steps move with its whole offset (`translation`, `transform`), in the component's coordinates; `trails` (`step`, the part, `from`, `to`); `warnings`; with `placements`: `placements` (`path` from the root, `transform` in the design) of the occurrences that move, `body_placements` (`path`, `body`, `transform`) of the component's own bodies that move, and `design_trails` (`[from, to]` in the design), at each placement of the component
+`name`, `component`, `seconds`, `time`; `steps`: each with `fraction` (how far it has gone at the time), `distance` (mm), `direction`, `angle` (radians) and `angle_degrees`, `axis` (`point`, `direction`), `translation`, and `offsets` (each part it moves with the step's motion as a 4 x 4 `transform`); `parts`: each part the steps move with its whole offset (`translation`, `transform`), in the component's coordinates; `trails` (`step`, the part, `from`, `to`); `warnings`; with `placements`: `placements` (`path` from the root, `transform` in the design) of the occurrences that move, `body_placements` (`path`, `body`, `transform`) of the bodies that move by themselves (the component's own, and single placed ones: theirs goes before their occurrence's entry in `placements`), and `design_trails` (`[from, to]` in the design), at each placement of the component
 
 ## In the reference
 
@@ -35,3 +35,4 @@ The fields as the reference lists them; a blank Required means it does not say.
 ## Also described in
 
 - [Exploded views › Explode view commands and queries](../topics/exploded-views.md#explode-view-commands-and-queries)
+- [Exploded views › Explode views and edits of the design](../topics/exploded-views.md#explode-views-and-edits-of-the-design)

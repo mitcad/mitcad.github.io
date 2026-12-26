@@ -23,3 +23,4 @@ No fields.
 ## Also described in
 
 - [Parameters › Parameter groups](../topics/parameters.md#parameter-groups)
+- [The user parameters of a linked skeleton](../topics/the-user-parameters-of-a-linked-skeleton.md)

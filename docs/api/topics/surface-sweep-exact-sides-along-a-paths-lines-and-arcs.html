@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.96.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.97.0</span></header>
 <main>
 <h1 id="surface-sweep-exact-sides-along-a-paths-lines-and-arcs">Surface Sweep: exact sides along a path's lines and arcs</h1>
 <p>A perpendicular surface sweep of sketch curves (<code>&quot;surface&quot;: true</code> with <code>curves</code>) along a smooth path in no plane gets its sides along the path's straight and circular pieces on the surfaces the curves sweep there exactly, as a solid Sweep's (see <a href="../topics/exact-sides-along-a-paths-lines-and-arcs.html">Exact sides along a path's lines and arcs</a>): a circle centred on the path a cylinder along each line and a torus along each arc, a line a plane along a line and a plane, cylinder or cone about an arc's axis, any other curve its extrusion or revolution surface. The sides along spline pieces (a Blend Curve) keep their B-spline surfaces. The sheet has one side per piece of the path and curve, with the names it had (<code>&lt;feature&gt;:side(&lt;curve&gt;)#k</code>). A side whose built surface lies farther than twice the sweep's tolerance (0.2 µm) from the exact one stays as built, and so does every side where the sheet with them would not check valid, a face's area or boundary would move past what the fit explains (the checks that hold a sheet's open edges in place; a sheet has no volume to check); <code>MITCAD_SWEEP_TRACE</code> names them. Unchanged: the parallel orientation, paths in one plane and straight paths. (A surface sweep of <code>profiles</code> is the solid Sweep's walls and has their exact sides already.)</p>
@@ -37,6 +37,6 @@
 <li><strong>Joined faces:</strong> the faces stay joined across the edges they share. A straight edge is a fold, and a curved one joins only faces that go on smoothly into each other there. The folds are lines of the net's DXF (<a href="../topics/import-and-export.html#the-folds-of-a-flattened-body">The folds of a flattened body</a>).</li>
 <li><strong>Refused in words</strong>, with the place painted: a face curved two ways, or curved but on no cylinder or cone; edges along which the faces cannot stay joined (a closed box: name some as <code>cut_edges</code>); faces that share no edge that is not cut; faces that would lie over each other, never split without being asked; a seam's point on no closed face, at a cone's tip, or where the cut would take a piece off the face.</li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.96.0.</footer>
+<footer>Generated from the sources of MitCad 0.97.0.</footer>
 </body>
 </html>

@@ -71,6 +71,7 @@ A command of [Commands › Timeline and parameters](../topics/commands.md#timeli
 
 ## Also described in
 
+- [Values](../topics/values.md)
 - [Values › Formulas in the style of spreadsheets](../topics/values.md#formulas-in-the-style-of-spreadsheets)
 - [Values › Refused expressions in words](../topics/values.md#refused-expressions-in-words)
 - [Commands › Timeline and parameters](../topics/commands.md#timeline-and-parameters)

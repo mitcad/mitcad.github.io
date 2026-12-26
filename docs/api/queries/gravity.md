@@ -27,3 +27,4 @@ No fields.
 - [Simulation studies: results on the reference meshes and meshing time](../topics/simulation-studies-results-on-the-reference-meshes-and-meshing-time.md)
 - [Simulation studies](../topics/simulation-studies.md)
 - [Simulation studies: elastic supports, point masses, liquids and areas](../topics/simulation-studies-elastic-supports-point-masses-liquids-and-areas.md)
+- [Simulation studies: drop](../topics/simulation-studies-drop.md)

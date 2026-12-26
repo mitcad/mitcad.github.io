@@ -7,24 +7,24 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.96.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.97.0</span></header>
 <main>
 <h1 id="a-print-projects-nozzle-type">A print project's nozzle type</h1>
-<p>The slicer lays the file's keys over its built-in defaults, whose nozzle type is undefined (a nozzle of hardness 0); a key the file leaves out is not always filled from the printer's installed preset (the slicer's command line left it at the default), and a filament whose <code>required_nozzle_HRC</code> is above 0 is then reported on every plate as harder than the nozzle. Bambu Studio up to 02.08.03 reads the key; from 02.08.04 on it ignores it, and its printer presets do not have it.</p>
+<p>The slicer lays the file's keys over its built-in defaults, whose nozzle type is undefined (a nozzle of hardness 0); a key the file leaves out is not always filled from the printer's installed preset (the slicer's command line left it at the default), and a filament whose <code>required_nozzle_HRC</code> is above 0 is then reported on every plate as harder than the nozzle. Bambu Studio up to 02.08.03 reads the key; from 02.08.04.57 on it is an obsolete key the loader drops, and its printer presets do not have it. The key stays written when the design's printer or the preset has it.</p>
 <ul>
 <li>A printer that keeps <code>nozzle_type</code> (in its kept block, <code>raw</code>, or its Bambu Studio keys, <code>slicer</code>) writes its own.</li>
 <li>A printer that does not (one imported from a preset that did not have it) gets the value of Bambu Studio's own preset of the printer, found among the installed slicers' data folders as for its extruders (<code>printer_settings_id</code>, else the profile's name, the kept block's preset or its base, else its <code>printer_model</code>), as the preset gives it (an entry per nozzle variant). It is the preset's value, so the printer's entry of <code>different_settings_to_system</code> does not name it.</li>
-<li>Neither, and a filament needs a harder nozzle than 0: a warning with the key <code>nozzle_type</code> (&quot;the printer's settings do not say its nozzle type, …: import the printer from the slicer again&quot;).</li></ul>
+<li>Neither, and a filament needs a harder nozzle than 0: a warning with the key <code>nozzle_type</code> (&quot;the printer's settings do not say its nozzle type, …: import the printer from the slicer again&quot;), only when no installed preset of the printer is found. A preset found without the key is a slicer version that does not read it: no key and no warning.</li></ul>
 <p>OrcaSlicer and QIDI Studio projects are not changed.</p>
 <p>Whether the slicer then slices that design is a diagnosis script run by hand where Bambu Studio is installed, not a ctest (a fresh export sliced by the slicer's command line, up to 45 minutes; it compares the slicer's own records with the export: each plate's bed surface, objects and their places, filaments and nozzles).</p>
-<p>An imported project's own <code>filament_map</code> is kept and written back:</p>
+<p>An imported project's own <code>filament_map</code> (a list) and <code>filament_map_mode</code> (one text) are kept and written back:</p>
 <ul>
-<li><code>filament_map</code> (an extruder per filament, from 1), <code>filament_volume_map</code> (each filament's nozzle volume type, by number) and <code>filament_nozzle_map</code>: the slicer fills in a missing list, and in its automatic modes it chooses each filament's extruder and nozzle itself.</li>
+<li><code>filament_map</code> (an extruder per filament, from 1), <code>filament_volume_map</code> (each filament's nozzle volume type, by number) and <code>filament_nozzle_map</code>: the slicer fills in a missing list, and in its automatic modes it chooses each filament's extruder and nozzle itself. A plate's own lists go before them (<a href="../topics/nozzle-assignments-of-print-plates.html">Nozzle assignments of print plates</a>).</li>
 <li><code>filament_map_mode</code> (<code>Auto For Flush</code>, <code>Auto For Match</code>, <code>Manual</code>, <code>Nozzle Manual</code> or <code>Default</code>): <code>Auto For Flush</code> when missing, so no extruder is claimed that the design does not name.</li>
 <li><code>extruder_ams_count</code> (a text per extruder, <code>&lt;slots&gt;#&lt;units&gt;</code> joined by <code>|</code>, as <code>1#0|4#1</code>): the command line writes its own in the automatic modes on a printer of two extruders.</li>
 <li>A plate's own bed surface (<code>bed_type</code> in <code>model_settings.config</code>, named as <code>curr_bed_type</code> names it): a plate without one takes the project's, and MitCad has one per project.</li></ul>
 <p><code>filament_self_index</code> is not left out: without it the slicer takes one entry, 1, finds no nozzle values for the second filament and reports that on every plate.</p>
 </main>
-<footer>Generated from the sources of MitCad 0.96.0.</footer>
+<footer>Generated from the sources of MitCad 0.97.0.</footer>
 </body>
 </html>

@@ -64,4 +64,5 @@ Notes: adds a planar sketch at the timeline marker; one undo step `Add Sketch2`;
 - [Feature definitions › coordinate_system](../topics/feature-definitions.md#coordinate_system)
 - [Bodies › Designs without bodies linked for their sketches and construction geometry](../topics/bodies.md#designs-without-bodies-linked-for-their-sketches-and-construction-geometry)
 - [Insert Sheet Parts](../topics/insert-sheet-parts.md)
+- [When components were made and copied](../topics/when-components-were-made-and-copied.md)
 - [Mesh tools for reverse engineering › Mesh sections into sketches](../topics/mesh-tools-for-reverse-engineering.md#mesh-sections-into-sketches)

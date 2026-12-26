@@ -1,6 +1,6 @@
 # `cam_operation_edit`
 
-Changes a CAM operation's fields.
+Changes a CAM operation's fields, and with setup moves it into another setup in the same undo step: checked there as it will be, so the changes may name that setup's tool and points profile. A points profile it followed stays behind; without another one in the changes it follows the model. Router Edge milling moved without a tool takes the bit like its Router Edge's from that setup's machine.
 
 A command of [CAM: setups, operations and machines › CAM setup and operation commands](../topics/cam-setups-operations-and-machines.md#cam-setup-and-operation-commands). Run as `{"cmd": "cam_operation_edit", …}`.
 
@@ -10,6 +10,7 @@ A command of [CAM: setups, operations and machines › CAM setup and operation c
 |---|---|---|---|---|---|
 | `changes` | object |  |  | yes | The fields to set; the optional values null to clear (model_reference {"section": "CAM: setups, operations and machines"}) |
 | `operation` | integer |  |  | yes | The operation's id |
+| `setup` | integer or string |  |  | no | Another setup to move it into, last there; its own when left out: its id (a number) or its name |
 
 ## Example
 
@@ -27,6 +28,20 @@ A command of [CAM: setups, operations and machines › CAM setup and operation c
 ```json
 {
   "changes": {
+    "tool": 5,
+    "turning": {
+      "profile": 1
+    }
+  },
+  "cmd": "cam_operation_edit",
+  "operation": 4,
+  "setup": 2
+}
+```
+
+```json
+{
+  "changes": {
     "tabs": {
       "height": "2 mm",
       "spacing": "100 mm",
@@ -38,35 +53,9 @@ A command of [CAM: setups, operations and machines › CAM setup and operation c
 }
 ```
 
-```json
-{
-  "changes": {
-    "tabs": {
-      "height": "2 mm",
-      "positions": [
-        {
-          "at": {
-            "point": [
-              20,
-              0,
-              10
-            ]
-          },
-          "kind": "point"
-        }
-      ],
-      "shape": "triangular",
-      "width": "6 mm"
-    }
-  },
-  "cmd": "cam_operation_edit",
-  "operation": 4
-}
-```
-
 ## Result
 
-`{}`; undo `Edit CAM Operation`. `{"visible"}` alone is the operation's [eye](../topics/cam-setups-operations-and-machines.md#the-setups-and-an-operations-eye). A change of `inputs` without `flipped_outlines` carries the flips by outline ([a Contour's outlines](../topics/cam-contour.md#a-contours-outlines-and-their-sides))
+`{}`; undo `Edit CAM Operation`. With another `setup` the operation is checked as it will be there: `changes` may name that setup's tool and [points profile](../topics/cam-points-profiles-for-turning.md#operations-that-follow-a-points-profile). `{"visible"}` alone is the operation's [eye](../topics/cam-setups-operations-and-machines.md#the-setups-and-an-operations-eye). A change of `inputs` without `flipped_outlines` carries the flips by outline ([a Contour's outlines](../topics/cam-contour.md#a-contours-outlines-and-their-sides))
 
 ## Also described in
 
@@ -81,6 +70,7 @@ A command of [CAM: setups, operations and machines › CAM setup and operation c
 - [CAM: Drill and holes › The holes of a setup's bodies](../topics/cam-drill-and-holes.md#the-holes-of-a-setups-bodies)
 - [CAM: 3-axis operations](../topics/cam-3-axis-operations.md)
 - [CAM: posts, machines and tool libraries](../topics/cam-posts-machines-and-tool-libraries.md)
+- [CAM: points profiles for turning › Operations that follow a points profile](../topics/cam-points-profiles-for-turning.md#operations-that-follow-a-points-profile)
 - [CAM: the sub-spindle › Live tools on the sub-spindle](../topics/cam-the-sub-spindle.md#live-tools-on-the-sub-spindle)
 - [Router Edge milling](../topics/router-edge-milling.md)
 - [Waterline Finishing's Ramp](../topics/waterline-finishings-ramp.md)

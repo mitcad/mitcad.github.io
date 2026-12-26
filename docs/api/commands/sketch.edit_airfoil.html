@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sketch.edit_airfoil – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.97.0</span></header>
+<main>
+<h1 id="sketchedit_airfoil"><code>sketch.edit_airfoil</code></h1>
+<p>Edit Airfoil: changes the values given, the others stay. Each value keeps its parameter with its name and what uses it, and every curve and point its id, so constraints, dimensions, profiles and features that use them stay. Only a trailing edge that becomes sharp loses its line and the lower surface's own end, with the constraints and dimensions on them. An airfoil file's text in profile replaces the section alone: the trailing edge and the placement keep their parameters. A designation or a profile type of another family changes the family: values both have keep their parameters and formulas, and the others take the family's first ones. Refused as sketch.airfoil refuses, the airfoil unchanged.</p>
+<p>A command of <a href="../topics/airfoils-in-a-sketch.html">Airfoils in a sketch</a>. Run as <code>{&quot;cmd&quot;: &quot;sketch.edit_airfoil&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>airfoil</code></td><td>string</td><td></td><td></td><td>yes</td><td>The airfoil (k&lt;n&gt;, the sketch query's airfoils)</td></tr>
+<tr><td><code>sketch</code></td><td>string</td><td></td><td></td><td>yes</td><td>The sketch (a planar sketch's uid)</td></tr>
+<tr><td><code>chord</code></td><td>number or string</td><td>mm or rad</td><td></td><td>no</td><td>The chord length (100 mm for a new airfoil): a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (&quot;40 mm&quot;, &quot;w / 2&quot;, &quot;90 deg&quot;)</td></tr>
+<tr><td><code>designation</code></td><td>string</td><td></td><td></td><td>no</td><td>A NACA code with its leading zeros, letter and hyphen: 2412, 0012, 23012, 23112 (reflexed), 0012-64, 63-212, 65-415 a=0.5, 63A210; sets the profile's family and values</td></tr>
+<tr><td><code>incidence_angle</code></td><td>number or string</td><td>mm or rad</td><td></td><td>no</td><td>The incidence about the pivot (0); a positive one raises the leading edge: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (&quot;40 mm&quot;, &quot;w / 2&quot;, &quot;90 deg&quot;)</td></tr>
+<tr><td><code>pivot_ratio</code></td><td>number or string</td><td></td><td></td><td>no</td><td>The point of the chord that lies at x and y and that the incidence turns about: 0 (the default) the leading edge, 0.25 the quarter chord, 1 the trailing edge: a share of the chord (0.12, &quot;12 %&quot;), a parameter's name or an expression</td></tr>
+<tr><td><code>profile</code></td><td>object</td><td></td><td></td><td>no</td><td>The profile's values, shares of the chord: 0.12, &quot;12 %&quot;, a parameter's name or an expression. An edit takes only those that change</td></tr>
+<tr><td><code>replace_formulas</code></td><td>boolean</td><td></td><td><code>false</code></td><td>no</td><td>The designation's numbers, or with another profile type alone the numbers the formulas give now, in place of formulas; without it they stay and the result's kept names those of another value</td></tr>
+<tr><td><code>trailing_edge</code></td><td>object</td><td></td><td></td><td>no</td><td>standard (the default): as the profile's definition gives it, closed by a line; sharp: the surfaces meet in a point; custom: thickness, whatever the chord is</td></tr>
+<tr><td><code>x</code></td><td>number or string</td><td>mm or rad</td><td></td><td>no</td><td>The pivot's x in the sketch (0): a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (&quot;40 mm&quot;, &quot;w / 2&quot;, &quot;90 deg&quot;)</td></tr>
+<tr><td><code>y</code></td><td>number or string</td><td>mm or rad</td><td></td><td>no</td><td>The pivot's y in the sketch (0): a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (&quot;40 mm&quot;, &quot;w / 2&quot;, &quot;90 deg&quot;)</td></tr>
+</tbody></table></div>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;airfoil&quot;: &quot;k7&quot;,
+  &quot;cmd&quot;: &quot;sketch.edit_airfoil&quot;,
+  &quot;designation&quot;: &quot;NACA 0015&quot;,
+  &quot;sketch&quot;: &quot;F1&quot;
+}</code></pre>
+<pre><code class="language-json">{
+  &quot;airfoil&quot;: &quot;k7&quot;,
+  &quot;chord&quot;: 400,
+  &quot;cmd&quot;: &quot;sketch.edit_airfoil&quot;,
+  &quot;sketch&quot;: &quot;F1&quot;,
+  &quot;trailing_edge&quot;: {
+    &quot;thickness&quot;: 1,
+    &quot;type&quot;: &quot;custom&quot;
+  }
+}</code></pre>
+<pre><code class="language-json">{
+  &quot;airfoil&quot;: &quot;k7&quot;,
+  &quot;cmd&quot;: &quot;sketch.edit_airfoil&quot;,
+  &quot;profile&quot;: {
+    &quot;series&quot;: &quot;64&quot;,
+    &quot;type&quot;: &quot;naca_six_series&quot;
+  },
+  &quot;sketch&quot;: &quot;F1&quot;
+}</code></pre>
+<h2 id="result">Result</h2>
+<p>the editing commands' fields, airfoil and file (as sketch.airfoil's), kept (formulas a designation left: field, formula, value, text, preset, preset_text), dropped (formulas of values that the new family or a file does not have, also with replace_formulas: field, formula).</p>
+<p><code>airfoil</code> as above; <code>kept</code>: the formulas the designation left although they give another value, <code>dropped</code>: the formulas of values that the new family, or an airfoil file, does not have, also with <code>replace_formulas</code>; both as <code>airfoil_profile</code> lists them and left out when there are none</p>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li>Refused as sketch.airfoil refuses, the airfoil unchanged.</li></ul>
+<h2 id="in-the-reference">In the reference</h2>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;sketch.airfoil&quot;, &quot;sketch&quot;: &quot;F1&quot;, &quot;designation&quot;: &quot;NACA 2412&quot;, &quot;chord&quot;: &quot;Chord = 300 mm&quot;,
+ &quot;profile&quot;: {&quot;thickness_ratio&quot;: &quot;Thickness = 12 %&quot;}, &quot;incidence_angle&quot;: &quot;3 deg&quot;, &quot;pivot_ratio&quot;: &quot;25 %&quot;}
+{&quot;cmd&quot;: &quot;sketch.edit_airfoil&quot;, &quot;sketch&quot;: &quot;F1&quot;, &quot;airfoil&quot;: &quot;k1&quot;, &quot;chord&quot;: 400,
+ &quot;trailing_edge&quot;: {&quot;type&quot;: &quot;sharp&quot;}}
+{&quot;cmd&quot;: &quot;sketch.edit_airfoil&quot;, &quot;sketch&quot;: &quot;F1&quot;, &quot;airfoil&quot;: &quot;k1&quot;,
+ &quot;profile&quot;: {&quot;type&quot;: &quot;naca_six_a_series&quot;, &quot;series&quot;: &quot;64A&quot;, &quot;design_lift_coefficient&quot;: &quot;Lift = 0.2&quot;}}</code></pre>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/sketch-commands.html#sketch-blocks">Sketch commands › Sketch blocks</a></li>
+<li><a href="../topics/airfoils-in-a-sketch.html">Airfoils in a sketch</a></li>
+<li><a href="../topics/airfoils-in-a-sketch.html#an-airfoil-from-a-file">Airfoils in a sketch › An airfoil from a file</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.97.0.</footer>
+</body>
+</html>

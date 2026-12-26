@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.96.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.97.0</span></header>
 <main>
 <h1 id="edit_simulation_study"><code>edit_simulation_study</code></h1>
 <p>Changes a simulation study: each part given replaces the study's. One undo step (none when nothing changes).</p>
@@ -25,18 +25,20 @@
 <tr><td><code>contact_tolerance</code></td><td>number</td><td>mm</td><td><code>0.1</code></td><td>no</td><td>The distance (mm) within which faces of different bodies are bonded</td></tr>
 <tr><td><code>contacts</code></td><td>array of object</td><td></td><td></td><td>no</td><td>Contacts between the bodies; each given list replaces the study's</td></tr>
 <tr><td><code>convergence</code></td><td>boolean or object</td><td></td><td></td><td>no</td><td>A static study's mesh convergence: true for the defaults, false to turn it off, or its settings</td></tr>
+<tr><td><code>cooling</code></td><td>object</td><td></td><td></td><td>no</td><td>A cooling study's heat, air, fans and vents; the whole object replaces the study's, each value left out takes its default. The bodies conduct by their materials</td></tr>
+<tr><td><code>drop</code></td><td>object</td><td></td><td></td><td>no</td><td>A drop study's fall on a hard floor or a hard ball's knock, solved in time; the whole object replaces the study's. It needs a height or a speed, and each body's material its density. A falling study takes no supports, and no drop study uses its loads</td></tr>
 <tr><td><code>eigen</code></td><td>object</td><td></td><td></td><td>no</td><td>A modal or buckling study's settings; left out: the defaults</td></tr>
 <tr><td><code>fatigue</code></td><td>object</td><td></td><td></td><td>no</td><td>A fatigue study's static study, how its loads repeat and what makes the part weaker than the material's smooth specimen; the whole object replaces the study's, each value left out takes its default. A fatigue study has no bodies, supports, loads or mesh of its own</td></tr>
 <tr><td><code>flight</code></td><td>object</td><td></td><td></td><td>no</td><td>How an aerodynamics study's test flight starts; the whole object replaces the study's and changing it keeps the results current</td></tr>
 <tr><td><code>idealisations</code></td><td>array of object</td><td></td><td></td><td>no</td><td>Bodies of a static study modelled as beams (along their long axis, their section the body cut across its middle) or shells (on their mid-surface, of the given thickness) instead of solids; the list given replaces the study's, an empty one makes every body solid again</td></tr>
 <tr><td><code>infill</code></td><td>boolean or object</td><td></td><td></td><td>no</td><td>A print strength study's infill optimisation: the wall loops and the infill in zones that make the part stiffest for its loads at the mass its own print has. Takes a study of one body without gravity. true: the defaults (or the settings it has); false: off; the whole object replaces the study's</td></tr>
-<tr><td><code>kind</code></td><td>one of <code>static</code>, <code>modal</code>, <code>buckling</code>, <code>thermal</code>, <code>thermal_stress</code>, <code>nonlinear</code>, <code>topology</code>, <code>print_strength</code>, <code>propeller</code>, <code>airflow</code>, <code>pump</code>, <code>aerodynamics</code>, <code>fatigue</code></td><td></td><td></td><td>no</td><td>Another analysis; the study's parts must suit it</td></tr>
+<tr><td><code>kind</code></td><td>one of <code>static</code>, <code>modal</code>, <code>buckling</code>, <code>thermal</code>, <code>thermal_stress</code>, <code>nonlinear</code>, <code>topology</code>, <code>print_strength</code>, <code>propeller</code>, <code>airflow</code>, <code>pump</code>, <code>aerodynamics</code>, <code>fatigue</code>, <code>vibration</code>, <code>drop</code>, <code>cooling</code></td><td></td><td></td><td>no</td><td>Another analysis; the study's parts must suit it</td></tr>
 <tr><td><code>load_cases</code></td><td>array of object</td><td></td><td></td><td>no</td><td>Load cases: loads with factors; none: one case of every load</td></tr>
 <tr><td><code>loads</code></td><td>array of object</td><td></td><td></td><td>no</td><td>The loads</td></tr>
 <tr><td><code>materials</code></td><td>array of object</td><td></td><td></td><td>no</td><td>Material overrides: a body by uid or name and a material id of the design</td></tr>
 <tr><td><code>mesh</code></td><td>object</td><td></td><td></td><td>no</td><td>The mesh's sizes (the analysis mesher)</td></tr>
 <tr><td><code>new_name</code></td><td>string</td><td></td><td></td><td>no</td><td>Its new name</td></tr>
-<tr><td><code>nonlinear</code></td><td>object</td><td></td><td></td><td>no</td><td>A nonlinear study's load steps, displacements and plastic bodies; the whole object replaces the study's</td></tr>
+<tr><td><code>nonlinear</code></td><td>object</td><td></td><td></td><td>no</td><td>A nonlinear study's load steps, displacements and plastic bodies; the whole object replaces the study's. A body whose material has a rubber law (properties.rubber) follows it, and contacts that open and slide are paired anew as the bodies move; both need large displacements</td></tr>
 <tr><td><code>over_time</code></td><td>one of <code>false</code> or object</td><td></td><td></td><td>no</td><td>A thermal study's warming up and cooling down over time, or false: steady (the default); the whole object replaces the study's. Each body's material then needs its density and specific heat</td></tr>
 <tr><td><code>print</code></td><td>object</td><td></td><td></td><td>no</td><td>A print strength study's own print values; each one left out comes from the first body's print settings (the build direction from its print orientation, else +Z); the whole object replaces the study's, {} takes every value from the print settings again</td></tr>
 <tr><td><code>probes</code></td><td>array of object</td><td></td><td></td><td>no</td><td>Points whose values the results view labels and the report lists; the list given replaces the study's, an empty one clears them; changing them keeps the results current</td></tr>
@@ -47,6 +49,7 @@
 <tr><td><code>temperatures</code></td><td>object</td><td></td><td></td><td>no</td><td>A thermal stress study's temperatures: a thermal study's (study) or one for every body (uniform)</td></tr>
 <tr><td><code>thermal</code></td><td>array of object</td><td></td><td></td><td>no</td><td>A thermal study's conditions</td></tr>
 <tr><td><code>topology</code></td><td>object</td><td></td><td></td><td>no</td><td>A topology study's settings: minimum compliance for a target share of the design space's volume (or a target mass), with kept regions, obstacles and manufacturing constraints; the whole object replaces the study's</td></tr>
+<tr><td><code>vibration</code></td><td>object</td><td></td><td></td><td>no</td><td>A vibration study's shaking, frequencies and damping; the whole object replaces the study's, each value left out takes its default. The bodies, materials, supports, bonded contacts, point masses and mesh are the study's own</td></tr>
 </tbody></table></div>
 <h2 id="example">Example</h2>
 <pre><code class="language-json">{
@@ -108,6 +111,6 @@
 <li><a href="../topics/simulation-studies-pump-performance.html">Simulation studies: pump performance</a></li>
 <li><a href="../topics/simulation-studies-aerodynamics-of-an-aircraft.html">Simulation studies: aerodynamics of an aircraft</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.96.0.</footer>
+<footer>Generated from the sources of MitCad 0.97.0.</footer>
 </body>
 </html>

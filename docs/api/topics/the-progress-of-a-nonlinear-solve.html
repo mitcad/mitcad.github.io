@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The progress of a nonlinear solve – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.97.0</span></header>
+<main>
+<h1 id="the-progress-of-a-nonlinear-solve">The progress of a nonlinear solve</h1>
+<p>A solve that runs the linear solver inside a loop of its own says where that loop is, beside the <code>stage</code> and the <code>fraction</code> of the prepared solve's progress (<code>progress</code>; the app's status line and session log read it). The linear solver's runs inside the loop report no stages of their own.</p>
+<ul>
+<li><strong>A nonlinear study</strong> has <code>nonlinear</code> from its first increment on: the load step being solved (<code>step</code> of <code>steps</code>), the load factor <code>reached</code> (0 to 1), the increment tried (<code>from</code>, <code>to</code>), the <code>iteration</code> within it (of <code>max_iterations</code>), how many times it is halved from a whole load step (<code>halvings</code> of <code>max_halvings</code>), how many <code>increments</code> have ended, and how many load steps can be looked at (<code>kept</code>) up to which load factor (<code>kept_load</code>, null before the first; &quot;Simulation studies: the load steps kept so far&quot;). The stage is <code>solve</code>, its <code>fraction</code> the load factor reached (<code>recovery</code> while a step's stresses are computed).</li></ul>
+<pre><code class="language-json">{&quot;stage&quot;: &quot;solve&quot;, &quot;fraction&quot;: 0.015,
+ &quot;nonlinear&quot;: {&quot;step&quot;: 2, &quot;steps&quot;: 100, &quot;reached&quot;: 0.015, &quot;from&quot;: 0.015, &quot;to&quot;: 0.01625,
+               &quot;iteration&quot;: 7, &quot;max_iterations&quot;: 50, &quot;halvings&quot;: 3, &quot;max_halvings&quot;: 10,
+               &quot;increments&quot;: 12, &quot;kept&quot;: 1, &quot;kept_load&quot;: 0.01}}</code></pre>
+<p>The prepared solve's <code>nonlinear_increments(from)</code> lists the increments that have ended, without the first <code>from</code>: <code>[{&quot;step&quot;, &quot;from&quot;, &quot;to&quot;, &quot;iterations&quot;, &quot;converged&quot;, &quot;reason&quot;, &quot;halved&quot;}]</code>, <code>reason</code> in words when it did not converge, <code>halved</code> when it is tried again at half its size.</p>
+<ul>
+<li><strong>Contacts that open, close or slide, and preloaded bolts</strong> (a static or a thermal stress study) have <code>contact</code> while their steps are solved: <code>{&quot;load_case&quot;, &quot;step&quot;, &quot;steps&quot;, &quot;iteration&quot;}</code>, <code>load_case</code> null for the bolts' preload.</li>
+<li><strong>A heat conduction with radiation</strong> has <code>radiation</code> while it iterates: <code>{&quot;iteration&quot;, &quot;max_iterations&quot;}</code>.</li></ul>
+<p>A solve without such a loop has none of them, and its stages are as before.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.97.0.</footer>
+</body>
+</html>

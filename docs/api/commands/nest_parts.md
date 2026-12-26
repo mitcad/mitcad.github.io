@@ -73,3 +73,4 @@ nest, thickness, sheets, setups, copies, issues, warnings.
 - [Insert Sheet Parts › Insert Sheet Parts: Keep Layout](../topics/insert-sheet-parts.md#insert-sheet-parts-keep-layout)
 - [Nest Parts](../topics/nest-parts.md)
 - [Nest Parts › A nest's layout](../topics/nest-parts.md#a-nests-layout)
+- [CAM: Copies of operations and setups](../topics/cam-copies-of-operations-and-setups.md)

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The user parameters of a linked skeleton – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.97.0</span></header>
+<main>
+<h1 id="the-user-parameters-of-a-linked-skeleton">The user parameters of a linked skeleton</h1>
+<p>A design linked as a <a href="../topics/bodies.html#designs-without-bodies-linked-for-their-sketches-and-construction-geometry">skeleton</a> (linked whole for its sketches and construction geometry, with bodies or without) gives its user parameters to the design that links it: one set of values for every design made around it. They are parameters of the kind <code>linked</code>, used by name as the design's own are: in features, sketch dimensions, user parameters, options of other components (<code>parameters</code> of <code>insert_component</code>) and <code>{param:Width}</code> in properties and drawing texts.</p>
+<pre><code class="language-json">{&quot;query&quot;: &quot;parameters&quot;}</code></pre>
+<pre><code class="language-json">[{&quot;name&quot;: &quot;Width&quot;, &quot;kind&quot;: &quot;linked&quot;, &quot;expression&quot;: &quot;400 mm&quot;, &quot;unit&quot;: &quot;mm&quot;,
+  &quot;comment&quot;: &quot;Frame width&quot;, &quot;group&quot;: &quot;Common/Frame&quot;,
+  &quot;source_parameter&quot;: &quot;Width&quot;, &quot;source_component&quot;: &quot;Common&quot;, &quot;…&quot;: &quot;…&quot;}]</code></pre>
+<ul>
+<li><strong>What comes.</strong> Every user parameter, text parameters too, with its value, unit and comment; the ones that design itself has from a skeleton it links come along. Its model parameters (<code>d1</code>) stay behind, and so do limits, allowed values, and what is published there: the value is the limited one.</li>
+<li><strong>Read only.</strong> <code>set_parameter</code>, <code>rename_parameter</code>, <code>delete_parameter</code>, <code>set_parameter_group</code> and an import that changes one are refused (<code>parameter Width is a linked design's: change it in that design, then update the link</code>). <code>expression</code> is the value written out.</li>
+<li><strong><code>group</code></strong> is the linked component's name, with the group the parameter has in its design below it. It is shown, not one of the design's own groups: <code>parameter_groups</code> does not list it.</li>
+<li><strong><code>source_parameter</code></strong> is its name in the linked design, <strong><code>source_component</code></strong> the linked component's name; <code>source_gone</code> is <code>true</code> when that design no longer has it. <code>used_by</code> as for a user parameter.</li>
+<li><strong>Followed.</strong> <code>update_link</code>, <code>update_links</code> and Edit in Place take the values, units, comments and groups in the same step as the geometry, and everything that uses them is computed again. A parameter is found by its number there, which the design's file keeps: one that was renamed is renamed here too, and the expressions and texts that use it follow, also when its old name is another parameter's there now (<code>Width</code> renamed <code>Outer_Width</code> and a new <code>Width</code> made, or two that swapped names, in one save). The renames of one read are taken together: a name that another renamed parameter leaves is free.</li>
+<li><strong>Found by its name</strong> there when that design no longer has the number, or the number measures another kind of thing now (an angle, once a length).</li>
+<li><strong>Numbers that are new.</strong> The name comes first in two cases, as the numbers changed without a rename: another design is in the file's place (made again: its statistics have another <code>created</code>), whose numbers are not looked at; or a MitCad that kept no numbers saved the file after a parameter was deleted (the file has none, and one followed here is missing). A file made again by a program that writes no statistics cannot be told from the same design changed: its numbers are followed.</li>
+<li><strong>Gone from the skeleton.</strong> One that nothing here uses goes. One that is used keeps its last value, and each read of the links says <code>Common: its design no longer has the parameter Height, which this design uses; it keeps its last value until nothing uses it</code>.</li>
+<li><strong>A name that is taken</strong> by another parameter or a table here gets the linked component's name before it (<code>Common_Width</code>), with the line <code>Common: its parameter Width is named Common_Width in this design, which has another Width</code> in <code>link_messages</code>. The name stays when the other goes.</li>
+<li><strong>A value that cannot be used here</strong> (a division by zero, a strict limit, another kind of unit where it is used) is refused for that parameter alone: it keeps its last value, with a line, and the skeleton is read for it again the next time the links are.</li>
+<li><strong>Without the file</strong> the last values stay: they are saved with this design, which opens and builds. The line is <code>Common: its design could not be read, so its parameters keep their last values</code>.</li>
+<li><strong>When the link goes</strong> (its last occurrence deleted, options or chosen parts given to it, its component converted to features), each of its parameters that something uses becomes a user parameter with its last value (<code>Height no longer follows a linked design: it is a user parameter of this design now, with its last value</code>), and the others go. <code>replace_component</code> of all occurrences hands them to the replacement's parameters of the same name first.</li>
+<li><strong>Not for</strong> designs linked for their bodies alone, linked with options or a configuration row, with chosen parts, libraries' components, boards and Drawing Only designs. A subassembly linked for its bodies gives none of the parameters it has from a skeleton. A copy (<code>&quot;link&quot;: false</code>) has the design's parameters as this design's own.</li>
+<li><strong>A link made before</strong> takes them from its file, changed or not, when the design is opened or its links are updated.</li></ul>
+<p>In the design's file such a parameter has <code>linked</code>: <code>component</code>, <code>source</code> (its number there), <code>created</code> (when that design was created, left out while not known), <code>name</code>, <code>group</code> and <code>gone</code>. A user parameter's number is saved as <code>id</code> where it is not one past the parameter's before it, and the number of the next parameter as the top-level <code>next_parameter</code> where it is not one past the last one's. A number that a saved file has had is given to no other parameter, also when an undo takes the parameter back (<code>Depth</code> added, saved and undone, then <code>Gap</code> added) or an older version without it is restored, or opened and saved over the design: the designs that link the file keep the last value of <code>Depth</code> and say that it is gone. The older version is otherwise written as it was. A parameter added and undone between two saves leaves the design unchanged and its file as it was.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.97.0.</footer>
+</body>
+</html>

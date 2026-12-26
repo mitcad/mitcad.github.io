@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>drafting_viewport_curve – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.97.0</span></header>
+<main>
+<h1 id="drafting_viewport_curve"><code>drafting_viewport_curve</code></h1>
+<p>Gives the line, arc, circle or polyline segment of the 2D drafting that a click on a model space view of a sheet picks, a block reference's contents too, as projecting it into a drawing sketch takes it, and where the sheet shows it.</p>
+<p>A query of <a href="../topics/drawing-sketches-on-a-model-space-view.html#drafting_viewport_curve-query">Drawing sketches on a model space view › <code>drafting_viewport_curve</code> query</a>. Asked as <code>{&quot;query&quot;: &quot;drafting_viewport_curve&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<p>The reference's text below describes its fields.</p>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;at&quot;: [
+    175,
+    170
+  ],
+  &quot;drawing&quot;: &quot;D1&quot;,
+  &quot;query&quot;: &quot;drafting_viewport_curve&quot;,
+  &quot;view&quot;: 1
+}</code></pre>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li>Refused for a view that shows no 2D drafting.</li></ul>
+<h2 id="in-the-reference">In the reference</h2>
+<p>The drafted line, arc, circle or polyline segment a click on a model space view picks, as <code>project</code> takes it, for a pointer over the sheet:</p>
+<pre><code class="language-json">{&quot;query&quot;: &quot;drafting_viewport_curve&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;view&quot;: 1, &quot;at&quot;: [175, 170]}</code></pre>
+<p>Its answer for a line of a block reference:</p>
+<pre><code class="language-json">{&quot;drawing&quot;: &quot;D1&quot;, &quot;sheet&quot;: 0, &quot;view&quot;: 1,
+ &quot;drafted&quot;: {&quot;entity&quot;: &quot;2F&quot;, &quot;references&quot;: [{&quot;reference&quot;: &quot;3A&quot;}]},
+ &quot;seen&quot;: &quot;line&quot;, &quot;items&quot;: [{&quot;line&quot;: [[160, 170], [190, 170]]}]}</code></pre>
+<ul>
+<li><code>at</code>: the click, sheet millimetres; <code>reach</code>: how far from it a curve is taken, paper millimetres (3 when left out).</li>
+<li><code>drafted</code>: what names it, null with nothing there (then no <code>seen</code> and no <code>items</code>). <code>seen</code>: <code>line</code>, <code>arc</code> or <code>circle</code>. <code>items</code>: the curve on the sheet, as <code>drawing_pick</code> marks an edge.</li>
+<li>Refused for a view that shows no 2D drafting.</li></ul>
+<p>The application: its command note.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.97.0.</footer>
+</body>
+</html>

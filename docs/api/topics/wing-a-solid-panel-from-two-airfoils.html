@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wing: a solid panel from two airfoils – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.97.0</span></header>
+<main>
+<h1 id="wing-a-solid-panel-from-two-airfoils">Wing: a solid panel from two airfoils</h1>
+<p>A straight wing panel, solid, from a root and a tip airfoil: no sketch, no plane and no loft is made for it. The profiles are <a href="../topics/airfoils-in-a-sketch.html#an-airfoils-profile-values">the airfoils' own definition</a>, each a generated one or <a href="../topics/airfoils-in-a-sketch.html#an-airfoil-from-a-file">a file's</a>.</p>
+<pre><code class="language-json">{&quot;type&quot;: &quot;wing&quot;, &quot;at&quot;: {&quot;face&quot;: &quot;xz&quot;, &quot;flip&quot;: true}, &quot;span&quot;: &quot;Span = 800 mm&quot;,
+ &quot;root_chord&quot;: &quot;RootChord = 300 mm&quot;, &quot;tip_chord&quot;: &quot;RootChord * 0.6&quot;,
+ &quot;sweep_angle&quot;: &quot;12 deg&quot;, &quot;dihedral_angle&quot;: &quot;5 deg&quot;,
+ &quot;incidence_angle&quot;: &quot;2 deg&quot;, &quot;twist_angle&quot;: &quot;-3 deg&quot;, &quot;twist_axis_ratio&quot;: &quot;25 %&quot;,
+ &quot;root_profile&quot;: {&quot;type&quot;: &quot;naca_four_digit&quot;, &quot;camber_ratio&quot;: &quot;2 %&quot;,
+                  &quot;camber_position_ratio&quot;: &quot;40 %&quot;, &quot;thickness_ratio&quot;: &quot;Thick = 12 %&quot;},
+ &quot;operation&quot;: &quot;new_body&quot;}
+{&quot;type&quot;: &quot;wing&quot;, &quot;plane&quot;: &quot;xy&quot;, &quot;span&quot;: -400, &quot;root_chord&quot;: 200, &quot;tip_chord&quot;: 100,
+ &quot;root_profile&quot;: {&quot;type&quot;: &quot;naca_four_digit&quot;, &quot;camber_ratio&quot;: 0.02,
+                  &quot;camber_position_ratio&quot;: 0.4, &quot;thickness_ratio&quot;: 0.15},
+ &quot;tip_profile&quot;: {&quot;type&quot;: &quot;naca_four_digit&quot;, &quot;camber_ratio&quot;: 0,
+                 &quot;camber_position_ratio&quot;: 0, &quot;thickness_ratio&quot;: 0.09},
+ &quot;trailing_edge&quot;: {&quot;type&quot;: &quot;custom&quot;, &quot;thickness&quot;: 1}, &quot;operation&quot;: &quot;new_body&quot;}</code></pre>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Unit</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>plane</code>, <code>center</code>, <code>at</code>, <code>links</code></td><td></td><td>where the <strong>root's quarter chord</strong> lies, as a <a href="../topics/feature-definitions.html#box-cylinder-cone-sphere-torus">cylinder's</a> base center; <code>center</code> is <code>[0, 0]</code> when left out</td></tr>
+<tr><td><code>span</code></td><td>length</td><td>from the root to the tip along the plane's normal; negative: against it. Not zero</td></tr>
+<tr><td><code>root_chord</code></td><td>length</td><td>the root's chord, above 0</td></tr>
+<tr><td><code>tip_chord</code></td><td>length</td><td>the tip's chord, above 0; left out: the root's</td></tr>
+<tr><td><code>sweep_angle</code></td><td>angle</td><td>of the quarter chord line; positive moves the tip towards the trailing edge. Less than 90° either way</td></tr>
+<tr><td><code>dihedral_angle</code></td><td>angle</td><td>of the quarter chord line; positive raises the tip. Less than 90° either way</td></tr>
+<tr><td><code>incidence_angle</code></td><td>angle</td><td>of the root's chord against the plane's x axis; positive raises the leading edge. Less than 90° either way</td></tr>
+<tr><td><code>twist_angle</code></td><td>angle</td><td>the tip's incidence less the root's; negative (the leading edge down) is washout. With the incidence less than 90° either way</td></tr>
+<tr><td><code>twist_axis_ratio</code></td><td>share of the chord</td><td>the point the incidence and the twist turn each chord about, 0 the leading edge, 1 the trailing edge; left out: 0.25, the quarter chord</td></tr>
+<tr><td><code>root_profile</code></td><td></td><td>the root's airfoil</td></tr>
+<tr><td><code>tip_profile</code></td><td></td><td>the tip's airfoil; left out: the root's, which it follows</td></tr>
+<tr><td><code>trailing_edge</code></td><td></td><td>of the whole panel: <code>standard</code> (left out), <code>sharp</code>, or <code>custom</code> with <code>thickness</code>, the same along the span</td></tr>
+<tr><td><code>operation</code>, <code>participants</code></td><td></td><td>as a cylinder's</td></tr>
+</tbody></table></div>
+<p>A profile is any of <a href="../topics/airfoils-in-a-sketch.html#an-airfoils-profile-values">the families</a> (<code>naca_five_digit</code>, <code>naca_six_series</code> and so on), the root's and the tip's each its own: <code>airfoil_profile</code> turns a designation such as <code>63A210</code> into the inputs to send here, and changes the family of a stored profile.</p>
+<p>The angles left out are 0. Every number is a value (a number, an expression or a parameter) and becomes a dimension of the feature; slots are the fields' names, the profiles' <code>root_profile.thickness_ratio</code>, <code>tip_profile.camber_ratio</code> and so on, and <code>trailing_edge.thickness</code>. A <code>_ratio</code> also takes a <a href="../topics/ratios-in-percent.html">percentage</a>. The <code>feature</code> query gives the definition back with the parameters' names.</p>
+<h2 id="the-wings-axes-and-signs">The wing's axes and signs</h2>
+<p>Seen in the plane, along its normal (drawn in the user guide, Wing):</p>
+<ul>
+<li><strong>x</strong> runs along the root's chord, from the leading to the trailing edge;</li>
+<li><strong>y</strong> is up, from the lower to the upper surface;</li>
+<li>the <strong>span</strong> is along the normal. A negative span gives the other hand: the same panel mirrored in the root's plane, with sweep, dihedral, incidence and twist as before.</li></ul>
+<p>The XZ plane's y axis is −Z and its normal +Y (<a href="../topics/references-to-geometry.html">References to geometry</a>), which puts the upper surface down. <code>&quot;at&quot;: {&quot;face&quot;: &quot;xz&quot;, &quot;flip&quot;: true}</code> turns it round: x aft, the upper surface towards +Z, a positive span towards −Y and a negative one towards +Y.</p>
+<p>At the share <code>s</code> of the span, 0 at the root and 1 at the tip, with <code>b</code> the span, <code>Λ</code> the sweep and <code>Γ</code> the dihedral:</p>
+<div class="table"><table>
+<thead><tr><th>Of the section</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>its plane</td><td>parallel to the root's, <code>s · b</code> along the normal</td></tr>
+<tr><td>its quarter chord, before the incidence</td><td><code>x = s · abs(b) · tan Λ</code>, <code>y = s · abs(b) · tan Γ</code></td></tr>
+<tr><td>its chord</td><td>from the root's to the tip's, evenly</td></tr>
+<tr><td>its incidence</td><td>the root's + <code>s</code> · twist, about the twist axis</td></tr>
+<tr><td>its shape</td><td>between the root's and the tip's section, each at its own size</td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>The span is the projected one</strong>: it does not change with the sweep or the dihedral, and the sections stay parallel to the root's plane, so two panels meet at one root. The length along a panel's quarter chord is <code>b · √(1 + tan² Λ + tan² Γ)</code>.</li>
+<li><strong>Sweep is the quarter chord's</strong>, not the leading edge's.</li>
+<li>With another twist axis than the quarter chord the incidence moves the quarter chord off its line: the line above is the chords' at incidence 0.</li></ul>
+<p>The example's tip: chord 180 mm, quarter chord at x = 800 · tan 12° = 170.05 mm and y = 800 · tan 5° = 69.99 mm, incidence 2° − 3° = −1°.</p>
+<h2 id="the-wings-faces-and-accuracy">The wing's faces and accuracy</h2>
+<ul>
+<li><strong>Faces</strong>: <code>&lt;feature&gt;:upper</code>, <code>lower</code>, <code>trailing_edge</code> (none when it is sharp), <code>root</code> and <code>tip</code>, whatever the values are. What refers to them, a plane on the tip or a hole through the upper surface, follows every change of size, angle and profile. The leading edge is <code>E{&lt;feature&gt;:lower|&lt;feature&gt;:upper}</code>.</li>
+<li><strong>Accuracy</strong>: the surfaces are within 0.000 002 of the longer chord (0.0006 mm for 300 mm) of the profiles' fitted curves, which are within 0.000 002 of the chord of the exact airfoil. Without twist the surfaces are ruled, straight along the span; with it as many sections are made between the ends as that takes.</li>
+<li><strong>Checked</strong>: the solid has exactly those faces and the panel's volume, or the feature fails.</li></ul>
+<p>Refused in words, and a parameter changed into one of these fails the feature with the same words: a span of 0 or under 0.02 mm, a chord of 0 or less, an angle beyond its limit, a twist axis off the chord, a profile or a trailing edge outside its ranges, a trailing edge that is not sharp and thinner than 0.000 002 of the wing's size (the diagonal of its box: 0.0018 mm for the panel above) or than 0.0002 mm (of a standard edge that is a 6A-series profile's, 0.0042 of its thickness: 0.076 mm on a 180 mm chord of 10 %), a panel twisted too far for its span (more than 64 sections), profiles so different that the surfaces cross between them, and one end sharp while the other is not (choose <code>sharp</code> or <code>custom</code>; a 6-series profile ends in a point by its definition).</p>
+</main>
+<footer>Generated from the sources of MitCad 0.97.0.</footer>
+</body>
+</html>

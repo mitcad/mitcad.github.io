@@ -78,7 +78,7 @@ Refused for a leader, which has no distance, and where a point is not found.
 {"query": "drafting_viewport_snap", "drawing": "D1", "view": 2, "at": [150, 120]}
 ```
 
-The point of the drafting a click on a model space view takes, as a link's point does: the nearest end, middle, centre, quadrant, node, crossing or insertion point of the drafting it shows (the entities of block references too) within `aperture` paper millimetres (2 when left out). Answer: `entity` (the drafted item's handle; a block reference's own for a point of its block; `null` where nothing is near), `point` (the model space point, the drawing's unit), `at` (where it is on the sheet) and `snap` (its object snap). Refused for a view that shows no drafting.
+The point of the drafting a click on a model space view takes, as a link's point does: the nearest end, middle, centre, quadrant, node, crossing or insertion point of the drafting it shows (the entities of block references too, not those on a layer the view freezes) within `aperture` paper millimetres (2 when left out). Answer: `entity` (the drafted item's handle; a block reference's own for a point of its block; `null` where nothing is near), `point` (the model space point, the drawing's unit), `at` (where it is on the sheet) and `snap` (its object snap). Refused for a view that shows no drafting.
 
 A model space view is placed by one of its points too: `anchor` (`{"model": [x, y], "at": [x, y]}`) of `drafting_add_viewport` and `drafting_edit_viewport` puts that point of the model space on that sheet point, instead of the view's middle on `place` ([the model space on a sheet](../topics/2d-drafting-the-model-space-on-a-sheet.md)). It places once: the view can be moved freely afterwards, unless an offset holds it.
 

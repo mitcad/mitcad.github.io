@@ -40,3 +40,5 @@ as the command's
 
 - [Discard History](../topics/discard-history.md)
 - [Queries](../topics/queries.md)
+- [Links between components in copies and moves](../topics/links-between-components-in-copies-and-moves.md)
+- [Simulation studies in copies and moves](../topics/simulation-studies-in-copies-and-moves.md)

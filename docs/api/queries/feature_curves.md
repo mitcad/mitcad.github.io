@@ -29,5 +29,6 @@ none
 - [Feature definitions › isoparametric_curve](../topics/feature-definitions.md#isoparametric_curve)
 - [Curve features](../topics/curve-features.md)
 - [Curve features › Drawn curves follow their shape](../topics/curve-features.md#drawn-curves-follow-their-shape)
+- [Curves in several runs](../topics/curves-in-several-runs.md)
 - [Feature definitions › move › Moved feature curves](../topics/feature-definitions.md#moved-feature-curves)
 - [Feature definitions › weld](../topics/feature-definitions.md#weld)

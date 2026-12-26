@@ -52,3 +52,4 @@ A study is definition state, not a timeline feature: saved in the design file (`
 - [Simulation studies: fatigue](../topics/simulation-studies-fatigue.md)
 - [Simulation studies: wood](../topics/simulation-studies-wood.md)
 - [Simulation studies: axes that follow the design](../topics/simulation-studies-axes-that-follow-the-design.md)
+- [Simulation studies in copies and moves](../topics/simulation-studies-in-copies-and-moves.md)

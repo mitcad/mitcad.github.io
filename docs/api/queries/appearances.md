@@ -44,6 +44,7 @@ the library's appearances in the application's order, then the document's, each:
 
 - [Files and version history › Comparison of versions](../topics/files-and-version-history.md#comparison-of-versions)
 - [Library textures](../topics/library-textures.md)
+- [Placing on a hole frame › What a placed part shows](../topics/placing-on-a-hole-frame.md#what-a-placed-part-shows)
 - [Import and export › .f3d import with the timeline](../topics/import-and-export.md#f3d-import-with-the-timeline)
 - [Import and export › .f3d import with the timeline › Appearances and materials of an .f3d file](../topics/import-and-export.md#appearances-and-materials-of-an-f3d-file)
 - [Import and export › FreeCAD import (.FCStd) › FreeCAD components, bodies and colours](../topics/import-and-export.md#freecad-components-bodies-and-colours)

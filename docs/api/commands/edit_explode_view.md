@@ -63,6 +63,8 @@ name.
 {"cmd": "auto_explode", "factor": 1.5}
 ```
 
+- **Edits while a step's geometry is gone:** a step whose direction's or axis' occurrence, or a body it moves, is gone (deleted, or moved out of the view's component) does not stand in the way of the view's other edits: `edit_explode_view` (a new name, the trail lines, another step changed, added, moved or removed) and `auto_explode` with `append` are done, and the step keeps what it had.
+
 ## Also described in
 
 - [Exploded views › Explode view commands and queries](../topics/exploded-views.md#explode-view-commands-and-queries)

@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.96.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.97.0</span></header>
 <main>
 <h1 id="sketch"><code>sketch</code></h1>
 <p>Coordinates are sketch plane millimetres, angles radians.</p>
@@ -104,7 +104,7 @@
 <tr><td><code>texts</code>, <code>text_values</code>, <code>text_numbers</code></td><td>Texts, and the texts and numbers of them that follow parameters</td></tr>
 <tr><td><code>patterns</code></td><td>Copy groups</td></tr>
 <tr><td><code>offsets</code></td><td>Offset curves of other curves</td></tr>
-<tr><td><code>steps</code>, <code>blocks</code>, <code>conic_rhos</code>, <code>equations</code>, <code>curve_fits</code></td><td>Work steps, sketch block instances, conics whose Rho is a parameter, equation curves' formulas, linked Convert to Curve records</td></tr>
+<tr><td><code>steps</code>, <code>blocks</code>, <code>conic_rhos</code>, <code>conic_links</code>, <code>equations</code>, <code>curve_fits</code></td><td>Work steps, sketch block instances, conics whose Rho is a parameter, mirrored conics with their originals' Rho, equation curves' formulas, linked Convert to Curve records</td></tr>
 </tbody></table></div>
 <h4 id="plane-origin-and-frame-of-a-sketch">Plane, origin and frame of a sketch</h4>
 <ul>
@@ -257,10 +257,10 @@
 <ul>
 <li><code>steps</code>: the work steps that made its items, <code>[{&quot;id&quot;: 2, &quot;kind&quot;: &quot;rectangle&quot;, &quot;entities&quot;: [&quot;c1&quot;, &quot;p5&quot;], &quot;constraints&quot;: [&quot;k1&quot;]}]</code>, recorded by the <code>sketch.*</code> commands, with <code>texts</code> and a trim's or an extension's <code>changed</code> curves where there are any; left out when there are none. They are not geometry: definitions that differ only in <code>steps</code> are equal (<a href="../topics/sketch-wide-behaviour.html#the-work-steps-of-a-sketch">The work steps of a sketch</a>).</li>
 <li><code>blocks</code>: instances of the design's sketch blocks (see <a href="../topics/sketch-commands.html#sketch-blocks">Sketch blocks</a>).</li>
-<li><code>conic_rhos</code>: conics whose Rho is a parameter (see <a href="../topics/sketch-commands.html#conic-curves-in-a-sketch">Conic curves in a sketch</a>).</li>
+<li><code>conic_rhos</code>: conics whose Rho is a parameter, and <code>conic_links</code>: mirrored conics that have their originals' (see <a href="../topics/sketch-commands.html#conic-curves-in-a-sketch">Conic curves in a sketch</a>).</li>
 <li><code>equations</code>: the formulas of its equation curves, each beside its fit point spline (see <a href="../topics/sketch-commands.html#equation-curves-in-a-sketch">Equation curves in a sketch</a>).</li>
 <li><code>curve_fits</code>: linked Convert to Curve records: the splines fitted again from their original pieces after every solve (see <a href="../topics/sketch-commands.html#linked-convert-to-curve-and-edit-convert-to-curve">Linked Convert to Curve and Edit Convert to Curve</a>).</li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.96.0.</footer>
+<footer>Generated from the sources of MitCad 0.97.0.</footer>
 </body>
 </html>

@@ -21,7 +21,7 @@ A command of [Construction sets](../topics/construction-sets.md). Run as `{"cmd"
 
 ## Result
 
-Effect: the set alone, never its items, which go back to their usual Browser folders; undo step `Delete Construction Set Guides`
+Effect: the set alone, never its items, which go back to their usual Browser folders; undo step `Dissolve Construction Set Guides`
 
 ## In the reference
 

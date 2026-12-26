@@ -1,6 +1,6 @@
 # `add_drawing_sketch`
 
-Adds an empty parametric sketch under a drawing view, in true size (the view's scale, place and turn are applied when it is drawn); nothing of it drives the design. With project, the lines, circles and arcs the view draws come in as linked reference curves that follow their edges. One undo step.
+Adds an empty parametric sketch under a drawing view, in true size (the view's scale, place and turn are applied when it is drawn); nothing of it drives the design. With project, the lines, circles and arcs the view draws come in as linked reference curves that follow their edges; on a model space view the lines, arcs, circles and polyline segments of its 2D drafting, block references' contents too. One undo step.
 
 A command of [Drawing sketches](../topics/drawing-sketches.md). Run as `{"cmd": "add_drawing_sketch", …}`.
 
@@ -32,8 +32,11 @@ the new sketch's number and name.
 
 - `edit_drawing_sketch` applies `edits` in order, solves the sketch and is one undo step; it is refused as a whole, in words, when the sketch no longer solves, when a new constraint contradicts the others or when it only repeats what they already hold.
 - This is not the view's Hidden Edges and not construction; projected curves are refused;
+- A point there says `"in_break": true`; it is not drawn, has no marks and no click picks it, and a click in the gap gives no point of a sketch (refused in words), only a place for a dimension's text.
+- A parameter, a table or a column that a driving value reads is not deleted: `delete_parameter`, `delete_table` and `set_table` without the column are refused, naming the drawing (`parameter Reach is used by a sketch dimension of the drawing Drawing1`; one of another component than the root: `… Drawing1 in Bracket`).
 - `hide` on a projected curve stays refused: the curve is the view's own edge, which the view draws and its annotations depend on.
 - Any other is refused in words, and so is an edit that would leave something else in the sketch.
+- An offset's curves are kept as plain curves, not linked to their source: `offset` takes `"constrained": false` and is refused without it.
 
 ## In the reference
 
@@ -46,16 +49,16 @@ A view can hold parametric sketches of its own (`"sketches"` of the view in the 
 {"query": "drawing_sketch", "drawing": "Drawing1", "view": 1, "sketch": 1}
 ```
 
-- `add_drawing_sketch` adds an empty sketch (`name` optional, `Sketch1`, `Sketch2`, … by default) and answers its `sketch` id. With `"project": true` the lines, circles and arcs the view draws are projected into it as linked reference curves (at most 400).
+- `add_drawing_sketch` adds an empty sketch (`name` optional, `Sketch1`, `Sketch2`, … by default) and answers its `sketch` id. With `"project": true` the lines, circles and arcs the view draws are projected into it as linked reference curves (at most 400); on a model space view those of its 2D drafting ([Drawing sketches on a model space view](../topics/drawing-sketches-on-a-model-space-view.md)).
 - `edit_drawing_sketch` applies `edits` in order, solves the sketch and is one undo step; it is refused as a whole, in words, when the sketch no longer solves, when a new constraint contradicts the others or when it only repeats what they already hold. `name` renames, `shown` hides or shows the whole sketch on the sheet (its eye).
 - `delete_drawing_sketch` removes it.
 
 Points of the edits are sheet points (mm) where they are clicked, or a point of the sketch by its id (`"p3"`). The edits (`"op"`):
 
 - `line {points, construction}`, `circle {center, through}`, `arc {center, start, end}` (counter-clockwise), `rectangle {corners}` (four lines held horizontal and vertical);
-- `project {at | pick}`: the view's edge a click at `at` picks (or a `pick` as the view's annotations take it) as a linked reference curve: fixed, never moved by hand, and refreshed from its edge each time the sketch is edited or drawn, so it follows view moves, turns and design updates. An edge the view no longer sees leaves the curve where it was and the query's `warnings` say so;
+- `project {at | pick | drafted}`: the view's edge a click at `at` picks (or a `pick` as the view's annotations take it; `drafted` on a model space view only) as a linked reference curve: fixed, never moved by hand, and refreshed from its edge each time the sketch is edited or drawn, so it follows view moves, turns and design updates. An edge the view no longer sees leaves the curve where it was and the query's `warnings` say so. An edge projected before is not projected again: the answer names its curve and points in `reused` instead of `entities`;
 - `constraint {constraint}` and `dimension {dimension, value, driven, text}` in the sketch solver's own form; `constrain {kind, at}` (a kind of `coincident`, `horizontal`, `vertical`, `parallel`, `perpendicular`, `collinear`, `tangent`, `equal`, `concentric`) and `dimension_at {at, value, text}` (one line its length, a circle its diameter, an arc its radius, two points or a point and a line their distance, two lines their distance when parallel, else their angle) on what the clicks pick;
-- `set_value {dimension, value}`: a driving value, a number (mm, or degrees for an angle) or text evaluated with the design's parameters and units (`"0.5 in"`, `"width / 2"`);
+- `set_value {dimension, value}`: a driving value, a number (mm, or degrees for an angle) or text evaluated with the design's parameters, tables and units (`"0.5 in"`, `"width / 2"`, `"INDEX(Sizes.Long; 1)"`). It follows their values, and a renamed parameter, table or column is renamed in it in the same undo step; a component copied with its drawings brings them along, and the copy uses the names they have there ([Parameters in drawings' texts](../topics/parameters-and-properties-in-drawings-texts.md#parameters-in-drawings-texts), "Copied");
 - `move {point, to}`: a point dragged, the sketch solved from there;
 - `delete {items | at}`: items by id (`"p1"`, `"c2"`, a constraint's id, `"h1"` for a hatch) or what a click at `at` picks: the nearest point within 2 mm on the paper, else the nearest curve within 3 mm, else the hatch whose hatched area the click lies in (not in a hole of it; of several, the one added last). What depends on them goes with them;
 - `pen {curves | at, width, pattern}`: Line Weight (`thin`, `thick`, `extra_thick`) and Line Type (`continuous`, `dashed`, `chain`, `phantom`, `dotted`, `dash_dotted`), each only where given. On a sketch curve the sketch keeps it; on a projected curve it is the view's own style of that edge, so it stays local to the view;
@@ -63,7 +66,11 @@ Points of the edits are sheet points (mm) where they are clicked, or a point of 
 - `construction {curves | at, construction}`: construction curves are not drawn and bound no hatch;
 - `hatch {at, angle, spacing}`: Hatch Fill of the closed area around a sheet point, as the drawing's Hatch draws it, bounded by the view's edges, what is drawn on the sheet and the sketch's own curves (hidden ones too), holes included; recomputed whenever the sketch changes.
 
-The `drawing_sketch` query answers its curves (`"id"`, the sheet geometry, `"width"`, `"pattern"`, `"construction"`, `"reference"`, `"hidden"`; projected curves are the `"reference"` ones), points, constraints, dimensions (`"value"`, `"driven"`, `"measured"`), hatches, the view's `map`, the degrees of freedom left (`dof`) and `warnings`. The view's row in `drawing` and the Drawings panel rows list its sketches.
+The `drawing_sketch` query answers its curves (`"id"`, the sheet geometry, `"width"`, `"pattern"`, `"construction"`, `"reference"`, `"hidden"`; projected curves are the `"reference"` ones), points, constraints, dimensions (`"value"`, `"driven"`, `"measured"`), hatches, the view's `map`, whether it shows the 2D drafting (`model_space`), the degrees of freedom left (`dof`) and `warnings`. The view's row in `drawing` and the Drawings panel rows list its sketches.
+
+In a view with breaks the sketch keeps its true-size coordinates and follows the breaks as the view's own lines do. The `map`'s `breaks` name each band (`{"axis": 0 | 1, "from", "to", "gap"}`: x or y of the view's coordinates in mm, the gap in paper mm; empty without breaks): a sheet point is `place + scale * (closed(turned(p, turn)) - closed(anchor))`, where `closed` moves what lies beyond a band back by its length less its gap. A curve is cut at the bands: it also answers its `pieces` on the sheet, each a `line`, an `arc` or a `polyline`, none when the whole curve lies in a part the view leaves out; its `line` and `arc` stay the whole curve's. A point there says `"in_break": true`; it is not drawn, has no marks and no click picks it, and a click in the gap gives no point of a sketch (refused in words), only a place for a dimension's text.
+
+A parameter, a table or a column that a driving value reads is not deleted: `delete_parameter`, `delete_table` and `set_table` without the column are refused, naming the drawing (`parameter Reach is used by a sketch dimension of the drawing Drawing1`; one of another component than the root: `… Drawing1 in Bracket`). A feature's parameter that one reads stays as a user parameter when the feature goes, and a sketch's radius made a diameter leaves the value as it was.
 
 The sheet draws each shown sketch as a group `view-sketch` (id `V<view>S<sketch>`), so the print, PDF, SVG, DXF and DWG exports carry it; the DXF line types `DOT` and `DASHDOT` and the matching layers are added for the Dotted and Dash Dot patterns.
 
@@ -104,6 +111,13 @@ A drawing sketch keeps the design sketch's own entities, constraints and dimensi
 {"query": "drawing_sketch", "drawing": "Drawing1", "view": 1, "sketch": 1, "form": "sketch"}
 ```
 
-- The commands taken are those whose results a drawing sketch keeps (points, lines, circles and arcs with their constraints and dimensions): `add_point`, `add_line`, `rectangle`, `circle`, `arc`, `polygon`, `slot`, `add_constraint` (with `check` too), `add_dimension`, `set_dimension`, `set_driven`, `set_signed`, `set_diameter`, `set_dimension_text`, `set_active`, `remove`, `set_construction`, `set_fixed`, `drag`, `move`, `trim`, `extend`, `break`, `fillet`, `chamfer`, `extend_to_meet` and `separate_point`, each with the same fields as on a design sketch. Any other is refused in words, and so is an edit that would leave something else in the sketch. The JSON Schemas of these commands (`model_reference {"command": "sketch.add_line"}`) list `drawing_sketch` beside `sketch`: one of the two is given.
+- The commands taken are those whose results a drawing sketch keeps (points, lines, circles and arcs with their constraints and dimensions): `add_point`, `add_line`, `rectangle`, `circle`, `arc`, `polygon`, `slot`, `add_constraint` (with `check` too), `add_dimension`, `set_dimension`, `set_driven`, `set_signed`, `set_diameter`, `set_dimension_text`, `set_active`, `remove`, `set_construction`, `set_fixed`, `drag`, `move`, `scale`, `offset`, `mirror`, `trim`, `extend`, `break`, `fillet`, `chamfer`, `extend_to_meet`, `separate_point`, `add_equal_spacing`, `edit_equal_spacing`, `auto_constrain` and the outline repairs `join_open_ends`, `close_with_line`, `remove_duplicates`, `merge_regions`, `fit_lines_and_arcs`, `check` and `clean_up`, each with the same fields as on a design sketch. Any other is refused in words, and so is an edit that would leave something else in the sketch. The JSON Schemas of these commands (`model_reference {"command": "sketch.add_line"}`) list `drawing_sketch` beside `sketch`: one of the two is given.
+- A repair's `place`s are in the sketch's own coordinates, `[x, y, 0]`.
+- An offset's curves are kept as plain curves, not linked to their source: `offset` takes `"constrained": false` and is refused without it.
+- A value a command writes by another value of the same sketch (the later corners of one `chamfer` follow the first one's) is stored as what that value says, since a drawing sketch's values have no names.
 - The answer is the design sketch's, with `drawing_sketch` in place of `sketch` and the degrees of freedom left (`dof`).
 - The `drawing_sketch` query with `"form": "sketch"` answers the sketch in the `sketch` query's form (its entities with their solved geometry, constraints, dimensions with their expressions and what they measure, the solve's status and notices), with `drawing_sketch`, the view's `map`, the sketch's own `frame` (the XY plane) and the `projected` curves. A drawing sketch has no regions and no profiles.
+
+## Also described in
+
+- [Drawing sketches on a model space view](../topics/drawing-sketches-on-a-model-space-view.md)

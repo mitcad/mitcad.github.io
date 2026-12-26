@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.96.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.97.0</span></header>
 <main>
 <h1 id="welds"><code>welds</code></h1>
 <p>Lists the design's welds with their kind, parts, size, side and process, their joint edges and welds, and their total length, filler volume and mass, with the totals of the welds that are built.</p>
@@ -23,20 +23,22 @@
 <pre><code class="language-json">{&quot;query&quot;: &quot;welds&quot;}</code></pre>
 <pre><code class="language-json">{&quot;count&quot;: 1, &quot;length&quot;: 200.0, &quot;volume&quot;: 2500.0, &quot;mass&quot;: 0.019625,
  &quot;welds&quot;: [{&quot;uid&quot;: &quot;F3&quot;, &quot;name&quot;: &quot;Weld1&quot;, &quot;kind&quot;: &quot;fillet&quot;, &quot;side&quot;: &quot;arrow&quot;, &quot;bead&quot;: &quot;solid&quot;,
-            &quot;process&quot;: &quot;135&quot;, &quot;size&quot;: 5.0, &quot;body&quot;: &quot;F2.b0&quot;, &quot;other&quot;: &quot;F1.b0&quot;,
+            &quot;process&quot;: &quot;135&quot;, &quot;size&quot;: 5.0, &quot;leg2&quot;: 5.0, &quot;penetration&quot;: 0.0, &quot;corner&quot;: 90.0,
+            &quot;body&quot;: &quot;F2.b0&quot;, &quot;other&quot;: &quot;F1.b0&quot;,
             &quot;parts&quot;: [&quot;Body2&quot;, &quot;Body1&quot;], &quot;status&quot;: &quot;ok&quot;, &quot;joints&quot;: 2,
             &quot;edges&quot;: [&quot;E{F2:side0|F2:side1}&quot;, &quot;E{F2:side1|F2:side2}&quot;], &quot;welds&quot;: 2, &quot;spots&quot;: 0,
             &quot;all_around&quot;: false, &quot;length&quot;: 200.0, &quot;section&quot;: 12.5, &quot;volume&quot;: 2500.0,
             &quot;material&quot;: &quot;Steel&quot;, &quot;mass&quot;: 0.019625}]}</code></pre>
-<p>A row's <code>status</code> is <code>ok</code>, <code>error</code> (with the <code>error</code> a person reads), <code>suppressed</code> or <code>rolled_back</code>; a weld not built has no joints, length, volume or mass. <code>length</code> is the welds' total length along their joint edges (mm, spots 0), <code>section</code> the bead's section (mm², a spot's nugget's round section), <code>volume</code> the filler metal's (mm³: a solid bead's as the kernel measures it, a cosmetic one's its section along its length and round its corners; spot and stake welds lay none), <code>mass</code> the filler's (kg) of the density of the first part's material (steel when it has none), <code>all_around</code> whether the joint edges close a loop. A groove's row has its <code>angle</code> (degrees) and <code>root_gap</code>, an intermittent weld's its <code>weld_length</code> and <code>pitch</code>, a spot weld's its <code>pitch</code>.</p>
+<p>A row's <code>status</code> is <code>ok</code>, <code>error</code> (with the <code>error</code> a person reads), <code>suppressed</code> or <code>rolled_back</code>; a weld not built has no joints, length, volume or mass. <code>length</code> is the welds' total length along their joint edges (mm, spots 0), <code>section</code> the bead's section (mm², a spot's nugget's round section), <code>volume</code> the filler metal's (mm³: a solid bead's as the kernel measures it, a cosmetic one's its section along its length and round its corners; spot and stake welds lay none), <code>mass</code> the filler's (kg) of the density of the first part's material (steel when it has none), <code>all_around</code> whether the joint edges close a loop. A fillet's row has its second leg <code>leg2</code> and its <code>penetration</code> (also where the definition leaves them out) and, when built, the <code>corner</code> it lies in (degrees between the parts' faces); a groove's its bevel angles <code>bevel1</code> and <code>bevel2</code>, their sum <code>angle</code> (degrees), its root gaps <code>root_gap1</code> and <code>root_gap2</code> on the two sides of the joint and their sum <code>root_gap</code> (mm), an intermittent weld's its <code>weld_length</code> and <code>pitch</code>, a spot weld's its <code>pitch</code>.</p>
 <p><code>parts_list</code> and <code>build_cut_list</code> take <code>&quot;welds&quot;: true</code>: their answers then carry the same rows as <code>welds</code> beside their own (the Bill of Materials' and the cut list's exports list the welds after their tables).</p>
 <h2 id="also-described-in">Also described in</h2>
 <ul>
 <li><a href="../topics/feature-definitions.html#weld">Feature definitions › weld</a></li>
+<li><a href="../topics/groove-welds-along-a-seam-and-across-a-gap.html">Groove welds along a seam and across a gap</a></li>
 <li><a href="../topics/component-libraries.html#the-parts-list">Component libraries › The parts list</a></li>
 <li><a href="../topics/build-profile-assemblies.html#queries">BUILD: profile assemblies › Queries</a></li>
 <li><a href="../topics/build-profile-assemblies.html#the-cut-list">BUILD: profile assemblies › The cut list</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.96.0.</footer>
+<footer>Generated from the sources of MitCad 0.97.0.</footer>
 </body>
 </html>

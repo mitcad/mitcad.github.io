@@ -16,6 +16,7 @@ A command of [Sheets and title blocks › `edit_drawing_title_block`](../topics/
 | `show_frame` | boolean |  |  | no | Whether the sheet's template draws its frame; as it is when left out |
 | `show_title_block` | boolean |  |  | no | Whether the sheet's template draws its title block, its fields and the revision table; as it is when left out. A sheet without a title block is refused unless this is true |
 | `table_formats` | object | mm |  | no | The template's tables' formats by kind, replacing them ({} for none); as they are when left out. Each is a table's settings as the drawing query lists them, without place, with height (its letters', mm). A new table of that kind on the sheet starts with it |
+| `zones` | boolean |  |  | no | Whether the sheet's template marks its frame with zones, letters and numbers along the edges that name the fields of the sheet (ISO 5457 on A sizes and custom sizes, ASME Y14.1 on ANSI sizes); none without the frame; as it is when left out |
 
 ## Example
 
@@ -73,6 +74,7 @@ Classes: the model's.
 - [Drawing templates and revisions › Tests of templates and revisions](../topics/drawing-templates-and-revisions.md#tests-of-templates-and-revisions)
 - [Views › Hidden views](../topics/views.md#hidden-views)
 - [Title block lines' Width, Pattern and Pattern Scale](../topics/title-block-lines-width-pattern-and-pattern-scale.md)
+- [A sheet's zones](../topics/a-sheets-zones.md)
 - [Drawing annotations' commands and queries › `drawing`](../topics/drawing-annotations-commands-and-queries.md#drawing)
 - [Sheets and title blocks › `edit_drawing_title_block`](../topics/sheets-and-title-blocks.md#edit_drawing_title_block)
 - [Text styles and custom tables on drawings](../topics/text-styles-and-custom-tables-on-drawings.md)

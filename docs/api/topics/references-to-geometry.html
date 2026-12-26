@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.96.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.97.0</span></header>
 <main>
 <h1 id="references-to-geometry">References to geometry</h1>
 <p>Every feature or query that takes a plane, an axis, a point, a face, a body or sketch curves takes it in one form (<code>GeomRef</code>):</p>
@@ -26,6 +26,7 @@
 <tr><td><code>{&quot;origin&quot;: [x, y, z], &quot;normal&quot;: [x, y, z], &quot;x_axis&quot;: [x, y, z]}</code></td><td>a fixed plane (<code>x_axis</code> optional)</td></tr>
 <tr><td><code>{&quot;origin&quot;: [x, y, z], &quot;direction&quot;: [x, y, z]}</code></td><td>a fixed axis</td></tr>
 <tr><td><code>{&quot;point&quot;: [x, y, z]}</code></td><td>a fixed point</td></tr>
+<tr><td><code>{&quot;mount&quot;: &quot;F7:mount(end_b)&quot;}</code></td><td>a derived part's mount frame: a plane, an axis (its z) or a point (its origin); of another component with a <code>datum_links</code> link of the part (<a href="../topics/feature-definitions.html#geometry-of-other-components">Geometry of other components</a>)</td></tr>
 <tr><td><code>{&quot;feature&quot;: &quot;F4&quot;}</code></td><td>a curve feature's curve as a line: where a line or an axis is wanted (a construction plane's, axis's or point's <code>line</code>, <code>line1</code>, <code>line2</code> or <code>edge</code>, a coordinate system's axes), taken when its curve is one straight piece (a Curve Through Points of two points made Straight, a Composite Curve or a Move of one line), from its start to its end. A curve of several pieces or a curved one is refused when the feature computes (&quot;CurveThroughPoints3 is not one straight line&quot;); a feature that makes no curve when it is added</td></tr>
 </tbody></table></div>
 <ul>
@@ -53,11 +54,11 @@
 <tr><td><code>{&quot;start&quot;: [x, y, z], &quot;end&quot;: [x, y, z]}</code></td><td>a fixed line</td></tr>
 <tr><td><code>{&quot;helix&quot;: {&quot;center&quot;: [x, y, z], &quot;axis&quot;: [x, y, z], &quot;x_axis&quot;: [x, y, z], &quot;radius&quot;: r, &quot;pitch&quot;: p, &quot;start_angle&quot;: a, &quot;end_angle&quot;: b}}</code></td><td>a fixed helix: the points <code>center + r (cos t x + sin t (axis × x)) + p t / 2π axis</code> (<code>x</code> is <code>x_axis</code> made square to the axis) for <code>t</code> from <code>start_angle</code> to <code>end_angle</code> (radians, either way round: the path runs from the first to the second); <code>p</code>, the rise per turn counter-clockwise about the axis, is negative for a left-handed helix</td></tr>
 <tr><td><code>{&quot;fixed_curves&quot;: [{&quot;type&quot;: &quot;line&quot;, &quot;start&quot;: [x, y, z], &quot;end&quot;: [x, y, z]}, {&quot;type&quot;: &quot;conic&quot;, &quot;center&quot;, &quot;normal&quot;, &quot;x_axis&quot;, &quot;major&quot;, &quot;minor&quot;, &quot;start&quot;, &quot;end&quot;, &quot;closed&quot;}, {&quot;type&quot;: &quot;spline&quot;, &quot;degree&quot;: d, &quot;poles&quot;: [[x, y, z], …], &quot;weights&quot;: [w, …], &quot;knots&quot;: [k, …]}]}</code></td><td>fixed curves in model space, joined end to end: lines, circle or ellipse arcs (<code>center + major cos t x_axis + minor sin t (normal × x_axis)</code> for <code>t</code> from <code>start</code> to <code>end</code>), B-splines (<code>weights</code> left out: not rational; the full knot vector, <code>poles + degree + 1</code> knots, never decreasing); the FreeCAD import's edges that lie in no plane, a conical helix as its file stores it. Not a construction plane's or point's path, nor a path pattern's</td></tr>
-<tr><td><code>{&quot;feature&quot;: &quot;F5&quot;}</code></td><td>the curve of an Intersection Curve before the feature, in its component, or with a construction feature's <code>datum_links</code> in another (<a href="../topics/feature-definitions.html#intersection_curve">Intersection Curve</a>); every path takes it, and ribs' and webs' curves when it lies in one plane</td></tr>
+<tr><td><code>{&quot;feature&quot;: &quot;F5&quot;}</code></td><td>the curve of an Intersection Curve before the feature, in its component, or with a construction feature's <code>datum_links</code> in another (<a href="../topics/feature-definitions.html#intersection_curve">Intersection Curve</a>); every path takes it, and ribs' and webs' curves when it lies in one plane; a curve in several separate runs is refused (<a href="../topics/curves-in-several-runs.html">Curves in several runs</a>)</td></tr>
 </tbody></table></div>
 <p>A Pipe's or Sweep's path (and a sweep's guide rails and auxiliary curve) may also be curves of a 3D sketch: <code>{&quot;spatial_sketch&quot;: &quot;F3&quot;, &quot;curves&quot;: [&quot;c3&quot;, &quot;c6&quot;], &quot;reversed&quot;: false}</code>, with <code>&quot;chain&quot;: true</code> for chain selection (<a href="../topics/feature-definitions.html#3d-sketch-curves-as-paths">Pipe and Sweep along 3D sketch curves</a>); a loft's centre line and rails and the other paths do not take it.</p>
 <p>A path runs from the free end of the first listed curve or edge when it ends the chain, else along the first listed curve's own direction (a closed chain from that curve's start); <code>&quot;reversed&quot;: true</code> runs it the other way. A path may not branch or have gaps; a closed curve is a path by itself. A path pattern's path is a sketch line, arc or circle, a chain of sketch lines and arcs (<code>{&quot;sketch&quot;: &quot;F1&quot;, &quot;curves&quot;: [&quot;c1&quot;, &quot;c2&quot;]}</code>), connected edges of a body (with the pattern's <code>tangent_chain</code>), or a fixed line.</p>
 </main>
-<footer>Generated from the sources of MitCad 0.96.0.</footer>
+<footer>Generated from the sources of MitCad 0.97.0.</footer>
 </body>
 </html>

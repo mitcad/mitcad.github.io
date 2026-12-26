@@ -42,11 +42,11 @@ The fields as the reference lists them; a blank Required means it does not say.
 
 ## Result
 
-answer: `delivery`, `status`, `bodies`, `common`, `printer`, `process`, `notes`, `left_out`, `capabilities`, and `refused` for a refused choice (below)
+answer: `delivery`, `status`, `bodies`, `common`, `printer`, `process`, `notes`, `left_out`, `settings_notice`, `capabilities`, and `refused` for a refused choice (below)
 
 ## Refusals and errors
 
-- `delivery`, `status`, `bodies`, `common`, `printer`, `process`, `notes`, `left_out`, `capabilities`, and `refused` for a refused choice (below)
+- `delivery`, `status`, `bodies`, `common`, `printer`, `process`, `notes`, `left_out`, `settings_notice`, `capabilities`, and `refused` for a refused choice (below)
 
 ## In the reference
 

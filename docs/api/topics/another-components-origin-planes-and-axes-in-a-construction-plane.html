@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.96.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.97.0</span></header>
 <main>
 <h1 id="another-components-origin-planes-and-axes-in-a-construction-plane">Another component's origin planes and axes in a construction plane</h1>
 <p>A construction plane's definition names origin datums (<code>&quot;xy&quot;</code>, <code>&quot;y&quot;</code>) of its own component. <code>&quot;origin_links&quot;</code> names those of another component instead: an <code>OccurrenceLink</code> per origin datum, keyed by its id, as <code>datum_links</code> is keyed by a datum feature (<a href="../topics/feature-definitions.html#geometry-of-other-components">Geometry of other components</a>). An origin datum listed there is the linked component's (the root's, with no <code>source</code>), moved into the plane's coordinates by the placements at the plane's point of the timeline; one not listed stays the plane's own component's. A plane at an angle about the root's Y axis from the root's XY plane, made in a component placed through occurrence O1:</p>
@@ -16,6 +16,6 @@
  &quot;origin_links&quot;: {&quot;xy&quot;: {&quot;target&quot;: &quot;O1&quot;}, &quot;y&quot;: {&quot;target&quot;: &quot;O1&quot;}}}}</code></pre>
 <p>A link of an origin datum the definition does not use is refused (&quot;the link of the origin XZ names nothing the plane uses&quot;), and so is an id that is no origin datum. The links follow reparenting and copies as <code>datum_links</code> do, count as references for the design policy, and make the plane <code>fixed</code> where it is when its component is saved on its own with the linked component outside. The <code>.f3d</code> import writes them for a plane at an angle picked in the assembly about another component's origin axis (the decoder's <code>_f3d_origin_component</code> of the axis, the component whose origin it is), where the plane's own origin planes do not give the file's stored plane: the first reading in the stored plane's place is kept, the own origin planes before that component's, so a plane that lies there without links takes none.</p>
 </main>
-<footer>Generated from the sources of MitCad 0.96.0.</footer>
+<footer>Generated from the sources of MitCad 0.97.0.</footer>
 </body>
 </html>

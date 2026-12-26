@@ -29,11 +29,11 @@ mesh_feature, feature, body, body_name, triangles, volume, dropped.
 
 ## Refusals and errors
 
-- Refused in words without current results, with no material above the threshold, or when the conversion fails (then nothing changes).
+- Refused in words without current results, with no material above the threshold, or when the conversion fails; then, and when it is cancelled, the design, Undo and Redo are as before the command.
 
 ## In the reference
 
-`make_simulation_topology_body` takes the study's current results' shape, adds it as a mesh body (a base feature `Arm Shape`, body `Arm Mesh`) and converts it to a solid with Convert Mesh's Faceted solid (feature `Arm Body`, vertices welded within a thousandth of a voxel), which hides the mesh body; both in one undo step. Refused in words without current results, with no material above the threshold, or when the conversion fails (then nothing changes).
+`make_simulation_topology_body` takes the study's current results' shape, adds it as a mesh body (a base feature `Arm Shape`, body `Arm Mesh`) and converts it to a solid with Convert Mesh's Faceted solid (feature `Arm Body`, vertices welded within a thousandth of a voxel), which hides the mesh body; both in one undo step. Refused in words without current results, with no material above the threshold, or when the conversion fails; then, and when it is cancelled, the design, Undo and Redo are as before the command.
 
 ## Also described in
 

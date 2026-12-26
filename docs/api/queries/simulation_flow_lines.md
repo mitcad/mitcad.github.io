@@ -1,6 +1,6 @@
 # `simulation_flow_lines`
 
-Gives streamlines of a solved airflow study for drawing: the paths the air takes past the bodies, with its speed and the time at each point, spread ahead of the bodies or around a point.
+Gives streamlines of a solved airflow or cooling study for drawing: the paths the air takes past the bodies, with its speed and the time at each point, spread over the bodies or around a point.
 
 A query of [Simulation studies: airflow](../topics/simulation-studies-airflow.md). Asked as `{"query": "simulation_flow_lines", …}`.
 
@@ -76,3 +76,7 @@ With `at`, `probe` has the air's `velocity` (m/s), `air_speed`, `pressure` (Pa o
 ```
 
 **Limits**, also in the results and the report: the air has one density; the bodies stand still and stiff in a steady wind; the forces are means over time, about which they can swing; the surfaces are smooth and the oncoming air has no turbulence; walls and gaps thinner than two or three cells are not seen as they are; the drag is compared with published values only for a ball and round bars at Reynolds numbers from 20 to 100; a wing's lift and stall at flying speeds belong to an aircraft study.
+
+## Also described in
+
+- [Simulation studies: cooling](../topics/simulation-studies-cooling.md)

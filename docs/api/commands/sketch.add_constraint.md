@@ -1,6 +1,6 @@
 # `sketch.add_constraint`
 
-Adds a constraint; a coincident between two curves' end points merges them into one point. A point of coincident, horizontal_points, vertical_points and symmetric may be a line's or an arc's midpoint "c<n>:mid" (no point is made; it follows the curve).
+Adds a constraint; a coincident between two curves' end points merges them into one point. A point of coincident, horizontal_points, vertical_points and symmetric may be a line's or an arc's midpoint "c<n>:mid" (no point is made; it follows the curve), or the tip of a Fit Point Spline's tangent handle "c<n>:p<m>:after" or "c<n>:p<m>:before" (spline, fit point, side), as may a distance's.
 
 A command of [Sketch commands › Texts in exported files](../topics/sketch-commands.md#texts-in-exported-files). Run as `{"cmd": "sketch.add_constraint", …}`.
 
@@ -75,6 +75,7 @@ Notes: adds the constraint; the result's `constraints` has its id; undo step `Ad
 - [Sketch commands › Mirror holds each point once](../topics/sketch-commands.md#mirror-holds-each-point-once)
 - [Sketch commands › Sketch offsets › Circles tangent to derived offsets](../topics/sketch-commands.md#circles-tangent-to-derived-offsets)
 - [Sketch commands › Linked Convert to Curve and Edit Convert to Curve](../topics/sketch-commands.md#linked-convert-to-curve-and-edit-convert-to-curve)
+- [Sketch repair for imported outlines](../topics/sketch-repair-for-imported-outlines.md)
 - [Adding constraints and dimensions to a sketch › A constraint that replaces one it makes redundant](../topics/adding-constraints-and-dimensions-to-a-sketch.md#a-constraint-that-replaces-one-it-makes-redundant)
 - [Adding constraints and dimensions to a sketch › A constraint only checked](../topics/adding-constraints-and-dimensions-to-a-sketch.md#a-constraint-only-checked)
 - [Adding constraints and dimensions to a sketch › Constraints a drawing tool adds automatically](../topics/adding-constraints-and-dimensions-to-a-sketch.md#constraints-a-drawing-tool-adds-automatically)
@@ -84,4 +85,3 @@ Notes: adds the constraint; the result's `constraints` has its id; undo step `Ad
 - [Kinds of sketch constraints › Symmetry of circles with fixed radii](../topics/kinds-of-sketch-constraints.md#symmetry-of-circles-with-fixed-radii)
 - [Kinds of sketch constraints › Symmetry about a center point](../topics/kinds-of-sketch-constraints.md#symmetry-about-a-center-point)
 - [Kinds of sketch constraints › Constraints and dimensions on control polygon segments](../topics/kinds-of-sketch-constraints.md#constraints-and-dimensions-on-control-polygon-segments)
-- [Kinds of sketch constraints › Constraints and dimensions on Fit Point Spline handles](../topics/kinds-of-sketch-constraints.md#constraints-and-dimensions-on-fit-point-spline-handles)

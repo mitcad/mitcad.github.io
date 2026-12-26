@@ -57,4 +57,6 @@ as other edits, and `curves` and `points` (how many were made), `spline`, `closi
 
 ## Also described in
 
+- [Airfoils in a sketch](../topics/airfoils-in-a-sketch.md)
+- [Airfoils in a sketch › An airfoil from a file](../topics/airfoils-in-a-sketch.md#an-airfoil-from-a-file)
 - [Import and export › Point files into sketches](../topics/import-and-export.md#point-files-into-sketches)

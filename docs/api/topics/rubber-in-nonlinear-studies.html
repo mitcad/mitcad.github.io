@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rubber in nonlinear studies – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.97.0</span></header>
+<main>
+<h1 id="rubber-in-nonlinear-studies">Rubber in nonlinear studies</h1>
+<p>A material's <code>rubber</code> gives the law a nonlinear study calculates a body of rubber or TPU by; with it, or without, a nonlinear study with large displacements takes contacts that open and slide:</p>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;edit_material&quot;, &quot;id&quot;: &quot;seal&quot;, &quot;properties&quot;: {&quot;rubber&quot;:
+  {&quot;law&quot;: &quot;mooney_rivlin&quot;, &quot;c10&quot;: 0.35, &quot;c01&quot;: 0.15, &quot;max_stretch&quot;: 2}}}
+{&quot;cmd&quot;: &quot;edit_material&quot;, &quot;id&quot;: &quot;strip&quot;, &quot;properties&quot;: {&quot;rubber&quot;:
+  {&quot;law&quot;: &quot;yeoh&quot;, &quot;curve&quot;: [[1, 0], [1.2, 0.5], [1.6, 1.1], [2, 1.5], [2.5, 2.1]]}}}
+{&quot;cmd&quot;: &quot;edit_material&quot;, &quot;id&quot;: &quot;foot&quot;, &quot;properties&quot;: {&quot;rubber&quot;: {&quot;shore_a&quot;: 70}}}</code></pre>
+<ul>
+<li><strong><code>rubber</code></strong> (whole; <code>null</code> takes it away): <code>law</code> (<code>neo_hookean</code>, the default, with <code>c10</code>; <code>mooney_rivlin</code> with <code>c10</code> and <code>c01</code>; <code>yeoh</code> with <code>c10</code>, <code>c20</code> and <code>c30</code>; MPa) and one of three: the constants, with <code>max_stretch</code> (above 1) when it is known how far they hold; <code>curve</code>, a tensile test's <code>[stretch, nominal stress in MPa]</code> points (the stretch the length over the undeformed one, the stress the force over the undeformed section), to which the constants are fitted; <code>shore_a</code> (20 to 95), from which a rough neo-Hookean stiffness follows (Gent 1958). <code>bulk_modulus</code> (MPa) is optional: left out, it follows from <code>poissons_ratio</code> when that is below 0.5, else it is 2000 MPa. Values that give no usable law are refused in words (<code>The rubber's values cannot be used: the Yeoh law takes the constants C10, C20, C30</code>).</li>
+<li><strong>No values are bundled</strong>: no public source of them with a license that lets them be passed on was found, neither for a TPU 95A nor for a common sealing rubber.</li>
+<li><strong>The study</strong>: nothing is set in it: each body whose material has a <code>rubber</code> follows it. Without a <code>youngs_modulus</code>, or a <code>poissons_ratio</code> below 0.5, the material has its law's at a small stretch, which the other kinds of study calculate with.</li>
+<li><strong>Contacts</strong> (<code>separating</code>, <code>frictionless</code>, <code>friction</code>) of a nonlinear study may slide far: they are paired anew as the bodies move. A body may be held by its contacts alone. Both <code>sides</code> with the same faces: the body touches itself there. A static study's contacts are for small sliding and elastic materials.</li>
+<li><strong>Check</strong>: rubber and these contacts need <code>large_displacements</code> and the solver <code>auto</code> or <code>direct</code>; a body of rubber cannot be in <code>plastic</code>. The <code>notes</code> say of rubber in a linear study that its results hold only for a small stretch, of a Shore A estimate that it is rough, of constants without <code>max_stretch</code> that the results cannot warn, of a printed rubber (class <code>fdm_plastic</code>) that its infill, walls and layers are not in the study, and of a body as soft as rubber without a law that it is calculated as linear elastic.</li>
+<li><strong>Results</strong> (<code>simulation_results</code>): each of <code>nonlinear.steps</code> has <code>max_stretch</code> (<code>value</code>, <code>at</code>, <code>body</code>: the largest principal stretch of the bodies of rubber); <code>nonlinear.squeeze</code> lists each <code>displacement</code> support that moves its faces with its <code>direction</code> and <code>points</code> per step: <code>distance</code> (mm) and <code>force</code> (N, how hard it pushes that way), empty when the study has changed since; each case has its <code>contacts</code> as a static study's. <code>warnings</code> names a body stretched past its material's curve or <code>max_stretch</code>. <code>simulation_field</code> takes <code>stretch</code> (no unit; large displacements only) and the contact quantities. The report has the law, the fitted curve over its points, the stretch, the contacts and the force over the movement as a chart, in either unit system.</li>
+<li><strong>Limits</strong>: no creep, relaxation, softening of the first stretches, heat or ageing; no pressure of a fluid behind a seal but one given as a load; no bolts.</li></ul>
+<div class="table"><table>
+<thead><tr><th>Query</th><th>Fields</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>rubber_fit</code></td><td><code>material</code> (an id of the design) or <code>rubber</code> (the object above, to try before a material has it; <code>poissons_ratio</code>), <code>units</code> (<code>metric</code>, the default: MPa; <code>imperial</code>: psi)</td><td><code>law</code>, <code>title</code>, <code>source</code> (<code>constants</code>, <code>curve</code>, <code>shore_a</code>), <code>estimate</code> and <code>estimate_source</code>, <code>constants</code>, <code>shear_modulus</code>, <code>youngs_modulus</code>, <code>poissons_ratio</code>, <code>bulk_modulus</code>, <code>range</code> (the curve's lowest and highest stretch) and <code>holds_to</code> (null when not known), <code>deviation</code> (the largest from a point, a share of its stress), <code>measured</code> and <code>fitted</code> (<code>[stretch, stress]</code> points to draw), <code>unit</code>, and with a curve <code>laws</code>: each law's <code>deviation</code> or <code>problem</code></td></tr>
+</tbody></table></div>
+<pre><code class="language-json">{&quot;query&quot;: &quot;rubber_fit&quot;, &quot;material&quot;: &quot;strip&quot;, &quot;units&quot;: &quot;metric&quot;}</code></pre>
+<p>Values that give no usable law are refused in the words of <code>edit_material</code>. The Materials window's Rubber group tries what is typed with this query.</p>
+<p>Materials files carry it (<code>rubber_law</code> and the others).</p>
+</main>
+<footer>Generated from the sources of MitCad 0.97.0.</footer>
+</body>
+</html>

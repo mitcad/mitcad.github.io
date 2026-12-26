@@ -39,3 +39,7 @@ The reference's text below describes its fields.
 ```
 
 The Joint panel asks it once per state its handles are made in: a drag of an offset's arrow snaps to these places within 10 px, and released there the row takes the two faces as its reference at 0 mm (app/COMMANDS.md, "Joint: face points, offsets from faces and icon rows"). A row measured from two planar faces at a distance d other than 0 also snaps at each `value − shift + d`, where that snap's faces lie d apart measured the same way, and released there takes them at d (from the same answer, no other query).
+
+## Also described in
+
+- [Gap: joints of threaded ends](../topics/gap-joints-of-threaded-ends.md)

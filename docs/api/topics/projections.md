@@ -158,7 +158,7 @@ A Project result's link to its source can be turned off and on again, and the ap
 - with `merge`, a line on a longer collinear one goes, and two collinear lines that overlap and follow no source become one (the lower id, from the outer ends);
 - constraints, dimensions and other curves that used the removed curve or its points use the kept curve and its points there; constraints that then say nothing (a curve parallel to itself) go; a curve a pattern, an offset or a text uses stays;
 - a kept curve follows its own projection's source only (`link` in `cleaned`, and a warning): a merged curve is not split again when the sources differ;
-- a region whose name changes (names are made of curve ids) and that a later feature uses is a warning; the whole is one undo step, and it is refused when there is nothing to clean up.
+- a region whose name changes (names are made of curve ids) and that a later feature uses is a warning; the whole is one undo step, and it is refused when there is nothing to clean up. A feature uses a region of this sketch when it takes it as a profile or names a face or an edge made from it; a region of another sketch with the same name does not count, here and in the two commands below.
 
 ## Clean Up Stale Projections
 

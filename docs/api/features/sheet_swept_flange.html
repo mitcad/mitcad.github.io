@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sheet_swept_flange – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.97.0</span></header>
+<main>
+<h1 id="sheet_swept_flange"><code>sheet_swept_flange</code></h1>
+<p>A flange of an open profile carried along connected edges of one flat face of a sheet, joined to it.</p>
+<p>A feature definition of type <code>sheet_swept_flange</code> is the <code>def</code> of <a href="../commands/add_feature.html">add_feature</a> and <a href="../commands/edit_feature.html">edit_feature</a>, and what the <code>feature</code> query gives; its section: <a href="../topics/insert-sheet-parts.html#sheet_swept_flange">Insert Sheet Parts › sheet_swept_flange</a>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>sketch</code>, <code>curves</code></td><td></td><td></td><td></td><td></td><td>the flange profile, sketch lines and arcs joined end to end, in a plane square to the path at one of its ends.</td></tr>
+<tr><td><code>path</code></td><td>boolean</td><td></td><td><code>false</code></td><td>no</td><td>free edges of one flat face that follow each other along its outline, in any order; two ends are needed.</td></tr>
+<tr><td><code>radius</code>, <code>k_factor</code></td><td></td><td></td><td></td><td></td><td>the inside radius and the K-factor of the bends along the flange (longitudinal).</td></tr>
+<tr><td><code>transverse_radius</code></td><td></td><td></td><td></td><td></td><td>the least radius the flange has where a sharp corner of the path is rounded.</td></tr>
+</tbody></table></div>
+<p>Lengths are in mm and angles in radians; every length, angle, count and factor is a value (a number or an expression). A blank Required means the reference does not say; <code>type</code> is always required.</p>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;add_feature&quot;,
+  &quot;def&quot;: {
+    &quot;body&quot;: &quot;F3.b0&quot;,
+    &quot;curves&quot;: [
+      &quot;c4&quot;,
+      &quot;c5&quot;
+    ],
+    &quot;k_factor&quot;: 0.4,
+    &quot;path&quot;: [
+      {
+        &quot;curve&quot;: {
+          &quot;segment&quot;: &quot;c7[c12,c8]&quot;,
+          &quot;sketch&quot;: &quot;F2&quot;,
+          &quot;type&quot;: &quot;sketch&quot;
+        },
+        &quot;panel&quot;: {
+          &quot;feature&quot;: &quot;F3&quot;,
+          &quot;slot&quot;: 0
+        }
+      },
+      {
+        &quot;curve&quot;: {
+          &quot;segment&quot;: &quot;c8[c7,c9]&quot;,
+          &quot;sketch&quot;: &quot;F2&quot;,
+          &quot;type&quot;: &quot;sketch&quot;
+        },
+        &quot;panel&quot;: {
+          &quot;feature&quot;: &quot;F3&quot;,
+          &quot;slot&quot;: 0
+        }
+      }
+    ],
+    &quot;radius&quot;: &quot;4 mm&quot;,
+    &quot;sketch&quot;: &quot;F4&quot;,
+    &quot;tangent_chain&quot;: true,
+    &quot;transverse_k_factor&quot;: 0.3,
+    &quot;transverse_radius&quot;: &quot;6 mm&quot;,
+    &quot;type&quot;: &quot;sheet_swept_flange&quot;
+  }
+}</code></pre>
+<h2 id="in-the-reference">In the reference</h2>
+<p>A flange of an open profile carried along connected edges of one flat face of a sheet, joined to it. The edges may be lines, arcs and other curves; a sharp corner between two straight ones is rounded, in the flange and in the face.</p>
+<pre><code class="language-json">{&quot;type&quot;:&quot;sheet_swept_flange&quot;,&quot;body&quot;:&quot;F3.b0&quot;,&quot;sketch&quot;:&quot;F4&quot;,&quot;curves&quot;:[&quot;c4&quot;,&quot;c5&quot;],
+ &quot;path&quot;:[{&quot;panel&quot;:{&quot;feature&quot;:&quot;F3&quot;,&quot;slot&quot;:0},
+          &quot;curve&quot;:{&quot;type&quot;:&quot;sketch&quot;,&quot;sketch&quot;:&quot;F2&quot;,&quot;segment&quot;:&quot;c7[c12,c8]&quot;}},
+         {&quot;panel&quot;:{&quot;feature&quot;:&quot;F3&quot;,&quot;slot&quot;:0},
+          &quot;curve&quot;:{&quot;type&quot;:&quot;sketch&quot;,&quot;sketch&quot;:&quot;F2&quot;,&quot;segment&quot;:&quot;c8[c7,c9]&quot;}}],
+ &quot;tangent_chain&quot;:true,&quot;radius&quot;:&quot;4 mm&quot;,&quot;k_factor&quot;:0.4,
+ &quot;transverse_radius&quot;:&quot;6 mm&quot;,&quot;transverse_k_factor&quot;:0.3}</code></pre>
+<ul>
+<li><code>sketch</code>, <code>curves</code>: the flange profile, sketch lines and arcs joined end to end, in a plane square to the path at one of its ends. It starts on the edge's corner there, on the face's front or back, and is that surface of the sheet carried on. A corner between two lines is a bend. Where the first line leaves the face at an angle the bend starts at the edge.</li>
+<li><code>path</code>: free edges of one flat face that follow each other along its outline, in any order; two ends are needed. <code>tangent_chain</code> (default false) goes on along the edges that run on tangent.</li>
+<li><code>radius</code>, <code>k_factor</code>: the inside radius and the K-factor of the bends along the flange (longitudinal). <code>k_factor</code> lays the profile's arcs flat too.</li>
+<li><code>transverse_radius</code>: the least radius the flange has where a sharp corner of the path is rounded. A picked arc or curve stays as it is. <code>transverse_k_factor</code>: the K-factor through the thickness where the path turns.</li></ul>
+<p>Each of the four left out is the sheet's rules' (their bend radius, their K-factor). Radii are positive, K-factors from 0 to 1. Rules that develop by a table, an equation or measured allowances give no K-factor, so the flange needs its own.</p>
+<p><strong>The sheet</strong> stays one body and gets the panel <code>{&quot;feature&quot;:F,&quot;slot&quot;:0}</code>, whose chart (<code>&quot;type&quot;:&quot;swept&quot;</code>) is the blank beside the face in the face's own coordinates. Its boundary references are <code>{&quot;type&quot;:&quot;generated&quot;,&quot;feature&quot;:F, &quot;slot&quot;:n}</code>: 1 across the path's start, 2 across its end, <code>1000 + i</code> along the path's run <code>i</code>, and <code>2000 + 4 i + p</code> on the free edge, <code>p</code> 1 for the straight part of a straight run, 0 and 2 for its parts before and after that which a turn is laid flat over, 0 for a curved run. The arcs that round the face are <code>5001</code>, <code>5002</code>, …. The first free corner is <code>1</code> to <code>2001</code>.</p>
+<p><strong>The Flat Pattern</strong> keeps the area of the formed neutral surface where the path turns, and the profile's developed length beside straight edges. The latter is exact. A flange that turns cannot be laid flat without stretching, so <code>flat_pattern</code> (and a drawing's flat view in <code>drawing</code>) then has</p>
+<pre><code class="language-json">&quot;approximation&quot;:{&quot;method&quot;:&quot;area&quot;,&quot;transitions&quot;:[
+ {&quot;bend&quot;:{&quot;feature&quot;:&quot;F5&quot;,&quot;slot&quot;:1},&quot;turn&quot;:-0.5236,&quot;inside_radius&quot;:6,
+  &quot;formed_area&quot;:1217.906,&quot;blank_area&quot;:1217.906,
+  &quot;formed_edge&quot;:42.261,&quot;blank_edge&quot;:51.238,&quot;strain&quot;:-0.1752}]}</code></pre>
+<p>one entry for each turn: <code>turn</code> in radians (positive about a center on the flange's side), the area of the neutral surface over it and of the blank there, and the free edge's length formed and on the blank; <code>strain</code> is how far that edge is stretched (negative: shrunk). The pattern's <code>bends</code> are the profile's arcs (slots from 0, along the flange) and then the path's turns (across it), each with its own radius, K-factor and allowance. A bend along a path that turns has <code>&quot;curved&quot;:true</code>: its center line is a curve drawn as short lines, with one note in a drawing.</p>
+<p><strong>Sheet features on it.</strong> <code>sheet_cut</code> on a flat part of the flange or on the sheet's flat faces (also across the edge between them, where the profile starts in the face's plane), <code>sheet_corner_round</code>, <code>sheet_corner_chamfer</code>, and holes and cuts through the thickness by other features. <code>sheet_unfold</code> lays the flange flat whole: <code>bends</code> empty or any of its bends, together with other bends of the sheet that are listed; <code>stationary</code> a face of the sheet or the flange's panel, with <code>stationary_at</code> the point of it that stays. <code>sheet_refold</code> forms it again as it was; it is refused if the sheet was changed while the flange lay flat.</p>
+<p><strong>Refused, in words:</strong> a closed path; edges of several faces, or ones that do not follow each other; a sharp corner beside an arc or a curve; radii the path has no room for; a flange that reaches past the center of a turn; a blank that would run over itself or over the face; a profile that stays in the face's plane; a second swept flange on the sheet; other sheet metal features while the flange is formed; a cut across the flange's bends. A free edge stretched by more than 40 % is a warning.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.97.0.</footer>
+</body>
+</html>

@@ -73,7 +73,7 @@ Flange requires a straight free material boundary (the form of a boundary refere
 
 **Trim through a neighbouring bend.** Where the flange's trim of its panel reaches the seam between that panel and a bend (a flange on an edge next to an earlier flange, or on the side edge of a flange's wall), the trim goes on through that bend, developed, so the bend ends where the panel ends: a rectangular relief of the trim's depth at the corner.
 
-**Oblique sides.** Where a side of the panel meets the selected boundary at another angle than 90 degrees, an end of the whole boundary (no offset, no overhang) follows that side on to the stationary tangent line: the trim takes the panel's material beside the bend's end (where the side meets the boundary at more than 90 degrees, followed while it runs straight inward, also past a short side before it), so the side runs on to the line at its own angle, and the bend and its wall span the panel's material along that line, wider or narrower than the boundary by how far the side leans over the setback. An end with an offset keeps its relief and its place.
+**Oblique sides.** Where a side of the panel meets the selected boundary at another angle than 90 degrees, an end of the whole boundary (no offset, no overhang) follows that side on to the stationary tangent line: the trim takes the panel's material beside the bend's end (where the side meets the boundary at more than 90 degrees, followed while it runs straight inward, also past a short side before it), so the side runs on to the line at its own angle, and the bend and its wall span the panel's material along that line, wider or narrower than the boundary by how far the side leans over the setback. An end with an offset keeps its relief and its place. With `keep_width` the wall keeps the boundary's width where a side leans outward ([a wall that keeps the edge's width](../topics/insert-sheet-parts.md#flange-a-wall-that-keeps-the-edges-width)).
 
 **Reliefs.** Endpoints inside material get bend reliefs, the flange's `relief` in place of the rules' `bend_relief` (the bend reliefs: [Sheet-metal bodies](../topics/sheet-metal-bodies.md); a whole edge's ends: [run and reliefs](../topics/feature-definitions.md#flange-a-straight-run-and-the-reliefs-at-the-edges-ends)). The flange cuts the rules' corner relief at its corners with other bends ([sheet_corner_relief](../topics/feature-definitions.md#sheet_corner_relief), "Corner Relief: the rules' relief at flange corners").
 
@@ -81,7 +81,7 @@ Flange requires a straight free material boundary (the form of a boundary refere
 
 On a body of a Contour Flange made with New Component, a Flange (or a Hem) is added in that component ([sheet_contour](../topics/feature-definitions.md#sheet_contour)). A Glue Flap is a Flange with a tapered profile ([add_glue_flap](../topics/commands.md#add_glue_flap)).
 
-The optional fields are left out of a saved definition when not used (`run` and `relieve_ends` when false).
+The optional fields are left out of a saved definition when not used (`run`, `relieve_ends` and `keep_width` when false).
 
 | Field | Meaning |
 |---|---|
@@ -103,6 +103,7 @@ The optional fields are left out of a saved definition when not used (`run` and 
 | `profile` | A sketch before the flange whose closed region on the bend line is the wall's outline ([profile sketch](../topics/feature-definitions.md#flange-profile-sketch)). |
 | `run` | `true`: the edge is the straight run of the boundary ([run and reliefs](../topics/feature-definitions.md#flange-a-straight-run-and-the-reliefs-at-the-edges-ends)). |
 | `relieve_ends` | `true`: the bend relief at each end where the panel goes on along the bend line. |
+| `keep_width` | `true`: beside a side of the panel that leans outward the wall keeps the edge's own width ([a wall that keeps the edge's width](../topics/insert-sheet-parts.md#flange-a-wall-that-keeps-the-edges-width)). |
 | `length.to`, `angle_from`, `width` `between` | Sizes from picked geometry ([picked sizes](../topics/feature-definitions.md#flange-sizes-from-picked-geometry)). |
 | `boundary.at` | A point on the picked stretch of an edge in several pieces ([an edge in pieces](../topics/feature-definitions.md#flange-an-edge-in-several-pieces)). |
 

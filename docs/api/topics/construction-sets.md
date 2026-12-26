@@ -1,6 +1,6 @@
 # Construction sets
 
-A construction set is a named group of a component's Browser rows that collects the inputs and results of a surfacing session as they are made: while it is the **active** set, every new sketch (planar or 3D), construction feature (plane, axis, point, coordinate system, intersection or helix curve) and surface body of its component joins it. It is organisation only, as a folder of the Bodies folder is: its items keep their component, their place in the timeline and their references, and a set changes no geometry, timeline, bill of materials or export. Each command below is one undo step that recomputes nothing, none when nothing changes. Set names are unique in the design.
+A construction set is a named group of a component's Browser rows that collects the inputs and results of a surfacing session as they are made: while it is the **active** set, every new sketch (planar or 3D), construction feature (plane, axis, point, coordinate system or any curve feature: every feature of the Browser's Construction folder) and surface body of its component joins it. It is organisation only, as a folder of the Bodies folder is: its items keep their component, their place in the timeline and their references, and a set changes no geometry, timeline, bill of materials or export. Each command below is one undo step that recomputes nothing, none when nothing changes. Set names are unique in the design.
 
 A member, in commands, in the query and in the design file: `{"feature": "F5"}` (a sketch or construction feature of the set's component; in commands also its name, refused when several features have it) or `{"body": "F7.b0"}` (a body of the set's component at the marker; in commands also its name). An item is in one set at most.
 
@@ -11,7 +11,7 @@ A member, in commands, in the query and in the design file: `{"feature": "F5"}` 
 | `deactivate_construction_set` |  | no set is active any more; undo step `Deactivate Construction Set Guides`, none while no set is active; result `name` (the set that was active, or null) |
 | `set_construction_set_members` | `name`, `add`, `remove` | `add` puts items into the set (each out of the set it was in), `remove` takes items out (a member removed need not be in the design any more); refused: a feature that is not a sketch or construction geometry (`Extrude1 is not a sketch or construction geometry`), an item of another component (`Sketch3 is not in Rail`); undo step `Change Construction Set Guides`; result `name`, `members` (the count) |
 | `rename_construction_set` | `name`, `new_name` | undo step `Rename Construction Set ConstructionSet1`; refused: an empty name, a name another set has |
-| `delete_construction_set` | `name` | the set alone, never its items, which go back to their usual Browser folders; undo step `Delete Construction Set Guides` |
+| `delete_construction_set` | `name` | the set alone, never its items, which go back to their usual Browser folders; undo step `Dissolve Construction Set Guides` |
 
 | Query | Fields | Result |
 |---|---|---|

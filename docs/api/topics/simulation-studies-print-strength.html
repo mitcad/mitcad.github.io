@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.96.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.97.0</span></header>
 <main>
 <h1 id="simulation-studies-print-strength">Simulation studies: print strength</h1>
 <p>A study of <code>kind</code> <code>print_strength</code> is a linear static analysis of a part as it is printed by fused filament: walls along its sides, solid layers under its top and over its bottom faces, and infill inside, each element with its own material. Its supports, loads, contacts (bonded only), mesh and solver settings are a static study's; bolts, idealisations and mesh convergence are not taken.</p>
@@ -32,6 +32,6 @@
 <p><code>simulation_field</code> shows them as <code>material_safety</code>, <code>layer_safety</code> and <code>print_safety</code> (no unit). <code>simulation_results</code> has <code>analysis</code> <code>print_strength</code> and <code>printed</code>: <code>min_material_safety</code>, <code>min_layer_safety</code> and <code>min_safety</code> (each <code>{value, at, load_case}</code>), <code>mass</code> (g: each element's volume times its solid share, the shell full and the rest at the infill density, times the density), the <code>build_direction</code>, the <code>infill_density</code> and whether the pattern has laws of its own (<code>infill_pattern_calibrated</code>; else it is counted as grid), and <code>coarse_mesh</code>, true when less than half of the shell's volume is in elements that lie wholly in it: the deflection and the stresses beside the shell are then rough. <code>notes</code> says in words what the numbers assume: a short load at room temperature, and the coarse mesh. <code>simulation_studies</code> gives a solved study's <code>printed_results</code> (the same minima, <code>current</code>). The results cache keeps the printed part (formats 11, 12 and 15).</p>
 <p>Limits, as the manual states them: linear and advisory; no residual stresses, warping, porosity, seams or print defects; the walls and skins found by distance, not by the slicer's paths; the infill an effective solid, not its cells; mass and gravity loads: the solve's gravity takes the solid density.</p>
 </main>
-<footer>Generated from the sources of MitCad 0.96.0.</footer>
+<footer>Generated from the sources of MitCad 0.97.0.</footer>
 </body>
 </html>

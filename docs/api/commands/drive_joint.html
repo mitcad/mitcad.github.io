@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.96.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.97.0</span></header>
 <main>
 <h1 id="drive_joint"><code>drive_joint</code></h1>
 <p>Drives a joint's free motions.</p>
@@ -45,7 +45,7 @@
  &quot;b&quot;: {&quot;occurrence&quot;: &quot;Base:1&quot;, &quot;geometry&quot;: {&quot;body&quot;: &quot;F2.b0&quot;, &quot;edge&quot;: &quot;E{…|…}&quot;}},
  &quot;x_offset&quot;: 6, &quot;y_offset&quot;: &quot;4 mm&quot;, &quot;offset&quot;: -30}</code></pre>
 <ul>
-<li><strong><code>drive_joint</code></strong> edits the joint's <code>position</code>: a parameter (<code>crank_angle</code>) makes the mechanism follow the parameter. A value outside the motion's limits is refused (<code>the position of rz is outside its limits</code>), and so is a motion that follows a cam (<code>tz follows the cam of MotionLink1: drive Cam1 instead</code>). The motions that motion links couple to a driven one let their own positions go and follow it. A joint of a linked design is refused, as the linked design changes only with its file (<code>Hinge box is linked from boxes/hinge-box.mitcad; it changes only with that file</code>); its occurrence made Flexible drives it with <code>occurrence</code>.</li>
+<li><strong><code>drive_joint</code></strong> edits the joint's <code>position</code>: a parameter (<code>crank_angle</code>) makes the mechanism follow the parameter (one worked out from a driven dimension of an earlier sketch too, in the undo step that changes what the dimension measures). A value outside the motion's limits is refused (<code>the position of rz is outside its limits</code>), and so is a motion that follows a cam (<code>tz follows the cam of MotionLink1: drive Cam1 instead</code>). The motions that motion links couple to a driven one let their own positions go and follow it. A joint of a linked design is refused, as the linked design changes only with its file (<code>Hinge box is linked from boxes/hinge-box.mitcad; it changes only with that file</code>); its occurrence made Flexible drives it with <code>occurrence</code>.</li>
 <li><strong><code>drive_joint</code> with <code>occurrence</code></strong> drives the joint for that flexible occurrence alone: the values are the occurrence's own (the design file's occurrence <code>flexible</code> <code>position</code>), the joint's own definition and the other occurrences stay. A value past the joint's limits is refused as the joint's own drive refuses it (<code>the position of rz is outside its limits</code>), for every flexible occurrence. Refused for an occurrence that is not flexible (<code>Hinge:1 is not flexible: make it Flexible to drive Joint1 in it alone</code>), a joint of another component that does not move inside it (<code>Joint1 is not a joint of Bracket, which Hinge:1 places</code>) and a motion the joint does not have (<code>the joint has no free motion tx</code>).</li>
 <li><strong>Contact sets.</strong> With contact sets, <code>drive_joint</code> (with or without <code>occurrence</code>), <code>drag_occurrence</code> and <code>joint_drag</code> move from where the joint is toward the values and stop where bodies of a set touch: the positions are then where it stopped (numbers) (<a href="../topics/motion-studies-and-contact-sets.html">Motion studies and contact sets</a>).</li></ul>
 <h2 id="also-described-in">Also described in</h2>
@@ -71,6 +71,6 @@
 <li><a href="../topics/assembly-poses-and-positions.html#positions-with-flexible-occurrences">Assembly poses and positions › Positions of an assembly › Positions with flexible occurrences</a></li>
 <li><a href="../topics/motion-studies-and-contact-sets.html#motion-studies-contact-sets-and-contact">Motion studies and contact sets › Motion studies, contact sets and contact</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.96.0.</footer>
+<footer>Generated from the sources of MitCad 0.97.0.</footer>
 </body>
 </html>

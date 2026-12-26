@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>shaft_groove – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.97.0</span></header>
+<main>
+<h1 id="shaft_groove"><code>shaft_groove</code></h1>
+<p><strong>The size.</strong> DIN 471 and DIN 472 have a ring for exact diameters: the face's may differ by 0.01 mm.</p>
+<p>A feature definition of type <code>shaft_groove</code> is the <code>def</code> of <a href="../commands/add_feature.html">add_feature</a> and <a href="../commands/edit_feature.html">edit_feature</a>, and what the <code>feature</code> query gives; its section: <a href="../topics/shaft-grooves.html#shaft_groove">Shaft grooves › shaft_groove</a>.</p>
+<h2 id="fields">Fields</h2>
+<p>The section below describes its fields.</p>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{&quot;type&quot;: &quot;shaft_groove&quot;, &quot;body&quot;: &quot;F1.b0&quot;, &quot;face&quot;: &quot;F1:side0&quot;, &quot;kind&quot;: &quot;retaining_ring&quot;,
+ &quot;near&quot;: [12.5, 0, 60]}
+{&quot;type&quot;: &quot;shaft_groove&quot;, &quot;body&quot;: &quot;F1.b0&quot;, &quot;face&quot;: &quot;F1:side0&quot;, &quot;kind&quot;: &quot;retaining_ring&quot;,
+ &quot;standard&quot;: &quot;din_6799&quot;, &quot;size&quot;: 24, &quot;offset&quot;: &quot;Bearing + 2 mm&quot;, &quot;offset_to&quot;: &quot;far_side&quot;}
+{&quot;type&quot;: &quot;shaft_groove&quot;, &quot;body&quot;: &quot;F1.b0&quot;, &quot;face&quot;: &quot;F1:side0&quot;, &quot;kind&quot;: &quot;keyway&quot;, &quot;offset&quot;: 5,
+ &quot;length&quot;: 32, &quot;fit&quot;: &quot;tight&quot;}
+{&quot;type&quot;: &quot;shaft_groove&quot;, &quot;body&quot;: &quot;F3.b0&quot;, &quot;face&quot;: &quot;F4:side0&quot;, &quot;kind&quot;: &quot;keyway&quot;, &quot;mate&quot;: &quot;F2&quot;,
+ &quot;mate_link&quot;: {&quot;source&quot;: &quot;O1&quot;, &quot;target&quot;: &quot;O2&quot;}}
+{&quot;type&quot;: &quot;shaft_groove&quot;, &quot;body&quot;: &quot;F1.b0&quot;, &quot;face&quot;: &quot;F1:side0&quot;, &quot;kind&quot;: &quot;custom&quot;, &quot;width&quot;: 3,
+ &quot;diameter&quot;: 20}</code></pre>
+<h2 id="in-the-reference">In the reference</h2>
+<pre><code class="language-json">{&quot;type&quot;: &quot;shaft_groove&quot;, &quot;body&quot;: &quot;F1.b0&quot;, &quot;face&quot;: &quot;F1:side0&quot;, &quot;kind&quot;: &quot;retaining_ring&quot;,
+ &quot;near&quot;: [12.5, 0, 60]}
+{&quot;type&quot;: &quot;shaft_groove&quot;, &quot;body&quot;: &quot;F1.b0&quot;, &quot;face&quot;: &quot;F1:side0&quot;, &quot;kind&quot;: &quot;retaining_ring&quot;,
+ &quot;standard&quot;: &quot;din_6799&quot;, &quot;size&quot;: 24, &quot;offset&quot;: &quot;Bearing + 2 mm&quot;, &quot;offset_to&quot;: &quot;far_side&quot;}
+{&quot;type&quot;: &quot;shaft_groove&quot;, &quot;body&quot;: &quot;F1.b0&quot;, &quot;face&quot;: &quot;F1:side0&quot;, &quot;kind&quot;: &quot;keyway&quot;, &quot;offset&quot;: 5,
+ &quot;length&quot;: 32, &quot;fit&quot;: &quot;tight&quot;}
+{&quot;type&quot;: &quot;shaft_groove&quot;, &quot;body&quot;: &quot;F3.b0&quot;, &quot;face&quot;: &quot;F4:side0&quot;, &quot;kind&quot;: &quot;keyway&quot;, &quot;mate&quot;: &quot;F2&quot;,
+ &quot;mate_link&quot;: {&quot;source&quot;: &quot;O1&quot;, &quot;target&quot;: &quot;O2&quot;}}
+{&quot;type&quot;: &quot;shaft_groove&quot;, &quot;body&quot;: &quot;F1.b0&quot;, &quot;face&quot;: &quot;F1:side0&quot;, &quot;kind&quot;: &quot;custom&quot;, &quot;width&quot;: 3,
+ &quot;diameter&quot;: 20}</code></pre>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td><code>body</code>, <code>face</code></td><td>the body and its cylindrical face, a shaft's side or a bore's wall</td></tr>
+<tr><td><code>near</code></td><td>the pick (mm): <code>offset</code> is measured from the face's end nearer it (else its low end)</td></tr>
+<tr><td><code>flip</code></td><td>measure from the face's other end</td></tr>
+<tr><td><code>kind</code></td><td><code>retaining_ring</code>, <code>keyway</code> or <code>custom</code> (a ring groove of a given <code>width</code> and <code>diameter</code>)</td></tr>
+<tr><td><code>standard</code></td><td>a ring's <code>din_471</code> (the default on a shaft), <code>din_472</code> (in a bore) or <code>din_6799</code>; a keyway's <code>din_6885_1</code> (the default) or <code>asme_b17_1</code>; not with <code>custom</code> or <code>mate</code></td></tr>
+<tr><td><code>size</code></td><td>a ring's nominal diameter (<code>din_6799</code>: the groove's), a key's width (mm); left out, the size for the face's diameter; not with <code>custom</code> or <code>mate</code></td></tr>
+<tr><td><code>offset</code></td><td>from the end to the groove (mm); default the standard's smallest margin, 0 for a keyway and a <code>custom</code> groove</td></tr>
+<tr><td><code>offset_to</code></td><td>a ring's: <code>near_side</code> (default) or <code>far_side</code>, the wall <code>offset</code> runs to; the default offset has the groove's width more to the far side</td></tr>
+<tr><td><code>width</code></td><td>the groove's width (mm) in place of the table's</td></tr>
+<tr><td><code>diameter</code></td><td>a ring groove's bottom diameter (mm) in place of the table's</td></tr>
+<tr><td><code>depth</code></td><td>a keyway's depth (mm) from the round surface's highest point, in place of the table's</td></tr>
+<tr><td><code>length</code></td><td>a keyway's length (mm), round ends included; default on a shaft the longest standard key that fits from <code>offset</code> (the rest of the face where none does or the standard has no lengths), in a bore the rest of the face</td></tr>
+<tr><td><code>ends</code></td><td>a shaft's keyway: <code>round</code> (form A, the default) or <code>square</code> (form B)</td></tr>
+<tr><td><code>angle</code></td><td>a keyway's angle about the axis, from the direction a <a href="../topics/shaft-splines.html#shaft_spline">spline's</a> tooth 1 is measured from; default 0; not with <code>mate</code></td></tr>
+<tr><td><code>fit</code></td><td>a keyway's <code>normal</code> (default), <code>tight</code> or <code>free</code>: the width's tolerance class a hole callout writes (N9, P9, H9 on a shaft; JS9, P9, D10 in a bore); the model is nominal</td></tr>
+<tr><td><code>mate</code></td><td>in a bore: a shaft's keyway, whose standard, size, width and side this one takes</td></tr>
+<tr><td><code>mate_link</code></td><td>the mate is another component's: the occurrence paths, as a spline's</td></tr>
+<tr><td><code>size_parameter</code>, <code>length_parameter</code></td><td>the feature's own parameters (below); made by the document, left out when it is added</td></tr>
+</tbody></table></div>
+<p><strong>The size.</strong> DIN 471 and DIN 472 have a ring for exact diameters: the face's may differ by 0.01 mm. DIN 6799's clips each fit a range of shafts, and the ranges overlap: of the clips that fit, the one with the largest groove diameter is taken, whose groove weakens the shaft least (a 28 mm shaft takes 24). A key fits diameters over one limit up to and including the next. A diameter the table lacks fails the feature and names the nearest sizes (<code>DIN 471 has no ring for a 23 mm shaft. The nearest sizes are 22 mm and 24 mm: change the shaft, select a Size or use Custom Ring Groove.</code>); it builds again when the diameter has a size. A given <code>size</code> stays when the shaft changes, with a warning when it is not for that diameter.</p>
+<p><strong>The keyway's depth</strong> is DIN 6885-1's t1 in a shaft and t2 in a hub. ASME B17.1 puts half the key's height into each, measured from the key's side: from the round surface's highest point that is H/2 + a in a shaft and H/2 - a + 0.005 in in a hub, a the height of the arc over the key's width.</p>
+<p><strong>Own parameters.</strong> The feature sets the read-only parameters <code>ring_size1</code> or <code>key_size1</code>, the size it found, and <code>key_length1</code>, a keyway's length (<code>size_parameter</code> and <code>length_parameter</code> in its definition). Other values can use them, and a ring or a key placed on the groove follows them (<a href="../topics/mount-frames.html">Mount frames</a>). A <code>custom</code> groove has none.</p>
+<p><strong>The shape.</strong> The body keeps its id. A ring groove's faces are <code>wall_a</code> (nearer the end measured from), <code>bottom</code> and <code>wall_b</code>; a keyway's <code>side_a</code>, <code>side_b</code>, <code>end_a</code>, <code>end_b</code> and <code>bottom</code>. A keyway that reaches an end of the face is open there. The result has the frame <code>groove</code> (its <code>mounts</code>): a ring groove's lies on the axis at the far wall, z out of that wall into the groove; a keyway's in the middle of its bottom, z out of the material, x along the axis. With <code>mate</code>, the shaft's keyway's frame is moved to where the two components are assembled, as a <a href="../topics/shaft-splines.html#shaft_spline">spline's mate</a> is, and the hub's keyway lies on it.</p>
+<p><strong>A mating keyway when components change.</strong> Replace Component of the shaft finds the mate again on the replacement, a keyway for a keyway: a ring's groove or a keyway that mates itself is no counterpart. Without one the mate is listed as not found, and the hub's keyway fails in words (<code>the component it mates with has no such keyway: pick the shaft's keyway</code>) until it is given another mate. Save Component as Design of the hub writes the mate's <code>standard</code>, the <code>size</code> its keyway found, its typed <code>width</code> (unless the hub's keyway has one) and the <code>angle</code> the two have where they are assembled into the hub's keyway as its own values, and lists the mate among the references (<code>kind</code> <code>mate</code>). It is refused, naming the hub's keyway, when the shaft's keyway has no result. Save Component as Design of the shaft with <code>replace</code> is refused while a hub outside it mates with its keyway (Linked designs).</p>
+<p><strong>Warnings,</strong> the groove is built: a <code>size</code> for another diameter; a ring groove nearer to an end of the face than the standard's smallest margin; a shaft's keyway shorter than the shortest standard key of its width.</p>
+<p><strong>Refused, in words:</strong> a field the kind does not take; a <code>custom</code> groove without its width and bottom diameter; a key's standard for a ring or a ring's for a key; a shaft's standard in a bore or a bore's on a shaft; a size the table lacks, with the nearest; a groove that starts before or runs past the end of its face; a bottom not below the shaft's surface or not outside the bore's; a keyway as wide as the shaft, or as deep as its middle, or too short for its round ends; <code>ends</code> in a bore; a <code>mate</code> on a shaft, or one that is no shaft's keyway, or that is no longer there; a face that is not round; lengths not greater than zero and negative offsets.</p>
+<p>A <a href="../topics/hole-callouts-and-the-reference-look.html">hole callout</a> on a groove's face writes its designation, then its width and its bottom's diameter or its depth: <code>DIN 471 - 25</code> and <code>1.3 H13 × Ø23.9 h12</code>; <code>DIN 6885-1 - 8 × 7 × 32</code> and <code>8 N9 ↧ 4 +0.2/0</code>. A given value has no tolerance, a <code>custom</code> groove one line (<code>3 × Ø20</code>).</p>
+</main>
+<footer>Generated from the sources of MitCad 0.97.0.</footer>
+</body>
+</html>

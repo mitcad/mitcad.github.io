@@ -32,7 +32,7 @@ Inputs are a Helical Bore's ([its holes](../topics/cam-helical-bore.md#a-helical
 ## What a Thread Milling refuses
 
 - A pick without a thread when none is given, holes of different threads, holes and bosses together, a taper pipe thread.
-- A tool that is no thread mill, one as wide as the hole, one whose rows are of another pitch, one that sticks out less than the thread is deep, and one whose shank is as wide as the hole and starts above less than that depth.
+- A tool that is no thread mill, one as wide as the hole, one whose rows are of another pitch, one that sticks out less than the thread is deep, and one whose shank is as wide as the hole, or wider than the thread mill, and starts above less than that depth.
 - Holes not drilled, or a boss's surroundings not cut, by the setup's operations before it, unless `already_drilled`.
 - A narrower step above the thread, a round edge or a sketch circle without `depths.bottom`, a lathe setup.
 

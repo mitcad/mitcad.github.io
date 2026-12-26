@@ -32,6 +32,7 @@ The reference's text below describes its fields.
 ## Refusals and errors
 
 - Any other is refused in words, and so is an edit that would leave something else in the sketch.
+- An offset's curves are kept as plain curves, not linked to their source: `offset` takes `"constrained": false` and is refused without it.
 
 ## In the reference
 
@@ -45,7 +46,10 @@ A drawing sketch keeps the design sketch's own entities, constraints and dimensi
 {"query": "drawing_sketch", "drawing": "Drawing1", "view": 1, "sketch": 1, "form": "sketch"}
 ```
 
-- The commands taken are those whose results a drawing sketch keeps (points, lines, circles and arcs with their constraints and dimensions): `add_point`, `add_line`, `rectangle`, `circle`, `arc`, `polygon`, `slot`, `add_constraint` (with `check` too), `add_dimension`, `set_dimension`, `set_driven`, `set_signed`, `set_diameter`, `set_dimension_text`, `set_active`, `remove`, `set_construction`, `set_fixed`, `drag`, `move`, `trim`, `extend`, `break`, `fillet`, `chamfer`, `extend_to_meet` and `separate_point`, each with the same fields as on a design sketch. Any other is refused in words, and so is an edit that would leave something else in the sketch. The JSON Schemas of these commands (`model_reference {"command": "sketch.add_line"}`) list `drawing_sketch` beside `sketch`: one of the two is given.
+- The commands taken are those whose results a drawing sketch keeps (points, lines, circles and arcs with their constraints and dimensions): `add_point`, `add_line`, `rectangle`, `circle`, `arc`, `polygon`, `slot`, `add_constraint` (with `check` too), `add_dimension`, `set_dimension`, `set_driven`, `set_signed`, `set_diameter`, `set_dimension_text`, `set_active`, `remove`, `set_construction`, `set_fixed`, `drag`, `move`, `scale`, `offset`, `mirror`, `trim`, `extend`, `break`, `fillet`, `chamfer`, `extend_to_meet`, `separate_point`, `add_equal_spacing`, `edit_equal_spacing`, `auto_constrain` and the outline repairs `join_open_ends`, `close_with_line`, `remove_duplicates`, `merge_regions`, `fit_lines_and_arcs`, `check` and `clean_up`, each with the same fields as on a design sketch. Any other is refused in words, and so is an edit that would leave something else in the sketch. The JSON Schemas of these commands (`model_reference {"command": "sketch.add_line"}`) list `drawing_sketch` beside `sketch`: one of the two is given.
+- A repair's `place`s are in the sketch's own coordinates, `[x, y, 0]`.
+- An offset's curves are kept as plain curves, not linked to their source: `offset` takes `"constrained": false` and is refused without it.
+- A value a command writes by another value of the same sketch (the later corners of one `chamfer` follow the first one's) is stored as what that value says, since a drawing sketch's values have no names.
 - The answer is the design sketch's, with `drawing_sketch` in place of `sketch` and the degrees of freedom left (`dof`).
 - The `drawing_sketch` query with `"form": "sketch"` answers the sketch in the `sketch` query's form (its entities with their solved geometry, constraints, dimensions with their expressions and what they measure, the solve's status and notices), with `drawing_sketch`, the view's `map`, the sketch's own `frame` (the XY plane) and the `projected` curves. A drawing sketch has no regions and no profiles.
 

@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.96.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.97.0</span></header>
 <main>
 <h1 id="mesh_convert"><code>mesh_convert</code></h1>
 <p>In its default, the analytic mode, it takes a mesh of one profile extruded straight (a constant-section part from an STL or OBJ file) and rebuilds it as a solid of planar and cylindrical faces; its…</p>
@@ -52,6 +52,6 @@
 <li><strong>The mesh body</strong> stays as it was. <code>add_feature</code> (also at a timeline position) hides it in the same undo step, and refuses a faceted conversion that fails with <code>ConvertMesh1: &lt;the reason&gt;</code>, so that nothing changes and the mesh body stays shown. Editing, suppressing or deleting the feature later leaves the mesh body's visibility as it is. A Show When condition on the mesh body (<code>visible_when</code>) stays, but while a faceted conversion of the body is in the timeline (suppressed or not) it does not show the body, and the body's <code>warnings</code> (query <code>bodies</code>) say <code>show when: not followed while ConvertMesh1 replaces this mesh body</code>; once the feature is deleted, or edited to the analytic mode, the body follows the condition again.</li></ul>
 <p>All five must convert at the defaults (two of them are files a nearest-vertex weld opens); a conversion must keep the file's volume within twice the weld tolerance times its area and its box within twice the tolerance, keep the mesh body hidden and come out with one undo; no file may be refused by the weld, and any other refusal must be in words. One line per run gives the outcome and the stage that refused (weld, orientation, faces, boundary build, validity, volume). One of the two, once with one triangle removed and once with a closed tent of four triangles on an edge, is refused by the weld as open and as not manifold.</p>
 </main>
-<footer>Generated from the sources of MitCad 0.96.0.</footer>
+<footer>Generated from the sources of MitCad 0.97.0.</footer>
 </body>
 </html>

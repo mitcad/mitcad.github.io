@@ -31,3 +31,5 @@ each study in its file form, with `body_names`
 - [Simulation studies: pump performance](../topics/simulation-studies-pump-performance.md)
 - [Simulation studies: aerodynamics of an aircraft](../topics/simulation-studies-aerodynamics-of-an-aircraft.md)
 - [Simulation studies: fatigue](../topics/simulation-studies-fatigue.md)
+- [Simulation studies: vibration](../topics/simulation-studies-vibration.md)
+- [Simulation studies: drop](../topics/simulation-studies-drop.md)

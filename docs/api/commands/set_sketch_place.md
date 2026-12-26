@@ -39,3 +39,4 @@ Notes: keeps the occurrence a sketch of a component placed several times was mad
 ## Also described in
 
 - [Sketch commands › Where a sketch of a component placed several times was made](../topics/sketch-commands.md#where-a-sketch-of-a-component-placed-several-times-was-made)
+- [Links between components in copies and moves](../topics/links-between-components-in-copies-and-moves.md)

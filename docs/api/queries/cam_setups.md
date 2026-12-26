@@ -36,3 +36,4 @@ No fields.
 - [CAM: the sub-spindle](../topics/cam-the-sub-spindle.md)
 - [CAM: the sub-spindle › Operations on the main spindle after the sub-spindle's](../topics/cam-the-sub-spindle.md#operations-on-the-main-spindle-after-the-sub-spindles)
 - [Nest Parts › The setups of a nest's sheets](../topics/nest-parts.md#the-setups-of-a-nests-sheets)
+- [CAM: Copies of operations and setups](../topics/cam-copies-of-operations-and-setups.md)

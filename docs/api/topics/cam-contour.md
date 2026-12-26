@@ -39,7 +39,7 @@ A milling Contour with `side` `outside` or `inside` cuts an open outline (an ope
 - **The leads:** the lead in and the lead out, each at the depths it runs at and every section above them (a lead runs at every depth; with a ramp down the contour the lead in at the top, the lead out at the bottom), the same way. Else: "A lead in or out runs into the part; make its radius or length smaller." A lead that comes too near the operation's outlines or crosses to the part's side of the outline is refused in the same words.
 - **The place:** these refusals (and an open outline's lead refused against the operation's outlines) give the place where the tool would first cut into the part as a point of the design (`{"kind": "point"}`) in the operation's raw `error`, its placed tail, for a frontend to paint; the detail for agents says where it is in work coordinates. The message names nothing and gives no coordinates.
 - An outline cut inside runs on the part's side, through the bodies' material by its choice: its leads and extension are checked against the operation's outlines only. Closed outlines and outlines cut on the line are not checked against the part.
-- Such a Contour (beside the line, with a lead or an extension) follows the setup's bodies in its out-of-date mark: editing or moving any of them marks it out of date.
+- A Contour outside or inside that picks edges or sketch curves (an outline that can be open) follows the setup's bodies in its out-of-date mark, with or without a lead: editing or moving any of them marks it out of date. One that picks faces or profiles does not. What counts for every operation: docs/cam.md.
 
 ## Ramp down the contour
 

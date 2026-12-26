@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.96.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.97.0</span></header>
 <main>
 <h1 id="edit_drawing_view"><code>edit_drawing_view</code></h1>
 <p>Changes a view; what is given changes. On a cut sheet a part is moved and turned only (place, move, rotation); a view of a linked design's drawing is moved, scaled and hidden only (place, move, scale, hidden).</p>
@@ -64,6 +64,7 @@
 <tr><td><code>scale</code></td><td>string or number</td><td></td><td></td><td>no</td><td>&quot;1:2&quot;, &quot;2:1&quot;, an architectural scale (&quot;3/4\&quot; = 1'&quot;, &quot;5/8\&quot; = 1'&quot;, &quot;1 1/2\&quot; = 1'-0\&quot;&quot;; its label and the title block then write it so) or a positive number; &quot;parent&quot; for its parent's; &quot;fit&quot; for one that fits the sheet (a base view's)</td></tr>
 <tr><td><code>section_type</code></td><td>one of <code>view</code>, <code>cross_section</code></td><td></td><td></td><td>no</td><td>A section view or a cross-section (only what lies in the plane); a section view is removed</td></tr>
 <tr><td><code>show_placements</code></td><td>array of object</td><td></td><td></td><td>no</td><td>Hidden bodies and components shown again, a component with what is hidden within it</td></tr>
+<tr><td><code>show_zone</code></td><td>boolean</td><td></td><td></td><td>no</td><td>Show Zone in Label, of a section or a detail view (others are refused): its label also names the sheet and the zone of its line's middle or its circle's center on its parent view, DETAIL A (4:1) (SHEET 1 A2), while the sheet's frame has zones</td></tr>
 <tr><td><code>side</code></td><td>one of <code>right</code>, <code>left</code>, <code>above</code>, <code>below</code>, <code>above_right</code>, <code>above_left</code>, <code>below_right</code>, <code>below_left</code></td><td></td><td></td><td>no</td><td>A projected view's side of its parent</td></tr>
 <tr><td><code>style</code></td><td>object</td><td></td><td></td><td>no</td><td>How the view is drawn</td></tr>
 <tr><td><code>subject</code></td><td>object</td><td>mm</td><td></td><td>no</td><td>What a base view shows: {&quot;type&quot;: &quot;design&quot;} (the bodies shown now), {&quot;type&quot;: &quot;occurrence&quot;, &quot;occurrence&quot;: &quot;O1/O4&quot;} or {&quot;type&quot;: &quot;bodies&quot;, &quot;bodies&quot;: [{&quot;body&quot;: &quot;F2.b0&quot;, &quot;occurrence&quot;: &quot;O1&quot;}]} or a sheet-metal body's Flat Pattern {&quot;type&quot;: &quot;flat_pattern&quot;, &quot;body&quot;: &quot;F3.b0&quot;, &quot;occurrence&quot;: &quot;O1&quot;, &quot;bend_notes&quot;: false, &quot;flipped&quot;: true} (its developed blank seen square on with its bend lines; occurrence, bend_notes and flipped optional; flipped shows the other side of the body's Seen From) or a model space viewport {&quot;type&quot;: &quot;model_space&quot;, &quot;window&quot;: {&quot;min&quot;: [0, 0], &quot;max&quot;: [4000, 3000]}, &quot;scale&quot;: 0.02, &quot;frozen_layers&quot;: [&quot;1A&quot;]} (a window of the drawing's 2D model space, model mm, drawn at scale without the layers of those handles; give the view no scale of its own; &quot;hide_frame&quot;: true hides its frame, Show Frame off) or the bodies a display state shows {&quot;type&quot;: &quot;display_state&quot;, &quot;name&quot;: &quot;Review&quot;} (worked out each time the view is drawn, without applying the state; it follows the state's renames)</td></tr>
@@ -130,6 +131,6 @@
 <li><a href="../topics/section-hatching-per-body.html">Section hatching per body</a></li>
 <li><a href="../topics/local-sections.html#adding-and-editing-local-sections">Local sections › Adding and editing local sections</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.96.0.</footer>
+<footer>Generated from the sources of MitCad 0.97.0.</footer>
 </body>
 </html>

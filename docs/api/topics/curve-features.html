@@ -7,14 +7,14 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.96.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.97.0</span></header>
 <main>
 <h1 id="curve-features">Curve features</h1>
 <p>A curve feature makes one 3D curve and no body: <code>intersection_curve</code>, <code>helix_curve</code>, <code>equation_curve</code>, <code>curve_on_face</code>, <code>offset_curve</code>, <code>composite_curve</code>, <code>curve_through_points</code> and <code>isoparametric_curve</code> here, and <code>blend_curve</code>, <code>reference_edges</code>, a cosmetic weld and a <code>move</code> of curves elsewhere. What they share:</p>
 <ul>
 <li>Every type named above, <code>blend_curve</code> and <code>reference_edges</code> included, has <code>&quot;curve_feature&quot;: true</code> in the <code>timeline</code> query's entry (<a href="../topics/queries.html">Queries</a>); the application follows that mark, so these are the features it files under Construction, picks in the view and lets curve inputs take. A cosmetic weld and a Move of curves make curves for the model's inputs but are not marked.</li>
 <li>Trim and Split Face take the curve as their tool where it lies on the surface (<a href="../topics/feature-definitions.html#trim_surface">trim_surface</a>, <a href="../topics/feature-definitions.html#split_face">split_face</a>).</li>
-<li>The curve is the feature's curve, its pieces named <code>F5:curve1</code>, <code>F5:curve2</code>, ... in order along it.</li>
+<li>The curve is the feature's curve, its pieces named <code>F5:curve1</code>, <code>F5:curve2</code>, ... in order along it, run after run when it is in several (<a href="../topics/curves-in-several-runs.html">Curves in several runs</a>).</li>
 <li>It is a <a href="../topics/references-to-geometry.html#paths">path</a> as <code>{&quot;feature&quot;: &quot;F5&quot;}</code> (Sweep and Surface Sweep paths and guide rails, Pipe, Loft and Surface Loft rails and centre line, Pattern on Path, construction planes and points along a path), each consumer with its own checks; Project and Intersect take it in a later sketch; a 3D sketch takes it as a <a href="../topics/3d-sketch-commands.html#linked-references-of-3d-sketches">linked source</a>.</li>
 <li>It has a light bulb as construction geometry has (<code>set_feature_visible</code>; View › Show's construction hides it too), the Browser files it in the Construction folder, and the <a href="../topics/queries.html#feature_curves"><code>feature_curves</code> query</a> lists it; the view draws it as the construction geometry's lines, and a click picks the feature, which path inputs take (&quot;Intersection Curve&quot;).</li>
 <li>Its results are not kept in the result store: the curve is made again.</li>
@@ -26,6 +26,6 @@
 <ul>
 <li>Within 10 m of the origin, ends that meet within 1e-6 of their largest coordinate join, so an imported body's edges or an imported sketch's curves whose ends meet only within that share make one path; 215 km away it is 0.01 mm, and pieces 0.05 mm apart there are not joined, while each 10 mm line keeps its two ends apart.</li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.96.0.</footer>
+<footer>Generated from the sources of MitCad 0.97.0.</footer>
 </body>
 </html>

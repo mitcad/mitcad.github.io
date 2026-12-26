@@ -59,3 +59,4 @@ The fields as the reference lists them; a blank Required means it does not say.
 - [Simulation studies: pump performance](../topics/simulation-studies-pump-performance.md)
 - [Simulation studies: fatigue](../topics/simulation-studies-fatigue.md)
 - [Simulation studies: experimental](../topics/simulation-studies-experimental.md)
+- [Simulation studies: vibration](../topics/simulation-studies-vibration.md)

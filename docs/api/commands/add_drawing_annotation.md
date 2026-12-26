@@ -12,8 +12,10 @@ A command of [Drawing annotations' commands and queries › `add_drawing_annotat
 | `type` | string |  |  | yes | Its type: linear, angle, radius, diameter, ordinate, center_mark, centerline, note, datum, frame, finish, hole_table, parts_list, balloon, center_pattern, edge_extension, hole_callout, weld, bend_table, edge_break, dimension (its picks choose the type), text, line, arc, hatch (a closed area of a view) or custom_table (a table filled by hand on a sheet) |
 | `along` | one of `horizontal`, `vertical`, `aligned`, `parallel_to_edge`, `perpendicular_to_edge` |  |  | no | A linear dimension's direction; parallel_to_edge and perpendicular_to_edge measure the picks' distance projected along or square to the straight edge given as reference (an ordinate takes horizontal or vertical only) |
 | `angle` | one of `45`, `135` | ° |  | no | A hatch's angle, degrees (45 when left out) |
+| `angular_spacing` | boolean |  | `false` | no | On that line, how the holes are spaced: EQSP all the way round, else the angle between neighbors |
 | `at` | array of number | mm |  | no | Where its dimension line or text goes; a text note's place: [x, y] in sheet mm |
 | `balloons` | boolean |  | `false` | no | A parts list's balloons, one on each row's bodies the view shows |
+| `color` | one of `red`, `yellow`, `green`, `cyan`, `blue`, `magenta`, `gray`, `null` |  |  | no | Its own color; null: Auto, the sheet's ink. Left out: a dimension takes the drawing's dimension_color, anything else is Auto. A line, an arc, a hatch or a text drawn in a view takes none |
 | `custom_table` | object | mm |  | no | With type custom_table (on a sheet, at its upper left corner): its columns (width mm, align), rows (height mm) and cells (text, align, style); 2 x 2 empty cells, 40 mm by 8 mm, when left out (model_reference {"section": "Text styles and custom tables on drawings"}) |
 | `edge_break` | object |  |  | no | An edge break symbol's type of edge (passing, undercut, either) and signed limits in the drawing's length unit (ISO 13715); an undercut's sign alone when left out (model_reference {"section": "Edge break symbols on drawing views"}) |
 | `finish` | object |  |  | no | A surface finish symbol (model_reference {"section": "Annotations on drawing views"}) |
@@ -27,6 +29,7 @@ A command of [Drawing annotations' commands and queries › `add_drawing_annotat
 | `pen` | one of `thin`, `thick`, `extra_thick`, `hidden`, `chain` |  |  | no | A line's or an arc's pen by its older name |
 | `picked_at` | array of number | mm |  | no | Where on the sheet the first pick was clicked, when picks are given as the model's picks: on a round face seen from the side, a leader's arrow goes to the outline clicked (else the first outline): [x, y] in sheet mm |
 | `picks` | array of object or array | mm |  | no | What it is attached to: picks of model topology seen in the view ({"body", "occurrence", "edge" or "face", "point": start\|end\|center, ...}, as the drawing_pick query answers), or sheet points [x, y] (mm) where the nearest pick of the view is found |
+| `pitch_circle` | boolean |  | `false` | no | A hole callout's extra line with the diameter of the circle its holes lie on (@ Ø190 PCD; Ø190 B.C. under ASME), worked out on every draw |
 | `points` | array of array of number | mm |  | no | A line's two ends, an arc's centre, start and end, sheet mm |
 | `reference` | object or array |  |  | no | With along parallel_to_edge or perpendicular_to_edge (and only then): the straight edge of the same view whose direction the dimension measures along or square to, picked whole ({"body", "edge"}) or a sheet point [x, y] on it; kept by its topological name, so the direction follows the model and the view |
 | `refs` | array of object or null |  |  | no | A line's or an arc's points in a view: one per point, the pick its click snapped to (drawing_pick with want snap: an edge's end, a straight edge's middle, a circle's center) or null; the point follows it |
@@ -111,9 +114,9 @@ the annotation's id (ids for a series).
 - [Annotations on drawing views › Dimensions › Linear and ordinate dimensions](../topics/annotations-on-drawing-views.md#linear-and-ordinate-dimensions)
 - [Annotations on drawing views › Dimensions › Angles](../topics/annotations-on-drawing-views.md#angles)
 - [Annotations on drawing views › Leaders and symbols](../topics/annotations-on-drawing-views.md#leaders-and-symbols)
+- [Annotations on drawing views › Hole callouts on drawing views](../topics/annotations-on-drawing-views.md#hole-callouts-on-drawing-views)
 - [Annotations on drawing views › Lines, arcs, texts, rectangles and hatches](../topics/annotations-on-drawing-views.md#lines-arcs-texts-rectangles-and-hatches)
+- [Annotations on drawing views › Colours, letters and hidden annotations](../topics/annotations-on-drawing-views.md#colours-letters-and-hidden-annotations)
 - [Edge break symbols on drawing views](../topics/edge-break-symbols-on-drawing-views.md)
 - [Weld symbols on drawing views](../topics/weld-symbols-on-drawing-views.md)
 - [Tables on drawing views](../topics/tables-on-drawing-views.md)
-- [Drawing annotations' commands and queries › `drawing_snap`](../topics/drawing-annotations-commands-and-queries.md#drawing_snap)
-- [Drawing annotations' commands and queries › `drawing_snap` › Snap to Grid](../topics/drawing-annotations-commands-and-queries.md#snap-to-grid)

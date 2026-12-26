@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.96.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.97.0</span></header>
 <main>
 <h1 id="sketchclean_up"><code>sketch.clean_up</code></h1>
 <p>Clean Up: Remove Duplicates, Join Open Ends (tolerance, bridge only when given), Merge Regions (merge_regions) and Fit to Lines and Arcs (fit, with fit_tolerance, max_angle, keep_originals), then Check Sketch (v_carve), as one undo step.</p>
@@ -16,7 +16,8 @@
 <div class="table"><table>
 <thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
 <tbody>
-<tr><td><code>sketch</code></td><td>string</td><td></td><td></td><td>yes</td><td>The sketch (a planar sketch's uid)</td></tr>
+<tr><td><code>drawing_sketch</code></td><td>object</td><td>mm</td><td></td><td>yes, or <code>sketch</code></td><td>In place of sketch: a sketch under a drawing view, which the command edits as it edits a design sketch, in the sketch's own coordinates (true size, mm), changing nothing of the design; give either sketch or drawing_sketch, not both</td></tr>
+<tr><td><code>sketch</code></td><td>string</td><td></td><td></td><td>yes, or <code>drawing_sketch</code></td><td>The sketch (a planar sketch's uid); give either sketch or drawing_sketch, not both</td></tr>
 <tr><td><code>bridge</code></td><td>number</td><td>mm</td><td></td><td>no</td><td>Wider gaps up to this are closed with lines, mm; none when left out</td></tr>
 <tr><td><code>curves</code></td><td>array of string</td><td></td><td></td><td>no</td><td>Only these curves (c&lt;n&gt;); all the sketch's own profile curves when left out</td></tr>
 <tr><td><code>fit</code></td><td>boolean</td><td></td><td><code>false</code></td><td>no</td><td>Fit splines and polylines to lines and arcs</td></tr>
@@ -43,7 +44,7 @@
 <p>What it does: Remove Duplicates, Join Open Ends, Merge Regions (with <code>merge_regions</code>), Fit to Lines and Arcs (with <code>fit</code>), then Check Sketch, as one undo step</p>
 <h2 id="in-the-reference">In the reference</h2>
 <pre><code class="language-json">{&quot;cmd&quot;: &quot;sketch.clean_up&quot;, &quot;sketch&quot;: &quot;F1&quot;, &quot;tolerance&quot;: 0.05, &quot;merge_regions&quot;: true}</code></pre>
-<p><strong>Merge Regions.</strong> The closed outlines that do not branch (exactly two curves meet at each place) are compared: two overlap where a curve of one passes into the other (its points just before and after the meeting point lie on different sides of the other outline). Outlines that overlap, directly or through others, are one group; an outline that crosses no other (a counter inside a letter) stays as it is, so the counters are kept. Each curve of a group is split where the others cross it with Split at Point's own operation (a closed curve first broken between its first two crossings); a piece stays where the group's area lies on one of its sides and not on the other, so pieces inside another outline and pieces two outlines share back to back go. The kept pieces' ends at each crossing are joined, and pieces two outlines share the same way round become one. Outlines that branch or are open are left out (<code>branched</code> counts the branching ones).</p>
+<p><strong>What a joined point keeps.</strong> Two points the repairs make one keep what named either, as a <code>coincident</code> that merges two ends does: constraints, dimensions, text frames and a circular pattern's centre name the kept point, which is fixed when either was; a <code>symmetric</code> pair that becomes one point becomes a <code>coincident</code> on its axis. A point of a pattern's originals or copies, of a block instance or of an offset of a spline or an ellipse is the one kept; where both are such points, Join Open Ends holds them together with a <code>coincident</code> instead, and Remove Duplicates leaves the curve.</p>
 <p><strong>Answers.</strong> Every repair is worked out on a copy first: when it would change nothing the design stays as it is, with no undo step, and the answer has <code>changed</code> false and <code>made</code> <code>[]</code>. Otherwise it is one undo step (<code>Join Open Ends in Sketch1</code>, <code>Close with a Line in …</code>, <code>Remove Duplicates in …</code>, <code>Merge Regions in …</code>, <code>Fit to Lines and Arcs in …</code>, <code>Check Sketch in …</code>, <code>Clean Up in …</code>) with the editing commands' fields and <code>changed</code> true. <code>repair</code> holds what it did:</p>
 <ul>
 <li><code>sketch.clean_up</code>: <code>before</code>, <code>after</code>, <code>duplicates</code>, <code>joined</code> (Join Open Ends' <code>repair</code>), <code>merged</code> and <code>fitted</code> (null when not run), and Check Sketch's <code>problems</code>, <code>kinds</code>, <code>unresolved</code>, <code>tolerated</code>.</li></ul>
@@ -51,6 +52,6 @@
 <ul>
 <li><a href="../topics/sketch-repair-for-imported-outlines.html">Sketch repair for imported outlines</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.96.0.</footer>
+<footer>Generated from the sources of MitCad 0.97.0.</footer>
 </body>
 </html>

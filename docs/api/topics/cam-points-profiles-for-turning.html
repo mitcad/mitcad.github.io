@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.96.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.97.0</span></header>
 <main>
 <h1 id="cam-points-profiles-for-turning">CAM: points profiles for turning</h1>
 <p>A lathe setup keeps points profiles: tables of points, as lathe drawings are dimensioned, that Turn Roughing and Turn Finishing follow in place of the model's section. A setup without bodies turns its bar alone, so that a job typed from a drawing needs no model.</p>
@@ -36,8 +36,10 @@
 <p>Turn Roughing and Turn Finishing take <code>turning.profile</code> (a profile's id; the model's section when left out). The operation follows the profile on its side (<code>outside</code> or <code>inside</code>) with the setup's stock and its own limits, allowances and plunge, as it follows the model:</p>
 <ul>
 <li>A profile that <strong>starts behind the part's face</strong> has the stock's surface (the bar's radius outside, its bore inside) in front of its start, and its start is the operation's <code>limit_from</code>, or the user's <code>limit_from</code> when that is nearer the chuck (<a href="../topics/cam-turning-limits-and-the-spun-target.html#turning-limits-along-z">Turning limits along Z</a>): the stock in front is left, the tool comes in over it at the clearance and goes down no steeper than its entry angle, with that section's refusals.</li>
+<li><strong>In another setup</strong> the operation follows no profile: the ids are each setup's own, and another profile may have the same one there. <code>cam_operation_move</code>, <code>cam_operations_paste</code> and <code>cam_operation_duplicate</code> into another setup leave <code>turning.profile</code> out, and the first two name the operation in <code>needs_picks</code>, to choose its geometry; until then it follows the model. Its other values stay. A setup pasted whole (<code>cam_setup_paste</code>) brings its profiles, and its operations keep following them.</li>
 <li>A finish into undercuts counts only the roughings before it of the same side and spindle that <strong>follow the same geometry</strong> (the same profile, or both the model), each within its own limits.</li>
 <li>An operation naming a profile its setup does not have is refused: &quot;Turn Finishing 1 follows a points profile the setup does not have: choose another geometry for it first.&quot; Other turning kinds refuse a profile: &quot;Turn Facing 1: only Turn Roughing and Turn Finishing follow a points profile.&quot; A file where the profile is gone opens; the operation fails at Generate: &quot;The operation's points profile is no longer in the setup: choose another geometry.&quot;</li>
+<li><strong>Edited into another setup</strong> (<code>cam_operation_edit</code> with <code>setup</code>), the operation follows the profile <code>changes</code> name in <code>turning.profile</code>, one of the setup it goes into, else the model: the ids are each setup's own, and the profile it followed stays behind. The tool, the profile and the other changes are checked once, in that setup, so they may be ones the setup it leaves does not have. One undo step.</li>
 <li><strong>What a toolpath depends on:</strong> an operation's fingerprint counts only the profile it follows, and of that profile only its rows, with their values as the parameters evaluate them; its name and its eye do not count. Editing the rows of the profile an operation follows puts that operation out of date (and a finish counting a roughing that follows it), and so does a change of a parameter its rows use. Adding a profile, copying one, renaming one, hiding one or editing another profile's rows leaves the generated toolpaths up to date; so does deleting an unused one. Operations without <code>profile</code> follow the model.</li></ul>
 <h2 id="points-profiles-edited-copied-shown-and-deleted">Points profiles edited, copied, shown and deleted</h2>
 <p>The application edits a profile from the operations that follow it (the Points Profile panel), copies it as the base of another contour, draws it on the stock with its eye in the Browser, and deletes it from the Browser (app/COMMANDS.md).</p>
@@ -62,6 +64,6 @@
 <li>the sub-spindle's hand-over: &quot;The sub-spindle takes a part over only in a setup with bodies to turn.&quot;</li></ul>
 </li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.96.0.</footer>
+<footer>Generated from the sources of MitCad 0.97.0.</footer>
 </body>
 </html>

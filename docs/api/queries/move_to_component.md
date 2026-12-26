@@ -41,4 +41,7 @@ A design often starts in the root: sketches, extrudes and fillets made there, an
 - [Selection sets](../topics/selection-sets.md)
 - [Moving features and occurrences between components › Moving features into components](../topics/moving-features-and-occurrences-between-components.md#moving-features-into-components)
 - [Moving features and occurrences between components › Body transfers: body_transfer](../topics/moving-features-and-occurrences-between-components.md#body-transfers-body_transfer)
+- [Links between components in copies and moves](../topics/links-between-components-in-copies-and-moves.md)
+- [When components were made and copied](../topics/when-components-were-made-and-copied.md)
 - [Decals](../topics/decals.md)
+- [Simulation studies in copies and moves](../topics/simulation-studies-in-copies-and-moves.md)

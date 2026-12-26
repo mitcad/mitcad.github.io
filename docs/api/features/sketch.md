@@ -106,7 +106,7 @@ Coordinates are sketch plane millimetres, angles radians. Build sketches with th
 | `texts`, `text_values`, `text_numbers` | Texts, and the texts and numbers of them that follow parameters |
 | `patterns` | Copy groups |
 | `offsets` | Offset curves of other curves |
-| `steps`, `blocks`, `conic_rhos`, `equations`, `curve_fits` | Work steps, sketch block instances, conics whose Rho is a parameter, equation curves' formulas, linked Convert to Curve records |
+| `steps`, `blocks`, `conic_rhos`, `conic_links`, `equations`, `curve_fits` | Work steps, sketch block instances, conics whose Rho is a parameter, mirrored conics with their originals' Rho, equation curves' formulas, linked Convert to Curve records |
 
 #### Plane, origin and frame of a sketch
 
@@ -257,6 +257,6 @@ Coordinates are sketch plane millimetres, angles radians. Build sketches with th
 
 - `steps`: the work steps that made its items, `[{"id": 2, "kind": "rectangle", "entities": ["c1", "p5"], "constraints": ["k1"]}]`, recorded by the `sketch.*` commands, with `texts` and a trim's or an extension's `changed` curves where there are any; left out when there are none. They are not geometry: definitions that differ only in `steps` are equal ([The work steps of a sketch](../topics/sketch-wide-behaviour.md#the-work-steps-of-a-sketch)).
 - `blocks`: instances of the design's sketch blocks (see [Sketch blocks](../topics/sketch-commands.md#sketch-blocks)).
-- `conic_rhos`: conics whose Rho is a parameter (see [Conic curves in a sketch](../topics/sketch-commands.md#conic-curves-in-a-sketch)).
+- `conic_rhos`: conics whose Rho is a parameter, and `conic_links`: mirrored conics that have their originals' (see [Conic curves in a sketch](../topics/sketch-commands.md#conic-curves-in-a-sketch)).
 - `equations`: the formulas of its equation curves, each beside its fit point spline (see [Equation curves in a sketch](../topics/sketch-commands.md#equation-curves-in-a-sketch)).
 - `curve_fits`: linked Convert to Curve records: the splines fitted again from their original pieces after every solve (see [Linked Convert to Curve and Edit Convert to Curve](../topics/sketch-commands.md#linked-convert-to-curve-and-edit-convert-to-curve)).

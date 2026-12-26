@@ -69,6 +69,7 @@ drawing, constraint, groups (dof, fully_constrained, redundant, conflicting, sol
 ```
 
 - `sheet` (from 0): its paper space; else the model space. `expression`, `name`, `form`, `style` (an annotational one's dimension style, by name or handle), `text_at`: a dimensional one's.
+- The `expression` follows the design's parameters, and the tables it looks values up in itself (`INDEX(Sizes.Value; 1)`): an edit of a cell or an import of the table's CSV gives the constraint its new value and solves its group again, in the edit's undo step.
 - One undo step, `Add Aligned constraint to Drawing1`. Answer: `drawing`, `constraint` (`handle`, `kind`, `refs`, `dimensional` with `name`, `expression`, `value`: drawing unit or radians, `form`), `groups` (as `drafting_constraints`).
 
 ## Also described in

@@ -7,10 +7,10 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.96.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.97.0</span></header>
 <main>
 <h1 id="cam_operation_move"><code>cam_operation_move</code></h1>
-<p>Moves a CAM operation in its setup's order, or into another setup.</p>
+<p>Moves a CAM operation in its setup's order, or into another setup. Into another setup a turning operation that follows a points profile leaves it behind and follows none.</p>
 <p>A command of <a href="../topics/cam-setups-operations-and-machines.html#cam-setup-and-operation-commands">CAM: setups, operations and machines › CAM setup and operation commands</a>. Run as <code>{&quot;cmd&quot;: &quot;cam_operation_move&quot;, …}</code>.</p>
 <h2 id="fields">Fields</h2>
 <div class="table"><table>
@@ -33,14 +33,16 @@
   &quot;setup&quot;: 2
 }</code></pre>
 <h2 id="result">Result</h2>
-<p><code>{}</code>; undo <code>Move CAM Operation</code>. Refused: a move that splits a toolpath pattern's run</p>
+<p>needs_picks (its name then, to choose its geometry; else empty).</p>
+<p><code>{&quot;needs_picks&quot;: [name]}</code>: the operation when it left its <a href="../topics/cam-points-profiles-for-turning.html#operations-that-follow-a-points-profile">points profile</a> behind in the other setup, else empty; undo <code>Move CAM Operation</code>. Refused: a move that splits a toolpath pattern's run</p>
 <h2 id="refusals-and-errors">Refusals and errors</h2>
 <ul>
 <li>Refused: a move that splits a toolpath pattern's run</li></ul>
 <h2 id="also-described-in">Also described in</h2>
 <ul>
+<li><a href="../topics/cam-points-profiles-for-turning.html#operations-that-follow-a-points-profile">CAM: points profiles for turning › Operations that follow a points profile</a></li>
 <li><a href="../topics/cam-manual-g-code.html#manual-g-code-in-a-lathe-setup">CAM: manual G-code › Manual G-code in a lathe setup</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.96.0.</footer>
+<footer>Generated from the sources of MitCad 0.97.0.</footer>
 </body>
 </html>

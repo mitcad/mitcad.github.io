@@ -1,12 +1,12 @@
 # `form`
 
-Gives a form: the published parameters as fields in sections by group, with labels, help, widgets, allowed values, whether each is shown, the rows and the problems; of the design, of an inserted component in its values, or of a library's component before it is inserted.
+Gives a form: the published parameters as fields in sections by group, with labels, help, widgets, allowed values, whether each is shown, the rows and the problems; of the design (also with values to try), of an inserted component in its values, or of a library's component before it is inserted.
 
 A query of [Queries](../topics/queries.md). Asked as `{"query": "form", …}`.
 
 ## Fields
 
-none: the design's own form; or `component` (or `occurrence`): an inserted component's, with optional `parameters` (values to try, as `set_component_parameters` takes them; null: the row's value) and `config` (a row of its source to try instead of its own); or `library` and `values` (as `insert_component`'s `parameters`): a library part's before it is inserted ([Options of inserted components](../topics/options-of-inserted-components.md))
+none: the design's own form; or `values` alone: the design's own form with these values tried, as the `configure` command takes them (`null`: the formula back); or `component` (or `occurrence`): an inserted component's, with optional `parameters` (values to try, as `set_component_parameters` takes them; null: the row's value) and `config` (a row of its source to try instead of its own); or `library` and `values` (as `insert_component`'s `parameters`): a library part's before it is inserted ([Options of inserted components](../topics/options-of-inserted-components.md))
 
 ## Example
 
@@ -19,11 +19,11 @@ none: the design's own form; or `component` (or `occurrence`): an inserted compo
 
 ## Result
 
-the design's form: `fields`, `sections`, `rows`, `row`, `problems` ([Parameter forms](../topics/parameters.md#typed-parameters-and-parameter-forms)); a component's: the source's form in the component's values, a bound field `driven` with `bound` and `parameter`, and `parameters`, `config`, `row`, `designation`, `error`, `variants`; a library part's: the form with `moves`, `refused`, `library`, `rev`, `component`. Nothing changes
+the design's form: `fields`, `sections`, `rows`, `row`, `problems` ([Parameter forms](../topics/parameters.md#typed-parameters-and-parameter-forms)); with `values` the form they would give, with the cascade's `moves` and `refused` (the rule that refuses them, or null) as `configure` answers them, without computing the design; a component's: the source's form in the component's values, a bound field `driven` with `bound` and `parameter`, and `parameters`, `config`, `row`, `designation`, `error`, `variants`; a library part's: the form with `moves`, `refused`, `library`, `rev`, `component`. Nothing changes
 
 ## Refusals and errors
 
-- the design's form: `fields`, `sections`, `rows`, `row`, `problems` ([Parameter forms](../topics/parameters.md#typed-parameters-and-parameter-forms)); a component's: the source's form in the component's values, a bound field `driven` with `bound` and `parameter`, and `parameters`, `config`, `row`, `designation`, `error`, `variants`; a library part's: the form with `moves`, `refused`, `library`, `rev`, `component`.
+- the design's form: `fields`, `sections`, `rows`, `row`, `problems` ([Parameter forms](../topics/parameters.md#typed-parameters-and-parameter-forms)); with `values` the form they would give, with the cascade's `moves` and `refused` (the rule that refuses them, or null) as `configure` answers them, without computing the design; a component's: the source's form in the component's values, a bound field `driven` with `bound` and `parameter`, and `parameters`, `config`, `row`, `designation`, `error`, `variants`; a library part's: the form with `moves`, `refused`, `library`, `rev`, `component`.
 
 ## Also described in
 
@@ -45,5 +45,5 @@ the design's form: `fields`, `sections`, `rows`, `row`, `problems` ([Parameter f
 - [Queries › flat_pattern](../topics/queries.md#flat_pattern)
 - [Components and occurrences › Component commands and queries › Options of inserted components in the components query](../topics/components-and-occurrences.md#options-of-inserted-components-in-the-components-query)
 - [Order lists](../topics/order-lists.md)
+- [Modeled Threads of a library component](../topics/modeled-threads-of-a-library-component.md)
 - [XT import](../topics/xt-import.md)
-- [2D drafting › `drafting_add_constraint`](../topics/2d-drafting.md#drafting_add_constraint)

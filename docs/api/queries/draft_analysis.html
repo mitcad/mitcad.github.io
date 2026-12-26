@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.96.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.97.0</span></header>
 <main>
 <h1 id="draft_analysis"><code>draft_analysis</code></h1>
 <p>Analyzes the draft angles of the faces of bodies for a pull direction and gives the areas with too little draft.</p>
@@ -20,8 +20,9 @@
 <tr><td><code>pull</code></td><td></td><td></td><td></td><td></td><td></td></tr>
 <tr><td><code>occurrence</code></td><td></td><td></td><td></td><td></td><td></td></tr>
 <tr><td><code>flip</code></td><td></td><td></td><td></td><td></td><td></td></tr>
-<tr><td><code>angle</code></td><td></td><td></td><td></td><td></td><td>(1) as above</td></tr>
-<tr><td><code>deviation</code></td><td>value</td><td>mm</td><td></td><td></td><td>(mm; the 3MF export's 0.03 when left out)</td></tr>
+<tr><td><code>angle</code></td><td></td><td></td><td></td><td></td><td>(1)</td></tr>
+<tr><td><code>refinement</code></td><td></td><td></td><td></td><td></td><td>(<code>&quot;medium&quot;</code>) as above</td></tr>
+<tr><td><code>deviation</code></td><td>value</td><td>mm</td><td></td><td></td><td>(mm; replaces the refinement's surface deviation)</td></tr>
 <tr><td><code>triangles</code></td><td></td><td></td><td></td><td></td><td>(true; false: the areas only)</td></tr>
 </tbody></table></div>
 <p>The fields as the reference lists them; a blank Required means it does not say.</p>
@@ -38,11 +39,11 @@
   &quot;triangles&quot;: false
 }</code></pre>
 <h2 id="result">Result</h2>
-<p><code>pull</code> (unit, design coordinates), <code>angle</code>, <code>bodies</code>: [{<code>body</code>, <code>name</code>, <code>area</code>, <code>positive_area</code>, <code>under_area</code>, <code>negative_area</code> (mm²), <code>positive_share</code>, <code>under_share</code>, <code>negative_share</code> (0 to 1), <code>triangles</code>: {<code>positive</code>, <code>under</code>, <code>negative</code>: [[x, y, z, x, y, z, x, y, z], …]}}], and <code>area</code>, the three areas and the three shares of all of them</p>
+<p><code>pull</code> (unit, design coordinates), <code>angle</code>, <code>bodies</code>: [{<code>body</code>, <code>name</code>, <code>area</code>, <code>positive_area</code>, <code>under_area</code>, <code>negative_area</code> (mm²), <code>positive_share</code>, <code>under_share</code>, <code>negative_share</code> (0 to 1), <code>triangles</code>: {<code>positive</code>, <code>under</code>, <code>negative</code>: [[x, y, z, x, y, z, x, y, z], …]}, <code>triangle_faces</code>: {<code>positive</code>, <code>under</code>, <code>negative</code>: [the face each triangle lies on, by its place among the body's faces, …]}, <code>mesh</code> (true for a mesh body, whose one face has every triangle; else left out)}], and <code>area</code>, the three areas and the three shares of all of them</p>
 <h2 id="also-described-in">Also described in</h2>
 <ul>
 <li><a href="../topics/long-live-queries-as-model-jobs.html">Long live queries as model jobs</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.96.0.</footer>
+<footer>Generated from the sources of MitCad 0.97.0.</footer>
 </body>
 </html>

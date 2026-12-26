@@ -61,3 +61,4 @@ undo step `Edit Material Acme PETG` unless nothing changes; a built-in one is re
 - [A filament's colour is its appearance](../topics/a-filaments-colour-is-its-appearance.md)
 - [Materials › A body's appearance and its material](../topics/materials.md#a-bodys-appearance-and-its-material)
 - [Material properties](../topics/material-properties.md)
+- [Rubber in nonlinear studies](../topics/rubber-in-nonlinear-studies.md)

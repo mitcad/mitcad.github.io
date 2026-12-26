@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.96.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.97.0</span></header>
 <main>
 <h1 id="drawing_sketch"><code>drawing_sketch</code></h1>
 <p>Tells what a sketch under a drawing view holds: its curves on the sheet with their line weights and types, points, constraints, dimensions with their true-size values, hatches, the view's scale, the freedom left and projected lines whose edges are gone.</p>
@@ -30,7 +30,8 @@
 }</code></pre>
 <h2 id="refusals-and-errors">Refusals and errors</h2>
 <ul>
-<li>Any other is refused in words, and so is an edit that would leave something else in the sketch.</li></ul>
+<li>Any other is refused in words, and so is an edit that would leave something else in the sketch.</li>
+<li>An offset's curves are kept as plain curves, not linked to their source: <code>offset</code> takes <code>&quot;constrained&quot;: false</code> and is refused without it.</li></ul>
 <h2 id="in-the-reference">In the reference</h2>
 <p>A drawing sketch keeps the design sketch's own entities, constraints and dimensions, so the design sketch's <code>sketch.*</code> commands edit it too: a command names it with <code>&quot;drawing_sketch&quot;: {&quot;drawing&quot;, &quot;view&quot;, &quot;sketch&quot;}</code> in place of <code>&quot;sketch&quot;</code>, and its points are the sketch's own coordinates (true size, in mm; the <code>drawing_sketch</code> query's <code>map</code> puts them on the sheet). Each command that changes the sketch is one undo step, named as the design sketch names it with the view and the drawing after it (<code>Add Line to Sketch1 in view 1 of Drawing1</code>). Nothing of the design changes: the sketch's driving values stay as written in the sketch, and no parameter is added to the design. Projected curves stay fixed reference curves, linked to the view's edges.</p>
 <pre><code class="language-json">{&quot;cmd&quot;: &quot;sketch.add_line&quot;, &quot;drawing_sketch&quot;: {&quot;drawing&quot;: &quot;Drawing1&quot;, &quot;view&quot;: 1, &quot;sketch&quot;: 1},
@@ -39,7 +40,10 @@
  &quot;dimension&quot;: {&quot;type&quot;: &quot;length&quot;, &quot;line&quot;: &quot;c3&quot;}, &quot;value&quot;: &quot;10 mm&quot;}
 {&quot;query&quot;: &quot;drawing_sketch&quot;, &quot;drawing&quot;: &quot;Drawing1&quot;, &quot;view&quot;: 1, &quot;sketch&quot;: 1, &quot;form&quot;: &quot;sketch&quot;}</code></pre>
 <ul>
-<li>The commands taken are those whose results a drawing sketch keeps (points, lines, circles and arcs with their constraints and dimensions): <code>add_point</code>, <code>add_line</code>, <code>rectangle</code>, <code>circle</code>, <code>arc</code>, <code>polygon</code>, <code>slot</code>, <code>add_constraint</code> (with <code>check</code> too), <code>add_dimension</code>, <code>set_dimension</code>, <code>set_driven</code>, <code>set_signed</code>, <code>set_diameter</code>, <code>set_dimension_text</code>, <code>set_active</code>, <code>remove</code>, <code>set_construction</code>, <code>set_fixed</code>, <code>drag</code>, <code>move</code>, <code>trim</code>, <code>extend</code>, <code>break</code>, <code>fillet</code>, <code>chamfer</code>, <code>extend_to_meet</code> and <code>separate_point</code>, each with the same fields as on a design sketch. Any other is refused in words, and so is an edit that would leave something else in the sketch. The JSON Schemas of these commands (<code>model_reference {&quot;command&quot;: &quot;sketch.add_line&quot;}</code>) list <code>drawing_sketch</code> beside <code>sketch</code>: one of the two is given.</li>
+<li>The commands taken are those whose results a drawing sketch keeps (points, lines, circles and arcs with their constraints and dimensions): <code>add_point</code>, <code>add_line</code>, <code>rectangle</code>, <code>circle</code>, <code>arc</code>, <code>polygon</code>, <code>slot</code>, <code>add_constraint</code> (with <code>check</code> too), <code>add_dimension</code>, <code>set_dimension</code>, <code>set_driven</code>, <code>set_signed</code>, <code>set_diameter</code>, <code>set_dimension_text</code>, <code>set_active</code>, <code>remove</code>, <code>set_construction</code>, <code>set_fixed</code>, <code>drag</code>, <code>move</code>, <code>scale</code>, <code>offset</code>, <code>mirror</code>, <code>trim</code>, <code>extend</code>, <code>break</code>, <code>fillet</code>, <code>chamfer</code>, <code>extend_to_meet</code>, <code>separate_point</code>, <code>add_equal_spacing</code>, <code>edit_equal_spacing</code>, <code>auto_constrain</code> and the outline repairs <code>join_open_ends</code>, <code>close_with_line</code>, <code>remove_duplicates</code>, <code>merge_regions</code>, <code>fit_lines_and_arcs</code>, <code>check</code> and <code>clean_up</code>, each with the same fields as on a design sketch. Any other is refused in words, and so is an edit that would leave something else in the sketch. The JSON Schemas of these commands (<code>model_reference {&quot;command&quot;: &quot;sketch.add_line&quot;}</code>) list <code>drawing_sketch</code> beside <code>sketch</code>: one of the two is given.</li>
+<li>A repair's <code>place</code>s are in the sketch's own coordinates, <code>[x, y, 0]</code>.</li>
+<li>An offset's curves are kept as plain curves, not linked to their source: <code>offset</code> takes <code>&quot;constrained&quot;: false</code> and is refused without it.</li>
+<li>A value a command writes by another value of the same sketch (the later corners of one <code>chamfer</code> follow the first one's) is stored as what that value says, since a drawing sketch's values have no names.</li>
 <li>The answer is the design sketch's, with <code>drawing_sketch</code> in place of <code>sketch</code> and the degrees of freedom left (<code>dof</code>).</li>
 <li>The <code>drawing_sketch</code> query with <code>&quot;form&quot;: &quot;sketch&quot;</code> answers the sketch in the <code>sketch</code> query's form (its entities with their solved geometry, constraints, dimensions with their expressions and what they measure, the solve's status and notices), with <code>drawing_sketch</code>, the view's <code>map</code>, the sketch's own <code>frame</code> (the XY plane) and the <code>projected</code> curves. A drawing sketch has no regions and no profiles.</li></ul>
 <h2 id="also-described-in">Also described in</h2>
@@ -47,6 +51,6 @@
 <li><a href="../topics/drawing-sketches.html">Drawing sketches</a></li>
 <li><a href="../topics/drawing-sketches.html#editing-overlays-of-a-drawing-sketch">Drawing sketches › Editing overlays of a drawing sketch</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.96.0.</footer>
+<footer>Generated from the sources of MitCad 0.97.0.</footer>
 </body>
 </html>

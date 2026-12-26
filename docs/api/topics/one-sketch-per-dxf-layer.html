@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.96.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.97.0</span></header>
 <main>
 <h1 id="one-sketch-per-dxf-layer">One sketch per DXF layer</h1>
 <p><code>sketch.import_dxf_layers</code> (Insert DXF's <strong>One sketch per layer</strong>) brings the chosen layers of a DXF drawing into new sketches, one sketch per layer, each named as its layer, in one command:</p>
@@ -25,10 +25,10 @@
 <ul>
 <li>The file is read and converted to millimetres once and split by layer in one pass before any geometry goes in. Each layer's entities are inserted as <code>sketch.import_dxf</code> inserts a drawing, on their own: no end of one layer is joined to an end of another.</li>
 <li>A sketch is named as its layer; two sketches, or a sketch and an older feature, may share the name. A blank layer name gets the ordinary generated name (<code>Sketch3</code>). Address the sketches by the <code>uid</code>s the answer gives, not by name.</li>
-<li>One undo step <code>Insert plate.dxf</code> for all of them; Redo brings them all back. Nothing is made when the list is empty, when the drawing has nothing on a listed layer, or when a layer cannot be inserted, also one whose entities are all left out (nothing a sketch can take): the refusal names the layer, and every sketch made for the file before it goes again, with no step left to redo.</li>
+<li>One undo step <code>Insert plate.dxf</code> for all of them; Redo brings them all back. Nothing is made when the list is empty, when the drawing has nothing on a listed layer, or when a layer cannot be inserted, also one whose entities are all left out (nothing a sketch can take): the refusal names the layer, and every sketch made for the file before it goes again. The design, Undo and Redo are then as before the command, also when a cancel stopped it.</li>
 <li>The answer: <code>sketches</code>, one per layer in the order of <code>layers</code>, each <code>{&quot;uid&quot;, &quot;name&quot;, &quot;layer&quot;, &quot;curves&quot;, &quot;points&quot;, &quot;text_count&quot;, &quot;region_count&quot;, &quot;warnings&quot;}</code> (<code>warnings</code> the entities left out of that layer), and the totals <code>curves</code>, <code>points</code>, <code>text_count</code> and <code>warnings</code> (the reader's warnings and every layer's).</li>
 <li>A file IO command: refused to external clients, as <code>sketch.import_dxf</code>. <code>sketch.import_dxf</code> stays as it was: one sketch, all the layers or the ones listed.</li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.96.0.</footer>
+<footer>Generated from the sources of MitCad 0.97.0.</footer>
 </body>
 </html>

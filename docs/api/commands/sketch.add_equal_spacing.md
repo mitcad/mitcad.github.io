@@ -9,8 +9,9 @@ A command of [Equal spacing in sketches](../topics/equal-spacing-in-sketches.md)
 | Field | Type | Unit | Default | Required | Description |
 |---|---|---|---|---|---|
 | `anchors` | array of string |  |  | yes | The points and curves (p<n>, c<n>) |
+| `drawing_sketch` | object | mm |  | yes, or `sketch` | In place of sketch: a sketch under a drawing view, which the command edits as it edits a design sketch, in the sketch's own coordinates (true size, mm), changing nothing of the design; give either sketch or drawing_sketch, not both |
 | `mode` | one of `horizontal`, `vertical`, `along`, `point_to_point` |  |  | yes | What the intervals measure |
-| `sketch` | string |  |  | yes | The sketch (a planar sketch's uid) |
+| `sketch` | string |  |  | yes, or `drawing_sketch` | The sketch (a planar sketch's uid); give either sketch or drawing_sketch, not both |
 | `dimension` | boolean |  | `false` | no | A common spacing dimension |
 | `direction` | string |  |  | no | along: the line (c<n>) |
 | `driven` | boolean |  | `false` | no | The dimension only measures |

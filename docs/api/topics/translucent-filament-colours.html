@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Translucent filament colours – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.97.0</span></header>
+<main>
+<h1 id="translucent-filament-colours">Translucent filament colours</h1>
+<p>A slicer of the Bambu family keeps a translucent filament's colour with an alpha, <code>#RRGGBBAA</code>. The <a href="../topics/print-profiles.html#import-from-a-slicer">import</a> keeps it on the filament's appearance:</p>
+<ul>
+<li><strong>Import.</strong> <code>filament_colour</code> (else <code>default_filament_colour</code>) <code>#F5DBAB80</code> gives the appearance the colour <code>#F5DBAB</code>, the <code>opacity</code> 128/255 and <code>filament_rgba</code> true (<a href="../topics/appearances.html#appearance-parameters">Appearance parameters</a>); the rendered view shows the body translucent, <code>00</code> invisible. <code>#F5DBABFF</code> is opaque with <code>filament_rgba</code> true, <code>#F5DBAB</code> opaque without it. A <code>filament_colour</code> a material is given or loads with, and a library material's own colour made again, are read the same.</li>
+<li><strong>Export.</strong> <code>filament_colour</code> is the appearance's <code>display_color</code>; with <code>filament_rgba</code> its <code>opacity</code> follows as the alpha byte, <code>FF</code> and <code>00</code> too. An unchanged filament is written as it was read. After an edit of the appearance the colour and opacity it then has are written, in the form it has: <code>filament_rgba</code> changes only when a command sets it, so an appearance without it stays <code>#RRGGBB</code> whatever its opacity. The slots of one preset come in with appearances of one name; <code>edit_appearance</code> changes one of them as long as its name stays.</li>
+<li><strong>Different filaments.</strong> One colour in two alphas, or with and without one, is two filaments: the import keeps them as two materials, a material's list as two appearances, and the export as two slots, for bodies, for <a href="../topics/appearances.html#faces-coloured-on-their-own-as-a-slicers-filament-painting">faces coloured on their own</a> and for bodies sent as one part (<code>merge</code>). A face in its body's colour and another alpha is painted on its own slot, its triangles' core colour <code>#RRGGBB</code> as every geometry colour.</li>
+<li><strong>Slicers.</strong> <code>bambu_studio</code>, <code>orcaslicer</code> and <code>qidi_studio</code> get the alpha, also as the <code>color</code> of a filament change at a print height. <code>prusaslicer</code> gets <code>#RRGGBB</code>, and faces that differ from their body in the alpha alone are not painted there; <code>cura</code> keeps no filament colours.</li>
+<li>Export, <code>model_export</code> and Send to Slicer write the same.</li></ul>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;edit_appearance&quot;, &quot;id&quot;: &quot;acme_pla_translucent_colour&quot;, &quot;opacity&quot;: 0.25}</code></pre>
+</main>
+<footer>Generated from the sources of MitCad 0.97.0.</footer>
+</body>
+</html>

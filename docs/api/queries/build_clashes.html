@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.96.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.97.0</span></header>
 <main>
 <h1 id="build_clashes"><code>build_clashes</code></h1>
 <p>Lists the nuts, screws and washers of the slot connectors that touch each other, their connector or other fasteners, with how far they overlap in mm.</p>
@@ -21,6 +21,9 @@
   ],
   &quot;query&quot;: &quot;build_clashes&quot;
 }</code></pre>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li>When a later step of <code>build_edit</code> or <code>build_swap_fasteners</code> fails or is cancelled (these moves, or the joints of a member along a sketch line kept anew), the design, Undo and Redo are as before the command.</li></ul>
 <h2 id="in-the-reference">In the reference</h2>
 <p>The two screws of a small angle bracket stand square to each other in one corner, and their heads can meet there. A slot connector's fasteners are held <strong>0.2 mm</strong> apart; touching is a clash.</p>
 <p>Which commands check, and what:</p>
@@ -29,7 +32,7 @@
 <li>a connector's fasteners placed anew: <code>build_edit</code> with its <code>flip</code>, <code>slot</code> or <code>fasteners</code> true;</li>
 <li>all fasteners of the connector when one of them gets another size: <code>build_edit</code> of the fastener with <code>config</code> or <code>parameters</code>, and <code>build_swap_fasteners</code>;</li>
 <li>the fasteners put into holes on opening: <code>build_upgrade</code>'s last step.</li></ul>
-<p>Each moves them as below and answers <code>clashes</code> for those no move clears. A new size works the places of all the connector's fasteners out anew from their holes' centres, so they stand as if placed in that size (back in the middle when a smaller head needs no move), in the command's own undo step.</p>
+<p>Each moves them as below and answers <code>clashes</code> for those no move clears. A new size works the places of all the connector's fasteners out anew from their holes' centres, so they stand as if placed in that size (back in the middle when a smaller head needs no move), in the command's own undo step. When a later step of <code>build_edit</code> or <code>build_swap_fasteners</code> fails or is cancelled (these moves, or the joints of a member along a sketch line kept anew), the design, Undo and Redo are as before the command.</p>
 <ul>
 <li><strong>What is compared.</strong> A screw's head and a washer as cylinders, a nut in its slot as a box, each from its part's box and the frame it is held by; the fasteners in one hole go together. They are compared with those in the connector's other holes, with the fasteners other connectors and mounted components brought, with those of the other connectors of <code>slot</code> <code>each</code>, and a head or a washer with the connector's own body (rays from its axis, where the kernel casts them). The distances need no interference check of the kernel's.</li>
 <li><strong>The move.</strong> A fastener in an elongated hole (a hole frame with a <code>length</code>) that runs along its slot moves along the hole, with everything in that hole: the least move that clears, both of two moving as far when both can, rounded up to 0.01 mm. It stays within the hole's length less the screw's shank (measured on the screw; the hole's own <code>diameter</code> where the kernel cannot), half of it each way, and over the slot. Fasteners already placed by another connector do not move.</li>
@@ -41,6 +44,6 @@
 <pre><code class="language-json">{&quot;clashes&quot;: [{&quot;with&quot;: &quot;heads&quot;, &quot;fasteners&quot;: [&quot;C7&quot;, &quot;C9&quot;], &quot;frames&quot;: [&quot;mount_a_hole_1&quot;, &quot;mount_b_hole_1&quot;], &quot;overlap&quot;: 1.5}],
  &quot;warnings&quot;: [&quot;The screw heads of the connector touch each other: use screws with smaller heads&quot;]}</code></pre>
 </main>
-<footer>Generated from the sources of MitCad 0.96.0.</footer>
+<footer>Generated from the sources of MitCad 0.97.0.</footer>
 </body>
 </html>

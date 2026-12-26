@@ -1,6 +1,6 @@
 # `cam_toolpaths`
 
-Gives the toolpaths of a CAM setup's operations: their moves, tools, spindle speeds and cut lengths.
+Gives the toolpaths of a CAM setup's operations: their moves (or only how many there are), tools, spindle speeds and cut lengths.
 
 A query of [CAM: setups, operations and machines › CAM setup and operation queries](../topics/cam-setups-operations-and-machines.md#cam-setup-and-operation-queries). Asked as `{"query": "cam_toolpaths", …}`.
 
@@ -10,6 +10,7 @@ A query of [CAM: setups, operations and machines › CAM setup and operation que
 |---|---|---|---|---|---|
 | `setup` |  |  |  |  |  |
 | `operations` |  |  |  |  | (ids; all when left out) |
+| `moves` |  |  |  |  | (`false`: each toolpath's number of moves in place of the list, no findings; true when left out) |
 
 The fields as the reference lists them; a blank Required means it does not say.
 
@@ -17,6 +18,7 @@ The fields as the reference lists them; a blank Required means it does not say.
 
 ```json
 {
+  "moves": false,
   "operations": [
     1,
     2
@@ -28,7 +30,7 @@ The fields as the reference lists them; a blank Required means it does not say.
 
 ## Result
 
-`{setup, work, operations: [{id, name, state, toolpath: {moves: [{kind: rapid | line | arc, to, feed, center, ccw}]}, tool, spindle_rpm, cut_length, duration, bounds, work_offset, resolved_bottom, bottom_source, warnings, error}], findings, spatial_checks_skipped, checks_partial, spindle_nose}`: computed when asked, in work coordinates (`work` places them in the model); `findings` the machine check's (`{message, operation, at}`) of the operations that computed, with `checks_partial: true` when an operation failed or the program cannot be built ([the machine check](../topics/cam-posts-machines-and-tool-libraries.md#cam-machines-and-the-machine-check)); the readouts Simulate shows in [Simulate's readouts](../topics/cam-stock-simulation.md#simulates-readouts)
+`{setup, work, operations: [{id, name, state, toolpath: {moves: [{kind: rapid | line | arc, to, feed, center, ccw}]}, tool, spindle_rpm, cut_length, duration, bounds, work_offset, resolved_bottom, bottom_source, warnings, error}], findings, spatial_checks_skipped, checks_partial, spindle_nose}`: computed when asked, in work coordinates (`work` places them in the model); `findings` the machine check's (`{message, operation, at}`) of the operations that computed, with `checks_partial: true` when an operation failed or the program cannot be built ([the machine check](../topics/cam-posts-machines-and-tool-libraries.md#cam-machines-and-the-machine-check)); with `"moves": false` each `toolpath` is `{moves: <their number>}`, a lathe operation has no `turn_path`, `source_moves`, `work_toolpath` or `live.path`, the checks do not run (no `findings`, no `checks_partial`), and everything else is as in the full answer; the readouts Simulate shows in [Simulate's readouts](../topics/cam-stock-simulation.md#simulates-readouts)
 
 ## Also described in
 

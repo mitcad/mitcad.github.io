@@ -1,6 +1,6 @@
 # `print_plates`
 
-Lists the print plates with their items, values and the bodies they print, and the bodies on no plate.
+Lists the print plates with their items, values, nozzle assignments and the bodies they print, and the bodies on no plate.
 
 A query of [Print plates](../topics/print-plates.md). Asked as `{"query": "print_plates", …}`.
 
@@ -41,7 +41,7 @@ Commands, each one undo step that recomputes nothing (a plate by its id or name)
 {"cmd": "remove_from_plates", "items": [{"occurrence": "O1"}]} "Take Arm:1 off Vase"
 ```
 
-`name` left out is `Plate <n>`. `edit_print_plate` renames (`Rename …`), sets values and takes them away (a key's `null`); one value alone is `Set Layer height of Vase` or `Clear Layer height of Vase`. A body is given by uid or name (a printed body at the marker: a solid or a mesh body), an occurrence by its path of uids or names; `count` is 1 to 999, left out the count the item has (here or on the plate it leaves), else 1. What is on a deleted plate goes on no plate (the first one's). Nothing changing is no undo step.
+`name` left out is `Plate <n>`. `edit_print_plate` renames (`Rename …`), sets values and takes them away (a key's `null`); one value alone is `Set Layer height of Vase` or `Clear Layer height of Vase`. A body is given by uid or name (a printed body at the marker: a solid or a mesh body), an occurrence by its path of uids or names; `count` is 1 to 999, left out the count the item has (here or on the plate it leaves), else 1. What is on a deleted plate goes on no plate (the first one's). Nothing changing is no undo step. `nozzles` assigns the plate's filaments to nozzles ([Nozzle assignments of print plates](../topics/nozzle-assignments-of-print-plates.md)).
 
 `remove_from_plates` takes items off: what it takes off goes back to the first plate in its shown placements. A body or occurrence that is no plate's item refuses the whole call (also when it names items too), changing nothing and making no undo step, a line for each such target:
 
@@ -66,7 +66,7 @@ Body2 is not placed on a plate by itself: what no plate names prints on the firs
 
 Queries:
 
-- `{"query": "print_plates"}` → `{"plates": [{"id", "name", "index", "items": [{"body" | "occurrence", "name", "count", "missing": true when gone}], "values": [{"key", "name", "value", "text"}], "pieces", "bodies": [{"body", "name", "occurrence", "occurrence_name"}]}], "unplaced": [{"body", "name", "occurrence", "occurrence_name"}]}`: `pieces` the objects the plate prints (the first plate's with the placements on no plate), `bodies` each placement it prints once, as the export makes them (a body item's first shown placement, an occurrence item's bodies by their paths, `occurrence` empty for a body not placed; `print_settings` of each gives the settings the export gives it), `unplaced` the placements on no plate.
+- `{"query": "print_plates"}` → `{"plates": [{"id", "name", "index", "items": [{"body" | "occurrence", "name", "count", "missing": true when gone}], "values": [{"key", "name", "value", "text"}], "pieces", "bodies": [{"body", "name", "occurrence", "occurrence_name"}]}], "unplaced": [{"body", "name", "occurrence", "occurrence_name"}]}`: `pieces` the objects the plate prints (the first plate's with the placements on no plate), `bodies` each placement it prints once, as the export makes them (a body item's first shown placement, an occurrence item's bodies by their paths, `occurrence` empty for a body not placed; `print_settings` of each gives the settings the export gives it), `unplaced` the placements on no plate. Nozzle assignments add `nozzles`, `filaments` and `printer_nozzles` ([Nozzle assignments of print plates](../topics/nozzle-assignments-of-print-plates.md)).
 - `{"query": "plate_layout", "plate": "Vase"}` → `{"plate", "name", "index", "bed": [[x, y], …], "shift": [x, y], "pieces", "bodies": [{"body", "name", "transforms": [[[a, b, c, t] × 3], …]}], "warnings"}`: how the plate's pieces lie, drawn beside the design (the bed's left edge a fifth of its width right of the shown bodies, its middle level with theirs; without shown bodies centred on the origin): the bed's outline and each body's placements there from its component's coordinates, the plate's coordinates (the printer's `bed_shape`, else 256 × 256 mm) moved by `shift`. Meshed coarsely.
 - `print_settings` takes `"plate"` (id or name): the settings on that plate; left out, a body's or an occurrence's own plate.
 
@@ -79,3 +79,7 @@ Export (`export` of a 3MF; on the print bed, `on_bed` implied; no `bodies`, `occ
 Through MCP, `model_export` with `"format": "3mf"` takes these fields and the other 3MF and print bed fields of `export` (`dialect`, `on_bed`, `center`, `drop`, `auto_orient`, `bed_face`, `spacing`, `occurrence`, `occurrences`, `whole`) and answers with this result: `{"name": "model_export", "arguments": {"path": "kit.3mf", "format": "3mf", "plates": "one_file", "dialect": "bambu_studio"}}`. Each file of `file_per_plate` must be a new file in the folders the agent may write to, or an existing one there with `"overwrite": true`, checked before any is written. Without `bodies`, `plates` or `plate` (and no `occurrence`, `occurrences` or `whole`), `model_export` writes the visible bodies only ([Export of the visible bodies](../topics/import-and-export.md#export-of-the-visible-bodies)): a Print Regions body's hidden source stays out of the slicer's project; `"bodies": []` writes every body. The application's File › Export of a 3MF file sends the same fields (`plates` or `plate`, `dialect`, `on_bed`, `center`, `drop`; app/COMMANDS.md *Export and 3D Print*).
 
 The result adds `"plates": [{"id", "name", "path" (null for an empty plate of a file per plate), "bodies", "pieces", "origin" (where its bed lies in a file of several plates), "bed" (as an export's `bed`), "warnings"}]` and `"files"` (the paths written, each once); every body on a plate takes that plate's settings. Items whose body or occurrence is gone are left out with a warning. Each placement prints on one plate, its body's: an occurrence item leaves out the bodies under it that have an item of their own, or lie under an outer occurrence item, on another plate, with a warning when that leaves it nothing; the `print_plates` query's `pieces` and `plate_layout` count alike. A plate may have [filament changes](../topics/filament-changes-at-print-heights.md) of its own, deleted with the plate.
+
+## Also described in
+
+- [Nozzle assignments of print plates](../topics/nozzle-assignments-of-print-plates.md)

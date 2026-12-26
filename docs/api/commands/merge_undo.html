@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.96.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.97.0</span></header>
 <main>
 <h1 id="merge_undo"><code>merge_undo</code></h1>
 <p>Merges the undo steps made since an undo depth into one step with this label.</p>
@@ -30,17 +30,18 @@
 }</code></pre>
 <h2 id="result">Result</h2>
 <p>undo_depth.</p>
-<p><code>undo_depth</code>. The undo steps after <code>depth</code> become one step named <code>label</code>, and the redo steps are dropped; with no step after <code>depth</code> nothing changes. The state and its revision stay. Unless <code>sketch_steps</code> is false, the sketch work steps the merged commands recorded become one per sketch (<a href="../topics/sketch-wide-behaviour.html#the-work-steps-of-a-sketch">The work steps of a sketch</a>); <code>false</code> leaves them as recorded (a whole sketch edit of several tools, at Finish Sketch or Cancel Sketch, keeps a work step per tool). A <code>depth</code> past the last step is refused: <code>undo depth 5 is past the last step (3)</code></p>
+<p><code>undo_depth</code>. The undo steps after <code>depth</code> become one step named <code>label</code>, and the redo steps are dropped; with no step after <code>depth</code> nothing changes. The state and its revision stay, unless the merge drops a parameter that a deletion among the steps left (below). Unless <code>sketch_steps</code> is false, the sketch work steps the merged commands recorded become one per sketch (<a href="../topics/sketch-wide-behaviour.html#the-work-steps-of-a-sketch">The work steps of a sketch</a>); <code>false</code> leaves them as recorded (a whole sketch edit of several tools, at Finish Sketch or Cancel Sketch, keeps a work step per tool). A <code>depth</code> past the last step is refused: <code>undo depth 5 is past the last step (3)</code></p>
 <h2 id="refusals-and-errors">Refusals and errors</h2>
 <ul>
 <li>A <code>depth</code> past the last step is refused: <code>undo depth 5 is past the last step (3)</code></li></ul>
 <h2 id="in-the-reference">In the reference</h2>
-<p><strong>Merging steps.</strong> One user action is often several commands (a rectangle snapped to the origin is <code>sketch.add_point</code>, <code>sketch.rectangle</code> and a <code>coincident</code> constraint; a drag a <code>sketch.drag</code> per mouse move). The caller reads <code>undo_depth</code> (<code>document</code> query) before the action, runs its commands and merges them with <code>merge_undo</code>, or undoes back to that depth to take the action back. The library files the merged steps wrote go with the merged step. MCP's live server makes each <code>model_command</code> call one undo step by itself.</p>
+<p><strong>Merging steps.</strong> One user action is often several commands (a rectangle snapped to the origin is <code>sketch.add_point</code>, <code>sketch.rectangle</code> and a <code>coincident</code> constraint; a drag a <code>sketch.drag</code> per mouse move). The caller reads <code>undo_depth</code> (<code>document</code> query) before the action, runs its commands and merges them with <code>merge_undo</code>, or undoes back to that depth to take the action back. The library files the merged steps wrote go with the merged step. MCP's live server makes each <code>model_command</code> call one undo step by itself. Features that several of the merged steps deleted (the selected features deleted together, a command each) went together: the own parameter of one that a step left as a user parameter only because a feature deleted by a later step used it goes at the merge, and the state gets a new revision then.</p>
 <ul>
-<li>Every accepted command gives the state a new revision, also one that recomputes nothing (a rename, a named view); a rejected command, a command that changes nothing, a recompute and a preview keep it. Undo and redo take back the revision of the state they restore, so undoing to the saved state is unmodified again; <code>merge_undo</code> keeps the current revision. A new command after undo gets a new revision even when it makes the same definition. <code>update_links</code> gives a new revision when it takes new bodies (no undo step).</li>
+<li>Every accepted command gives the state a new revision, also one that recomputes nothing (a rename, a named view); a rejected command, a command that changes nothing, a recompute and a preview keep it. Undo and redo take back the revision of the state they restore, so undoing to the saved state is unmodified again; <code>merge_undo</code> keeps the current revision, unless it drops such a parameter. A new command after undo gets a new revision even when it makes the same definition. <code>update_links</code> gives a new revision when it takes new bodies (no undo step).</li>
 <li>Classes (Classes of commands and queries): <code>undo</code>, <code>redo</code> and <code>merge_undo</code> are model commands; <code>undo</code> or <code>redo</code> is file IO when the state it restores has a sketch text whose font file is not stored in the design (computing it reads the font). <code>mark_saved</code> is file IO; <code>begin_command</code>, <code>restore_command</code> and <code>discard_command</code> are internal (the application's own).</li></ul>
 <h2 id="also-described-in">Also described in</h2>
 <ul>
+<li><a href="../topics/commands.html#timeline-and-parameters">Commands › Timeline and parameters</a></li>
 <li><a href="../topics/preview.html#several-features-in-one-preview">Preview › Several features in one preview</a></li>
 <li><a href="../topics/commands.html#undo-revisions-and-the-saved-state">Commands › Undo, revisions and the saved state</a></li>
 <li><a href="../topics/sketch-wide-behaviour.html#the-sketchs-axes-and-origin-as-entities">Sketch-wide behaviour › The sketch's axes and origin as entities</a></li>
@@ -55,6 +56,6 @@
 <li><a href="../topics/comments.html">Comments</a></li>
 <li><a href="../topics/2d-drafting-the-quick-select-and-image-adjust-dialogs.html">2D drafting: the Quick Select and Image Adjust dialogs</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.96.0.</footer>
+<footer>Generated from the sources of MitCad 0.97.0.</footer>
 </body>
 </html>

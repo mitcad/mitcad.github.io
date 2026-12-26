@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulation studies: what is drawn over the results – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.97.0</span></header>
+<main>
+<h1 id="simulation-studies-what-is-drawn-over-the-results">Simulation studies: what is drawn over the results</h1>
+<ul>
+<li><strong>Places of the glyphs</strong> (<code>simulation_glyphs</code>): the places on a support's or a load's faces are spread evenly by area, four to twelve on its faces in each body together, a larger face more of them and a small one at least one. A load's arrows each stand for an equal piece of the face, so a rectangle has them in rows; a held face has its symbols at its corners (where its border turns by more than 30 degrees) and at its middle first, then between them. Of more than 16 held faces each has its middle alone, and of more than 48 faces the largest 48 have places.</li>
+<li><strong>A support or a load that is not in the study yet</strong>: <code>simulation_glyphs</code> takes <code>support</code> or <code>load</code>, one of either in its file form, and draws it as if the study had it, its arrows as long as its value makes them among the study's others. <code>replaces</code> names the support or load it stands in for; left out, it is one more. Nothing changes. Refused: both at once, and a <code>replaces</code> the study does not have.</li></ul>
+<pre><code class="language-json">{&quot;query&quot;: &quot;simulation_glyphs&quot;, &quot;study&quot;: &quot;Bracket&quot;, &quot;replaces&quot;: &quot;Force1&quot;,
+ &quot;load&quot;: {&quot;name&quot;: &quot;Force1&quot;, &quot;faces&quot;: [&quot;F1:top&quot;], &quot;type&quot;: &quot;force&quot;, &quot;force&quot;: [0, 0, -400]}}</code></pre>
+<ul>
+<li><strong>Over the results</strong>: <code>simulation_field</code> takes three more, each answered only when asked for:</li></ul>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Takes</th><th>Answers</th></tr></thead>
+<tbody>
+<tr><td><code>mesh_edges</code></td><td>true: the edges of the solid elements' outside faces</td><td><code>mesh_edges</code>, two vertex numbers a line</td></tr>
+<tr><td><code>grid</code></td><td>a size in mm, above zero: lines where the planes x, y and z = every whole multiple of it cross the undeformed bodies' surfaces</td><td><code>grid</code>, two vertex numbers a line</td></tr>
+<tr><td><code>glyphs</code></td><td>true: the study's supports and loads (of the load case shown), where the drawn shape has their places</td><td><code>glyphs</code>, as <code>simulation_glyphs</code> gives them</td></tr>
+</tbody></table></div>
+<p>The lines' own vertices come after the surface's in <code>points</code> and <code>values</code>, in the same order at every <code>scale</code>, so that a view that moves the vertices moves the lines. <code>min</code> and <code>max</code> stay those of the surface. Behind a <code>section</code> the lines are cut with the bodies, and the cut face has none. A result <code>beside</code> has its own lines and glyphs. A place more than 2 % of the bodies' box off the mesh (a remote load's point) stays where it is. A grid of more than 600 planes is refused: &quot;the grid size is too small for these bodies: give a larger one&quot;. Diagrams of members have no <code>mesh_edges</code>, and their <code>grid</code> is on the bodies. Flow studies (propeller, pump, airflow, aerodynamics) take none of the three and leave them out. Where a drop study's elements broke, the lines are on the surface that is left.</p>
+<pre><code class="language-json">{&quot;query&quot;: &quot;simulation_field&quot;, &quot;study&quot;: &quot;Bracket&quot;, &quot;quantity&quot;: &quot;von_mises&quot;,
+ &quot;mesh_edges&quot;: true, &quot;grid&quot;: 10, &quot;glyphs&quot;: true}</code></pre>
+</main>
+<footer>Generated from the sources of MitCad 0.97.0.</footer>
+</body>
+</html>

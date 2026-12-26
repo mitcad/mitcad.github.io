@@ -29,9 +29,16 @@ component, occurrence, name.
 ## Also described in
 
 - [Copied features keep their names](../topics/copied-features-keep-their-names.md)
+- [Properties](../topics/properties.md)
+- [Properties › Values that refer to other values](../topics/properties.md#values-that-refer-to-other-values)
+- [Parameters and properties in drawings' texts › Parameters in drawings' texts](../topics/parameters-and-properties-in-drawings-texts.md#parameters-in-drawings-texts)
 - [Geometry of other components › Sketch profiles of another component › Profile links through copies, moves, saves and replacements](../topics/geometry-of-other-components.md#profile-links-through-copies-moves-saves-and-replacements)
 - [Components and occurrences](../topics/components-and-occurrences.md)
 - [Components and occurrences › Component commands and queries › Occurrences and placements in commands](../topics/components-and-occurrences.md#occurrences-and-placements-in-commands)
 - [Joints › Joint commands and queries](../topics/joints.md#joint-commands-and-queries)
+- [Links between components in copies and moves](../topics/links-between-components-in-copies-and-moves.md)
+- [When components were made and copied](../topics/when-components-were-made-and-copied.md)
+- [Convert to Features](../topics/convert-to-features.md)
 - [Visibility and display](../topics/visibility-and-display.md)
 - [Visibility and display › New content under hidden parents and in an isolation](../topics/visibility-and-display.md#new-content-under-hidden-parents-and-in-an-isolation)
+- [Materials › A body's appearance and its material](../topics/materials.md#a-bodys-appearance-and-its-material)

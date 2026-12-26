@@ -40,4 +40,5 @@ occurrence, name.
 - [Components and occurrences › Component commands and queries › Occurrences and placements in commands](../topics/components-and-occurrences.md#occurrences-and-placements-in-commands)
 - [Assembly constraints › Constraint rows a later feature moves off](../topics/assembly-constraints.md#constraint-rows-a-later-feature-moves-off)
 - [Flexible subassemblies › Making an occurrence flexible](../topics/flexible-subassemblies.md#making-an-occurrence-flexible)
+- [When components were made and copied](../topics/when-components-were-made-and-copied.md)
 - [Component libraries › Library designs of several parts](../topics/component-libraries.md#library-designs-of-several-parts)

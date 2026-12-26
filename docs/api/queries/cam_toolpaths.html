@@ -7,10 +7,10 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.96.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.97.0</span></header>
 <main>
 <h1 id="cam_toolpaths"><code>cam_toolpaths</code></h1>
-<p>Gives the toolpaths of a CAM setup's operations: their moves, tools, spindle speeds and cut lengths.</p>
+<p>Gives the toolpaths of a CAM setup's operations: their moves (or only how many there are), tools, spindle speeds and cut lengths.</p>
 <p>A query of <a href="../topics/cam-setups-operations-and-machines.html#cam-setup-and-operation-queries">CAM: setups, operations and machines › CAM setup and operation queries</a>. Asked as <code>{&quot;query&quot;: &quot;cam_toolpaths&quot;, …}</code>.</p>
 <h2 id="fields">Fields</h2>
 <div class="table"><table>
@@ -18,10 +18,12 @@
 <tbody>
 <tr><td><code>setup</code></td><td></td><td></td><td></td><td></td><td></td></tr>
 <tr><td><code>operations</code></td><td></td><td></td><td></td><td></td><td>(ids; all when left out)</td></tr>
+<tr><td><code>moves</code></td><td></td><td></td><td></td><td></td><td>(<code>false</code>: each toolpath's number of moves in place of the list, no findings; true when left out)</td></tr>
 </tbody></table></div>
 <p>The fields as the reference lists them; a blank Required means it does not say.</p>
 <h2 id="example">Example</h2>
 <pre><code class="language-json">{
+  &quot;moves&quot;: false,
   &quot;operations&quot;: [
     1,
     2
@@ -30,7 +32,7 @@
   &quot;setup&quot;: 1
 }</code></pre>
 <h2 id="result">Result</h2>
-<p><code>{setup, work, operations: [{id, name, state, toolpath: {moves: [{kind: rapid | line | arc, to, feed, center, ccw}]}, tool, spindle_rpm, cut_length, duration, bounds, work_offset, resolved_bottom, bottom_source, warnings, error}], findings, spatial_checks_skipped, checks_partial, spindle_nose}</code>: computed when asked, in work coordinates (<code>work</code> places them in the model); <code>findings</code> the machine check's (<code>{message, operation, at}</code>) of the operations that computed, with <code>checks_partial: true</code> when an operation failed or the program cannot be built (<a href="../topics/cam-posts-machines-and-tool-libraries.html#cam-machines-and-the-machine-check">the machine check</a>); the readouts Simulate shows in <a href="../topics/cam-stock-simulation.html#simulates-readouts">Simulate's readouts</a></p>
+<p><code>{setup, work, operations: [{id, name, state, toolpath: {moves: [{kind: rapid | line | arc, to, feed, center, ccw}]}, tool, spindle_rpm, cut_length, duration, bounds, work_offset, resolved_bottom, bottom_source, warnings, error}], findings, spatial_checks_skipped, checks_partial, spindle_nose}</code>: computed when asked, in work coordinates (<code>work</code> places them in the model); <code>findings</code> the machine check's (<code>{message, operation, at}</code>) of the operations that computed, with <code>checks_partial: true</code> when an operation failed or the program cannot be built (<a href="../topics/cam-posts-machines-and-tool-libraries.html#cam-machines-and-the-machine-check">the machine check</a>); with <code>&quot;moves&quot;: false</code> each <code>toolpath</code> is <code>{moves: &lt;their number&gt;}</code>, a lathe operation has no <code>turn_path</code>, <code>source_moves</code>, <code>work_toolpath</code> or <code>live.path</code>, the checks do not run (no <code>findings</code>, no <code>checks_partial</code>), and everything else is as in the full answer; the readouts Simulate shows in <a href="../topics/cam-stock-simulation.html#simulates-readouts">Simulate's readouts</a></p>
 <h2 id="also-described-in">Also described in</h2>
 <ul>
 <li><a href="../topics/cam-an-operations-fields.html#automatic-bottom-of-a-milling-contour-and-drill">CAM: an operation's fields › Automatic Bottom of a milling Contour and Drill</a></li>
@@ -45,6 +47,6 @@
 <li><a href="../topics/cam-the-sub-spindle.html#live-tools-on-the-sub-spindle">CAM: the sub-spindle › Live tools on the sub-spindle</a></li>
 <li><a href="../topics/cam-the-turrets-body-and-the-zones-in-the-lathe-check.html">CAM: the turret's body and the zones in the lathe check</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.96.0.</footer>
+<footer>Generated from the sources of MitCad 0.97.0.</footer>
 </body>
 </html>

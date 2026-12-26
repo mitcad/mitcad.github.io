@@ -59,4 +59,6 @@ Notes: splits a curve into pieces that all stay, sharing one point at each split
 - [Sketch commands › Trim, Extend and Break](../topics/sketch-commands.md#trim-extend-and-break)
 - [Sketch commands › Trim, Extend and Break › Starting from the sketch as shown](../topics/sketch-commands.md#starting-from-the-sketch-as-shown)
 - [Sketch commands › Trim, Extend and Break › Trim and Extend keep a mirror's copy](../topics/sketch-commands.md#trim-and-extend-keep-a-mirrors-copy)
+- [Sketch commands › Sketch blocks](../topics/sketch-commands.md#sketch-blocks)
 - [Separating a joint](../topics/separating-a-joint.md)
+- [Kinds of sketch constraints › Constraints and dimensions on Fit Point Spline handles](../topics/kinds-of-sketch-constraints.md#constraints-and-dimensions-on-fit-point-spline-handles)

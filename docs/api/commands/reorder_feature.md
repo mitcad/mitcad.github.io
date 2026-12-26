@@ -10,6 +10,7 @@ A command of [Commands › Timeline and parameters](../topics/commands.md#timeli
 |---|---|---|---|---|---|
 | `index` | integer |  |  | yes | Its new position (the number of features before it) |
 | `uid` | string |  |  | yes | The feature |
+| `entries` | integer |  |  | no | Of the timeline's entries (made and copied components) at its new position, how many go before it; all when left out |
 
 ## Example
 
@@ -37,4 +38,5 @@ A command of [Commands › Timeline and parameters](../topics/commands.md#timeli
 - [Adding a feature in the middle of the timeline](../topics/adding-a-feature-in-the-middle-of-the-timeline.md)
 - [Failed features in command results](../topics/failed-features-in-command-results.md)
 - [Queries](../topics/queries.md)
+- [When components were made and copied](../topics/when-components-were-made-and-copied.md)
 - [Mount Component › The mounts listed](../topics/mount-component.md#the-mounts-listed)

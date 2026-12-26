@@ -49,3 +49,5 @@ The fields as the reference lists them; a blank Required means it does not say.
 - [Moving features and occurrences between components](../topics/moving-features-and-occurrences-between-components.md)
 - [Moving features and occurrences between components › Moving an occurrence to another parent](../topics/moving-features-and-occurrences-between-components.md#moving-an-occurrence-to-another-parent)
 - [Interference checks › Interference checks kept as analyses](../topics/interference-checks.md#interference-checks-kept-as-analyses)
+- [Links between components in copies and moves](../topics/links-between-components-in-copies-and-moves.md)
+- [Simulation studies in copies and moves](../topics/simulation-studies-in-copies-and-moves.md)

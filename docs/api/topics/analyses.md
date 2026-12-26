@@ -6,7 +6,7 @@ Analyses kept in the document: the browser's Analysis folder. Each is a `def` wi
 |---|---|---|---|
 | `section` | `Section1`, … | [Section Analysis](../topics/section-analysis.md) | `section` {`origin`, `normal`} |
 | `print` | `Print1`, … | a [print analysis](../topics/print-analysis.md): its bodies, bed face and settings | `down` (the print direction at the marker) |
-| `draft` | `Draft1`, … | a [draft analysis](../topics/draft-analysis.md): its bodies, pull direction, flip and angle | `pull_direction` (the unit pull at the marker) |
+| `draft` | `Draft1`, … | a [draft analysis](../topics/draft-analysis.md): its bodies, pull direction, flip, angle and refinement | `pull_direction` (the unit pull at the marker) |
 | `point_cloud_deviation` | `Deviation1`, … | a [point cloud deviation](../topics/point-clouds.md#point-cloud-deviation): its cloud, body, faces, tolerance, sample count, sign and colour limit | — |
 | `min_radius` | `MinRadius1`, … | a [minimum radius analysis](../topics/minimum-radius-analysis.md) | — |
 | `minimum_distance` | `MinDistance1`, … | a [minimum distance](../topics/minimum-distance.md): its two selections' picks and its clearance | — |

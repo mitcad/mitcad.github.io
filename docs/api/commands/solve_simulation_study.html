@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.96.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.97.0</span></header>
 <main>
 <h1 id="solve_simulation_study"><code>solve_simulation_study</code></h1>
 <p>Solves a simulation study once its check finds nothing (simulation_check): each body meshed by the analysis mesher (quadratic tetrahedra; a body that cannot be meshed is named with the reason), then solved by MitCad's solver for every load case.</p>
@@ -21,8 +21,8 @@
 <tr><td><code>gpu</code></td><td>boolean</td><td></td><td><code>true</code></td><td>no</td><td>Whether the solver may run on the GPU (a large model or an airflow, a GPU that computes); false: the CPU only</td></tr>
 <tr><td><code>load_case</code></td><td>string</td><td></td><td></td><td>no</td><td>The VTK file's load case; the first when left out</td></tr>
 <tr><td><code>report</code></td><td>string</td><td></td><td></td><td>no</td><td>An HTML file to write the study's report to: its set-up, mesh and results in millimeters, newtons and megapascals (writes a file)</td></tr>
-<tr><td><code>time</code></td><td>number</td><td></td><td></td><td>no</td><td>The VTK file's time (s) in a thermal study over time; the last one solved when left out</td></tr>
-<tr><td><code>vtk</code></td><td>string</td><td></td><td></td><td>no</td><td>A .vtu file to write a load case's results to (writes a file); an airflow study's .vtm file, its boxes of cells and its surface beside it</td></tr>
+<tr><td><code>time</code></td><td>number</td><td></td><td></td><td>no</td><td>The VTK file's time (s) in a thermal study over time (the last one solved when left out) or in a drop study (the highest stress of the whole time when left out)</td></tr>
+<tr><td><code>vtk</code></td><td>string</td><td></td><td></td><td>no</td><td>A .vtu file to write a load case's results to (writes a file); an airflow or cooling study's .vtm file, its boxes of cells and its surface beside it</td></tr>
 </tbody></table></div>
 <h2 id="example">Example</h2>
 <pre><code class="language-json">{
@@ -30,7 +30,7 @@
   &quot;name&quot;: &quot;Bracket&quot;
 }</code></pre>
 <h2 id="result">Result</h2>
-<p>study, from_cache, file, vtk, report, and the results in brief as simulation_results gives them (the mesh with each body's checks, the solver, per load case the largest displacement and von Mises stress, the lowest safety factor and the reactions). An airflow study is not meshed: the air around its bodies is solved in cells until the drag settles, minutes on a GPU, and its result has the airflow part.</p>
+<p>study, from_cache, file, vtk, report, and the results in brief as simulation_results gives them (the mesh with each body's checks, the solver, per load case the largest displacement and von Mises stress, the lowest safety factor and the reactions). An airflow study is not meshed: the air around its bodies is solved in cells until the drag settles, minutes on a GPU, and its result has the airflow part. Nor is a cooling study: its air is solved in cells until the temperatures settle, minutes to hours, and its result has the cooling part.</p>
 <p><code>study</code>, <code>from_cache</code>, <code>file</code> (the results file written), <code>vtk</code>, and the results in brief as <code>simulation_results</code> gives them; refused in words while the check finds problems</p>
 <h2 id="refusals-and-errors">Refusals and errors</h2>
 <ul>
@@ -58,6 +58,6 @@
 <li><a href="../topics/simulation-studies-experimental.html">Simulation studies: experimental</a></li>
 <li><a href="../topics/simulation-studies-wood.html">Simulation studies: wood</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.96.0.</footer>
+<footer>Generated from the sources of MitCad 0.97.0.</footer>
 </body>
 </html>

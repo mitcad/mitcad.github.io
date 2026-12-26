@@ -9,13 +9,17 @@ A feature definition of type `weld` is the `def` of [add_feature](../commands/ad
 | Field | Type | Unit | Default | Required | Description |
 |---|---|---|---|---|---|
 | `kind` |  |  |  |  | `fillet`, `groove`, `spot` or `stake` (the table below). |
-| `body`, `other` |  |  |  |  | the first part and the second; they must differ. |
+| `body`, `other` |  |  |  |  | the first part and the second; they must differ, but for a groove along a part's own seam ([Groove welds along a seam and across a gap](../topics/groove-welds-along-a-seam-and-across-a-gap.md)). |
 | `edges` |  |  |  |  | the joint edges to weld, names on the first part; left out: found on the parts as they are at the weld's point of the timeline (per kind, below), so that the weld follows the parts when they change or move. |
 | `size` | value | mm |  |  | (mm, more than 0, at most 1000): the leg, depth, nugget diameter or width, by kind. |
+| `leg2` | value | mm |  |  | (mm, `fillet` only, more than 0, at most 1000): the leg along the second part (z2); `size` is then the leg up the first part (z1). |
+| `penetration` | value | mm | `0` | no | (mm, `fillet` only, 0 to 1000, default 0): how far the bead reaches under the first part from the joint edge (s), along the second part's face; its side goes straight from there to the end of the leg up the first part. |
 | `side` |  |  |  | no | `arrow` (default) welds the edges listed; `other` the joint edges across the first part from them (on the same contact face, running the same way, facing the other way: a tee's other side, a plate's… |
 | `length`, `pitch` | value | mm | `four diameters` | no | (mm): an intermittent weld (`fillet`, `groove`, `stake`): welds `length` long, their middles `pitch` apart (more than `length`), centred along each joint edge; a joint edge shorter than one weld is welded whole. |
-| `angle` | value | rad | `60°` | no | (radians, `"60 deg"`; groove only): the included angle, default 60°, 0 to 170°. |
-| `root_gap` | value | mm | `0` | no | (mm, groove only, default 0). |
+| `angle` | value | rad | `60°` | no | (radians, `"60 deg"`; groove only): the included angle, half of it in each part, default 60°, 0 to 170°. |
+| `bevel1`, `bevel2` | value | rad |  |  | (radians, `"30 deg"`; groove only, both or neither, not with `angle`): the bevel angles in the first and the second part, each from square to the part's surface, 0 to 85°; 0 leaves that part's side square. |
+| `root_gap` | value | mm | `0` | no | (mm, groove only, default 0): how wide the groove's root is, half of it on each side of the joint (the contact face); across a seam the gap itself is the least. |
+| `root_gap1`, `root_gap2` | value | mm | `0 each` | no | (mm, groove only, not with `root_gap`, default 0 each): the root gap on each side by itself, from the joint to the groove's root in the first part (g1, on `bevel1`'s side) and in the second (g2). |
 | `bead` |  |  |  | no | `solid` (default) makes the bead a new body of the feature (the pieces of a weld united); `cosmetic` makes no body and changes no part: the weld's runs (a spot's circle) are the feature's curves,… |
 | `process` |  |  |  |  | the welding process, an ISO 4063 number (`"135"`) or a word, 1 to 200 characters; a weld symbol's tail. |
 | `links` |  |  |  |  | a part of another component (a BUILD frame's member) is read where it is seen, one occurrence link per such body (`{"source": <its occurrence path>, "target": <where the weld's component is seen>}`,… |
@@ -26,10 +30,13 @@ Lengths are in mm and angles in radians; every length, angle, count and factor i
 
 ```json
 {"type": "weld", "kind": "fillet", "body": "F2.b0", "other": "F1.b0", "size": 5, "process": "135"}
+{"type": "weld", "kind": "fillet", "body": "F2.b0", "other": "F1.b0", "size": 6, "leg2": 4, "penetration": 1}
 {"type": "weld", "kind": "fillet", "body": "F2.b0", "other": "F1.b0", "size": 4,
  "edges": ["E{F2:side0|F2:side1}"], "side": "both", "length": 30, "pitch": 50}
 {"type": "weld", "kind": "groove", "body": "F2.b0", "other": "F1.b0", "size": 6,
  "edges": ["E{F2:side1|F2:top}"], "angle": "60 deg", "root_gap": 2}
+{"type": "weld", "kind": "groove", "body": "F2.b0", "other": "F1.b0", "size": 8,
+ "edges": ["E{F2:side1|F2:top}"], "bevel1": "30 deg", "bevel2": "15 deg", "root_gap1": 1, "root_gap2": 2}
 {"type": "weld", "kind": "spot", "body": "F2.b0", "other": "F1.b0", "size": 5, "pitch": 25}
 {"type": "weld", "kind": "stake", "body": "F2.b0", "other": "F1.b0", "size": 3, "bead": "cosmetic"}
 {"type": "weld", "kind": "fillet", "body": "F5.b0", "other": "F3.b0", "size": 4,
@@ -42,10 +49,13 @@ A weld between two parts in the 3D model: a fillet, a groove, spots or a stake w
 
 ```json
 {"type": "weld", "kind": "fillet", "body": "F2.b0", "other": "F1.b0", "size": 5, "process": "135"}
+{"type": "weld", "kind": "fillet", "body": "F2.b0", "other": "F1.b0", "size": 6, "leg2": 4, "penetration": 1}
 {"type": "weld", "kind": "fillet", "body": "F2.b0", "other": "F1.b0", "size": 4,
  "edges": ["E{F2:side0|F2:side1}"], "side": "both", "length": 30, "pitch": 50}
 {"type": "weld", "kind": "groove", "body": "F2.b0", "other": "F1.b0", "size": 6,
  "edges": ["E{F2:side1|F2:top}"], "angle": "60 deg", "root_gap": 2}
+{"type": "weld", "kind": "groove", "body": "F2.b0", "other": "F1.b0", "size": 8,
+ "edges": ["E{F2:side1|F2:top}"], "bevel1": "30 deg", "bevel2": "15 deg", "root_gap1": 1, "root_gap2": 2}
 {"type": "weld", "kind": "spot", "body": "F2.b0", "other": "F1.b0", "size": 5, "pitch": 25}
 {"type": "weld", "kind": "stake", "body": "F2.b0", "other": "F1.b0", "size": 3, "bead": "cosmetic"}
 {"type": "weld", "kind": "fillet", "body": "F5.b0", "other": "F3.b0", "size": 4,
@@ -53,13 +63,17 @@ A weld between two parts in the 3D model: a fillet, a groove, spots or a stake w
 ```
 
 - `kind`: `fillet`, `groove`, `spot` or `stake` (the table below).
-- `body`, `other`: the first part and the second; they must differ.
+- `body`, `other`: the first part and the second; they must differ, but for a groove along a part's own seam ([Groove welds along a seam and across a gap](../topics/groove-welds-along-a-seam-and-across-a-gap.md)).
 - `edges`: the joint edges to weld, names on the first part; left out: found on the parts as they are at the weld's point of the timeline (per kind, below), so that the weld follows the parts when they change or move.
 - `size` (mm, more than 0, at most 1000): the leg, depth, nugget diameter or width, by kind.
+- `leg2` (mm, `fillet` only, more than 0, at most 1000): the leg along the second part (z2); `size` is then the leg up the first part (z1). Left out: as long as `size`.
+- `penetration` (mm, `fillet` only, 0 to 1000, default 0): how far the bead reaches under the first part from the joint edge (s), along the second part's face; its side goes straight from there to the end of the leg up the first part. A solid bead takes what lies in the first part out of it, so that part must then be one of the weld's own component; a cosmetic bead changes no part.
 - `side`: `arrow` (default) welds the edges listed; `other` the joint edges across the first part from them (on the same contact face, running the same way, facing the other way: a tee's other side, a plate's far surface); `both` both, a groove then a double groove each `size` deep. Without `edges` a fillet welds every joint edge and `side` only says how its weld symbol reads; another kind starts from the longest edge. Spot and stake welds have no other side.
 - `length`, `pitch` (mm): an intermittent weld (`fillet`, `groove`, `stake`): welds `length` long, their middles `pitch` apart (more than `length`), centred along each joint edge; a joint edge shorter than one weld is welded whole. A spot weld takes `pitch` only (default four diameters).
-- `angle` (radians, `"60 deg"`; groove only): the included angle, default 60°, 0 to 170°.
-- `root_gap` (mm, groove only, default 0).
+- `angle` (radians, `"60 deg"`; groove only): the included angle, half of it in each part, default 60°, 0 to 170°.
+- `bevel1`, `bevel2` (radians, `"30 deg"`; groove only, both or neither, not with `angle`): the bevel angles in the first and the second part, each from square to the part's surface, 0 to 85°; 0 leaves that part's side square.
+- `root_gap` (mm, groove only, default 0): how wide the groove's root is, half of it on each side of the joint (the contact face); across a seam the gap itself is the least.
+- `root_gap1`, `root_gap2` (mm, groove only, not with `root_gap`, default 0 each): the root gap on each side by itself, from the joint to the groove's root in the first part (g1, on `bevel1`'s side) and in the second (g2). The root is as wide as both, and the groove opens `root_gap1 + size · tan(bevel1)` into the first part at the surface, `root_gap2 + size · tan(bevel2)` into the second. A `root_gap` of 2 is the same groove as 1 and 1.
 - `bead`: `solid` (default) makes the bead a new body of the feature (the pieces of a weld united); `cosmetic` makes no body and changes no part: the weld's runs (a spot's circle) are the feature's curves, drawn in the view and listed by the `feature_curves` query as an Intersection Curve's are; drawing views draw the bead's outline ([Welds along curves, cosmetic beads on drawing views](../topics/welds-and-cosmetic-beads-on-drawing-views.md)).
 - `process`: the welding process, an ISO 4063 number (`"135"`) or a word, 1 to 200 characters; a weld symbol's tail.
 - `links`: a part of another component (a BUILD frame's member) is read where it is seen, one occurrence link per such body (`{"source": <its occurrence path>, "target": <where the weld's component is seen>}`, as `derive`'s; [Geometry of other components](../topics/geometry-of-other-components.md)). The bead is a body of the weld's own component.
@@ -68,16 +82,20 @@ The first part (`body`) meets the second (`other`) along **joint edges**: edges 
 
 | `kind` | `size` | What it makes |
 |---|---|---|
-| `fillet` | the leg | a triangular bead in the corner between the parts, its legs `size` along `d1` and `d2`; without `edges`, every joint edge where a fillet fits (all round a profile's end; an edge facing into a hollow the part closes round, such as a tube's bore, is left out); a continuous fillet is wrapped round the joint's convex corners (its section revolved about the corner) |
-| `groove` | the depth | a butt joint's preparation: a V of the included `angle` (0 for a square groove, which then needs a `root_gap`) opened by `root_gap`, `size` deep from the side face's surface, centred on the contact face; a solid groove weld cuts the preparation out of both parts (both must then be parts of the weld's own component) and its bead fills it; without `edges`, along the joint's longest edge |
+| `fillet` | the leg | a triangular bead in the corner between the parts, its legs `size` along `d2` and `leg2` along `d1`, reaching `penetration` under the first part; without `edges`, every joint edge where a fillet fits (all round a profile's end; an edge facing into a hollow the part closes round, such as a tube's bore, is left out); a continuous fillet is wrapped round the joint's convex corners (its section revolved about the corner) |
+| `groove` | the depth | a butt joint's preparation: a V of the included `angle` or of the two bevel angles (all 0 for a square groove, which then needs a root gap) opened by `root_gap`, half on each side of the contact face, or by `root_gap1` and `root_gap2`, `size` deep from the side face's surface; a solid groove weld cuts the preparation out of both parts (both must then be parts of the weld's own component) and its bead fills it; without `edges`, along the joint's longest edge; parts that do not meet face to face are welded across the gap between them ([below](../topics/groove-welds-along-a-seam-and-across-a-gap.md)) |
 | `spot` | the nugget's diameter | resistance spots on a lap joint, nuggets `size` across and half as high centred on the faying surface, one diameter in from the joint edge, `pitch` apart, centred along it and at least one diameter from its ends; without `edges`, along the joint's longest edge |
 | `stake` | the width | a weld through the second part into the first (a web welded through a flange from its far side): `size` wide, centred on the first part's thickness at the joint, through the second part and `size` into the first; without `edges`, along the joint's longest edge |
 
-A straight weld is its section extruded along its joint edge, a round one (a round tube's end) the section revolved about the circle's axis, one along any other curve (a spline, an ellipse) the section swept along the edge. The parts keep their ids and are not modified, but by a solid groove weld's preparation. The weld's result keeps its joint edges, its welds along them and their totals in its inputs (`feature_inputs` lists the welds' runs as polylines in `edges`), which the [`welds`](../topics/queries.md#welds) query, the lists and drawings read; welds are not kept in the result store (their runs are made again on opening).
+A straight weld is its section extruded along its joint edge, a round one (a round tube's end) the section revolved about the circle's axis, one along any other curve (a spline, an ellipse) the section swept along the edge. The parts keep their ids and are not modified, but by a solid groove weld's preparation and a solid fillet weld's `penetration`. A fillet wrapped round a corner of the joint is wrapped there with its part outside the first part. The weld's result keeps its joint edges, its welds along them and their totals in its inputs (`feature_inputs` lists the welds' runs as polylines in `edges`), which the [`welds`](../topics/queries.md#welds) query, the lists and drawings read; welds are not kept in the result store (their runs are made again on opening).
+
+**The bead's name:** the body of a solid bead is named `WeldBody<n>`, `n` the number a new body would get (`Body1`, `Body2`, `WeldBody3`, `Body4`); a renamed one keeps its name, and so do the beads of designs saved before (`Body<n>`).
+
+**Preview:** the preview's report of a fillet has `weld_corner`, the angle in degrees between the parts' faces the bead lies in, at the middle of its first joint edge.
 
 **Face names:** weld piece `k` (from 0) has the curves `10 k + 1` on (`side(c1)` …); a corner's wrap after the pieces likewise.
 
-**Refused, in words:** the same part twice ("the weld needs two different parts"), a field the kind does not use ("only a groove weld has an angle", "a spot weld has no length; its pitch spaces the spots"), `length` without `pitch` or the other way round, a pitch not more than the length, a size not greater than zero or above 1000 mm, a groove angle above 170°, a square groove without a root gap, another side of a spot or stake weld, a process text that is empty or too long; at an edge listed: one whose curve the weld cannot follow ("the weld cannot follow the joint edge's curve"), one not on the other part ("the edge does not lie on the other part"), parts that do not meet face to face there, a fillet with no face of the other part under its toe ("the other part's face does not reach under the weld's toe; a fillet weld needs a corner between the parts"; a curved face bears a toe that lies on it, [Fillet welds round curved faces](../topics/fillet-welds-round-curved-faces.md)), faces lying nearly flat to each other ("the parts' faces at the edge lie nearly flat to each other; a fillet weld needs a corner between the parts"), a fillet section that cannot be laid in the corner, a side face shorter than the leg, a groove deeper than the parts ("the groove is deeper than the parts"), a spot off the parts' overlap, a joint without an edge on its other side; without edges, parts whose edges meet nowhere a weld fits ("no edge of the part lies on the other part where this weld fits"); a solid groove weld of a part of another component; more than 10 000 welds or spots.
+**Refused, in words:** the same part twice ("the weld needs two different parts"), a field the kind does not use ("only a groove weld has an angle", "only a fillet weld has a second leg", "a spot weld has no length; its pitch spaces the spots"), one bevel angle without the other or beside `angle`, `root_gap` beside `root_gap1` or `root_gap2`, a root gap below 0 or above 1000 mm in all, `length` without `pitch` or the other way round, a pitch not more than the length, a size not greater than zero or above 1000 mm, a groove angle above 170°, a bevel angle above 85°, a square groove without a root gap, another side of a spot or stake weld, a process text that is empty or too long; at an edge listed: one whose curve the weld cannot follow ("the weld cannot follow the joint edge's curve"), one not on the other part ("the edge does not lie on the other part"), parts that do not meet face to face there, a fillet with no face of the other part under its toe ("the other part's face does not reach under the weld's toe; a fillet weld needs a corner between the parts"; a curved face bears a toe that lies on it, [Fillet welds round curved faces](../topics/fillet-welds-round-curved-faces.md)), faces lying nearly flat to each other ("the parts' faces at the edge lie nearly flat to each other; a fillet weld needs a corner between the parts"), a fillet section that cannot be laid in the corner, a side face shorter than the leg, a penetration that reaches out of the first part or over a hole in it ("the weld's penetration reaches out of the part"), a groove deeper than the parts ("the groove is deeper than the parts"), a spot off the parts' overlap, a joint without an edge on its other side; without edges, parts whose edges meet nowhere a weld fits ("no edge of the part lies on the other part where this weld fits"); a solid groove weld of a part of another component, or a solid fillet weld with a penetration into one; more than 10 000 welds or spots.
 
 The application's command is Weld in the Build tab's Connect group (app/COMMANDS-2.md); the Welds list in the Output group lists the welds.
 

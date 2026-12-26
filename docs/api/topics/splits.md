@@ -50,7 +50,9 @@ Open sketch curves as the tool (curves that bound no region, swept both ways alo
 - a line goes on along its direction, an arc of a circle or an ellipse along its curve (at most to the whole curve: a lone arc that never leaves the outline becomes its full circle, an arc in a longer chain stops a degree short of it), a spline by a straight piece along its end tangent; each end goes on until it has left the bodies' box (grown by 5 % of its diagonal, at least 1 mm) seen along the direction;
 - closed chains, helices, ends where chains meet, and a chain the geometry kernel cannot measure stay as drawn.
 
-The lengthened curves keep their names: the cut faces are `<split>:split(<split>:side(<curve>))`, a spline's straight piece's `#k` beside its own. With `extend` false the curves cut as drawn; curves that bound regions, planes, faces and bodies are not lengthened. A line that, carried on, still passes beside the body fails the split (`the splitting tool does not divide the body`).
+The lengthened curves keep their names: the cut faces are `<split>:split(<split>:side(<curve>))`, a spline's straight piece's `#k` beside its own. With `extend` false the curves cut as drawn; planes, faces and bodies are not lengthened. A line that, carried on, still passes beside the body fails the split (`the splitting tool does not divide the body`).
+
+Curves that bound regions cut as the regions' edges and are not lengthened, with one exception, in `split_body`: where such an edge ends inside a body (another curve crosses the chosen one there, for example the projected outline of a face a little smaller than the body), the chosen curve goes on past that end (drawn on, or lengthened with `extend`), and the edges leave one of the bodies whole, the chosen curves themselves are swept as open curves are, with the names of open curves' faces. A split the edges make stays as it is.
 
 ## Split for the print bed
 

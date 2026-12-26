@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modeled Threads of a library component – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.97.0</span></header>
+<main>
+<h1 id="modeled-threads-of-a-library-component">Modeled Threads of a library component</h1>
+<p>A library's designs have their threads as data: cosmetic thread features and tapped holes. The view draws them as rings, and a design with many screws stays light. <strong>Modeled Threads</strong> is the choice of the component in the design, off by default, to have their grooves in its bodies. It is no option of the library and no row of its table.</p>
+<div class="table"><table>
+<thead><tr><th>Where</th><th>Field</th></tr></thead>
+<tbody>
+<tr><td><code>insert_component</code>, <code>replace_component</code> with <code>library</code></td><td><code>modeled_threads</code> (default false)</td></tr>
+<tr><td><code>set_component_parameters</code></td><td><code>modeled_threads</code> (true or false; left out: as it is), alone or with <code>parameters</code> and <code>config</code>, for every occurrence or for <code>occurrence</code> alone. One undo step</td></tr>
+<tr><td>The answers of <code>set_component_parameters</code>, <code>library_parts</code>, the <code>configure</code> and <code>form</code> queries of a component or a library's component, <code>library_show</code>, <code>library_search</code>, <code>library_configure</code></td><td><code>threads</code>: whether the component has a thread, modeled or not (null: not known, a library whose index was written before it kept the threads). <code>modeled_threads</code>: the choice, false or true, or null where there is nothing to choose: no cosmetic thread in the row, or no library component</td></tr>
+</tbody></table></div>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;insert_component&quot;, &quot;library&quot;: {&quot;id&quot;: &quot;mitcad-parts&quot;, &quot;component&quot;: &quot;iso4762&quot;, &quot;config&quot;: &quot;M6x20&quot;},
+ &quot;modeled_threads&quot;: true}
+{&quot;cmd&quot;: &quot;set_component_parameters&quot;, &quot;component&quot;: &quot;ISO 4762 M6x20&quot;, &quot;modeled_threads&quot;: false}</code></pre>
+<ul>
+<li><strong>What is modeled</strong>: each cosmetic thread feature and each tapped hole of the library's design, as if its <code>modeled</code> were on, with the size, class, length, offset and chamfers that it has. So are those of a component of another library in that design.</li>
+<li><strong>A thread that cannot be modeled</strong> (its size has no profile, it is of another size than its face in this row, a feature after it fails on its grooves) stays cosmetic, the others are modeled, and a warning says so: <code>A thread of this component cannot be modeled in this size, so it stays cosmetic</code> (<code>2 threads of this component …, so they stay cosmetic</code>). A derived part's is its feature's warning; a copy's and that of a component linked with its components are in the command's <code>link_messages</code>. The choice stays: another size may be modeled.</li>
+<li><strong>The choice stays</strong> over another size, new values, <code>update_library_parts</code> and a saved file. Two components of one size, one with the choice and one without, can be in the design; a component of the same part, version, values and choice is reused.</li>
+<li><strong>A component linked as its bodies in its row</strong> has no design in the document to model the threads in. Turned on, the same component is inserted with its options in its place, as Replace Component does it: the answer's <code>component</code> is the new one, and its occurrences keep their uids.</li>
+<li><strong>A copy</strong> (<code>link</code> false) gets the choice in its own features: their <code>modeled</code> is on, and they are changed there afterwards.</li>
+<li><strong>Refused in words</strong>: <code>&lt;name&gt; has no cosmetic thread to model</code>; <code>&lt;name&gt; is not a library component: its threads are changed in its own design</code>; <code>modeled_threads</code> with a <code>path</code>.</li>
+<li><strong>The parts list</strong> and the drawings' parts lists count both ways as one part.</li>
+<li><strong>The file</strong> has the choice at its top level, <code>modeled_threads</code>: the uids of the features that make the components with it (their derived part, or the base feature of one linked with its components). An older MitCad opens the design with the warning that a newer one wrote the field and it was not read. It then makes a derived part from its kept library design with the threads cosmetic; a component linked with its components shows the bodies saved in the file until its options are changed. Saved there, the design has lost the choice.</li></ul>
+<h2 id="the-threads-of-linked-bodies">The threads of linked bodies</h2>
+<p><code>{&quot;query&quot;: &quot;threads&quot;, &quot;linked&quot;: true}</code> gives the cosmetic threads of the bodies made in other designs (linked designs, library components, also inside other components), which the query's own list does not have. <code>&quot;bodies&quot;: [&quot;F3.b0&quot;]</code> asks for these bodies only; it is refused without <code>linked</code>. The answer is a list of the query's fields: <code>feature</code> (the one that made the body here), <code>name</code> (the thread's in its own design), <code>body</code>, <code>linked</code> (true), <code>standard</code>, <code>designation</code>, <code>class</code>, <code>right_handed</code>, <code>modeled</code> (false), <code>major_diameter</code>, <code>minor_diameter</code>, <code>pitch</code>, <code>internal</code>, <code>start</code>, <code>end</code>, <code>radius</code>, <code>face</code> where the thread's face is known here, a multi-start thread's <code>starts</code> and <code>lead</code>, and a tapering one's <code>taper</code>, <code>start_major_diameter</code>, <code>start_minor_diameter</code> and <code>taper_from_end</code> (false: <code>start</code> is the end it starts at).</p>
+<ul>
+<li>Each thread is listed once per body, in the body's own coordinates, whatever the number of its occurrences: who draws them places the rings of one body for each.</li>
+<li>A copy of a linked body that a pattern, a mirror, a Derive or a Move with Copy made here has the body's threads, listed for the body the copy is or was joined to. One whose threaded face is gone, or that is scaled, has none.</li>
+<li>A thread whose size is given by a row (<code>custom</code> in the library's design) has the <code>standard</code> of its basis and the name of the standard's size that it has: <code>M6x1</code>, <code>1/4-20 UNC</code>.</li>
+<li>The library's design is evaluated for it when its threads are not known yet: ask for the bodies that are shown.</li>
+<li>The <code>interference</code> query reads the same threads (<a href="../topics/threaded-joints-in-the-interference-check.html">Threaded joints in the interference check</a>). A modeled thread is in the body and is not listed.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.97.0.</footer>
+</body>
+</html>

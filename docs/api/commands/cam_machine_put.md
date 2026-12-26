@@ -105,3 +105,4 @@ machine (its id).
 - [CAM: the sub-spindle › The sub-spindle's body and its moving zones](../topics/cam-the-sub-spindle.md#the-sub-spindles-body-and-its-moving-zones)
 - [CAM: the turret's body and the zones in the lathe check](../topics/cam-the-turrets-body-and-the-zones-in-the-lathe-check.md)
 - [CAM: lathe posts › A lathe's tool change position by G30](../topics/cam-lathe-posts.md#a-lathes-tool-change-position-by-g30)
+- [CAM: Copies of operations and setups](../topics/cam-copies-of-operations-and-setups.md)

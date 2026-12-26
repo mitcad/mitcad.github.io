@@ -61,4 +61,5 @@ changed.
 - [Annotations › Datums and feature control frames](../topics/annotations.md#datums-and-feature-control-frames)
 - [Annotations on drawing views](../topics/annotations-on-drawing-views.md)
 - [Notes on sketch geometry](../topics/notes-on-sketch-geometry.md)
+- [A length's line dragged](../topics/a-lengths-line-dragged.md)
 - [Visibility and display › The eyes of a component's folders](../topics/visibility-and-display.md#the-eyes-of-a-components-folders)

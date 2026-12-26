@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.96.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.97.0</span></header>
 <main>
 <h1 id="sketchauto_constrain"><code>sketch.auto_constrain</code></h1>
 <p>Auto Constrain: adds the relations the geometry has within the tolerances (joined ends, points on curves, tangents, horizontal and vertical, parallel, perpendicular, equal, concentric, symmetric, the origin and axes), then driving dimensions with the current values for what is left free.</p>
@@ -16,7 +16,8 @@
 <div class="table"><table>
 <thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
 <tbody>
-<tr><td><code>sketch</code></td><td>string</td><td></td><td></td><td>yes</td><td>The sketch (a planar sketch's uid)</td></tr>
+<tr><td><code>drawing_sketch</code></td><td>object</td><td>mm</td><td></td><td>yes, or <code>sketch</code></td><td>In place of sketch: a sketch under a drawing view, which the command edits as it edits a design sketch, in the sketch's own coordinates (true size, mm), changing nothing of the design; give either sketch or drawing_sketch, not both</td></tr>
+<tr><td><code>sketch</code></td><td>string</td><td></td><td></td><td>yes, or <code>drawing_sketch</code></td><td>The sketch (a planar sketch's uid); give either sketch or drawing_sketch, not both</td></tr>
 <tr><td><code>angle_tolerance</code></td><td>number</td><td>°</td><td></td><td>no</td><td>How far from level, square or parallel a direction may be (degrees, less than 45; 0.5 when left out)</td></tr>
 <tr><td><code>dimensions</code></td><td>boolean</td><td>°</td><td><code>true</code></td><td>no</td><td>Phase 2: dimensions for the degrees of freedom left</td></tr>
 <tr><td><code>entities</code></td><td>array of string</td><td></td><td></td><td>no</td><td>The curves and points to constrain (c3, p4); the whole sketch when left out</td></tr>
@@ -53,6 +54,6 @@
 <ul>
 <li><a href="../topics/auto-constrain-of-a-sketch.html">Auto Constrain of a sketch</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.96.0.</footer>
+<footer>Generated from the sources of MitCad 0.97.0.</footer>
 </body>
 </html>

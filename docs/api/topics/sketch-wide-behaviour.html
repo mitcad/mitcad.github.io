@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.96.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.97.0</span></header>
 <main>
 <h1 id="sketch-wide-behaviour">Sketch-wide behaviour</h1>
 <p>What holds for a sketch as a whole, beyond the lists its <a href="../topics/feature-definitions.html#sketch">definition</a> stores: its evaluation and profile regions, the entities that stand for its axes and origin, the order of its items and its work steps, its closed loops, its length decimal places, when it stays shown, what an edit holds, and its curves written to a file.</p>
@@ -78,10 +78,10 @@
 <ul>
 <li><code>All</code> (the default, and what a file's import, the CLI and scripts use): a planar sketch hides when its first consumer comes.</li>
 <li><code>None</code>: a shown sketch that gets its first consumer keeps its light bulb on, set in the command's undo step.</li>
-<li><code>NonConstruction</code>: the same while every feature that uses the sketch is construction geometry as the Browser's Construction folder has it: construction planes, axes and points (<code>construction_*</code>), coordinate systems and the curve features (Intersection Curve, Helix Curve, Isoparametric Curve, Blend Curve, Reference Edges, 3D Equation Curve). The command that gives the sketch its first other consumer (an Extrude, a Revolve, ...) forgets its light bulb, so it hides in that command's undo step, even when construction features used it before.</li></ul>
+<li><code>NonConstruction</code>: the same while every feature that uses the sketch is construction geometry as the Browser's Construction folder has it: construction planes, axes and points (<code>construction_*</code>), coordinate systems and every curve feature (Intersection Curve, Helix Curve, Isoparametric Curve, Blend Curve, Reference Edges, 3D Equation Curve, Curve on Face, Offset Curve, Composite Curve, Curve Through Points). The command that gives the sketch its first other consumer (an Extrude, a Revolve, ...) forgets its light bulb, so it hides in that command's undo step, even when construction features used it before.</li></ul>
 <p>With every choice, a sketch already hidden, by hand or as used, stays hidden; losing the last consumer of any kind shows it by default. The choice does not change which features use a sketch, the dependency checks or the Browser's grouping, and a preference change rewrites no light bulb.</p>
 <h2 id="a-sketch-edits-rolled-back-results-held">A sketch edit's rolled-back results held</h2>
-<p>Edit Sketch (2D and 3D sketches, also a sketch of a component's occurrence) rolls the timeline back with <code>set_marker</code> and <code>hold_results</code> true: the results of the features before the move stay held while the marker is before where it was, and are released once a recompute brings the marker back there or past it (a <code>set_marker</code>, or the undo of the marker's move), with the memory cache trimmed to its budget at once. Held results are not dropped for the budget (nor by <code>clear_cache</code>), so the move back takes every feature nothing changed for from them: nothing is evaluated after an unchanged edit, whatever the budget, and the bodies keep their display meshes. A move forward or to where the marker is holds nothing; a failed or cancelled move keeps what was held before; Recompute All releases them. <code>hold_results</code> defaults to false: a marker moved by hand holds nothing, and the cache budget applies as usual. The answer is that of any <code>set_marker</code> (<code>recomputed</code>: the number of features evaluated, 0 for the move back after an unchanged edit; <code>error</code>); the undo step is the same &quot;Move Timeline Marker&quot;.</p>
+<p>Edit Sketch (2D and 3D sketches, also a sketch of a component's occurrence) rolls the timeline back with <code>set_marker</code> and <code>hold_results</code> true: the results of the features before the move stay held while the marker is before where it was, and are released once a recompute brings the marker back there or past it (a <code>set_marker</code>, or the undo of the marker's move), or to the timeline's end when a feature went during the edit, with the memory cache trimmed to its budget at once. Held results are not dropped for the budget (nor by <code>clear_cache</code>), so the move back takes every feature nothing changed for from them: nothing is evaluated after an unchanged edit, whatever the budget, and the bodies keep their display meshes. A move forward or to where the marker is holds nothing; a failed or cancelled move keeps what was held before; Recompute All releases them. <code>hold_results</code> defaults to false: a marker moved by hand holds nothing, and the cache budget applies as usual. The answer is that of any <code>set_marker</code> (<code>recomputed</code>: the number of features evaluated, 0 for the move back after an unchanged edit; <code>error</code>); the undo step is the same &quot;Move Timeline Marker&quot;.</p>
 <pre><code class="language-json">{&quot;cmd&quot;: &quot;set_marker&quot;, &quot;position&quot;: 1, &quot;hold_results&quot;: true}
 → {&quot;recomputed&quot;: 0, &quot;error&quot;: null, …}
 {&quot;cmd&quot;: &quot;set_marker&quot;, &quot;position&quot;: 4}
@@ -105,6 +105,6 @@
 <h2 id="reported-designs-of-sketch-sheet-and-pattern-edits">Reported designs of sketch, sheet and pattern edits</h2>
 <p>Four reported designs are tested as they are, each in its folder under <code>MITCAD_MITCAD_REPORTED</code> (never committed; a test is skipped without it).</p>
 </main>
-<footer>Generated from the sources of MitCad 0.96.0.</footer>
+<footer>Generated from the sources of MitCad 0.97.0.</footer>
 </body>
 </html>

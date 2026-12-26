@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.96.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.97.0</span></header>
 <main>
 <h1 id="projections">Projections</h1>
 <p>How <code>sketch.project</code> and the edits of projected geometry behave. The commands' fields are their rows in the Sketch commands table of sketch-geometry.md; a sketch's <code>projections</code> records are described there too (<a href="../topics/feature-definitions.html#projections-stored-in-a-sketch">Projections stored in a sketch</a>).</p>
@@ -126,7 +126,7 @@
 <li>with <code>merge</code>, a line on a longer collinear one goes, and two collinear lines that overlap and follow no source become one (the lower id, from the outer ends);</li>
 <li>constraints, dimensions and other curves that used the removed curve or its points use the kept curve and its points there; constraints that then say nothing (a curve parallel to itself) go; a curve a pattern, an offset or a text uses stays;</li>
 <li>a kept curve follows its own projection's source only (<code>link</code> in <code>cleaned</code>, and a warning): a merged curve is not split again when the sources differ;</li>
-<li>a region whose name changes (names are made of curve ids) and that a later feature uses is a warning; the whole is one undo step, and it is refused when there is nothing to clean up.</li></ul>
+<li>a region whose name changes (names are made of curve ids) and that a later feature uses is a warning; the whole is one undo step, and it is refused when there is nothing to clean up. A feature uses a region of this sketch when it takes it as a profile or names a face or an edge made from it; a region of another sketch with the same name does not count, here and in the two commands below.</li></ul>
 <h2 id="clean-up-stale-projections">Clean Up Stale Projections</h2>
 <p><code>sketch.clean_up_stale_projections</code> tidies a sketch whose linked projections stopped following their sources (the source changed shape after the projection was made: an imported projection, a face edited upstream). It works on the curves the last evaluation found stale (the <code>sketch</code> query's <code>stale</code> of each projection), so the sketch must have evaluated:</p>
 <ul>
@@ -175,6 +175,6 @@
 <ul>
 <li>The bore's face projected into a sketch on XZ is its two rims and two silhouettes, again nothing new with the warning; the side edges and the far face's edges picked one at a time into sketches on XZ and XY each come in as their line, point or circle, a line projected before again adding nothing with the warning; linked and unlinked. The far design is saved as <code>project-far-origin.mitcad</code> in the test's work folder.</li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.96.0.</footer>
+<footer>Generated from the sources of MitCad 0.97.0.</footer>
 </body>
 </html>

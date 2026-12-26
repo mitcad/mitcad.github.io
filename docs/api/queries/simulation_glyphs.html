@@ -7,11 +7,11 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.96.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.97.0</span></header>
 <main>
 <h1 id="simulation_glyphs"><code>simulation_glyphs</code></h1>
 <p>Gives where a simulation study's supports, loads and contacts are drawn on its bodies: their faces' triangles, edges and vertices, the supports' symbols with the surface's outward normal, and the loads' arrows scaled to their values, for showing them in the view. Nothing changes.</p>
-<p>A query of <a href="../topics/simulation-studies-build-joints-sheet-metal-shells-and-member-diagrams.html">Simulation studies: BUILD joints, sheet metal shells and member diagrams</a>. Asked as <code>{&quot;query&quot;: &quot;simulation_glyphs&quot;, …}</code>.</p>
+<p>A query of <a href="../topics/simulation-studies-what-is-drawn-over-the-results.html">Simulation studies: what is drawn over the results</a>. Asked as <code>{&quot;query&quot;: &quot;simulation_glyphs&quot;, …}</code>.</p>
 <h2 id="fields">Fields</h2>
 <p>The reference's text below describes its fields.</p>
 <h2 id="example">Example</h2>
@@ -19,38 +19,51 @@
   &quot;query&quot;: &quot;simulation_glyphs&quot;,
   &quot;study&quot;: &quot;Bracket&quot;
 }</code></pre>
+<pre><code class="language-json">{
+  &quot;load&quot;: {
+    &quot;faces&quot;: [
+      &quot;F1:top&quot;
+    ],
+    &quot;force&quot;: [
+      0,
+      0,
+      -400
+    ],
+    &quot;name&quot;: &quot;Force1&quot;,
+    &quot;type&quot;: &quot;force&quot;
+  },
+  &quot;query&quot;: &quot;simulation_glyphs&quot;,
+  &quot;replaces&quot;: &quot;Force1&quot;,
+  &quot;study&quot;: &quot;Bracket&quot;
+}</code></pre>
 <h2 id="refusals-and-errors">Refusals and errors</h2>
 <ul>
-<li>A sliding joint at a member is refused: &quot;joint Rigid2 lets Tube:2 slide on the part it is joined to: a beam is joined rigidly or pinned only&quot;.</li>
-<li>A contact that opens and slides stays refused by the study's check; the solver refuses one too (&quot;contact Contact1 opens and slides: a model with beams or shells takes bonded contacts only&quot;).</li>
-<li>Each point is carried by its member's or shell's node, so the held directions are combinations of the node's displacement and rotation; a node held two ways by two supports is refused (&quot;supports Pin1 and Slide1 hold one node in different ways&quot;).</li>
-<li>Refused in words: a study without beams (&quot;Simulation1 has no beams, so it has no member diagrams&quot;) and a section (&quot;a member's diagram has no section: show a displacement or a stress to cut the results&quot;).</li></ul>
+<li>Refused: both at once, and a <code>replaces</code> the study does not have.</li>
+<li>A grid of more than 600 planes is refused: &quot;the grid size is too small for these bodies: give a larger one&quot;.</li></ul>
 <h2 id="in-the-reference">In the reference</h2>
-<p>BUILD joints, sheet metal shells and member diagrams (after <a href="../topics/simulation-studies-beams-shells-and-mixed-models.html">beams, shells and mixed models</a>; the solver's <code>structure</code> and <code>structural_results</code> modules). What changes from that section:</p>
 <ul>
-<li><strong>Connections from BUILD's joints.</strong> A study body of a BUILD part placed by a joint (<code>build_place</code>'s <code>joint</code>) and a study body of the part it is placed on are joined as the joint leaves them free: no motion free (each driven to its value, as BUILD places its parts) is <strong>rigid</strong>, turns only <strong>pinned</strong>, a slide <strong>sliding</strong>. A joint of two members acts on the placed member's end where it meets the other member, else on the other's end where it meets the placed one's side; a joint of a member and a shell or a solid on the member's end nearest that body. The end is then pinned or rigid as its joint says, whatever the member's <code>pinned</code>; <code>pinned</code> sets the ends at no joint (it applied to both ends before). A sliding joint at a member is refused: &quot;joint Rigid2 lets Tube:2 slide on the part it is joined to: a beam is joined rigidly or pinned only&quot;. The joints are part of the results' key, so moving a part or changing its joint makes the results old.</li>
-<li><strong>Bonded contacts between solid bodies</strong> in a study with beams or shells: the study's bonded contacts (found automatically or added) whose two sides are solid bodies are tied as in a solid study (the mortar tie); one with a beam or shell body on a side is left out (the member's connection joins it). A contact that opens and slides stays refused by the study's check; the solver refuses one too (&quot;contact Contact1 opens and slides: a model with beams or shells takes bonded contacts only&quot;).</li>
-<li><strong>Supports on beams and shells:</strong> besides Fixed and Displacement along the global axes, <strong>Frictionless</strong> (each point of the picked faces held along the face's normal), <strong>Pin</strong> (each point of the picked cylindrical faces held radially, tangentially and along the axis as the pin holds them) and <strong>Displacement along other axes</strong> (by 0 only: &quot;Support1: a beam or shell is moved along other axes than the global ones by 0 only&quot;). Each point is carried by its member's or shell's node, so the held directions are combinations of the node's displacement and rotation; a node held two ways by two supports is refused (&quot;supports Pin1 and Slide1 hold one node in different ways&quot;). Frictionless and Pin take faces, not a beam's edges.</li>
-<li><strong>Loads on beams and shells:</strong> besides forces, pressures and gravity, <strong>Moment</strong> (about its axis), <strong>Remote</strong> (a force and a moment at a point: the force shared by the nodes, the moment about their middle with the force's moment about it) and <strong>Bearing</strong> (on a beam its force, at its end or along it; on a shell the force spread over the face's nodes facing its direction by the cosine). On a beam an end face loads that end's node, another face every node; on a shell the face's mid-surface nodes (a moment as forces square to their offsets from their middle, the part about a line the nodes lie along as nodal moments). A beam's edge takes a force only (&quot;Load1: an edge of a beam takes a force only; pick a face for this load&quot;). A force, a moment, a remote or a bearing load is a total: all the faces it names, of beams, shells and solid bodies and in every placement, share it by their areas (edges alike). A bearing load on a tube's outer face presses the half that faces the force. Gravity picks no faces (&quot;Gravity1: gravity loads every body; pick no faces for it&quot;).</li>
-<li><strong>Shells of sheet metal bodies:</strong> a sheet metal body modeled as a shell takes the mid-surface from its sheet metal model: its faces are paired only within one panel (the faces in the panel's plane or the plane the thickness off it) or one bend (the cylinders on the bend's axis at its inside radius and that plus the thickness), and the thickness is its Sheet Rules'. <code>thickness</code> may be left out (or 0) for such a body; a thickness given must be the Sheet Rules' (&quot;its Sheet Rules make it 1.5 mm thick: leave the shell's thickness out to take it&quot;). A body that is not sheet metal needs a thickness: without one it stays solid, and the results say why (&quot;body Plate stays solid: its mid-surface cannot be found: it is no sheet metal body, so its shell needs a thickness&quot;).</li>
-<li><strong>Member diagrams:</strong> <code>simulation_field</code> takes the quantities <code>axial_force</code>, <code>shear_force_1</code>, <code>shear_force_2</code>, <code>torque</code> (N) and <code>bending_moment_1</code>, <code>bending_moment_2</code> (N·mm), along the section's principal axes 1 and 2, and <code>size</code> (mm: how far the largest value stands off its member; a tenth of the box around the members' lines when left out). The answer is the usual one, undeformed (<code>scale</code> 0): the member bodies' surfaces valued as their member is where they lie along it, and each member's diagram as a band of triangles standing on its line (a shear force along its own axis, a bending moment along the axis it bends the member towards, the axial force and the torque along axis 1), its points valued as their stations; plus <code>diagrams</code>, each <code>name</code>, <code>base</code> and <code>outline</code> (the line's and the diagram's points, x, y, z after each other, one per station) and <code>values</code>. Refused in words: a study without beams (&quot;Simulation1 has no beams, so it has no member diagrams&quot;) and a section (&quot;a member's diagram has no section: show a displacement or a stress to cut the results&quot;).</li>
-<li><strong>Results:</strong> <code>simulation_results</code>' <code>members</code> add <code>start</code>, <code>end</code> (the member's line) and <code>axes</code> (its section's principal axes 1 and 2); <code>beams_and_shells</code> adds <code>contacts</code> (the bonded contacts tied) and <code>joints</code> (<code>joint</code>, <code>member</code>, <code>other</code>, <code>connection</code>: each joint applied). The results file's version 8 stores each member's line, axes and the range of its body's surface points (a file of an older version is not read: the study is solved again).</li>
-<li><strong><code>simulation_studies</code></strong> adds <code>idealised_bodies</code> to a study with idealisations: each idealisation with the body's <code>name</code>, <code>sheet_metal</code> (its shell takes the sheet metal model) and <code>joints</code> (<code>joint</code>, <code>other</code> (the other body's name), <code>connection</code>), for the Browser's rows.</li>
-<li><strong><code>simulation_glyphs</code></strong> adds a glyph of kind <code>member</code> per beam (<code>type</code> <code>beam</code>: its line) and per shell (<code>type</code> <code>shell</code>: the edges of its mid-surface) in <code>segments</code>.</li></ul>
+<li><strong>Places of the glyphs</strong> (<code>simulation_glyphs</code>): the places on a support's or a load's faces are spread evenly by area, four to twelve on its faces in each body together, a larger face more of them and a small one at least one. A load's arrows each stand for an equal piece of the face, so a rectangle has them in rows; a held face has its symbols at its corners (where its border turns by more than 30 degrees) and at its middle first, then between them. Of more than 16 held faces each has its middle alone, and of more than 48 faces the largest 48 have places.</li>
+<li><strong>A support or a load that is not in the study yet</strong>: <code>simulation_glyphs</code> takes <code>support</code> or <code>load</code>, one of either in its file form, and draws it as if the study had it, its arrows as long as its value makes them among the study's others. <code>replaces</code> names the support or load it stands in for; left out, it is one more. Nothing changes. Refused: both at once, and a <code>replaces</code> the study does not have.</li></ul>
+<pre><code class="language-json">{&quot;query&quot;: &quot;simulation_glyphs&quot;, &quot;study&quot;: &quot;Bracket&quot;, &quot;replaces&quot;: &quot;Force1&quot;,
+ &quot;load&quot;: {&quot;name&quot;: &quot;Force1&quot;, &quot;faces&quot;: [&quot;F1:top&quot;], &quot;type&quot;: &quot;force&quot;, &quot;force&quot;: [0, 0, -400]}}</code></pre>
+<ul>
+<li><strong>Over the results</strong>: <code>simulation_field</code> takes three more, each answered only when asked for:</li></ul>
 <div class="table"><table>
-<thead><tr><th>Extends</th><th>Fields</th><th>Answer</th></tr></thead>
+<thead><tr><th>Field</th><th>Takes</th><th>Answers</th></tr></thead>
 <tbody>
-<tr><td><code>add_simulation_study</code>, <code>edit_simulation_study</code></td><td>a shell idealisation's <code>thickness</code> may be left out on a sheet metal body</td><td>as before</td></tr>
-<tr><td><code>simulation_field</code></td><td><code>quantity</code> also <code>axial_force</code>, <code>shear_force_1</code>, <code>shear_force_2</code>, <code>torque</code>, <code>bending_moment_1</code>, <code>bending_moment_2</code>; <code>size</code></td><td>also <code>diagrams</code></td></tr>
-<tr><td><code>simulation_results</code>, <code>solve_simulation_study</code></td><td>as before</td><td><code>members</code> also <code>start</code>, <code>end</code>, <code>axes</code>; <code>beams_and_shells</code> also <code>contacts</code>, <code>joints</code></td></tr>
-<tr><td><code>simulation_studies</code></td><td>as before</td><td>also <code>idealised_bodies</code></td></tr>
-<tr><td><code>simulation_glyphs</code></td><td>as before</td><td>also <code>member</code> glyphs</td></tr>
+<tr><td><code>mesh_edges</code></td><td>true: the edges of the solid elements' outside faces</td><td><code>mesh_edges</code>, two vertex numbers a line</td></tr>
+<tr><td><code>grid</code></td><td>a size in mm, above zero: lines where the planes x, y and z = every whole multiple of it cross the undeformed bodies' surfaces</td><td><code>grid</code>, two vertex numbers a line</td></tr>
+<tr><td><code>glyphs</code></td><td>true: the study's supports and loads (of the load case shown), where the drawn shape has their places</td><td><code>glyphs</code>, as <code>simulation_glyphs</code> gives them</td></tr>
 </tbody></table></div>
+<p>The lines' own vertices come after the surface's in <code>points</code> and <code>values</code>, in the same order at every <code>scale</code>, so that a view that moves the vertices moves the lines. <code>min</code> and <code>max</code> stay those of the surface. Behind a <code>section</code> the lines are cut with the bodies, and the cut face has none. A result <code>beside</code> has its own lines and glyphs. A place more than 2 % of the bodies' box off the mesh (a remote load's point) stays where it is. A grid of more than 600 planes is refused: &quot;the grid size is too small for these bodies: give a larger one&quot;. Diagrams of members have no <code>mesh_edges</code>, and their <code>grid</code> is on the bodies. Flow studies (propeller, pump, airflow, aerodynamics) take none of the three and leave them out. Where a drop study's elements broke, the lines are on the surface that is left.</p>
+<pre><code class="language-json">{&quot;query&quot;: &quot;simulation_field&quot;, &quot;study&quot;: &quot;Bracket&quot;, &quot;quantity&quot;: &quot;von_mises&quot;,
+ &quot;mesh_edges&quot;: true, &quot;grid&quot;: 10, &quot;glyphs&quot;: true}</code></pre>
 <h2 id="also-described-in">Also described in</h2>
 <ul>
 <li><a href="../topics/simulation-studies-glyphs-probes-sections-whole-body-mesh-sizes-and-the-meshers-reference.html">Simulation studies: glyphs, probes, sections, whole-body mesh sizes and the mesher's reference</a></li>
+<li><a href="../topics/simulation-studies-build-joints-sheet-metal-shells-and-member-diagrams.html">Simulation studies: BUILD joints, sheet metal shells and member diagrams</a></li>
 <li><a href="../topics/simulation-studies-elastic-supports-point-masses-liquids-and-areas.html">Simulation studies: elastic supports, point masses, liquids and areas</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.96.0.</footer>
+<footer>Generated from the sources of MitCad 0.97.0.</footer>
 </body>
 </html>

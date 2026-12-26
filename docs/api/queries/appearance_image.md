@@ -30,6 +30,7 @@ an embedded image of an appearance's texture set: `data` (base64), `format`, `sh
 ## Also described in
 
 - [Library textures](../topics/library-textures.md)
+- [Placing on a hole frame › What a placed part shows](../topics/placing-on-a-hole-frame.md#what-a-placed-part-shows)
 - [Appearances › Textures](../topics/appearances.md#textures)
 - [Appearances › Texture map sets](../topics/appearances.md#texture-map-sets)
 - [Appearances › Built-in wood and panel textures](../topics/appearances.md#built-in-wood-and-panel-textures)

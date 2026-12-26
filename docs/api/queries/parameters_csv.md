@@ -8,7 +8,7 @@ A query of [Parameter commands and queries › Parameters as CSV](../topics/para
 
 | Field | Type | Unit | Default | Required | Description |
 |---|---|---|---|---|---|
-| `kinds` |  |  |  | no | (optional: a list of `user`, `model` and `reference`; only the parameters of these kinds, all when left out) |
+| `kinds` |  |  |  | no | (optional: a list of `user`, `model`, `reference` and `linked`; only the parameters of these kinds, all when left out) |
 
 The fields as the reference lists them; a blank Required means it does not say.
 

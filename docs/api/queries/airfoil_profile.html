@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>airfoil_profile – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.97.0</span></header>
+<main>
+<h1 id="airfoil_profile"><code>airfoil_profile</code></h1>
+<p>Applies an airfoil designation (NACA 2412, 23012, 63-212) or another family to a profile's inputs, naming the formulas kept or left out; or names what the inputs give; or reads an airfoil file's text into a profile. Nothing changes: the airfoil and wing commands take the answer's profile.</p>
+<p>A query of <a href="../topics/airfoils-in-a-sketch.html#an-airfoils-profile-values">Airfoils in a sketch › An airfoil's profile values</a>. Asked as <code>{&quot;query&quot;: &quot;airfoil_profile&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>profile</code></td><td></td><td></td><td></td><td>no</td><td>(optional: the inputs as they are now, <code>type</code> and the type's values, as the airfoil commands take them)</td></tr>
+<tr><td><code>family</code></td><td></td><td></td><td></td><td>no</td><td>(optional: a <code>type</code> of the table below to change them to, or <code>file</code>)</td></tr>
+<tr><td><code>designation</code></td><td></td><td></td><td></td><td>no</td><td>(optional: <code>NACA 2412</code> or <code>2412</code>, set into them)</td></tr>
+<tr><td><code>replace_formulas</code></td><td>boolean</td><td></td><td><code>false</code></td><td>no</td><td>(default false: the designation's numbers, or with <code>family</code> alone the numbers they give now, in place of formulas)</td></tr>
+<tr><td><code>owner</code></td><td></td><td></td><td></td><td>no</td><td>(optional: the feature whose own parameters the inputs name), or <code>file</code> alone: the text of <a href="../topics/airfoils-in-a-sketch.html#an-airfoil-from-a-file">an airfoil file</a></td></tr>
+</tbody></table></div>
+<p>The fields as the reference lists them; a blank Required means it does not say.</p>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;file&quot;: &quot;…the file's lines…&quot;,
+  &quot;query&quot;: &quot;airfoil_profile&quot;
+}</code></pre>
+<h2 id="result">Result</h2>
+<p><code>profile</code> (the inputs to send), <code>texts</code> (each value as a field shows it, a ratio in percent), <code>values</code> (what each gives now, <code>null</code> when it cannot be read), <code>designation</code> (of exactly these values, <code>null</code> for a custom profile), <code>kept</code> (the formulas a designation left although they give another value: <code>field</code>, <code>formula</code>, <code>value</code>, <code>text</code>, <code>preset</code>, <code>preset_text</code>), <code>dropped</code> (the formulas of values that the answer's family does not have: <code>field</code>, <code>formula</code>), <code>file</code> (of a file's section: <code>name</code>, <code>points</code>, <code>deviation</code>, and for a <code>file</code> read now <code>layout</code> and <code>warnings</code>). A designation that is none, a file that is no airfoil, and no field given, are refused in words</p>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li>A designation that is none, a file that is no airfoil, and no field given, are refused in words</li></ul>
+<h2 id="in-the-reference">In the reference</h2>
+<pre><code class="language-json">{&quot;query&quot;: &quot;airfoil_profile&quot;, &quot;designation&quot;: &quot;2412&quot;,
+ &quot;profile&quot;: {&quot;type&quot;: &quot;naca_four_digit&quot;, &quot;camber_ratio&quot;: &quot;0 %&quot;, &quot;camber_position_ratio&quot;: &quot;0 %&quot;,
+             &quot;thickness_ratio&quot;: &quot;Thick / 2&quot;}}
+{&quot;query&quot;: &quot;airfoil_profile&quot;, &quot;family&quot;: &quot;naca_five_digit&quot;,
+ &quot;profile&quot;: {&quot;type&quot;: &quot;naca_four_digit&quot;, &quot;camber_ratio&quot;: &quot;Bend&quot;, &quot;camber_position_ratio&quot;: &quot;40 %&quot;,
+             &quot;thickness_ratio&quot;: &quot;Thick / 2&quot;}}</code></pre>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/airfoils-in-a-sketch.html">Airfoils in a sketch</a></li>
+<li><a href="../topics/airfoils-in-a-sketch.html#an-airfoils-profile-values">Airfoils in a sketch › An airfoil's profile values</a></li>
+<li><a href="../topics/airfoils-in-a-sketch.html#an-airfoil-from-a-file">Airfoils in a sketch › An airfoil from a file</a></li>
+<li><a href="../topics/wing-a-solid-panel-from-two-airfoils.html">Wing: a solid panel from two airfoils</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.97.0.</footer>
+</body>
+</html>

@@ -8,7 +8,8 @@ A command of [Auto Constrain of a sketch](../topics/auto-constrain-of-a-sketch.m
 
 | Field | Type | Unit | Default | Required | Description |
 |---|---|---|---|---|---|
-| `sketch` | string |  |  | yes | The sketch (a planar sketch's uid) |
+| `drawing_sketch` | object | mm |  | yes, or `sketch` | In place of sketch: a sketch under a drawing view, which the command edits as it edits a design sketch, in the sketch's own coordinates (true size, mm), changing nothing of the design; give either sketch or drawing_sketch, not both |
+| `sketch` | string |  |  | yes, or `drawing_sketch` | The sketch (a planar sketch's uid); give either sketch or drawing_sketch, not both |
 | `angle_tolerance` | number | ° |  | no | How far from level, square or parallel a direction may be (degrees, less than 45; 0.5 when left out) |
 | `dimensions` | boolean | ° | `true` | no | Phase 2: dimensions for the degrees of freedom left |
 | `entities` | array of string |  |  | no | The curves and points to constrain (c3, p4); the whole sketch when left out |

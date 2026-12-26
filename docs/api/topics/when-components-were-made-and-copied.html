@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When components were made and copied – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.97.0</span></header>
+<main>
+<h1 id="when-components-were-made-and-copied">When components were made and copied</h1>
+<p>An operation that places a component without a feature of its own leaves an <strong>entry</strong> in the timeline, between the features: <code>timeline</code> lists them, <code>set_marker</code> and <code>reorder_feature</code> can go between two of them. An entry evaluates nothing and counts as no feature: <code>marker</code>, <code>position</code> and <code>index</code> stay feature counts, and rolling the marker back before an entry hides no component.</p>
+<p>The <code>timeline</code> query, when the design has any:</p>
+<ul>
+<li><code>entries</code>, in timeline order, each with<ul>
+<li><code>occurrence</code>: the occurrence the operation placed (one entry each);</li>
+<li><code>kind</code>: <code>new_component</code> (<code>create_component</code>), <code>paste</code> (<code>copy_occurrence</code>), <code>paste_new</code>, <code>move_features</code> and <code>move_to_component</code> (<code>move_to_component</code> without and with a new <code>destination</code>; <code>move_history_into_component</code> is <code>move_features</code>, in the place of the feature it takes away), <code>insert_component</code> and <code>insert_from_library</code> (<code>insert_component</code> with <code>link</code> false, or of a component the design has already in the same values);</li>
+<li><code>name</code>: the occurrence's name now (<code>Bolt:2</code>); <code>component</code>: what it places; <code>parent</code>: the component it is placed in;</li>
+<li><code>position</code>: the number of features before it. Several entries can have the same one; <code>paste_new</code> is right before the features it copied;</li>
+<li><code>before_marker</code>: whether it is before the timeline marker.</li></ul>
+</li>
+<li><code>marker_entries</code>: of the entries at the marker's <code>position</code>, how many are before the marker.</li></ul>
+<p>What a feature says already has no entry: a component made by a feature, a linked design or library part (its bodies are a feature), a pattern's or a mirror's copies, and a mount (its joint).</p>
+<p><code>set_marker</code> with <code>entries</code> puts the marker after that many of the entries at <code>position</code>; what is added next goes there. Not with <code>temporary</code>, <code>hold_results</code> or <code>hold_placements</code>. More than there are is refused. Without <code>entries</code> the marker goes after them all, except when it comes back to where a command rolled it back from: then to the side it was on. <code>reorder_feature</code> takes <code>entries</code> the same way for the moved feature.</p>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;copy_occurrence&quot;, &quot;occurrence&quot;: &quot;O1&quot;}
+{&quot;cmd&quot;: &quot;copy_occurrence&quot;, &quot;occurrence&quot;: &quot;O1&quot;}
+{&quot;query&quot;: &quot;timeline&quot;}
+→ {&quot;marker&quot;: 3, &quot;marker_entries&quot;: 3, &quot;entries&quot;: [
+     {&quot;occurrence&quot;: &quot;O1&quot;, &quot;kind&quot;: &quot;new_component&quot;, &quot;name&quot;: &quot;Bolt:1&quot;, &quot;component&quot;: &quot;C1&quot;,
+      &quot;parent&quot;: &quot;C0&quot;, &quot;position&quot;: 3, &quot;before_marker&quot;: true},
+     {&quot;occurrence&quot;: &quot;O2&quot;, &quot;kind&quot;: &quot;paste&quot;, &quot;name&quot;: &quot;Bolt:2&quot;, …},
+     {&quot;occurrence&quot;: &quot;O3&quot;, &quot;kind&quot;: &quot;paste&quot;, &quot;name&quot;: &quot;Bolt:3&quot;, …}], &quot;features&quot;: […]}
+{&quot;cmd&quot;: &quot;set_marker&quot;, &quot;position&quot;: 3, &quot;entries&quot;: 2}
+{&quot;cmd&quot;: &quot;sketch.create&quot;}</code></pre>
+<p>The new sketch is after Bolt:2's entry and before Bolt:3's.</p>
+<p>An entry goes with its occurrence, follows its name, and keeps its place when features are added, deleted or moved: one before the marker stays right after the feature it was after, one after the marker right before the feature it was before. Undo and Redo restore entries with the rest of the design. The design file keeps them in <code>timeline_entries</code> (<code>kind</code>, <code>occurrence</code>, <code>after</code>: the feature it is after, left out before them all) and <code>marker_before_entry</code> (the entry right after the marker, when both are after the same feature). Designs saved before have none, and none are made up for them.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.97.0.</footer>
+</body>
+</html>

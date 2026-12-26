@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.96.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.97.0</span></header>
 <main>
 <h1 id="adding-constraints-and-dimensions-to-a-sketch">Adding constraints and dimensions to a sketch</h1>
 <h2 id="a-constraint-that-replaces-one-it-makes-redundant">A constraint that replaces one it makes redundant</h2>
@@ -46,9 +46,9 @@
 <li>Edits keep what an inactive item asks for: Extend and Trim keep an inactive length of the line, and Extend never re-measures an inactive dimension on the end it moves (an imported one keeps the file's value); a point merge (two curve ends made coincident) that makes an inactive constraint the same as an active one keeps the active one.</li>
 <li><code>sketch.set_active</code> sets the flag: <code>{&quot;cmd&quot;: &quot;sketch.set_active&quot;, &quot;sketch&quot;: &quot;F1&quot;, &quot;items&quot;: [&quot;k7&quot;, &quot;k9&quot;], &quot;active&quot;: true}</code>; <code>active</code> false with an optional <code>reason</code>. Activating is refused, the sketch left as it was, when the sketch then does not solve (<code>cannot be activated: the Vertical on a line can't hold with the activated constraints</code>, then <code>[conflicts: k3]</code> on its last line; see <a href="../topics/adding-constraints-and-dimensions-to-a-sketch.html#conflicting-constraints">Conflicting constraints</a>) or when an activated one is implied by the others (over-constraining, as <code>sketch.add_constraint</code> refuses it). One undo step, <code>Activate in Sketch1</code> or <code>Deactivate in Sketch1</code>. An equal spacing takes its spacing dimension with it either way, and activating the spacing dimension activates its equal spacing, since it applies only with it; deactivating the dimension alone leaves the equal spacing. A copy (<code>sketch.move</code> with <code>copy</code>) of an inactive constraint is inactive too.</li>
 <li>The <code>sketch</code> query: each constraint and dimension with its <code>active</code> and <code>inactive_reason</code> as in the definition; an inactive driving dimension's <code>measured</code> is its value. A spacing dimension the solve does not apply (its equal spacing inactive) has <code>&quot;active&quot;: false</code> and the equal spacing's <code>inactive_reason</code> there, so that it is drawn as it acts. <code>unmet_inactive</code> (only when not empty) lists the inactive ones the solved geometry does not meet (1e-4 mm): those whose activation would move it.</li></ul>
-<p>The sketch view draws inactive constraints and dimensions in pink, their frames and lines dashed; the tooltip says <code>Not applied: &lt;reason&gt;</code>. The context menu of selected inactive ones offers <strong>Activate</strong>, of active ones <strong>Deactivate</strong>; Delete removes them as any other. The sketch view logs where each inactive constraint's symbol is (<code>Constraint k1 glyph at x,y</code>) when the view or the sketch moves it.</p>
+<p>The sketch view draws inactive constraints and dimensions in pink, their frames and lines dashed; the tooltip says <code>Not applied: &lt;reason&gt;</code>. The context menu of selected inactive ones offers <strong>Activate</strong>, of active ones <strong>Deactivate</strong>; Delete removes them as any other. For UI tests the sketch view logs where each inactive constraint's symbol is (<code>Constraint k1 glyph at x,y</code>) when the view or the sketch moves it.</p>
 <p>Classes: the model's.</p>
 </main>
-<footer>Generated from the sources of MitCad 0.96.0.</footer>
+<footer>Generated from the sources of MitCad 0.97.0.</footer>
 </body>
 </html>

@@ -49,5 +49,7 @@ Notes: removes the piece around `at` between its cuts: where other curves cross 
 - [Sketch commands › Trim, Extend and Break › Break and Split at Point](../topics/sketch-commands.md#break-and-split-at-point)
 - [Sketch commands › Extend to Meet in a sketch](../topics/sketch-commands.md#extend-to-meet-in-a-sketch)
 - [Sketch commands › Sketch offsets › Deleting a derived offset's whole result](../topics/sketch-commands.md#deleting-a-derived-offsets-whole-result)
+- [Sketch commands › Sketch blocks](../topics/sketch-commands.md#sketch-blocks)
 - [Separating a joint](../topics/separating-a-joint.md)
 - [Sketch Fillet on a mirrored arc](../topics/sketch-fillet-on-a-mirrored-arc.md)
+- [Kinds of sketch constraints › Constraints and dimensions on Fit Point Spline handles](../topics/kinds-of-sketch-constraints.md#constraints-and-dimensions-on-fit-point-spline-handles)

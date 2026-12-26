@@ -56,7 +56,7 @@ uid, name, parameters created.
 
 ## In the reference
 
-- After a command, new bodies get display names (`Body1`, `Body2`, … the next free number), which are saved. After an `add_feature` or `edit_feature` (sent itself, not run by another command), a new body that would get a `Body<n>` and is the only body of its component takes the component's name instead (New Component named Bracket, then an Extrude in it, makes the body Bracket), unless the component is the root, still has a default `Component<n>` name, is named by a formula, is linked (or in a linked design) or a library part, the body is a `base` or `derived_part` body, or another body has the name. Opening a design, Recompute All, Update Link, imports, links and the copy commands (Paste New, Make Unique) name new bodies `Body<n>` as before; the name comes and goes with the command's undo step. A second body in the component takes the next free `Body<n>`.
+- After a command, new bodies get display names (`Body1`, `Body2`, … the next free number), which are saved. After an `add_feature` or `edit_feature` (sent itself, not run by another command), a new body that would get a `Body<n>` and is the only body of its component takes the component's name instead (New Component named Bracket, then an Extrude in it, makes the body Bracket), unless the component is the root, still has a default `Component<n>` name, is named by a formula, is linked (or in a linked design) or a library part, the body is a `base` or `derived_part` body, or another body has the name. Opening a design, Recompute All, Update Link, imports, links and the copy commands (Paste New, Make Unique) name new bodies `Body<n>` as before; the name comes and goes with the command's undo step. A second body in the component takes the next free `Body<n>`. A solid weld's bead is named `WeldBody<n>` instead, numbered with the other bodies (`Body1`, `Body2`, `WeldBody3`, `Body4`), and never takes the component's name.
 
 ## Also described in
 
@@ -74,9 +74,9 @@ uid, name, parameters created.
 - [The material a preview removes](../topics/the-material-a-preview-removes.md)
 - [Sketch-wide behaviour › The work steps of a sketch](../topics/sketch-wide-behaviour.md#the-work-steps-of-a-sketch)
 - [Sketch commands](../topics/sketch-commands.md)
+- [Airfoils in a sketch › An airfoil from a file](../topics/airfoils-in-a-sketch.md#an-airfoil-from-a-file)
 - [Geometry of other components › Sketch profiles of another component](../topics/geometry-of-other-components.md#sketch-profiles-of-another-component)
 - [Feature definitions › spatial_sketch](../topics/feature-definitions.md#spatial_sketch)
 - [Feature definitions › spatial_sketch › Curves of a 3D sketch that grow walls and surfaces](../topics/feature-definitions.md#curves-of-a-3d-sketch-that-grow-walls-and-surfaces)
 - [Feature definitions › equation_curve](../topics/feature-definitions.md#equation_curve)
 - [Feature definitions › curve_on_face › Curve on Face's held ends](../topics/feature-definitions.md#curve-on-faces-held-ends)
-- [Feature definitions › construction_plane, construction_axis, construction_point › Path limits in the preview](../topics/feature-definitions.md#path-limits-in-the-preview)

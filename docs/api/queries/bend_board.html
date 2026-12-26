@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>bend_board – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.97.0</span></header>
+<main>
+<h1 id="bend_board"><code>bend_board</code></h1>
+<p>Gives a Bend Board feature's bend, or the previewed one's: for each Kerf Cuts it bends the Amount, the angle turned of its target, its hinges and their angle, how open its kerfs are at the face and the radius reached, the hinges along the board and the axis they turn about.</p>
+<p>A query of <a href="../topics/bend-board-bend_board.html">Bend Board: <code>bend_board</code></a>. Asked as <code>{&quot;query&quot;: &quot;bend_board&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>uid</code></td><td></td><td></td><td></td><td></td><td>(a Bend Board feature), or <code>preview: true</code> for the previewed <code>add_feature</code> or <code>edit_feature</code></td></tr>
+</tbody></table></div>
+<p>The fields as the reference lists them; a blank Required means it does not say.</p>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;query&quot;: &quot;bend_board&quot;,
+  &quot;uid&quot;: &quot;F3&quot;
+}</code></pre>
+<pre><code class="language-json">{
+  &quot;preview&quot;: true,
+  &quot;query&quot;: &quot;bend_board&quot;
+}</code></pre>
+<h2 id="result">Result</h2>
+<p><code>uid</code>, <code>name</code>, <code>status</code>, <code>fixed</code> and <code>error</code> (not with <code>preview</code>), and from the last evaluation <code>bends</code>, <code>hinges</code> and <code>axis</code>, below. Refused: <code>preview</code> with no Bend Board being previewed (<code>no Bend Board feature is being previewed</code>)</p>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li>Refused: <code>preview</code> with no Bend Board being previewed (<code>no Bend Board feature is being previewed</code>)</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.97.0.</footer>
+</body>
+</html>

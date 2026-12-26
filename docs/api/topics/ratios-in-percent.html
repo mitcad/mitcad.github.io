@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ratios in percent – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.97.0</span></header>
+<main>
+<h1 id="ratios-in-percent">Ratios in percent</h1>
+<p>A slot whose name ends in <code>_ratio</code> (an airfoil's <code>thickness_ratio</code>, its pivot's <code>pivot_ratio</code>) holds a share as an ordinary unitless parameter, 0.12 for 12 %. Commands take <code>&quot;12 %&quot;</code>, <code>&quot;Thick = 12 %&quot;</code>, <code>0.12</code> or a formula (<code>&quot;Thick / 2&quot;</code>) there. The percent sign follows a plain number only: in a formula <code>%</code> is the remainder, and <code>&quot;Thick %&quot;</code> is refused with how to write it. A bare number is never taken for a percentage: 12 is 1200 %. The <code>parameters</code> query gives the fraction.</p>
+<p><code>evaluate</code> and <code>formula_help</code> read and show a value as such a slot does with <code>&quot;kind&quot;: &quot;ratio&quot;</code>: <code>value</code> is the fraction, <code>text</code> the percentage, and <code>evaluate</code>'s <code>expression</code> a plain number in percent (<code>0.12</code> comes back as <code>12 %</code>), a formula as it was given.</p>
+<pre><code class="language-json">{&quot;query&quot;: &quot;evaluate&quot;, &quot;expression&quot;: &quot;12,5 %&quot;, &quot;kind&quot;: &quot;ratio&quot;}
+→ {&quot;value&quot;: 0.125, &quot;text&quot;: &quot;12.5 %&quot;, &quot;expression&quot;: &quot;12.5 %&quot;, &quot;references&quot;: [], &quot;table_references&quot;: []}</code></pre>
+</main>
+<footer>Generated from the sources of MitCad 0.97.0.</footer>
+</body>
+</html>

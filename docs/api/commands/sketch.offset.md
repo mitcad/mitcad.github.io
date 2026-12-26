@@ -10,8 +10,9 @@ A command of [Sketch commands › Texts in exported files](../topics/sketch-comm
 |---|---|---|---|---|---|
 | `curves` | array of string |  |  | yes | The chain (c<n>) |
 | `distance` | number or string | mm or rad |  | yes | The distance: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters ("40 mm", "w / 2", "90 deg") |
-| `sketch` | string |  |  | yes | The sketch (a planar sketch's uid) |
-| `constrained` | boolean |  | `true` | no | Constrain to Source: the curves stay an offset of the source; false: the same curves as plain, freely editable sketch geometry, without the offset's record, dimensions, helpers or tangents |
+| `drawing_sketch` | object | mm |  | yes, or `sketch` | In place of sketch: a sketch under a drawing view, which the command edits as it edits a design sketch, in the sketch's own coordinates (true size, mm), changing nothing of the design; give either sketch or drawing_sketch, not both |
+| `sketch` | string |  |  | yes, or `drawing_sketch` | The sketch (a planar sketch's uid); give either sketch or drawing_sketch, not both |
+| `constrained` | boolean |  | `true` | no | Constrain to Source: the curves stay an offset of the source; false: the same curves as plain, freely editable sketch geometry, without the offset's record, dimensions, helpers or tangents; with drawing_sketch give false, the only value taken there |
 | `construction` | boolean |  | `false` | no | Geometry Type: the curves made are construction geometry, which bounds no profile |
 | `corners` | one of `sharp`, `round` |  | `sharp` | no | The outer corners |
 | `direction` | one of `one_side`, `two_sides`, `symmetric` |  | `one_side` | no | two_sides: a second offset on the other side by distance2; symmetric: by the same distance |

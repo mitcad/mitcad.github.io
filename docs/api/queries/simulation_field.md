@@ -1,6 +1,6 @@
 # `simulation_field`
 
-Gives the outside of a solved study's mesh colored by a result, with the lowest and highest values, the probes labeled and, when asked, a section. For an airflow study: the pressure or the air's speed, also in a plane. For a thermal study over time: a chosen time, or when a temperature is reached.
+Gives the outside of a solved study's mesh colored by a result (a stress, a temperature, the air's speed or pressure), with the lowest and highest values, the probes labeled and, when asked, a section; a study solved over time at a chosen time.
 
 A query of [Simulation studies](../topics/simulation-studies.md). Asked as `{"query": "simulation_field", …}`.
 
@@ -23,6 +23,26 @@ The fields as the reference lists them; a blank Required means it does not say.
   "query": "simulation_field",
   "reach": 60,
   "study": "Cooling"
+}
+```
+
+```json
+{
+  "glyphs": true,
+  "grid": 10,
+  "mesh_edges": true,
+  "quantity": "von_mises",
+  "query": "simulation_field",
+  "study": "Bracket"
+}
+```
+
+```json
+{
+  "quantity": "von_mises",
+  "query": "simulation_field",
+  "so_far": true,
+  "study": "Pull"
 }
 ```
 

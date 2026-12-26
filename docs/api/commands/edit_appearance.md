@@ -15,6 +15,7 @@ A command of [Appearances](../topics/appearances.md). Run as `{"cmd": "edit_appe
 | `coat_roughness` | number |  |  | no | The clear coat's roughness, 0 to 1 |
 | `emission` | number |  |  | no | Emitted light, 0 to 1000 |
 | `emission_color` | array of number |  |  | no | The emitted light's colour: sRGB [r, g, b], each in [0, 1] |
+| `filament_rgba` | boolean |  |  | no | Whether a Bambu-family slicer gets the filament's colour with the opacity as its alpha (#RRGGBBAA); an imported #RRGGBBAA filament colour sets it. Left out: as it is (false for a new one: #RRGGBB) |
 | `id` | string |  |  | no | create: its id (letters, digits, _ and -; the next free custom<n> when left out); edit: the appearance changed (needed: the API refuses an edit without it) |
 | `ior` | number |  |  | no | The index of refraction, 1 to 5 |
 | `metalness` | number |  |  | no | Metalness, 0 to 1 |
@@ -53,5 +54,6 @@ undo step `Edit Appearance Red` unless nothing changes; the library's are refuse
 
 ## Also described in
 
+- [Translucent filament colours](../topics/translucent-filament-colours.md)
 - [Appearances](../topics/appearances.md)
 - [Appearances › Texture map sets](../topics/appearances.md#texture-map-sets)

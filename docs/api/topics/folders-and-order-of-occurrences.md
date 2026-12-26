@@ -16,7 +16,7 @@ An occurrence can be listed in a folder of its parent component's occurrences in
 - **Refused:** an empty name (`the folder name is empty`); an occurrence whose parent is linked from another file (its occurrences come from that file), and a rename of the folders of such a component's occurrences; a rename of a folder the component does not have (`Root has no folder Rails among its components`, `… among its bodies`), or to a name another of its folders of the same kind has (`… already has a folder named Profiles`).
 - **Reparenting** an occurrence (`reparent_occurrence`, Move to Component) leaves its folder: it comes into its new parent in none.
 - The `components` query lists `"folder"` on an occurrence in one (left out otherwise).
-- Several occurrences or bodies go into a folder by an array of these commands, one undo step (the application names it `Move 3 Components to Frame`; Ungroup on a folder's row is such an array with no `folder`, `Ungroup Frame`).
+- Several occurrences or bodies go into a folder by an array of these commands, one undo step (the application names it `Move 3 Components to Frame`; Dissolve Folder on a folder's row is such an array with no `folder`, `Dissolve Folder Frame`).
 - The application's browser lists a component's folders among its occurrences, before the occurrences in no folder, in the order of their first occurrences, each with its occurrences under it in the model's order; a folder's eye shows whether an occurrence in it is shown and shows or hides them all (their light bulbs, one undo step: `Hide Frame`; occurrences that follow Show When stay as they are).
 
 ## The order of occurrences among their siblings

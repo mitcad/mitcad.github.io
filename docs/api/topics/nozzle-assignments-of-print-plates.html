@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nozzle assignments of print plates – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.97.0</span></header>
+<main>
+<h1 id="nozzle-assignments-of-print-plates">Nozzle assignments of print plates</h1>
+<p>Without assignments the slicer chooses, by the project's own mode.</p>
+<ul>
+<li><strong>Whose:</strong> a plate's own, or, while the design has no print plates, those of the one build that an export of bodies makes. The first plate added takes over the build's; the last plate deleted gives its own back.</li>
+<li><strong>An assignment</strong> is <code>{&quot;material&quot;, &quot;appearance&quot;, &quot;nozzle&quot;, &quot;volume&quot;}</code>: the material by id (or name in a command); <code>appearance</code> (an id) only when it is for that one, left out for every appearance of the material without one of its own; <code>nozzle</code> from 1 to 16; <code>volume</code>, the nozzle's volume type by the slicer's number (0 standard, the default, 1 high flow, 2 hybrid, 3 TPU high flow; at most 15). They name filaments, not slots: an export numbers its filament slots by the bodies, and both lists follow.</li>
+<li><strong>Set</strong> with <code>edit_print_plate</code>'s <code>nozzles</code>, the whole list; <code>null</code> or <code>[]</code> clears it, and the project's own mode decides again. <code>plate</code> is left out only for the build of a design without plates, with <code>nozzles</code> alone. One undo step, <code>Set Nozzle Assignments of Vase</code> or <code>Clear Nozzle Assignments of Vase</code> (without <code>of</code> for the build). Refused: an unknown material or appearance, a filament listed twice, a number out of range.</li>
+<li><strong>Kept</strong> in the design file as <code>&quot;nozzle_assignments&quot;: [{&quot;plate&quot;, &quot;filaments&quot;: [assignment]}]</code> (<code>plate</code> left out for the build). A material deleted from the design takes its assignments along; one merged into another gives them to it.</li></ul>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;edit_print_plate&quot;, &quot;plate&quot;: &quot;Vase&quot;, &quot;nozzles&quot;: [{&quot;material&quot;: &quot;pla-white&quot;, &quot;nozzle&quot;: 1}, {&quot;material&quot;: &quot;pla-red&quot;, &quot;nozzle&quot;: 2, &quot;volume&quot;: 1}]}
+{&quot;cmd&quot;: &quot;edit_print_plate&quot;, &quot;plate&quot;: &quot;Vase&quot;, &quot;nozzles&quot;: null}
+{&quot;cmd&quot;: &quot;edit_print_plate&quot;, &quot;nozzles&quot;: [{&quot;material&quot;: &quot;pla-white&quot;, &quot;nozzle&quot;: 1}]}</code></pre>
+<p>The <code>print_plates</code> query gives a plate's <code>nozzles</code> (each assignment with the material's <code>name</code>, which a command does not take; the field is absent without any), the build's beside <code>plates</code>, and <code>printer_nozzles</code> when the design's printer has more than one. With <code>&quot;filaments&quot;: true</code> each plate (the answer itself without plates) also lists the filaments it prints with, in the order of their first use, then the assigned ones nothing there prints with: <code>{&quot;assignment&quot;, &quot;name&quot;, &quot;color&quot;, &quot;nozzle&quot;, &quot;volume&quot;, &quot;printed&quot;}</code>, <code>nozzle</code> and <code>volume</code> null without an assignment, <code>assignment</code> the fields that name the filament in one.</p>
+<p><strong>Import.</strong> <code>import_print_profile</code> of a Bambu Studio project reads each plate of <code>Metadata/model_settings.config</code> whose <code>filament_map_mode</code> is <code>Manual</code>: <code>filament_maps</code> (a nozzle per filament of the project) and <code>filament_volume_maps</code>; a number out of range is taken as the slicer takes it (nozzle 1, volume type 0). Into the design, with <code>choose</code>, plates that all assign alike go to the build, or to the design's one plate, in the import's undo step: <code>&quot;nozzle_assignments&quot;: {&quot;plate&quot;: id or null, &quot;nozzles&quot;}</code>. Plates that differ, a design of several plates and <code>choose</code> false change nothing and answer <code>{&quot;choose&quot;: [{&quot;number&quot;, &quot;name&quot;, &quot;nozzles&quot;}], &quot;message&quot;}</code>, each <code>nozzles</code> ready to set on a plate once it is chosen; the application asks for it. Into a library only the report's <code>left_out</code> names them.</p>
+<p><strong>Export.</strong> For Bambu Studio a plate with assignments has <code>filament_map_mode</code> <code>Manual</code>, <code>filament_maps</code> and <code>filament_volume_maps</code> in its <code>&lt;plate&gt;</code> block, an entry per filament slot of the file; the project's own <code>filament_map_mode</code> stays, as one text. The build of a design without plates gets one <code>&lt;plate&gt;</code> with these and its objects (<code>model_instance</code>); without assignments it has none, as before. An export of bodies from a design with plates takes the assignments of the plates they print on when those are alike. Warnings:</p>
+<ul>
+<li>a filament printed without a nozzle beside others that have one: sent to nozzle 1;</li>
+<li>assignments of other filaments than the bodies print with: not sent;</li>
+<li>a nozzle the printer does not have;</li>
+<li>bodies on plates that assign differently, sent without their plates: not sent;</li>
+<li>another slicer: not sent, only a Bambu Studio project keeps them.</li></ul>
+<p>No such run has been made yet.</p>
+<p>The sliced file's <code>Metadata/slice_info.config</code> gives each filament a <code>group_id</code>, the slicer's own number of a nozzle from 0, and each <code>&lt;nozzle&gt;</code> there names a number's extruder (<code>id</code>, and <code>extruder_id</code> from 1). On a printer with one nozzle per extruder a filament assigned by hand gets its nozzle's number less one, so <code>group_id</code> 0 for nozzle 1.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.97.0.</footer>
+</body>
+</html>

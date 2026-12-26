@@ -5,7 +5,7 @@
 `cam_setup_edit`'s `patterns` (a mill setup's, all of them; `[]` clears them): runs of the setup's operations cut again at more places of its work XY, several parts from one program. Each:
 
 - `name` ("Pattern"); `operations` (ids; they must stand together in the setup's list and are cut in its order; an operation is in one pattern only);
-- `kind` `{"type": "linear", "direction": [x, y] (default [1, 0]), "count" (default 2), "spacing"}` or `{"type": "grid", …, "direction2" (default [0, 1]), "count2", "spacing2"}` (directions not along each other; at most 1000 a direction, 10 000 copies; a spacing more than zero, at most 100 m; left out: the stock's size along the direction plus 10 mm);
+- `kind` `{"type": "linear", "direction": [x, y] (default [1, 0]), "count" (default 2), "spacing"}` or `{"type": "grid", …, "direction2" (default [0, 1]), "count2", "spacing2"}` (directions not along each other; at most 1000 a direction, 10 000 copies; a spacing more than zero, at most 100 m; left out: the stock's size along the direction plus 10 mm; a spacing's expression follows the rename of a parameter it names, and the toolpaths stay up to date);
 - `order`: `by_operation` (default, Order by Operation: each operation on every copy before the next, one tool change each), `preserve_order` (Preserve Order: every operation on one copy before the next copy) or `by_tool` (Order by Tool: as `by_operation`, the operations sorted by tool first as [Sort by Tool](../topics/cam-toolpath-patterns-and-sort-by-tool.md#sort-by-tool) sorts a setup's, never one ahead of what it depends on);
 - `skipped` (copy numbers; copy 1 is the operations as they are; copies are numbered along the first direction, row by row along the second), `suppressed`, `work_offsets`.
 

@@ -35,4 +35,5 @@ The fields as the reference lists them; a blank Required means it does not say.
 - [Clearance holes and recesses by screw size › Inch sizes](../topics/clearance-holes-and-recesses-by-screw-size.md#inch-sizes)
 - [Turn Threading from the thread table and the picked face](../topics/turn-threading-from-the-thread-table-and-the-picked-face.md)
 - [Parallel internal pipe threads Rp](../topics/parallel-internal-pipe-threads-rp.md)
+- [Finer ISO metric pitches of ISO 261 clause 5.4](../topics/finer-iso-metric-pitches-of-iso-261-clause-54.md)
 - [CAM: Thread Milling › A Thread Milling's kind](../topics/cam-thread-milling.md#a-thread-millings-kind)

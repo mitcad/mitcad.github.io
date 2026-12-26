@@ -38,7 +38,7 @@ The section below describes its fields.
 
 ## In the reference
 
-Fold bends a flat panel along a straight sketch line: the line's finite interval divides the panel into stationary material, a finite allowance strip and moving material.
+Fold bends a flat panel along a straight sketch line: the line's finite interval divides the panel into stationary material, a finite allowance strip and moving material. Board also folds along arcs: [along a curved line](../topics/insert-sheet-parts.md#sheet_fold-along-a-curved-line).
 
 ```json
 {"type":"sheet_fold","body":"F3.b0","panel":{"feature":"F3","slot":0},
@@ -51,6 +51,7 @@ Fold bends a flat panel along a straight sketch line: the line's finite interval
 |---|---|
 | `body`, `panel` | The sheet body and its flat panel. |
 | `line` | `{sketch, curve}`: a directed straight sketch line on the panel's front or back surface (on the back surface it lies across the thickness at the same place). |
+| `chain` | The further curves of a line of several, ids of the same sketch ([along a curved line](../topics/insert-sheet-parts.md#sheet_fold-along-a-curved-line)). |
 | `stationary_side` | `left` or `right` of the directed line, always given. |
 | `angle` | The signed angle, nonzero and at most 180 degrees. |
 | `position` | Where the bend lies against the line: `inside`, `outside`, `bend_line` (default), as a flange's position ([sheet_flange](../topics/feature-definitions.md#sheet_flange)). |

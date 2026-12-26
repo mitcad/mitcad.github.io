@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>.par, .psm and .asm import – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.97.0</span></header>
+<main>
+<h1 id="par-psm-and-asm-import">.par, .psm and .asm import</h1>
+<p>Geometry and structure only: no feature history.</p>
+<ul>
+<li><strong>Component:</strong> every solid and surface body as it was last saved, built by the B-rep builder of the imports (<code>build_xt_bodies</code>, as the <a href="../topics/xt-import.html">XT import</a>'s), one base feature named after the file. Each body has its name in the file, else the file's stem; its colour and its faces' other colours; a body hidden in the file is hidden. The material is set when MitCad has one of its name, else a warning names it. Sheet metal comes in as it is folded; a stored flat pattern is no second body.</li>
+<li><strong>Assembly:</strong> each linked file a component, imported once; a sub-assembly's components inside it; each reference an occurrence at its placement (metres become mm). Hidden references are hidden, suppressed ones left out. A placement that is not a move and a turn alone is left out with a warning. An assembly inside itself is left out there, with a warning. One undo step.</li>
+<li><strong>Linked files</strong> are found as a <code>.sldasm</code> assembly's: one chosen in <code>files</code>, else where it was saved, else from the assembly's folder as both were saved, else beside it, else by name in its folders and in <code>search_paths</code>. One that is not found is an empty component marked with its saved path, which <code>locate_missing_file</code> fills.</li>
+<li><strong>What does not come in</strong> is in <code>warnings</code>, each said once: the feature history, a flat pattern, the assembly's relationships, its own features; and by its name every body or file that does not read, and a see-through body, which comes in opaque.</li>
+<li><strong>Refused, in words:</strong> another kind of file with the ending, a family of assemblies, damaged or cut files, and a component whose file keeps changes later than its bodies (the bodies would be an older state). The import has been tested with files of version 219; where a file of another version does not read, the message names both versions.</li>
+<li><strong>Checks</strong> (<code>pass</code>). A component's (<code>checks</code>): bodies stored, every body built, every solid valid, each body's box holding its own geometry. An assembly's: no file missing or failed, no reference left out, every body built, every solid valid, and each component's bodies within the box the assembly stores for them (<code>boxes</code>: <code>compared</code>, <code>agree</code>).</li>
+<li><strong>Report</strong> (<code>report</code>), a component's: <code>file</code>, <code>format</code> (<code>par</code>, <code>psm</code>), <code>release</code>, <code>modeller_version</code>, <code>material</code>, <code>flat_pattern</code>, <code>bodies</code> (as the XT import's), <code>hidden_bodies</code>, <code>built_bounds</code>, <code>bounds</code>, <code>checks</code>, <code>pass</code>, <code>items</code>, <code>notices</code>, <code>warnings</code>, <code>seconds</code>. An assembly's: <code>file</code>, <code>format</code> (<code>asm</code>), <code>release</code>, <code>occurrences</code> (counts: <code>placed</code>, <code>hidden</code>, <code>suppressed</code> and those left out), <code>placements</code>, <code>files</code> (each linked file: how it was found, its outcome and its <code>report</code>), <code>parts</code> (<code>files</code>, <code>imported</code>, <code>missing</code>, <code>failed</code>), <code>assemblies</code>, <code>bodies</code> (<code>stored</code>, <code>built</code>, <code>solids</code>, <code>valid</code>), <code>boxes</code>, <code>pass</code>, <code>notices</code>, <code>warnings</code>, <code>seconds</code>. The command's result: <code>file</code>, <code>format</code>, <code>notices</code>, <code>report</code>.</li>
+<li><strong>Options:</strong> <code>text</code>, <code>report_path</code>, <code>search_paths</code> (<code>search</code>), <code>files</code> (a saved path or a file name to the file to use), <code>list_files</code> (an assembly's linked files and how each is found, importing nothing) and <code>own_folder</code> (linked files only from the assembly's own folder and the folders in it; the MCP server's <code>model_import</code> sets it).</li></ul>
+<p><code>mitcad-cli import-par &lt;file&gt; [--save] [--report] [--search &lt;folder&gt;] [--json] [--check]</code>; <code>--list-files</code>; <code>--write-test &lt;folder&gt;</code> writes the import's test files (<code>par_write_test_files</code>). File › Open and Import take <code>.par</code>, <code>.psm</code> and <code>.asm</code> in either case.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.97.0.</footer>
+</body>
+</html>

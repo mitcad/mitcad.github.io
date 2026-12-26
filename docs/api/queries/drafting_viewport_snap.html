@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.96.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.97.0</span></header>
 <main>
 <h1 id="drafting_viewport_snap"><code>drafting_viewport_snap</code></h1>
 <p>Gives the drafted item and its point that a click on a model space view of a sheet takes: the nearest end, middle, centre or insertion point of its 2D drafting, a block reference's too, and where that lies on the sheet.</p>
@@ -29,13 +29,13 @@
 <li>Refused for a view that shows no drafting.</li></ul>
 <h2 id="in-the-reference">In the reference</h2>
 <pre><code class="language-json">{&quot;query&quot;: &quot;drafting_viewport_snap&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;view&quot;: 2, &quot;at&quot;: [150, 120]}</code></pre>
-<p>The point of the drafting a click on a model space view takes, as a link's point does: the nearest end, middle, centre, quadrant, node, crossing or insertion point of the drafting it shows (the entities of block references too) within <code>aperture</code> paper millimetres (2 when left out). Answer: <code>entity</code> (the drafted item's handle; a block reference's own for a point of its block; <code>null</code> where nothing is near), <code>point</code> (the model space point, the drawing's unit), <code>at</code> (where it is on the sheet) and <code>snap</code> (its object snap). Refused for a view that shows no drafting.</p>
+<p>The point of the drafting a click on a model space view takes, as a link's point does: the nearest end, middle, centre, quadrant, node, crossing or insertion point of the drafting it shows (the entities of block references too, not those on a layer the view freezes) within <code>aperture</code> paper millimetres (2 when left out). Answer: <code>entity</code> (the drafted item's handle; a block reference's own for a point of its block; <code>null</code> where nothing is near), <code>point</code> (the model space point, the drawing's unit), <code>at</code> (where it is on the sheet) and <code>snap</code> (its object snap). Refused for a view that shows no drafting.</p>
 <p>A model space view is placed by one of its points too: <code>anchor</code> (<code>{&quot;model&quot;: [x, y], &quot;at&quot;: [x, y]}</code>) of <code>drafting_add_viewport</code> and <code>drafting_edit_viewport</code> puts that point of the model space on that sheet point, instead of the view's middle on <code>place</code> (<a href="../topics/2d-drafting-the-model-space-on-a-sheet.html">the model space on a sheet</a>). It places once: the view can be moved freely afterwards, unless an offset holds it.</p>
 <p>The application: app/COMMANDS.md.</p>
 <h2 id="also-described-in">Also described in</h2>
 <ul>
 <li><a href="../topics/leaders-and-offsets-between-a-sheets-views.html">Leaders and offsets between a sheet's views</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.96.0.</footer>
+<footer>Generated from the sources of MitCad 0.97.0.</footer>
 </body>
 </html>

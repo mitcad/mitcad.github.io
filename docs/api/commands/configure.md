@@ -44,6 +44,7 @@ The `configure` query takes one of its three forms: `library` with `component` o
 
 ## Also described in
 
+- [Queries](../topics/queries.md)
 - [Configurations: options, rows and rules › The table](../topics/configurations-options-rows-and-rules.md#the-table)
 - [Configurations: options, rows and rules › Open options of a closed table](../topics/configurations-options-rows-and-rules.md#open-options-of-a-closed-table)
 - [Configurations: options, rows and rules › Rules](../topics/configurations-options-rows-and-rules.md#rules)
@@ -58,3 +59,4 @@ The `configure` query takes one of its three forms: `library` with `component` o
 - [Component libraries › Configuration tables](../topics/component-libraries.md#configuration-tables)
 - [Component libraries › Library parts](../topics/component-libraries.md#library-parts)
 - [Component libraries › Parts cut to length](../topics/component-libraries.md#parts-cut-to-length)
+- [Modeled Threads of a library component](../topics/modeled-threads-of-a-library-component.md)

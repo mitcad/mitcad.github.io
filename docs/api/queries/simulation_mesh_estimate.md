@@ -1,6 +1,6 @@
 # `simulation_mesh_estimate`
 
-Tells before a study is meshed about how many elements its mesh sizes, or the sizes you ask about, give each body, how much memory the solve needs for them, and whether that fits in what the solver may use.
+Tells before a study is meshed about how many elements its mesh sizes, or the sizes you ask about, give each body, how much memory the solve needs and whether that fits; for a drop study also how long the solve takes.
 
 A query of [Simulation studies: load cases, forces by geometry, reactions and the mesh before the solve](../topics/simulation-studies-load-cases-forces-by-geometry-reactions-and-the-mesh-before-the-solve.md). Asked as `{"query": "simulation_mesh_estimate", …}`.
 
@@ -48,3 +48,4 @@ The fields as the reference lists them; a blank Required means it does not say.
 ## Also described in
 
 - [Simulation studies: load cases, forces by geometry, reactions and the mesh before the solve](../topics/simulation-studies-load-cases-forces-by-geometry-reactions-and-the-mesh-before-the-solve.md)
+- [Simulation studies: drop](../topics/simulation-studies-drop.md)

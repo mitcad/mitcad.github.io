@@ -33,7 +33,7 @@ MitCad's own component libraries can be for the subscribers of MitCad Cloud. Eve
 
 **MCP** reads the libraries on this computer only. Its refusal of a version that is not here names the subscription when the library needs one: `the library precision-pins v2.0.0 is not installed: install it in MitCad first, which needs a MitCad Pro or Enterprise subscription; the versions on this computer work without one`. The level is that of the library's newest version on this computer; without the library, a component of the design under its licence tells that a subscription is needed.
 
-**The licence** of these libraries is the MitCad Part Library Licence (`LicenseRef-MitCad-Part-Library-1.0`). Each component records it in its `library` record as any licence, linked or copied. `library_check` accepts it for a library; it warns of a component under it in another library, and of a component in such a library whose own licence asks something of the work it is in (only CC0-1.0, CC-BY-4.0, MIT, Apache-2.0 and CERN-OHL-P-2.0 are taken).
+**The licence** of these libraries is the MitCad Part Library Licence (`LicenseRef-MitCad-Part-Library-1.0`). Each component records it in its `library` record as any licence, linked or copied, for updates and `library_check`. A user has full rights to a component in a design of theirs, so the bill of materials (`parts_list`) names no licence for it; only the library, and its components on their own, are not passed on. `library_check` accepts it for a library; it warns of a component under it in another library, and of a component in such a library whose own licence asks something of the work it is in (only CC0-1.0, CC-BY-4.0, MIT, Apache-2.0 and CERN-OHL-P-2.0 are taken).
 
 **A design on a computer without the library** keeps the bodies saved in it, and `update_links` says so: `<component>: its library is not on this computer; it keeps the bodies saved with the design`.
 
@@ -48,11 +48,11 @@ MitCad's own component libraries can be for the subscribers of MitCad Cloud. Eve
   "name": "ISO 2338 M10x20", "version": "v1.0.0 (3f9a2c1)",
   "license": "LicenseRef-MitCad-Part-Library-1.0",
   "license_name": "MitCad Part Library Licence 1.0",
-  "license_note": "Use it in your designs, …",
+  "license_note": "Use the components in your designs with no conditions; …",
   "url": "https://cloud.mitcad.org/libraries/precision-pins", "subscriber": true}]}
 ```
 
-`publish` (documents.md) takes the same `designs` and tells MitCad Cloud which components of its libraries they use; the publication's `subscriber_parts` name those that keep their own licence.
+`publish` (documents.md) takes the same `designs` and tells MitCad Cloud which components of its libraries they use, for its counts; the publication's `subscriber_parts` are those of closed libraries.
 
 **Versions of MitCad without this** never list these libraries, as they do not send `subscriber`. A version they ask for all the same (Get Missing Libraries of a design with such a part, a newer version of a library on the computer) is refused with "You do not have the right for this."; nothing is downloaded, and the libraries on the computer stay. A design with such a part opens in them, with the licence shown by its id and without a note.
 

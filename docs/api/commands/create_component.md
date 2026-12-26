@@ -57,4 +57,5 @@ component, occurrence, name; placed_in, instead_of and placement_warning when it
 - [Movement levels of components](../topics/movement-levels-of-components.md)
 - [Ground first component](../topics/ground-first-component.md)
 - [The first inserted occurrence grounded](../topics/the-first-inserted-occurrence-grounded.md)
+- [When components were made and copied](../topics/when-components-were-made-and-copied.md)
 - [Visibility and display › New content under hidden parents and in an isolation](../topics/visibility-and-display.md#new-content-under-hidden-parents-and-in-an-isolation)

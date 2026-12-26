@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulation studies: drop – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.97.0</span></header>
+<main>
+<h1 id="simulation-studies-drop">Simulation studies: drop</h1>
+<p>A study of the kind <code>drop</code> lets its bodies fall on a hard floor, or strikes them with a hard ball, and solves what happens in time with their inertia. <code>add_simulation_study</code> and <code>edit_simulation_study</code> take its settings as <code>drop</code>; the whole object replaces the study's:</p>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;add_simulation_study&quot;, &quot;kind&quot;: &quot;drop&quot;, &quot;bodies&quot;: [&quot;Case&quot;],
+ &quot;materials&quot;: [{&quot;body&quot;: &quot;Case&quot;, &quot;material&quot;: &quot;abs&quot;}], &quot;mesh&quot;: {&quot;max_size&quot;: 3},
+ &quot;drop&quot;: {&quot;height&quot;: 1000, &quot;first&quot;: {&quot;vertices&quot;: [&quot;V{F1:side0|F1:side3|F1:top}&quot;]}}}</code></pre>
+<div class="table"><table>
+<thead><tr><th>Field</th><th></th></tr></thead>
+<tbody>
+<tr><td><code>height</code> or <code>speed</code></td><td>what is fallen, in mm, or the speed at the impact, in m/s (at most 1000): the bodies', or the ball's. One of them is needed</td></tr>
+<tr><td><code>direction</code> or <code>first</code></td><td>the way down as a vector, or the one face, edge or corner that hits first (<code>{&quot;faces&quot;: […]}</code>, <code>{&quot;edges&quot;: […]}</code>, <code>{&quot;vertices&quot;: […]}</code>): the bodies fall square onto a face, and with their center of mass above an edge or a corner. Without either the way down is −Z. What cannot hit first, because another part of the bodies is lower then, is refused by the solve</td></tr>
+<tr><td><code>friction</code></td><td>the coefficient on the floor and between bodies without a contact of their own; 0.3</td></tr>
+<tr><td><code>ball</code></td><td><code>{&quot;mass&quot;: kg, &quot;diameter&quot;: mm, &quot;at&quot;: {&quot;faces&quot;: […]}, &quot;point&quot;: [x, y, z], &quot;direction&quot;: [x, y, z]}</code>: a hard ball flies into the bodies, which rest. <code>mass</code> is needed, and <code>at</code> (a face, an edge or a corner, hit in its middle) or <code>point</code>; with a face, <code>point</code> chooses the place on it. Without <code>diameter</code> it is a steel ball's, without <code>direction</code> it flies square into the surface. A struck study may have supports, and has a floor only when <code>direction</code> or <code>first</code> is given</td></tr>
+<tr><td><code>time</code></td><td>the time solved, in s; without it, it is found from the size, the speed and the materials, and the solve ends when the impact is over</td></tr>
+<tr><td><code>mass_scaling</code></td><td>a time step in s: elements that need a shorter one are made heavier. Without it no mass is added</td></tr>
+<tr><td><code>frames</code></td><td>the moments kept, 1 to 400; 40</td></tr>
+<tr><td><code>bodies</code></td><td>what a body does past its elastic limit where that is not its material's own: <code>{&quot;body&quot;: uid}</code> with <code>elastic: true</code>, or <code>tangent_modulus</code> (MPa, and <code>yield_strength</code> when not the material's), or <code>curve</code> (<code>[[strain, MPa], …]</code>); <code>breaking_strain</code> or <code>never_breaks: true</code>; <code>rate: {&quot;coefficient&quot;: C, &quot;reference&quot;: 1/s}</code>, by which the yield stress grows with the speed of straining (<code>1 + C ln(rate / reference)</code>)</td></tr>
+</tbody></table></div>
+<p><strong>Materials.</strong> Every body needs its density. A body yields along its material's <code>stress_strain_curve</code> and breaks at its <code>elongation</code>; a material without a curve is calculated as elastic, one without an elongation as never breaking, and the effect of the speed of straining is left out unless <code>rate</code> gives it. <code>simulation_check</code> says each of these in its <code>notes</code>, and <code>simulation_studies</code> has them as <code>drop_bodies</code> (<code>name</code>, <code>law</code>: <code>elastic</code>, <code>bilinear</code> or <code>curve</code>, <code>from_material</code>, <code>breaking_strain</code>, <code>breaking_from_material</code>, <code>rate</code>, and <code>problem</code> when the law cannot be used).</p>
+<p><strong>Contacts</strong> are those of a static study: bonded, or touching with friction. Bodies without one touch each other with the study's <code>friction</code>. Loads and load cases are not used, beams, shells and bolts refused; a falling study with a support is a problem of the check, since a held body does not fall.</p>
+<p><strong>How long it takes</strong> is told before the solve: <code>simulation_mesh_estimate</code> has <code>solve</code>: <code>end</code> (s), <code>step</code> (s), <code>steps</code>, <code>linear_elements</code>, <code>seconds</code> and <code>in_words</code> (&quot;12 min&quot;); null for other studies.</p>
+<p><strong>The results</strong> (<code>solve_simulation_study</code>, <code>simulation_results</code>) have <code>&quot;analysis&quot;: &quot;drop&quot;</code> and <code>drop</code>:</p>
+<ul>
+<li><code>end</code>, <code>planned</code> (the time that would have been solved; the solve ends earlier when the impact is over), <code>automatic</code>, <code>touched</code> (the first moment of contact, null for none), <code>touching_at_end</code>, <code>steps</code>, <code>shortest_step</code>, <code>seconds</code> and <code>estimated_seconds</code>;</li>
+<li><code>highest_stress</code>: the highest von Mises stress of the whole time with <code>value</code>, <code>at</code>, <code>body</code> and <code>time</code>: at each place that of the most stressed element around it. A chosen moment shows the mean of those elements, which is lower;</li>
+<li><code>bodies</code>: for each <code>name</code>, <code>mass</code> (kg), <code>highest_stress</code>, <code>yield_strength</code>, <code>tensile_strength</code>, <code>passes_yield_strength</code>, <code>passes_tensile_strength</code>, <code>plastic_strain</code>, <code>permanent_displacement</code>, <code>deceleration</code> (g, of its center of mass), <code>broken_elements</code>, and how it was calculated (<code>elastic</code>, <code>breaks</code>, <code>follows_strain_rate</code>);</li>
+<li><code>floor_force</code>, <code>ball_force</code> (N): the highest with its <code>time</code>, null for none;</li>
+<li><code>curves</code>: <code>times</code> with <code>floor_force</code>, <code>ball_force</code>, <code>support_force</code>, <code>decelerations</code> (by body) and <code>energies</code>;</li>
+<li><code>energies</code> at the end (J): <code>motion</code>, <code>elastic</code>, <code>plastic</code>, <code>wave_damping</code>, <code>floor</code>, <code>friction</code>, <code>contact</code>, <code>gravity</code> and <code>missing</code>. <code>energy_error</code> is the largest share that was missing at any time: the solve's check of itself;</li>
+<li><code>mass</code> and <code>added_mass</code> (kg); <code>times</code>, the moments kept.</li></ul>
+<p><code>warnings</code> says in sentences what yields, breaks or passes its tensile strength, that a body calculated as elastic passed its yield strength, that nothing was touched or that the time was too short, more than 5 % of missing energy, and the mass that mass scaling added.</p>
+<p>The load cases are <code>Highest stress</code> (each place's own highest over the time) and <code>End</code>. <code>simulation_field</code> and <code>simulation_results</code> take <code>time</code> (s) for the nearest kept moment; the field then has <code>time</code> and <code>end</code>, its deformation drawn at its true size, and the elements broken by then are gone from the surface. The quantity <code>permanent_displacement</code> is the shape the bodies are left with. A probe (<code>at</code>) has <code>over_time</code>: <code>displacement</code>, <code>von_mises</code> and <code>plastic_strain</code> at each moment kept. <code>solve_simulation_study</code> writes the moment <code>time</code> to its <code>vtk</code> file. The report has the fall, the bodies, the energies and the forces over time.</p>
+<p><strong>What the two queries give by the kind of study.</strong> <code>simulation_results</code> gives the load cases' numbers of a static study; flow, propeller, pump, aircraft and vibration studies give their own numbers instead, a thermal study over time its probes' curves, and a drop study its forces, decelerations and energies over time. <code>simulation_field</code> colors the bodies by a result; for an airflow study by the pressure or the air's speed, also in a plane, for a thermal study over time at a chosen time or by when a temperature is reached, for a vibration study at a frequency and a phase, and for a drop study at a chosen time or by the shape it leaves.</p>
+<p>Sections and iso-surfaces still show broken elements. The method, its limits and its measured cases: core/fea, &quot;Impact&quot;.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.97.0.</footer>
+</body>
+</html>

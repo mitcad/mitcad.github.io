@@ -35,6 +35,7 @@ The reference's text below describes its fields.
 - `time` (seconds, any clock that only goes forward): the pointer's clock; resting on a snap point acquires it for tracking. Left out, nothing is acquired or released.
 - `base`, `snap` and `tracking` (the step's base point, an override and temporary tracking points) are read from the command line while a command runs on that drawing and space; given, they replace them.
 - Answer: `point` (where a click lands), `snap` (the object snap that holds) or `guide` (`polar`, `ortho`, `tracking`, `grid`; neither for a free point), `entities` (the handles it is on), `lines` (the guide, extension, parallel, perpendicular and tangent lines, `from` and `to`), `distance` and `angle` from the base point (radians), `hint` (in English, the guide's distance and angle in the drawing's formats: `Polar: 100.5000 < 0°`), `acquired` (the tracking points, `at` and `snap`) and `looked_at` (how many entities were tested).
+- Only what is drawn is snapped to: not an invisible entity, one whose layer is off or frozen (in a block too), nor the reference a block is edited in place through. A locked layer's entities are snapped to.
 - The acquired points are kept per drawing and space for the session, not saved.
 
 ## Also described in

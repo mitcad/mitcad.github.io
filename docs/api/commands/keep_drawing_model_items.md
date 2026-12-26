@@ -38,3 +38,4 @@ A command of [The model's items in drawing views](../topics/the-models-items-in-
 
 - [The model's items in drawing views](../topics/the-models-items-in-drawing-views.md)
 - [Annotations on drawing views › Hole callouts on drawing views](../topics/annotations-on-drawing-views.md#hole-callouts-on-drawing-views)
+- [Annotations on drawing views › Colours, letters and hidden annotations](../topics/annotations-on-drawing-views.md#colours-letters-and-hidden-annotations)

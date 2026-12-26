@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.96.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.97.0</span></header>
 <main>
 <h1 id="a-design-opened-with-its-links-as-saved-and-each-steps-answer-of-a-script">A design opened with its links as saved, and each step's answer of a script</h1>
 <p><code>mitcad-cli info</code> and <code>mitcad-cli run --open</code> open a design as the application does: the linked components read their files again (<code>update_links</code> with the design's folder as <code>base</code>), so a component whose file changed takes it, with a warning &quot;… is updated from …&quot;, before <code>run</code>'s script and its <code>--query</code>; that is the default. With <code>--keep-links</code> the opening leaves the links as the design saved them; the rest of the opening (recompute, BUILD connectors, the result store) is the same. The design then answers what is pending:</p>
@@ -24,6 +24,6 @@ mitcad-cli run hold.json --open asm.mitcad --keep-links --answers answers.json
 # answers.json: [{&quot;updated&quot;: [&quot;C1&quot;], &quot;held&quot;: true, &quot;broken&quot;: [{&quot;kind&quot;: &quot;joint&quot;, ...}], ...}]</code></pre>
 <p><code>--keep-links</code> and <code>--answers</code> are <code>mitcad-cli</code>'s only: the application's opening follows the links, and MCP does not run these file reads.</p>
 </main>
-<footer>Generated from the sources of MitCad 0.96.0.</footer>
+<footer>Generated from the sources of MitCad 0.97.0.</footer>
 </body>
 </html>

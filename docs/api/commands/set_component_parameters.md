@@ -10,6 +10,7 @@ A command of [Options of inserted components](../topics/options-of-inserted-comp
 |---|---|---|---|---|---|
 | `component` | string |  |  | no | The component: its uid (C2; C0 the root) or name |
 | `config` | string |  |  | no | Another configuration row to start from (not for a BUILD part: build_edit sets its row) |
+| `modeled_threads` | boolean |  |  | no | A library component's threads modeled (true) or thread data only (false); left out: as they are. For a component whose configure answer has modeled_threads other than null |
 | `occurrence` | string |  |  | no | One occurrence of the component only (uid, name or path); component may then be left out |
 | `parameters` | object |  | `{}` | no | {option: an expression of this design's parameters or a number; true or false for a boolean option}; null removes the component's own value, so the configuration row's holds |
 
@@ -33,6 +34,14 @@ A command of [Options of inserted components](../topics/options-of-inserted-comp
   "parameters": {
     "length": "800 mm"
   }
+}
+```
+
+```json
+{
+  "cmd": "set_component_parameters",
+  "component": "ISO 4762 M6x20",
+  "modeled_threads": true
 }
 ```
 
@@ -75,5 +84,6 @@ component, name, part, moves, refused and its options as the library_parts query
 - [Component libraries › Materials of inserted components](../topics/component-libraries.md#materials-of-inserted-components)
 - [Component libraries › Standards and suppliers of library rows](../topics/component-libraries.md#standards-and-suppliers-of-library-rows)
 - [Placing on a hole frame](../topics/placing-on-a-hole-frame.md)
+- [Modeled Threads of a library component](../topics/modeled-threads-of-a-library-component.md)
 - [BUILD: profile assemblies › A part's automatic name](../topics/build-profile-assemblies.md#a-parts-automatic-name)
 - [Text options of a placed part](../topics/text-options-of-a-placed-part.md)

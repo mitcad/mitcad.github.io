@@ -28,7 +28,7 @@ The fields as the reference lists them; a blank Required means it does not say.
 
 ## Result
 
-into the design (one undo step `Import Print Settings plate.3mf`): `printers`, `processes` (`id`, `name`), `materials` (`id`, `name`: a name the design already holds is numbered, `PLA (2)`, `PLA (3)`, ...; `colour`: its appearance's `#RRGGBB`; `source`: the file it came from), `chosen`; into a library: `items` (`kind`, `id`, `name`, `version`, `path`); both `dialect` and `report`: `mapped`, `mapped_keys`, `kept`, `kept_keys`, `left_out`, `problems`, `log`
+into the design (one undo step `Import Print Settings plate.3mf`): `printers`, `processes` (`id`, `name`), `materials` (`id`, `name`: a name the design already holds is numbered, `PLA (2)`, `PLA (3)`, ...; `colour`: its appearance's `#RRGGBB`, or `#RRGGBBAA` for one kept with its alpha; `source`: the file it came from), `chosen`, `nozzle_assignments` (a project whose plates assign nozzles by hand: [Nozzle assignments of print plates](../topics/nozzle-assignments-of-print-plates.md)); into a library: `items` (`kind`, `id`, `name`, `version`, `path`); both `dialect` and `report`: `mapped`, `mapped_keys`, `kept`, `kept_keys`, `left_out`, `problems`, `log`
 
 ## Refusals and errors
 
@@ -57,3 +57,4 @@ A 3MF project's settings into the design, and a filament preset of an installed 
 - [Print profiles › Import from a slicer](../topics/print-profiles.md#import-from-a-slicer)
 - [Purge volumes](../topics/purge-volumes.md)
 - [A filament's variants per printer and nozzle](../topics/a-filaments-variants-per-printer-and-nozzle.md)
+- [Nozzle assignments of print plates](../topics/nozzle-assignments-of-print-plates.md)

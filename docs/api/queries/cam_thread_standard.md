@@ -31,4 +31,5 @@ A standard thread's numbers as Threading's panel fills them: `designation`, `for
 
 ## Also described in
 
+- [Finer ISO metric pitches of ISO 261 clause 5.4](../topics/finer-iso-metric-pitches-of-iso-261-clause-54.md)
 - [CAM: Thread Milling › A Thread Milling's kind](../topics/cam-thread-milling.md#a-thread-millings-kind)

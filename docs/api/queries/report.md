@@ -38,7 +38,7 @@ No fields.
 - [Import and export › .3dm import](../topics/import-and-export.md#3dm-import)
 - [Import and export › .sldprt and .sldasm import](../topics/import-and-export.md#sldprt-and-sldasm-import)
 - [XT import](../topics/xt-import.md)
+- [.par, .psm and .asm import](../topics/par-psm-and-asm-import.md)
 - [Print profiles › Import from a slicer](../topics/print-profiles.md#import-from-a-slicer)
 - [Simulation studies: Show Mesh, markers and the report](../topics/simulation-studies-show-mesh-markers-and-the-report.md)
 - [Simulation studies: propeller performance](../topics/simulation-studies-propeller-performance.md)
-- [Simulation studies: aerodynamics of an aircraft](../topics/simulation-studies-aerodynamics-of-an-aircraft.md)

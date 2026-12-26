@@ -30,6 +30,13 @@ The fields as the reference lists them; a blank Required means it does not say.
 }
 ```
 
+```json
+{
+  "query": "feature",
+  "uid": "F12"
+}
+```
+
 ## Result
 
 `uid`, `name`, `type`, `suppressed`, `status`, `error` (only a failure), `level`, `notices` (when any), `visible`, `visible_set`, `warnings` (when any; also as notices), `import` (the import note, when any), `missing_profiles` (when any: the `profiles` references of its definition that no region of their sketch shares a curve with any more, `{"sketch", "region"}`; an edit panel leaves them out), `def` (parameters by name)
@@ -54,5 +61,5 @@ The fields as the reference lists them; a blank Required means it does not say.
 - [Sketch commands › Texts in exported files](../topics/sketch-commands.md#texts-in-exported-files)
 - [Sketch queries › The sketch query](../topics/sketch-queries.md#the-sketch-query)
 - [A sketch's plane, read alone](../topics/a-sketchs-plane-read-alone.md)
+- [Airfoils in a sketch › An airfoil from a file](../topics/airfoils-in-a-sketch.md#an-airfoil-from-a-file)
 - [Feature definitions › reference_faces, reference_edges › Linked and detached references](../topics/feature-definitions.md#linked-and-detached-references)
-- [Profiles › Profile references after a sketch change](../topics/profiles.md#profile-references-after-a-sketch-change)

@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.96.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.97.0</span></header>
 <main>
 <h1 id="make_simulation_topology_body"><code>make_simulation_topology_body</code></h1>
 <p>Makes a topology study's optimised shape a solid body of the design: its current results' densities as a surface at the threshold, smoothed, added as a mesh body and converted to a solid (Convert Mesh, Faceted solid), which hides the mesh body. One undo step.</p>
@@ -30,13 +30,13 @@
 <p><code>mesh_feature</code>, <code>feature</code>, <code>body</code>, <code>body_name</code>, <code>triangles</code>, <code>volume</code>, <code>dropped</code>; undo step <code>Make Body from Arm</code></p>
 <h2 id="refusals-and-errors">Refusals and errors</h2>
 <ul>
-<li>Refused in words without current results, with no material above the threshold, or when the conversion fails (then nothing changes).</li></ul>
+<li>Refused in words without current results, with no material above the threshold, or when the conversion fails; then, and when it is cancelled, the design, Undo and Redo are as before the command.</li></ul>
 <h2 id="in-the-reference">In the reference</h2>
-<p><code>make_simulation_topology_body</code> takes the study's current results' shape, adds it as a mesh body (a base feature <code>Arm Shape</code>, body <code>Arm Mesh</code>) and converts it to a solid with Convert Mesh's Faceted solid (feature <code>Arm Body</code>, vertices welded within a thousandth of a voxel), which hides the mesh body; both in one undo step. Refused in words without current results, with no material above the threshold, or when the conversion fails (then nothing changes).</p>
+<p><code>make_simulation_topology_body</code> takes the study's current results' shape, adds it as a mesh body (a base feature <code>Arm Shape</code>, body <code>Arm Mesh</code>) and converts it to a solid with Convert Mesh's Faceted solid (feature <code>Arm Body</code>, vertices welded within a thousandth of a voxel), which hides the mesh body; both in one undo step. Refused in words without current results, with no material above the threshold, or when the conversion fails; then, and when it is cancelled, the design, Undo and Redo are as before the command.</p>
 <h2 id="also-described-in">Also described in</h2>
 <ul>
 <li><a href="../topics/topology-studies.html">Topology studies</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.96.0.</footer>
+<footer>Generated from the sources of MitCad 0.97.0.</footer>
 </body>
 </html>

@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.96.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.97.0</span></header>
 <main>
 <h1 id="cam-trace">CAM: Trace</h1>
 <p><code>{&quot;type&quot;: &quot;trace&quot;, &quot;sideways&quot;: &quot;off&quot; | &quot;left&quot; | &quot;right&quot;, &quot;axial_offset&quot;, &quot;line_width&quot;, &quot;one_way&quot;, &quot;repeat&quot;, &quot;preserve_order&quot;}</code>, mills only: the tool along lines, open or closed (docs/cam.md &quot;Trace&quot;). Every field may be left out: <code>sideways</code> is then <code>off</code> (the tool's center on the line), the others none and false.</p>
@@ -15,13 +15,13 @@
 <li>Inputs: sketch <code>curves</code>, model <code>edges</code>, a <code>face</code>'s or <code>region</code>'s outlines, a whole <code>sketch</code> (its curves that are not construction, open ones too, and its texts), a whole sketch text (the region <code>r{t&lt;n&gt;}</code>) and a typed <code>text</code>, as a V-Carve's. Every line must be level in the work; each is cut from its own height.</li>
 <li><code>sideways</code>: <code>left</code> and <code>right</code> stand beside the line by the tool's radius, seen the way it is drawn, with a flat or bull nose end mill.</li>
 <li>The depth: <code>depths.bottom</code> for every line; else <code>line_width</code> (a V-bit's only, more than its tip's width and at most its diameter), moved by the <code>axial_offset</code>, or the <code>axial_offset</code> alone (below the line when less than 0). None of them: 0.2 mm below a line on the stock's or the part's top and below a text, a V-bit as deep as a 0.3 mm wide line needs; on the line itself elsewhere. <code>line_width</code> beside <code>depths.bottom</code> is refused.</li>
-<li><code>depths.step_down</code> one pass when left out, at most the flutes. <code>one_way</code> true: every pass the way the line is drawn (false: back and forth along an open line). <code>repeat</code> 0 to 20 more passes at the full depth. <code>order_by_depth</code> true: every line at one depth before the next. <code>preserve_order</code> true: the lines in the order of the inputs.</li>
+<li><code>depths.step_down</code> left out: the tool's diameter, or its flutes when they are shorter. <code>one_way</code> true: every pass the way the line is drawn (false: back and forth along an open line). <code>repeat</code> 0 to 20 more passes at the full depth. <code>order_by_depth</code> true: every line at one depth before the next. <code>preserve_order</code> true: the lines in the order of the inputs.</li>
 <li><code>tangential_extension</code>: past both ends of an open line. <code>entry</code>: a plunge or a ramp, no helix. No <code>stepover</code>, <code>stock_to_leave</code>, <code>tabs</code> or <code>lead</code>.</li>
 <li><code>cam_operation_auto</code> gives <code>trace_line_width</code>, <code>trace_axial_offset</code> and <code>trace_depth</code> (below the line) with the source <code>set</code> or <code>default</code>, and <code>bottom</code> with the source <code>lines</code>, or <code>lines_by_line</code> as <code>{min, max}</code> when the lines differ.</li>
 <li>Its notes (<code>cam_generate</code>'s <code>notes</code>) tell of an outline font cut round both sides of its strokes, of letters whose lines run together, of lines at or over Top and of a cut deeper than the flutes.</li>
 <li>The speeds and feeds calculator works a Trace out as a slot, a V-bit's as wide as the mean of its tip's width and the line's.</li></ul>
 <pre><code class="language-json">{&quot;cmd&quot;: &quot;cam_operation_add&quot;, &quot;setup&quot;: 1, &quot;operation&quot;: {&quot;kind&quot;: {&quot;type&quot;: &quot;trace&quot;, &quot;line_width&quot;: 0.4}, &quot;tool&quot;: 3, &quot;inputs&quot;: [{&quot;kind&quot;: &quot;curves&quot;, &quot;sketch&quot;: &quot;F2&quot;, &quot;curves&quot;: [&quot;c1&quot;, &quot;c2&quot;]}]}}</code></pre>
 </main>
-<footer>Generated from the sources of MitCad 0.96.0.</footer>
+<footer>Generated from the sources of MitCad 0.97.0.</footer>
 </body>
 </html>

@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.96.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.97.0</span></header>
 <main>
 <h1 id="cam-the-y-axis-and-the-b-head-on-a-lathe">CAM: the Y axis and the B head on a lathe</h1>
 <p>A lathe whose turret moves in Y (<code>axes.y</code>) mills on planes; one with a milling head that tilts about Y (<code>axes.b</code>) also on tilted planes. Both need the C axis and live tools (<a href="../topics/cam-live-tools-on-a-lathes-c-axis.html">CAM: live tools on a lathe's C axis</a>). The design is docs/cam.md, &quot;The Y axis, the B head and the sub-spindle&quot;.</p>
@@ -20,6 +20,6 @@
 <li><strong><code>cam_post</code>:</strong> a plane: <code>G0 C</code> with <code>c_clamp</code>, then <code>G17</code> (B 0: X a diameter, Y, Z; arcs with I and J) or <code>G19</code> (B 90: Y, Z, X the depth as a diameter; arcs with J and K) with G0 to G3, <code>G18</code> after; a tilted plane: <code>b_unclamp</code>, <code>G68.2 X0. Y0. Z0. I90. J&lt;b&gt; K-90.</code>, <code>G53.1</code>, <code>b_clamp</code>, X, Y and Z in its frame, <code>G69</code>, <code>G18</code>; a tool in the head elsewhere first <code>G0 B</code> between the clamp codes. Drilling with <code>canned_cycles</code>: <code>G83 X Y Z R (Q) F</code> (<code>G87 Z Y X …</code> across). The program check reads them back (<code>live_moves</code> of <code>mode</code> <code>plane</code> with <code>y</code>, or <code>tilted</code>) and refuses a Y move while the main spindle turns, <code>G68.2</code> without its six words, <code>G53.1</code> without it, a tool change or the end in it, a cut from an unknown place, the sub-spindle's or the head's axis in a block with the tool's.</li>
 <li><strong><code>cam_simulate</code>:</strong> <code>live</code> has a group per plane (<code>side</code> as above, its map the turned stock seen along the tool), and <code>solid</code> the whole program cut out of the bar in 3D: <code>{step, cubes, initial, volume, milled, left, gouge (mm³), gouges [{at, model}], rapid_cuts [{message, operation (id), at, model}], mesh {vertices (x, y, z in the design), triangles (three vertex indices each)}}</code>.</li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.96.0.</footer>
+<footer>Generated from the sources of MitCad 0.97.0.</footer>
 </body>
 </html>

@@ -11,6 +11,7 @@ A command of [Drawings in the design](../topics/drawings-in-the-design.md). Run 
 | `annotations` | object |  |  | no | What the sheet works out by itself |
 | `component` | string |  |  | no | The component (uid or name); the root's when left out |
 | `decimals` | integer |  |  | no | The decimals of its dimensions and annotations without their own |
+| `dimension_color` | one of `red`, `yellow`, `green`, `cyan`, `blue`, `magenta`, `gray`, `null` |  |  | no | New Dimension Color: the color of dimensions added without their own; the template's when left out, null for none |
 | `layout` | object |  |  | no | export_drawing's options and bodies: its sheets laid out as File > Export Drawing does (the root's drawings only) (model_reference {"section": "Drawings in the design"}) |
 | `name` | string |  |  | no | Its name; default the next Drawing<n> |
 | `orientation` | one of `landscape`, `portrait` |  |  | no | The sheet's orientation |

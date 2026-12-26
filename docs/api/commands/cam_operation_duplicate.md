@@ -1,6 +1,6 @@
 # `cam_operation_duplicate`
 
-Copies a CAM operation with its values and references right after it in its setup (or into another setup at index, checked as a move into it is: its tool on that machine, the flips), named with the next free number (" (2)", " (3)"…) and not generated yet.
+Copies a CAM operation with its values and references right after it in its setup (or into another setup at index, checked as a move into it is: its tool on that machine, the flips), named with the next free number (" (2)", " (3)"…) and not generated yet. A rest machining after a chosen operation and a V-Carve Clearance follow the same operation as the original; in another setup they follow none (cam_operations_paste copies several that follow each other), nor does a turning operation its points profile.
 
 A command of [CAM: setups, operations and machines › CAM setup and operation commands](../topics/cam-setups-operations-and-machines.md#cam-setup-and-operation-commands). Run as `{"cmd": "cam_operation_duplicate", …}`.
 
@@ -40,3 +40,5 @@ operation (the copy's id).
 
 - [CAM: setups, operations and machines › Duplicating an operation](../topics/cam-setups-operations-and-machines.md#duplicating-an-operation)
 - [CAM: toolpath patterns and Sort by Tool › Toolpath patterns](../topics/cam-toolpath-patterns-and-sort-by-tool.md#toolpath-patterns)
+- [CAM: points profiles for turning › Operations that follow a points profile](../topics/cam-points-profiles-for-turning.md#operations-that-follow-a-points-profile)
+- [CAM: Copies of operations and setups](../topics/cam-copies-of-operations-and-setups.md)

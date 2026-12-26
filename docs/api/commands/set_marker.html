@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.96.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.97.0</span></header>
 <main>
 <h1 id="set_marker"><code>set_marker</code></h1>
 <p>Moves the timeline marker: the features from position on are rolled back.</p>
@@ -17,6 +17,7 @@
 <thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
 <tbody>
 <tr><td><code>position</code></td><td>integer</td><td></td><td></td><td>yes</td><td>The number of features before the marker</td></tr>
+<tr><td><code>entries</code></td><td>integer</td><td></td><td></td><td>no</td><td>Of the timeline's entries (made and copied components) at that position, how many are before the marker, so that what is added next goes between two of them; all when left out. Not with temporary, hold_results or hold_placements</td></tr>
 <tr><td><code>hold_placements</code></td><td>boolean</td><td></td><td><code>false</code></td><td>no</td><td>For a sketch edit, with what hold_results does: the occurrences are shown where they were before the move until the marker leaves the sketch, also those only a rolled-back joint places</td></tr>
 <tr><td><code>hold_results</code></td><td>boolean</td><td></td><td><code>false</code></td><td>no</td><td>For a sketch edit: the results of the features rolled back stay in memory until the marker is back where it was, so moving it back evaluates none of them again</td></tr>
 <tr><td><code>temporary</code></td><td>boolean</td><td></td><td><code>false</code></td><td>no</td><td>For a command's preview only: no undo step, no new revision; the marker must be put back before anything is committed or saved</td></tr>
@@ -24,6 +25,11 @@
 <h2 id="example">Example</h2>
 <pre><code class="language-json">{
   &quot;cmd&quot;: &quot;set_marker&quot;,
+  &quot;position&quot;: 2
+}</code></pre>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;set_marker&quot;,
+  &quot;entries&quot;: 1,
   &quot;position&quot;: 2
 }</code></pre>
 <h2 id="in-the-reference">In the reference</h2>
@@ -35,8 +41,9 @@
 <li><a href="../topics/commands.html#timeline-and-parameters">Commands › Timeline and parameters</a></li>
 <li><a href="../topics/sketch-wide-behaviour.html#a-sketch-edits-rolled-back-results-held">Sketch-wide behaviour › A sketch edit's rolled-back results held</a></li>
 <li><a href="../topics/where-a-sketch-edit-shows-the-components.html">Where a sketch edit shows the components</a></li>
-<li><a href="../topics/geometry-a-later-feature-moves.html">Geometry a later feature moves</a></li></ul>
+<li><a href="../topics/geometry-a-later-feature-moves.html">Geometry a later feature moves</a></li>
+<li><a href="../topics/when-components-were-made-and-copied.html">When components were made and copied</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.96.0.</footer>
+<footer>Generated from the sources of MitCad 0.97.0.</footer>
 </body>
 </html>

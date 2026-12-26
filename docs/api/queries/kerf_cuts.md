@@ -1,6 +1,6 @@
 # `kerf_cuts`
 
-Gives a Kerf Cuts feature's kerf layout, or the previewed one's: the number of kerfs, their width, spacing and centers along the board, the wood between them, how open they stay at the target bend, the bend's radii, angle and arc, and the board's thickness, cut depth and length.
+Gives a Kerf Cuts feature's kerf layout, or the previewed one's: the number of kerfs, their width, spacing and centers along the board, the wood between them, how open they stay at the target, the bend's radii, angle and arc, the board's thickness, length and cut depth, and a slanted kerf's helix.
 
 A query of [Kerf Cuts: `kerf_cuts`](../topics/kerf-cuts-kerf_cuts.md). Asked as `{"query": "kerf_cuts", …}`.
 
@@ -35,3 +35,12 @@ The fields as the reference lists them; a blank Required means it does not say.
 ## Refusals and errors
 
 - Refused: `preview` with no Kerf Cuts being previewed (`no Kerf Cuts feature is being previewed`), a `uid` that is no Kerf Cuts (`F2 is not a Kerf Cuts feature`)
+
+## In the reference
+
+**The `kerf_cuts` query, slanted.** Only when ψ > 0 (at ψ = 0 the answer is exactly the one above): `kerf_angle_deg`, `hand`, `positions` (each kerf's distance from the end square to the kerfs), `edge_offset`, and with a helix `rise`, `turn_gap`, `helix_height`, `turns` and `board_length_used`.
+
+## Also described in
+
+- [Kerf Cuts: `kerf_cuts`](../topics/kerf-cuts-kerf_cuts.md)
+- [Bend Board: `bend_board`](../topics/bend-board-bend_board.md)

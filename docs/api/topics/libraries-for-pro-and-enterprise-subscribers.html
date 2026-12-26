@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.96.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.97.0</span></header>
 <main>
 <h1 id="libraries-for-pro-and-enterprise-subscribers">Libraries for Pro and Enterprise subscribers</h1>
 <p>MitCad's own component libraries can be for the subscribers of MitCad Cloud. Everybody sees their pictures, details, versions and sizes; downloading a version needs a subscription. A version that is on this computer is used without one, for good.</p>
@@ -32,7 +32,7 @@
              &quot;details&quot;: {&quot;level&quot;: &quot;pro&quot;}}}}</code></pre>
 <p><code>details.level</code> is the level it needs; <code>detail.message</code> the service's own sentence. A version in the cache is answered from there (<code>cached</code> true) without asking MitCad Cloud, also signed out and offline.</p>
 <p><strong>MCP</strong> reads the libraries on this computer only. Its refusal of a version that is not here names the subscription when the library needs one: <code>the library precision-pins v2.0.0 is not installed: install it in MitCad first, which needs a MitCad Pro or Enterprise subscription; the versions on this computer work without one</code>. The level is that of the library's newest version on this computer; without the library, a component of the design under its licence tells that a subscription is needed.</p>
-<p><strong>The licence</strong> of these libraries is the MitCad Part Library Licence (<code>LicenseRef-MitCad-Part-Library-1.0</code>). Each component records it in its <code>library</code> record as any licence, linked or copied. <code>library_check</code> accepts it for a library; it warns of a component under it in another library, and of a component in such a library whose own licence asks something of the work it is in (only CC0-1.0, CC-BY-4.0, MIT, Apache-2.0 and CERN-OHL-P-2.0 are taken).</p>
+<p><strong>The licence</strong> of these libraries is the MitCad Part Library Licence (<code>LicenseRef-MitCad-Part-Library-1.0</code>). Each component records it in its <code>library</code> record as any licence, linked or copied, for updates and <code>library_check</code>. A user has full rights to a component in a design of theirs, so the bill of materials (<code>parts_list</code>) names no licence for it; only the library, and its components on their own, are not passed on. <code>library_check</code> accepts it for a library; it warns of a component under it in another library, and of a component in such a library whose own licence asks something of the work it is in (only CC0-1.0, CC-BY-4.0, MIT, Apache-2.0 and CERN-OHL-P-2.0 are taken).</p>
 <p><strong>A design on a computer without the library</strong> keeps the bodies saved in it, and <code>update_links</code> says so: <code>&lt;component&gt;: its library is not on this computer; it keeps the bodies saved with the design</code>.</p>
 <p><strong><code>design_library_parts</code></strong> (a library command) lists the library parts of design files without opening them: <code>designs</code> (absolute paths) → <code>parts</code>, each once, with <code>library</code>, <code>component</code>, <code>name</code>, <code>version</code>, <code>license</code>, <code>license_name</code>, <code>license_note</code>, <code>url</code> and <code>subscriber</code> (true for a part under the MitCad Part Library Licence).</p>
 <pre><code class="language-json">{&quot;cmd&quot;: &quot;design_library_parts&quot;, &quot;designs&quot;: [&quot;/home/me/bench/bench.mitcad&quot;]}</code></pre>
@@ -40,12 +40,12 @@
   &quot;name&quot;: &quot;ISO 2338 M10x20&quot;, &quot;version&quot;: &quot;v1.0.0 (3f9a2c1)&quot;,
   &quot;license&quot;: &quot;LicenseRef-MitCad-Part-Library-1.0&quot;,
   &quot;license_name&quot;: &quot;MitCad Part Library Licence 1.0&quot;,
-  &quot;license_note&quot;: &quot;Use it in your designs, …&quot;,
+  &quot;license_note&quot;: &quot;Use the components in your designs with no conditions; …&quot;,
   &quot;url&quot;: &quot;https://cloud.mitcad.org/libraries/precision-pins&quot;, &quot;subscriber&quot;: true}]}</code></pre>
-<p><code>publish</code> (documents.md) takes the same <code>designs</code> and tells MitCad Cloud which components of its libraries they use; the publication's <code>subscriber_parts</code> name those that keep their own licence.</p>
+<p><code>publish</code> (documents.md) takes the same <code>designs</code> and tells MitCad Cloud which components of its libraries they use, for its counts; the publication's <code>subscriber_parts</code> are those of closed libraries.</p>
 <p><strong>Versions of MitCad without this</strong> never list these libraries, as they do not send <code>subscriber</code>. A version they ask for all the same (Get Missing Libraries of a design with such a part, a newer version of a library on the computer) is refused with &quot;You do not have the right for this.&quot;; nothing is downloaded, and the libraries on the computer stay. A design with such a part opens in them, with the licence shown by its id and without a note.</p>
 <p>The stand-in's scenario <code>subscriber-libraries</code> (<code>cloud test-server</code>) has <code>precision-pins</code> 1.0.0 for Pro and <code>machine-pins</code> 1.0.0 for Enterprise beside the scenario <code>libraries</code>; the account that signs in has no subscription. Its controls: <code>/fake/library-subscription</code> (<code>level</code> <code>pro</code> or <code>enterprise</code>; without it the subscription ends; <code>on</code> turns the subscriptions on or off; <code>email</code> another account), <code>/fake/library-shown</code> (<code>shown</code> true, false, or null: the switch left out), <code>/fake/library-access</code> (<code>library</code>, <code>version</code>, <code>access</code>) and <code>/fake/precision-pins</code> (<code>version</code>, <code>access</code>: a newer version).</p>
 </main>
-<footer>Generated from the sources of MitCad 0.96.0.</footer>
+<footer>Generated from the sources of MitCad 0.97.0.</footer>
 </body>
 </html>

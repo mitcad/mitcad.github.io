@@ -33,6 +33,7 @@ Classes: the commands but `export_cut_sheet` and `post_cut_sheet` and the querie
 
 ## Also described in
 
+- [Insert Sheet Parts › sheet_fold: along a curved line](../topics/insert-sheet-parts.md#sheet_fold-along-a-curved-line)
 - [Drawings in the design](../topics/drawings-in-the-design.md)
 - [Exporting drawings with `model_export`](../topics/exporting-drawings-with-model_export.md)
 - [Cut sheets](../topics/cut-sheets.md)

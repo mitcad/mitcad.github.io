@@ -40,7 +40,8 @@ A study of `kind` `fatigue` tells how many times the loads of a static study may
 
 | Field of `fatigue` | What it holds |
 |---|---|
-| `study` | the static study; renaming it is followed |
+| `study` | the static study, or a vibration study whose stress swings; renaming it is followed |
+| `frequency` | of a vibration study only: the frequency its stress is taken at, Hz; left out, that of its largest stress ([vibration](../topics/simulation-studies-vibration.md)) |
 | `events` | the load cycles, at most 50; the damage of all of them adds up (Miner's rule), counted as if they took turns |
 | `criterion` | `signed_von_mises` (the default): the von Mises stress, tension where the mean of the normal stresses pulls; `largest_principal`: the principal stress largest in size |
 | `mean_stress` | `goodman` (the default), `gerber`, `soderberg` or `none`; a mean compression is never counted as a help |

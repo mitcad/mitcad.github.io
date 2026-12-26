@@ -14,6 +14,7 @@ A command of [Joints › Joint commands and queries](../topics/joints.md#joint-c
 | `angle` | number or string | mm or rad |  | no | An angle about the joint's z axis: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters ("40 mm", "w / 2", "90 deg") |
 | `component` | string |  |  | no | The component (uid or name) it goes into; the active component when left out |
 | `flip` | boolean |  | `false` | no | Flips the joint's z axis |
+| `gap` | number or string | mm or rad |  | no | Between two threaded ends (connection points with a thread): how far the outside thread's shoulder stays off the inside thread's rim, 0 or more; left out, the ends' default gap: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters ("40 mm", "w / 2", "90 deg") |
 | `limits` | object | mm or rad |  | no | The free motions' limits, keyed by motion (tx, ty, tz: mm; rx, ry, rz: radians), each a number or an expression ("30 deg"): {"min", "max", "rest"} each, all optional |
 | `name` | string |  |  | no | Its name; default the next Joint<n> |
 | `name_by_kind` | boolean |  | `false` | no | Without a name: named after its kind (Revolute1) instead of Joint<n> |
@@ -94,5 +95,6 @@ uid, name, parameters, state, solved.
 - [Joints › Joints in library designs](../topics/joints.md#joints-in-library-designs)
 - [Joints and motion links named after their type](../topics/joints-and-motion-links-named-after-their-type.md)
 - [Offsets measured from faces](../topics/offsets-measured-from-faces.md)
+- [Gap: joints of threaded ends](../topics/gap-joints-of-threaded-ends.md)
 - [Motion study keys for a flexible occurrence](../topics/motion-study-keys-for-a-flexible-occurrence.md)
 - [Mount frames](../topics/mount-frames.md)

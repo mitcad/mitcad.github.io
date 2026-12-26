@@ -53,6 +53,6 @@ per edge: `name`, `curve` (`line`, `circle`, …), `length`; with `"geometry": t
 - [Feature definitions › extrude › Extrude's Taper Edges](../topics/feature-definitions.md#extrudes-taper-edges)
 - [Feature definitions › extrude › Thin Extrude walls](../topics/feature-definitions.md#thin-extrude-walls)
 - [Feature definitions › weld](../topics/feature-definitions.md#weld)
+- [Edges a circular pattern's copies leave as they are](../topics/edges-a-circular-patterns-copies-leave-as-they-are.md)
+- [Groove welds along a seam and across a gap](../topics/groove-welds-along-a-seam-and-across-a-gap.md)
 - [Feature definitions › loft › Loft sections](../topics/feature-definitions.md#loft-sections)
-- [Feature definitions › loft › Loft end conditions](../topics/feature-definitions.md#loft-end-conditions)
-- [Feature definitions › loft › Surface lofts](../topics/feature-definitions.md#surface-lofts)
