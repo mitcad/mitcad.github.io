@@ -68,5 +68,5 @@ as `joint_drag`; one undo step `Drag Pin:1`, none when nothing changes
 - [Assembly poses and positions › Assembly Pose](../topics/assembly-poses-and-positions.md#assembly-pose)
 - [Motion studies and contact sets › Motion studies, contact sets and contact](../topics/motion-studies-and-contact-sets.md#motion-studies-contact-sets-and-contact)
 - [Movement levels of components](../topics/movement-levels-of-components.md)
+- [The history of drag poses](../topics/the-history-of-drag-poses.md)
 - [Mount frames](../topics/mount-frames.md)
-- [BUILD: profile assemblies › Drags and travel limits](../topics/build-profile-assemblies.md#drags-and-travel-limits)

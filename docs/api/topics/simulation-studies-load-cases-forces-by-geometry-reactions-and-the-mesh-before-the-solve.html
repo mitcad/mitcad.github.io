@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.97.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.98.0</span></header>
 <main>
 <h1 id="simulation-studies-load-cases-forces-by-geometry-reactions-and-the-mesh-before-the-solve">Simulation studies: load cases, forces by geometry, reactions and the mesh before the solve</h1>
 <div class="table"><table>
@@ -30,7 +30,7 @@
 <li><strong>Reactions beside the loads:</strong> each case of <code>simulation_results</code> (and of the solve's answer) has <code>reactions_sum</code> and <code>applied</code>, the supports' sum and the loads' sum, each a <code>force</code> (N) and its <code>moment</code> about the origin (N·mm). The two are equal and opposite. <code>applied</code> is what the mesh carries of the loads, a rotation's and a gravity's share among them; contact and bolt forces are inside the assembly and are left out. A nonlinear study's is the load at the step. A mode's shape has neither.</li>
 <li><strong>Generate Mesh:</strong> <code>mesh_simulation_study</code> meshes the study's bodies without solving. It needs no support and no load. The mesh is the session's, and <code>solve_simulation_study</code> uses it body by body as long as the body's shape, its place and the study's mesh sizes on it stay as they are; a load, a support or a material changes no mesh, except a load's <code>area</code>, which the mesh is finer on. A study without a mesh (a propeller's, a pump's, an airflow's, an aircraft's) is refused. Beams and shells are divided by the solve and are listed in <code>idealised</code>.</li>
 <li><strong><code>simulation_mesh</code></strong> answers that mesh, with <code>meshed</code> true, <code>solved</code> false and no <code>solver</code>, when the study has no current results; else its results' mesh, <code>meshed</code> and <code>solved</code> true. With <code>&quot;brief&quot;: true</code> it answers what the mesh is without its surface, edges and worst elements.</li>
-<li><strong>The estimate</strong> counts the elements the mesh sizes give on each body's surface and inside it, without meshing. <code>at_least</code>: counting stopped there. <code>refused</code>: why a body's sizes could not be read. <code>memory.needed</code> is about what the study's analysis takes for so many elements, null for a topology study, which solves on a grid of its own; <code>fits</code> is false when that is more than <code>memory.limit</code>, half of the computer's free memory and at least 1 GiB. The solve decides by its own mesh.</li></ul>
+<li><strong>The estimate</strong> counts the elements the mesh sizes give on each body's surface and inside it, without meshing. <code>elements</code> is about how many the mesh will have, not a lower bound: the finished mesh may have fewer or more. Where the largest size alone makes the mesh it is mostly within a few percent, and was up to 28 % low on a small cube. A wall thinner than its elements has a number that follows its area, not its volume, and is counted so: about 1.5 elements for each triangle of its surface. Along a face narrower than its elements, such as a ledge, the mesher makes smaller ones, about twice as large as the face is wide, and they are counted too. The number is within about 25 % for a plate or a frame of such walls. It is less sure where a wall is between one and two elements thick, and for a body with many small curved faces or short edges, whose finished mesh can have up to about twice as many elements. <code>at_least</code>: counting stopped there, as the sizes ask for more elements than a mesh can have; <code>elements</code> is then about the fewest they ask for. <code>refused</code>: why a body's sizes could not be read. <code>memory.needed</code> is about what the study's analysis takes for so many elements, null for a topology study, which solves on a grid of its own; <code>fits</code> is false when that is more than <code>memory.limit</code>, half of the computer's free memory and at least 1 GiB. The solve decides by its own mesh.</li></ul>
 <pre><code class="language-json">{&quot;cmd&quot;: &quot;edit_simulation_study&quot;, &quot;name&quot;: &quot;Bracket&quot;,
  &quot;loads&quot;: [{&quot;name&quot;: &quot;Push&quot;, &quot;faces&quot;: [&quot;F1:side2&quot;], &quot;type&quot;: &quot;force&quot;, &quot;force&quot;: [250, 0, 0],
             &quot;direction&quot;: {&quot;type&quot;: &quot;normal&quot;}}],
@@ -39,6 +39,6 @@
 {&quot;query&quot;: &quot;simulation_mesh_estimate&quot;, &quot;study&quot;: &quot;Bracket&quot;, &quot;mesh&quot;: {&quot;max_size&quot;: 2}}
 {&quot;cmd&quot;: &quot;mesh_simulation_study&quot;, &quot;name&quot;: &quot;Bracket&quot;}</code></pre>
 </main>
-<footer>Generated from the sources of MitCad 0.97.0.</footer>
+<footer>Generated from the sources of MitCad 0.98.0.</footer>
 </body>
 </html>

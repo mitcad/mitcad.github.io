@@ -53,6 +53,7 @@ The fields as the reference lists them; a blank Required means it does not say.
 - [Errors](../topics/errors.md)
 - [Notices](../topics/notices.md)
 - [Design policy](../topics/design-policy.md)
+- [Dependencies of a design object](../topics/dependencies-of-a-design-object.md)
 - [A sketch's brief definition](../topics/a-sketchs-brief-definition.md)
 - [Parameters › Parameter limits](../topics/parameters.md#parameter-limits)
 - [Parameter commands and queries › Move to User Parameters](../topics/parameter-commands-and-queries.md#move-to-user-parameters)
@@ -62,4 +63,3 @@ The fields as the reference lists them; a blank Required means it does not say.
 - [Sketch queries › The sketch query](../topics/sketch-queries.md#the-sketch-query)
 - [A sketch's plane, read alone](../topics/a-sketchs-plane-read-alone.md)
 - [Airfoils in a sketch › An airfoil from a file](../topics/airfoils-in-a-sketch.md#an-airfoil-from-a-file)
-- [Feature definitions › reference_faces, reference_edges › Linked and detached references](../topics/feature-definitions.md#linked-and-detached-references)

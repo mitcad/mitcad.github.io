@@ -75,6 +75,7 @@ drawing, name, warnings.
 - [Views › Out-of-date views](../topics/views.md#out-of-date-views)
 - [Lines of a view › Hidden edges in isometric views](../topics/lines-of-a-view.md#hidden-edges-in-isometric-views)
 - [Exporting drawings](../topics/exporting-drawings.md)
+- [The scale that fits the sheet](../topics/the-scale-that-fits-the-sheet.md)
 - [Sheets and title blocks › `edit_drawing_sheet`](../topics/sheets-and-title-blocks.md#edit_drawing_sheet)
 - [Text styles and custom tables on drawings](../topics/text-styles-and-custom-tables-on-drawings.md)
 - [Table formats kept in the sheet template](../topics/table-formats-kept-in-the-sheet-template.md)

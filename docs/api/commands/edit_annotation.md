@@ -11,7 +11,7 @@ A command of [Annotations › `edit_annotation`](../topics/annotations.md#edit_a
 | `a` | object |  |  | no | The first pick: a body ("F2.b0") with an optional face, edge or vertex by its name, or a datum ("F5", "xy"), or, for a note's first pick only, a sketch ("F3", planar or 3D) with one curve ("c4") or point ("p2") of it, construction geometry too, with the occurrence that places it ("O1/O4"; left out in the root) |
 | `at` | array of number or null |  |  | no | A note's point; null: the default |
 | `b` | object or null |  |  | no | The second pick; null: none |
-| `color` | string |  |  | no | #rrggbb, or auto (the automatic colour) |
+| `color` | string |  |  | no | #rrggbb, or auto (the automatic color) |
 | `format` | object |  |  | no | A dimension's format; only the fields given change, null sets one back |
 | `frame` | object |  |  | no | A feature control frame's geometric tolerance (ISO 1101) |
 | `group` | string or null |  |  | no | A group's name; null: none |

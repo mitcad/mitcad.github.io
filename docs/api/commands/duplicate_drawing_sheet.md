@@ -43,3 +43,5 @@ A cut sheet is neither duplicated, copied from nor pasted onto ([Copying and pas
 
 - [Sheets](../topics/sheets.md)
 - [Sheets › Duplicating a sheet](../topics/sheets.md#duplicating-a-sheet)
+- [Views moved to another sheet](../topics/views-moved-to-another-sheet.md)
+- [Assembly instructions](../topics/assembly-instructions.md)

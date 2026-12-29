@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.97.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.98.0</span></header>
 <main>
 <h1 id="bindings-values-from-expressions">Bindings: values from expressions</h1>
 <p>A body's appearance and material, a face's appearance, a feature's suppression and the visibility of a body or an occurrence can follow an expression of parameters instead of a value set by hand (docs/configurations.md, &quot;Bindings&quot;). A configuration only sets parameters, and these follow; they work as well in a design without configurations.</p>
@@ -20,7 +20,7 @@
 <tr><td><code>set_body_visible</code></td><td>a condition: shown while it holds</td><td><code>Show Body1 When</code></td></tr>
 </tbody></table></div>
 <p>An occurrence's visibility takes a condition the same way: <a href="../topics/components-and-occurrences.html#component-commands-and-queries"><code>set_occurrence_visible</code></a>.</p>
-<p>A feature's suppression follows a condition the same way: <code>suppress_feature</code> with <code>expression</code> (<a href="../topics/commands.html#timeline-and-parameters">Timeline and parameters</a>), undo step <code>Suppress Extrude2 When</code>.</p>
+<p>A feature's suppression follows a condition the same way: <code>suppress_feature</code> with <code>expression</code> (<a href="../topics/commands.html#timeline-and-parameters">Timeline and parameters</a>), undo step <code>Suppress Extrude2 When</code>. The features of a linked design take one too, its base feature among them, as they are suppressed by hand: the condition is this design's and stays through Update Link. Those of the assembly around a design edited in place are refused.</p>
 <pre><code class="language-json">{&quot;cmd&quot;: &quot;suppress_feature&quot;, &quot;uid&quot;: &quot;F3&quot;, &quot;expression&quot;: &quot;Holes == 'No'&quot;}
 {&quot;cmd&quot;: &quot;set_body_visible&quot;, &quot;uid&quot;: &quot;F2.b0&quot;, &quot;expression&quot;: &quot;Lid == 'Yes'&quot;}
 {&quot;cmd&quot;: &quot;set_occurrence_visible&quot;, &quot;occurrence&quot;: &quot;O1&quot;, &quot;expression&quot;: &quot;w &gt; 40 mm&quot;}</code></pre>
@@ -41,6 +41,6 @@
 </li>
 <li><strong>Design file.</strong> A body keeps <code>appearance_expr</code>, <code>material_expr</code>, <code>visible_when</code> and <code>face_appearance_exprs</code> beside its values, a feature <code>suppressed_when</code> beside <code>suppressed</code>, an occurrence <code>visible_when</code> beside <code>visible</code>. Opening the file settles the values with the file's parameters.</li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.97.0.</footer>
+<footer>Generated from the sources of MitCad 0.98.0.</footer>
 </body>
 </html>

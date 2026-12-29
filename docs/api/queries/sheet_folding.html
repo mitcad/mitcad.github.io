@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sheet_folding – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.98.0</span></header>
+<main>
+<h1 id="sheet_folding"><code>sheet_folding</code></h1>
+<p>Gives a sheet-metal body at a stage of its folding, between its flat pattern and the finished part: by a percentage or by a fold's number and angle, with each fold's angle there, the volume and box, its triangles when asked for, and the first stage at which the sheet runs into itself.</p>
+<p>A query of <a href="../topics/insert-sheet-parts.html#folding-a-sheet-between-its-flat-pattern-and-the-finished-part">Insert Sheet Parts › sheet_swept_flange › Folding: a sheet between its flat pattern and the finished part</a>. Asked as <code>{&quot;query&quot;: &quot;sheet_folding&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<p>The reference's text below describes its fields.</p>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;body&quot;: &quot;F3.b0&quot;,
+  &quot;percent&quot;: 40,
+  &quot;query&quot;: &quot;sheet_folding&quot;
+}</code></pre>
+<pre><code class="language-json">{
+  &quot;body&quot;: &quot;F3.b0&quot;,
+  &quot;collision&quot;: true,
+  &quot;degrees&quot;: 45,
+  &quot;fold&quot;: 2,
+  &quot;query&quot;: &quot;sheet_folding&quot;
+}</code></pre>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li><strong>Refused</strong>, in words: a body that is no sheet or whose Flat Pattern is not valid, a sheet with no folds, one laid flat approximately (by triangles), one folded along a curved line or with a swept flange, a ring of walls that does not stay closed while its folds turn, a fold there is not and an angle past the fold's own.</li></ul>
+<h2 id="in-the-reference">In the reference</h2>
+<p>The <code>sheet_folding</code> query gives a sheet body at a stage of its folding. It reads the body and its Flat Pattern as they are (a new item's settings when it has none) and changes nothing.</p>
+<pre><code class="language-json">{&quot;query&quot;: &quot;sheet_folding&quot;, &quot;body&quot;: &quot;F3.b0&quot;, &quot;percent&quot;: 40}
+{&quot;query&quot;: &quot;sheet_folding&quot;, &quot;body&quot;: &quot;F3.b0&quot;, &quot;fold&quot;: 2, &quot;degrees&quot;: 45, &quot;collision&quot;: true}</code></pre>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>body</code></td><td>the sheet-metal body</td></tr>
+<tr><td><code>percent</code></td><td>the place on the way: 0 the flat pattern, 100 (the default) the finished part. Each step has an equal part of it</td></tr>
+<tr><td><code>fold</code>, <code>degrees</code></td><td>instead of <code>percent</code>: a fold by its number in the Bend Order turned by so many degrees (its whole angle when left out), the folds before it done</td></tr>
+<tr><td><code>together</code></td><td>true: every fold by the same share of its angle. Not with <code>fold</code></td></tr>
+<tr><td><code>mesh</code></td><td><code>none</code> (the default), <code>full</code> (lists), <code>packed</code> (base64 of 32-bit little-endian numbers) or <code>moved</code> (packed <code>points</code> and <code>normals</code> alone: the triangles are the same at every stage)</td></tr>
+<tr><td><code>collision</code></td><td>true: also look for the first stage, from the flat pattern to this one, at which the sheet runs into itself</td></tr>
+</tbody></table></div>
+<p>The answer:</p>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>percent</code>, <code>together</code>, <code>steps</code></td><td>the place, and how many steps the folding has</td></tr>
+<tr><td><code>folds</code></td><td>each fold: <code>number</code> in the Bend Order (null without a bend line, and for rolled and formed faces together), <code>bend</code>, <code>degrees</code> in the finished part (signed as the bend's angle), <code>turned</code> at this stage, <code>open</code> (an Unfold leaves it flat), <code>from</code> and <code>to</code> (the part of the way it turns in, percent)</td></tr>
+<tr><td><code>fold</code></td><td>the step under way: <code>step</code>, <code>numbers</code>, <code>degrees</code> now, <code>of</code> the whole angle, <code>walls</code> (indices of the bends and faces that turn); null with <code>together</code></td></tr>
+<tr><td><code>volume</code>, <code>bounds</code></td><td>of the stage, mm³ and mm, in the body's component</td></tr>
+<tr><td><code>notes</code></td><td>what the stage does not show, or shows another way, in words</td></tr>
+<tr><td><code>mesh</code></td><td><code>points</code>, <code>normals</code>, <code>triangles</code>, <code>owners</code> (each triangle's panel or bend), <code>lines</code> (the sheet's edges as pairs of points), <code>walls</code> (<code>domain</code> and <code>name</code> of each owner)</td></tr>
+<tr><td><code>collision</code></td><td>null, or the first one: <code>percent</code>, <code>fold</code> as above, <code>at</code> (where they meet), <code>walls</code> (the two: <code>owner</code>, <code>domain</code>, <code>name</code>)</td></tr>
+<tr><td><code>collision_notes</code></td><td>what the search does not look at, in words</td></tr>
+</tbody></table></div>
+<p><strong>The stage.</strong> A bend turned by the share <code>s</code> of its angle lies on the neutral radius <code>Rn / s</code>, so its developed length <code>BA = |angle| Rn</code> is the same at every stage whatever the allowance method; at 0 it is the Flat Pattern's strip and at 100 the bend's cylinder. A stage's volume differs from the part's by <code>BA width t (t/2 - K t) / Rn (1 - s)</code> for each bend. A rolled face turns the same way, a cone and a lofted transition strip by strip between their generators or rulings; both ends are exact. Folds on one line that hold the same two walls turn together.</p>
+<p><strong>The collision.</strong> The walls are looked at 0.01 mm in from their surfaces and free edges, so that walls that only touch pass. Tools and dies are not looked at. With <code>collision</code> a live query runs as a model job (<a href="../topics/long-live-queries-as-model-jobs.html">Long live queries as model jobs</a>).</p>
+<p><strong>Refused</strong>, in words: a body that is no sheet or whose Flat Pattern is not valid, a sheet with no folds, one laid flat approximately (by triangles), one folded along a curved line or with a swept flange, a ring of walls that does not stay closed while its folds turn, a fold there is not and an angle past the fold's own.</p>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/long-live-queries-as-model-jobs.html">Long live queries as model jobs</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.98.0.</footer>
+</body>
+</html>

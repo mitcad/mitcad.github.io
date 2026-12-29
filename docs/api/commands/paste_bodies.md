@@ -8,7 +8,7 @@ A command of [Commands › paste_bodies](../topics/commands.md#paste_bodies). Ru
 
 | Field | Type | Unit | Default | Required | Description |
 |---|---|---|---|---|---|
-| `bodies` | array of object |  |  | yes | The bodies as the copy_bodies query gives them (each with name, brep and what the design gave it) |
+| `bodies` | array of object |  |  | yes | The bodies as the copy_bodies query gives them (each with name, brep and what the design gave it; a wing with reference stays one only beside a body of its structure, which has the same wing number) |
 | `source` | string |  |  | no | The name of the design copied from (copy_bodies' source), a label only |
 
 ## Example

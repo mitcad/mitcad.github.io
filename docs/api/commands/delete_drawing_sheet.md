@@ -25,7 +25,7 @@ A command of [Drawings in the design](../topics/drawings-in-the-design.md). Run 
 
 drawing.
 
-`drawing`; undo step `Delete Sheet2 of Drawing1`
+`drawing`, and `deleted`: the views on other sheets that came from the sheet's views and go with them, left out when there are none; undo step `Delete Sheet2 of Drawing1`
 
 ## Refusals and errors
 
@@ -34,3 +34,4 @@ drawing.
 ## Also described in
 
 - [Sheets](../topics/sheets.md)
+- [Views moved to another sheet](../topics/views-moved-to-another-sheet.md)

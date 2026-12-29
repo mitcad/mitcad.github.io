@@ -44,3 +44,4 @@ drawing, annotation.
 ## Also described in
 
 - [Table formats kept in the sheet template](../topics/table-formats-kept-in-the-sheet-template.md)
+- [Inspection balloons, fiducials and inspection tables](../topics/inspection-balloons-fiducials-and-inspection-tables.md)

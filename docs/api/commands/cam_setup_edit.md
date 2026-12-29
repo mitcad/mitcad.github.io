@@ -10,6 +10,8 @@ A command of [CAM: setups, operations and machines › CAM setup and operation c
 |---|---|---|---|---|---|
 | `changes` | object |  |  | yes | The fields to set; each field optional, those given are set (model_reference {"section": "CAM: setups, operations and machines"}) |
 | `setup` | integer or string |  |  | yes | The setup: its id (a number) or its name |
+| `library` | one of `base`, `user`, `project` |  |  | no | The stock_material is that library's item, copied into the design (or its copy reused) in the same undo step |
+| `project` | string |  |  | no | The project library's folder |
 
 ## Example
 
@@ -18,6 +20,18 @@ A command of [CAM: setups, operations and machines › CAM setup and operation c
   "changes": {
     "dialect": null,
     "work_offset": 2
+  },
+  "cmd": "cam_setup_edit",
+  "setup": 1
+}
+```
+
+```json
+{
+  "changes": {
+    "stock_material": {
+      "from": "body"
+    }
   },
   "cmd": "cam_setup_edit",
   "setup": 1
@@ -55,3 +69,4 @@ A command of [CAM: setups, operations and machines › CAM setup and operation c
 - [CAM: Reverse Z on a lathe setup](../topics/cam-reverse-z-on-a-lathe-setup.md)
 - [CAM: manual G-code › Manual G-code in a lathe setup](../topics/cam-manual-g-code.md#manual-g-code-in-a-lathe-setup)
 - [CAM: manual G-code › Manual G-code in a mill setup](../topics/cam-manual-g-code.md#manual-g-code-in-a-mill-setup)
+- [CAM: the stock is a material of the design](../topics/cam-the-stock-is-a-material-of-the-design.md)

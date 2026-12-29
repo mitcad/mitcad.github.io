@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.97.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.98.0</span></header>
 <main>
 <h1 id="properties">Properties</h1>
 <p>A property is a key in a named set with a typed value and its source: <code>Identity / Mark = W-12</code>, <code>Pset_WallCommon / FireRating = EI60</code>, as IFC groups them, so that an export can map them directly. Properties are on three levels:</p>
@@ -28,6 +28,7 @@
 <tr><td>occurrence</td><td>its component's, inherited</td><td>its component's, inherited</td></tr>
 </tbody></table></div>
 <p>A stored value of the same set and key as a library value overrides it (and shows the library's as its source value); the <code>Computed</code> set cannot hold stored values. A component's <code>Bill of Materials / BOM Structure</code> is worked out and overridden likewise (<a href="../topics/bills-of-materials.html">BOM Structure and the Bill of Materials' views</a>).</p>
+<p>A component's <code>Bill of Materials / Manufacturing Method</code> says how it is made: <code>Automatic</code> (the default, never stored), <code>Sheet Metal</code>, <code>Milling</code>, <code>Turning</code>, <code>3D Printing</code>, <code>Injection Molding</code>, <code>Cut to Length</code> or <code>Other</code>; another value is refused with the choices. Only a component has it, not an occurrence of its own; it goes with the component into copies, linked designs and other designs. <code>Automatic</code> is shown with what the design knows, <code>Milling (automatic)</code>: <code>Sheet Metal</code> for a sheet part; else <code>Cut to Length</code> for a Build profile; else, when just one of these holds, <code>Milling</code> or <code>Turning</code> (a body of it in a CNC setup, by the setup's kind), <code>3D Printing</code> (a print bed face, a print plate or a printer or process of its own) or <code>Injection Molding</code> (a Plastic Rule or a plastic part feature in it); else empty. A component whose BOM Structure is <code>Purchased</code> or <code>Reference</code> has no method: the property is not listed, and setting it is refused. The <a href="../topics/manufacturing-check.html">Manufacturing check</a> goes by it.</p>
 <p><code>Thickness</code> (<code>length</code>, read-only, never stored) is a key the <code>parts_list</code> query and a drawing's parts list take as a column, a title block field's <code>{Thickness}</code>, a search's <code>Thickness &gt; 1 mm</code>, and a value a property refers to. The Sheet Rules' thickness stays a parameter slot: a property that shows it refers to the parameter typed there (<code>{param:Name}</code>); properties never drive the model.</p>
 <div class="table"><table>
 <thead><tr><th>Command</th><th>Fields</th><th>Result</th></tr></thead>
@@ -148,6 +149,6 @@
 <li><code>mitcad-cli</code> and the MCP server's <code>document_save</code> write the statistics as the design has them, without stamping them.</li>
 <li><code>open_seconds</code> and <code>active_seconds</code> are how long the design has been open and worked on, all sessions together, in seconds; left out of the file while 0. The application counts the open session and tells the document; a stamped save that changes the file adds what the totals do not hold yet, which the query gives as <code>session_counted</code>. Time alone is no change of the design, and a design closed without saving keeps its old totals. A design read from its file again in the same window (Revert) goes on with its session. An earlier MitCad ignores the two fields, and drops them when it saves the design.</li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.97.0.</footer>
+<footer>Generated from the sources of MitCad 0.98.0.</footer>
 </body>
 </html>

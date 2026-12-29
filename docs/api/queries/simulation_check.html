@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.97.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.98.0</span></header>
 <main>
 <h1 id="simulation_check"><code>simulation_check</code></h1>
 <p>Tells whether a simulation study can be solved, and what keeps it from being solved in words: a body that is gone, a material without the values the analysis needs, a face no body has, no supports or no loads.</p>
@@ -27,7 +27,7 @@
 <h2 id="result">Result</h2>
 <p><code>study</code>, <code>ready</code>, <code>problems</code> (in words), <code>notes</code> (in words, not problems)</p>
 <h2 id="in-the-reference">In the reference</h2>
-<p>A study is definition state, not a timeline feature: saved in the design file (<code>simulation</code>, <code>{&quot;studies&quot;: [...]}</code>, left out when there are none), changed by undoable commands that recompute nothing. Its supports and loads name faces, edges and vertices by their topological names, so they follow the model; a name none of its bodies has any more stays and is reported by <code>simulation_check</code>. Values are in millimetres, newtons, megapascals and mm/s². Results are never saved in the design: they are kept in the session and, when the solve names one, in a results folder (a project's <code>.mitcad/cache/simulation</code>), each file named by the key of its inputs (a fingerprint of the study, the bodies' shape versions, the materials' values and the sources of the analysis mesher and the solver the build was made of): a changed input or a changed mesher or solver gives another key, so results of other inputs are out of date (<code>current: false</code>) and never shown as current.</p>
+<p>A study is definition state, not a timeline feature: saved in the design file (<code>simulation</code>, <code>{&quot;studies&quot;: [...]}</code>, left out when there are none), changed by undoable commands that recompute nothing. Its supports and loads name faces, edges and vertices by their topological names, so they follow the model; a name none of its bodies has any more stays and is reported by <code>simulation_check</code>. Values are in millimetres, newtons, megapascals and mm/s². Results are never saved in the design: they are kept in the session and, when the solve names one, in a results folder (a project's <code>.mitcad/cache/simulation</code>), each file named by the key of its inputs (a fingerprint of the study, the bodies' shape versions, the materials' values and the sources of the analysis mesher and the solver the build was made of): a changed input or a changed mesher or solver gives another key, so results of other inputs are out of date (<code>current: false</code>) and never shown as current. What is not solved is not in the key: the study's name, its probes, contacts and bolts that are <code>suppressed</code>, whether the others are <code>automatic</code>, and the name of a thermal or propeller study that it takes temperatures or loads from (that study's own key counts). So a renamed study finds its results in the folder, and <code>solve_simulation_study</code> of a copy takes them (<code>from_cache: true</code>). Results that an earlier version of MitCad kept with another mesher, solver or form of the key are not looked for: such a study is out of date once and is solved again.</p>
 <ul>
 <li><strong>Check</strong> (<code>simulation_check</code>): a body that is gone, a material without a value the analysis needs (<code>body Body1: Young's modulus not given for Steel</code>; the density when the study has gravity), a face, edge or vertex none of the study's bodies has (<code>support Wall: face F9:top is on none of the study's bodies</code>), a study without supports or loads. A study is solved only when its check finds nothing.</li></ul>
 <h2 id="also-described-in">Also described in</h2>
@@ -53,6 +53,6 @@
 <li><a href="../topics/simulation-studies-axes-that-follow-the-design.html">Simulation studies: axes that follow the design</a></li>
 <li><a href="../topics/simulation-studies-in-copies-and-moves.html">Simulation studies in copies and moves</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.97.0.</footer>
+<footer>Generated from the sources of MitCad 0.98.0.</footer>
 </body>
 </html>

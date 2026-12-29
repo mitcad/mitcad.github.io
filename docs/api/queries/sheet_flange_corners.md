@@ -60,3 +60,4 @@ The corners a flange on several edges would have, for the Flange panel's per-cor
 ## Also described in
 
 - [Feature definitions › sheet_flange › Flange: several edges](../topics/feature-definitions.md#flange-several-edges)
+- [Queries › sheet_reference](../topics/queries.md#sheet_reference)

@@ -1,6 +1,6 @@
 # `sketch.printable_circle`
 
-Printable Circle: the profile of a hole printed lying down, a circle with a pointed cap. One major circular arc around center and two straight flanks, each Tangent to the arc where they meet, joined at the cap's tip; a construction axis from the centre to the tip is Vertical, so the tip points along the sketch's +Y (orient the sketch so +Y is up from the print bed). With rotation the whole shape is turned about the centre, counter-clockwise from +Y; the axis is then Vertical (0 or 180 degrees), Horizontal (90 or 270 degrees) or held by a driving angle dimension from the sketch's y axis to it (any other direction, the rotation's size within a half turn). The arc's Diameter and the Cap Angle (the angle between the flanks at the tip) are driving dimensions. Refused in words, nothing added, for a diameter of 0 or less and a cap angle of 0 or less, or of 180 degrees or more.
+Printable Circle: the profile of a hole printed lying down, a circle with a pointed cap. One major circular arc around center and two straight flanks, each Tangent to the arc where they meet, joined at the cap's tip; a construction axis from the center to the tip is Vertical, so the tip points along the sketch's +Y (orient the sketch so +Y is up from the print bed). With rotation the whole shape is turned about the center, counter-clockwise from +Y; the axis is then Vertical (0 or 180 degrees), Horizontal (90 or 270 degrees) or held by a driving angle dimension from the sketch's y axis to it (any other direction, the rotation's size within a half turn). The arc's Diameter and the Cap Angle (the angle between the flanks at the tip) are driving dimensions. Refused in words, nothing added, for a diameter of 0 or less and a cap angle of 0 or less, or of 180 degrees or more.
 
 A command of [Printable Circle: sketch.printable_circle](../topics/printable-circle-sketchprintable_circle.md). Run as `{"cmd": "sketch.printable_circle", …}`.
 
@@ -8,7 +8,7 @@ A command of [Printable Circle: sketch.printable_circle](../topics/printable-cir
 
 | Field | Type | Unit | Default | Required | Description |
 |---|---|---|---|---|---|
-| `center` | string or array of number or string | mm |  | yes | Its centre: an existing point "p<n>", or [x, y] for a new point; a coordinate is a number (mm) or a text, an expression of parameters ("w", "w/2", "h + 3"), kept as a dimension from the sketch's origin so that the point follows the parameters (model_reference {"section": "Point coordinates as expressions"}) |
+| `center` | string or array of number or string | mm |  | yes | Its center: an existing point "p<n>", or [x, y] for a new point; a coordinate is a number (mm) or a text, an expression of parameters ("w", "w/2", "h + 3"), kept as a dimension from the sketch's origin so that the point follows the parameters (model_reference {"section": "Point coordinates as expressions"}) |
 | `diameter` | number or string | mm or rad |  | yes | The circle's diameter, mm: a number, a parameter's name or an expression: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters ("40 mm", "w / 2", "90 deg") |
 | `sketch` | string |  |  | yes | The sketch (a planar sketch's uid) |
 | `cap_angle` | number or string | mm or rad |  | no | The angle between the flanks at the tip: a number in radians or a text with a unit ("120 deg"), a parameter's name or an expression; 90 degrees by default: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters ("40 mm", "w / 2", "90 deg") |
@@ -46,7 +46,7 @@ A command of [Printable Circle: sketch.printable_circle](../topics/printable-cir
 
 ## Result
 
-made (the arc, then the flank on the right and the one on the left, as seen from the centre looking at the tip), dimensions (the diameter's, then the cap angle's, then the rotation's when it has one).
+made (the arc, then the flank on the right and the one on the left, as seen from the center looking at the tip), dimensions (the diameter's, then the cap angle's, then the rotation's when it has one).
 
 ## Refusals and errors
 

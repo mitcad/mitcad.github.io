@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Joints and motion studies checked for collisions – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.98.0</span></header>
+<main>
+<h1 id="joints-and-motion-studies-checked-for-collisions">Joints and motion studies checked for collisions</h1>
+<p>Whether bodies run into each other, or come closer than wanted, while a joint goes over its range or a motion study over its steps is asked with the <code>interference</code> query's <code>motion</code> (<a href="../topics/interference-over-a-motion.html">Interference over a motion</a>), which also tells a clear motion's least clearance. <code>motion_pose</code> gives where one position of the motion puts the occurrences; <code>play_study</code> and <code>drive_joint</code> keep it. The motion is the playback's (motion links, constraints and flexible occurrences follow), but it goes on through the contacts of contact sets. <code>assembly_path</code> (<a href="../topics/assembly-paths.html">Assembly paths</a>) stays for a body on its way into place.</p>
+<pre><code class="language-json">{&quot;query&quot;: &quot;interference&quot;, &quot;motion&quot;: {&quot;joint&quot;: &quot;Hinge&quot;, &quot;motion&quot;: &quot;rz&quot;, &quot;from&quot;: 0, &quot;to&quot;: &quot;90 deg&quot;}, &quot;clearance&quot;: 0.5}
+{&quot;query&quot;: &quot;motion_pose&quot;, &quot;motion&quot;: {&quot;study&quot;: &quot;Study1&quot;}, &quot;at&quot;: 12.5}</code></pre>
+</main>
+<footer>Generated from the sources of MitCad 0.98.0.</footer>
+</body>
+</html>

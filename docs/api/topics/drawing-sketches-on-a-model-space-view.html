@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.97.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.98.0</span></header>
 <main>
 <h1 id="drawing-sketches-on-a-model-space-view">Drawing sketches on a model space view</h1>
 <p>A model space view shows the 2D drafting instead of the model (2D drafting), so a drawing sketch on it (<a href="../topics/drawing-sketches.html">Drawing sketches</a>) projects drafted lines instead of edges. Everything else of the sketch is the same: its commands, its true size and what its own curves draw.</p>
@@ -20,7 +20,7 @@
 <li><strong><code>project</code></strong> takes the one nearest a click within 3 mm on the paper, or the one <code>drafted</code> names. A <code>pick</code> is refused there, and <code>drafted</code> on a view of the model.</li>
 <li><strong><code>drafted</code></strong> names a drafted item: <code>entity</code> its handle, <code>segment</code> a polyline's segment (from 0), and <code>references</code> the block references it is seen through, the model space's own first: each its handle, with <code>column</code> and <code>row</code> (from 0) for a copy of an arrayed one. The design file keeps a projected curve's link so (<code>{&quot;curve&quot;: &quot;c3&quot;, &quot;drafted&quot;: {…}}</code>), and one to an edge as before (<code>{&quot;curve&quot;: &quot;c3&quot;, &quot;pick&quot;: {…}}</code>).</li>
 <li><strong>True size</strong>: the sketch is in millimetres of the drafting, whatever the view's scale: a dimension on a drafted line of 2 inches reads 50.8 mm at 1:10 too.</li>
-<li><strong>Following</strong>: the projected curves are fixed reference curves, moved each time the sketch is edited or drawn to where the view shows the drafted items: after an edit of the item, a move, turn or scale of a reference, and a change of the view's window or scale. When the window moves over the drafting, a sketch with such curves moves with the drafting, its own curves too, in the window's undo step.</li>
+<li><strong>Following</strong>: the projected curves are fixed reference curves, moved each time the sketch is edited or drawn to where the view shows the drafted items: after an edit of the item, a move, turn or scale of a reference, and a change of the view's window, scale or turn. When the window moves over the drafting, a sketch with such curves moves with the drafting, its own curves too, in the window's undo step.</li>
 <li><strong>Lost</strong>: an item deleted, on a layer no longer shown or outside the window leaves its curve where it was, and <code>warnings</code> say so; shown again, the curve follows it again. A view pasted into another drawing keeps the curves without their links, since that drawing has a drafting of its own.</li>
 <li><strong><code>pen</code></strong> on such a curve is refused: the drafting draws the line, with its own line type and weight.</li>
 <li>A drawing sketch never changes the drafting.</li></ul>
@@ -37,6 +37,6 @@
 <li>Refused for a view that shows no 2D drafting.</li></ul>
 <p>The application: its command note.</p>
 </main>
-<footer>Generated from the sources of MitCad 0.97.0.</footer>
+<footer>Generated from the sources of MitCad 0.98.0.</footer>
 </body>
 </html>

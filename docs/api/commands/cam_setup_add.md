@@ -8,6 +8,8 @@ A command of [CAM: setups, operations and machines › CAM setup and operation c
 
 | Field | Type | Unit | Default | Required | Description |
 |---|---|---|---|---|---|
+| `library` | one of `base`, `user`, `project` |  |  | no | The stock_material is that library's item, copied into the design (or its copy reused) in the same undo step |
+| `project` | string |  |  | no | The project library's folder |
 | `setup` | object |  |  | no | The setup's fields; left out: every default; each field optional, those given are set (model_reference {"section": "CAM: setups, operations and machines"}) |
 
 ## Example
@@ -46,3 +48,4 @@ setup (its id).
 - [CAM: points profiles for turning](../topics/cam-points-profiles-for-turning.md)
 - [CAM: points profiles for turning › A lathe setup without bodies](../topics/cam-points-profiles-for-turning.md#a-lathe-setup-without-bodies)
 - [CAM: manual G-code › Manual G-code in a lathe setup](../topics/cam-manual-g-code.md#manual-g-code-in-a-lathe-setup)
+- [CAM: the stock is a material of the design](../topics/cam-the-stock-is-a-material-of-the-design.md)

@@ -39,6 +39,7 @@ the design's form: `fields`, `sections`, `rows`, `row`, `problems` ([Parameter f
 - [Feature definitions › form › Form commands](../topics/feature-definitions.md#form-commands)
 - [Feature definitions › form › Forms from kept control cages](../topics/feature-definitions.md#forms-from-kept-control-cages)
 - [Form: one edit that turns and moves](../topics/form-one-edit-that-turns-and-moves.md)
+- [Form: an edge or loop slid over the faces beside it](../topics/form-an-edge-or-loop-slid-over-the-faces-beside-it.md)
 - [Feature definitions › thread › Thread undercuts from public tables](../topics/feature-definitions.md#thread-undercuts-from-public-tables)
 - [Turn Threading from the thread table and the picked face](../topics/turn-threading-from-the-thread-table-and-the-picked-face.md)
 - [Feature definitions › sheet_punch](../topics/feature-definitions.md#sheet_punch)
@@ -46,4 +47,3 @@ the design's form: `fields`, `sections`, `rows`, `row`, `problems` ([Parameter f
 - [Components and occurrences › Component commands and queries › Options of inserted components in the components query](../topics/components-and-occurrences.md#options-of-inserted-components-in-the-components-query)
 - [Order lists](../topics/order-lists.md)
 - [Modeled Threads of a library component](../topics/modeled-threads-of-a-library-component.md)
-- [XT import](../topics/xt-import.md)

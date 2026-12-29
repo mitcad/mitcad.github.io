@@ -26,4 +26,4 @@ A command of [Cut sheets](../topics/cut-sheets.md). Run as `{"cmd": "delete_cut_
 
 ## Result
 
-`deleted`; undo step `Delete part 3 of CutSheet1` or `Delete 2 parts of CutSheet1`
+`deleted`; undo step `Delete component 3 of CutSheet1` or `Delete 2 components of CutSheet1`

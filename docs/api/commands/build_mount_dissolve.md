@@ -1,6 +1,6 @@
 # `build_mount_dissolve`
 
-Dissolves a mount: the mounted component's Build record is dropped and everything the mount made is kept as it is (the component's joint, the linked points, the holes, the screws, washers and nuts as fasteners of their own), so that each can be edited on its own; Mount Component no longer edits them and build_mount_edit refuses the component. A mount of a repeated set dissolves the whole set. One undo step.
+Dissolves a mount: the mounted component's Build record is dropped and everything the mount made is kept as it is (the component's joint, the linked points, the holes, the screws, washers and nuts as fasteners of their own), so that each can be edited on its own; Mount Component no longer edits them and build_mount_edit refuses the component. With set false it alone, the others of its set staying joined; with set true every mount of its operation; left out: it and the mounts of its repeated or patterned set. One undo step.
 
 A command of [Mount Component](../topics/mount-component.md). Run as `{"cmd": "build_mount_dissolve", …}`.
 
@@ -9,6 +9,7 @@ A command of [Mount Component](../topics/mount-component.md). Run as `{"cmd": "b
 | Field | Type | Unit | Default | Required | Description |
 |---|---|---|---|---|---|
 | `component` | string |  |  | yes | The mounted component (uid or name) |
+| `set` | boolean |  |  | no | true: every mount of its operation (build_mounts' operation); false: this mount alone; left out: this mount with those of its repeated or patterned set, one of a series alone |
 
 ## Example
 
@@ -16,6 +17,14 @@ A command of [Mount Component](../topics/mount-component.md). Run as `{"cmd": "b
 {
   "cmd": "build_mount_dissolve",
   "component": "Bracket"
+}
+```
+
+```json
+{
+  "cmd": "build_mount_dissolve",
+  "component": "Bracket",
+  "set": false
 }
 ```
 
@@ -34,3 +43,4 @@ component, dissolved (the components), features (those kept), hardware. Refused 
 
 - [Mount Component › A mount dissolved or removed](../topics/mount-component.md#a-mount-dissolved-or-removed)
 - [Mount Component: a shaft into a hole](../topics/mount-component-a-shaft-into-a-hole.md)
+- [The mounts of one operation](../topics/the-mounts-of-one-operation.md)

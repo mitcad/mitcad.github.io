@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>flow_data – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.98.0</span></header>
+<main>
+<h1 id="flow_data"><code>flow_data</code></h1>
+<p>Gives a component's flow data, of an occurrence's component or of all the design uses, as written and with the values its row and options give: its ends, the laws of its paths, junctions and stores, and what is not calculated with why.</p>
+<p>A query of <a href="../topics/flow-data-of-components.html">Flow data of components</a>. Asked as <code>{&quot;query&quot;: &quot;flow_data&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>component</code></td><td></td><td></td><td></td><td></td><td>(uid or name) or <code>occurrence</code> (its component's), or neither</td></tr>
+</tbody></table></div>
+<p>The fields as the reference lists them; a blank Required means it does not say.</p>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;component&quot;: &quot;C2&quot;,
+  &quot;query&quot;: &quot;flow_data&quot;
+}</code></pre>
+<h2 id="result">Result</h2>
+<p>the component's entry (refused without flow data: <code>… has no flow data</code>); without fields <code>components</code>, the entries of all that the design uses, each component once</p>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li>the component's entry (refused without flow data: <code>… has no flow data</code>); without fields <code>components</code>, the entries of all that the design uses, each component once</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.98.0.</footer>
+</body>
+</html>

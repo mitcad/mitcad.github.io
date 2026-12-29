@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.97.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.98.0</span></header>
 <main>
 <h1 id="cam_generate"><code>cam_generate</code></h1>
 <p>Computes the toolpaths of a setup (every setup when left out) and records each operation's fingerprint.</p>
@@ -37,7 +37,7 @@
 }</code></pre>
 <h2 id="result">Result</h2>
 <p>setups (each with its operations' state, cut_length, duration, moves and error, resolved_bottom and bottom_source for milling contours and drilling, optional warnings, and the machine check's findings).</p>
-<p><code>{&quot;setups&quot;: [{id, name, operations: [{id, name, state (up_to_date, failed, suppressed), cut_length (mm), duration (minutes), moves, notes, resolved_bottom, bottom_source, warnings, error}], findings, spatial_checks_skipped, checks_partial, error}]}</code>; undo <code>Generate Toolpaths</code> when a fingerprint changed. <code>findings</code>: the machine check's, then for each operation whose rapids cut the uncut stock when it runs on its own <code>{kind: alone, message, operation (index in the program), move, at}</code>, and those of a pattern's copies with <code>copy</code>; <code>spatial_checks_skipped</code> (<a href="../topics/cam-posts-machines-and-tool-libraries.html">the machine check</a>) on a milling setup; <code>checks_partial</code> with <code>operations</code>, or when an operation failed or the program cannot be built: the checks saw that part of the program only (Simulate and Post check it whole; <a href="../topics/cam-posts-machines-and-tool-libraries.html#cam-machines-and-the-machine-check">the machine check</a>); <code>error</code>: the setup's own (its work frame, or no machine). An operation's failure stays in <code>cam_setups</code> until its inputs change. Refused with <code>operations</code>: none named (&quot;Name the operations to generate.&quot;), an operation not there (&quot;There is no operation 7.&quot;, &quot;The setup Setup 1 has no operation 7.&quot;), a lathe setup (&quot;A lathe setup is generated whole: generate the setup.&quot;)</p>
+<p><code>{&quot;setups&quot;: [{id, name, operations: [{id, name, state (up_to_date, failed, suppressed), cut_length (mm), duration (minutes), moves, notes, resolved_bottom, bottom_source, warnings, error}], findings, spatial_checks_skipped, checks_partial, warnings, error}]}</code>; undo <code>Generate Toolpaths</code> when a fingerprint changed. A setup's <code>warnings</code>: its drills larger than their holes, left out without any. <code>findings</code>: the machine check's, then for each operation whose rapids cut the uncut stock when it runs on its own <code>{kind: alone, message, operation (index in the program), move, at}</code>, and those of a pattern's copies with <code>copy</code>; <code>spatial_checks_skipped</code> (<a href="../topics/cam-posts-machines-and-tool-libraries.html">the machine check</a>) on a milling setup; <code>checks_partial</code> with <code>operations</code>, or when an operation failed or the program cannot be built: the checks saw that part of the program only (Simulate and Post check it whole; <a href="../topics/cam-posts-machines-and-tool-libraries.html#cam-machines-and-the-machine-check">the machine check</a>); <code>error</code>: the setup's own (its work frame, or no machine). An operation's failure stays in <code>cam_setups</code> until its inputs change. Refused with <code>operations</code>: none named (&quot;Name the operations to generate.&quot;), an operation not there (&quot;There is no operation 7.&quot;, &quot;The setup Setup 1 has no operation 7.&quot;), a lathe setup (&quot;A lathe setup is generated whole: generate the setup.&quot;)</p>
 <h2 id="refusals-and-errors">Refusals and errors</h2>
 <ul>
 <li>Refused with <code>operations</code>: none named (&quot;Name the operations to generate.&quot;), an operation not there (&quot;There is no operation 7.&quot;, &quot;The setup Setup 1 has no operation 7.&quot;), a lathe setup (&quot;A lathe setup is generated whole: generate the setup.&quot;)</li></ul>
@@ -64,6 +64,6 @@
 <li><a href="../topics/cam-tool-shapes-holders-machine-tables-and-fixtures.html">CAM: tool shapes, holders, machine tables and fixtures</a></li>
 <li><a href="../topics/cam-trace.html">CAM: Trace</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.97.0.</footer>
+<footer>Generated from the sources of MitCad 0.98.0.</footer>
 </body>
 </html>

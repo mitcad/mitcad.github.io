@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.97.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.98.0</span></header>
 <main>
 <h1 id="panelize"><code>panelize</code></h1>
 <p>A feature that splits planar faces of a body off as panels of one thickness, for cabinetry, with <code>add_feature</code> and <code>edit_feature</code>, ordinary parameters, preview, Undo and persistence.</p>
@@ -18,7 +18,8 @@
 <tbody>
 <tr><td><code>body</code>, <code>faces</code></td><td></td><td></td><td></td><td></td><td>planar faces of the body (a face that is not planar fails: <code>a face to panelize is not planar: panels are made of planar faces</code>, the face in its places), each listed once, at least one.</td></tr>
 <tr><td><code>thickness</code></td><td>value</td><td>mm</td><td></td><td></td><td>(a slot, mm, &gt; 0; <code>the panel thickness must be greater than zero</code> otherwise): each face's slab is the face extruded this far into the body, intersected with it.</td></tr>
-<tr><td><code>remove_remainder</code></td><td>boolean</td><td></td><td><code>false</code></td><td>no</td><td>(default false): the body left after this step is removed (the block inside a cabinet, on the last step).</td></tr>
+<tr><td><code>split_remainder</code></td><td>boolean</td><td></td><td><code>false</code></td><td>no</td><td>(default false; the app's Panelize panel has it on for a new Panelize): each loose solid of what is left is a body, as the pieces of a cut are.</td></tr>
+<tr><td><code>remove_remainder</code></td><td>boolean</td><td></td><td><code>false</code></td><td>no</td><td>(default false): the body left after this step is removed, all its pieces (the block inside a cabinet, on the last step).</td></tr>
 <tr><td><code>sheet_parts</code></td><td>boolean</td><td></td><td><code>false</code></td><td>no</td><td>(default false) and <code>rules</code>: each panel a sheet part, see <a href="../topics/panelize.html#panelizes-sheet-parts">Panelize's Sheet Parts</a>.</td></tr>
 <tr><td><code>result</code></td><td></td><td></td><td></td><td>no</td><td><code>bodies</code> (default) or <code>components</code>.</td></tr>
 </tbody></table></div>
@@ -36,12 +37,13 @@
 <li><code>body</code>, <code>faces</code>: planar faces of the body (a face that is not planar fails: <code>a face to panelize is not planar: panels are made of planar faces</code>, the face in its places), each listed once, at least one.</li>
 <li><code>thickness</code> (a slot, mm, &gt; 0; <code>the panel thickness must be greater than zero</code> otherwise): each face's slab is the face extruded this far into the body, intersected with it. Each slab is a body of its own, <code>&lt;feature&gt;.b&lt;i&gt;</code> for the i-th face; several solids of one slab are one body.</li>
 <li>What is left of the body (the slabs cut off) stays the body, with its id, so the next Panelize works on it: panels made in an earlier step run through the corners, and the order of the steps decides the joints. Nothing left removes the body.</li>
-<li><code>remove_remainder</code> (default false): the body left after this step is removed (the block inside a cabinet, on the last step).</li>
+<li><code>split_remainder</code> (default false; the app's Panelize panel has it on for a new Panelize): each loose solid of what is left is a body, as the pieces of a cut are. One keeps the body's id and name; the others are new bodies <code>&lt;feature&gt;.b100000</code>, <code>&lt;feature&gt;.b100001</code> and so on, numbered clear of the panels, and have the body's material and appearance until they get their own. Later evaluations match the pieces with those before by volume and place, so that an edit of the faces or of an earlier feature keeps each piece's id and name. Left out, what is left stays one body in however many solids, as a Panelize saved without the field has it.</li>
+<li><code>remove_remainder</code> (default false): the body left after this step is removed, all its pieces (the block inside a cabinet, on the last step).</li>
 <li><code>sheet_parts</code> (default false) and <code>rules</code>: each panel a sheet part, see <a href="../topics/panelize.html#panelizes-sheet-parts">Panelize's Sheet Parts</a>.</li>
 <li>The slabs of one step must not overlap: faces that meet at an edge go in separate steps.</li>
 <li><code>result</code>: <code>bodies</code> (default) or <code>components</code>. With <code>components</code> the document adds a <code>component_from_bodies</code> feature right after the Panelize for each panel, in the same undo step: each panel moves into a component of its own, placed where it is. An edit keeps those in step (new faces get one, faces gone and a change to <code>bodies</code> remove them; a component that has features, occurrences or drawings of its own refuses that: <code>Left has features, occurrences or drawings of its own; delete them first, or keep Result Components</code>). They use the panels, so the Panelize is deleted with its dependents.</li>
 <li>Names: after the recompute, a panel without a name is named by its face's outward normal in the component's axes, <code>Left</code> (−X), <code>Right</code> (+X), <code>Front</code> (−Y), <code>Back</code> (+Y), <code>Bottom</code> (−Z), <code>Top</code> (+Z), else <code>Panel &lt;n&gt;</code> (the face's place in <code>faces</code>), unique among the bodies of its component (<code>Left (2)</code>); the component made for it takes the same name.</li>
-<li>Materials: when the Panelize is added or edited, each panel without looks of its own takes the body's material and appearance (with <code>components</code> also the default material of the body's component, which its own component would not give it).</li></ul>
+<li>Materials: when the Panelize is added or edited, each panel without looks of its own takes the body's material and appearance (those of the body it was split from when it is a piece without its own; with <code>components</code> also the default material of the body's component, which its own component would not give it).</li></ul>
 <p>A cabinet of a box is three steps: the sides, the back, then the top and bottom with <code>remove_remainder</code>. A 600 × 400 × 300 box with 18 mm panels gives sides of 2 160 000 mm³, a back of 3 045 600 mm³ and a top and bottom of 3 878 064 mm³ each, and no remainder.</p>
 <h3 id="panelizes-sheet-parts">Panelize's Sheet Parts</h3>
 <p>A <a href="../topics/panelize.html">Panelize</a> with <code>sheet_parts: true</code> makes each panel a sheet part of one panel, so that it is listed with its dimensions in the <code>sheet_metal_list</code> query (the Bill of Materials' Sheet Parts tab), goes onto cut sheets with <code>add_cut_sheet</code>'s <code>flat</code> and is nested like any other sheet part. Left out it is false: the Panelize makes plain bodies. The Panelize panel of the app has it on for a new Panelize.</p>
@@ -56,6 +58,6 @@
 <li><strong>Leaving the list.</strong> A later feature after which a Panelize's sheet part is not a valid sheet (a dado or a pocket that does not go through, a scale; the sheet adapter's own reason) gets a warning: <code>a panel made as a sheet part is no longer one and has left the sheet list: &lt;reason&gt;</code>; its detail names the body. A cut through the panel keeps it a sheet part, and a move keeps it, without a warning.</li></ul>
 <p>The cabinet of <a href="../topics/panelize.html">Panelize</a> with <code>sheet_parts</code> lists five 18 mm rows: Left and Right 400 × 300, Back 564 × 300, Top and Bottom 564 × 382, each with 0 bends.</p>
 </main>
-<footer>Generated from the sources of MitCad 0.97.0.</footer>
+<footer>Generated from the sources of MitCad 0.98.0.</footer>
 </body>
 </html>

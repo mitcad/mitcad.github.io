@@ -36,3 +36,4 @@ The two boundaries of the registered seam two panels of a sheet body share (a co
 ## Also described in
 
 - [Sheet-metal bodies › The sheet-metal command UI](../topics/sheet-metal-bodies.md#the-sheet-metal-command-ui)
+- [Queries › sheet_reference](../topics/queries.md#sheet_reference)

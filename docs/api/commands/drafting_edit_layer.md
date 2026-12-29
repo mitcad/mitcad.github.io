@@ -15,7 +15,7 @@ A command of [2D drafting › `drafting_edit_layer`](../topics/2d-drafting.md#dr
 | `description` | string |  |  | no |  |
 | `frozen` | boolean |  |  | no | Its entities neither drawn nor regenerated |
 | `linetype` | string |  |  | no | A line type the drawing has loaded, by name or handle |
-| `lineweight` | integer |  |  | no | A line weight in hundredths of a millimetre, one of 0, 5, 9, 13, 15, 18, 20, 25, 30, 35, 40, 50, 53, 60, 70, 80, 90, 100, 106, 120, 140, 158, 200, 211; -3 the default; for an entity also -1 (by layer) or -2 (by block) |
+| `lineweight` | integer |  |  | no | A line weight in hundredths of a millimeter, one of 0, 5, 9, 13, 15, 18, 20, 25, 30, 35, 40, 50, 53, 60, 70, 80, 90, 100, 106, 120, 140, 158, 200, 211; -3 the default; for an entity also -1 (by layer) or -2 (by block) |
 | `locked` | boolean |  |  | no | Its entities drawn faded, snapped to, not edited |
 | `name` | string |  |  | no | A new name |
 | `on` | boolean |  |  | no | Its entities drawn |

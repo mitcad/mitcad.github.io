@@ -8,10 +8,10 @@ A command of [Simulation studies: parameters, kept results and ranges](../topics
 
 | Field | Type | Unit | Default | Required | Description |
 |---|---|---|---|---|---|
-| `name` | string |  |  | yes | The propeller, pump, airflow or aerodynamics study |
+| `name` | string |  |  | yes | The propeller, pump, external flow (kind airflow) or aircraft (kind aerodynamics) study |
 | `parameters` | array of object |  |  | yes | The range of one or two of the study's parameters, at most 200 steps in all |
 | `cache` | string |  |  | no | A results folder: each step's results are taken from it when it has them and written to it (writes files) |
-| `gpu` | boolean |  | `true` | no | Whether an airflow may be solved on the GPU; false: the CPU only |
+| `gpu` | boolean |  | `true` | no | Whether an external flow may be solved on the GPU; false: the CPU only |
 
 ## Example
 
@@ -32,7 +32,7 @@ A command of [Simulation studies: parameters, kept results and ranges](../topics
 
 ## Result
 
-study, ended (done, cancelled), steps, and per finished step the numbers and curves in the shape of simulation_comparison; simulation_range gives them again with the best step.
+study, ended ("done" or "cancelled"), steps, and per finished step the numbers and curves in the shape of simulation_comparison; simulation_range gives them again with the best step.
 
 as `simulation_range`
 
@@ -52,3 +52,4 @@ as `simulation_range`
 
 - [Simulation studies: parameters, kept results and ranges](../topics/simulation-studies-parameters-kept-results-and-ranges.md)
 - [Simulation studies: experimental](../topics/simulation-studies-experimental.md)
+- [Simulation studies: whose results they are](../topics/simulation-studies-whose-results-they-are.md)

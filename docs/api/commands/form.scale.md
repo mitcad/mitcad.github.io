@@ -1,6 +1,6 @@
 # `form.scale`
 
-Scales cage vertices, edges and faces about a centre.
+Scales cage vertices, edges and faces about a center.
 
 A command of [Feature definitions › form › Form commands](../topics/feature-definitions.md#form-commands). Run as `{"cmd": "form.scale", …}`.
 
@@ -9,7 +9,7 @@ A command of [Feature definitions › form › Form commands](../topics/feature-
 | Field | Type | Unit | Default | Required | Description |
 |---|---|---|---|---|---|
 | `form` | string |  |  | yes | The Form (its uid) |
-| `center` | array of number |  |  | no | The centre; left out: the selection's centre |
+| `center` | array of number |  |  | no | The center; left out: the selection's center |
 | `edges` | array of array of integer |  |  | no | Edges |
 | `faces` | array of integer |  |  | no | Faces: ids in the whole cage (a negative id is the mirror image of a stored one on a symmetric cage; form_cage lists them) |
 | `factor` | number |  |  | no | One factor for every axis (not zero) |

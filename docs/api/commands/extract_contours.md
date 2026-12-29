@@ -9,7 +9,7 @@ A command of [Point clouds › Survey point clouds](../topics/point-clouds.md#su
 | Field | Type | Unit | Default | Required | Description |
 |---|---|---|---|---|---|
 | `cell` | number | mm |  | yes | The height grid's cell, mm: the analysis' resolution |
-| `interval` | number | mm |  | yes | Between neighbouring elevations, mm |
+| `interval` | number | mm |  | yes | Between neighboring elevations, mm |
 | `name` | string |  |  | yes | The point cloud by its name (PointCloud1; point_clouds query) |
 | `base` | number | mm |  | no | An elevation the contours pass through, mm; 0 when left out |
 | `boundary` | array of array of number | mm |  | no | A polygon of the design's XY plane, mm, inside which the ground is taken; the whole cloud when left out |

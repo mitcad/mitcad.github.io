@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sheet_jog – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.98.0</span></header>
+<main>
+<h1 id="sheet_jog"><code>sheet_jog</code></h1>
+<p>A step in a sheet along one straight sketch line: two bends of the same angle in opposite directions with a flat wall between them, one feature with the sheet's own panels and bends.</p>
+<p>A feature definition of type <code>sheet_jog</code> is the <code>def</code> of <a href="../commands/add_feature.html">add_feature</a> and <a href="../commands/edit_feature.html">edit_feature</a>, and what the <code>feature</code> query gives; its section: <a href="../topics/insert-sheet-parts.html#sheet_jog">Insert Sheet Parts › sheet_jog</a>.</p>
+<h2 id="fields">Fields</h2>
+<p>The section below describes its fields.</p>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;add_feature&quot;,
+  &quot;def&quot;: {
+    &quot;angle&quot;: &quot;90 deg&quot;,
+    &quot;body&quot;: &quot;F3.b0&quot;,
+    &quot;line&quot;: {
+      &quot;curve&quot;: &quot;c1&quot;,
+      &quot;sketch&quot;: &quot;F4&quot;
+    },
+    &quot;measure&quot;: &quot;outside&quot;,
+    &quot;offset&quot;: &quot;10 mm&quot;,
+    &quot;panel&quot;: {
+      &quot;feature&quot;: &quot;F3&quot;,
+      &quot;slot&quot;: 0
+    },
+    &quot;position&quot;: &quot;bend_line&quot;,
+    &quot;stationary_side&quot;: &quot;left&quot;,
+    &quot;type&quot;: &quot;sheet_jog&quot;
+  }
+}</code></pre>
+<h2 id="in-the-reference">In the reference</h2>
+<p>A step in a sheet along one straight sketch line: two bends of the same angle in opposite directions with a flat wall between them, one feature with the sheet's own panels and bends. Both bends are the <a href="../topics/feature-definitions.html#sheet_fold">Fold</a>'s.</p>
+<pre><code class="language-json">{&quot;type&quot;:&quot;sheet_jog&quot;,&quot;body&quot;:&quot;F3.b0&quot;,&quot;panel&quot;:{&quot;feature&quot;:&quot;F3&quot;,&quot;slot&quot;:0},
+ &quot;line&quot;:{&quot;sketch&quot;:&quot;F4&quot;,&quot;curve&quot;:&quot;c1&quot;},&quot;stationary_side&quot;:&quot;left&quot;,
+ &quot;offset&quot;:&quot;10 mm&quot;,&quot;measure&quot;:&quot;outside&quot;,&quot;angle&quot;:&quot;90 deg&quot;,&quot;position&quot;:&quot;bend_line&quot;}</code></pre>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>body</code>, <code>panel</code></td><td>the sheet and the flat face to step</td></tr>
+<tr><td><code>line</code></td><td>one straight sketch line on the face's front or back: the first bend's</td></tr>
+<tr><td><code>stationary_side</code></td><td><code>left</code> or <code>right</code> of the directed line: the side that stays</td></tr>
+<tr><td><code>offset</code></td><td>how far the moved part steps, more than 0, measured as <code>measure</code> says</td></tr>
+<tr><td><code>measure</code></td><td><code>outside</code> (the default), <code>inside</code> or <code>overall</code>, see below</td></tr>
+<tr><td><code>angle</code></td><td>both bends' angle, more than 0 and at most 90 degrees; 90 when left out</td></tr>
+<tr><td><code>position</code></td><td>where the first bend lies against the line, as a Fold's (<code>bend_line</code>, <code>inside</code>, <code>outside</code>, <code>edge</code>)</td></tr>
+<tr><td><code>flip</code></td><td>true: the step rises towards the sheet's front instead of its back</td></tr>
+<tr><td><code>radius</code>, <code>relief</code>, <code>allowance</code></td><td>of both bends, in place of the rules', as a Fold's</td></tr>
+<tr><td><code>keep_length</code></td><td>true (the default): the sheet keeps its length along the fixed face; false: it is folded from the blank as it is</td></tr>
+</tbody></table></div>
+<p><strong>The offset</strong> is a distance between two parallel faces. With <code>h</code> from a surface of the fixed face to the same surface of the moved one and the thickness <code>t</code>:</p>
+<div class="table"><table>
+<thead><tr><th><code>measure</code></th><th>From, to</th><th><code>offset</code></th></tr></thead>
+<tbody>
+<tr><td><code>outside</code></td><td>the fixed face's outer side, the one the step rises from, to the moved face's outer side</td><td><code>h</code></td></tr>
+<tr><td><code>inside</code></td><td>the clear step: the fixed face's outer side to the moved face's side towards it</td><td><code>h - t</code></td></tr>
+<tr><td><code>overall</code></td><td>the whole height, both thicknesses with it</td><td><code>h + t</code></td></tr>
+</tbody></table></div>
+<p>!The offset measured Outside, Inside and Overall</p>
+<p><strong>The sizes.</strong> With the angle <code>a</code>, the inside radii <code>r1</code> and <code>r2</code> and <code>m = r1 + r2 + t</code> the two bends rise <code>m (1 - cos a)</code> by themselves. The wall between them is <code>w = (h - m (1 - cos a)) / sin a</code> long, and the step spans <code>p = m sin a + w cos a</code> along the fixed face. It takes <code>b1 + w + b2</code> of the blank, <code>b1</code> and <code>b2</code> the bends' allowances.</p>
+<ul>
+<li><strong><code>keep_length</code></strong>: the moved part stays where the flat sheet had it, and the blank gets the difference <code>b1 + w + b2 - p</code>, which the Flat Pattern shows. The material is added across the middle of the step, or where the first bend ends when that lies further. What crosses that place goes straight on over the added length: a side square to the line is longer, a hole becomes longer with it, an oblique side gets a straight piece. Beyond it the bends, walls, beads and punched forms on the sheet move along. Where the step takes less than it spans (a small K-factor and hardly a wall), the blank gets shorter the same way.</li>
+<li><strong>Without it</strong> the blank stays as it is and the part gets shorter by that difference.</li></ul>
+<p><strong>The least offset</strong> is the one with no wall, <code>w = 0</code>: the second bend starts where the first one ends. A smaller one is refused with it: <code>The offset is too small for the step's two bends: the least that fits is 8 mm. A smaller angle or bend radius needs less.</code></p>
+<p><strong>The preview</strong> lists <code>flange_sizes</code> as <a href="../topics/feature-definitions.html#flange-sizes-in-the-view">a flange's</a>: <code>angle</code> on the first bend's axis (turning from the fixed face onto the wall, the other way round about its <code>axis</code> with <code>flip</code>), <code>offset</code> (<code>{origin, direction}</code>: from the surface it is measured from, where the second bend ends), and in place of <code>offset</code>, when it is too small, <code>least_offset</code>: the least one that fits, in mm as <code>measure</code> measures it, rounded up to 0.001 mm.</p>
+<p><strong>What it makes.</strong> The bends are <code>{&quot;feature&quot;:F,&quot;slot&quot;:0}</code> (along the line) and <code>{&quot;feature&quot;:F,&quot;slot&quot;:1}</code>; the panels are <code>{&quot;feature&quot;:F,&quot;slot&quot;:0}</code>, the wall (none at the least offset), and <code>{&quot;feature&quot;:F,&quot;slot&quot;:1}</code>, the moved part. These names and the moved part's boundaries stay when the offset, the angle or the line changes, so features on it stay. <a href="../topics/feature-definitions.html#sheet_unfold">sheet_unfold</a> and <a href="../topics/feature-definitions.html#sheet_refold">sheet_refold</a> take the two bends together or one by one; the Flat Pattern, the Bend Order, bend notes, bend tables and the DXF have both, one up and one down.</p>
+<p>Holes across the line, oblique sides, a line past the outline or one that ends inside the face (with the bend relief there), bends beside it and what moves along are as for a Fold, at both bends.</p>
+<p><strong>Refused, in words:</strong> a sheet of the Laser Sheet process, which does not fold; a curved line; an offset below the least; a sheet that ends inside the step; a bend, a bead or a punched form across the step; with <code>keep_length</code> a closed spline across the step, and a blank to be shortened with corners all along the step; and what a Fold refuses.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.98.0.</footer>
+</body>
+</html>

@@ -6,7 +6,7 @@ Every feature or query that takes a plane, an axis, a point, a face, a body or s
 |---|---|
 | `"xy"`, `"xz"`, `"yz"` | origin planes; frames XY: x = +X, y = +Y; XZ: x = +X, y = -Z (normal +Y); YZ: x = -Z, y = +Y (normal +X) |
 | `"x"`, `"y"`, `"z"`, `"origin"` | origin axes and point |
-| `"F5"` | the datum (plane, axis or point) of construction feature F5 |
+| `"F5"` | the datum (plane, axis or point) of construction feature F5; a joint origin's is a frame: a plane, an axis (its z axis through its origin) or a point (its origin), whichever is wanted, as a mount frame below |
 | `{"body": "F2.b0", "face": "F2:end(r{c5})"}` | a face; a plane when planar (outward normal), an axis when a cylinder, cone or torus |
 | `{"body": "F2.b0", "edge": "E{…\|…}"}` | an edge; an axis (straight: along the edge's curve; circular: through the centre) or a point (a circle's centre, a line's middle) |
 | `{"body": "F2.b0", "vertex": "V{…\|…\|…}"}` | a vertex; a point |

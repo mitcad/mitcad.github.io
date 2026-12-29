@@ -45,5 +45,5 @@ The fields as the reference lists them; a blank Required means it does not say.
 - [Flexible subassemblies › Where the occurrences inside a flexible occurrence are](../topics/flexible-subassemblies.md#where-the-occurrences-inside-a-flexible-occurrence-are)
 - [Assembly poses and positions › Positions of an assembly](../topics/assembly-poses-and-positions.md#positions-of-an-assembly)
 - [Assembly poses and positions › Positions of an assembly › Positions with flexible occurrences](../topics/assembly-poses-and-positions.md#positions-with-flexible-occurrences)
+- [Motion studies and contact sets › Motion previews](../topics/motion-studies-and-contact-sets.md#motion-previews)
 - [Motion links › Motion link commands and queries](../topics/motion-links.md#motion-link-commands-and-queries)
-- [Movement levels of components](../topics/movement-levels-of-components.md)

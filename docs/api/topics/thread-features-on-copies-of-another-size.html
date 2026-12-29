@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thread features on copies of another size – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.98.0</span></header>
+<main>
+<h1 id="thread-features-on-copies-of-another-size">Thread features on copies of another size</h1>
+<p>A pattern or mirror that repeats a <code>thread</code> feature together with the feature it is on, and scales the copies (a <code>size_step</code>, a <code>scale</code>), cuts the thread again on each copy at the size the copy takes, as a tapped hole's copy has it (<a href="../topics/feature-definitions.html#pattern-increments-boundary-and-overrides"><code>size_step</code></a>): the size of the thread's series at or below its major diameter times the copy's factor, a custom thread's major diameter times the factor at its own pitch. This holds for a cosmetic thread (what the <code>threads</code> query lists, and the cone of a tapering one) and for a modelled one.</p>
+<pre><code class="language-json">[{&quot;cmd&quot;: &quot;add_feature&quot;, &quot;def&quot;: {&quot;type&quot;: &quot;thread&quot;, &quot;modeled&quot;: true,
+  &quot;faces&quot;: [{&quot;body&quot;: &quot;F1.b0&quot;, &quot;face&quot;: &quot;F2:hole0.wall&quot;}],
+  &quot;thread&quot;: {&quot;designation&quot;: &quot;M10&quot;, &quot;class&quot;: &quot;6H&quot;}}},
+ {&quot;cmd&quot;: &quot;add_feature&quot;, &quot;def&quot;: {&quot;type&quot;: &quot;rectangular_pattern&quot;,
+  &quot;objects&quot;: {&quot;type&quot;: &quot;features&quot;, &quot;features&quot;: [&quot;F2&quot;, &quot;F3&quot;]},
+  &quot;direction1&quot;: {&quot;axis&quot;: &quot;x&quot;, &quot;quantity&quot;: 2, &quot;distance&quot;: 25, &quot;size_step&quot;: 80},
+  &quot;distance_type&quot;: &quot;spacing&quot;}}]</code></pre>
+<p>The copy is an M8 thread in a hole 0.8 times as wide.</p>
+<ul>
+<li><strong>Lengths along the axis</strong> (<code>length</code>, <code>offset</code>, a fade's and an undercut's given ones): the feature's own on the wall of a hole that is built again with its own depth, times the factor on a face scaled whole (a boss, a hole of a <code>scale</code> about the centre of mass, a mirror's image).</li>
+<li><strong>Diameters:</strong> a given <code>chamfer_diameter</code> and undercut diameter are multiplied by the factor. Given profile <code>diameters</code> are the original size's, so the copy has its own size's. The clearances stay as given.</li>
+<li><strong>No such thread:</strong> a copy that no size of the series is small enough for has its hole or boss without the thread, and the pattern warns <code>copy &lt;n&gt; is left without its thread: its thread has no standard size as small as the scaled copy in the same series</code>. So has a copy that the size cannot be modelled on (a series with few sizes, whose next one is too small for the hole), with that reason.</li>
+<li>The pattern refuses a thread alone: <code>a thread is scaled only together with the feature it is on: add that feature to the pattern</code>. Fillets, chamfers and drafts among the features are refused with a scale as before.</li>
+<li><code>compute</code> <code>optimized</code> cuts such copies as <code>adjust</code> does; it would copy the thread's own faces scaled, to a pitch no size has.</li></ul>
+<p>A copy of the original's size has the original's thread, as before. A body patterned with a scale is scaled with its modelled threads.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.98.0.</footer>
+</body>
+</html>

@@ -35,7 +35,7 @@ The reference's text below describes its fields.
 
 - `rules` is null when the component has no sheet rules; then every command is available.
 - `source` is `rules` (the rules name their `process`), `material` (the material's or its class's profile) or `default` (metal).
-- `commands`: each filtered command with `available`, and when it is not available the `reason` in words, as the disabled command's tooltip shows it ("Finger joints are for laser-cut sheet (plywood, MDF, acrylic); this part's sheet rules are for board."). Filtered: Corner Relief and Hem (metal); Glue Flap, Standard Box and Export Die Line (board); Finger Joint, T-Nut Slot, Kerf Bend and Flat Pack (laser sheet). The other sheet commands are offered for every profile.
+- `commands`: each filtered command with `available`, and when it is not available the `reason` in words, as the disabled command's tooltip shows it ("Finger joints are for laser-cut sheet (plywood, MDF, acrylic); this part's sheet rules are for board."). Filtered: Corner Relief and Hem (metal); Jog (metal and board); Glue Flap, Standard Box and Export Die Line (board); Finger Joint, T-Nut Slot, Kerf Bend and Flat Pack (laser sheet). The other sheet commands are offered for every profile.
 - `boards`: the board profile's boards (`id`, `name`, `thickness`, `flute`, `deduction`), which [add_standard_box](../topics/commands.md#add_standard_box)'s `board` names.
 
 Each sheet body's profile, allowance method and kerf: the [sheet_bodies](../topics/queries.md#sheet_bodies) query. The profiles themselves: [Sheet process profiles](../topics/sheet-process-profiles.md).

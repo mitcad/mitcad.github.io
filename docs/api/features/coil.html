@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.97.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.98.0</span></header>
 <main>
 <h1 id="coil"><code>coil</code></h1>
 <p>Coils whose turns would overlap, or whose section reaches the axis, fail.</p>
@@ -61,7 +61,9 @@
 <li><code>start</code> and <code>end</code> (optional), each <code>{&quot;transition_angle&quot;: a, &quot;flat_angle&quot;: b}</code> as a <a href="../topics/feature-definitions.html#helix-flat-ends">helix's</a>: over the flat part the section turns without rising (the start's on the plane), over the transition the pitch changes linearly between zero at the outer end and the full pitch. Each angle is zero or more; a flat part is less than a full turn (a longer one would lie on itself); a spiral has none (an error). They come in addition to the turns of <code>helix</code>, which are those at the full pitch: <code>revolutions_and_height</code>'s and <code>height_and_pitch</code>'s <code>height</code> is the rise of those turns, and the coil rises <code>pitch * (t1 + t2) / (4 pi)</code> more (<code>t1</code>, <code>t2</code> the transitions in radians; flat parts add none). A cone's growth follows the rise (<code>tan(angle)</code> per unit of rise), so the flat parts keep their radius; the check of a section that a narrowing cone takes into the axis uses the whole rise. End turns that come closer to the turn beside them than the section's height along the axis are swept in pieces of at most a third of a turn and fused, as a helix's. The Coil panel leaves an end out when both its angles are plain zeros.</li>
 <li><code>operation</code> and <code>participants</code> as for extrude; mesh bodies are refused as participants (<a href="../topics/feature-definitions.html#mesh-bodies-in-surface-operations">Mesh bodies in surface operations</a>).</li></ul>
 <p>Coils whose turns would overlap, or whose section reaches the axis, fail. Faces: <code>side&lt;i&gt;</code>, <code>start</code>, <code>end</code>. The sides that a section's straight edges along the axis sweep (a square's inner and outer sides, a triangle's flat side) are exact cylinders about the axis when the coil neither grows (no angle, not a spiral) nor has flat ends. Over a turn or more each side is then split every third of a turn into pieces on that one cylinder, <code>side&lt;i&gt;#k</code>, as a helix's; a cut or join with the coil merges the pieces it leaves into one face.</p>
+<p><code>whole_names</code> (optional): whether each piece also has the name its side had as one face, <code>side&lt;i&gt;_whole</code>, numbered only where a later feature cuts the side. A coil added without it gets <code>false</code>; an edit without it keeps the coil's. A later one's can be of either kind.</p>
+<p><code>unsure_names</code> (optional, set when such a design is opened and the program does not tell): the names that can be of either kind, a list of <code>feature</code> (the one that holds them; the coil itself for appearances and other settings outside the features) and <code>names</code>. They mean what they find now. Only where a whole face of that name is another one, the feature warns that it is not certain which was picked; <a href="../topics/auto-fix.html">Auto Fix</a> keeps the one used and takes the feature off the list, and picking another one ends it too. An edit without <code>unsure_names</code> keeps the list.</p>
 </main>
-<footer>Generated from the sources of MitCad 0.97.0.</footer>
+<footer>Generated from the sources of MitCad 0.98.0.</footer>
 </body>
 </html>

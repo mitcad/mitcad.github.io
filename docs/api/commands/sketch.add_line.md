@@ -12,7 +12,7 @@ A command of [Sketch commands › Texts in exported files](../topics/sketch-comm
 | `end` | string or array of number or string | mm |  | yes | Its end: an existing point "p<n>", or [x, y] for a new point; a coordinate is a number (mm) or a text, an expression of parameters ("w", "w/2", "h + 3"), kept as a dimension from the sketch's origin so that the point follows the parameters (model_reference {"section": "Point coordinates as expressions"}) |
 | `sketch` | string |  |  | yes, or `drawing_sketch` | The sketch (a planar sketch's uid); give either sketch or drawing_sketch, not both |
 | `center` | string or array of number or string | mm |  | no | Its middle (midpoint): an existing point "p<n>", or [x, y] for a new point; a coordinate is a number (mm) or a text, an expression of parameters ("w", "w/2", "h + 3"), kept as a dimension from the sketch's origin so that the point follows the parameters (model_reference {"section": "Point coordinates as expressions"}) |
-| `centerline` | boolean |  | `false` | no | A centre line |
+| `centerline` | boolean |  | `false` | no | A center line |
 | `construction` | boolean |  | `false` | no | A construction line |
 | `mode` | one of `two_point`, `midpoint` |  |  | no | two_point (the default: start, end) or midpoint (center, end: through center to end and as far on the other side) |
 | `start` | string or array of number or string | mm |  | no | Its start (two_point): an existing point "p<n>", or [x, y] for a new point; a coordinate is a number (mm) or a text, an expression of parameters ("w", "w/2", "h + 3"), kept as a dimension from the sketch's origin so that the point follows the parameters (model_reference {"section": "Point coordinates as expressions"}) |

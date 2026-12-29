@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>accept_overlap – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.98.0</span></header>
+<main>
+<h1 id="accept_overlap"><code>accept_overlap</code></h1>
+<p>Accepts overlaps that are meant (a press fit, a squeezed seal): the interference query then lists them under accepted, not under pairs, until they get larger or deeper than the limits or move to another place on the bodies. Each overlap is measured when the command runs. Accept only what the design intends, never to make a check pass. One undo step, saved with the design.</p>
+<p>A command of <a href="../topics/accepted-overlaps.html">Accepted overlaps</a>. Run as <code>{&quot;cmd&quot;: &quot;accept_overlap&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>note</code></td><td>string</td><td></td><td></td><td>yes</td><td>Why the overlap is meant (H7/p6 press fit); an agent must give one</td></tr>
+<tr><td><code>pairs</code></td><td>array of object</td><td></td><td></td><td>yes</td><td>The pairs of bodies, as the interference query gives them (a and b with their occurrences)</td></tr>
+<tr><td><code>depth_limit</code></td><td>number</td><td>mm</td><td></td><td>no</td><td>How much deeper it may get, mm (default 0.01)</td></tr>
+<tr><td><code>every</code></td><td>boolean</td><td></td><td><code>false</code></td><td>no</td><td>Every placement of both bodies, also those added later, each with the same limits; else the two placements given</td></tr>
+<tr><td><code>threads</code></td><td>boolean</td><td></td><td><code>true</code></td><td>no</td><td>Take off what matching threads share by design first, as the interference query does</td></tr>
+<tr><td><code>volume_limit</code></td><td>number</td><td></td><td></td><td>no</td><td>How much larger the overlap may get before the check tells it again, percent of the accepted volume (default 10)</td></tr>
+</tbody></table></div>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;accept_overlap&quot;,
+  &quot;note&quot;: &quot;H7/p6 press fit&quot;,
+  &quot;pairs&quot;: [
+    {
+      &quot;a&quot;: &quot;F2.b0&quot;,
+      &quot;b&quot;: &quot;F4.b0&quot;
+    }
+  ]
+}</code></pre>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;accept_overlap&quot;,
+  &quot;depth_limit&quot;: 0.02,
+  &quot;every&quot;: true,
+  &quot;note&quot;: &quot;Dowel pins&quot;,
+  &quot;pairs&quot;: [
+    {
+      &quot;a&quot;: {
+        &quot;body&quot;: &quot;F2.b0&quot;,
+        &quot;occurrence&quot;: &quot;O1&quot;
+      },
+      &quot;b&quot;: {
+        &quot;body&quot;: &quot;F4.b0&quot;,
+        &quot;occurrence&quot;: &quot;O2&quot;
+      }
+    }
+  ]
+}</code></pre>
+<h2 id="result">Result</h2>
+<p>accepted (id, note, volume, depth, limits, every, names).</p>
+<p><code>accepted</code>: each overlap accepted, <code>id</code>, <code>names</code>, <code>note</code>, <code>volume</code>, <code>depth</code>, <code>volume_limit</code>, <code>depth_limit</code>, <code>every</code>; undo step <code>Accept Overlap</code> / <code>Accept 3 Overlaps</code></p>
+<h2 id="in-the-reference">In the reference</h2>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;accept_overlap&quot;, &quot;pairs&quot;: [{&quot;a&quot;: &quot;F2.b0&quot;, &quot;b&quot;: &quot;F4.b0&quot;}], &quot;note&quot;: &quot;H7/p6 press fit&quot;}
+{&quot;accepted&quot;: [{&quot;id&quot;: 1, &quot;names&quot;: [&quot;Plate&quot;, &quot;Pin&quot;], &quot;note&quot;: &quot;H7/p6 press fit&quot;,
+  &quot;volume&quot;: 3.141, &quot;depth&quot;: 0.02, &quot;volume_limit&quot;: 10, &quot;depth_limit&quot;: 0.01, &quot;every&quot;: false}]}
+
+{&quot;query&quot;: &quot;interference&quot;}
+{&quot;bodies&quot;: 2, &quot;pairs&quot;: [], &quot;accepted&quot;: [{&quot;a&quot;: &quot;F2.b0&quot;, &quot;b&quot;: &quot;F4.b0&quot;, &quot;names&quot;: [&quot;Plate&quot;, &quot;Pin&quot;],
+  &quot;volume&quot;: 3.141, &quot;excused_volume&quot;: 0, &quot;remaining_volume&quot;: 3.141, &quot;kind&quot;: &quot;solid&quot;,
+  &quot;state&quot;: &quot;accepted&quot;, &quot;depth&quot;: 0.02,
+  &quot;accepted&quot;: {&quot;id&quot;: 1, &quot;note&quot;: &quot;H7/p6 press fit&quot;, &quot;volume&quot;: 3.141, &quot;depth&quot;: 0.02,
+    &quot;volume_limit&quot;: 10, &quot;depth_limit&quot;: 0.01, &quot;every&quot;: false}}]}</code></pre>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/accepted-overlaps.html">Accepted overlaps</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.98.0.</footer>
+</body>
+</html>

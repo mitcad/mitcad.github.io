@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.97.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.98.0</span></header>
 <main>
 <h1 id="exporting-drawings">Exporting drawings</h1>
 <p><code>export_drawing</code> writes the bodies at the marker as a drawing on a sheet, or a drawing kept in the design as it is (<code>drawing</code>), as a PDF, SVG, DXF or DWG file. Without <code>drawing</code> it draws orthographic views with hidden lines removed, the overall sizes of the views, the diameters of round holes, a hole table with their threads and a title block.</p>
@@ -23,7 +23,7 @@
 <tr><td><code>bodies</code></td><td>the shown bodies</td><td>uids or names; each where the design shows it (every placement of a component's body)</td></tr>
 <tr><td><code>sheet</code></td><td><code>A4</code></td><td><code>A4</code> … <code>A0</code> (ISO 216), <code>ANSI_A</code> … <code>ANSI_E</code></td></tr>
 <tr><td><code>orientation</code></td><td><code>landscape</code></td><td>or <code>portrait</code></td></tr>
-<tr><td><code>scale</code></td><td><code>fit</code></td><td><code>fit</code>: the largest ISO 5455 scale (50:1 … 1:1000) at which the views fit; or <code>&quot;1:2&quot;</code>, <code>&quot;2:1&quot;</code>, a number (paper per model length)</td></tr>
+<tr><td><code>scale</code></td><td><code>fit</code></td><td><code>fit</code>: the largest ISO 5455 scale (50:1 … 1:1000) at which the views fit (<a href="../topics/the-scale-that-fits-the-sheet.html">The scale that fits the sheet</a>); or <code>&quot;1:2&quot;</code>, <code>&quot;2:1&quot;</code>, a number (paper per model length)</td></tr>
 <tr><td><code>projection</code></td><td><code>third_angle</code></td><td>or <code>first_angle</code> (ISO 5456-2)</td></tr>
 <tr><td><code>views</code></td><td><code>[&quot;front&quot;,&quot;top&quot;,&quot;right&quot;]</code></td><td>any of <code>front</code> (from -Y), <code>top</code> (from +Z), <code>right</code> (from +X), <code>iso</code> (from the front, right and above); Z is up</td></tr>
 <tr><td><code>section</code></td><td>none</td><td>a section view: <code>{&quot;analysis&quot;: &quot;&lt;Section Analysis&gt;&quot;}</code> (where it cuts) or <code>{&quot;origin&quot;: [x,y,z], &quot;normal&quot;: [x,y,z]}</code>; what lies on the normal's side goes, the view looks against the normal</td></tr>
@@ -47,8 +47,7 @@
 <p><strong>The answer:</strong> <code>path</code>, <code>format</code>, <code>files</code>, <code>sheets</code>, <code>pages</code> (of a PDF; 1 otherwise), <code>sheet</code>, <code>orientation</code>, <code>scale</code> (<code>&quot;1:1&quot;</code>, of the first sheet) and <code>scales</code>, <code>views</code> (per sheet), <code>bodies</code> and <code>body_names</code> (each body drawn once), <code>placements</code> (the placements drawn over the sheets written, each body once per occurrence path that places it: a component placed 100 times adds its bodies once to <code>bodies</code> and 100 times to <code>placements</code>; a laid-out drawing draws each body at every placement the 3D view shows, a hidden occurrence's left out), <code>dimensions</code>, <code>holes</code>, <code>hole_table_rows</code>, <code>units</code> (of the values), <code>file_units</code> (DXF: the first file's length unit), <code>polygonal</code> (a view came from a triangulation) and <code>warnings</code> (a view that shows nothing, views that do not fit at the given scale, rows the table had no room for, holes that could not be found).</p>
 <p>Refused: an unknown format, unit, view or sheet, no views, a listed body that is not at the marker, an unknown Section Analysis, no bodies to draw.</p>
 <p>File IO; MCP's <code>model_export</code> writes one with <code>format: &quot;pdf&quot;</code> or <code>&quot;svg&quot;</code> (or <code>&quot;dxf&quot;</code> with <code>drawing</code>), the options in <code>drawing</code>; <code>mitcad-cli export-drawing</code> runs it (<code>mitcad-cli export-drawing &lt;design&gt; &lt;out&gt; --drawing D1 [--sheet N]</code> writes a kept drawing).</p>
-<p>The design is read from <code>MITCAD_MITCAD_REPORTED</code> (<code>github-527/</code>, by its content id); the test is skipped without it.</p>
 </main>
-<footer>Generated from the sources of MitCad 0.97.0.</footer>
+<footer>Generated from the sources of MitCad 0.98.0.</footer>
 </body>
 </html>

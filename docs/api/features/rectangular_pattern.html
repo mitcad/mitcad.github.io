@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.97.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.98.0</span></header>
 <main>
 <h1 id="rectangular_pattern"><code>rectangular_pattern</code></h1>
 <p>A grid of copies along one to three directions, with the fields of <a href="../topics/feature-definitions.html#patterns">Patterns</a>:</p>
@@ -86,7 +86,7 @@
                 &quot;from&quot;: {&quot;sketch&quot;: &quot;F3&quot;, &quot;point&quot;: &quot;p1&quot;}, &quot;to&quot;: &quot;F7&quot;},
  &quot;distance_type&quot;: &quot;to_object&quot;}</code></pre>
 <ul>
-<li>Each direction has <code>from</code> and <code>to</code> and no <code>distance</code>; <code>offset</code> (a length parameter, <code>direction1.offset</code>, …) is optional, 0 when left out. <code>from</code> and <code>to</code> are references: a planar face or a plane (an origin, construction or fixed plane) at right angles to the direction (within a cosine of 1 − 10⁻⁶), or a point (a vertex, an edge's middle or a circular edge's centre, a sketch point, a construction or origin point, a fixed point). A plane stands at its distance along the direction, a point at its projection on it. Each direction has its own objects. A pattern of components picks them on any occurrence with <code>from_occurrence</code> and <code>to_occurrence</code> (<a href="../topics/feature-definitions.html#patterns-of-components">Patterns of components</a>).</li>
+<li>Each direction has <code>from</code> and <code>to</code> and no <code>distance</code>; <code>offset</code> (a length parameter, <code>direction1.offset</code>, …) is optional, 0 when left out. <code>from</code> and <code>to</code> are references: a planar face or a plane (an origin, construction or fixed plane) at right angles to the direction (within a cosine of 1 − 10⁻⁶), or a point (a vertex, an edge's middle or a circular edge's centre, a sketch point, a construction or origin point, a fixed point, the origin of a joint origin or a mount frame). A plane stands at its distance along the direction, a point at its projection on it. Each direction has its own objects. A pattern of components picks them on any occurrence with <code>from_occurrence</code> and <code>to_occurrence</code> (<a href="../topics/feature-definitions.html#patterns-of-components">Patterns of components</a>).</li>
 <li>The distance D runs along the direction's axis from <code>from</code> to <code>to</code> (negative: against it). The last copy's <code>from</code> lands <code>offset</code> before <code>to</code> (past it with a negative offset): the step is sign(D) · (|D| − offset) / (quantity − 1). With <code>symmetric</code> the outermost copies on both sides lie at that distance, the step sign(D) · (|D| − offset) / ⌊quantity / 2⌋ (with an odd quantity both sides reach it; with an even one the side before the original, which has one copy more). A quantity of 1 makes no copy.</li>
 <li>The step is the only change: element numbering, <code>layout</code> (<code>two_sided</code> included), <code>suppressed_elements</code>, the scales and <code>cell_names</code> work as for a spacing.</li>
 <li>Refused by <code>add_feature</code> and <code>edit_feature</code>: a direction without <code>from</code> (<code>direction 1 has no face, edge or point to measure from</code>), without <code>to</code> (<code>direction 1 has no object to pattern to</code>) or with a <code>distance</code> (<code>direction 1 patterns to an object and has no distance of its own</code>); a spacing or extent whose direction has <code>from</code>, <code>to</code>, <code>offset</code> or their occurrences; an object that is not a face, a plane, an edge or a point (an axis, a body, sketch curves).</li>
@@ -96,6 +96,6 @@
  &quot;direction1&quot;: {&quot;axis&quot;: &quot;y&quot;, &quot;quantity&quot;: 2, &quot;distance&quot;: 15},
  &quot;distance_type&quot;: &quot;spacing&quot;, &quot;inner_elements&quot;: [1]}</code></pre>
 </main>
-<footer>Generated from the sources of MitCad 0.97.0.</footer>
+<footer>Generated from the sources of MitCad 0.98.0.</footer>
 </body>
 </html>

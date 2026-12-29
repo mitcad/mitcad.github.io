@@ -85,6 +85,8 @@ The `assembly_path` query checks the way a body goes into place, where `interfer
 
 - [Long live queries as model jobs](../topics/long-live-queries-as-model-jobs.md)
 - [Interference](../topics/interference.md)
+- [Interference over a motion](../topics/interference-over-a-motion.md)
 - [Assembly paths](../topics/assembly-paths.md)
 - [Interference checks › Interference where the design places the bodies](../topics/interference-checks.md#interference-where-the-design-places-the-bodies)
 - [Pairs whose overlap could not be computed](../topics/pairs-whose-overlap-could-not-be-computed.md)
+- [Joints and motion studies checked for collisions](../topics/joints-and-motion-studies-checked-for-collisions.md)

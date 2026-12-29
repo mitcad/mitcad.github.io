@@ -33,3 +33,4 @@ each study in its file form, with `body_names`
 - [Simulation studies: fatigue](../topics/simulation-studies-fatigue.md)
 - [Simulation studies: vibration](../topics/simulation-studies-vibration.md)
 - [Simulation studies: drop](../topics/simulation-studies-drop.md)
+- [Simulation studies: whose results they are](../topics/simulation-studies-whose-results-they-are.md)

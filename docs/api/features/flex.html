@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.97.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.98.0</span></header>
 <main>
 <h1 id="flex"><code>flex</code></h1>
 <p>The feature makes one new body in its component, and nothing else: it joins and cuts no body.</p>
@@ -115,7 +115,7 @@
 <li><code>nodes</code>: two or more, in order from the item's start to its end. Each:<ul>
 <li><code>id</code>: <code>n&lt;k&gt;</code> (<code>n</code> and a number), unique in the item; the commands make them;</li>
 <li><code>at</code>: <code>[x, y, z]</code> in the feature's component. For a free node (no <code>on</code>, no <code>port</code>) it is the node's place. For an attached one it is where the node was last put: the node is the point of what it is attached to nearest to <code>at</code>, so it slides on its face or along its edge; and it is where the node stays when what it was attached to is gone. The model keeps it up to date: after every evaluation that finds the node on what it is attached to, <code>at</code> is where the node is then (also when its face or its pipe moved it), so a node whose attachment is lost later stays where it last was;</li>
-<li><code>on</code>: what the node is attached to, a <a href="../topics/references-to-geometry.html">reference</a>: a face of a body (<code>{&quot;body&quot;, &quot;face&quot;}</code>: the node lies on the face and the item rests on it there), an edge (<code>{&quot;body&quot;, &quot;edge&quot;}</code>: the nearest point of the edge), a vertex, a sketch point, a construction point or the origin (that point);</li>
+<li><code>on</code>: what the node is attached to, a <a href="../topics/references-to-geometry.html">reference</a>: a face of a body (<code>{&quot;body&quot;, &quot;face&quot;}</code>: the node lies on the face and the item rests on it there), an edge (<code>{&quot;body&quot;, &quot;edge&quot;}</code>: the nearest point of the edge), a vertex, a sketch point, a construction point, a joint origin or a derived part's mount frame (its origin) or the origin (that point);</li>
 <li><code>port</code>: the cap face of a Pipe or of another Flex item (<code>{&quot;body&quot;, &quot;face&quot;}</code> with a face <code>F5:start</code> or <code>F5:end</code>, an <a href="../topics/flex-items.html#end-ports">end port</a>), only at the first or the last node: the item begins at the middle of the cap, leaves along the cap's outward normal, takes the port's section orientation there, and follows when the pipe changes. A node has <code>on</code> or <code>port</code>, not both;</li>
 <li><code>twist</code>: radians the section is turned about the route at the node, right hand about the route's direction, beyond what the route gives it (0 when left out; a half turn of a flat cable is <code>pi</code>).</li></ul>
 </li>
@@ -129,6 +129,6 @@
 <h4 id="hanging-slack">Hanging slack</h4>
 <p>With a <code>fixed_length</code> longer than the route and a direction of gravity in the design, the slack hangs: it is shared among the stretches between two neighbouring nodes that run mostly through the air, by their lengths, and each such stretch passes through points of a curve that hangs from its two nodes toward gravity (in the plane of the stretch's chord and gravity, its sag along the part of gravity square to the chord): a parabola while its bottom bends no tighter than the bend radius, else straight sides into an arc of the bend radius. A point of the curve whose way down meets a body rests on it, the section's reach above it. The route is then made through those points (by the same router: around bodies, within the bend radius), and again, up to three times, asking for what it lacked of the fixed length, until it is within 0.1 % of it (at least 0.01 mm) or stops growing (the slack lies on what is below; <code>slack</code> then says how much is left). Stretches on faces do not hang. The direction is the design's in the feature's component's coordinates; the item is evaluated again when it changes.</p>
 </main>
-<footer>Generated from the sources of MitCad 0.97.0.</footer>
+<footer>Generated from the sources of MitCad 0.98.0.</footer>
 </body>
 </html>

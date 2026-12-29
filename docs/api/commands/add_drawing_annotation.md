@@ -1,6 +1,6 @@
 # `add_drawing_annotation`
 
-Adds an annotation on a view (a dimension, centre mark, datum, frame, finish, table, balloon, ...), a text note on a sheet (type text without view), a surface finish symbol of the sheet (type finish without view, with sheet and at), or a line, arc or text drawn on the sheet or in a view.
+Adds an annotation on a view (a dimension, center mark, datum, frame, finish, table, balloon, ...), a text note on a sheet (type text without view), a surface finish symbol of the sheet (type finish without view, with sheet and at), or a line, arc or text drawn on the sheet or in a view.
 
 A command of [Drawing annotations' commands and queries › `add_drawing_annotation`](../topics/drawing-annotations-commands-and-queries.md#add_drawing_annotation). Run as `{"cmd": "add_drawing_annotation", …}`.
 
@@ -22,15 +22,15 @@ A command of [Drawing annotations' commands and queries › `add_drawing_annotat
 | `format` | object |  |  | no | Its value's format: prefix, decimals, own text, fit (model_reference {"section": "Annotations on drawing views"}) |
 | `frame` | object |  |  | no | A feature control frame (model_reference {"section": "Annotations on drawing views"}) |
 | `height` | number | mm |  | no | Its letters' height, mm |
-| `hide_end` | one of `first`, `second` | mm |  | no | One end hidden, its arrow and extension line: a linear's, a diameter's or a radius's seen from the side, by the picks' order (a radius: the centre's end first; a diameter seen end on: the end away from its value first); the line runs from the other arrow to the value and 2 mm past it. Both shown when left out |
+| `hide_end` | one of `first`, `second` | mm |  | no | One end hidden, its arrow and extension line: a linear's, a diameter's or a radius's seen from the side, by the picks' order (a radius: the center's end first; a diameter seen end on: the end away from its value first); the line runs from the other arrow to the value and 2 mm past it. Both shown when left out |
 | `letter` | string |  |  | no | A datum label's letter |
-| `on_grid` | boolean |  |  | no | While the drawing's Snap to Grid is on, a linear dimension's line through its view's grid point nearest at and its text, left in the middle, on the grid's line across the dimension line nearest the middle between its extension lines; as placed when left out |
+| `on_grid` | boolean |  |  | no | While the drawing's Snap to Grid is on, a linear dimension's line through its view's grid point nearest at and its text, left in the middle, on the grid's line across the dimension line nearest the middle between its extension lines; with Center Dimension Text on too, its text in the middle and the middle of its line on the grid; as placed when left out |
 | `pattern` | one of `continuous`, `dashed`, `chain`, `phantom` |  |  | no | A line's or an arc's pattern (over pen) |
 | `pen` | one of `thin`, `thick`, `extra_thick`, `hidden`, `chain` |  |  | no | A line's or an arc's pen by its older name |
 | `picked_at` | array of number | mm |  | no | Where on the sheet the first pick was clicked, when picks are given as the model's picks: on a round face seen from the side, a leader's arrow goes to the outline clicked (else the first outline): [x, y] in sheet mm |
-| `picks` | array of object or array | mm |  | no | What it is attached to: picks of model topology seen in the view ({"body", "occurrence", "edge" or "face", "point": start\|end\|center, ...}, as the drawing_pick query answers), or sheet points [x, y] (mm) where the nearest pick of the view is found |
+| `picks` | array of object or array | mm |  | no | What it is attached to: picks of model topology seen in the view ({"body", "occurrence", "edge" or "face", "point": start\|end\|center, "leg": on an angled section the leg it is on, from 1 after the first bend, ...}, as the drawing_pick query answers), or sheet points [x, y] (mm) where the nearest pick of the view is found |
 | `pitch_circle` | boolean |  | `false` | no | A hole callout's extra line with the diameter of the circle its holes lie on (@ Ø190 PCD; Ø190 B.C. under ASME), worked out on every draw |
-| `points` | array of array of number | mm |  | no | A line's two ends, an arc's centre, start and end, sheet mm |
+| `points` | array of array of number | mm |  | no | A line's two ends, an arc's center, start and end, sheet mm |
 | `reference` | object or array |  |  | no | With along parallel_to_edge or perpendicular_to_edge (and only then): the straight edge of the same view whose direction the dimension measures along or square to, picked whole ({"body", "edge"}) or a sheet point [x, y] on it; kept by its topological name, so the direction follows the model and the view |
 | `refs` | array of object or null |  |  | no | A line's or an arc's points in a view: one per point, the pick its click snapped to (drawing_pick with want snap: an edge's end, a straight edge's middle, a circle's center) or null; the point follows it |
 | `reverse_a` | boolean |  |  | no | An angle's sector: its first line's ray from the corner away from the pick's far end (along the line's extension). Left out with reverse_b too: the sector at is in (none: towards both far ends) |

@@ -17,7 +17,7 @@ A command of [BUILD: profile assemblies › Commands](../topics/build-profile-as
 | `lie` | object |  |  | no | How a member by two points lies about its axis |
 | `limits` | object |  |  | no | A part that slides on another (a carriage on its rail): its travel limits |
 | `lines` | object |  |  | no | One member along each picked sketch line ({"curves": [sketch lines or sketches], "chain", "align", "corners": "mitre" (default), "butt" or "none"}), the joints' conditions kept with them; the reference's Along sketch lines |
-| `mitre` | object |  |  | no | A mitre at the corner: {"angle", "cut": "new"/"existing"/"shared"/"none"} |
+| `mitre` | object |  |  | no | A miter at the corner: {"angle", "cut": "new"/"existing"/"shared"/"none"} |
 | `name` | string |  |  | no | Its name |
 | `parameters` | object |  |  | no | Other source parameters by name: values or expressions |
 | `rotate` | number or string | mm or rad |  | no | Its turn about its axis: 0, 90, 180 or 270 deg: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters ("40 mm", "w / 2", "90 deg") |

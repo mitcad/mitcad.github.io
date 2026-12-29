@@ -1,6 +1,6 @@
 # `add_construction_set`
 
-Adds a named construction set to a component: a Browser group that collects the sketches, 3D sketches, construction geometry and surface bodies made in that component while the set is active. Organisation only: the items keep their component, timeline place and references. Activating it also activates its component. One undo step that recomputes nothing.
+Adds a named construction set to a component: a Browser group that collects the sketches, 3D sketches, construction geometry and surface bodies made in that component while the set is active. Organization only: the items keep their component, timeline place and references. Activating it also activates its component. One undo step that recomputes nothing.
 
 A command of [Construction sets](../topics/construction-sets.md). Run as `{"cmd": "add_construction_set", …}`.
 

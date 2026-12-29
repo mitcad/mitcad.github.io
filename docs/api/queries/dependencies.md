@@ -1,6 +1,6 @@
 # `dependencies`
 
-Lists what a feature, sketch, body, parameter, component, occurrence or origin plane is made from and what is made from it, as expandable paths with each dependency's reason, broken, lost, external and circular references marked, and what an edit or a deletion of it may affect.
+Lists what a feature, sketch, body, parameter, component, occurrence, origin plane, CAM setup or operation is made from and what is made from it, as expandable paths with each dependency's reason, broken, lost, external and circular references marked, and what an edit or a deletion of it may affect.
 
 A query of [Dependencies of a design object](../topics/dependencies-of-a-design-object.md). Asked as `{"query": "dependencies", …}`.
 
@@ -8,7 +8,7 @@ A query of [Dependencies of a design object](../topics/dependencies-of-a-design-
 
 | Field | Type | Unit | Default | Required | Description |
 |---|---|---|---|---|---|
-| `of` |  |  |  |  | one object, `{feature}`, `{body}`, `{parameter}`, `{component}`, `{occurrence}` (a path from the root, `O1/O3`, or its names), `{origin: "xy"\|"xz"\|"yz", component}` (the root when left out) or… |
+| `of` |  |  |  |  | one object, `{feature}`, `{body}`, `{parameter}`, `{component}`, `{occurrence}` (a path from the root, `O1/O3`, or its names), `{origin: "xy"\|"xz"\|"yz", component}` (the root when left out),… |
 | `direction` |  |  |  | no | (`both`, the default, `parents` or `children`) |
 | `impact` |  |  |  |  | (`edit` or `delete`) |
 | `limit` |  |  | `500` | no | (the branches a tree lists at most, default 500) |

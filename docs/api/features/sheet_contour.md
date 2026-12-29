@@ -39,6 +39,7 @@ Contour Flange without an edge: a new sheet bent along an open chain of sketch l
 | `width2` | Two Sides: the sheet also runs that far on the other side of the sketch plane, against `width`'s way; 0 or more. |
 | `symmetric` | Symmetric: `width` is the whole width, split evenly about the sketch plane. Not with `width2`. |
 | `new_component` | New Component (below). |
+| `length`, `lines` | Measured: what the lines' lengths are, virtual sharp to virtual sharp or the finished straights ([Contour Flange by Tangent Length](../topics/insert-sheet-parts.md#contour-flange-by-tangent-length)). |
 
 The chain is the sheet's surface on the rules' reference side, the material on `side` of it. Every corner is the virtual sharp of a bend of `radius`. The new body is `<feature>.b0`; panel `i` is the straight part of line `i` (slot `i`, its curves `g<50+100i>` to `g<53+100i>`, `51` at its far end), bend `i` (slot `i`) joins panels `i` and `i+1`.
 

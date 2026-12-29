@@ -42,7 +42,7 @@ The main region (the piece with the most curves in common, by rule 2's order) ca
 A profile reference may name a whole sketch text instead of one region: `{"sketch": "F1", "region": "r{t5}"}`, the region key `r{t<n>}` with the text's id and no segments. At each evaluation it means every region of the text's ink as the text lays out then: the regions a point deep inside lies within an odd number of the text's glyph contours, the strokes of its letters and never a counter (the inside of an `O`, the two of a `B`); for a QR code its dark modules; pieces that other curves of the sketch cut out of a stroke are ink too. A text that a parameter or a configuration changes keeps all its letters.
 
 - No warning of a region found under another key.
-- The `profiles` query marks the letters it means as `consumed`.
+- The `profiles` query marks the letters it means as `consumed`. With `"texts": true` it says of each region which texts' letters it is (`text_ink`, the regions `r{t5}` means) and in which texts' letters it is an opening (`text_openings`: inside the text's contours, not ink, and bounded outside by a curve of the text, so that a shape drawn inside an `O` is none). The panels take a list that holds every ink region of a text as `r{t5}`; the model keeps a list as it is given.
 - A letter's or a counter's own key (`r{t5.g1.c0}`, `r{t5.g1.c1}`) means that region alone. The design file stores `r{t5}` as it is; a copy of the sketch keeps it (text ids are local to their sketch).
 - Explode Text turns a whole-text profile in a list into one profile per region of the text's ink, each under its key after the explode; one that no single region matches is a warning, as other lost names are.
 - A Sheet feature that refuses split profiles (one region per reference) takes a text of one letter only.
@@ -107,7 +107,7 @@ Sketch curves may join where an end of one lies on another curve, not only end t
 {"sketch": "F1", "curves": ["c1"], "portions": [{"curve": "c1", "at": [0, 10, 0]}]}
 ```
 
-`at` is in mm, the component's coordinates (where the curve was clicked). Refused at the check: a point that is not finite, a curve the entry does not list (unless `chain`), a curve twice.
+`at` is in mm, the coordinates of the sketch's component (where the curve was clicked). Refused at the check: a point that is not finite, a curve the entry does not list (unless `chain`), a curve twice.
 
 **Boundary Surface's loop.** A `boundary_surface` loop of sketch curves only (no edges, no point) cuts its curves so before joining them into the loop (sweeps-surfaces.md, "A loop through several sketches"); its entries may have `portions`. A loop that stays open fails in words for a person (`the boundary curves do not close into a loop: a curve ends with no curve going on`; agents read the sketch and the point), and so does a point where more than two meet without a cut. Guides and a network's curves take no `portions` (`a guide curve is taken whole: it keeps no portions`, `portions to keep are for the curves of a boundary loop; a network runs through whole curves`). A loop with a chain of edges is not cut.
 
@@ -132,8 +132,8 @@ Sketch curves may join where an end of one lies on another curve, not only end t
 - Refused at evaluation in words: `the profile's curves do not close: a curve ends with no curve going on`, `the profile's curves do not lie in one plane`, `the profile's curves do not make loops: more than two of them meet at one point` (agents read the sketch, the curve and the point).
 - The side faces are named by their segments as a sketch's are, the first entry's curves `c<n>`, another sketch's `s<sketch>.c<n>` (`F6:side(s3.c4[c5,s3.c5])`, a copied feature's names follow the copied sketch).
 - A surface feature (`"surface": true`, a new body or component) sweeps the loops and open chains, as its `curves`, its faces `side(<curve>)` named so.
-- `profile_curves` go alone: no `profiles`, `curves`, `profile_face`, `wrap` or thin walls along curves (`a profile of curves goes alone: …`); a surface sweep of them takes no twist, taper, guide rail, guide surfaces or frame, as one of `curves`.
-- A `loft` section `{"type": "profile_curves", "entries": [...]}` is the area of one closed loop of such curves, without holes (`a loft section of curves is one closed loop of them, without holes`), as a `profile` section.
+- `profile_curves` go alone: no `profiles`, `curves`, `profile_face`, `wrap` or thin walls along curves (`a profile of curves goes alone: …`); a surface sweep of them takes a twist, a taper, guide rails and guide surfaces, but no frame, as one of `curves` does ([Surface sweeps of curves with a sweep's options](../topics/surface-sweeps-of-curves-with-a-sweeps-options.md)).
+- A `loft` section `{"type": "profile_curves", "entries": [...]}` is the area of one closed profile of such curves (`a loft section of curves is one closed profile of them`), as a `profile` section, its holes too.
 
 In the application (app/COMMANDS.md, "Portions of curves and profiles across sketches" and "Profiles of curves in Revolve, Sweep and Loft"): Boundary Surface's Portions to Keep; Extrude's Profiles take curves of several sketches as one profile; Surface Extrude, Surface Revolve and Surface Sweep take sketch curves alone of several sketches. Revolve's, Sweep's and Loft's panels send `profile_curves` too: each sketch's curves as picked, unchained, without `portions`; a loft's section of curves as `{"type": "profile_curves", "entries": [...]}`.
 
@@ -145,7 +145,7 @@ A sketch's profile regions (and every face, split and cut made from them) do not
 - A run of such points is one touch when the curves' curvatures where they touch differ (by at least a thousandth of a radian over the curves' size) and their separation along the run is the one that difference makes (half the difference times the square of the distance from the touch, within a factor of four, at the run's far points and half way to them). The touch is the run's point at an end of either curve, else its closest one; ends of either curve in the run stay points of their own.
 - Curves that truly lie on each other over a stretch (a curve drawn twice, two projections of one edge, a line along a straight span of a spline) have the same curvature there and keep the stretch's two ends as vertices.
 
-An End Radius above 0 cannot be built on that design: SplitFace1 splits the plate's face along the sketch's regions, so the piece beside each rim edge lies between the spline and the outline's line it leaves tangentially, and it narrows to no width at the oval's tips. A rounding that does not end at 0 there is wider than that piece and cannot meet the faces beyond it, and the fillet says so (`… is wider than face …, which it would take away, and cannot meet faces … beyond it`).
+An End Radius above 0 cannot be built on that design: SplitFace1 splits the plate's face along the sketch's regions, so the piece beside each rim edge lies between the spline and the outline's line it leaves tangentially, and it narrows to no width at the oval's tips. A rounding that does not end at 0 there is wider than that piece and cannot meet the faces beyond it, and the fillet says so (`… is wider than face …, which it would take away, and cannot meet faces … beyond it`). With Tangent Chain off the edit fails as well.
 
 ## The sketch's component in the profiles query
 

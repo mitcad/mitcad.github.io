@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Picks on the legs of an angled section – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.98.0</span></header>
+<main>
+<h1 id="picks-on-the-legs-of-an-angled-section">Picks on the legs of an angled section</h1>
+<p>An angled section draws each leg of its line turned into the first one's plane, so an edge that runs across a bend is drawn once on each. A pick on such a view has <code>leg</code>, the leg it was picked on: 1 for the leg after the first bend, 2 for the next; left out for the first leg, and on every other view.</p>
+<pre><code class="language-json">{&quot;body&quot;: &quot;F4.b0&quot;, &quot;edge&quot;: &quot;E{F4:side(c2)|F4:end(c2)}&quot;, &quot;leg&quot;: 1}</code></pre>
+<p><code>drawing_pick</code> gives it, and an annotation keeps it. A pick given without it is the first leg's that shows what it names; where the leg of a kept pick no longer shows it (the section's line was moved), the first leg that does stands in. An offset section draws the model once, unturned: its picks have no <code>leg</code>.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.98.0.</footer>
+</body>
+</html>

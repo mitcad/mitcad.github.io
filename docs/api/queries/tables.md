@@ -37,6 +37,7 @@ The other queries:
 - [Parameters › Formula assistance](../topics/parameters.md#formula-assistance)
 - [Tables](../topics/tables.md)
 - [Configurations: options, rows and rules › Configurations and tables](../topics/configurations-options-rows-and-rules.md#configurations-and-tables)
+- [Flow data of components](../topics/flow-data-of-components.md)
 - [2D drafting › `drafting_plot_style_table`](../topics/2d-drafting.md#drafting_plot_style_table)
 - [2D drafting › `drafting_plot_setup`](../topics/2d-drafting.md#drafting_plot_setup)
 - [2D drafting › `drafting_plot_style_mode`](../topics/2d-drafting.md#drafting_plot_style_mode)

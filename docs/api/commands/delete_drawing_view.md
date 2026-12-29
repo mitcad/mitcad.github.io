@@ -40,4 +40,5 @@ On a cut sheet ([Cut sheets](../topics/cut-sheets.md)) the generic commands work
 - [Drawings in the design](../topics/drawings-in-the-design.md)
 - [Views](../topics/views.md)
 - [Views › Linked drawing views](../topics/views.md#linked-drawing-views)
+- [Views moved to another sheet](../topics/views-moved-to-another-sheet.md)
 - [Cut sheets › Cut sheet parts](../topics/cut-sheets.md#cut-sheet-parts)

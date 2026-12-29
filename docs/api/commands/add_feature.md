@@ -72,6 +72,7 @@ uid, name, parameters created.
 - [References between the entries of a command array](../topics/references-between-the-entries-of-a-command-array.md)
 - [Design policy](../topics/design-policy.md)
 - [The material a preview removes](../topics/the-material-a-preview-removes.md)
+- [The name a feature takes by default](../topics/the-name-a-feature-takes-by-default.md)
 - [Sketch-wide behaviour › The work steps of a sketch](../topics/sketch-wide-behaviour.md#the-work-steps-of-a-sketch)
 - [Sketch commands](../topics/sketch-commands.md)
 - [Airfoils in a sketch › An airfoil from a file](../topics/airfoils-in-a-sketch.md#an-airfoil-from-a-file)
@@ -79,4 +80,3 @@ uid, name, parameters created.
 - [Feature definitions › spatial_sketch](../topics/feature-definitions.md#spatial_sketch)
 - [Feature definitions › spatial_sketch › Curves of a 3D sketch that grow walls and surfaces](../topics/feature-definitions.md#curves-of-a-3d-sketch-that-grow-walls-and-surfaces)
 - [Feature definitions › equation_curve](../topics/feature-definitions.md#equation_curve)
-- [Feature definitions › curve_on_face › Curve on Face's held ends](../topics/feature-definitions.md#curve-on-faces-held-ends)

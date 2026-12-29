@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sheet_rules_library.detach – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.98.0</span></header>
+<main>
+<h1 id="sheet_rules_librarydetach"><code>sheet_rules_library.detach</code></h1>
+<p>Detach from Library: sheet rules of the design that came from a library forget where they came from and are never offered its changes. Their values stay. One undo step.</p>
+<p>A command of <a href="../topics/insert-sheet-parts.html#the-sheet-rules-library">Insert Sheet Parts › The Sheet Rules Library</a>. Run as <code>{&quot;cmd&quot;: &quot;sheet_rules_library.detach&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>feature</code></td><td>string</td><td></td><td></td><td>yes</td><td>The sheet_rules feature, by uid (F2)</td></tr>
+</tbody></table></div>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;sheet_rules_library.detach&quot;,
+  &quot;feature&quot;: &quot;F2&quot;
+}</code></pre>
+<h2 id="result">Result</h2>
+<p>features.</p>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li><code>library_rules</code> gives every value, so other fields beside it are refused; <code>project</code> is needed only for <code>project</code>.</li>
+<li><strong>Commands</strong> (namespace <code>sheet_rules_library.</code>, class file IO; each that writes a file or the design is one undo step that takes the file back too; the values in <code>rules</code> may be expressions and are stored evaluated; <code>stamp</code> as the query gave it: refused when the file changed since):</li>
+<li>Built-in rules are refused.</li>
+<li>A standard box's rules are refused.</li>
+<li><code>import</code> (<code>library</code>, <code>path</code>, <code>clashes</code>: <code>keep_existing</code>, <code>replace</code> or <code>keep_both</code>): the file is checked whole first; items the place has with other values follow the one choice and are refused without it.</li></ul>
+<h2 id="in-the-reference">In the reference</h2>
+<p>Sheet rules made once and used in every design: in <strong>This project</strong> (<code>project</code>), <strong>My library</strong> (<code>user</code>) and <strong>Built-in</strong> (<code>built_in</code>: common thicknesses of steel, stainless steel and aluminum, read only).</p>
+<p><strong>Files.</strong> One JSON file per item in <code>sheet-rules/</code> of the user's library folder (<code>MITCAD_PRINT_LIBRARY_DIR</code> or the one the application sets) and in <code>print-library/sheet-rules/</code> of the project:</p>
+<pre><code class="language-json">{&quot;format&quot;: &quot;mitcad-sheet-rules&quot;, &quot;schema&quot;: 1, &quot;rules&quot;: [
+  {&quot;id&quot;: &quot;t0123456789ab&quot;, &quot;version&quot;: 1, &quot;name&quot;: &quot;Shop 1.5&quot;,
+   &quot;category&quot;: &quot;Brake&quot;, &quot;material&quot;: {&quot;id&quot;: &quot;steel&quot;, &quot;name&quot;: &quot;Steel&quot;},
+   &quot;rules&quot;: {&quot;thickness&quot;: 1.5, &quot;bend_radius&quot;: 2,
+             &quot;allowance&quot;: {&quot;type&quot;: &quot;bend_deduction&quot;, &quot;deduction&quot;: 2.9},
+             &quot;reference_side&quot;: &quot;front&quot;,
+             &quot;bend_relief&quot;: {&quot;type&quot;: &quot;round&quot;, &quot;width&quot;: 1.5, &quot;depth&quot;: 3.5},
+             &quot;corner_relief&quot;: {&quot;type&quot;: &quot;round&quot;, &quot;width&quot;: 1.5, &quot;depth&quot;: 3.5},
+             &quot;process&quot;: &quot;metal&quot;}}]}</code></pre>
+<ul>
+<li><code>rules</code> has every field of a <code>sheet_rules</code> definition as fixed numbers in mm. A bend table is its rows, a shipped table's too, never a path.</li>
+<li><code>id</code> is unique in its place and has nothing to do with the file's name. <code>name</code> is unique in its place, one line of at most 100 characters. <code>category</code> (free text) and <code>material</code> may be left out; the material is a label that never sets a body's.</li>
+<li><code>version</code> is 1 when made and rises with each change of a value; another name, category or material does not raise it.</li>
+<li>A file that cannot be read, is of a newer <code>schema</code>, or holds an id or a name another file of the place has is reported (<code>problems</code>) and left out; the others load. The folders are read on every call. An exported file has the same form with any number of items.</li></ul>
+<p><strong>Choosing library rules.</strong> The <code>rules</code> a sheet feature is added with (those that take new rules inline: <code>sheet_face</code>, a sheet of its own from <code>sheet_contour_flange</code>, <code>sheet_contour_roll</code>, <code>sheet_lofted_flange</code>, <code>sheet_bump_bend</code> and <code>sheet_convert</code>) and a <code>sheet_rules</code> definition itself may name them:</p>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;add_feature&quot;, &quot;def&quot;: {&quot;type&quot;: &quot;sheet_face&quot;,
+ &quot;profiles&quot;: [{&quot;sketch&quot;: &quot;F1&quot;, &quot;region&quot;: &quot;r{…}&quot;}],
+ &quot;rules&quot;: {&quot;library_rules&quot;: {&quot;library&quot;: &quot;user&quot;, &quot;id&quot;: &quot;t0123456789ab&quot;,
+                             &quot;project&quot;: &quot;&lt;project folder&gt;&quot;}}}}</code></pre>
+<p>Such a command is of the file IO class. The model adds a <code>sheet_rules</code> feature with a full copy before the feature, in its undo step, named as the library's rules (<code>Shop 1.5 (2)</code> when the design has that name); for a <code>sheet_rules</code> definition the query <code>default_feature_name</code> says that name beforehand (<a href="../topics/the-name-a-feature-takes-by-default.html">The name a feature takes by default</a>). <code>library_rules</code> gives every value, so other fields beside it are refused; <code>project</code> is needed only for <code>project</code>. The copy keeps where it came from:</p>
+<pre><code class="language-json">&quot;origin&quot;: {&quot;library&quot;: &quot;user&quot;, &quot;id&quot;: &quot;t0123456789ab&quot;, &quot;name&quot;: &quot;Shop 1.5&quot;,
+           &quot;version&quot;: 1}</code></pre>
+<p>A design never reads a library to rebuild. <code>declined</code> in an origin is the newer version the design kept its own values over. An <code>edit_feature</code> that changes a value takes the origin away; one that changes none, whether it names the origin or not, keeps it.</p>
+<p><strong>Queries</strong> (class file IO; <code>project</code> is the project's folder):</p>
+<ul>
+<li><code>sheet_rules_library</code> (<code>project</code>, <code>body</code>): <code>places</code> in the order This project, My library, Built-in, each with <code>library</code>, <code>title</code>, <code>folder</code> and <code>rules</code> (<code>id</code>, <code>version</code>, <code>name</code>, <code>category</code>, <code>material</code>, <code>rules</code>, <code>library</code>, <code>read_only</code>, <code>for_material</code>, and <code>file</code> and <code>stamp</code> but for built-in ones), by category and name; <code>problems</code> (<code>library</code>, <code>file</code>, <code>message</code>, <code>text</code>); <code>design</code>: the design's rules but a standard box's (<code>feature</code>, <code>name</code>, <code>origin</code>, <code>rules</code> evaluated, and <code>update</code>, the newer item offered); <code>material</code>: the material of <code>body</code>, or without it of new bodies of the active component, which <code>for_material</code> compares with.</li>
+<li><code>sheet_rules_library_import</code> (<code>library</code>, <code>path</code>, <code>clashes</code>, <code>project</code>): what Import… would do, nothing written.</li></ul>
+<p><strong>Commands</strong> (namespace <code>sheet_rules_library.</code>, class file IO; each that writes a file or the design is one undo step that takes the file back too; the values in <code>rules</code> may be expressions and are stored evaluated; <code>stamp</code> as the query gave it: refused when the file changed since):</p>
+<ul>
+<li><code>new</code> (<code>library</code>, <code>rules</code>: <code>name</code>, <code>category</code>, <code>material</code>, <code>rules</code>), <code>edit</code> (<code>library</code>, <code>id</code>, <code>rules</code> with the fields that change, <code>stamp</code>; <code>&quot;material&quot;: null</code> takes the material away), <code>delete</code> (<code>library</code>, <code>id</code>, <code>stamp</code>; designs keep their copies). Built-in rules are refused.</li>
+<li><code>duplicate</code> (<code>library</code>, <code>id</code>, <code>to</code>): a copy with an id of its own, version 1 and a free name in <code>to</code> (the same place when left out); built-in rules too. <strong>Duplicate</strong> and a library item's <strong>Copy to</strong> in the interface.</li>
+<li><code>save</code> (<code>feature</code>, <code>library</code>, <code>rules</code>): the design's rules <code>feature</code> with their values now as a new item, named as the feature or as <code>rules</code> says; parameters they follow stay the design's. The design's rules then come from that item. A standard box's rules are refused.</li>
+<li><code>export</code> (<code>library</code>, <code>ids</code>, <code>path</code>): all of the place without <code>ids</code>. Answers <code>path</code> and <code>count</code>.</li>
+<li><code>import</code> (<code>library</code>, <code>path</code>, <code>clashes</code>: <code>keep_existing</code>, <code>replace</code> or <code>keep_both</code>): the file is checked whole first; items the place has with other values follow the one choice and are refused without it. Answers <code>added</code>, <code>replaced</code>, <code>matched</code>, <code>kept</code>, <code>clashes</code>, <code>files</code>.</li>
+<li><code>update</code> (<code>features</code>, all offered when left out): the design's rules take the newer values, all or none; their sheets recompute. <code>keep</code> (<code>features</code>): they keep theirs, and that version is not offered again.</li>
+<li><code>sheet_rules_library.detach</code> (<code>feature</code>), of the class Model, as it reads no file: the design's rules forget their origin and are offered no update.</li></ul>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;sheet_rules_library.detach&quot;, &quot;feature&quot;: &quot;F2&quot;}</code></pre>
+<p>The design changes only by <code>save</code>, <code>update</code>, <code>keep</code> and <code>detach</code>: an edit in the library changes none.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.98.0.</footer>
+</body>
+</html>

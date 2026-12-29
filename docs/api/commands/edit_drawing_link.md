@@ -11,7 +11,7 @@ A command of [Leaders and offsets between a sheet's views › `edit_drawing_link
 | `drawing` | string |  |  | yes | The drawing, by id (D1) or name |
 | `link` | integer |  |  | yes | The leader or offset, by its id |
 | `axis` | one of `x`, `y` |  |  | no | An offset's axis on the sheet |
-| `distance` | number | mm |  | no | An offset's distance from the first point to the second along its axis, signed, in the first point's space: the drafting's unit on a model space view, model millimetres on a design view, paper millimetres on the sheet |
+| `distance` | number | mm |  | no | An offset's distance from the first point to the second along its axis, signed, in the first point's space: the drafting's unit on a model space view, model millimeters on a design view, paper millimeters on the sheet |
 | `first` | object |  |  | no | A new first point |
 | `second` | object |  |  | no | A new second point |
 | `text` | string |  |  | no | A leader's text at its second end; an empty one takes it away |

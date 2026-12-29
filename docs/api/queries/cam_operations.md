@@ -33,3 +33,4 @@ The fields as the reference lists them; a blank Required means it does not say.
 - [CAM: the sub-spindle › Operations on the main spindle after the sub-spindle's](../topics/cam-the-sub-spindle.md#operations-on-the-main-spindle-after-the-sub-spindles)
 - [CAM: V-Carve's whole sketches, typed text and letters](../topics/cam-v-carves-whole-sketches-typed-text-and-letters.md)
 - [CAM: Copies of operations and setups](../topics/cam-copies-of-operations-and-setups.md)
+- [The threads CAM reads from the design](../topics/the-threads-cam-reads-from-the-design.md)

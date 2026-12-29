@@ -1,6 +1,6 @@
 # `drafting_units`
 
-Sets a drawing's 2D drafting unit and formats in one undo step: the unit its model space's lengths are in, which the drafting commands and queries take and give (a sheet's paper space stays in millimetres), and how lengths and angles are typed and shown. The values stay as they are. Fields left out keep theirs.
+Sets a drawing's 2D drafting unit and formats in one undo step: the unit its model space's lengths are in, which the drafting commands and queries take and give (a sheet's paper space stays in millimeters), and how lengths and angles are typed and shown. The values stay as they are. Fields left out keep theirs.
 
 A command of [2D drafting › `drafting_units`](../topics/2d-drafting.md#drafting_units). Run as `{"cmd": "drafting_units", …}`.
 

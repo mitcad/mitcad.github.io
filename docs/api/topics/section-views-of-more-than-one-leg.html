@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section views of more than one leg – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.98.0</span></header>
+<main>
+<h1 id="section-views-of-more-than-one-leg">Section views of more than one leg</h1>
+<p>A section along an offset or an angled line shows each part of the model by the leg of its line that cuts there: what lies in front of that leg's plane is gone, what lies beyond the section's depth behind it too, and an angled section draws the rest turned about the line's bends into the first leg's plane. The kernel's lines, and all that the drawing works out itself, go by the same rule, so that they lie on one another:</p>
+<ul>
+<li><strong>Shading</strong>: each triangle is cut to what a leg shows of it, and shaded as it faces the eye where the leg draws it.</li>
+<li><strong>Picks and dimensions</strong>: an edge, a round face, an outline or a cut line is picked where each leg draws it and measured there, at its true length; what a leg takes away is none, and refused in words (<code>the edge lies in front of the section's plane</code>). An edge that runs across a bend is a pick on each leg (<a href="../topics/picks-on-the-legs-of-an-angled-section.html">Picks on the legs of an angled section</a>).</li>
+<li><strong>Threads and cosmetic weld beads</strong> are drawn on the leg that shows them.</li>
+<li>Center marks, the model's items, retrieved sketch dimensions, weld symbols, a hole table's holes and the lines given a width or a pattern of their own are found there too.</li></ul>
+<p>Where a leg shows a point of the model: on an offset section, between the jogs beside it; on an angled one, between the planes that halve its bends. A body left whole in the section (not sectioned) is drawn, shaded and picked where it lies, unless the legs would take all of it away; so it is on a straight section and on one limited to its line, whose one leg is its plane. Weld beads, weld symbols and the model's annotations on it are drawn with it.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.98.0.</footer>
+</body>
+</html>

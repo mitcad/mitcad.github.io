@@ -10,7 +10,7 @@ A command of [2D drafting › `drafting_to_sketch`](../topics/2d-drafting.md#dra
 |---|---|---|---|---|---|
 | `clip` | object |  |  | yes | The clip as drafting_copy gives it: version, base, entities and the table entries they need |
 | `sketch` | string |  |  | yes | The 2D sketch's feature id (F1) |
-| `at` | array of number |  |  | no | Where the clip's base point goes, in millimeters of the sketch; left out, at the base point itself |
+| `at` | array of number | mm |  | no | Where the clip's base point goes, in millimeters of the sketch; left out, at the base point itself |
 
 ## Example
 

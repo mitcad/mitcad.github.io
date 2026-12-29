@@ -1,6 +1,6 @@
 # `auto_explode`
 
-Auto Explode: steps that move the chosen occurrences (the component's top-level ones by default) out from the assembly's centre, each along a slider or cylindrical joint's axis where one lets it slide, else along the main axis of the line from the centre to it, by its size times factor, the outermost first. Replaces the named view's steps (after them with append), or makes a new view. One undo step.
+Auto Explode: steps that move the chosen occurrences (the component's top-level ones by default) out from the assembly's center, each along a slider or cylindrical joint's axis where one lets it slide, else along the main axis of the line from the center to it, by its size times factor, the outermost first. Replaces the named view's steps (after them with append), or makes a new view. One undo step.
 
 A command of [Exploded views › Explode view commands and queries](../topics/exploded-views.md#explode-view-commands-and-queries). Run as `{"cmd": "auto_explode", …}`.
 

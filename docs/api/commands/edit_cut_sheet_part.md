@@ -11,6 +11,7 @@ A command of [Cut sheets](../topics/cut-sheets.md). Run as `{"cmd": "edit_cut_sh
 | `drawing` | string |  |  | yes | The cut sheet: its id (D1) or name |
 | `part` | integer |  |  | yes | The part by its id |
 | `face` | string or null |  |  | no | A planar face of its body it is seen along, by its topological name; null for the largest |
+| `grain` | one of `length`, `width`, `free`, `null` |  |  | no | Its grain when nested: along its longer or its shorter side, or free to turn; null: a BUILD panel's own, else free |
 | `marks` | array of object |  |  | no | Sketches whose curves and texts are engraved or scored on the part, laid along the face it is seen along |
 | `move` | array of number | mm |  | no | Moved by this: [x, y] in sheet mm |
 | `place` | array of number | mm |  | no | Its new place: [x, y] in sheet mm |
@@ -30,7 +31,7 @@ A command of [Cut sheets](../topics/cut-sheets.md). Run as `{"cmd": "edit_cut_sh
 
 ## Result
 
-undo step `Move part 3 of CutSheet1`, `Turn part 3 of CutSheet1` or `Edit part 3 of CutSheet1`
+undo step `Move component 3 of CutSheet1`, `Turn component 3 of CutSheet1` or `Edit component 3 of CutSheet1`
 
 ## In the reference
 
@@ -45,4 +46,5 @@ undo step `Move part 3 of CutSheet1`, `Turn part 3 of CutSheet1` or `Edit part 3
 
 - [Sheet process profiles › Marks and profile layers](../topics/sheet-process-profiles.md#marks-and-profile-layers)
 - [Cut sheets](../topics/cut-sheets.md)
+- [Cut sheets › Cut sheet parts](../topics/cut-sheets.md#cut-sheet-parts)
 - [Cut sheets › Flat Pattern parts, marks and tears](../topics/cut-sheets.md#flat-pattern-parts-marks-and-tears)

@@ -42,6 +42,7 @@ Each analysis gets `error` in the `analyses` query instead, in words, while what
 - [Curvature comb](../topics/curvature-comb.md)
 - [Interference › Interference checks kept in the document](../topics/interference.md#interference-checks-kept-in-the-document)
 - [Surface type analysis](../topics/surface-type-analysis.md)
+- [Interference over a motion](../topics/interference-over-a-motion.md)
 - [Commands › reorient_design](../topics/commands.md#reorient_design)
 - [Interference checks › Interference checks kept as analyses](../topics/interference-checks.md#interference-checks-kept-as-analyses)
 - [Point clouds › Point Cloud Deviation](../topics/point-clouds.md#point-cloud-deviation)

@@ -33,6 +33,6 @@ An image put on a face of a body, such as a label, a logo or a warning sign: the
 
 The design file keeps them as `"decals"`, each with its settings (`visible` and `lock_aspect` left out when true, `opacity` when 1, `center`, `angle` and `flip` when not zero) and `image`: `{format, width, height, data}` (`data` base64); a file whose bytes are not the image its fields say, or with a name twice, is refused. They are left out when there are none.
 
-**Exports:** the `export` command's 3MF and USDZ files leave decals out: when shown decals lie on the bodies written, the export's `warnings` say so (`decals are not written to USDZ files: Decal1 left out`). glTF files are imported by the model (`import_file`) and written by the application, not by `export` (app/COMMANDS-2.md, "glTF files").
+**Exports:** the `export` command's files leave decals out: when shown decals lie on the bodies written, the `warnings` of a format that carries colours (3MF, USDZ, STEP, IGES, OBJ and URDF) say so (`decals are not written to USDZ files: Decal1 left out`); STL and BREP files hold shapes alone and say nothing. glTF files are imported by the model (`import_file`) and written by the application, not by `export` (app/COMMANDS-2.md, "glTF files").
 
 Classes: `insert_decal` and `edit_decal` are the model's own unless they name a `path`, then file IO (`command_class_with`).

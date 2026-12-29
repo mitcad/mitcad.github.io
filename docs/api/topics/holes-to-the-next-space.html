@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Holes to the next space – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.98.0</span></header>
+<main>
+<h1 id="holes-to-the-next-space">Holes to the next space</h1>
+<p>A hole with the extent <code>{&quot;type&quot;: &quot;to_next&quot;}</code> (Extents: <strong>To Next</strong> in the Hole panel) goes through the first material along its axis and ends in the space behind it: in a bore that crosses it, between two flanges, or past the bodies where nothing is behind.</p>
+<pre><code class="language-json">{&quot;type&quot;: &quot;hole&quot;, &quot;…&quot;: &quot;…&quot;, &quot;extent&quot;: {&quot;type&quot;: &quot;to_next&quot;}}</code></pre>
+<ul>
+<li>The first material is the nearest solid piece the hole would take out of its participants. The hole runs until the whole of it is out of that piece, also where the wall it leaves by is round and the hole's rim meets it deeper than its axis does; the material on the far side of the space stays.</li>
+<li>It has no depth: the hole follows the bore or the wall when they move. Each position has its own end.</li>
+<li>The end is flat and lies in the space, halfway to the next material, so it leaves no mark on a body. There is no drill point.</li>
+<li>Any kind of hole takes it (counterbores, taps, press fits, print shapes).</li>
+<li>&quot;To Next finds no material ahead of the hole&quot;: nothing of the participants lies along the axis. A hole into a sheet body (<code>surface</code> bodies) takes a distance or <code>through_all</code>.</li>
+<li>A hole callout gives the length of its wall as its depth.</li></ul>
+<p>The <code>.sldprt</code> import gives a through hole that ends in a bore so.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.98.0.</footer>
+</body>
+</html>

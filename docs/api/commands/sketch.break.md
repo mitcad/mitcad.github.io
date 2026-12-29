@@ -62,3 +62,4 @@ Notes: splits a curve into pieces that all stay, sharing one point at each split
 - [Sketch commands › Sketch blocks](../topics/sketch-commands.md#sketch-blocks)
 - [Separating a joint](../topics/separating-a-joint.md)
 - [Kinds of sketch constraints › Constraints and dimensions on Fit Point Spline handles](../topics/kinds-of-sketch-constraints.md#constraints-and-dimensions-on-fit-point-spline-handles)
+- [Trim, Extend, Break and Offset in a 3D sketch](../topics/trim-extend-break-and-offset-in-a-3d-sketch.md)

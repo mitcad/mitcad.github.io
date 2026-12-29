@@ -1,3 +1,10 @@
 # CAM: the setup sheet
 
 `cam_setup_sheet` gives a setup's sheet for the operator as one HTML page to print, `{title, html}` (docs/cam.md "Setup sheet"): the machine, the work zero and offset, the stock (a mill's size and top), the stock material, the cycle time, the tool changes, the tools in the order they are loaded (diameter, stick-out, flute length, holder, the operations they cut and their time), the operations with their speeds, times and notes, and the totals. `title` heads the page: the setup's name, with `design`'s name before it when given. It is built from the setup's timeline (`cam_timeline`), so it says what the posted program does; on a lathe a stock or model work zero is named as the part's front. The design is unchanged. Refused: an unknown setup, a setup without a machine ("Choose a machine for the setup: the tools are in its tool library."), a setup whose timeline cannot be made (the timeline's words).
+
+Its units, parts and version:
+
+- The page is in the setup's Program Units (`post.units`; for `current` the units it was posted in) and says so under its title: inches with up to four decimals, millimetres with up to three, feeds in in/min or mm/min. A tool's name stays as written. The job summary has each setup's unit.
+- `version`: `{number, date}`, either left out; `date` is `YYYY-MM-DD`. `{}` is a design whose changes are saved nowhere ("Design not saved"). Without `version` the day the design was last saved, when it has not changed since.
+- The parts the setup machines (`table class="parts"`): name, part number, revision, description, material, quantity, project and author by the design's property sets, a column only for what one of them has, and how many of each when there are several. None of them known: no table.
+- Material is the one the setup's `stock_material` means, by its name (the body's with From Body); a part whose own is another has a warning (`p class="warn"`), one that cannot be compared its own named (`p class="own-material"`). Without one the parts' own.

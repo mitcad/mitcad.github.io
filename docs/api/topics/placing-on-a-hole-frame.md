@@ -33,8 +33,11 @@ The joint's side `b` is the frame's joint origin, so the placement follows the h
 | The component's frame | Its size |
 |---|---|
 | a **threaded pipe end**: a frame with a `thread`, or whose `diameter` is a pipe thread's of one of the design's thread features (`G`, `R`, `Rp`, `Rc`, `NPT`) | the size whose thread goes with the hole's, as joined threads are judged ([Gap: joints of threaded ends](../topics/gap-joints-of-threaded-ends.md)). For a hole without a thread, the size whose inside thread's bore or outside diameter the hole has, or anything between them; where two sizes' ranges meet, the one with the nearer bore. The same the other way: a socket, an elbow or a cap on the thread, else on the diameter, of a pipe's end |
+| a **bore**: another `hole` frame with a `diameter` (a press or a push-fit end, a hub) | the smallest size that goes onto the round end with at most 0.5 mm to spare. A thread on the end does not count |
 | a **pin** or an axle: another `shaft` frame with a `diameter` | the largest size that goes into the hole with at most 0.5 mm to spare (the clearance `build_mount_shaft` allows without a warning). A thread in the hole does not count |
 | a **screw**: a `shaft` frame without a `diameter`, with an outside metric or inch thread on its axis | the size of the thread the screw goes to, diameter and pitch; without one, the largest size that goes through the hole, of one diameter the coarse pitch |
+
+A size chosen at one end leaves the component's other ends as they are, also where one option names the sizes of both (`22 x 3/4`): the row with the same pipe is taken. The ends of a component whose sizes go together, a nipple's, change together.
 
 Wood screws, nails, rivet nuts, nuts and washers have no size a hole chooses.
 
@@ -46,11 +49,12 @@ Only the option that sets the size changes: the length and the material asked fo
 |---|---|
 | `no size of Pin fits the hole, which is 7 mm in diameter` | no size has such a diameter |
 | `no size of Screw fits the hole's thread M6x0.75` | no size has that thread, its pitch included |
+| `no size of Elbow fits the round end, which is 30 mm in diameter`, `no size of Elbow fits the round end's thread G 2` | the same of a component that goes onto a round end (the two below say `round end` there too) |
 | `Pin has a size for this hole, but not with the other options chosen: change them or choose the size` | the size is there, not in the length asked for (or a rule forbids it) |
 | `more than one size of Pin fits this hole: choose the size` | several rows with the size and the other options asked for; of a screw the table's first is taken |
 | `the hole's diameter is not known, so By Diameter cannot choose a size: click the hole's rim or choose the size` | the frame gives no `diameter` and no wall or rim was picked; as `size_problem`: `The hole's diameter is not known, so the size stays: click the hole's rim or choose the size.` |
 | `Pin does not give its diameter, so By Diameter cannot choose its size: choose the size` | the component's own frame has no `diameter` and no thread; a refusal only |
-| `By Diameter sizes a component that goes into a hole, and Hub does not go into one by this mount frame` | the frame it is placed by is no `shaft` and has no thread; a refusal only |
+| `By Diameter sizes a component that goes into a hole, and Hub does not go into one by this mount frame` | the frame it is placed by is no `shaft` and has no thread and no `diameter`; a refusal only |
 
 The size is chosen once, when the component is placed: a hole made larger later moves the pin with it but does not change the pin's size (`set_component_parameters` and `update_library_parts` do).
 

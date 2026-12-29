@@ -1,6 +1,6 @@
 # `simulation_flight`
 
-Flies the aircraft of an aerodynamics study by control inputs over time (elevator, ailerons, rudder, throttle) and gives its states (place, attitude, speed, height, angle of attack), the stalls and the touch of the ground, and why the flight ended. The design is not changed.
+Flies the aircraft of an aircraft study by control inputs over time (elevator, ailerons, rudder, throttle) and gives its states (place, attitude, speed, height, angle of attack), the stalls and the touch of the ground, and why the flight ended. The design is not changed.
 
 A query of [Simulation studies: test flight](../topics/simulation-studies-test-flight.md). Asked as `{"query": "simulation_flight", …}`.
 
@@ -39,7 +39,7 @@ The fields as the reference lists them; a blank Required means it does not say.
     "height": 50,
     "wind_speed": 3
   },
-  "study": "Aerodynamics1"
+  "study": "Aircraft1"
 }
 ```
 
@@ -49,14 +49,14 @@ The fields as the reference lists them; a blank Required means it does not say.
 
 ## Refusals and errors
 
-- A study keeps how its flight starts in `flight`, given to `add_simulation_study` and `edit_simulation_study` (the whole object replaces the study's; changing it keeps the results current; a study of another kind refuses it: `Bracket: only an aerodynamics study takes flight settings`):
+- A study keeps how its flight starts in `flight`, given to `add_simulation_study` and `edit_simulation_study` (the whole object replaces the study's; changing it keeps the results current; a study of another kind refuses it: `Bracket: only an aircraft study takes flight settings`):
 
 ## In the reference
 
-A study keeps how its flight starts in `flight`, given to `add_simulation_study` and `edit_simulation_study` (the whole object replaces the study's; changing it keeps the results current; a study of another kind refuses it: `Bracket: only an aerodynamics study takes flight settings`):
+A study keeps how its flight starts in `flight`, given to `add_simulation_study` and `edit_simulation_study` (the whole object replaces the study's; changing it keeps the results current; a study of another kind refuses it: `Bracket: only an aircraft study takes flight settings`):
 
 ```json
-{"query": "simulation_flight", "study": "Aerodynamics1", "seconds": 20, "every": 0.5,
+{"query": "simulation_flight", "study": "Aircraft1", "seconds": 20, "every": 0.5,
  "controls": [{"t": 0}, {"t": 2, "elevator": 0.3}, {"t": 3}],
  "start": {"height": 50, "wind_speed": 3}}
 ```

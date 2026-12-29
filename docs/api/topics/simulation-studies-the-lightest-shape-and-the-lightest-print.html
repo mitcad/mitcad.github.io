@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulation studies: the lightest shape and the lightest print – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.98.0</span></header>
+<main>
+<h1 id="simulation-studies-the-lightest-shape-and-the-lightest-print">Simulation studies: the lightest shape and the lightest print</h1>
+<p>Both optimizations also take the target <code>lightest</code>: the least material that carries the loads with a wanted safety factor, instead of the stiffest shape or print of a given volume or mass.</p>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;edit_simulation_study&quot;, &quot;name&quot;: &quot;Arm&quot;,
+ &quot;topology&quot;: {&quot;target&quot;: &quot;lightest&quot;, &quot;min_safety_factor&quot;: 2, &quot;max_displacement&quot;: 0.5}}
+{&quot;cmd&quot;: &quot;edit_simulation_study&quot;, &quot;name&quot;: &quot;PrintStrength1&quot;,
+ &quot;infill&quot;: {&quot;target&quot;: &quot;lightest&quot;, &quot;min_safety_factor&quot;: 2, &quot;wall_loops&quot;: [2, 4]}}</code></pre>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Value</th><th>Left out</th></tr></thead>
+<tbody>
+<tr><td><code>target</code></td><td><code>&quot;lightest&quot;</code> in <code>topology</code>; in <code>infill</code> <code>&quot;lightest&quot;</code> or a mean infill density in %</td><td>the share of the volume or the mass; the study's infill density</td></tr>
+<tr><td><code>min_safety_factor</code></td><td>above 0: the lowest safety factor of every load case; a print's material and layer adhesion both</td><td>2 with <code>lightest</code></td></tr>
+<tr><td><code>max_displacement</code></td><td>above 0, mm: how far the loaded faces may move in any load case; only with <code>lightest</code></td><td>not limited</td></tr>
+</tbody></table></div>
+<p>A study without <code>target</code> means what it meant before, and an old design opens and solves the same. Refused in words: <code>lightest</code> in <code>topology</code> with a <code>volume_fraction</code> or a <code>mass</code> (&quot;the target Lightest finds the volume itself&quot;) or with <code>verify</code> false (&quot;always checks the shape&quot;); <code>max_displacement</code> without <code>lightest</code>; in <code>infill</code> <code>min_safety_factor</code> without it. Check names supports and loads on edges and vertices: the shape is checked as a body, which is held and loaded on faces. The other settings are those of &quot;Topology studies&quot; and &quot;Simulation studies: an optimized infill&quot;.</p>
+<p><strong>The method</strong> (&quot;The lightest shape and the lightest print&quot;):</p>
+<ul>
+<li>the volume is made least with the highest stress of every load case under the yield strength over the factor, and the loaded faces' movement under its limit, by the method of moving asymptotes;</li>
+<li><strong>the body decides</strong>: after each optimization the shape is meshed and analysed as a body, and the print as it is printed, with its zones' surfaces on the study's mesh. When that misses what is wanted, the limits are tightened by the ratio, when it has clearly too much they are loosened, and the optimization goes on from the design it has. In each round a print's zones are also made evenly denser or lighter and analysed again, at most four times, until its factor is between the wanted one and 5 % over it; a shape's surface grows where the body's own stress is over the limit and shrinks where it is under it, in at most eleven steps with an analysis each, and is made evenly thicker when it still does not hold. A shape's factor can jump where a thin member gives way: when one less than 3 % lighter does not hold, the search ends with the lightest that does, also with more than 5 % to spare. At most five rounds; done when the lightest that held has that factor (and a print was nearly right as it was optimized), or when a round found nothing lighter. The lightest design that held is the result;</li>
+<li>a shape's factor is judged outside the kept regions, whose material the optimization cannot change; the lowest inside them is given beside it;</li>
+<li>a print is looked for with every wall loop count of the range: with the least infill that holds, its zones never weaker than their places need. The lightest whole part is taken, its shell included;</li>
+<li>the shape's body is then analysed for buckling on the check's mesh, in each load case.</li></ul>
+<p><code>max_iterations</code> is of the first round; a later one takes at most half as many.</p>
+<p><strong>When nothing holds</strong> the solve stops with an error: <code>the whole design space does not carry the loads: its lowest safety factor is 1.4 of the 2 wanted; …</code> or <code>the densest print allowed does not carry the loads: …</code>, and with a displacement that decides <code>… moves too far under the loads: 0.8 mm of the 0.5 mm allowed; …</code>.</p>
+<p><strong>Results.</strong> <code>simulation_results</code> has <code>lightest</code> in <code>topology</code>, and in <code>printed.optimised</code> for a print; it is null for the other targets:</p>
+<pre><code class="language-json">{&quot;holds&quot;: true, &quot;end&quot;: &quot;found&quot;, &quot;mass&quot;: 0.042,
+ &quot;safety_factor&quot;: 2.04, &quot;material_safety&quot;: null, &quot;layer_safety&quot;: null,
+ &quot;kept_safety_factor&quot;: 1.6, &quot;displacement&quot;: 0.11,
+ &quot;wanted&quot;: {&quot;safety_factor&quot;: 2, &quot;max_displacement&quot;: 0.5},
+ &quot;rounds&quot;: [{&quot;round&quot;: 1, &quot;iterations&quot;: 96, &quot;settled&quot;: true, &quot;share&quot;: 0.23, &quot;even&quot;: false,
+             &quot;chosen&quot;: false, &quot;holds&quot;: false, &quot;mass&quot;: 0.04, &quot;safety_factor&quot;: 1.9, &quot;…&quot;: &quot;…&quot;}],
+ &quot;buckling&quot;: [{&quot;load_case&quot;: &quot;Load case 1&quot;, &quot;multiplier&quot;: 14.2, &quot;no_multiplier_up_to&quot;: null,
+               &quot;at&quot;: [30, 4, 12], &quot;below_wanted&quot;: false, &quot;error&quot;: null}],
+ &quot;messages&quot;: [{&quot;id&quot;: &quot;end&quot;, &quot;level&quot;: &quot;success&quot;, &quot;text&quot;: &quot;the shape holds: …&quot;}]}</code></pre>
+<p>(The numbers show the form only.)</p>
+<ul>
+<li><code>holds</code>: whether the result's own body or print holds what is wanted. A result that does not is kept and usable, but its message says so and never calls it the lightest.</li>
+<li><code>end</code>: <code>found</code>; <code>rounds</code> (it holds with more than 5 % to spare after the last round); <code>least</code> (the lowest infill with the fewest wall loops already holds, so the print settings decide and not the loads); <code>not_held</code>; <code>stopped</code> (cancelled).</li>
+<li><code>mass</code>: a shape's in kg (null with bodies of different or unknown densities), a print's in g. <code>safety_factor</code> is the lowest, for a print the lower of <code>material_safety</code> and <code>layer_safety</code>.</li>
+<li><code>rounds</code>: each round's design; <code>share</code> is that of the design space, or the mean infill (0 to 1); <code>even</code> marks a print of one infill density everywhere, which a print's search starts from; <code>error</code> instead of the numbers when a shape could not be analysed.</li>
+<li><code>buckling</code> (a shape's): how many times its loads each load case can take before a member gives way sideways, and where that mode moves the most; <code>no_multiplier_up_to</code> when none was found up to there. A multiplier below the wanted factor is a warning in <code>messages</code>: a larger smallest member makes thicker members. Buckling is not a limit of the optimization.</li>
+<li><code>messages</code>: <code>id</code> <code>end</code>, <code>not_settled</code>, <code>buckling</code> or <code>estimate</code> (a print's infill strength is an estimate), each with its <code>level</code> (<code>success</code>, <code>information</code>, <code>warning</code>), its <code>text</code> and, for buckling, the <code>load_case</code> and <code>at</code>.</li>
+<li><code>topology.history</code> has each iteration's <code>round</code>, null with other targets. <code>topology.notes</code> says with every target when the iterations ended before the design settled (<code>status</code> <code>iteration_limit</code>): more iterations may find a better one.</li>
+<li>For a print besides: <code>own</code> (the study's own print settings, in the form of <code>uniform</code>, which is the lightest print of one infill density that holds), <code>less_than_own</code> and <code>less_than_uniform</code> (how much less plastic, 0 to 1). <code>tried</code> has two more outcomes: <code>too_weak</code> (does not hold even at the highest infill; its mass there and its factors) and <code>not_lighter</code> (even with the lowest infill no lighter than a count that holds).</li></ul>
+<p><strong>Progress and cancel.</strong> While it runs, the solve's progress has <code>lightest</code> in <code>topology</code>: <code>{&quot;round&quot;, &quot;rounds&quot;, &quot;step&quot;, &quot;mass&quot;, &quot;safety_factor&quot;, &quot;checked_safety_factor&quot;}</code>, <code>step</code> being <code>optimise</code>, <code>check</code> or <code>buckling</code>; and in <code>infill</code>: <code>{&quot;round&quot;, &quot;rounds&quot;, &quot;mass&quot;, &quot;safety_factor&quot;}</code>, round 0 being the prints of one infill density. A cancelled search keeps the best design it analysed, and the design it was at when none was.</p>
+<p>The report has a part on the lightest shape or print with its numbers beside the wanted ones, the rounds, the buckling and, for a print, every wall loop count tried, in metric and inch units. Results format 18.</p>
+<p>Limits: it finds a light structure, not a proven least one; the analysis is linear; the loads and the factor are only as good as what is given. A shape made a body with <code>make_simulation_topology_body</code> can then be given a print strength study.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.98.0.</footer>
+</body>
+</html>

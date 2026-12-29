@@ -8,7 +8,7 @@ A command of [3D sketch commands › Drawing in a 3D sketch](../topics/3d-sketch
 
 | Field | Type | Unit | Default | Required | Description |
 |---|---|---|---|---|---|
-| `center` | string or array of number or string | mm |  | yes | Its centre: an existing point "p<n>", or [x, y, z] in the sketch's frame for a new point; a coordinate is a number (mm) or a text, an expression of parameters ("w", "w/2", "h + 3"), kept as a dimension from the sketch's origin so that the point follows the parameters (model_reference {"section": "Point coordinates as expressions"}) |
+| `center` | string or array of number or string | mm |  | yes | Its center: an existing point "p<n>", or [x, y, z] in the sketch's frame for a new point; a coordinate is a number (mm) or a text, an expression of parameters ("w", "w/2", "h + 3"), kept as a dimension from the sketch's origin so that the point follows the parameters (model_reference {"section": "Point coordinates as expressions"}) |
 | `radius` | number or string | mm or rad |  | yes | Its radius (with diameter: its diameter): a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters ("40 mm", "w / 2", "90 deg") |
 | `sketch` | string |  |  | yes | The 3D sketch (its uid) |
 | `construction` | boolean |  | `false` | no | A construction circle |

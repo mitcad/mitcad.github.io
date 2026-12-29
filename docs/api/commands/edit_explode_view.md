@@ -67,5 +67,6 @@ name.
 
 ## Also described in
 
+- [Exploded views › Explode view steps](../topics/exploded-views.md#explode-view-steps)
 - [Exploded views › Explode view commands and queries](../topics/exploded-views.md#explode-view-commands-and-queries)
 - [Exploded views › Exploded views in the design file and the application](../topics/exploded-views.md#exploded-views-in-the-design-file-and-the-application)

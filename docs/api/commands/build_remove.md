@@ -32,9 +32,9 @@ removed (components, features, detached, freed), notices. model_reference {"sect
 
 ## In the reference
 
-**Middle of Gap.** The profiles standing on a side's slot (BUILD profiles whose slider joint is on that slot frame of that target) split it into free stretches, each from the far face of the profile towards end A (or end A) to the near face of the one towards end B (or end B). A part on the side can be centred in one and stay centred there:
+A part on the side can be centred in a free stretch and stay centred there:
 
-- When one of the two goes (`build_remove`, a delete, its joint deleted), the part keeps its place and is bound to the end of the side nearer its frame: from end A its slide as a number, from end B the target's length less its distance from there (`d12 - 242.5`); its record's `from` is then `a` or `b` and its `gap` goes. Nothing is refused and the gone profile's slide parameter goes with it.
+- When one of the two goes (`build_remove`, a delete, the joint its slide is in deleted), the part keeps its place and is bound to the end of the side nearer its frame: from end A its slide as a number, from end B the target's length less its distance from there (`d12 - 242.5`); its record's `from` is then `a` or `b` and its `gap` goes. Nothing is refused and the gone profile's slide parameter goes with it.
 
 ## Also described in
 

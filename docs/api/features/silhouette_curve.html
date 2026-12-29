@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>silhouette_curve – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.98.0</span></header>
+<main>
+<h1 id="silhouette_curve"><code>silhouette_curve</code></h1>
+<p><code>silhouette_curve</code> makes the curves on faces where they turn away from a direction (their normal is square to it), or, with an angle, where their draft along it is that angle (an isocline).</p>
+<p>A feature definition of type <code>silhouette_curve</code> is the <code>def</code> of <a href="../commands/add_feature.html">add_feature</a> and <a href="../commands/edit_feature.html">edit_feature</a>, and what the <code>feature</code> query gives; its section: <a href="../topics/trim-extend-break-and-offset-in-a-3d-sketch.html#silhouette_curve">Trim, Extend, Break and Offset in a 3D sketch › silhouette_curve</a>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>faces</code></td><td></td><td></td><td></td><td></td><td>faces of bodies or surface bodies (<code>{&quot;body&quot;, &quot;face&quot;}</code>), and <code>bodies</code>: whole bodies, every face of each.</td></tr>
+<tr><td><code>direction</code></td><td></td><td></td><td></td><td></td><td>a reference as a <a href="../topics/feature-definitions.html#draft">draft's</a> <code>pull</code>: an axis, a straight edge or a sketch line, a face or an edge of revolution (its axis), or a plane's normal, a planar face's into its material.</td></tr>
+<tr><td><code>flip</code></td><td>boolean</td><td></td><td><code>false</code></td><td>no</td><td>(default false, left out when saved): the direction reversed.</td></tr>
+<tr><td><code>angle</code></td><td>value</td><td>rad</td><td></td><td>no</td><td>(a value, radians as a number; optional, left out: 0): the draft along the direction on the curves: the outward normal makes 90 degrees less this angle with the direction.</td></tr>
+</tbody></table></div>
+<p>Lengths are in mm and angles in radians; every length, angle, count and factor is a value (a number or an expression). A blank Required means the reference does not say; <code>type</code> is always required.</p>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{&quot;type&quot;: &quot;silhouette_curve&quot;, &quot;bodies&quot;: [&quot;F2.b0&quot;], &quot;direction&quot;: &quot;z&quot;}
+{&quot;type&quot;: &quot;silhouette_curve&quot;, &quot;faces&quot;: [{&quot;body&quot;: &quot;F1.b0&quot;, &quot;face&quot;: &quot;F1:side0&quot;}],
+ &quot;direction&quot;: {&quot;body&quot;: &quot;F1.b0&quot;, &quot;face&quot;: &quot;F1:top&quot;}, &quot;flip&quot;: true, &quot;angle&quot;: &quot;3 deg&quot;}</code></pre>
+<h2 id="in-the-reference">In the reference</h2>
+<p><code>silhouette_curve</code> makes the curves on faces where they turn away from a direction (their normal is square to it), or, with an angle, where their draft along it is that angle (an isocline). It is the natural parting line of a body along its pull direction:</p>
+<pre><code class="language-json">{&quot;type&quot;: &quot;silhouette_curve&quot;, &quot;bodies&quot;: [&quot;F2.b0&quot;], &quot;direction&quot;: &quot;z&quot;}
+{&quot;type&quot;: &quot;silhouette_curve&quot;, &quot;faces&quot;: [{&quot;body&quot;: &quot;F1.b0&quot;, &quot;face&quot;: &quot;F1:side0&quot;}],
+ &quot;direction&quot;: {&quot;body&quot;: &quot;F1.b0&quot;, &quot;face&quot;: &quot;F1:top&quot;}, &quot;flip&quot;: true, &quot;angle&quot;: &quot;3 deg&quot;}</code></pre>
+<ul>
+<li><code>faces</code>: faces of bodies or surface bodies (<code>{&quot;body&quot;, &quot;face&quot;}</code>), and <code>bodies</code>: whole bodies, every face of each. One of the two at least (<code>a silhouette curve needs faces or bodies</code>); a face or a body twice is refused. A mesh body has no surfaces and is refused. They are bodies of the feature's own component.</li>
+<li><code>direction</code>: a reference as a <a href="../topics/feature-definitions.html#draft">draft's</a> <code>pull</code>: an axis, a straight edge or a sketch line, a face or an edge of revolution (its axis), or a plane's normal, a planar face's into its material.</li>
+<li><code>flip</code> (default false, left out when saved): the direction reversed. A silhouette is the same both ways; with an angle it changes the side.</li>
+<li><code>angle</code> (a value, radians as a number; optional, left out: 0): the draft along the direction on the curves: the outward normal makes 90 degrees less this angle with the direction. Positive where the face narrows along the direction, as a positive draft leans it. Between -90 and 90 degrees, neither included.</li>
+<li><strong>No curve.</strong> A planar face has none, nor a cylinder or a cone along the direction: their draft is the same all over. Where no face has any the feature fails in words (<code>the faces nowhere turn away from the direction: they have no silhouette along it; pick another direction or other faces</code>). A sharp edge between a face that leans one way and one that leans the other lies on no such curve and is not made one.</li>
+<li><strong>Pieces.</strong> Each face's curves are joined where they meet at the faces' shared edges (within 0.01 mm; the ends are put together). The runs come in the order of the faces: as picked, then the bodies', each body's faces in their order, a run at its first piece; the pieces are <code>F5:curve1</code>, <code>F5:curve2</code>, ... run after run. Where three pieces or more meet the runs end. A curve along an edge that both its faces give is kept once. Several runs are drawn and taken as <a href="../topics/curves-in-several-runs.html">Curves in several runs</a> says; one run is a <a href="../topics/references-to-geometry.html#paths">path</a>.</li>
+<li>The curves follow the faces when the body changes. They lie on the faces, so Split Face and Trim take them as a tool, and the edges Split Face makes there are a parting line for <a href="../topics/feature-definitions.html#draft-from-a-parting-line">Draft from a parting line</a>.</li></ul>
+<p>What it finds is then made exact: on a torus or another surface of revolution about the direction the circle it is, else its points moved onto the exact place on the surface and joined by a cubic B-spline within 1e-7 mm.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.98.0.</footer>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rebuild_surface – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.98.0</span></header>
+<main>
+<h1 id="rebuild_surface"><code>rebuild_surface</code></h1>
+<p>B-spline faces of a surface body fitted again within a tolerance, with fewer control points or with a chosen degree and spans.</p>
+<p>A feature definition of type <code>rebuild_surface</code> is the <code>def</code> of <a href="../commands/add_feature.html">add_feature</a> and <a href="../commands/edit_feature.html">edit_feature</a>, and what the <code>feature</code> query gives; its section: <a href="../topics/surface-sweep-exact-sides-along-a-paths-lines-and-arcs.html#rebuild_surface">Surface Sweep: exact sides along a path's lines and arcs › rebuild_surface</a>.</p>
+<h2 id="fields">Fields</h2>
+<p>The section below describes its fields.</p>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;add_feature&quot;,
+  &quot;def&quot;: {
+    &quot;body&quot;: &quot;F6.b0&quot;,
+    &quot;continuity&quot;: &quot;g2&quot;,
+    &quot;degree&quot;: 5,
+    &quot;faces&quot;: [
+      &quot;F6:blend&quot;
+    ],
+    &quot;spans_u&quot;: 24,
+    &quot;spans_v&quot;: 1,
+    &quot;tolerance&quot;: 0.02,
+    &quot;type&quot;: &quot;rebuild_surface&quot;
+  }
+}</code></pre>
+<h2 id="in-the-reference">In the reference</h2>
+<pre><code class="language-json">{&quot;type&quot;: &quot;rebuild_surface&quot;, &quot;body&quot;: &quot;F6.b0&quot;, &quot;faces&quot;: [&quot;F6:blend&quot;], &quot;tolerance&quot;: 0.02,
+ &quot;degree&quot;: 5, &quot;spans_u&quot;: 24, &quot;spans_v&quot;: 1, &quot;continuity&quot;: &quot;g2&quot;}</code></pre>
+<p>B-spline faces of a surface body fitted again within a tolerance, with fewer control points or with a chosen degree and spans. A blend, a fill or an import can have a control point net far denser than its shape needs; <a href="../topics/feature-definitions.html#fair_surface">fair_surface</a> moves control points and keeps their number. The body keeps its id, the faces their names, and the body's faces are sewn again.</p>
+<div class="table"><table>
+<thead><tr><th>Input</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>body</code></td><td>A surface body. A solid is refused.</td></tr>
+<tr><td><code>faces</code></td><td>The faces; every face when left out. Faces of other surface types stay as they are.</td></tr>
+<tr><td><code>tolerance</code></td><td>The farthest a rebuilt face may lie from the face it was, a parameter (mm, more than 0; no default).</td></tr>
+<tr><td><code>degree</code>, <code>spans_u</code>, <code>spans_v</code></td><td>The degree both ways (2 to 7) and the spans along U and V (1 to 200 each): all three, or none of them. Left out: automatic, the fewest control points found that stay within the tolerance.</td></tr>
+<tr><td><code>continuity</code></td><td>What a face keeps along its edges, so that it meets its neighbours as before: <code>g0</code> its edges, <code>g1</code> (default) also its tangent plane there, <code>g2</code> also its curvature across them.</td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>The fit:</strong> by least squares over the face's own parameters, its corners held, and for <code>g1</code> and <code>g2</code> the derivatives across its edges. A face that closes on itself keeps its curvature across the seam, whatever <code>continuity</code> says. A crease inside a face stays a crease.</li>
+<li><strong>Automatic</strong> tries one span of degree 1 and 2, and spans of degree 3 and 5 from the fewest up, each way on its own, and takes the pair with the fewest control points that passes the comparison. The spans of a way are equally long (between creases), not placed where the shape bends abruptly, so a blend along sketch splines, whose bend changes abruptly at their points, takes more of them. Often the edges decide the number, not <code>tolerance</code>: they are held closer, see the comparison.</li>
+<li><strong>The comparison</strong> is between the two faces, not at the fitted points alone: between the knots of both, from each to the other. Along the edges the gap may be 0.0005 mm at most (less with a smaller tolerance), so that the body can be sewn, and what <code>continuity</code> asks must hold there.</li>
+<li><strong>Faces that stay:</strong> in the automatic way a face for which no fewer control points will do stays as it is, when another face is rebuilt or when it has the fewest already.</li>
+<li><strong>Refused in words</strong>, with the face painted: a trimmed face (one not bounded by the four sides of its own surface), as a fit keeps only those sides; no face with fewer control points within the tolerance; a chosen degree and spans that leave the tolerance or do not keep the edges. Refused when added: a tolerance that is not more than 0, only some of <code>degree</code>, <code>spans_u</code> and <code>spans_v</code>, and values out of their ranges.</li></ul>
+<p>A preview of a <code>rebuild_surface</code> that succeeds reports under <code>rebuilt_faces</code> what became of each face, in the body's order:</p>
+<pre><code class="language-json">[{&quot;face&quot;: &quot;F6:blend&quot;, &quot;outcome&quot;: &quot;rebuilt&quot;, &quot;before&quot;: [81, 6], &quot;after&quot;: [21, 6],
+  &quot;deviation&quot;: 0.0004, &quot;at&quot;: [36.0, 26.0, 40.0]}]</code></pre>
+<p><code>outcome</code> is <code>rebuilt</code>, <code>other_surface</code> (not a B-spline face), <code>fewest</code> (no face has fewer control points) or <code>none_within</code> (fewer do not stay within the tolerance or do not keep the edges); <code>before</code> and <code>after</code> are the control points along U and V, the same for a face that stayed; <code>deviation</code> is the largest distance found between the two faces (mm), and <code>at</code> where it is.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.98.0.</footer>
+</body>
+</html>

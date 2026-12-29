@@ -47,3 +47,7 @@ Its answer for a line of a block reference:
 - Refused for a view that shows no 2D drafting.
 
 The application: its command note.
+
+## Also described in
+
+- [2D drafting: the model space on a sheet](../topics/2d-drafting-the-model-space-on-a-sheet.md)

@@ -15,6 +15,7 @@ A query of [Component libraries › The parts list](../topics/component-librarie
 | `group_identical` | boolean |  | `false` | no | (default false; true: equal measured parts combined) |
 | `welds` |  |  |  |  | (true: the `welds` query's rows beside) |
 | `order` |  |  |  |  | (true: each row's `order_parts`, [Order lists](../topics/order-lists.md)) |
+| `equal_parts` |  |  |  |  | (true: each row's `equal_parts`, below) |
 
 The fields as the reference lists them; a blank Required means it does not say.
 
@@ -78,7 +79,7 @@ The fields as the reference lists them; a blank Required means it does not say.
 
 ## Refusals and errors
 
-- `properties` (a list of keys `Key` or `Set/Key`, [Properties](../topics/properties.md)); `view` (`list`, the default: every component; `structured`: as the assembly nests them; `parts`: the parts the design is made of; another is refused: `there is no view tree; ...`); `kind` (kinds, any case, `Sheet metal` read as `Sheet part`: only rows of these; every kind when empty or left out; a kind that is none is refused: `there is no kind Gadget; the kinds are Sheet part, ...`); `bom_structure` (structures, any case: only rows of these; every one when empty or left out; one that is none is refused: `there is no BOM Structure Ghost; the structures are Normal, ...`); `group_identical` (default false; true: equal measured parts combined); `welds` (true: the `welds` query's rows beside); `order` (true: each row's `order_parts`, [Order lists](../topics/order-lists.md))
+- `properties` (a list of keys `Key` or `Set/Key`, [Properties](../topics/properties.md)); `view` (`list`, the default: every component; `structured`: as the assembly nests them; `parts`: the parts the design is made of; another is refused: `there is no view tree; ...`); `kind` (kinds, any case, `Sheet metal` read as `Sheet part`: only rows of these; every kind when empty or left out; a kind that is none is refused: `there is no kind Gadget; the kinds are Sheet part, ...`); `bom_structure` (structures, any case: only rows of these; every one when empty or left out; one that is none is refused: `there is no BOM Structure Ghost; the structures are Normal, ...`); `group_identical` (default false; true: equal measured parts combined); `welds` (true: the `welds` query's rows beside); `order` (true: each row's `order_parts`, [Order lists](../topics/order-lists.md)); `equal_parts` (true: each row's `equal_parts`, below)
 
 ## In the reference
 

@@ -12,6 +12,7 @@ A query of [CAM: setups, operations and machines › CAM setup and operation que
 | `body` |  |  |  |  |  |
 | `edge` |  |  |  |  | (its name) |
 | `occurrence` |  |  |  |  | (the path it was picked in, as an operation's input; left out: the body's only placement) |
+| `any_height` |  |  |  |  | (true for the Boundary of a 3-axis operation; false) |
 
 The fields as the reference lists them; a blank Required means it does not say.
 

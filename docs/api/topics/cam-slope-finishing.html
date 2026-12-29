@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAM: Slope Finishing – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.98.0</span></header>
+<main>
+<h1 id="cam-slope-finishing">CAM: Slope Finishing</h1>
+<p>A 3-axis operation (the others in <a href="../topics/cam-3-axis-operations.html">CAM: 3-axis operations</a>, whose bodies, boundary and refusals it shares) that finishes shallow and steep surfaces in one go: loops or parallel passes on the shallow ones, passes of constant height round the steep ones.</p>
+<p><code>{&quot;type&quot;: &quot;slope_finish&quot;, &quot;areas&quot;, &quot;slope&quot;, &quot;overlap&quot;, &quot;exclude_flats&quot;, &quot;slope_from&quot;, &quot;slope_to&quot;, &quot;cusp&quot;, &quot;order&quot;, &quot;by_depth&quot;, &quot;spiral_steep&quot;, &quot;shallow&quot;, &quot;spiral_shallow&quot;, &quot;angle&quot;, &quot;both_ways&quot;, &quot;no_engagement_feed&quot;, &quot;avoid_clearance&quot;}</code>:</p>
+<ul>
+<li><code>areas</code>: <code>both</code> (when left out), <code>steep</code> or <code>shallow</code>: only that kind of surface is cut.</li>
+<li><code>slope</code>: the angle between shallow and steep (degrees from the horizontal, 5 to 85); 30 when left out. A face at just this angle goes one way as a whole.</li>
+<li><code>overlap</code> (a length along the surface): how far each kind of pass runs on past the border; three stepovers when left out.</li>
+<li><code>exclude_flats</code>: true leaves the level floors to Horizontal Finishing, and a note on the operation says so; left out they are cut too.</li>
+<li><code>slope_from</code>, <code>slope_to</code>: only surfaces this steep are cut (degrees from the horizontal); 0 and 90 when left out. Refused unless the first is less than the second.</li>
+<li><code>cusp</code> (a length): how high the ridges between the passes may be; 0.005 mm when left out. It gives the operation's <code>stepover</code> and <code>depths.step_down</code> (0.346 and 0.3 mm with a 6 mm ball); each of them set is taken as set. The levels keep to it on walls of 60 degrees and more; from the split angle up to there their ridges are higher, up to three times at 30 degrees.</li>
+<li><code>order</code>: <code>top_first</code> (when left out) cuts the walls and the shallow areas by their highest points, <code>steep_first</code> all the walls first, <code>shallow_first</code> the shallow areas first.</li>
+<li><code>by_depth</code>: true cuts all the walls level by level; left out each wall is cut to its bottom before the next.</li>
+<li><code>spiral_steep</code>: goes down round closed walls in one spiral; false by a short step down between the levels.</li>
+<li><code>shallow</code>: <code>scallop</code> (when left out), loops that follow the area's outline, <code>stepover</code> apart along the surface, or <code>parallel</code>, straight passes <code>stepover</code> apart seen from above.</li>
+<li><code>spiral_shallow</code>: true goes from loop to loop in one spiral; left out by a short step over.</li>
+<li><code>angle</code>: the parallel passes' direction (degrees from the work X); 0 when left out.</li>
+<li><code>both_ways</code>: true cuts open passes round the walls to and fro.</li>
+<li><code>no_engagement_feed</code>: the feed back over a pass just cut, where that is quicker than lifting; the cutting feed when left out. The low ways from cut to cut take it too, when left out the machine's <code>max_feed</code>.</li>
+<li>From cut to cut the tool goes up only 2 mm over the part and what may still stand, where this operation has cut the ground on the way before; else, below the setup's <code>clamp_height</code>, and where that way would come too near to the faces to avoid or leave the boundary, over the retract height.</li>
+<li>Faces to avoid are inputs <code>{&quot;kind&quot;: &quot;avoid&quot;, &quot;body&quot;, &quot;face&quot;, &quot;occurrence&quot;}</code>: nothing is cut, and no way from cut to cut goes, where the tool would come nearer to them than <code>avoid_clearance</code> (a length, 0 when left out) or the stock to leave when that is more. They may be of any body, also of one that is not machined; the rest of the body is not avoided. With the clearance they must be under the retract height (&quot;The faces to avoid reach up to the retract height with their clearance: raise it above them.&quot;). Only this operation takes them.</li>
+<li>It cuts everywhere, whatever the operations before it left, and does not go out of date with them. Where more than half the tool's diameter of stock stands in its way, <code>cam_generate</code> says so with a finding of the kind <code>stock</code> before the other findings (&quot;Slope Finishing 1: not roughed before it: more than 3 mm of stock stands over the tool, the most at X12 Y5 (9.4 mm). It is cut all the same.&quot;; behind a roughing &quot;the roughing before it leaves more than 3 mm of stock over the tool, ...&quot;), with the place, <code>at</code>, and <code>cam_post</code> with the same words in its <code>warnings</code>. In a pattern only the operations before it in that pattern count, as no other cuts at the copies (&quot;not roughed before it in the pattern Plates: ...&quot;). It changes no toolpath and holds no program. Not on a lathe.</li></ul>
+<p>Without a boundary it covers the bodies all over, to the tool's radius round them. <code>direction</code> is climb or conventional along the walls, <code>depths.bottom</code> the lowest the tool goes. The tool: a ball or bull nose end mill; a flat end mill only with both <code>stepover</code> and <code>step_down</code> set. <code>cam_operation_auto</code> gives <code>slope</code>, <code>cusp</code>, <code>stepover</code>, <code>step_down</code> and <code>overlap</code> as they come out.</p>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;cam_operation_add&quot;, &quot;setup&quot;: 1, &quot;operation&quot;: {&quot;kind&quot;: {&quot;type&quot;: &quot;slope_finish&quot;, &quot;cusp&quot;: 0.03}, &quot;tool&quot;: 3}}</code></pre>
+<p>Refused in words: a split angle outside 5 to 85 degrees, a cusp height not more than 0 or not less than the radius of the tool's corner, a flat end mill without both spacings, a stepover wider than the tool, nothing to cut, and more passes than there is room for: a stepover too small for the area, or a step down of which more than 20,000 go into the depth.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.98.0.</footer>
+</body>
+</html>

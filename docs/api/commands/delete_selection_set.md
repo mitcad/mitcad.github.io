@@ -15,7 +15,7 @@ A command of [Selection sets](../topics/selection-sets.md). Run as `{"cmd": "del
 ```json
 {
   "cmd": "delete_selection_set",
-  "name": "Favourites"
+  "name": "Favorites"
 }
 ```
 

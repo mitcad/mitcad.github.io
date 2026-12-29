@@ -40,4 +40,5 @@ The reference's text below describes its fields.
 
 ## Also described in
 
+- [2D drafting › `drafting_pick`](../topics/2d-drafting.md#drafting_pick)
 - [2D drafting: live previews of the running command › `drafting_preview`](../topics/2d-drafting-live-previews-of-the-running-command.md#drafting_preview)

@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.97.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.98.0</span></header>
 <main>
 <h1 id="drawing-settings">Drawing settings</h1>
 <p><code>edit_drawing</code> sets the drawing's settings (Drawing settings in the application; <code>add_drawing</code> takes <code>decimals</code>, <code>text_height</code>, <code>standard</code> and <code>dimension_color</code>). They are kept in the drawing's <code>defaults</code> in the file, each left out while unset, so that a drawing without them draws as their defaults say; the <code>drawing</code> query gives each under its name (null while unset, where a default is named). Every change is one undo step (<code>Edit Drawing1</code>).</p>
@@ -48,7 +48,7 @@
 <ul>
 <li>dimension values and their tolerances (symmetric, deviations, limits, a fit's deviations), angles, a feature control frame's zone, the model's annotations a view brings in, the sketch dimensions a view retrieves, hole callouts (<code>value_text</code>);</li>
 <li>the cells MitCad works out in its tables: a parts list's number properties (a mass, an area, a volume) and its material values, a hole table's sizes and positions, a bend table's angles and radii; a table sorted by such a column orders <code>2,5</code> before <code>12,5</code> (<code>compare_cells</code>);</li>
-<li>a detail view's default label's scale, a Flat Pattern's bend notes;</li>
+<li>the scale in a view's default label (a detail's, or a view's that is not at the sheet's; also in the views' <code>label</code> of the <code>drawing</code> query, and a detail's in that of the <code>drawings</code> query), a Flat Pattern's bend notes;</li>
 <li>an edge break symbol's limits (<code>±0,05</code>, <code>+0,3</code> over <code>-0,1</code>) and a weld symbol's sizes, lengths and gaps (<code>a4,5</code>, <code>s8,5</code>, <code>2×12,5 (37,5)</code>, by AWS A2.4 <code>10 (8,5)</code>); a weld's tail text stays as typed;</li>
 <li>the values filled into notes, texts in views and on the sheet, and title block fields: <code>{param:Name}</code> numbers, a mass worked out or stored as a number, <code>{scale}</code>, a property whose value is a number.</li></ul>
 <p>Text a person typed keeps its points: a note's or a dimension's own words (<code>before</code>, <code>after</code>, <code>replace</code>, <code>prefix</code>), a text parameter, a property stored as text, a title block field's own words, revision rows. The model's own annotations and measurements, the parameters, CSV exports and number input are not affected.</p>
@@ -68,6 +68,6 @@
 <p>The panel: app/COMMANDS.md.</p>
 <p>The application's sheet panel (nothing selected) has the drawing's <em>Decimals</em> and <em>Text Height</em>; an annotation's panel its <em>Text Height</em> (empty: the drawing's) (app/COMMANDS.md, <em>Drawings</em>).</p>
 </main>
-<footer>Generated from the sources of MitCad 0.97.0.</footer>
+<footer>Generated from the sources of MitCad 0.98.0.</footer>
 </body>
 </html>

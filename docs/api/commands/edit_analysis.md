@@ -8,9 +8,9 @@ A command of [Analyses](../topics/analyses.md). Run as `{"cmd": "edit_analysis",
 
 | Field | Type | Unit | Default | Required | Description |
 |---|---|---|---|---|---|
-| `def` | object |  |  | yes | What the analysis is, by its type: section, print, draft, point_cloud_deviation, min_radius, minimum_distance, zebra, curvature, isocurve, environment, accessibility, interference, thickness, curvature_comb, symmetry or surface_type |
+| `def` | object |  |  | yes | What the analysis is, by its type: section, print, draft, point_cloud_deviation, min_radius, minimum_distance, zebra, curvature, isocurve, environment, accessibility, interference, thickness, curvature_comb, symmetry, surface_type, tolerance_stack or manufacturing |
 | `name` | string |  |  | yes | The analysis by its name |
-| `visible` | boolean |  |  | no | Shows it (hiding the others) or hides it; as it was when left out; an interference check cannot be shown |
+| `visible` | boolean |  |  | no | Shows it (hiding the others) or hides it; as it was when left out; an interference check, a tolerance stack or a manufacturing check cannot be shown |
 
 ## Example
 
@@ -33,7 +33,7 @@ undo step `Edit Section1` unless nothing changes
 
 ## Refusals and errors
 
-- `name`, `def`, `visible` (optional: true shows it and hides the others, false hides it; as it was when left out; true is refused for an interference check)
+- `name`, `def`, `visible` (optional: true shows it and hides the others, false hides it; as it was when left out; true is refused for an interference check and a tolerance stack)
 
 ## Also described in
 
@@ -47,5 +47,8 @@ undo step `Edit Section1` unless nothing changes
 - [Curvature comb](../topics/curvature-comb.md)
 - [Interference › Interference checks kept in the document](../topics/interference.md#interference-checks-kept-in-the-document)
 - [Surface type analysis](../topics/surface-type-analysis.md)
+- [Interference over a motion](../topics/interference-over-a-motion.md)
+- [Tolerance stack](../topics/tolerance-stack.md)
+- [Manufacturing check](../topics/manufacturing-check.md)
 - [Interference checks › Interference checks kept as analyses](../topics/interference-checks.md#interference-checks-kept-as-analyses)
 - [Print analysis](../topics/print-analysis.md)

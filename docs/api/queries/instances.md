@@ -37,6 +37,7 @@ the bodies as placed: `path` (occurrence uids), `occurrence` (path name, empty f
 - [Body geometry in a sketch's plane](../topics/body-geometry-in-a-sketchs-plane.md)
 - [Physical Properties › How volumes and areas are computed](../topics/physical-properties.md#how-volumes-and-areas-are-computed)
 - [Feature definitions › Patterns › pattern_at_points](../topics/feature-definitions.md#pattern_at_points)
+- [Wing Structure: ribs and spars made to a wing › Bodies, components and materials](../topics/wing-structure-ribs-and-spars-made-to-a-wing.md#bodies-components-and-materials)
 - [Components and occurrences](../topics/components-and-occurrences.md)
 - [Folders and order of occurrences › The order of occurrences among their siblings](../topics/folders-and-order-of-occurrences.md#the-order-of-occurrences-among-their-siblings)
 - [Assembly cuts](../topics/assembly-cuts.md)
@@ -48,4 +49,3 @@ the bodies as placed: `path` (occurrence uids), `occurrence` (path name, empty f
 - [Import and export › IFC import](../topics/import-and-export.md#ifc-import)
 - [Visibility and display › View › Show of the whole design](../topics/visibility-and-display.md#view--show-of-the-whole-design)
 - [Visibility and display › The eyes of a component's folders](../topics/visibility-and-display.md#the-eyes-of-a-components-folders)
-- [Visibility and display › Transparent bodies and occurrences](../topics/visibility-and-display.md#transparent-bodies-and-occurrences)

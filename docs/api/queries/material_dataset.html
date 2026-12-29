@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.97.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.98.0</span></header>
 <main>
 <h1 id="material_dataset"><code>material_dataset</code></h1>
 <p>Searches the built-in dataset of typical material properties and gives the matches with the dataset's license and source.</p>
@@ -16,7 +16,8 @@
 <div class="table"><table>
 <thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
 <tbody>
-<tr><td><code>search</code></td><td></td><td></td><td></td><td></td><td>(words each found material's name, material, grade or id holds, any case; all when left out)</td></tr>
+<tr><td><code>search</code></td><td></td><td></td><td></td><td></td><td>(words each found material's name, material, grade, id or other names hold, any case; all when left out)</td></tr>
+<tr><td><code>region</code></td><td></td><td></td><td></td><td></td><td>(<code>european</code> or <code>american</code>: only the grades of that region's standards; every material, those of no region too, when left out; another word is refused)</td></tr>
 </tbody></table></div>
 <p>The fields as the reference lists them; a blank Required means it does not say.</p>
 <h2 id="example">Example</h2>
@@ -25,8 +26,14 @@
   &quot;search&quot;: &quot;6061&quot;
 }</code></pre>
 <h2 id="result">Result</h2>
-<p><code>name</code>, <code>license</code> (the third-party dataset's), <code>caution</code> (that the values are typical), <code>sources</code> (<code>{name, license}</code> of each part: <code>material-properties dataset</code>, <code>Apache-2.0</code>; <code>MitCad wood and panel materials</code>, <code>MIT</code>), <code>count</code> (all its materials), <code>materials</code>: <code>{id, name, class, density, properties, filament, reference}</code> in the model's units</p>
+<p><code>name</code>, <code>license</code> (the third-party dataset's), <code>caution</code> (to check the values against the supplier's data), <code>sources</code> (<code>{name, license}</code> of each part: <code>material-properties dataset</code>, <code>Apache-2.0</code>; <code>MitCad wood and panel materials</code>, <code>MIT</code>; <code>MitCad European material grades</code>, <code>MIT</code>), <code>count</code> (all its materials), <code>materials</code>: <code>{id, name, class, density, properties, filament, reference, appearance}</code> in the model's units (<code>appearance</code>: the look a material made from it gets), with <code>region</code> (<code>european</code>, or <code>american</code> for the third-party dataset's metals; none for the printing materials, woods and panels) and, for a European grade, <code>other_names</code> (its number, older names and American counterpart, by which it is found), <code>values</code> (by property, <code>density</code> too: <code>{kind, source, of, from, to, gauge}</code>, <code>kind</code> <code>minimum</code>, <code>typical</code> or <code>characteristic</code>, <code>source</code> in words with its address, <code>of</code> <code>thickness</code> or <code>diameter</code> and <code>from</code>, <code>to</code> the sizes in mm the value holds for, <code>gauge</code> an elongation's gauge length; what does not apply is left out) and <code>missing</code> (the properties no public source gives)</p>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li><code>search</code> (words each found material's name, material, grade, id or other names hold, any case; all when left out), <code>region</code> (<code>european</code> or <code>american</code>: only the grades of that region's standards; every material, those of no region too, when left out; another word is refused)</li></ul>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/what-a-material-cuts-like.html">What a material cuts like</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.97.0.</footer>
+<footer>Generated from the sources of MitCad 0.98.0.</footer>
 </body>
 </html>

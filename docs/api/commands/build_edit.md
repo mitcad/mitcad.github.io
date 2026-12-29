@@ -30,7 +30,7 @@ A command of [BUILD: profile assemblies › Commands](../topics/build-profile-as
 | `part` | object |  |  | no | Another part for a member along a sketch line or an edge, its row config: {"source": "S<n>", "config"} reuses a source of the design (a library part is {"library", "url", "rev", "component", "config"}, which MCP refuses) |
 | `rotate` | number or string | mm or rad |  | no | Its turn about its axis: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters ("40 mm", "w / 2", "90 deg") |
 | `set` | boolean |  |  | no | Every member of the frame along sketch lines the part is in, edited together: their part, config and parameters; the frame's own component as component does the same |
-| `shared_mitre` | one of `a`, `b` |  |  | no | On its own: the shared miter at this end with the profile end it meets, as a corner placement makes; of two profiles along sketch lines kept as the joint's condition mitre |
+| `shared_mitre` | one of `a`, `b` |  |  | no | On its own: the shared miter at this end with the profile end it meets, as a corner placement makes; of two profiles along sketch lines kept as the joint's condition "mitre" |
 | `slot` | integer |  |  | no | A slot connector on a side with two or more slots: the slot it goes on, counted from 1 by the slot frames' numbers |
 | `spacing` | object |  |  | no | The spacing set it is in: its fields changed |
 | `tilt` | number or string | mm or rad |  | no | A part on a side: its tilt again; 0 squares it: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters ("40 mm", "w / 2", "90 deg") |
@@ -90,9 +90,10 @@ changed (offset, from, rotate, flip, slot, fasteners, detached, length, bound, t
 
 - `build_edit`'s `at.offset` and `at.from` are measured the same way: an offset alone is from the part's reference; a `from` alone keeps the part where it is and recomputes the offset from the new reference (its `changed` has `offset` and `from`).
 
-**Middle of Gap.** The profiles standing on a side's slot (BUILD profiles whose slider joint is on that slot frame of that target) split it into free stretches, each from the far face of the profile towards end A (or end A) to the near face of the one towards end B (or end B). A part on the side can be centred in one and stay centred there:
+A part on the side can be centred in a free stretch and stay centred there:
 
-- `build_edit`'s `at.from` `gap` keeps the part in place, centred in the free stretch it stands in between the other profiles on its slot (its offset the distance from that stretch's middle); a profile whose slide uses the part's (one centred against it) is left out, so no cycle is made. An offset alone on a part from `gap` is from the middle of the stretch it stands in. A wall's `from` (*timber frames*) is never `gap` (refused).
+- `build_edit`'s `at.from` `gap` keeps the part in place, centred in the free stretch it stands in between the other profiles on its side (its offset the distance from that stretch's middle); a profile whose place follows the part's (one centred against it, one it carries) is left out, so no cycle is made. An offset alone on a part from `gap` is from the middle of the stretch it stands in. A wall's `from` (*timber frames*) is never `gap` (refused).
+- A design saved before the profiles that only touch a side counted opens with its parts where they were: `build_parts`' `offset` is then how far such a part is from the middle of its free stretch as it is now (-25.4 for one centred from end A instead of from a 50.8 member across it), and `build_edit` with `at.offset` 0 centres it.
 - `tilt` and `build_edit`'s `at.offset`, `at.from` and `tilt` work on it as on a slot.
 
 **Tilt.** A profile on a side can lean along its host: a brace. `tilt` (an angle, `build_place`, `build_preview`, `build_edit`; 0 or left out: square) leans it in the plane of the host's axis and the side's normal, positive towards the host's end B, negative towards end A, never across the slot. It is from -80° up to 80°; more is refused (`the tilt is 85 degrees; it is from -80 up to 80`). Only a part on a side tilts (a profile standing on the slot with an end); on an end its direction turns it, and a tilted part takes no `mitre`.

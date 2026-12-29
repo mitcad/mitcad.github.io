@@ -7,7 +7,7 @@
 | `"bodies": n` | bodies at the marker |
 | `"body": "Body1"` (name or uid) | `"volume"`, `"area"` (relative `"tolerance"`, default 1e-6), `"faces"`, `"edges"` (counts), `"has_face"`, `"no_face"`, `"has_edge"`, `"no_edge"` (names), `"min"`, `"max"` (bounding box corners, the same tolerance; a coordinate given as `null` is not checked), `"bbox": {"min", "max"}`, `"center"` (of mass; `"tolerance"` in mm), `"min_face_area"` (every face has at least this area, mm²: no slivers), `"unique_faces": true` (no two of its faces have one name) |
 | `"total_volume"` | all bodies |
-| `"occurrence"` (a path, or an occurrence placed once) with `"body"` | the body as placed: `volume`, `area`, `center`, `bbox`, `min`, `max` |
+| `"occurrence"` (a path, or an occurrence placed once) with `"body"` | the body as placed: `volume`, `area`, `center`, `bbox`, `min`, `max`; a name bodies of several components share means the body of the occurrence's component |
 | `"instances"`, `"world_volume"` | the visible placed bodies: count, sum of volumes |
 | `"feature": "Fillet1"` (name or uid; a name several features share is refused, [Feature names are not unique](../topics/commands.md#feature-names-are-not-unique)) | `"status"`, `"error_contains"` |
 | `"parameter": "d3"` | `"value"` |
@@ -33,8 +33,6 @@ A step `{"query": {"query": "report"}}` (any query; a step with no `cmd`) asks t
 ## A preview's answer from mitcad-cli run
 
 `mitcad-cli run <script> --preview <command.json> <answer.json>` evaluates the `add_feature` or `edit_feature` command in `<command.json>` after the script as a command panel previews it ([preview](../topics/preview.md)), nothing committed, and writes the preview's answer to `<answer.json>`: its `status`, `bodies`, a pattern's `elements` and `element_points` and the rest. The preview is cleared before `--save` and the report, which stay as they are. A test reads there what a panel shows from the preview, such as where a pattern's dots are ([Where a pattern's elements are](../topics/feature-definitions.md#where-a-patterns-elements-are)), with the real kernel.
-
-Its edit's preview has a point for every element, each at its copy (mid-height of the wall, at the outline, one spacing from its neighbours or a little less across a corner, where the element's transform moves the original's point); the suppressed ones have points of their own and keep them when their copies come back.
 
 ## A query's answer from mitcad-cli run
 

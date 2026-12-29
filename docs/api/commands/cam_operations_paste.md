@@ -47,9 +47,9 @@ A command of [CAM: Copies of operations and setups](../topics/cam-copies-of-oper
 
 ## Result
 
-setup, operations (the copies' ids), and by name follows_none (choose the operation to follow), needs_picks, needs_tabs, left_out (model_reference {"section": "CAM: setups, operations and machines"})
+setup, operations (the copies' ids), and by name follows_none (choose the operation to follow), needs_picks, needs_tabs, left_out, patterns_left_out (a pasted setup's) (model_reference {"section": "CAM: setups, operations and machines"})
 
-`{setup, operations, follows_none, needs_picks, needs_tabs, left_out}`; undo `Paste CAM Operations`
+`{setup, operations, follows_none, needs_picks, needs_tabs, left_out, patterns_left_out}`; undo `Paste CAM Operations`
 
 ## In the reference
 

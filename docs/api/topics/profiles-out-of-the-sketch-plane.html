@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profiles out of the sketch plane – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.98.0</span></header>
+<main>
+<h1 id="profiles-out-of-the-sketch-plane">Profiles out of the sketch plane</h1>
+<p>The closed flat loops that a 3D sketch's curves make in planes other than its sketch plane, each with the profile of curves (<a href="../topics/feature-definitions.html#a-3d-sketchs-loop-in-a-plane-of-its-own">A 3D sketch's loop in a plane of its own</a>) that Extrude, Revolve, Sweep and a Loft section take it by. The <code>profiles</code> query lists the regions in the sketch plane alone, as before.</p>
+<div class="table"><table>
+<thead><tr><th>Query</th><th>Fields</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>spatial_profiles</code></td><td><code>sketch</code> (optional: a 3D sketch's uid; another feature is refused, <code>Sketch1 is not a 3D sketch</code>); or <code>profile_curves</code> (optional: a feature's, whose loops are listed)</td><td><code>[{&quot;sketch&quot;, &quot;sketch_name&quot;, &quot;component&quot;, &quot;region&quot;, &quot;profile_curves&quot;, &quot;frame&quot;, &quot;area&quot;, &quot;hash&quot;}]</code>, a sketch's together, in timeline order</td></tr>
+</tbody></table></div>
+<pre><code class="language-json">{&quot;query&quot;: &quot;spatial_profiles&quot;, &quot;sketch&quot;: &quot;F3&quot;}
+{&quot;query&quot;: &quot;spatial_profiles&quot;, &quot;profile_curves&quot;: [{&quot;sketch&quot;: &quot;F3&quot;, &quot;curves&quot;: [&quot;c13&quot;, &quot;c14&quot;, &quot;c15&quot;]}]}</code></pre>
+<pre><code class="language-json">[{&quot;sketch&quot;: &quot;F3&quot;, &quot;sketch_name&quot;: &quot;3DSketch1&quot;, &quot;component&quot;: &quot;C0&quot;, &quot;region&quot;: &quot;r{…}&quot;,
+  &quot;profile_curves&quot;: [{&quot;sketch&quot;: &quot;F3&quot;, &quot;curves&quot;: [&quot;c13&quot;, &quot;c14&quot;, &quot;c15&quot;]}],
+  &quot;frame&quot;: {&quot;origin&quot;: [0, 0, 0], &quot;x_axis&quot;: [1, 0, 0], &quot;y_axis&quot;: [0, 0.78, 0.62], &quot;normal&quot;: [0, -0.62, 0.78]},
+  &quot;area&quot;: 288.140591, &quot;hash&quot;: &quot;…&quot;}]</code></pre>
+<ul>
+<li><strong><code>profile_curves</code></strong> is what a feature stores, as it is: an <code>extrude</code>'s (a solid, or walls round the loop with <code>thin</code>), a <code>revolve</code>'s or a <code>sweep</code>'s <code>profile_curves</code>, or a <code>loft</code> section's <code>entries</code>. Its curves are the outer loop's and the holes'; <code>portions</code> are there only where the curves whole bound more than the one area (a chord across a circle).</li>
+<li><strong><code>region</code></strong> names the loop among the sketch's profiles, for the <code>profile</code> query and the application's picks. It is no region of the sketch: a feature's <code>profiles</code> do not take it.</li>
+<li><strong><code>frame</code></strong> is the loop's own plane in the sketch's component; <code>normal</code> is the way an extrusion goes. <code>area</code> is in mm², its holes left out; <code>hash</code> changes with the loop's shape and place.</li>
+<li><strong>What is a loop.</strong> The sketch's own curves, joined where their ends meet or where an end lies on another curve, that close and lie in one plane. A loop inside another is its hole and a profile itself; loops that share a curve are an area each; loops that cross are each whole. An outline that is open, that lies in no one plane, or that needs a construction or a reference curve to close is none, and nothing is guessed for it: curves that only cross on the screen do not meet.</li>
+<li><strong>With <code>profile_curves</code></strong>: the loops that such a profile takes now, by which a panel shows an edited feature's; empty for anything else (curves of several sketches, chained ones, an area in the sketch plane, curves that make no profile).</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.98.0.</footer>
+</body>
+</html>

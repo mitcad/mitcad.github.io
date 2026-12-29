@@ -1,6 +1,6 @@
 # `cam_tools_export`
 
-Gives the text of a file of a CAM machine's tools: a CSV or tab-separated table in millimetres, a MitCad tools file, or the machine file with its tools.
+Gives the text of a file of a CAM machine's tools: a CSV or tab-separated table in millimeters, a MitCad tools file, or the machine file with its tools.
 
 A query of [CAM: posts, machines and tool libraries](../topics/cam-posts-machines-and-tool-libraries.md). Asked as `{"query": "cam_tools_export", …}`.
 

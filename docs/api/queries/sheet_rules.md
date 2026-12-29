@@ -50,6 +50,7 @@ Sheet Rules: the fabrication values of sheet-metal bodies. A [`sheet_face`](../t
 | `kerf` | Optional: the cutting beam's width, mm, at least 0, default 0 ([Sheet process profiles](../topics/sheet-process-profiles.md)). |
 | `flute` | Optional: the board's flute, for a crease table. |
 | `standard_box` | Optional: the options of the standard box the rules were made for ([`add_standard_box`](../topics/commands.md#add_standard_box)). |
+| `manufacturing` | Optional: what the shop can cut and bend, for the Manufacturing Check ([Limits for the Manufacturing Check](../topics/limits-for-the-manufacturing-check.md)). |
 
 Values: lengths must be finite and exceed the modelling tolerance, `1e-7 mm`; K must be finite in `[0,1]`; `kerf` and a `slit` bend relief's width and depth may be 0. The rule slots are `thickness`, `bend_radius`, `allowance.k`, `allowance.allowance`, `allowance.deduction`, `allowance.rows[i].thickness|allowance|deduction`, `allowance.slit_length|gap|pitch|slit_width`, `kerf` and the reliefs' `width` and `depth` (K unitless, the rest lengths). A wrong value fails with `invalid sheet rule <slot>: <value>`; a Rectangular or Round bend relief without a size fails in words ([Bend reliefs](../topics/sheet-metal-bodies.md#bend-reliefs)), and a `slit` as the corner relief with `A corner relief is Rectangular, Round or Tear: the slit of a bend relief's Tear does not relieve a corner.` A `tear` bend relief is the rectangular slot of designs saved with it; commands refuse it for a relief they set ([Bend reliefs](../topics/sheet-metal-bodies.md#bend-reliefs)).
 
@@ -93,6 +94,7 @@ The rows are checked when the command runs and when the rules evaluate: at least
 
 ## Also described in
 
+- [Manufacturing check](../topics/manufacturing-check.md)
 - [Sheet-metal bodies](../topics/sheet-metal-bodies.md)
 - [Sheet-metal bodies › Bend reliefs](../topics/sheet-metal-bodies.md#bend-reliefs)
 - [Feature definitions › sheet_face](../topics/feature-definitions.md#sheet_face)
@@ -101,6 +103,7 @@ The rows are checked when the command runs and when the rules evaluate: at least
 - [Feature definitions › sheet_contour_roll](../topics/feature-definitions.md#sheet_contour_roll)
 - [Feature definitions › sheet_lofted_flange](../topics/feature-definitions.md#sheet_lofted_flange)
 - [Feature definitions › sheet_convert](../topics/feature-definitions.md#sheet_convert)
+- [Insert Sheet Parts › The Sheet Rules Library](../topics/insert-sheet-parts.md#the-sheet-rules-library)
 - [Import and export › .f3d import with the timeline](../topics/import-and-export.md#f3d-import-with-the-timeline)
 - [Import and export › .ipt import › Sheet metal and light bulbs of an .ipt history](../topics/import-and-export.md#sheet-metal-and-light-bulbs-of-an-ipt-history)
 - [Panelize › Panelize's Sheet Parts](../topics/panelize.md#panelizes-sheet-parts)

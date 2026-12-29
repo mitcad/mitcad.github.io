@@ -1,6 +1,6 @@
 # `sketch_curves`
 
-Lists a sketch's curves as its last evaluation drew them, each with its id, type and whether it is a construction or centre line, without the rest of the sketch.
+Lists a sketch's curves as its last evaluation drew them, each with its id, type and whether it is a construction or center line, without the rest of the sketch.
 
 A query of [A sketch's curves, listed alone](../topics/a-sketchs-curves-listed-alone.md). Asked as `{"query": "sketch_curves", …}`.
 

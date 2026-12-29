@@ -16,7 +16,7 @@
 | `bodies` | the shown bodies | uids or names; each where the design shows it (every placement of a component's body) |
 | `sheet` | `A4` | `A4` … `A0` (ISO 216), `ANSI_A` … `ANSI_E` |
 | `orientation` | `landscape` | or `portrait` |
-| `scale` | `fit` | `fit`: the largest ISO 5455 scale (50:1 … 1:1000) at which the views fit; or `"1:2"`, `"2:1"`, a number (paper per model length) |
+| `scale` | `fit` | `fit`: the largest ISO 5455 scale (50:1 … 1:1000) at which the views fit ([The scale that fits the sheet](../topics/the-scale-that-fits-the-sheet.md)); or `"1:2"`, `"2:1"`, a number (paper per model length) |
 | `projection` | `third_angle` | or `first_angle` (ISO 5456-2) |
 | `views` | `["front","top","right"]` | any of `front` (from -Y), `top` (from +Z), `right` (from +X), `iso` (from the front, right and above); Z is up |
 | `section` | none | a section view: `{"analysis": "<Section Analysis>"}` (where it cuts) or `{"origin": [x,y,z], "normal": [x,y,z]}`; what lies on the normal's side goes, the view looks against the normal |
@@ -46,5 +46,3 @@ Without `drawing` the export lays out a temporary drawing from the fields above 
 Refused: an unknown format, unit, view or sheet, no views, a listed body that is not at the marker, an unknown Section Analysis, no bodies to draw.
 
 File IO; MCP's `model_export` writes one with `format: "pdf"` or `"svg"` (or `"dxf"` with `drawing`), the options in `drawing`; `mitcad-cli export-drawing` runs it (`mitcad-cli export-drawing <design> <out> --drawing D1 [--sheet N]` writes a kept drawing).
-
-The design is read from `MITCAD_MITCAD_REPORTED` (`github-527/`, by its content id); the test is skipped without it.

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hide one edge of a view – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.98.0</span></header>
+<main>
+<h1 id="hide-one-edge-of-a-view">Hide one edge of a view</h1>
+<p>An edge given <code>shown</code> alone in <code>edit_drawing_line</code> is left out of one view, or drawn there again, and nothing else of its lines is chosen (the application's Hide Edge and Show Edge…):</p>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;edit_drawing_line&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;view&quot;: 1, &quot;at&quot;: [194.6, 82], &quot;shown&quot;: false}
+{&quot;cmd&quot;: &quot;edit_drawing_line&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;view&quot;: 1, &quot;shown&quot;: true,
+ &quot;edges&quot;: [{&quot;body&quot;: &quot;F2.b0&quot;, &quot;edge&quot;: &quot;E{…}&quot;}]}</code></pre>
+<ul>
+<li><strong>Undo steps.</strong> <code>Hide edge in view 1 of Drawing1</code>, <code>Show edge in view 1 of Drawing1</code>; for two or more <code>edges</code> <code>Hide edges …</code> and <code>Show edges …</code>.</li>
+<li><strong>What is kept.</strong> The view's <code>lines</code> get a choice with <code>shown: false</code> and <code>plain: true</code> (written only when true): only whether the lines are drawn is chosen. Shown again its choice goes (<code>line</code> null), unless its body's or its component's lines are left out: then it stays, so that the edge is drawn. While a plain choice is shown (after <code>show_drawing_lines</code> too) the edge's lines keep the view's own pens, a tangent edge's narrow one. A <code>width</code>, a <code>pattern</code> or a <code>color</code> given makes it a choice of a look, as before; an edge that has one keeps it while it is hidden and shown.</li>
+<li><strong>Picks.</strong> A click takes no edge where the view leaves its line out, with Hidden Edges and Tangent Edges on too; a held press's <code>choices</code> list it, <code>undrawn</code> <code>left_out</code>. A dimension already on the edge stays.</li>
+<li><strong>Following the model.</strong> The edge is kept by its body, occurrence and topological name, as every line choice is: it stays hidden when the design changes and through Update from Model, in that view alone. Gone from the design it is no warning of the view, and it is hidden still when it comes back.</li>
+<li><strong>The list.</strong> The <code>drawing</code> query's view gives <code>hidden_edges</code> when it leaves out edges one by one, each <code>body</code>, <code>occurrence</code>, <code>edge</code>, <code>kind</code> (<code>line</code>, <code>circle</code>, <code>arc</code>, <code>curve</code>), <code>size</code> (a line's length, <code>40</code>; a circle's diameter, <code>Ø9</code>; an arc's radius, <code>R10</code>, in the sheet's units; null for another curve), <code>name</code> (the body's) and <code>occurrence_name</code> (its component's, null without one). Edges the design or the view has no more are left out of it, not of <code>lines_hidden</code>. <code>drawing_pick</code> with <code>pick</code> and <code>&quot;want&quot;: &quot;edge&quot;</code> gives the lines of a hidden one (<code>items</code>), to mark it.</li>
+<li><strong>Lines on one another.</strong> Lines are found by where they lie: where two edges of a body lie on each other in the view, hiding one hides the line they share. In a view projected from a triangulation, straight edges end to end may be drawn as one line, which hiding one of them leaves.</li></ul>
+<p>The application: app/command-notes/hide-edge.md.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.98.0.</footer>
+</body>
+</html>

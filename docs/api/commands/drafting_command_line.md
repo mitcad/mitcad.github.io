@@ -58,12 +58,12 @@ A command of [2D drafting: Sketch Mode's Dimension on the Model tab](../topics/2
 
 ## Result
 
-command (the running one), prompt (ask, prompt, options, default, base), message (why an input was refused), ended (finished or cancelled), report (what a measure or List reports: rows of key, name, shown value and value), clipboard (the clip a copy that ended gave, for drafting_paste), drawing, undo (the label of the step a command that ended made), history (the lines this input added to the command history: the prompt with its answer, what the line said), undo_request (what U, Undo or Redo typed asks: {action: undo, steps} or {action: redo}; run undo that many times, or redo).
+command (the running one), prompt (ask, prompt, options, default, base), message (why an input was refused), ended ("finished" or "cancelled"), report (what a measure or List reports: rows of key, name, shown value and value), clipboard (the clip a copy that ended gave, for drafting_paste), drawing, undo (the label of the step a command that ended made), history (the lines this input added to the command history: the prompt with its answer, what the line said), undo_request (what U, Undo or Redo typed asks: {action: undo, steps} or {action: redo}; run undo that many times, or redo).
 
 ## Refusals and errors
 
 - A value the objects cannot take is refused in words and asked again.
-- Result: command (the running one), prompt (ask, prompt, options, default, base), message (why an input was refused), ended (finished or cancelled), report (what a measure or List reports: rows of key, name, shown value and value), clipboard (the clip a copy that ended gave, for drafting_paste), drawing, undo (the label of the step a command that ended made), history (the lines this input added to the command history: the prompt with its answer, what the line said), undo_request (what U, Undo or Redo typed asks: {action: undo, steps} or {action: redo}; run undo that many times, or redo).
+- Result: command (the running one), prompt (ask, prompt, options, default, base), message (why an input was refused), ended ("finished" or "cancelled"), report (what a measure or List reports: rows of key, name, shown value and value), clipboard (the clip a copy that ended gave, for drafting_paste), drawing, undo (the label of the step a command that ended made), history (the lines this input added to the command history: the prompt with its answer, what the line said), undo_request (what U, Undo or Redo typed asks: {action: undo, steps} or {action: redo}; run undo that many times, or redo).
 
 ## In the reference
 

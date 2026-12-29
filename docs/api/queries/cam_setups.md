@@ -18,7 +18,7 @@ No fields.
 
 ## Result
 
-`setups`: each setup's fields (`visible` always) with `operations` (each with its `state`, `tool_name`: the name of its tool in the setup's machine, left out where the machine has no such tool), `work` (`{origin, x, y, z}` in model coordinates, `stock_min`, `stock_max`, `model_min`, `model_max`, `bodies_top`, `safe_z` in work coordinates; or `{error}`), `effective_dialect`, the toolpath patterns' `count`, `spacings`, `copies` or `error` and `warning`, and, when the setup cannot be computed, its own `error`; `machines`: `[{id, name, controller, tools}]`
+`setups`: each setup's fields (`visible` always) with `operations` (each with its `state`, `tool_name`: the name of its tool in the setup's machine, left out where the machine has no such tool, `warning`: its drill is larger than its holes, in words), `work` (`{origin, x, y, z}` in model coordinates, `stock_min`, `stock_max`, `model_min`, `model_max`, `bodies_top`, `safe_z` in work coordinates; or `{error}`), `effective_dialect`, the toolpath patterns' values as they come to now and their `copies`, or `error`, and `warning` ([Toolpath patterns](../topics/cam-toolpath-patterns-and-sort-by-tool.md#toolpath-patterns)), and, when the setup cannot be computed, its own `error`; `machines`: `[{id, name, controller, tools}]`
 
 ## Also described in
 
@@ -35,5 +35,9 @@ No fields.
 - [CAM: Reverse Z on a lathe setup](../topics/cam-reverse-z-on-a-lathe-setup.md)
 - [CAM: the sub-spindle](../topics/cam-the-sub-spindle.md)
 - [CAM: the sub-spindle › Operations on the main spindle after the sub-spindle's](../topics/cam-the-sub-spindle.md#operations-on-the-main-spindle-after-the-sub-spindles)
+- [Nest Parts › A nest's lengths](../topics/nest-parts.md#a-nests-lengths)
 - [Nest Parts › The setups of a nest's sheets](../topics/nest-parts.md#the-setups-of-a-nests-sheets)
 - [CAM: Copies of operations and setups](../topics/cam-copies-of-operations-and-setups.md)
+- [The threads CAM reads from the design](../topics/the-threads-cam-reads-from-the-design.md)
+- [CAM: the stock is a material of the design](../topics/cam-the-stock-is-a-material-of-the-design.md)
+- [Comments](../topics/comments.md)

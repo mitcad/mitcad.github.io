@@ -2,7 +2,7 @@
 
 A turning tool or boring bar (`cam_tool_put`'s `shape` `turning` or `boring`) may keep its insert and holder. The tool takes `insert`: `{insert, holder, tip_angle, approach_angle, hand}`, each optional:
 
-- `insert`: an ISO insert code, `"CNMG 120408"` (shape, clearance, tolerance and type letters, then size, thickness and corner radius; a chip breaker after it is ignored). Shapes S, T, C, D, E, M and V are read; the others are refused ("Insert shape R is not supported yet (S, T, C, D, E, M and V are).").
+- `insert`: an ISO insert code, `"CNMG 120408"` (shape, clearance, tolerance and type letters, then size, thickness and corner radius; a chip breaker after it is ignored). Shapes S, T, C, D, E, M, V and W are read; the others are refused ("Insert shape R is not supported yet (S, T, C, D, E, M, V and W are).").
 - `holder`: an ISO holder code, `"PCLNR 2525 M12"` (`"PCLNR"` alone too), or a boring bar's, `"S25S-PCLNR 12"`: its insert shape, its style (the approach angle: L 95°, J 93°, V 72.5° and the rest) and its hand.
 - `tip_angle`, `approach_angle` (degrees, values) and `hand` (`right`, `left`, `neutral`) typed over the codes' values, or alone without codes.
 

@@ -31,7 +31,7 @@ The fields as the reference lists them; a blank Required means it does not say.
 
 ## Result
 
-`source` (the design's name), `count`, `names` (the bodies' names), `bodies` (each `name`, `brep` (its shape placed in the design's coordinates, the B-rep data as a base feature writes it), `mesh`, `material` and `material_appearance` (the material the design gives it and its default appearance there, as definitions), `appearance` (its own appearance or its component's, as a definition), `face_appearances` (painted faces by their place among the body's faces))
+`source` (the design's name), `count`, `names` (the bodies' names), `bodies` (each `name`, `brep` (its shape placed in the design's coordinates, the B-rep data as a base feature writes it), `mesh`, `material` and `material_appearance` (the material the design gives it and its default appearance there, as definitions), `appearance` (its own appearance or its component's, as a definition), `face_appearances` (painted faces by their place among the body's faces), `reference` (true for a wing copied with a body of the [Wing Structure](../topics/wing-structure-ribs-and-spars-made-to-a-wing.md) that stands in its place) and `wing` (the same number for that wing and its structure's bodies))
 
 ## In the reference
 
@@ -43,3 +43,4 @@ The fields as the reference lists them; a blank Required means it does not say.
 
 - [Commands › paste_bodies](../topics/commands.md#paste_bodies)
 - [Queries › copy_bodies](../topics/queries.md#copy_bodies)
+- [Component libraries › Materials of inserted components](../topics/component-libraries.md#materials-of-inserted-components)

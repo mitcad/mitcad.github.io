@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.97.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.98.0</span></header>
 <main>
 <h1 id="minimum-radius-analysis">Minimum radius analysis</h1>
 <p>The smallest radius of curvature of faces: where the faces of bodies, or faces picked, bend most, and with a limit the faces that bend tighter than it, such as the inside corners a milling tool of that radius cannot reach. It is an analysis only: no body, feature or export changes.</p>
@@ -26,11 +26,11 @@
 <div class="table"><table>
 <thead><tr><th>Query</th><th>Fields</th><th>Result</th></tr></thead>
 <tbody>
-<tr><td><code>min_radius_analysis</code></td><td><code>bodies</code>, <code>faces</code> as above (every body at the marker when both are empty or left out), <code>limit</code> (mm; none when left out), <code>deviation</code> (mm, the marked faces' mesh; the 3MF export's 0.03 when left out), <code>triangles</code> (true; false: the numbers only)</td><td><code>smallest</code> (mm, the smallest radius of all, null when no face bends), <code>at</code> (where it is, design coordinates), <code>body</code>, <code>body_name</code>, <code>face</code> (its face's name), <code>limit</code>, <code>under_count</code> and <code>under_area</code> (the faces under the limit, their exact area in mm²), <code>bodies</code>: [{<code>body</code>, <code>name</code>, <code>faces</code> (how many were analysed), <code>smallest</code>, <code>at</code>, <code>face</code>, <code>under_count</code>, <code>under_faces</code> (their names), <code>under_area</code>, <code>triangles</code>: the marked faces' triangles [[x, y, z, x, y, z, x, y, z], …]}]</td></tr>
+<tr><td><code>min_radius_analysis</code></td><td><code>bodies</code>, <code>faces</code> as above (every body at the marker but a <a href="../topics/wing-structure-ribs-and-spars-made-to-a-wing.html">reference wing</a> when both are empty or left out), <code>limit</code> (mm; none when left out), <code>deviation</code> (mm, the marked faces' mesh; the 3MF export's 0.03 when left out), <code>triangles</code> (true; false: the numbers only)</td><td><code>smallest</code> (mm, the smallest radius of all, null when no face bends), <code>at</code> (where it is, design coordinates), <code>body</code>, <code>body_name</code>, <code>face</code> (its face's name), <code>limit</code>, <code>under_count</code> and <code>under_area</code> (the faces under the limit, their exact area in mm²), <code>bodies</code>: [{<code>body</code>, <code>name</code>, <code>faces</code> (how many were analysed), <code>smallest</code>, <code>at</code>, <code>face</code>, <code>under_count</code>, <code>under_faces</code> (their names), <code>under_area</code>, <code>triangles</code>: the marked faces' triangles [[x, y, z, x, y, z, x, y, z], …]}]</td></tr>
 </tbody></table></div>
 <p>A radius equal to the limit is not under it. A body is analysed where Print Analysis analyses it (its first shown occurrence, else its first), so places and triangles are in design coordinates; the triangles are those of the body's mesh with their faces, made only when a face is under the limit. A body or face that is gone or a curvature the kernel cannot evaluate answers <code>{&quot;error&quot;: ...}</code>; a limit of 0 or less, a reference that is not a face or an unknown field is refused. It runs as a model job and stops between bodies when the job is cancelled. Results are kept by the body's shape, its placement, the faces named and the limit (the print cache), so showing an analysis again computes nothing.</p>
 <p>In the application: Inspect › Minimum Radius (app/COMMANDS.md &quot;Minimum Radius&quot;).</p>
 </main>
-<footer>Generated from the sources of MitCad 0.97.0.</footer>
+<footer>Generated from the sources of MitCad 0.98.0.</footer>
 </body>
 </html>

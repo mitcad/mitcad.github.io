@@ -53,3 +53,4 @@ Notes: removes the piece around `at` between its cuts: where other curves cross 
 - [Separating a joint](../topics/separating-a-joint.md)
 - [Sketch Fillet on a mirrored arc](../topics/sketch-fillet-on-a-mirrored-arc.md)
 - [Kinds of sketch constraints › Constraints and dimensions on Fit Point Spline handles](../topics/kinds-of-sketch-constraints.md#constraints-and-dimensions-on-fit-point-spline-handles)
+- [Trim, Extend, Break and Offset in a 3D sketch](../topics/trim-extend-break-and-offset-in-a-3d-sketch.md)

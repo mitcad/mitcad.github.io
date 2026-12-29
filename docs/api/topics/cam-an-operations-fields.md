@@ -19,6 +19,7 @@ The fields of `cam_operation_add`'s `operation` and of `cam_operation_edit`'s `c
 - `{"type": "roughing_3d", "adaptive", "fine_steps", "fine_step_down", "deep_first", "wide_where_shallow"}` (and with `adaptive` the settings of `adaptive`), `{"type": "raster_finish", "angle", "slope"}`, `{"type": "waterline_finish", "slope", "ramp"}`: [CAM: 3-axis operations](../topics/cam-3-axis-operations.md).
 - `{"type": "horizontal_finish"}`: [CAM: Horizontal Finishing](../topics/cam-horizontal-finishing.md).
 - `{"type": "round_finish", "pattern", "center", "outside_in", "stepover_radius", "slope"}`: [Round Finishing](../topics/cam-round-finishing.md).
+- `{"type": "slope_finish", "areas", "slope", "overlap", "exclude_flats", "slope_from", "slope_to", "cusp", "order", "by_depth", "spiral_steep", "shallow", "spiral_shallow", "angle", "both_ways", "no_engagement_feed", "avoid_clearance"}`: [Slope Finishing](../topics/cam-slope-finishing.md).
 
 ## Tool and inputs
 
@@ -30,7 +31,8 @@ The fields of `cam_operation_add`'s `operation` and of `cam_operation_edit`'s `c
   - `{"kind": "edges", "body", "edges"}`;
   - `{"kind": "curves", "sketch", "curves": ["c3"]}`: the sketch's curves by id. A sketch text's id is refused with `A CAM operation cannot follow a sketch text: Explode Text turns it into sketch curves to pick instead.` (`sketch.explode_text` makes a text curves), any other name that is no curve's id with `An input of sketch curves names the sketch's curves by their ids, as the sketch query lists them.`;
   - `{"kind": "point", "at"}`: a hole, a point reference or a cylindrical face's axis; for a [Helical Bore](../topics/cam-helical-bore.md) a hole's wall, a circular edge or a sketch circle. A point on a part's sketch or construction point becomes `{"point": [x, y, z]}` where it was when the part's component is taken in (Replace with a Link and Flatten), with `copies_of`, the bodies the part gave: on a nest's sheet the point goes with their copies. A typed text keeps it too. An edit that gives the same point without `copies_of` keeps it;
-  - `{"kind": "body", "body", "occurrence"}`: the 3-axis operations'. Each but the stock with its `occurrence` ([Occurrences](../topics/cam-setups-operations-and-machines.md#occurrences)). Edges of the operation must be level with the work plane ("Edges of the operation are not level with the work plane."), but a 2D Chamfer's ([along a sloped edge chain](../topics/cam-2d-chamfer.md)).
+  - `{"kind": "body", "body", "occurrence"}`: the 3-axis operations'.
+  - `{"kind": "avoid", "body", "face", "occurrence"}`: a face Slope Finishing keeps away from. Each but the stock with its `occurrence` ([Occurrences](../topics/cam-setups-operations-and-machines.md#occurrences)). Edges of the operation must be level with the work plane ("Edges of the operation are not level with the work plane."), but a 2D Chamfer's ([along a sloped edge chain](../topics/cam-2d-chamfer.md)).
 
 ## Depths, heights and passes
 
@@ -95,7 +97,7 @@ An entry is `{value, source}` in millimetres (work Z for the heights and depths,
 - `top`: `stock_top`. `clearance`: `safe_height` (the setup's). `retract`: `above_top` with `above` (2 mm over the top; a rigid tapping three of the tap's pitches when that is more), or `clearance` when that is lower. `feed_height`: `retract` (the Retract Height's value) when not set.
 - `bottom`: `bodies_top` (Facing: the top of the bodies, when it is below the top); `picked_floor`, `stock_cutout` or `legacy_stock_bottom` (Contour); `blind_hole` or `legacy_stock_bottom` (Drill); `picks` (Pocket, Adaptive Clearing, Rest Machining: the depth of the picks); `followed_picks` (a Rest Machining that follows a chosen operation and has no areas of its own: the depth of the chosen operation's, which its toolpath cuts; none while the chosen operation cannot be followed, as Generate then refuses it); `stock_bottom` (the 3-axis operations). A clearing whose regions lie at different depths gives `{min, max, source: "picks_by_region"}` (`followed_picks_by_region` for the chosen operation's areas) and no `value`: each region is cut to its own floor. A saved Contour or Drill without `auto_bottom_from_selection` keeps the stock's bottom (`legacy_stock_bottom`) until `changes` turns it on.
 - `step_down`, `stepover`, `helix_radius`, `helix_diameter`: `tool`, with `of` (`diameter`, `flutes`: the flute length, `flat`: the width the tool's end cuts flat) and `share` (Pocket's and Horizontal Finishing's stepover 0.4 of the flat, Facing's 0.6 of the diameter, 3D Roughing's 0.4 and Raster Finishing's 0.1 of the diameter, the helix radius 0.25 and the helix diameter 0.5 of the diameter), or the value given.
-- `spindle_rpm`, `feed`, `plunge_feed`: `tool` with `of: "cutting"` (the tool's cutting values), or `of: "cutting_data"` with `material` (its row for the setup's stock material); `of: "cutting"` with `missing_material` when the setup has a stock material the tool has no row for.
+- `spindle_rpm`, `feed`, `plunge_feed`: `tool` with `of: "cutting"` (the tool's cutting values), or `of: "cutting_data"` with `material` and `material_name` (its row for what the setup's stock material cuts like, or for that material itself); `of: "cutting"` with `missing_material` and `missing_material_name` when the setup has a stock material the tool has no row for. The ids and names are the design's materials'.
 - `ramp_feed`: `feed` with `share` (0.7 of the feed), `ramp_angle` where that would take a steep ramp or helix down faster than the plunge feed (the feed along it that goes down at the plunge feed), or `plunge_feed` for an operation made before the Ramp Feed per Minute.
 - `min_ramp_diameter` (Adaptive Clearing and 3D Adaptive Clearing, with a helix): `tool`, a fifth of its diameter; `helix_diameter` where the helix is smaller.
 - `no_engagement_feed` (Adaptive Clearing): `machine_max_feed` (the setup machine's maximum feed), or `cutting_feed` where the cutting feed is more than that.
@@ -124,3 +126,16 @@ Refused in words, nothing else changed: an unknown setup, a body not at the time
 - a loop that meets another loop at a corner (more than one way on): "The outline round the edge meets another outline at a corner: pick its edges one by one.";
 - a loop that does not close: "The outline round the edge does not close: pick its edges one by one.";
 - a loop with an open edge without a lasting name: "The outline round the edge has an edge that cannot be picked: pick its edges one by one."
+
+With `any_height` an edge refused above gives a way round at any height: the edges that go on from it without a corner when they close seen from above (`face` is null then), else the loop round the face beside it, the far larger one of two. "The edge lies between two faces with an outline each: pick the edges of the area one by one." when neither is.
+
+`cam_edge_path` gives the edges between picked ones, the shortest way along the body's edges (an edge beside none of the picks' faces counts twice), `closed` whether the picks and these close:
+
+- with `to`: from the picks to this edge, whatever the length; refused when no edges lead there;
+- with `to` and `small`: what a click on `to` brings, the edges shorter than the longest pick beside the gap and together no longer than the two, and a last small gap that closes them, its edges each shorter than every edge clicked and together no longer than half of the picks. So the third side of a rectangle does not bring the fourth, as long as the one across from it, and the fourth brings the last corners. `brought` names the picks that earlier answers gave; one not named counts as clicked. Picks that close by a shorter way than the one to other picks are an area of their own, and the two are not joined. Without `any_height` a way to other picks with another about as long (up to half as long again) is taken only when the two together close the area: the two ends of a slot, its long sides picked. None is no refusal;
+- with `small` alone: none, only `closed`;
+- else every gap, the shortest first; refused when they do not close.
+
+With `any_height`, `across` (left out when there are none) names those of `edges` that lead down a wall and up again, straight across a bay for one, where another way between the same ends stays nearer their height and encloses something else seen from above. They are taken all the same: the caller says so. Only a leaning wall gives such a way: an upright edge has no length seen from above and is in none, so a bay with upright walls is gone round. The query stops when its job is canceled.
+
+Without `any_height` only edges level with `to` in the work plane count.

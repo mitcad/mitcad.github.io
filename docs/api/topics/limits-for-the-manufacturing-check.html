@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Limits for the Manufacturing Check – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.98.0</span></header>
+<main>
+<h1 id="limits-for-the-manufacturing-check">Limits for the Manufacturing Check</h1>
+<p>What a shop can cut and bend out of a sheet, kept with the Sheet Rules for the <a href="../topics/manufacturing-check.html">Manufacturing check</a>. Nothing here changes a sheet's shape.</p>
+<pre><code class="language-json">{&quot;type&quot;: &quot;sheet_rules&quot;, &quot;thickness&quot;: 2, &quot;bend_radius&quot;: 3, &quot;…&quot;: &quot;…&quot;,
+ &quot;manufacturing&quot;: {&quot;hole_to_bend&quot;: {&quot;times&quot;: 2.5}, &quot;smallest_hole&quot;: {&quot;length&quot;: 3},
+                   &quot;largest_blank&quot;: {&quot;width&quot;: 1250, &quot;length&quot;: 2500}, &quot;longest_bend&quot;: 1200}}</code></pre>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Meaning</th><th>Left out</th></tr></thead>
+<tbody>
+<tr><td><code>hole_to_bend</code></td><td>The least distance from a hole to where a bend starts.</td><td>2 thicknesses</td></tr>
+<tr><td><code>hole_to_edge</code></td><td>The least material between a hole and the sheet's edge.</td><td>1.5 thicknesses</td></tr>
+<tr><td><code>smallest_hole</code></td><td>The smallest hole or slot, across it.</td><td>1 thickness</td></tr>
+<tr><td><code>smallest_web</code></td><td>The least material between two holes.</td><td>1 thickness</td></tr>
+<tr><td><code>largest_blank</code></td><td><code>{&quot;width&quot;, &quot;length&quot;}</code>: the largest sheet the machine takes, either way round.</td><td>not checked</td></tr>
+<tr><td><code>longest_bend</code></td><td>The longest bend the press makes.</td><td>not checked</td></tr>
+</tbody></table></div>
+<p>Each of the first four is <code>{&quot;times&quot;: …}</code>, a multiple of the thickness, or <code>{&quot;length&quot;: …}</code>. The values are parameter inputs as the rules' others (slots <code>manufacturing.hole_to_bend.times</code>, <code>manufacturing.longest_bend</code>, …) and each is more than 0, the two distances <code>hole_to_bend</code> and <code>hole_to_edge</code> at least 0. Rules without the field, in files saved before it was there too, read as the defaults, and the file keeps none. The rules of the <a href="../topics/insert-sheet-parts.html#the-sheet-rules-library">library</a> have them as well.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.98.0.</footer>
+</body>
+</html>

@@ -35,7 +35,7 @@ Lists the design's [weld](../topics/feature-definitions.md#weld) features in tim
             "material": "Steel", "mass": 0.019625}]}
 ```
 
-A row's `status` is `ok`, `error` (with the `error` a person reads), `suppressed` or `rolled_back`; a weld not built has no joints, length, volume or mass. `length` is the welds' total length along their joint edges (mm, spots 0), `section` the bead's section (mm², a spot's nugget's round section), `volume` the filler metal's (mm³: a solid bead's as the kernel measures it, a cosmetic one's its section along its length and round its corners; spot and stake welds lay none), `mass` the filler's (kg) of the density of the first part's material (steel when it has none), `all_around` whether the joint edges close a loop. A fillet's row has its second leg `leg2` and its `penetration` (also where the definition leaves them out) and, when built, the `corner` it lies in (degrees between the parts' faces); a groove's its bevel angles `bevel1` and `bevel2`, their sum `angle` (degrees), its root gaps `root_gap1` and `root_gap2` on the two sides of the joint and their sum `root_gap` (mm), an intermittent weld's its `weld_length` and `pitch`, a spot weld's its `pitch`.
+A row's `status` is `ok`, `error` (with the `error` a person reads), `suppressed` or `rolled_back`; a weld not built has no joints, length, volume or mass. `length` is the welds' total length along their joint edges (mm, spots 0), `section` the bead's section (mm², a spot's nugget's round section), `volume` the filler metal's (mm³: a solid bead's as the kernel measures it, a cosmetic one's its section along its length and round its corners; spot and stake welds lay none), `mass` the filler's (kg) of the density of the first part's material (steel when it has none), `all_around` whether the joint edges close a loop, with no gap along them. A fillet that leaves places of its joint out ([below](../topics/fillet-welds-that-leave-a-flat-place-out.md)) has them as `gaps`, each its `length` along the edge (mm) and its middle `at`; they are in no length, volume or mass. A fillet's row has its second leg `leg2` and its `penetration` (also where the definition leaves them out), its `root_gap` where it has one and, when built, the `corner` it lies in (degrees between the parts' faces); a groove's its bevel angles `bevel1` and `bevel2`, their sum `angle` (degrees), its root gaps `root_gap1` and `root_gap2` on the two sides of the joint and their sum `root_gap` (mm), an intermittent weld's its `weld_length` and `pitch`, a spot weld's its `pitch`.
 
 `parts_list` and `build_cut_list` take `"welds": true`: their answers then carry the same rows as `welds` beside their own (the Bill of Materials' and the cut list's exports list the welds after their tables).
 
@@ -43,6 +43,8 @@ A row's `status` is `ok`, `error` (with the `error` a person reads), `suppressed
 
 - [Feature definitions › weld](../topics/feature-definitions.md#weld)
 - [Groove welds along a seam and across a gap](../topics/groove-welds-along-a-seam-and-across-a-gap.md)
+- [Fillet welds that leave a flat place out](../topics/fillet-welds-that-leave-a-flat-place-out.md)
 - [Component libraries › The parts list](../topics/component-libraries.md#the-parts-list)
 - [BUILD: profile assemblies › Queries](../topics/build-profile-assemblies.md#queries)
 - [BUILD: profile assemblies › The cut list](../topics/build-profile-assemblies.md#the-cut-list)
+- [Piping](../topics/piping.md)

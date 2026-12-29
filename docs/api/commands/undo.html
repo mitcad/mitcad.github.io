@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.97.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.98.0</span></header>
 <main>
 <h1 id="undo"><code>undo</code></h1>
 <p>Undoes the last undo step.</p>
@@ -33,7 +33,7 @@
 <p><code>label</code>: the label of the step taken back, or null when there is none. The state before the step becomes the state again and the step goes on the redo stack. With <code>keep_redo: false</code> the step is dropped instead of kept for <code>redo</code>, and the redo steps already there stay: an action taken back as if it had not been made (the Browser's eye swipe cancelled with Esc)</p>
 <h2 id="in-the-reference">In the reference</h2>
 <ul>
-<li>The <code>document</code> query (<a href="../topics/queries.html">Queries</a>) gives the labels of the steps <code>undo</code> and <code>redo</code> would take (<code>undo</code>, <code>redo</code>; null for none, and while a design is edited in place for a step made before the mode), <code>redo_revision</code> (the revision of the state <code>redo</code> brings back, which no other state had: it tells two redo steps with the same label apart) and <code>undo_depth</code> (the number of undo steps).</li>
+<li>The <code>document</code> query (<a href="../topics/queries.html">Queries</a>) gives the labels of the steps <code>undo</code> and <code>redo</code> would take (<code>undo</code>, <code>redo</code>; null for none, and while a design is edited in place for a step made before the mode), <code>redo_revision</code> (the revision of the state <code>redo</code> brings back, which no other state had: it tells two redo steps with the same label apart) and <code>undo_depth</code> (the number of undo steps). <code>pose_undo</code> and <code>pose_redo</code> tell of a drag's pose that the application's Undo or Redo takes first (<a href="../topics/the-history-of-drag-poses.html">The history of drag poses</a>).</li>
 <li>Over MCP, <code>undo</code> and <code>redo</code> run alone, not in a <code>model_command</code> array.</li>
 <li>Classes (Classes of commands and queries): <code>undo</code>, <code>redo</code> and <code>merge_undo</code> are model commands; <code>undo</code> or <code>redo</code> is file IO when the state it restores has a sketch text whose font file is not stored in the design (computing it reads the font). <code>mark_saved</code> is file IO; <code>begin_command</code>, <code>restore_command</code> and <code>discard_command</code> are internal (the application's own).</li></ul>
 <h2 id="also-described-in">Also described in</h2>
@@ -44,10 +44,13 @@
 <li><a href="../topics/commands.html#undo-revisions-and-the-saved-state">Commands › Undo, revisions and the saved state</a></li>
 <li><a href="../topics/sketch-commands.html#paste-a-sketch-as-a-new-sketch">Sketch commands › Paste a sketch as a new sketch</a></li>
 <li><a href="../topics/open-ends-of-profile-curves.html">Open ends of profile curves</a></li>
+<li><a href="../topics/assembly-poses-and-positions.html#assembly-pose">Assembly poses and positions › Assembly Pose</a></li>
+<li><a href="../topics/the-history-of-drag-poses.html">The history of drag poses</a></li>
+<li><a href="../topics/simulation-studies-whose-results-they-are.html">Simulation studies: whose results they are</a></li>
 <li><a href="../topics/2d-drafting.html#drafting_command_line">2D drafting › <code>drafting_command_line</code></a></li>
 <li><a href="../topics/2d-drafting.html#2d-drafting-the-command-lines-history-undo-and-redo-typed-line-type-match-properties-units-and-variables">2D drafting › 2D drafting: the command line's history, Undo and Redo typed, Line Type, Match Properties, Units and variables</a></li>
 <li><a href="../topics/2d-drafting-the-quick-select-and-image-adjust-dialogs.html">2D drafting: the Quick Select and Image Adjust dialogs</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.97.0.</footer>
+<footer>Generated from the sources of MitCad 0.98.0.</footer>
 </body>
 </html>

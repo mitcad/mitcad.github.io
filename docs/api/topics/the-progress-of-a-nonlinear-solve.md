@@ -11,7 +11,7 @@ A solve that runs the linear solver inside a loop of its own says where that loo
                "increments": 12, "kept": 1, "kept_load": 0.01}}
 ```
 
-The prepared solve's `nonlinear_increments(from)` lists the increments that have ended, without the first `from`: `[{"step", "from", "to", "iterations", "converged", "reason", "halved"}]`, `reason` in words when it did not converge, `halved` when it is tried again at half its size.
+The prepared solve's `nonlinear_increments(from)` lists the increments that have ended, without the first `from`: `[{"step", "from", "to", "iterations", "residuals", "converged", "reason", "halved"}]`, `residuals` the relative residual of each iteration, the first before any correction, as in the results' `nonlinear.history` (null for one that grew without bound), `reason` in words when it did not converge, `halved` when it is tried again at half its size.
 
 - **Contacts that open, close or slide, and preloaded bolts** (a static or a thermal stress study) have `contact` while their steps are solved: `{"load_case", "step", "steps", "iteration"}`, `load_case` null for the bolts' preload.
 - **A heat conduction with radiation** has `radiation` while it iterates: `{"iteration", "max_iterations"}`.

@@ -1,6 +1,6 @@
 # `build_mounts`
 
-Lists the mounted components with how each is mounted and whether its holes are out of date because a later step moved it.
+Lists the mounted components with how each is mounted, which operation made it with others and whether its holes are out of date because a later step moved it.
 
 A query of [Mount Component](../topics/mount-component.md). Asked as `{"query": "build_mounts", …}`.
 
@@ -18,7 +18,7 @@ none
 
 ## Result
 
-`mounts`: each mounted component with `component`, `name`, `occurrence`, `joint`, `adds`, `features`, `mount`, `out_of_date`, `message`, `hardware`, `set`, `setup`, `component_features`, `copied`; `count` ([The mounts listed](../topics/mount-component.md#the-mounts-listed))
+`mounts`: each mounted component with `component`, `name`, `occurrence`, `joint`, `adds`, `features`, `mount`, `out_of_date`, `message`, `hardware`, `set`, `operation`, `operation_kind`, `breaks_spacing`, `setup`, `component_features`, `copied`; `count` ([The mounts listed](../topics/mount-component.md#the-mounts-listed))
 
 ## Also described in
 
@@ -29,3 +29,4 @@ none
 - [Mount Component › The mounts listed](../topics/mount-component.md#the-mounts-listed)
 - [Mount Component › Replace Component of a Build part or a mounted component](../topics/mount-component.md#replace-component-of-a-build-part-or-a-mounted-component)
 - [Mount Component: a shaft into a hole](../topics/mount-component-a-shaft-into-a-hole.md)
+- [The mounts of one operation](../topics/the-mounts-of-one-operation.md)

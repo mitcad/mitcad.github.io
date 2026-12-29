@@ -12,7 +12,7 @@ A command of [Appearances › Appearances of faces](../topics/appearances.md#app
 | `uid` | string |  |  | yes | The body |
 | `appearance` | string or null |  |  | no | An appearance's id; null or left out: the faces show the body's again (and lose their filament material) |
 | `expression` | string |  |  | no | Instead of appearance: an expression whose text names it, which it then follows (model_reference {"section": "Bindings: values from expressions"}); "" removes it |
-| `filament_material` | string or null |  |  | no | The material the faces print in, in their appearance's colour, in a slicer's project (a material id, given with appearance); null: the body's material again; left out: each face keeps its own. The bodies query lists it in face_appearances |
+| `filament_material` | string or null |  |  | no | The material the faces print in, in their appearance's color, in a slicer's project (a material id, given with appearance); null: the body's material again; left out: each face keeps its own. The bodies query lists it in face_appearances |
 
 ## Example
 

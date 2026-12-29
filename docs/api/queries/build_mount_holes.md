@@ -1,6 +1,6 @@
 # `build_mount_holes`
 
-Lists the holes of a component's mount face with their centres and diameters (with like, those of a picked hole's size) and tells whether the component has its mount setup.
+Lists the holes of a component's mount face with their centers and diameters (with like, those of a picked hole's size) and tells whether the component has its mount setup.
 
 A query of [Mount Component](../topics/mount-component.md). Asked as `{"query": "build_mount_holes", …}`.
 

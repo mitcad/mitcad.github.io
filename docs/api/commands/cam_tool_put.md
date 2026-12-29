@@ -55,6 +55,10 @@ tool (as kept, in mm and degrees).
 
 `{"tool"}` as kept, in mm and degrees; replaces the tool of its number; undo `Set CAM Tool`
 
+## Refusals and errors
+
+- `machine`, `tool`: `{number (1-999), name, shape, diameter, shank_diameter, flute_length (three diameters when left out), length (the stick-out; the flute length and 5 mm when left out), flutes, holder, cutting: {spindle_rpm, feed, plunge_feed} (a feed a length per minute), cutting_data ([{material, spindle_rpm, feed, plunge_feed}] in rpm and mm/min, as `cam_cutting_calculate` gives a tool's `row`; left out, the tool it replaces keeps its own), neck: {diameter, length}, tool_material ("hss" | "cobalt" | "carbide" | "insert"), catalog: {vendor, part_number, notes}, insert, min_bore (the smallest bore, a diameter, a boring bar or an inside grooving or threading tool goes into; refused on other tools), offset}`, lengths and angles as values with units.
+
 ## Also described in
 
 - [CAM: posts, machines and tool libraries](../topics/cam-posts-machines-and-tool-libraries.md)
@@ -64,3 +68,4 @@ tool (as kept, in mm and degrees).
 - [CAM: live tools on a lathe's C axis](../topics/cam-live-tools-on-a-lathes-c-axis.md)
 - [CAM: tool shapes, holders, machine tables and fixtures](../topics/cam-tool-shapes-holders-machine-tables-and-fixtures.md)
 - [Router Edge: `router_edge` › Router bits](../topics/router-edge-router_edge.md#router-bits)
+- [CAM: the stock is a material of the design](../topics/cam-the-stock-is-a-material-of-the-design.md)

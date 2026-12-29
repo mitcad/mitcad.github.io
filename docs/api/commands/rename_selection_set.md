@@ -17,7 +17,7 @@ A command of [Selection sets](../topics/selection-sets.md). Run as `{"cmd": "ren
 {
   "cmd": "rename_selection_set",
   "name": "SelectionSet1",
-  "new_name": "Favourites"
+  "new_name": "Favorites"
 }
 ```
 

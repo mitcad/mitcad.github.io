@@ -9,6 +9,7 @@ A command of [Mount Component](../topics/mount-component.md). Run as `{"cmd": "b
 | Field | Type | Unit | Default | Required | Description |
 |---|---|---|---|---|---|
 | `component` | string |  |  | yes | The mounted component (uid or name) |
+| `set` | boolean |  | `false` | no | Every mount of its operation (build_mounts' operation) that is out of date, in the same undo step |
 
 ## Example
 
@@ -21,9 +22,9 @@ A command of [Mount Component](../topics/mount-component.md). Run as `{"cmd": "b
 
 ## Result
 
-component. The build_mounts query says which mounts are out of date. model_reference {"section": "Mount Component"}.
+component and, with set, refreshed (the components whose holes were moved). The build_mounts query says which mounts are out of date. model_reference {"section": "Mount Component"}.
 
-`component`; its points and holes moved to the marker, one undo step `Bring the holes of <name> along`
+`component`, with `set` also `refreshed` (the components whose holes were moved); its points and holes moved to the marker, one undo step `Bring the holes of <name> along`
 
 ## Also described in
 

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>set_flow_data – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.98.0</span></header>
+<main>
+<h1 id="set_flow_data"><code>set_flow_data</code></h1>
+<p>Sets the flow data of a component: what it tells about the flow of a liquid or a gas through it, in the place of the data it had. The block names the component's mount frames as its ends and gives the loss of each path between them by laws of five kinds: pipe (friction by diameter, length and roughness), local (a loss coefficient, or a bend or a change of diameter worked out from its shape), kv (a valve, by its position), curve (points of flow and pressure) and mover (a pump or a fan by its settings). Units are fixed: mm, degrees, m³/h, kPa, a pump's head in m, W. A value is a number or an expression of the design's parameters; points are written in the block or are rows of a design table picked by a key. Refused when a value cannot be worked out, an end has no mount frame, or the component's data are those of the design it is linked to or made from. One undo step that recomputes nothing.</p>
+<p>A command of <a href="../topics/flow-data-of-components.html">Flow data of components</a>. Run as <code>{&quot;cmd&quot;: &quot;set_flow_data&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>data</code></td><td>object</td><td></td><td></td><td>yes</td><td>The block: ends (an object by mount frame name, each with bore and the maker's mark), nodes and closed (lists of names), positions, paths (each id, from, to and laws in series; laws null when the loss is not known, an empty list when there is none), junctions, stores</td></tr>
+<tr><td><code>component</code></td><td>string</td><td></td><td></td><td>no</td><td>The component, by uid or name; the design's root when left out</td></tr>
+<tr><td><code>sources</code></td><td>object</td><td></td><td></td><td>no</td><td>Where values come from, by an id the block's laws name as source: each an object with text, and url, file, page, date when known. Merged into the design's sources; a null takes one out</td></tr>
+</tbody></table></div>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;set_flow_data&quot;,
+  &quot;data&quot;: {
+    &quot;ends&quot;: {
+      &quot;end_a&quot;: {
+        &quot;bore&quot;: &quot;Bore&quot;
+      },
+      &quot;end_b&quot;: {
+        &quot;bore&quot;: &quot;Bore&quot;
+      }
+    },
+    &quot;paths&quot;: [
+      {
+        &quot;from&quot;: &quot;end_a&quot;,
+        &quot;id&quot;: &quot;main&quot;,
+        &quot;laws&quot;: [
+          {
+            &quot;diameter&quot;: &quot;Bore&quot;,
+            &quot;kind&quot;: &quot;pipe&quot;,
+            &quot;length&quot;: &quot;Length&quot;,
+            &quot;roughness&quot;: 0.045,
+            &quot;source&quot;: &quot;handbook&quot;
+          }
+        ],
+        &quot;to&quot;: &quot;end_b&quot;
+      }
+    ]
+  },
+  &quot;sources&quot;: {
+    &quot;handbook&quot;: {
+      &quot;text&quot;: &quot;Roughness of new welded steel pipe, a handbook's table&quot;
+    }
+  }
+}</code></pre>
+<h2 id="result">Result</h2>
+<p>the flow_data query's answer for the component.</p>
+<p>Effect: sets the component's block in the place of what it had; undo step <code>Set Flow Data of Pump</code>, nothing recomputes; expressions are kept trimmed, with decimal points; refused in words: a value that cannot be worked out (<code>the path main: a value cannot be worked out: …</code>), an end without a mount frame (<code>the end end_c: there is no mount frame of its name</code>), a list that is not one, a path without an id or with one that is there already, a linked component, and a component made from a design with options that has flow data (<code>the flow data of … are those of the design it is made from; they change only there</code>); an unknown key or kind is kept; result the component's entry as the query gives it</p>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li>sets the component's block in the place of what it had; undo step <code>Set Flow Data of Pump</code>, nothing recomputes; expressions are kept trimmed, with decimal points; refused in words: a value that cannot be worked out (<code>the path main: a value cannot be worked out: …</code>), an end without a mount frame (<code>the end end_c: there is no mount frame of its name</code>), a list that is not one, a path without an id or with one that is there already, a linked component, and a component made from a design with options that has flow data (<code>the flow data of … are those of the design it is made from; they change only there</code>); an unknown key or kind is kept; result the component's entry as the query gives it</li>
+<li>Refused when a value cannot be worked out, an end has no mount frame, or the component's data are those of the design it is linked to or made from.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.98.0.</footer>
+</body>
+</html>

@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.97.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.98.0</span></header>
 <main>
 <h1 id="dogbone-dogbone">Dogbone: <code>dogbone</code></h1>
 <pre><code class="language-json">{&quot;type&quot;: &quot;dogbone&quot;, &quot;body&quot;: &quot;F1.b0&quot;, &quot;edges&quot;: [&quot;E{F2:side0|F2:side1}&quot;],
@@ -20,9 +20,10 @@
 <li>Neither <code>edges</code> nor <code>faces</code>: every straight inside corner edge of the body parallel to the tool axis. Picks that give no corner fail (<code>the body has no inside corner along the tool axis</code>).</li>
 <li><code>diameter</code> (&gt; 0, default 6.35 mm) and <code>extra</code> (&gt;= 0, default 0.1 mm): value slots <code>diameter</code> and <code>extra</code>; without them the defaults.</li>
 <li><code>dogbone_type</code>: <code>diagonal</code> (the default) puts the cylinder's centre on the corner's bisector, <code>diameter / 2 - extra</code> from the corner; <code>along_side</code> (a T-bone) keeps it <code>diameter / 2</code> off one face of the corner and moves it <code>extra</code> beyond the corner along that face, so that it notches only the other face: the picked face (in <code>faces</code>) the edge came from, otherwise the longer of the corner's two faces (the one that reaches farther from the edge).</li>
-<li><code>axis</code>: the router bit's axis in the component's coordinates (any length, not zero), <code>[0, 0, 1]</code> by default; it chooses the corners of <code>faces</code> and of the body.</li></ul>
+<li><code>axis</code>: the router bit's axis in the component's coordinates (any length, not zero), <code>[0, 0, 1]</code> by default; it chooses the corners of <code>faces</code> and of the body.</li>
+<li><code>cutter</code>: the tool the diameter was taken from, for the panel only (<a href="../topics/cnc-library-items-and-their-places.html#a-features-cutter">a feature's cutter</a>).</li></ul>
 <p>The reliefs' faces are named <code>&lt;feature&gt;:dogbone(&lt;edge&gt;)</code> along each cylinder and <code>dogbone_start(&lt;edge&gt;)</code>, <code>dogbone_end(&lt;edge&gt;)</code> at its ends, <code>&lt;edge&gt;</code> the corner's edge name. The preview's tool is the cylinders; the timeline shows the picked edges and faces (<a href="../topics/feature-inputs.html">Feature inputs</a>). A mesh body is refused as in the other surface operations.</p>
 </main>
-<footer>Generated from the sources of MitCad 0.97.0.</footer>
+<footer>Generated from the sources of MitCad 0.98.0.</footer>
 </body>
 </html>

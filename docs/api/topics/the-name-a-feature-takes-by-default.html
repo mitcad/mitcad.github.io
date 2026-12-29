@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The name a feature takes by default – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.98.0</span></header>
+<main>
+<h1 id="the-name-a-feature-takes-by-default">The name a feature takes by default</h1>
+<p><code>add_feature</code> without a <code>name</code> gives the feature its default name: the word of its type and a number (<code>Extrude3</code>), or by its type with <code>name_by_kind</code> (<a href="../topics/joints-and-motion-links-named-after-their-type.html">Joints and motion links named after their type</a>). Sheet rules copied from a library are named after the library's rules (<code>Shop 1.5</code>, or <code>Shop 1.5 (2)</code> when the design has that name; <a href="../topics/insert-sheet-parts.html#the-sheet-rules-library">The Sheet Rules Library</a>). The query <code>default_feature_name</code> says which name that is before the feature is added; the application shows it in the name field of a command's panel.</p>
+<pre><code class="language-json">{&quot;query&quot;: &quot;default_feature_name&quot;, &quot;def&quot;: {&quot;type&quot;: &quot;extrude&quot;}}
+→ {&quot;name&quot;: &quot;Extrude3&quot;}
+{&quot;query&quot;: &quot;default_feature_name&quot;, &quot;def&quot;: {&quot;type&quot;: &quot;joint&quot;, &quot;kind&quot;: &quot;slider&quot;},
+ &quot;uid&quot;: &quot;F12&quot;, &quot;follow_kind&quot;: true}
+→ {&quot;name&quot;: &quot;Slider1&quot;, &quot;after_edit&quot;: &quot;Slider1&quot;}
+{&quot;query&quot;: &quot;default_feature_name&quot;, &quot;def&quot;: {&quot;type&quot;: &quot;sheet_rules&quot;,
+ &quot;library_rules&quot;: {&quot;library&quot;: &quot;built_in&quot;, &quot;id&quot;: &quot;mitcad-aluminum-20&quot;}}}
+→ {&quot;name&quot;: &quot;Aluminum 2 mm&quot;}</code></pre>
+<ul>
+<li><code>def</code>: the definition, or as much of it as is known: its <code>type</code>, a joint's <code>kind</code>, a motion link's <code>coupling</code> with its <code>type</code>, sheet rules' <code>library_rules</code> (<code>library</code>, <code>id</code> and the <code>project</code>, as <code>add_feature</code> takes them). A type the model does not know is refused, and so are library rules that are not there. With <code>library_rules</code> the query is of the file IO class, else of the model's.</li>
+<li><code>uid</code>: an existing feature instead of a new one. <code>name</code> is then the name it takes when its own is taken away: its own when that is a default name already (<code>Extrude1</code> stays <code>Extrude1</code>), else the next one, itself not counted; for sheet rules that still come from a library, one after the library's rules. <code>after_edit</code> is the name it has after <code>edit_feature</code> with this <code>def</code> and no <code>name</code>: its own, or with <code>follow_kind</code> the one after its new type while its name is automatic.</li>
+<li><code>name_by_kind</code>, <code>follow_kind</code>: as the command's. Either names a joint and a motion link by its type.</li></ul>
+<p><code>edit_feature</code> with <strong><code>name</code></strong> renames the feature in the edit's undo step (<code>Edit Base plate</code>), also when the definition stays as it was; a name given wins over <code>follow_kind</code>. The rules are <code>rename_feature</code>'s (<a href="../topics/commands.html#feature-names-are-not-unique">Feature names are not unique</a>).</p>
+</main>
+<footer>Generated from the sources of MitCad 0.98.0.</footer>
+</body>
+</html>

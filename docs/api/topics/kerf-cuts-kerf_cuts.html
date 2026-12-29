@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.97.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.98.0</span></header>
 <main>
 <h1 id="kerf-cuts-kerf_cuts">Kerf Cuts: <code>kerf_cuts</code></h1>
 <pre><code class="language-json">{&quot;type&quot;: &quot;kerf_cuts&quot;, &quot;body&quot;: &quot;F1.b0&quot;, &quot;face&quot;: &quot;F1:top&quot;, &quot;from_face&quot;: &quot;F1:side3&quot;,
@@ -33,7 +33,7 @@
 <tr><td><code>width</code>, <code>height</code></td><td>refused</td><td>one of them; the angle solved for the board's length</td></tr>
 </tbody></table></div>
 <p>With square kerfs (ψ = 0) the angle is at most 360° (<code>the bend's angle is more than 360°: the board would overlap itself</code>); slanted kerfs have no such cap (see &quot;Slanted kerfs and helices&quot; below).</p>
-<p>The values are checked when the feature is added or edited, and a value out of range refuses the command (<code>the kerf cuts' radius must be greater than zero, got -300</code>): <code>radius</code>, <code>width</code>, <code>height</code>, <code>kerf_width</code>, <code>flute_length</code>, <code>diameter</code>, <code>min_thickness</code> and a ball's <code>tip</code> greater than zero; <code>distance</code>, a flat <code>tip</code> and <code>glue_gap</code> not negative; <code>angle</code> more than 0° and, at ψ = 0, at most 360°; <code>included_angle</code> from 0° to less than 180°. A value a choice needs and the definition leaves out is refused too (<code>the kerf cuts need a radius</code>).</p>
+<p>The values are checked when the feature is added or edited, and a value out of range refuses the command (<code>the kerf cuts' radius must be greater than zero, got -300</code>): <code>radius</code>, <code>width</code>, <code>height</code>, <code>kerf_width</code>, <code>flute_length</code>, <code>diameter</code>, <code>min_thickness</code> and a ball's <code>tip</code> greater than zero; <code>distance</code>, a flat <code>tip</code> and <code>glue_gap</code> not negative; <code>angle</code> more than 0° and, at ψ = 0, at most 360°; <code>included_angle</code> from 0° to less than 180°. A value a choice needs and the definition leaves out is refused too (<code>the kerf cuts need a radius</code>). <code>cutter</code> is the tool the sizes were taken from, for the panel only (<a href="../topics/cnc-library-items-and-their-places.html#a-features-cutter">a feature's cutter</a>).</p>
 <p><strong>The tool.</strong> <code>tool</code>:</p>
 <ul>
 <li><code>straight</code> (default; a saw or a straight bit): <code>kerf_width</code>, and <code>flute_length</code> the deepest it cuts (none: a saw).</li>
@@ -78,6 +78,6 @@
 <p><strong>The board's ends.</strong> Each kerf's footprint on the centre line (<code>c ± w / (2·cos ψ)</code>) must lie on the board (<code>the bend runs 10.0 mm past the end of the board</code>; at ψ = 0 the check there always was). A slanted kerf whose corner on a long edge (<code>c ± (w / (2·cos ψ) + e)</code>) passes an end cuts out through the end face: the feature still cuts and warns (<code>the first kerf runs 10.0 mm out through the end of the board: trim the end or move the bend in</code>, and <code>the last kerf runs … mm out through the far end of the board: …</code>). End to End the whole board's centre line is the bend.</p>
 <p><strong>The <code>kerf_cuts</code> query, slanted.</strong> Only when ψ &gt; 0 (at ψ = 0 the answer is exactly the one above): <code>kerf_angle_deg</code>, <code>hand</code>, <code>positions</code> (each kerf's distance from the end square to the kerfs), <code>edge_offset</code>, and with a helix <code>rise</code>, <code>turn_gap</code>, <code>helix_height</code>, <code>turns</code> and <code>board_length_used</code>.</p>
 </main>
-<footer>Generated from the sources of MitCad 0.97.0.</footer>
+<footer>Generated from the sources of MitCad 0.98.0.</footer>
 </body>
 </html>

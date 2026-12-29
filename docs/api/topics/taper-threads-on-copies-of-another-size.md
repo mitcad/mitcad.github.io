@@ -1,0 +1,8 @@
+# Taper threads on copies of another size
+
+A cosmetic tapering thread on a copy that a pattern makes in another size is listed by the `threads` query at the size the copy takes (an Rc 3/4 at 50 %: Rc 1/4), with its `start` and `end` where the copy's own cone was cut, over the whole face or a part of it. The name of the copy's cone tells how the cone came there:
+
+- **Copied with its body** (`F7:inst1(F4:thread_taper(F3:hole0.wall))`, a body patterned with a Size per Step or a `scale`): the cone was scaled with everything else. `start` and `end` keep their distances from the cone's apex times the factor, and `radius` is the original's times it.
+- **Cut again on the copy** (`F5:thread_taper(F5:inst1(F3:hole0.wall))`, a pattern or mirror of the hole and its Thread feature): the copy of the hole may have another diameter or depth, by a Size per Step or by a table pattern's row, and is then no image of the original. The pattern keeps each face it cuts such a cone into as it was before (`threaded_walls`, as a tapped hole keeps its own), and the thread is measured on that. The cone is that of the size the copy takes ([Thread features on copies of another size](../topics/thread-features-on-copies-of-another-size.md)): on a hole built again as deep as the original it may meet the wall before the thread's end, and `end` is the thread's. Over the whole face, the end it starts at (`taper_from_end`) is the wide end of an internal cone, the narrow one of an external cone.
+
+A copy of such a copy (its body mirrored or patterned after it) has that copy's span carried over. A copy of the original's size is listed as before.

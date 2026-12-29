@@ -4,13 +4,13 @@ Parts of the design laid out on stock sheets for a CNC router: one layout for th
 
 | Command | Fields | Result |
 |---|---|---|
-| `nest_parts` | `nest` (left out: a new nest, named `Nest <n>`; given: that nest laid out again, each field left out keeping the nest's), `name`, `parts`, `stocks`, `spacing` (mm, 6), `edge` (mm, 10), `thickness` (mm; null or left out: the parts' most common), `template` (a setup's id or name), `places` (fixed places, one per copy of each part, `{part, middle, rotation}`: the part's index, where the middle of the copy's outline box goes in mm from the first stock's lower left corner, its turn in degrees; nothing is packed and every copy lies on one sheet of the first stock, a rectangle; [] takes them away; left out, kept unless `parts` is given; Insert Sheet Parts' Keep Layout, [sheet-metal.md](../topics/insert-sheet-parts.md#insert-sheet-parts-keep-layout)) | `{nest, thickness, sheets, setups, copies, issues, warnings}`; undo step `Nest Parts`. Refused: no part ("A nest needs a part."), no stock ("A nest needs a stock sheet or an offcut."), an unknown nest ("There is no such nest.") |
+| `nest_parts` | `nest` (left out: a new nest, named `Nest <n>`; given: that nest laid out again, each field left out keeping the nest's), `name`, `parts`, `stocks`, `spacing` (6 mm), `edge` (10 mm), `thickness` (null or left out: the parts' most common, also when they change), each a number of mm or [an expression](../topics/nest-parts.md#a-nests-lengths), `template` (a setup's id or name), `places` (fixed places, one per copy of each part, `{part, middle, rotation}`: the part's index, where the middle of the copy's outline box goes in mm from the first stock's lower left corner, its turn in degrees; nothing is packed and every copy lies on one sheet of the first stock, a rectangle; [] takes them away; left out, kept unless `parts` is given; Insert Sheet Parts' Keep Layout, [sheet-metal.md](../topics/insert-sheet-parts.md#insert-sheet-parts-keep-layout)) | `{nest, thickness, sheets, used, setups, copies, issues, warnings}` (`used`: how much of each sheet its parts cover, 0 to 1); undo step `Nest Parts`. Refused: no part ("A nest needs a part."), no stock ("A nest needs a stock sheet or an offcut."), an unknown nest ("There is no such nest.") |
 | `delete_nest` | `nest` | `{nest}`: the nest deleted with its sheets' setups; undo step `Delete Nest` |
 | `export_nest_pdf` | `nest`, `path` | `{path, nest, pages, copies}`: the job's PDF ([below](../topics/nest-parts.md#a-nests-job-pdf)); writes a file |
 
 | Query | Fields | Result |
 |---|---|---|
-| `cam_nests` |  | `{nests}`: each nest as kept (below) with `setups`: per sheet `{sheet, setup, setup_name}` (`setup` null when its setup was deleted) |
+| `cam_nests` |  | `{nests}`: each nest as kept (below) with `setups`: per sheet `{sheet, setup, setup_name}` (`setup` null when its setup was deleted), `lengths` (worked out, mm: `{stocks, spacing, edge, thickness}`, a stock as `[width, height]`, null for an offcut and for what cannot be worked out) and `out_of_date` (why its layout is out of date, in words; [below](../topics/nest-parts.md#a-nests-lengths)) |
 
 ```json
 {"cmd": "nest_parts",
@@ -20,7 +20,8 @@ Parts of the design laid out on stock sheets for a CNC router: one layout for th
             {"kind": "rectangle", "width": 1220, "height": 610, "grain": "height"},
             {"kind": "offcut", "sketch": "F12", "region": "r{c1[c6,c2],…}"}],
  "spacing": 8, "edge": 10, "template": "Router"}
-→ {"nest": 1, "thickness": 18, "sheets": ["S01", "S02"], "setups": [4, 5],
+→ {"nest": 1, "thickness": 18, "sheets": ["S01", "S02"], "used": [0.82, 0.31],
+   "setups": [4, 5],
    "copies": 8, "issues": [], "warnings": []}
 {"cmd": "export_nest_pdf", "nest": 1, "path": "/jobs/kitchen.pdf"}
 → {"path": "/jobs/kitchen.pdf", "nest": 1, "pages": 2, "copies": 8}
@@ -37,9 +38,16 @@ A stock is `{"kind": "rectangle", width, height, count, grain}` (as many as need
 `nest_parts` works the layout out and keeps it as it is, one undo step:
 
 - Each part is seen along its face as a cut sheet's part is (the body's silhouette along the face's normal), and its outer outline is packed: pockets and blind holes are machining of the blank, not cuts of the outline. Its thickness is its extent along the normal; it has one nominal thickness when a planar face faces up at its top and one down at its bottom (within 0.01 mm). The job has one thickness: `thickness`, else the parts' most common one.
-- The packing: the parts largest first, each on the first sheet in use where it fits at its lowest, then leftmost place, `spacing` from every other part and `edge` from its stock's boundary, its material within the stock's contour (a concave offcut too). Offcuts are in use from the start, so they fill before new sheets are taken; a new sheet is the stock size left that the parts that follow fill best. A part with grain turns only so that its grain runs along its stock's; a free part takes any quarter turn. Stocks of both grains are packed one grain at a time, the offcuts' grain first.
-- `issues` lists what is not placed, one entry per part and reason, `{part, name, copies, kind, message}`: `thickness` (another thickness than the job's), `no_nominal_thickness`, `fits_no_stock` (larger than every stock, with its grain and the edge clearance: "The part fits on none of the stock, with its grain and the edge clearance."), `no_stock_left` (the counted stock ran out) and `unreadable` (its body or outline cannot be worked out); `warnings` gives them in words.
+- The packing (the one engine cut sheets are nested with too, [`nest_cut_sheet`](../topics/commands.md#nest_cut_sheet)): the parts largest first, each on the first sheet in use where it fits at its lowest, then leftmost place, `spacing` from every other part and `edge` from its stock's boundary, its material within the stock's contour (a concave offcut too). Offcuts are in use from the start, so they fill before new sheets are taken; a new sheet is the stock size left that the parts that follow fill best. A part with grain turns only so that its grain runs along its stock's; a free part takes any quarter turn. Stocks of both grains are packed one grain at a time, the offcuts' grain first. No part goes into another's hole: the router cuts the sheet's outlines in no set order, and what a cut hole held would be loose.
+- In the application's job a nesting shows how far it has come and Cancel stops it; the design is then as it was.
+- `issues` lists what is not placed, one entry per part and reason, `{part, name, copies, kind, message}`: `thickness` (another thickness than the job's), `no_nominal_thickness`, `fits_no_stock` (larger than every stock, with its grain and the edge clearance: "The component fits on none of the stock, with its grain and the edge clearance."), `no_stock_left` (the counted stock ran out) and `unreadable` (its body or outline cannot be worked out); `warnings` gives them in words.
 - The sheets are `S01`, `S02`, … in the order taken (`S001` from 100 sheets on); they lie side by side right of the design, their undersides at Z 0, each copy's body there with its machined face up. A copy's key is its sheet's id and its number on the sheet in reading order (`S03-7`).
+
+## A nest's lengths
+
+`spacing`, `edge`, `thickness` and a stock's `width` and `height` are numbers of mm or expressions of the design's parameters, as a [cut sheet's lengths](../topics/cut-sheets.md#a-cut-sheets-lengths) are: listed by `parameter_uses` as `the nest Nest 1`, following a parameter's change and its new name, refusing to have it deleted. A `thickness` left out is the parts' own whenever they are nested.
+
+Nothing moves by itself: `out_of_date` in `cam_nests`, and in the `nest` of its sheets' setups in `cam_setups` when there is a reason, says `A length the components were nested with has changed.`, `A length of the nest cannot be worked out any more.` or `A component has another size than when it was nested.` `nest_parts` with the `nest` alone lays it out again. The layout keeps the lengths it was worked out with (`lengths`) only when one is an expression.
 
 ## The setups of a nest's sheets
 

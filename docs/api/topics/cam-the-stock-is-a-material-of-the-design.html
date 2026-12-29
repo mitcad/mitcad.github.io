@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAM: the stock is a material of the design – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.98.0</span></header>
+<main>
+<h1 id="cam-the-stock-is-a-material-of-the-design">CAM: the stock is a material of the design</h1>
+<p>A setup's <code>stock_material</code> (<code>cam_setup_add</code>, <code>cam_setup_edit</code>, <code>cam_setup_work</code>) is one of</p>
+<div class="table"><table>
+<thead><tr><th>Value</th><th>The stock is</th></tr></thead>
+<tbody>
+<tr><td><code>{&quot;from&quot;: &quot;body&quot;}</code></td><td>the Stock Body's material when the stock is a body that has one, else the one material of the bodies the setup machines, each as the <code>body_material</code> query resolves it. It follows them. A new setup starts with it</td></tr>
+<tr><td><code>{&quot;material&quot;: &quot;&lt;id&gt;&quot;}</code></td><td>a material of the design or a built-in one, picked by hand</td></tr>
+<tr><td><code>null</code></td><td>not given: the operations take their tools' plain speeds</td></tr>
+</tbody></table></div>
+<p>The texts <code>&quot;from_body&quot;</code>, a material's id, and a cutting group's word of before (<code>&quot;aluminium_6061&quot;</code>) are read too; a word means the built-in material that cuts like it (<code>aluminum</code>). With <code>library</code> (<code>base</code>, <code>user</code>, <code>project</code>) and <code>project</code> beside <code>setup</code> or <code>changes</code> the material is that library's item: it is copied into the design, or the design's copy of it taken, in the same undo step. Refused: &quot;there is no material cheese&quot;.</p>
+<p>A new setup without <code>stock_material</code> starts From Body; when its bodies have no material, with the one picked for the newest setup of the same bodies. A lathe's setups have none.</p>
+<p><code>cam_setups</code> gives the choice as <code>stock_material</code> (left out when not given) and what it means now as <code>stock_material_now</code>, null when not given:</p>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>from</code></td><td><code>body</code> or <code>picked</code></td></tr>
+<tr><td><code>id</code>, <code>name</code>, <code>appearance</code></td><td>the material</td></tr>
+<tr><td><code>group</code>, <code>cuts_like</code></td><td>its cutting group's word and name; null when it has none</td></tr>
+<tr><td><code>own_numbers</code></td><td>it has cutting numbers of its own</td></tr>
+<tr><td><code>source</code>, <code>owner</code></td><td>From Body: whose it is (<code>stock_body</code>, <code>body</code>, <code>component</code>, <code>design</code>), and that one's name</td></tr>
+<tr><td><code>missing</code></td><td>why there is no material: <code>no_material</code>, <code>several</code>, <code>gone</code></td></tr>
+<tr><td><code>body_material</code></td><td><code>{id, name}</code> of the bodies', beside one picked by hand</td></tr>
+<tr><td><code>warning</code>, <code>help</code></td><td>what to see to, in words, and what helps: <code>choose</code> a material, <code>from_body</code>, <code>set_values</code> (its cutting values)</td></tr>
+</tbody></table></div>
+<p><code>cam_setup_work</code> answers both for the fields asked, before anything is changed; without <code>setup</code> and <code>stock_material</code> they are what a new setup starts with. A warning stops nothing.</p>
+<p><strong>Which speeds.</strong> An operation's empty speeds take its tool's <code>cutting_data</code> row for the material's group, else the tool's <code>cutting</code>. A material with numbers of its own takes the tool's row for that material instead: <code>design_cutting_data: [{material: &quot;&lt;id&gt;&quot;, spindle_rpm, feed, plunge_feed}]</code> of <code>cam_tool_put</code>, left out to keep the tool's (a row of <code>cutting_data</code> whose <code>material</code> is no cutting group is taken as one). Such rows stay in the design: <code>cam_machine_to_library</code>, <code>cam_library_tool_put</code> and <code>cam_tool_library_tool_put</code> leave them out and say so in <code>note</code>, and <code>cam_design_tool_update</code> keeps the design's.</p>
+<p><strong>Out of date.</strong> Not the material but the speeds an operation takes count in its fingerprint: another material on the body makes exactly the operations <code>out_of_date</code> whose speeds change.</p>
+<p><strong>What a material cuts like</strong> is its <code>machining</code> (<a href="../topics/materials.html">Materials</a>). The groups: <code>steel_1040</code>, <code>steel_4140</code>, <code>stainless_304</code>, <code>stainless_316</code>, <code>aluminium_6061</code>, <code>aluminium_7075</code>, <code>brass_c360</code>, <code>copper_c110</code>, <code>plastic</code>, <code>softwood</code>, <code>hardwood</code>, <code>mdf</code>, <code>plywood</code>, <code>titanium_6al4v</code>, <code>cast_iron_gray</code>. They are the keys of <code>cutting_data</code>, of the shop's <code>cam/cutting-data.json</code> and of the calculator's table, and are no materials.</p>
+<p>Example: a setup of the body's material, then stock of another alloy on purpose:</p>
+<pre><code class="language-json">[
+  {&quot;cmd&quot;: &quot;set_body_material&quot;, &quot;uid&quot;: &quot;F1.b0&quot;, &quot;material&quot;: &quot;aluminum&quot;},
+  {&quot;cmd&quot;: &quot;cam_setup_add&quot;, &quot;setup&quot;: {&quot;machine&quot;: &quot;mill&quot;}},
+  {&quot;cmd&quot;: &quot;cam_setup_edit&quot;, &quot;setup&quot;: 1, &quot;changes&quot;: {&quot;stock_material&quot;: {&quot;material&quot;: &quot;aluminum_7075&quot;}}}
+]</code></pre>
+</main>
+<footer>Generated from the sources of MitCad 0.98.0.</footer>
+</body>
+</html>

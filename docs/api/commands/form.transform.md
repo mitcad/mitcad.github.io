@@ -13,7 +13,7 @@ A command of [Form: one edit that turns and moves](../topics/form-one-edit-that-
 | `by` | array of number | mm |  | no | The move after the turn [x, y, z], mm; default none |
 | `edges` | array of array of integer |  |  | no | Edges |
 | `faces` | array of integer |  |  | no | Faces: ids in the whole cage (a negative id is the mirror image of a stored one on a symmetric cage; form_cage lists them) |
-| `origin` | array of number |  |  | no | The point the turns are about; left out: the selection's centre |
+| `origin` | array of number |  |  | no | The point the turns are about; left out: the selection's center |
 | `preview` | boolean |  | `false` | no | Nothing changes: the answer has the edited cage and its limit mesh (3 steps), for an editor's drag |
 | `vertices` | array of integer |  |  | no | Vertices: ids in the whole cage (a negative id is the mirror image of a stored one on a symmetric cage; form_cage lists them) |
 

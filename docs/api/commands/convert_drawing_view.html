@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>convert_drawing_view – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.98.0</span></header>
+<main>
+<h1 id="convert_drawing_view"><code>convert_drawing_view</code></h1>
+<p>Converts a view with everything on it kept (dimensions, notes, breaks, the views from it), one undo step. to base: a projected view becomes a base view that looks, draws and stands as before, so that deleting its old parent leaves it. to projected: a base view becomes a projected view of parent and moves onto its line (drawn as before, its own breaks kept); refused unless a view projected from parent to one side would look the same way and show the same, and when parent comes from the view itself.</p>
+<p>A command of <a href="../topics/converting-views.html">Converting views</a>. Run as <code>{&quot;cmd&quot;: &quot;convert_drawing_view&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>drawing</code></td><td>string</td><td></td><td></td><td>yes</td><td>The drawing: its id (D1) or name</td></tr>
+<tr><td><code>to</code></td><td>one of <code>base</code>, <code>projected</code></td><td></td><td></td><td>yes</td><td>What it becomes: base (of a projected view) or projected (of a base view)</td></tr>
+<tr><td><code>view</code></td><td>integer</td><td></td><td></td><td>yes</td><td>The view by its id in the drawing (the drawing query lists them)</td></tr>
+<tr><td><code>parent</code></td><td>integer</td><td></td><td></td><td>no</td><td>to projected: the view on the same sheet it is to come from</td></tr>
+</tbody></table></div>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;convert_drawing_view&quot;,
+  &quot;drawing&quot;: &quot;D1&quot;,
+  &quot;to&quot;: &quot;base&quot;,
+  &quot;view&quot;: 2
+}</code></pre>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;convert_drawing_view&quot;,
+  &quot;drawing&quot;: &quot;D1&quot;,
+  &quot;parent&quot;: 1,
+  &quot;to&quot;: &quot;projected&quot;,
+  &quot;view&quot;: 3
+}</code></pre>
+<h2 id="result">Result</h2>
+<p>drawing, view, type; to projected also parent, side.</p>
+<p><code>drawing</code>, <code>view</code>, <code>type</code>; to projected also <code>parent</code> and <code>side</code></p>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li>Converts a view with everything on it kept (dimensions, notes, breaks, the views from it), one undo step. to base: a projected view becomes a base view that looks, draws and stands as before, so that deleting its old parent leaves it. to projected: a base view becomes a projected view of parent and moves onto its line (drawn as before, its own breaks kept); refused unless a view projected from parent to one side would look the same way and show the same, and when parent comes from the view itself.</li></ul>
+<h2 id="in-the-reference">In the reference</h2>
+<p>A projected view may be made a base view of its own, and a base view a projected view of another view, with everything on it kept:</p>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;convert_drawing_view&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;view&quot;: 2, &quot;to&quot;: &quot;base&quot;}
+→ {&quot;drawing&quot;: &quot;D1&quot;, &quot;view&quot;: 2, &quot;type&quot;: &quot;base&quot;}
+{&quot;cmd&quot;: &quot;convert_drawing_view&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;view&quot;: 3, &quot;to&quot;: &quot;projected&quot;, &quot;parent&quot;: 1}
+→ {&quot;drawing&quot;: &quot;D1&quot;, &quot;view&quot;: 3, &quot;type&quot;: &quot;projected&quot;, &quot;parent&quot;: 1, &quot;side&quot;: &quot;right&quot;}</code></pre>
+<p>One undo step: <code>Convert view 2 of Drawing1 to a base view</code>, <code>Convert view 3 of Drawing1 to a projected view</code>. The view keeps its id, what it draws, its label, annotations, sketches, local sections, line styles, center marks and settings, and the views projected, sectioned or detailed from it.</p>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/converting-views.html">Converting views</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.98.0.</footer>
+</body>
+</html>

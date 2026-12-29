@@ -7,12 +7,12 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.97.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.98.0</span></header>
 <main>
 <h1 id="cam-a-turning-tools-insert-and-holder">CAM: a turning tool's insert and holder</h1>
 <p>A turning tool or boring bar (<code>cam_tool_put</code>'s <code>shape</code> <code>turning</code> or <code>boring</code>) may keep its insert and holder. The tool takes <code>insert</code>: <code>{insert, holder, tip_angle, approach_angle, hand}</code>, each optional:</p>
 <ul>
-<li><code>insert</code>: an ISO insert code, <code>&quot;CNMG 120408&quot;</code> (shape, clearance, tolerance and type letters, then size, thickness and corner radius; a chip breaker after it is ignored). Shapes S, T, C, D, E, M and V are read; the others are refused (&quot;Insert shape R is not supported yet (S, T, C, D, E, M and V are).&quot;).</li>
+<li><code>insert</code>: an ISO insert code, <code>&quot;CNMG 120408&quot;</code> (shape, clearance, tolerance and type letters, then size, thickness and corner radius; a chip breaker after it is ignored). Shapes S, T, C, D, E, M, V and W are read; the others are refused (&quot;Insert shape R is not supported yet (S, T, C, D, E, M, V and W are).&quot;).</li>
 <li><code>holder</code>: an ISO holder code, <code>&quot;PCLNR 2525 M12&quot;</code> (<code>&quot;PCLNR&quot;</code> alone too), or a boring bar's, <code>&quot;S25S-PCLNR 12&quot;</code>: its insert shape, its style (the approach angle: L 95°, J 93°, V 72.5° and the rest) and its hand.</li>
 <li><code>tip_angle</code>, <code>approach_angle</code> (degrees, values) and <code>hand</code> (<code>right</code>, <code>left</code>, <code>neutral</code>) typed over the codes' values, or alone without codes.</li></ul>
 <p>A typed value wins over the code's. Without a holder code the approach angle is 95° (a neutral tool's 90° less half the tip angle), without an insert code the tip angle is the holder's insert shape's (80° without either), and the hand is right without a holder code. The nose radius is the insert code's corner radius when <code>shape</code> gives none, and the shape's when it does, whatever the code. An <code>insert</code> with nothing in it is none.</p>
@@ -20,6 +20,6 @@
 <p>The tool as kept has <code>insert</code>: <code>{insert, holder}</code> (the codes normalised, left out when there are none), <code>tip_angle</code>, <code>approach_angle</code>, <code>hand</code>, <code>edge_length</code> (mm, for the picture) and <code>typed</code>: what was given over the codes, <code>{tip_angle, approach_angle, hand, nose_radius}</code>, left out when nothing was. <code>typed</code> is what the tool editor fills its fields from, so that a tool opened again and saved shows and keeps the same values, and leaving a typed value out goes back to the code's. The field is written in tools and design files only when there is an insert; tools without one are read and written without it.</p>
 <p>The back angle (180 − approach − tip, degrees) is the steepest wall falling towards the chuck the tool can follow down without its trailing edge cutting the wall behind it (<a href="../topics/cam-turning-into-undercuts.html">CAM: turning into undercuts</a>): CNMG 120408 in a PCLNR 2525 M12 has a back angle of 5° and a nose radius of 0.8 mm; a VBMT 160404 in an SVJBR 52°. <code>cam_tool_shape</code> gives the back angle, the codes as read and the outline (<a href="../topics/cam-tool-shapes-holders-machine-tables-and-fixtures.html">CAM: tool shapes, holders, machine tables and fixtures</a>). The Machines and Tools window's Add Tool… and Edit Tool… show the codes, the typed angles and hand, the back angle and the picture for these two kinds, asking <code>cam_tool_shape</code> as the fields change (<code>askTool</code>).</p>
 </main>
-<footer>Generated from the sources of MitCad 0.97.0.</footer>
+<footer>Generated from the sources of MitCad 0.98.0.</footer>
 </body>
 </html>

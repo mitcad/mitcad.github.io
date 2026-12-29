@@ -1,6 +1,6 @@
 # `drafting_named_view`
 
-Saves, edits or deletes a named view of a drawing's 2D drafting, one undo step: a window of the model space (or with sheet of that sheet's paper space, millimetres) saved under a name by its center and height (width the height when left out) or by two window corners, the view of that name saved again; rename, category, description and layer_state change a view; delete removes it. Restoring a view is the user's (View on the command line, the drawing panel): read the windows with drafting_named_views.
+Saves, edits or deletes a named view of a drawing's 2D drafting, one undo step: a window of the model space (or with sheet of that sheet's paper space, millimeters) saved under a name by its center and height (width the height when left out) or by two window corners, the view of that name saved again; rename, category, description and layer_state change a view; delete removes it. Restoring a view is the user's (View on the command line, the drawing panel): read the windows with drafting_named_views.
 
 A command of [2D drafting › 2D drafting: named views › `drafting_named_view`](../topics/2d-drafting.md#drafting_named_view). Run as `{"cmd": "drafting_named_view", …}`.
 

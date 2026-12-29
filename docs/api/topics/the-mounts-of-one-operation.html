@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The mounts of one operation – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.98.0</span></header>
+<main>
+<h1 id="the-mounts-of-one-operation">The mounts of one operation</h1>
+<p>One Mount Component often mounts several components. <code>build_mounts</code> gives each of them the operation that made it, so that an application shows them as one (the timeline's one cell with its mounted components as a tree):</p>
+<ul>
+<li><code>operation</code>: the component of the operation's first mount (the one mounted first, whichever component was made first), the same for every mount of it; null for a mount alone;</li>
+<li><code>operation_kind</code>:<ul>
+<li><code>repeat</code>: a Count set (<code>build_mount</code>'s and <code>build_mount_edit</code>'s <code>repeat</code>), edited as one set by any of its mounts;</li>
+<li><code>pattern</code>: a pattern's or a mirror's copies with the mount they copy (<code>build_mount_edit</code>'s <code>pattern</code>); each is edited alone;</li>
+<li><code>series</code>: what one panel mounted one after the other (<code>build_mount</code>'s and <code>build_mount_shaft</code>'s <code>series</code>), on profiles and as shafts in holes; each keeps its own settings. A Count set or a pattern joined to a series is in it whole, and is still edited as one set;</li></ul>
+</li>
+<li><code>breaks_spacing</code>: true for a mount between the first and the last of a Count set, without which the others are no longer evenly spaced.</li></ul>
+<p><code>build_mount</code> and <code>build_mount_shaft</code> with <code>&quot;series&quot;: &quot;Bracket&quot;</code> mount the component and join the operation of the mounted component named, in one undo step. A <code>series</code> is kept with the design in the records (<code>{&quot;series&quot;: &quot;C5&quot;}</code> in the first mount's <code>spacing</code>, with the component of the series' first mount); a design made before has none, so its Count sets and patterns are operations and its other mounts are alone.</p>
+<p><code>build_mount_take_out</code> <code>{&quot;component&quot;: &quot;Bracket&quot;}</code> takes one mount out of its operation: it is a mount of its own from then on, its place, joint, points, holes and screws as they are, edited by <code>build_mount_edit</code> alone. Only records change. One undo step <code>Take Bracket out of 5 mounts</code>. The answer: <code>rest</code>, the components that stay, the first one first, and <code>rest_kind</code>, what joins them now. The others stay joined:</p>
+<ul>
+<li>without its first or its last mount a Count set is a Count set of one fewer, <code>repeat</code>'s count with it; where the first left, the next one is the set's first;</li>
+<li>without one from between a Count set is a <code>series</code> of mounts, each at its own place and with its own settings;</li>
+<li>a pattern stays a <code>pattern</code> and a series a <code>series</code>, led by the next one when the first left;</li>
+<li>one left alone is a single mount (<code>rest_kind</code> null).</li></ul>
+<p>Refused in words for a component that is not mounted (<code>Plate is not mounted by Mount Component: there is no mount to take out</code>) and for a mount alone (<code>Bracket is mounted on its own: there is no set to take it out of</code>). <code>build_mount_dissolve</code> and <code>build_mount_remove</code> with <code>&quot;set&quot;: false</code>, and Replace Component, leave the others joined by the same rules.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.98.0.</footer>
+</body>
+</html>

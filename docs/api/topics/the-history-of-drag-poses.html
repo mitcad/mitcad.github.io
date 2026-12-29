@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The history of drag poses – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.98.0</span></header>
+<main>
+<h1 id="the-history-of-drag-poses">The history of drag poses</h1>
+<p><code>pose_occurrences</code> poses several components by one motion, a drag's release, and records it: <code>undo_pose</code> and <code>redo_pose</code> take such drags back and make them again one by one, as many as there were. The application's Undo and Redo run them in the order the drags were made in among the design's steps. It is no step of the design's undo: <code>undo</code>, <code>redo</code>, <code>undo_depth</code>, <code>modified</code> and the timeline do not see it, no file keeps it, and each document has its own.</p>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;pose_occurrences&quot;, &quot;occurrences&quot;: [&quot;Arm:1&quot;, &quot;Cover:1&quot;], &quot;by&quot;: {&quot;translation&quot;: [0, 40, 0]}}
+{&quot;cmd&quot;: &quot;undo_pose&quot;}
+{&quot;cmd&quot;: &quot;redo_pose&quot;}</code></pre>
+<div class="table"><table>
+<thead><tr><th>Command</th><th>Fields</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>pose_occurrences</code></td><td><code>occurrences</code> (at least one, each as <code>pose_occurrence</code>'s), <code>by</code> (as <code>pose_occurrence</code>'s) (both required)</td><td><code>step</code> (the step's number), <code>occurrences</code> (each with <code>occurrence</code> and <code>assembly_pose</code>); each posed as <code>pose_occurrence</code> poses it, one recompute, all or none (its refusals). One inside another of them moves with that one. A <code>by</code> that moves nothing (under 0.1 µm, 1e-7 in the rotation) poses nothing: <code>step</code> null</td></tr>
+<tr><td><code>undo_pose</code></td><td>optional <code>step</code> (a step's number)</td><td><code>label</code> (<code>Pose Arm:1, Cover:1</code>), <code>step</code>, <code>occurrences</code> (uids): each posed as it was before the drag, or not posed and its Assembly Pose off; all null and empty when there is nothing to take back. With <code>step</code> that one, also out of turn: it is then not kept for <code>redo_pose</code></td></tr>
+<tr><td><code>redo_pose</code></td><td>none</td><td>as <code>undo_pose</code>: the drag taken back last made again</td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>Which comes next.</strong> The <code>document</code> query has <code>pose_undo</code>, the number of the drag that comes before the step <code>undo</code> would take, only while there is one, and <code>pose_redo</code> for Redo. While it has it, <code>undo_pose</code> is next, else <code>undo</code>; <code>undo_pose</code> does nothing while a step of the design is newer.</li>
+<li><strong>New steps.</strong> A drag drops the drags <code>redo_pose</code> would make again and leaves the design's Redo; a step of the design drops both.</li>
+<li><strong>Only drags.</strong> <code>pose_occurrence</code>, <code>pose_by_move</code>, <code>set_assembly_pose</code> and <code>reset_assembly_pose</code> record nothing. What they posed otherwise since, and what a joint, a grounding or a pattern holds now, a step leaves as it is; a step with nothing left to move is passed over.</li>
+<li><strong>Edit in Place:</strong> while a design is edited in place only the drags made in the mode are taken back, as its steps.</li>
+<li><code>drag_occurrence</code> released where it started (under 0.1 µm) makes no undo step.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.98.0.</footer>
+</body>
+</html>

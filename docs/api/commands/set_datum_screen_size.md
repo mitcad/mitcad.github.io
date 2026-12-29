@@ -1,6 +1,6 @@
 # `set_datum_screen_size`
 
-Draws a construction plane or axis at a size on the screen whatever the zoom (on), or in millimetres again (off); only the drawing changes, its display size is kept.
+Draws a construction plane or axis at a size on the screen whatever the zoom (on), or in millimeters again (off); only the drawing changes, its display size is kept.
 
 A command of [Feature definitions › construction_plane, construction_axis, construction_point › Display size and Keep Screen Size](../topics/feature-definitions.md#display-size-and-keep-screen-size). Run as `{"cmd": "set_datum_screen_size", …}`.
 
@@ -8,7 +8,7 @@ A command of [Feature definitions › construction_plane, construction_axis, con
 
 | Field | Type | Unit | Default | Required | Description |
 |---|---|---|---|---|---|
-| `on` | boolean | mm |  | yes | true: a size on the screen; false: its size in millimetres |
+| `on` | boolean | mm |  | yes | true: a size on the screen; false: its size in millimeters |
 | `uid` | string |  |  | yes | The construction plane or axis |
 
 ## Example

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>set_export_on_save – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.98.0</span></header>
+<main>
+<h1 id="set_export_on_save"><code>set_export_on_save</code></h1>
+<p>Export on Save: which files each save the user makes writes besides the design, of the bodies it shows, with export's options, and where. Off in a new design. Nothing is written by this command, and a save by document_save writes the files only with export_on_save true. One undo step unless nothing changes.</p>
+<p>A command of <a href="../topics/export-on-save.html">Export on Save</a>. Run as <code>{&quot;cmd&quot;: &quot;set_export_on_save&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>folder</code></td><td>object or null</td><td></td><td></td><td>no</td><td>Where the files go: beside the design (the default, also null), a folder inside the design's own folder (design) or its project (project) by its path, or a folder the user chooses on each computer (computer), which only the user can choose; left out keeps it</td></tr>
+<tr><td><code>formats</code></td><td>object or null</td><td></td><td></td><td>no</td><td>Every format written, each with its options ({} or null for export's own); an empty object turns Export on Save off; left out keeps them</td></tr>
+</tbody></table></div>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;set_export_on_save&quot;,
+  &quot;formats&quot;: {
+    &quot;3mf&quot;: {},
+    &quot;step&quot;: {
+      &quot;schema&quot;: &quot;ap242&quot;
+    }
+  }
+}</code></pre>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;set_export_on_save&quot;,
+  &quot;folder&quot;: {
+    &quot;in&quot;: &quot;design&quot;,
+    &quot;path&quot;: &quot;to print&quot;
+  }
+}</code></pre>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;set_export_on_save&quot;,
+  &quot;formats&quot;: {}
+}</code></pre>
+<h2 id="result">Result</h2>
+<p>changed, on, written, formats, folder.</p>
+<p><code>on</code>, <code>written</code>, <code>formats</code>, <code>folder</code> as the query's, <code>changed</code>. One undo step, <code>Export on Save</code>; no step when nothing changed. Nothing is written</p>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li>A path that leads out of the design's folder or its project is refused by <code>set_export_on_save</code>, and by the write too when a design file has one, also through a link.</li></ul>
+<h2 id="in-the-reference">In the reference</h2>
+<p><strong>The folder</strong> (<code>in</code>): <code>beside</code> the design file; <code>design</code> with the <code>path</code> of a folder inside the design's own folder; <code>project</code> with the <code>path</code> of a folder of its project (empty: the project's own); <code>computer</code>, a folder each computer's user chooses, which the design never names. The paths are relative, with <code>/</code> between names. A path that leads out of the design's folder or its project is refused by <code>set_export_on_save</code>, and by the write too when a design file has one, also through a link. A folder kept in the design is made when it is not there; one of this computer is not.</p>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;set_export_on_save&quot;, &quot;formats&quot;: {&quot;step&quot;: {&quot;schema&quot;: &quot;ap242&quot;}, &quot;3mf&quot;: {}},
+ &quot;folder&quot;: {&quot;in&quot;: &quot;design&quot;, &quot;path&quot;: &quot;to print&quot;}}
+{&quot;cmd&quot;: &quot;write_export_on_save&quot;, &quot;design&quot;: &quot;/designs/Bracket.mitcad&quot;}</code></pre>
+<p>A save by a command, <code>mitcad-cli</code> or MCP writes the design alone. The files follow when the caller asks: <code>write_export_on_save</code> after the save, <code>mitcad-cli run … --save &lt;file&gt; --export-on-save</code> or <code>document_save</code>'s <code>export_on_save</code> (docs/mcp.md).</p>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/export-on-save.html">Export on Save</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.98.0.</footer>
+</body>
+</html>

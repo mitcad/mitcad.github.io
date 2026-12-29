@@ -38,6 +38,7 @@ The fields as the reference lists them; a blank Required means it does not say.
 ## Also described in
 
 - [Preview](../topics/preview.md)
+- [Dependencies of a design object](../topics/dependencies-of-a-design-object.md)
 - [Feature definitions › construction_plane, construction_axis, construction_point](../topics/feature-definitions.md#construction_plane-construction_axis-construction_point)
 - [Feature definitions › construction_plane, construction_axis, construction_point › Path limits in the preview](../topics/feature-definitions.md#path-limits-in-the-preview)
 - [Feature definitions › construction_plane, construction_axis, construction_point › Display size and Keep Screen Size](../topics/feature-definitions.md#display-size-and-keep-screen-size)
@@ -56,4 +57,3 @@ The fields as the reference lists them; a blank Required means it does not say.
 - [Annotations on drawing views › Colours, letters and hidden annotations](../topics/annotations-on-drawing-views.md#colours-letters-and-hidden-annotations)
 - [Drawing annotations' commands and queries › `drawing_pick`](../topics/drawing-annotations-commands-and-queries.md#drawing_pick)
 - [Drawing annotations' commands and queries › `drawing`](../topics/drawing-annotations-commands-and-queries.md#drawing)
-- [Point clouds › Survey point clouds](../topics/point-clouds.md#survey-point-clouds)

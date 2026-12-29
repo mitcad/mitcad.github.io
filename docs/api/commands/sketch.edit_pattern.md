@@ -11,7 +11,7 @@ A command of [Sketch commands › Texts in exported files](../topics/sketch-comm
 | `pattern` | string |  |  | yes | The pattern (k<n>) |
 | `sketch` | string |  |  | yes | The sketch (a planar sketch's uid) |
 | `angle` | number or string | mm or rad |  | no | A circular pattern's angle: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters ("40 mm", "w / 2", "90 deg") |
-| `center` | string or array of number or string | mm |  | no | A circular pattern's centre: an existing point "p<n>", or [x, y] for a new point; a coordinate is a number (mm) or a text, an expression of parameters ("w", "w/2", "h + 3"), kept as a dimension from the sketch's origin so that the point follows the parameters (model_reference {"section": "Point coordinates as expressions"}) |
+| `center` | string or array of number or string | mm |  | no | A circular pattern's center: an existing point "p<n>", or [x, y] for a new point; a coordinate is a number (mm) or a text, an expression of parameters ("w", "w/2", "h + 3"), kept as a dimension from the sketch's origin so that the point follows the parameters (model_reference {"section": "Point coordinates as expressions"}) |
 | `count` | integer or array |  |  | no | n, or [n1, n2] |
 | `direction` | array of number |  |  | no | A rectangular pattern's first direction |
 | `direction2` | array or null |  |  | no | A rectangular pattern's second direction; null: a quarter turn from the first |

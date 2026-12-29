@@ -12,7 +12,7 @@ A print strength study with an `infill` part looks for the wall loops and the in
 
 | `infill` field | Value | Left out |
 |---|---|---|
-| `target` | the interior's mean density with the study's own wall loops, %; with the shell it is the mass budget | the study's infill density |
+| `target` | the interior's mean density with the study's own wall loops, %; with the shell it is the mass budget; or `lightest` ("Simulation studies: the lightest shape and the lightest print" below) | the study's infill density |
 | `levels` | the densities the zones are printed in, 2 to 5 | 3 |
 | `floor`, `cap` | the lowest and highest density, % | 10 and 70 |
 | `member_size` | the smallest member, mm: the filter's radius and the smallest zone follow it | twice the line width |

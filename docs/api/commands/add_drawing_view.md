@@ -10,30 +10,32 @@ A command of [Drawings in the design](../topics/drawings-in-the-design.md). Run 
 |---|---|---|---|---|---|
 | `drawing` | string |  |  | yes | The drawing: its id (D1) or name |
 | `type` | one of `base`, `projected`, `section`, `detail`, `auxiliary` |  |  | yes | The view's type (auxiliary: looking along the parent's plane square to a straight edge picked on it, so that a face seen edge on along that edge shows its true shape) |
-| `at` | array of number | mm |  | no | Where the view's middle goes (a detail's centre); beside its parent or in the sheet's middle when left out: [x, y] in sheet mm |
+| `at` | array of number | mm |  | no | Where the view's middle goes (a detail's center); beside its parent or in the sheet's middle when left out: [x, y] in sheet mm |
 | `bounded` | boolean |  |  | no | A section limited to its line: only that stretch is cut and hatched, and its mark runs along it (a half section: from an outside edge to the symmetry axis); the whole plane, marked across the whole parent, when false; the drawing's sections_along_line when left out |
 | `camera` | object |  |  | no | A base view seen as the 3D view's camera sees it: toward the eye and up in the design's coordinates, turned into the view's frame (instead of direction) |
-| `center` | array of number | mm |  | no | A detail's circle on its parent: its centre: [x, y] in sheet mm |
-| `center_marks` | boolean |  |  | no | Centre marks and centre lines worked out from the model (on when left out) |
+| `center` | array of number | mm |  | no | A detail's circle on its parent: its center: [x, y] in sheet mm |
+| `center_marks` | boolean |  |  | no | Center marks and center lines worked out from the model (on when left out) |
 | `cut` | one of `offset`, `angled` |  |  | no | What path makes (offset when left out) |
+| `depth` | number | mm |  | no | A section view's depth, model mm: only what lies within it behind the cut is shown, the cut faces staying; everything behind the cut when left out. Not for a cross-section |
 | `direction` | string or object |  |  | no | A base view's direction: a standard view (front, back, top, bottom, left, right, iso, iso_top_left, iso_bottom_right, iso_bottom_left), {"toward_eye": [x, y, z], "x_axis": [x, y, z]} or {"toward_eye", "up"} (a camera's); the front when left out |
 | `edge` |  |  |  | no | An auxiliary view's straight edge on its parent: a model edge as drawing_pick answers it ({"body", "edge", ...}), or a sheet point [x, y] where the parent's straight edge nearest it is found; an edge seen as a point or a curved one is refused |
 | `explode` | string |  |  | no | A base view's explode view by name: its subject at the explode's places with thin phantom trail lines; assembled when left out |
+| `explode_step` | integer |  |  | no | One step of it alone, by its number in assembly instructions (1 is the first thing put in place: the explode view's last step): what is in place before it light, what it adds in its color with trail lines ending in an arrowhead, what comes later left out; every step done when left out |
 | `flip` | boolean |  | `false` | no | A section seen the other way; an auxiliary view looking from the other side of its edge than at says |
 | `frame` | one of `component`, `assembly` |  |  | no | What a base view is oriented in: component (the shown occurrence's own origin and axes, so it keeps its orientation when the occurrence moves or turns; only for an occurrence subject) or assembly (the drawing's component's); the default is component for an occurrence subject and assembly otherwise. Its direction's axes are this frame's |
 | `hatch` | boolean |  |  | no | A section's cut faces hatched (on when left out) |
 | `inherit_breaks` | boolean |  |  | no | Inherit Break: a projected view beside, above or below its parent takes the parent's breaks across the axis both share (on when left out for such a view; true for another view is refused) |
-| `label` | string |  |  | no | Its label; the default when left out |
+| `label` | string |  |  | no | Its label; when left out the default, with its scale where that is not the sheet's (SCALE 1:2, SECTION A-A (1:2)) |
 | `letter` | string |  |  | no | A section's, a detail's or an auxiliary view's letter; the next free one when left out |
 | `line` | array of array of number |  |  | no | A section's line on its parent: two sheet points [[x, y], [x, y]] |
 | `model_annotations` | boolean |  |  | no | The model's annotations it sees square on (off when left out) |
 | `on_grid` | boolean |  |  | no | Its place snapped to the drawing's grid while the drawing's Snap to Grid is on (an aligned view's along its parent only); as worked out when left out |
 | `parent` | integer |  |  | no | The view it comes from (projected, section, detail and auxiliary views) |
-| `path` | array of array of number |  |  | no | A section's cutting line of more than one leg on its parent, in place of line: its corners, sheet points [[x, y], [x, y], ...]; an offset section's are squared into legs along the line and jogs across it, an angled section's are three (start, bend, end) |
+| `path` | array of array of number |  |  | no | A section's cutting line of more than one leg on its parent, in place of line: its corners, sheet points [[x, y], [x, y], ...]; an offset section's are squared into legs along the line and jogs across it, an angled section's are its start, its bends (one or more, a degree at least at each) and its end |
 | `placement` | one of `removed`, `revolved` |  |  | no | A cross-section drawn as a view of its own (removed; when left out) or turned a quarter onto its line on the parent and drawn there at the parent's scale, without label or section line (revolved; makes it a cross-section when section_type is left out) |
 | `radius` | number | mm |  | no | A detail's circle on its parent: its radius on the sheet, mm |
 | `retrieved_dimensions` | boolean |  |  | no | The sketch dimensions it sees square on (off when left out) |
-| `scale` | string or number |  |  | no | "1:2", "2:1", an architectural scale ("3/4\" = 1'", "5/8\" = 1'", "1 1/2\" = 1'-0\""; its label and the title block then write it so) or a positive number; "parent" for its parent's; "fit" for one that fits the sheet (a base view's) |
+| `scale` | string or number |  |  | no | "1:2", "2:1", an architectural scale ("3/4\" = 1'", "5/8\" = 1'", "1 1/2\" = 1'-0\""; its label and the title block then write it so) or a positive number; "parent" for its parent's; "sheet" for the sheet's, the first base view's, which it then follows (not for that view itself; a linked design's view takes neither it nor "fit"); "fit" for one that fits the sheet (a base view's) |
 | `section_type` | one of `view`, `cross_section` |  |  | no | A section view (what lies in the plane and behind it; when left out) or a cross-section (only what lies in the plane: the cut faces, hatched, and their outlines) |
 | `sheet` | integer |  |  | no | The sheet, from 0 (default 0) |
 | `side` | one of `right`, `left`, `above`, `below`, `above_right`, `above_left`, `below_right`, `below_left` |  |  | no | A projected view's side of its parent; from at when left out |

@@ -45,6 +45,7 @@ A feature whose stored reference is no longer found exactly is computed with wha
 
 - [Auto Fix](../topics/auto-fix.md)
 - [Sketch commands › Mirror holds each point once](../topics/sketch-commands.md#mirror-holds-each-point-once)
+- [Feature definitions › sweep › A profile that passes through itself](../topics/feature-definitions.md#a-profile-that-passes-through-itself)
 - [Feature definitions › Fitting the face to the thread](../topics/feature-definitions.md#fitting-the-face-to-the-thread)
 - [Filament changes at print heights › Filament changes at planes and faces](../topics/filament-changes-at-print-heights.md#filament-changes-at-planes-and-faces)
 - [Design review](../topics/design-review.md)

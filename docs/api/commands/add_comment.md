@@ -8,7 +8,7 @@ A command of [Comments](../topics/comments.md). Run as `{"cmd": "add_comment", â
 
 | Field | Type | Unit | Default | Required | Description |
 |---|---|---|---|---|---|
-| `target` | object | mm |  | yes | What the comment is pinned to: {"feature"}, {"body"} with face, edge or vertex, {"sketch"} with curve, point, constraint or dimension, {"parameter"}, {"at": [x, y, z]} (mm in its component's coordinates) with component, or {"design": true} (the whole design, also an empty one); occurrence places a body or a point's component |
+| `target` | object | mm |  | yes | What the comment is pinned to: {"feature"}, {"body"} with face, edge or vertex, {"sketch"} with curve, point, constraint or dimension, {"parameter"}, {"at": [x, y, z]} (mm in its component's coordinates) with component, {"cam_setup"}, {"cam_operation"} or {"cam_pattern"} with an id, or {"design": true} (the whole design, also an empty one); occurrence places a body or a point's component |
 | `text` | string |  |  | yes | The comment |
 | `attachments` | array of object |  |  | no | Images to attach: a picture of the place or of the result; comment_attachment gives one back |
 | `author` | string |  |  | no | Set by MCP to the client's name; a value given is replaced |

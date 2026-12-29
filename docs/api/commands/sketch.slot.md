@@ -1,6 +1,6 @@
 # `sketch.slot`
 
-A slot: two end arcs, two tangent sides and a construction centre line or arc.
+A slot: two end arcs, two tangent sides and a construction center line or arc.
 
 A command of [Sketch commands › Texts in exported files](../topics/sketch-commands.md#texts-in-exported-files). Run as `{"cmd": "sketch.slot", …}`.
 
@@ -12,12 +12,12 @@ A command of [Sketch commands › Texts in exported files](../topics/sketch-comm
 | `mode` | one of `center_to_center`, `center_point`, `arc` |  |  | yes | center_to_center (a, b), center_point (center, end) or arc (center, start, end) |
 | `sketch` | string |  |  | yes, or `drawing_sketch` | The sketch (a planar sketch's uid); give either sketch or drawing_sketch, not both |
 | `width` | number | mm |  | yes | Its width, mm |
-| `a` | string or array of number or string | mm |  | no | An end's centre: an existing point "p<n>", or [x, y] for a new point; a coordinate is a number (mm) or a text, an expression of parameters ("w", "w/2", "h + 3"), kept as a dimension from the sketch's origin so that the point follows the parameters (model_reference {"section": "Point coordinates as expressions"}) |
-| `b` | string or array of number or string | mm |  | no | An end's centre: an existing point "p<n>", or [x, y] for a new point; a coordinate is a number (mm) or a text, an expression of parameters ("w", "w/2", "h + 3"), kept as a dimension from the sketch's origin so that the point follows the parameters (model_reference {"section": "Point coordinates as expressions"}) |
-| `center` | string or array of number or string | mm |  | no | The middle, or the arc slot's centre: an existing point "p<n>", or [x, y] for a new point; a coordinate is a number (mm) or a text, an expression of parameters ("w", "w/2", "h + 3"), kept as a dimension from the sketch's origin so that the point follows the parameters (model_reference {"section": "Point coordinates as expressions"}) |
+| `a` | string or array of number or string | mm |  | no | An end's center: an existing point "p<n>", or [x, y] for a new point; a coordinate is a number (mm) or a text, an expression of parameters ("w", "w/2", "h + 3"), kept as a dimension from the sketch's origin so that the point follows the parameters (model_reference {"section": "Point coordinates as expressions"}) |
+| `b` | string or array of number or string | mm |  | no | An end's center: an existing point "p<n>", or [x, y] for a new point; a coordinate is a number (mm) or a text, an expression of parameters ("w", "w/2", "h + 3"), kept as a dimension from the sketch's origin so that the point follows the parameters (model_reference {"section": "Point coordinates as expressions"}) |
+| `center` | string or array of number or string | mm |  | no | The middle, or the arc slot's center: an existing point "p<n>", or [x, y] for a new point; a coordinate is a number (mm) or a text, an expression of parameters ("w", "w/2", "h + 3"), kept as a dimension from the sketch's origin so that the point follows the parameters (model_reference {"section": "Point coordinates as expressions"}) |
 | `construction` | boolean |  | `false` | no | The outline as construction geometry too |
-| `end` | string or array of number or string | mm |  | no | center_point: an end's centre; arc: the direction of the far end, a position of numbers: an existing point "p<n>", or [x, y] for a new point; a coordinate is a number (mm) or a text, an expression of parameters ("w", "w/2", "h + 3"), kept as a dimension from the sketch's origin so that the point follows the parameters (model_reference {"section": "Point coordinates as expressions"}) |
-| `start` | string or array of number or string | mm |  | no | arc: the first end's centre: an existing point "p<n>", or [x, y] for a new point; a coordinate is a number (mm) or a text, an expression of parameters ("w", "w/2", "h + 3"), kept as a dimension from the sketch's origin so that the point follows the parameters (model_reference {"section": "Point coordinates as expressions"}) |
+| `end` | string or array of number or string | mm |  | no | center_point: an end's center; arc: the direction of the far end, a position of numbers: an existing point "p<n>", or [x, y] for a new point; a coordinate is a number (mm) or a text, an expression of parameters ("w", "w/2", "h + 3"), kept as a dimension from the sketch's origin so that the point follows the parameters (model_reference {"section": "Point coordinates as expressions"}) |
+| `start` | string or array of number or string | mm |  | no | arc: the first end's center: an existing point "p<n>", or [x, y] for a new point; a coordinate is a number (mm) or a text, an expression of parameters ("w", "w/2", "h + 3"), kept as a dimension from the sketch's origin so that the point follows the parameters (model_reference {"section": "Point coordinates as expressions"}) |
 
 ## Example
 

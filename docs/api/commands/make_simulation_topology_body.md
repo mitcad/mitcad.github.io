@@ -1,6 +1,6 @@
 # `make_simulation_topology_body`
 
-Makes a topology study's optimised shape a solid body of the design: its current results' densities as a surface at the threshold, smoothed, added as a mesh body and converted to a solid (Convert Mesh, Faceted solid), which hides the mesh body. One undo step.
+Makes a topology optimization's shape a solid body of the design: its current results' densities as a surface at the threshold, smoothed, added as a mesh body and converted to a solid (Convert Mesh, Faceted solid), which hides the mesh body. One undo step.
 
 A command of [Topology studies](../topics/topology-studies.md). Run as `{"cmd": "make_simulation_topology_body", …}`.
 
@@ -8,7 +8,7 @@ A command of [Topology studies](../topics/topology-studies.md). Run as `{"cmd": 
 
 | Field | Type | Unit | Default | Required | Description |
 |---|---|---|---|---|---|
-| `name` | string |  |  | yes | The topology study |
+| `name` | string |  |  | yes | The topology optimization |
 | `smoothing` | integer |  |  | no | Smoothing steps; the study's when left out |
 | `threshold` | number |  |  | no | The density of the shape's surface (0 to 1); the study's when left out |
 
@@ -38,3 +38,4 @@ mesh_feature, feature, body, body_name, triangles, volume, dropped.
 ## Also described in
 
 - [Topology studies](../topics/topology-studies.md)
+- [Simulation studies: the lightest shape and the lightest print](../topics/simulation-studies-the-lightest-shape-and-the-lightest-print.md)

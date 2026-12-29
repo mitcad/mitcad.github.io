@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.97.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.98.0</span></header>
 <main>
 <h1 id="simulation-studies-bolts-found-on-the-design">Simulation studies: bolts found on the design</h1>
 <p><code>find_simulation_bolts</code> proposes a bolt body for each study body that is a bolt and passes through two of the study's other bodies; the user keeps, edits or suppresses each as a contact found by <code>find_simulation_contacts</code>.</p>
@@ -20,7 +20,7 @@
 <ul>
 <li><strong>What is a bolt.</strong> A study body that is either<ul>
 <li>an inserted library fastener (a component from a library, linked or copied, or a BUILD part) whose size names a nominal diameter and length: the first word <code>M&lt;d&gt;x&lt;l&gt;</code> (or <code>M&lt;d&gt;x&lt;pitch&gt;x&lt;l&gt;</code>) of its row or designation (<code>M5x20</code>, <code>M10x20 DIN 933</code>, <code>ISO 4762 M5x16</code>); its pitch the size's, or the ISO coarse pitch of the diameter; its shank the longest outer cylindrical face of the nominal diameter (within 2 %). A nut's or a washer's size (<code>M5</code>) names no length: they are clamped parts, never bolts; or</li>
-<li>a body with a modelled external thread (a <code>thread</code> feature with <code>modeled</code>, at the marker, that worked): its size the thread's (a custom thread's of its values), its shank the threaded face as it was before the thread. A cosmetic thread alone makes no bolt. A library fastener is taken before a thread on the same body.</li></ul>
+<li>a body with a modelled external thread (a <code>thread</code> feature with <code>modeled</code>, at the marker, that worked): its size the thread's (a custom thread's of its values), in a body scaled after it <a href="../topics/the-thread-of-a-body-scaled-after-it.html">the one it has there</a>, its shank the threaded face as it was before the thread, moved and scaled with the body since. The thread may have been cut on another body that a <code>combine</code> or another feature joined to this one since (a threaded shank joined to its head), a tool of another component then where the join read it, or the body or the shank may be a copy (a pattern's, a mirror's, a copying <code>move</code>'s, a <code>derive</code>'s): the shank has the moves and scales of each body while it was on it. Of a body with several threads, the first whose shank passes through two bodies makes the bolt. A body that a threaded shank was cut out of is none. A cosmetic thread alone makes no bolt. A library fastener is taken before a thread on the same body.</li></ul>
 </li>
 <li><strong>Through two bodies.</strong> The shank must pass through holes of at least two other study bodies: the parts it clamps, a nut or a tapped body among them. A body surrounds the shank where four lines parallel to the bolt's axis, 1.4 shank radii off it on either side, all run inside it while the axis itself does not, over at least a twentieth of the diameter along the shank. A clearance hole up to 1.2 d across, a tapped hole and a nut's hole are all seen so; the part of a counterbore wider than the lines is not. The same lines on the bolt find its head (where it is wider than its shank); a body where the head is overlaps the bolt and is not clamped there.</li>
 <li><strong>The section</strong> (<code>section</code> of the bolt, given): across the shank, in the middle of the clamped body nearest the head (the part under the head, away from the nut or the tapped body), its <code>direction</code> along the axis toward the head; a bolt without a head (a stud) in the middle of everything it passes through.</li>
@@ -38,6 +38,6 @@
 <tr><td><code>add_simulation_study</code>, <code>edit_simulation_study</code></td><td>a bolt row also <code>automatic</code> and <code>nominal</code></td><td>as before</td></tr>
 </tbody></table></div>
 </main>
-<footer>Generated from the sources of MitCad 0.97.0.</footer>
+<footer>Generated from the sources of MitCad 0.98.0.</footer>
 </body>
 </html>

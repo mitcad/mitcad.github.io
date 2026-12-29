@@ -1,6 +1,6 @@
 # `sketch.set_centerline`
 
-Makes lines centre lines or not.
+Makes lines center lines or not.
 
 A command of [Sketch commands › Texts in exported files](../topics/sketch-commands.md#texts-in-exported-files). Run as `{"cmd": "sketch.set_centerline", …}`.
 
@@ -10,7 +10,7 @@ A command of [Sketch commands › Texts in exported files](../topics/sketch-comm
 |---|---|---|---|---|---|
 | `lines` | array of string |  |  | yes | The lines (c<n>) |
 | `sketch` | string |  |  | yes | The sketch (a planar sketch's uid) |
-| `centerline` | boolean |  | `true` | no | Centre lines |
+| `centerline` | boolean |  | `true` | no | Center lines |
 
 ## Example
 

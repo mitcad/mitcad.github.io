@@ -73,3 +73,4 @@ drawing, sheet, views and annotations (the new ids).
 ## Also described in
 
 - [Copying and pasting drawing items](../topics/copying-and-pasting-drawing-items.md)
+- [Views moved to another sheet](../topics/views-moved-to-another-sheet.md)

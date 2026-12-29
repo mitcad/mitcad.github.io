@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Annotations in STEP AP242 files – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.98.0</span></header>
+<main>
+<h1 id="annotations-in-step-ap242-files">Annotations in STEP AP242 files</h1>
+<p>The design's <a href="../topics/annotations.html">annotations</a> go into a STEP AP242 file and come in from one: dimensions with their tolerances and fits, datums, feature control frames and notes, as data tied to the faces and edges they are about, so that a machine tool's, an inspection's or another design program can read them, and each as a picture of itself for programs that only show them. AP214 has no entities for them.</p>
+<h2 id="writing-them">Writing them</h2>
+<p><code>export</code> with <code>&quot;schema&quot;: &quot;ap242&quot;</code> writes the annotations the design shows unless <code>&quot;annotations&quot;: false</code>; <code>&quot;hidden_annotations&quot;: true</code> adds those it hides. Without annotations (none in the design, or <code>false</code>) the file is the one it always was. For another schema or format <code>&quot;annotations&quot;: true</code> is refused; an AP214 file of a design that shows annotations says in <code>warnings</code> how many are not in it. <code>mitcad-cli export … --schema ap242 [--annotations shown|all|none]</code>; MCP's <code>model_export</code> takes <code>schema</code>, <code>annotations</code> and <code>hidden_annotations</code>; in the application File › Export has <strong>Include annotations</strong> and <strong>Include hidden annotations</strong>.</p>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;export&quot;, &quot;path&quot;: &quot;bracket.step&quot;, &quot;schema&quot;: &quot;ap242&quot;}
+→ {&quot;path&quot;: &quot;bracket.step&quot;, &quot;format&quot;: &quot;step&quot;, &quot;bodies&quot;: [&quot;F2.b0&quot;],
+   &quot;annotations&quot;: {&quot;written&quot;: 4, &quot;names&quot;: [&quot;Height&quot;, &quot;Bore&quot;, &quot;DatumA&quot;, &quot;Position&quot;],
+     &quot;hidden&quot;: [&quot;Note2&quot;], &quot;rolled_back&quot;: [], &quot;broken&quot;: [], &quot;not_exported&quot;: [],
+     &quot;not_data&quot;: [{&quot;name&quot;: &quot;Overhang&quot;, &quot;reason&quot;: &quot;two_components&quot;, &quot;picture&quot;: true,
+                   &quot;text&quot;: &quot;Overhang: in the file as a picture only, as …&quot;}]},
+   &quot;warnings&quot;: [&quot;an annotation is left out: it is hidden in the design&quot;, …]}</code></pre>
+<ul>
+<li><code>written</code> and <code>names</code>: those that are data in the file.</li>
+<li><code>hidden</code>, <code>rolled_back</code> and <code>broken</code> (<code>name</code>, <code>reason</code>): not in the file. A frame under a hidden dimension is hidden.</li>
+<li><code>not_exported</code>: about a body that is not among the ones exported.</li>
+<li><code>not_data</code>: the others, each with why (<code>reason</code>) and whether its picture is in the file: <code>construction</code> (about a plane, an axis or a sketch), <code>two_components</code> (its picks are in two components: data ties an annotation to one part), <code>pick_not_written</code> (the face, edge or point has no entity of its own in the file), <code>datum_missing</code> (a frame's datum has no label in the same component) and <code>kind_unknown</code>.</li>
+<li><code>warnings</code> says the same in words, counted where they are many.</li></ul>
+<p>Every occurrence has its own annotations at its place: a component placed several times is one part in the file while its places have the same annotations, and one with annotations of its own a part of its own. The picture is the annotation as the view draws it, its lines and its texts as strokes in its plane. Named views that show annotations of the design's own bodies are written as saved views with them.</p>
+<h2 id="reading-them">Reading them</h2>
+<p><code>import_file</code> brings the annotations in on the faces and edges of the imported bodies, in the import's undo step, unless <code>&quot;annotations&quot;: false</code>; from MitCad's own files and from other programs'. The query <code>file_structure</code> answers <code>annotations</code> true for a STEP file that has some as data. <code>mitcad-cli import … [--annotations all|none]</code>; in the application the import asks. Design files imported earlier do not change.</p>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;import_file&quot;, &quot;path&quot;: &quot;bracket.step&quot;}
+→ {…, &quot;annotations&quot;: {&quot;added&quot;: 5, &quot;names&quot;: [&quot;Height&quot;, …],
+     &quot;kinds&quot;: {&quot;diameter&quot;: 1, &quot;note&quot;: 2, &quot;offset&quot;: 2}, &quot;as_notes&quot;: 1, &quot;disagree&quot;: 1,
+     &quot;left_out&quot;: 0, &quot;pictures_only&quot;: 2,
+     &quot;remarks&quot;: [{&quot;name&quot;: &quot;Height&quot;, &quot;text&quot;: &quot;the file gives 20.25, the geometry measures 20&quot;},
+                 {&quot;text&quot;: &quot;2 pictures of annotations have no data in the file and did not come in&quot;}]}}</code></pre>
+<ul>
+<li>A value that the geometry does not have (compared at the file's decimals, else at three) stays as the file gives it, counts in <code>disagree</code> and is marked as an own text that disagrees is (<a href="../topics/annotations.html#annotations-1"><code>annotations</code></a>); its tolerance is written after it. A dimension with two sizes and no value of its own keeps the two sizes.</li>
+<li>What the design has no kind for comes in as a note with its words where it is, counted in <code>as_notes</code>; what has no place is in <code>left_out</code>.</li>
+<li>A datum whose letter the design has already takes a free one, and the frames that refer to it follow.</li>
+<li>Pictures without data are counted in <code>pictures_only</code>, not drawn.</li>
+<li><code>remarks</code>: whatever came in otherwise than the file has it, or did not: <code>name</code> (none for a count) and <code>text</code>.</li></ul>
+<h2 id="annotations-as-step-data-kind-by-kind">Annotations as STEP data, kind by kind</h2>
+<div class="table"><table>
+<thead><tr><th>Annotation</th><th>In the file</th><th>Back in the design</th></tr></thead>
+<tbody>
+<tr><td>A length between two picks</td><td>data: <code>DIMENSIONAL_LOCATION</code> with its value; which measure it is (offset, distance of axes, along X …) in the description</td><td>the same kind</td></tr>
+<tr><td>An angle</td><td>data: <code>ANGULAR_LOCATION</code></td><td>the same</td></tr>
+<tr><td>A radius, a diameter</td><td>data: <code>DIMENSIONAL_SIZE</code> <code>radius</code>, <code>diameter</code></td><td>the same</td></tr>
+<tr><td>Symmetric and unequal deviations</td><td>data: <code>PLUS_MINUS_TOLERANCE</code>, each with its sign</td><td>the same</td></tr>
+<tr><td>Two limits</td><td>data: the items <code>upper limit</code> and <code>lower limit</code> beside the nominal value</td><td>the same</td></tr>
+<tr><td>An ISO 286 fit</td><td>data: <code>LIMITS_AND_FITS</code> (class, grade, hole or shaft) and its deviations</td><td>the class; one whose deviations in the file are not the class's comes in as words after the value</td></tr>
+<tr><td>Decimals of a value</td><td>data (<code>NR2</code>), in millimetre files and not of angles</td><td>the same</td></tr>
+<tr><td>Own text before, after or in place of the value</td><td>text: a descriptive item of the dimension</td><td>the same</td></tr>
+<tr><td>A datum</td><td>data: <code>DATUM_FEATURE</code> and <code>DATUM</code>, one per letter and part</td><td>the same</td></tr>
+<tr><td>A feature control frame, each of the 14 characteristics</td><td>data: the characteristic's tolerance entity, Ø as a cylindrical zone, Ⓜ and Ⓛ as its modifiers, the datums in order in a <code>DATUM_SYSTEM</code>; under a dimension tied to it</td><td>the same</td></tr>
+<tr><td>A hole callout</td><td>data: its diameters, depths and angles as sizes of the hole's faces; the thread as text</td><td>its diameters as dimensions; depths, the countersink's angle and the thread as notes</td></tr>
+<tr><td>A note, a material note, a process note</td><td>text: <code>semantic text</code> of the faces it points at</td><td>a note</td></tr>
+<tr><td>Every one of them</td><td>picture: tessellated lines in an annotation plane</td><td>not read</td></tr>
+<tr><td>A named view with annotations</td><td>a camera with the annotations it shows</td><td>not read</td></tr>
+</tbody></table></div>
+<p>From other programs' files also come in as notes, with their words: a size with a name of its own (a thickness, a curve length, a hole's depth), a frame with what the design's frames have no place for (a modifier of a datum, a common datum A-B, a projected or unequal zone, a unit area, the lower line of a composite tolerance), and a count such as <code>2X</code> that the file has as a note. Surface texture and weld symbols are not written: in a design they are drawing symbols, not annotations of the model.</p>
+<p>What is not kept: the plane, the place of the text and the colour (an annotation that comes in stands where a new one would); whether a fit's deviations are shown; the faces beyond the first of an annotation about several, on one body or more (a face comes before a loose curve), which <code>remarks</code> says; and the other places of a component placed more than once, whose annotations stand at its first place, also said.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.98.0.</footer>
+</body>
+</html>

@@ -38,3 +38,4 @@ occurrence, assembly_pose, reset (false when it had no pose).
 
 - [Assembly poses and positions › Assembly Pose](../topics/assembly-poses-and-positions.md#assembly-pose)
 - [Movement levels of components](../topics/movement-levels-of-components.md)
+- [The history of drag poses](../topics/the-history-of-drag-poses.md)

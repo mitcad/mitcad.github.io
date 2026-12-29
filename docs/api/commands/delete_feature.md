@@ -46,6 +46,7 @@ deleted (uids in timeline order).
 
 - [Commands › Timeline and parameters](../topics/commands.md#timeline-and-parameters)
 - [Queries](../topics/queries.md)
+- [What deleting several features takes](../topics/what-deleting-several-features-takes.md)
 - [Feature definitions › Assembly scope for Extrude Cut](../topics/feature-definitions.md#assembly-scope-for-extrude-cut)
 - [Feature definitions › Assembly scope for Extrude Cut › Whole bodies of other components in an automatic cut scope](../topics/feature-definitions.md#whole-bodies-of-other-components-in-an-automatic-cut-scope)
 - [Flexible subassemblies › Free parts of a flexible occurrence](../topics/flexible-subassemblies.md#free-parts-of-a-flexible-occurrence)

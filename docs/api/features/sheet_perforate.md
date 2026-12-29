@@ -54,7 +54,7 @@ Perforate cuts round holes on a grid through a sheet-metal body, as a developed 
 | `pattern` | `staggered` (default) or `square` grid |
 | `margin` | how far each hole's edge keeps from every edge, cut-out and bend tangent line (default: the diameter) |
 | `stationary` | the panel whose chart, developed with all bends, holds the grid (default: the sheet's lowest panel, as the Flat Pattern's) |
-| `outline.profiles` | optional: closed regions of one sketch on a flat face of the sheet, the field the holes fill; without it the whole sheet |
+| `outline.profiles` | optional: closed regions of one sketch on a flat face of the sheet (`r{t<n>}`: a whole text's letters), the field the holes fill; without it the whole sheet |
 
 The grid starts at the developed material's lower left corner (with an outline, the clipped outline's lower left), a margin and a radius in; a hole is kept where it lies on a panel, on no bend, and `margin` or more from every edge, cut-out and bend tangent line (with an outline, from its outer and inner loops too). The outline's profiles are clipped to the panels they lie on and follow those panels into the development. The holes are generated curves `g<k>` of the feature. The feature tells how many holes it cuts (`The perforation cuts <n> holes.`).
 

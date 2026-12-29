@@ -8,7 +8,7 @@ A query of [Symmetry Check](../topics/symmetry-check.md). Asked as `{"query": "s
 
 | Field | Type | Unit | Default | Required | Description |
 |---|---|---|---|---|---|
-| `bodies` |  |  |  |  | (every solid body at the marker when empty or left out) |
+| `bodies` |  |  |  |  | (every solid body at the marker but a [reference wing](../topics/wing-structure-ribs-and-spars-made-to-a-wing.md) when empty or left out) |
 | `mode` |  |  |  |  |  |
 | `references` |  |  |  |  |  |
 | `occurrences` |  |  |  |  | `tolerance` as above |

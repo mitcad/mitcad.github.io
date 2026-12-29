@@ -26,3 +26,4 @@ none
 - [Component libraries › Parts cut to length](../topics/component-libraries.md#parts-cut-to-length)
 - [The index of a library](../topics/the-index-of-a-library.md)
 - [Libraries for Pro and Enterprise subscribers](../topics/libraries-for-pro-and-enterprise-subscribers.md)
+- [Libraries for a newer MitCad](../topics/libraries-for-a-newer-mitcad.md)

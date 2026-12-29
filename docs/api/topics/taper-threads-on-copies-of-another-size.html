@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taper threads on copies of another size – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.98.0</span></header>
+<main>
+<h1 id="taper-threads-on-copies-of-another-size">Taper threads on copies of another size</h1>
+<p>A cosmetic tapering thread on a copy that a pattern makes in another size is listed by the <code>threads</code> query at the size the copy takes (an Rc 3/4 at 50 %: Rc 1/4), with its <code>start</code> and <code>end</code> where the copy's own cone was cut, over the whole face or a part of it. The name of the copy's cone tells how the cone came there:</p>
+<ul>
+<li><strong>Copied with its body</strong> (<code>F7:inst1(F4:thread_taper(F3:hole0.wall))</code>, a body patterned with a Size per Step or a <code>scale</code>): the cone was scaled with everything else. <code>start</code> and <code>end</code> keep their distances from the cone's apex times the factor, and <code>radius</code> is the original's times it.</li>
+<li><strong>Cut again on the copy</strong> (<code>F5:thread_taper(F5:inst1(F3:hole0.wall))</code>, a pattern or mirror of the hole and its Thread feature): the copy of the hole may have another diameter or depth, by a Size per Step or by a table pattern's row, and is then no image of the original. The pattern keeps each face it cuts such a cone into as it was before (<code>threaded_walls</code>, as a tapped hole keeps its own), and the thread is measured on that. The cone is that of the size the copy takes (<a href="../topics/thread-features-on-copies-of-another-size.html">Thread features on copies of another size</a>): on a hole built again as deep as the original it may meet the wall before the thread's end, and <code>end</code> is the thread's. Over the whole face, the end it starts at (<code>taper_from_end</code>) is the wide end of an internal cone, the narrow one of an external cone.</li></ul>
+<p>A copy of such a copy (its body mirrored or patterned after it) has that copy's span carried over. A copy of the original's size is listed as before.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.98.0.</footer>
+</body>
+</html>

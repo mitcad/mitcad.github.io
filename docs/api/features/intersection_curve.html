@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.97.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.98.0</span></header>
 <main>
 <h1 id="intersection_curve"><code>intersection_curve</code></h1>
 <p><code>intersection_curve</code> makes a 3D curve from two inputs, <code>first</code> and <code>second</code>.</p>
@@ -35,12 +35,12 @@
   }
 }</code></pre>
 <h2 id="in-the-reference">In the reference</h2>
-<p><code>intersection_curve</code> makes a 3D curve from two inputs, <code>first</code> and <code>second</code>. Each is either a chain of sketch curves in the form of a sweep's path (<code>{&quot;sketch&quot;, &quot;curves&quot;, &quot;chain&quot;}</code>, <a href="../topics/references-to-geometry.html#paths">Paths</a>, of a planar or a <a href="../topics/feature-definitions.html#3d-sketch-curves-as-paths">3D sketch</a>; a chain that does not branch) or faces and bodies (<code>{&quot;geometry&quot;: [...]}</code>, a list of <code>{&quot;body&quot;, &quot;face&quot;}</code> and <code>{&quot;body&quot;}</code> references, or one plane by itself). The pair decides what the curve is:</p>
+<p><code>intersection_curve</code> makes a 3D curve from two inputs, <code>first</code> and <code>second</code>. Each is either a chain of sketch curves in the form of a sweep's path (<code>{&quot;sketch&quot;, &quot;curves&quot;, &quot;chain&quot;}</code>, <a href="../topics/references-to-geometry.html#paths">Paths</a>, of a planar or a <a href="../topics/feature-definitions.html#3d-sketch-curves-as-paths">3D sketch</a>; a chain that does not branch) or faces and bodies (<code>{&quot;geometry&quot;: [...]}</code>, a list of <code>{&quot;body&quot;, &quot;face&quot;}</code> and <code>{&quot;body&quot;}</code> references, or one plane by itself), or, to be projected onto faces or bodies, the whole curve of a curve feature (<code>{&quot;feature&quot;: &quot;F4&quot;}</code>). The pair decides what the curve is:</p>
 <div class="table"><table>
 <thead><tr><th><code>first</code> and <code>second</code></th><th>The curve</th></tr></thead>
 <tbody>
 <tr><td>curves of two sketches</td><td>the 3D curve whose views along the two sketches' normals are the curves (<a href="../topics/feature-definitions.html#two-sketches-curves">below</a>)</td></tr>
-<tr><td>sketch curves and faces or bodies</td><td>the curves projected onto the faces or bodies, a Projected Curve (<a href="../topics/feature-definitions.html#projected-curve-sketch-curves-projected-onto-faces">below</a>)</td></tr>
+<tr><td>sketch curves or a curve feature's curve, and faces or bodies</td><td>the curves projected onto the faces or bodies, a Projected Curve (<a href="../topics/feature-definitions.html#projected-curve-sketch-curves-projected-onto-faces">below</a>)</td></tr>
 <tr><td>faces or bodies on both sides</td><td>where they meet (<a href="../topics/feature-definitions.html#faces-and-bodies-that-meet">below</a>)</td></tr>
 <tr><td>a plane and faces or bodies</td><td>where the plane cuts them (<a href="../topics/feature-definitions.html#a-planes-section">below</a>)</td></tr>
 </tbody></table></div>
@@ -58,18 +58,22 @@
  &quot;second&quot;: {&quot;sketch&quot;: &quot;F2&quot;, &quot;curves&quot;: [&quot;c1&quot;]}}</code></pre>
 <p>Each chain is swept along its own sketch's normal (a 3D sketch's: its support plane's normal), through the other chain's extent, and the curve is where the two surfaces cross. The two are curves of different sketches. Refused: sketches in parallel planes (<code>Sketch1 and Sketch2 lie in parallel planes: curves swept along the same normal cross in no curve</code>); no crossing (<code>the curves do not cross</code>).</p>
 <h4 id="projected-curve-sketch-curves-projected-onto-faces">Projected Curve: sketch curves projected onto faces</h4>
-<p>A chain of sketch curves (of a planar or a 3D sketch) as one input and faces or bodies as the other make a Projected Curve:</p>
+<p>A chain of sketch curves (of a planar or a 3D sketch) or a curve feature's curve as one input and faces or bodies as the other make a Projected Curve, along one direction or, with <code>normal</code>, normal to the faces:</p>
 <pre><code class="language-json">{&quot;type&quot;: &quot;intersection_curve&quot;,
  &quot;first&quot;: {&quot;sketch&quot;: &quot;F2&quot;, &quot;curves&quot;: [&quot;c1&quot;], &quot;chain&quot;: true},
  &quot;second&quot;: {&quot;geometry&quot;: [{&quot;body&quot;: &quot;F1.b0&quot;, &quot;face&quot;: &quot;F1:side0&quot;}]},
  &quot;direction&quot;: &quot;z&quot;, &quot;both_sides&quot;: false, &quot;flip&quot;: true}</code></pre>
+<pre><code class="language-json">{&quot;type&quot;: &quot;intersection_curve&quot;, &quot;first&quot;: {&quot;feature&quot;: &quot;F4&quot;},
+ &quot;second&quot;: {&quot;geometry&quot;: [{&quot;body&quot;: &quot;F1.b0&quot;, &quot;face&quot;: &quot;F1:side0&quot;}]},
+ &quot;normal&quot;: true}</code></pre>
 <ul>
-<li><strong>The curve.</strong> The chain is swept along the direction, far enough to pass through the faces and bodies from every point of the curves (as a split's tool sweeps), into a surface, and the surface is sectioned with the faces picked, or with the whole body where a body is picked. The pieces are joined into a curve (<code>joined_curve</code>'s rules and tolerance), which runs from its end nearer to where the chain starts. Where the direction meets the faces twice (both sides of a cylinder) the curve has a run on each (<a href="../topics/curves-in-several-runs.html">Curves in several runs</a>).</li>
-<li><strong><code>direction</code></strong> (optional, a reference): an axis, a straight edge or a sketch line (its direction), or a plane or a planar face (its normal), resolved as Emboss's projection direction. Absent: the sketch's normal (a 3D sketch's support plane's). A direction in a planar sketch's own plane is refused: &quot;the projection direction lies in the sketch's plane&quot;.</li>
+<li><strong>The curves</strong> are sketch curves in the form of a path, or <code>{&quot;feature&quot;: &quot;F4&quot;}</code>: the whole curve of a <a href="../topics/curve-features.html">curve feature</a> (a Blend Curve, a Composite Curve, a Curve on Face, another Projected Curve), in one run.</li>
+<li><strong>The curve along a direction.</strong> The chain is swept along the direction, far enough to pass through the faces and bodies from every point of the curves (as a split's tool sweeps), into a surface, and the surface is sectioned with the faces picked, or with the whole body where a body is picked. The pieces are joined into a curve (<code>joined_curve</code>'s rules and tolerance), which runs from its end nearer to where the chain starts. Where the direction meets the faces twice (both sides of a cylinder) the curve has a run on each (<a href="../topics/curves-in-several-runs.html">Curves in several runs</a>).</li>
+<li><strong><code>direction</code></strong> (optional, a reference): an axis, a straight edge or a sketch line (its direction), or a plane or a planar face (its normal), resolved as Emboss's projection direction. Absent: the sketch's normal (a 3D sketch's support plane's); a curve feature's curve has none and needs a <code>direction</code>. A direction in a planar sketch's own plane is refused: &quot;the projection direction lies in the sketch's plane&quot;.</li>
 <li><strong><code>both_sides</code></strong> (default true): false sweeps only along the direction, from where the curves lie. <strong><code>flip</code></strong> (default false) reverses the direction. Both are written only when they differ from the default.</li>
-<li><strong>Refusals</strong>, in words, naming no face: a direction, one side or a flip on an intersection curve that is no projection (<code>a direction, one side only or a flip is taken only when sketch curves are projected onto faces or bodies</code>); a plane as the faces (<code>sketch curves are projected onto faces or bodies, not onto a plane: pick the faces or bodies to project onto</code>); curves that miss the faces (<code>projected along the direction, the curves do not meet the faces or bodies</code>, one way: <code>project the other way, or both ways</code>); a result that branches.</li>
-<li><strong>The app.</strong> Solid › Create › Curves › Projected Curve (<code>solid.projected_curve</code>, after Intersection Curve; a repeat in the Surface tab's Curves group), app/COMMANDS.md &quot;Projected Curve&quot;.</li>
-<li>Projection along the faces' normals (the closest points) is not offered.</li></ul>
+<li><strong><code>normal</code></strong> (default false, written only when true): each point of the curves goes to the point of the faces and bodies nearest to it, along their normals, and not along one direction. The result follows the curves without the stretching a direction gives where a face turns away, runs as they do and is one curve in one run, within 1e-6 mm of the nearest points. It is in several pieces where it turns or changes its speed at once: over an edge between faces, at a corner of the curves. Over a sharp edge that stands out it runs along the edge while the curves are nearest to it. <code>direction</code>, <code>both_sides</code> and <code>flip</code> are refused with it.</li>
+<li><strong>Refusals</strong>, in words, naming no face: a direction, one side or a flip on an intersection curve that is no projection (<code>a direction, one side only or a flip is taken only when sketch curves are projected onto faces or bodies</code>); a plane as the faces (<code>sketch curves are projected onto faces or bodies, not onto a plane: pick the faces or bodies to project onto</code>); curves that miss the faces (<code>projected along the direction, the curves do not meet the faces or bodies</code>, one way: <code>project the other way, or both ways</code>); a result that branches; a curve feature without a <code>direction</code> or <code>normal</code>, and one beside a sketch or another curve feature (<code>a curve feature's curve is only projected onto faces or bodies</code>). With <code>normal</code>: a point of the curves with no nearest point along the faces' normals (<code>it lies past the faces' edges, or in the middle of a round face</code>; 0.01 mm past an edge is taken), a nearest point that jumps from one place on the faces to another, curves that fold back over themselves, and curves that come to one point.</li>
+<li><strong>The app.</strong> Solid › Create › Curves › Projected Curve (<code>solid.projected_curve</code>, after Intersection Curve; a repeat in the Surface tab's Curves group), app/COMMANDS.md &quot;Projected Curve&quot;.</li></ul>
 <h4 id="faces-and-bodies-that-meet">Faces and bodies that meet</h4>
 <p><code>first</code> and <code>second</code> may each be faces, surface bodies or solid bodies:</p>
 <pre><code class="language-json">{&quot;type&quot;: &quot;intersection_curve&quot;, &quot;first&quot;: {&quot;geometry&quot;: [{&quot;body&quot;: &quot;F5.b0&quot;}]},
@@ -78,6 +82,6 @@
 <h4 id="a-planes-section">A plane's section</h4>
 <p>An input of faces and bodies may instead hold one origin plane, construction plane or fixed plane by itself: <code>{&quot;geometry&quot;: [&quot;F9&quot;]}</code>, <code>{&quot;geometry&quot;: [&quot;xy&quot;]}</code>. It follows the plane and the bodies. Refused: a plane beside faces or bodies in one input, both inputs planes (<code>both inputs are planes, which meet in a straight line: cut faces or bodies with the plane, or make a construction axis where two planes meet</code>), a construction feature that is no plane; at evaluation a plane that cuts nothing (<code>the plane does not cut the faces or bodies: they have no curve in common</code>). Sketch Intersect is the way to put a section into a sketch.</p>
 </main>
-<footer>Generated from the sources of MitCad 0.97.0.</footer>
+<footer>Generated from the sources of MitCad 0.98.0.</footer>
 </body>
 </html>

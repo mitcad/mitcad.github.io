@@ -33,8 +33,11 @@ The fields as the reference lists them; a blank Required means it does not say.
 
 - [Queries](../topics/queries.md)
 - [Caches › Memory cache and diagnostics](../topics/caches.md#memory-cache-and-diagnostics)
+- [Libraries for a newer MitCad](../topics/libraries-for-a-newer-mitcad.md)
+- [Pipe ends](../topics/pipe-ends.md)
 - [Simulation studies](../topics/simulation-studies.md)
 - [Simulation studies: results read from the results folder](../topics/simulation-studies-results-read-from-the-results-folder.md)
 - [Simulation studies: propeller performance](../topics/simulation-studies-propeller-performance.md)
 - [Simulation studies: aerodynamics of an aircraft](../topics/simulation-studies-aerodynamics-of-an-aircraft.md)
 - [Simulation studies: parameters, kept results and ranges](../topics/simulation-studies-parameters-kept-results-and-ranges.md)
+- [Simulation studies: whose results they are](../topics/simulation-studies-whose-results-they-are.md)

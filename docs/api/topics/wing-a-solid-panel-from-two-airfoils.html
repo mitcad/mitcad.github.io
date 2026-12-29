@@ -7,10 +7,10 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.97.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.98.0</span></header>
 <main>
 <h1 id="wing-a-solid-panel-from-two-airfoils">Wing: a solid panel from two airfoils</h1>
-<p>A straight wing panel, solid, from a root and a tip airfoil: no sketch, no plane and no loft is made for it. The profiles are <a href="../topics/airfoils-in-a-sketch.html#an-airfoils-profile-values">the airfoils' own definition</a>, each a generated one or <a href="../topics/airfoils-in-a-sketch.html#an-airfoil-from-a-file">a file's</a>.</p>
+<p>A solid wing: one straight panel from a root and a tip airfoil, or <a href="../topics/wing-a-solid-panel-from-two-airfoils.html#a-wing-of-several-sections">several panels</a>, with a <a href="../topics/wing-a-solid-panel-from-two-airfoils.html#wingtips">wingtip</a> and <a href="../topics/wing-a-solid-panel-from-two-airfoils.html#both-halves-and-separate-bodies">both halves</a> when asked. No sketch, no plane and no loft is made for it. The profiles are <a href="../topics/airfoils-in-a-sketch.html#an-airfoils-profile-values">the airfoils' own definition</a>, each a generated one or <a href="../topics/airfoils-in-a-sketch.html#an-airfoil-from-a-file">a file's</a>.</p>
 <pre><code class="language-json">{&quot;type&quot;: &quot;wing&quot;, &quot;at&quot;: {&quot;face&quot;: &quot;xz&quot;, &quot;flip&quot;: true}, &quot;span&quot;: &quot;Span = 800 mm&quot;,
  &quot;root_chord&quot;: &quot;RootChord = 300 mm&quot;, &quot;tip_chord&quot;: &quot;RootChord * 0.6&quot;,
  &quot;sweep_angle&quot;: &quot;12 deg&quot;, &quot;dihedral_angle&quot;: &quot;5 deg&quot;,
@@ -28,7 +28,7 @@
 <thead><tr><th>Field</th><th>Unit</th><th>Meaning</th></tr></thead>
 <tbody>
 <tr><td><code>plane</code>, <code>center</code>, <code>at</code>, <code>links</code></td><td></td><td>where the <strong>root's quarter chord</strong> lies, as a <a href="../topics/feature-definitions.html#box-cylinder-cone-sphere-torus">cylinder's</a> base center; <code>center</code> is <code>[0, 0]</code> when left out</td></tr>
-<tr><td><code>span</code></td><td>length</td><td>from the root to the tip along the plane's normal; negative: against it. Not zero</td></tr>
+<tr><td><code>span</code></td><td>length</td><td>from the root to the tip along the plane's normal; negative: against it. Not zero. Required, unless the wing has <code>sections</code></td></tr>
 <tr><td><code>root_chord</code></td><td>length</td><td>the root's chord, above 0</td></tr>
 <tr><td><code>tip_chord</code></td><td>length</td><td>the tip's chord, above 0; left out: the root's</td></tr>
 <tr><td><code>sweep_angle</code></td><td>angle</td><td>of the quarter chord line; positive moves the tip towards the trailing edge. Less than 90° either way</td></tr>
@@ -38,7 +38,12 @@
 <tr><td><code>twist_axis_ratio</code></td><td>share of the chord</td><td>the point the incidence and the twist turn each chord about, 0 the leading edge, 1 the trailing edge; left out: 0.25, the quarter chord</td></tr>
 <tr><td><code>root_profile</code></td><td></td><td>the root's airfoil</td></tr>
 <tr><td><code>tip_profile</code></td><td></td><td>the tip's airfoil; left out: the root's, which it follows</td></tr>
-<tr><td><code>trailing_edge</code></td><td></td><td>of the whole panel: <code>standard</code> (left out), <code>sharp</code>, or <code>custom</code> with <code>thickness</code>, the same along the span</td></tr>
+<tr><td><code>trailing_edge</code></td><td></td><td>of the whole wing, but for a section with its own: <code>standard</code> (left out), <code>sharp</code>, or <code>custom</code> with <code>thickness</code>, the same along the span</td></tr>
+<tr><td><code>root_name</code></td><td></td><td>what the root's station is called; left out: Root</td></tr>
+<tr><td><code>sections</code></td><td></td><td><a href="../topics/wing-a-solid-panel-from-two-airfoils.html#a-wing-of-several-sections">the panels</a> of a wing with several, in place of <code>span</code>, <code>tip_chord</code>, <code>sweep_angle</code>, <code>dihedral_angle</code>, <code>twist_angle</code> and <code>tip_profile</code></td></tr>
+<tr><td><code>wingtip</code></td><td></td><td><a href="../topics/wing-a-solid-panel-from-two-airfoils.html#wingtips">how it ends</a>; left out: flat</td></tr>
+<tr><td><code>symmetry</code></td><td></td><td><code>half</code> (left out), <code>mirrored</code> (the other side of the plane) or <code>both</code></td></tr>
+<tr><td><code>bodies</code></td><td></td><td><code>joined</code> (left out), <code>halves</code> or <code>panels</code> (<a href="../topics/wing-a-solid-panel-from-two-airfoils.html#both-halves-and-separate-bodies">separate bodies</a>)</td></tr>
 <tr><td><code>operation</code>, <code>participants</code></td><td></td><td>as a cylinder's</td></tr>
 </tbody></table></div>
 <p>A profile is any of <a href="../topics/airfoils-in-a-sketch.html#an-airfoils-profile-values">the families</a> (<code>naca_five_digit</code>, <code>naca_six_series</code> and so on), the root's and the tip's each its own: <code>airfoil_profile</code> turns a designation such as <code>63A210</code> into the inputs to send here, and changes the family of a stored profile.</p>
@@ -56,7 +61,7 @@
 <tbody>
 <tr><td>its plane</td><td>parallel to the root's, <code>s · b</code> along the normal</td></tr>
 <tr><td>its quarter chord, before the incidence</td><td><code>x = s · abs(b) · tan Λ</code>, <code>y = s · abs(b) · tan Γ</code></td></tr>
-<tr><td>its chord</td><td>from the root's to the tip's, evenly</td></tr>
+<tr><td>its chord</td><td>from the root's to the tip's, evenly (along an ellipse: <a href="../topics/wing-a-solid-panel-from-two-airfoils.html#chord-distribution-of-a-panel">Chord distribution</a>)</td></tr>
 <tr><td>its incidence</td><td>the root's + <code>s</code> · twist, about the twist axis</td></tr>
 <tr><td>its shape</td><td>between the root's and the tip's section, each at its own size</td></tr>
 </tbody></table></div>
@@ -65,13 +70,142 @@
 <li><strong>Sweep is the quarter chord's</strong>, not the leading edge's.</li>
 <li>With another twist axis than the quarter chord the incidence moves the quarter chord off its line: the line above is the chords' at incidence 0.</li></ul>
 <p>The example's tip: chord 180 mm, quarter chord at x = 800 · tan 12° = 170.05 mm and y = 800 · tan 5° = 69.99 mm, incidence 2° − 3° = −1°.</p>
+<h2 id="a-wing-of-several-sections">A wing of several sections</h2>
+<p><code>sections</code> lists the panels from the root outwards. Each section is a panel and the station at the panel's outer end; its inner end is the section before it, or the root. Neighbors share their station, so no gap is left between panels of different dihedral, and a plane or a hole that refers to one panel's face stays there while the others change.</p>
+<pre><code class="language-json">{&quot;type&quot;: &quot;wing&quot;, &quot;at&quot;: {&quot;face&quot;: &quot;xz&quot;, &quot;flip&quot;: true}, &quot;root_chord&quot;: &quot;RootChord = 300 mm&quot;,
+ &quot;incidence_angle&quot;: &quot;2 deg&quot;,
+ &quot;root_profile&quot;: {&quot;type&quot;: &quot;naca_four_digit&quot;, &quot;camber_ratio&quot;: &quot;2 %&quot;,
+                  &quot;camber_position_ratio&quot;: &quot;40 %&quot;, &quot;thickness_ratio&quot;: &quot;12 %&quot;},
+ &quot;sections&quot;: [
+   {&quot;id&quot;: &quot;p1&quot;, &quot;name&quot;: &quot;Inner&quot;, &quot;span&quot;: &quot;400 mm&quot;, &quot;chord&quot;: &quot;RootChord&quot;},
+   {&quot;id&quot;: &quot;p2&quot;, &quot;name&quot;: &quot;Middle&quot;, &quot;span&quot;: &quot;350 mm&quot;, &quot;sweep_angle&quot;: &quot;6 deg&quot;,
+    &quot;sweep_reference_ratio&quot;: &quot;0 %&quot;, &quot;dihedral_angle&quot;: &quot;4 deg&quot;, &quot;chord&quot;: &quot;220 mm&quot;,
+    &quot;twist_angle&quot;: &quot;-1 deg&quot;},
+   {&quot;id&quot;: &quot;p3&quot;, &quot;name&quot;: &quot;Outer&quot;, &quot;station_name&quot;: &quot;Tip&quot;, &quot;span&quot;: &quot;250 mm&quot;,
+    &quot;sweep_angle&quot;: &quot;15 deg&quot;, &quot;dihedral_angle&quot;: &quot;8 deg&quot;, &quot;chord&quot;: &quot;120 mm&quot;,
+    &quot;incidence_angle&quot;: &quot;-1 deg&quot;,
+    &quot;profile&quot;: {&quot;type&quot;: &quot;naca_four_digit&quot;, &quot;camber_ratio&quot;: 0,
+                &quot;camber_position_ratio&quot;: 0, &quot;thickness_ratio&quot;: &quot;9 %&quot;}}],
+ &quot;wingtip&quot;: {&quot;type&quot;: &quot;rounded&quot;}, &quot;symmetry&quot;: &quot;both&quot;, &quot;operation&quot;: &quot;new_body&quot;}</code></pre>
+<div class="table"><table>
+<thead><tr><th>Field of a section</th><th>Unit</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>id</code></td><td></td><td><code>p1</code> to <code>p499</code>, each once. It names the section's parameters, faces and bodies and stays with it wherever it is in the list</td></tr>
+<tr><td><code>name</code>, <code>station_name</code></td><td></td><td>the panel's and the station's names; left out: Panel 2 and Station 2 after the id</td></tr>
+<tr><td><code>span</code></td><td>length</td><td>the panel's own, along the plane's normal. All spans have the same sign</td></tr>
+<tr><td><code>sweep_angle</code></td><td>angle</td><td>of the line through the chords' points at <code>sweep_reference_ratio</code>; left out: 0. Less than 90° either way</td></tr>
+<tr><td><code>sweep_reference_ratio</code></td><td>share of the chord</td><td>0 the leading edge, 1 the trailing edge; left out: 0.25</td></tr>
+<tr><td><code>dihedral_angle</code></td><td>angle</td><td>of the quarter chord line of this panel; left out: 0. Less than 90° either way</td></tr>
+<tr><td><code>chord</code></td><td>length</td><td>the station's; left out: that of the station before</td></tr>
+<tr><td><code>incidence_angle</code></td><td>angle</td><td>the station's own incidence, against the plane's x axis</td></tr>
+<tr><td><code>twist_angle</code></td><td>angle</td><td>or its incidence less that of the station before. A section has one of the two; with neither it has the incidence of the station before</td></tr>
+<tr><td><code>twist_axis_ratio</code></td><td>share of the chord</td><td>as the wing's, for this station; left out: the wing's</td></tr>
+<tr><td><code>profile</code></td><td></td><td><code>previous</code> (left out: that of the station before), <code>root</code>, or an airfoil of its own</td></tr>
+<tr><td><code>trailing_edge</code></td><td></td><td>as the wing's, for this station; left out: the wing's</td></tr>
+<tr><td><code>chord_distribution</code></td><td></td><td>how the panel's chord goes from its inner end to its outer end: <code>{&quot;type&quot;: &quot;linear&quot;}</code> (left out) or <code>{&quot;type&quot;: &quot;elliptical&quot;}</code>, <a href="../topics/wing-a-solid-panel-from-two-airfoils.html#chord-distribution-of-a-panel">below</a></td></tr>
+</tbody></table></div>
+<p>The slots of <code>p1</code> are those of a single panel (<code>span</code>, <code>tip_chord</code>, <code>sweep_angle</code>, <code>dihedral_angle</code>, <code>twist_angle</code>, <code>tip_profile.thickness_ratio</code>), so its parameters stay when the wing gets more sections. Every other value's slot is <code>sections[p2].chord</code>, <code>sections[p2].profile.thickness_ratio</code>, <code>sections[p1].incidence_angle</code>, <code>sections[p2].chord_distribution.start_ratio</code> and so on.</p>
+<p>Along each panel the chord (unless its distribution is elliptical), the incidence and the twist axis change evenly and the shape goes from one section to the next, as the table of <a href="../topics/wing-a-solid-panel-from-two-airfoils.html#the-wings-axes-and-signs">the axes and signs</a> says of a single panel.</p>
+<p><strong>Editing the sections.</strong> <code>edit_wing_sections</code> changes the list in one undo step and keeps the formulas, parameters and names of what it does not touch. Send a whole new list with <code>edit_feature</code> only to set values.</p>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;edit_wing_sections&quot;, &quot;uid&quot;: &quot;F1&quot;, &quot;op&quot;: &quot;split&quot;, &quot;section&quot;: &quot;p2&quot;, &quot;at_ratio&quot;: &quot;40 %&quot;}
+{&quot;cmd&quot;: &quot;edit_wing_sections&quot;, &quot;uid&quot;: &quot;F1&quot;, &quot;op&quot;: &quot;rename&quot;, &quot;section&quot;: &quot;p2&quot;, &quot;name&quot;: &quot;Aileron&quot;, &quot;station_name&quot;: &quot;Aileron End&quot;}
+{&quot;cmd&quot;: &quot;edit_wing_sections&quot;, &quot;uid&quot;: &quot;F1&quot;, &quot;op&quot;: &quot;copy_profile&quot;, &quot;section&quot;: &quot;p1&quot;, &quot;from&quot;: &quot;root&quot;}</code></pre>
+<div class="table"><table>
+<thead><tr><th><code>op</code></th><th>Other fields</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>add</code></td><td></td><td>a section outside the last one, with its span, chord and angles; its profile follows the last one's, its chord distribution is linear</td></tr>
+<tr><td><code>insert</code></td><td><code>section</code></td><td>a section before it: its panel is parted in the middle, the shape stays</td></tr>
+<tr><td><code>split</code></td><td><code>section</code>, <code>at_ratio</code> (left out: 50 %)</td><td>the panel in two at that share of its span from its inner end; the shape stays. <code>section</code> stays the outer part, the new section is the inner one</td></tr>
+<tr><td><code>remove</code></td><td><code>section</code></td><td>takes it away; the sections outside it move in. The next one takes over the airfoil and the chord it followed</td></tr>
+<tr><td><code>duplicate</code></td><td><code>section</code></td><td>a copy after it, with values of its own</td></tr>
+<tr><td><code>rename</code></td><td><code>section</code> (also <code>root</code>), <code>name</code>, <code>station_name</code></td><td>the names; an empty one brings the automatic name back</td></tr>
+<tr><td><code>move</code></td><td><code>section</code>, <code>to</code></td><td>its place in the order, 0 next to the root; every section keeps its airfoil and its chord</td></tr>
+<tr><td><code>copy_profile</code></td><td><code>section</code>, <code>from</code> (a section or <code>root</code>)</td><td>an airfoil of its own with the values of that station's</td></tr>
+<tr><td><code>reset_profile</code></td><td><code>section</code>, <code>profile</code> (<code>previous</code> or <code>root</code>)</td><td>follows that station's airfoil again</td></tr>
+</tbody></table></div>
+<p>A new section has the number after the highest one in the wing. A split station between two different airfoils gets the section that is there as a stored airfoil, as no designation names it. A span that is a formula stays one: <code>HalfSpan * 0.6</code> split at 25 % is <code>(HalfSpan * 0.6) * 0.25</code> and <code>(HalfSpan * 0.6) * 0.75</code>. What else in the wing uses the divided span or twist by its parameter keeps its value and its link: <code>Span / 4</code> becomes <code>(Span / 0.75) / 4</code>. The parts of a panel with an elliptical chord distribution get the <code>start_ratio</code> and the <code>end_ratio</code> of their parts of it, formulas where the panel had formulas. A split is refused while something outside the wing uses that parameter. A wing with a single panel gets <code>sections</code> with its first edit, its panel being <code>p1</code>.</p>
+<p>The answer has <code>section</code>, the one to go on with (the new one of <code>add</code>, <code>insert</code>, <code>split</code> and <code>duplicate</code>, the neighbor of a removed one, else the one edited), and <code>parameters</code>, <code>user_parameters</code>, <code>notes</code> and <code>warnings</code> as <code>edit_feature</code> has them. An edit that the wing cannot have (the last section removed, a split at 0 %, a field the edit does not take) is refused in words, and the design stays as it was.</p>
+<div class="table"><table>
+<thead><tr><th>Query</th><th>Fields</th><th>Answer</th></tr></thead>
+<tbody>
+<tr><td><code>wing_sections</code></td><td><code>def</code> (a definition not made yet, with its expressions) or <code>uid</code>, and the fields of <code>edit_wing_sections</code></td><td><code>def</code>, the definition after the edit, and <code>section</code>. What did not change is as it was given. With both, <code>uid</code> is the wing that <code>def</code> edits. Nothing changes in the design</td></tr>
+<tr><td><code>wing_info</code></td><td><code>uid</code> or <code>def</code>, or both as above</td><td>the numbers and lines below; for values that make no wing only <code>error</code>, a sentence, with <code>error_detail</code> and <code>places</code> where there are some</td></tr>
+</tbody></table></div>
+<pre><code class="language-json">{&quot;query&quot;: &quot;wing_sections&quot;, &quot;op&quot;: &quot;split&quot;, &quot;section&quot;: &quot;p1&quot;, &quot;at_ratio&quot;: &quot;50 %&quot;,
+ &quot;def&quot;: {&quot;type&quot;: &quot;wing&quot;, &quot;plane&quot;: &quot;xy&quot;, &quot;span&quot;: &quot;Span = 800 mm&quot;, &quot;root_chord&quot;: &quot;300 mm&quot;,
+         &quot;root_profile&quot;: {&quot;type&quot;: &quot;naca_four_digit&quot;, &quot;camber_ratio&quot;: 0,
+                          &quot;camber_position_ratio&quot;: 0, &quot;thickness_ratio&quot;: &quot;12 %&quot;},
+         &quot;operation&quot;: &quot;new_body&quot;}}
+{&quot;query&quot;: &quot;wing_info&quot;, &quot;uid&quot;: &quot;F1&quot;}</code></pre>
+<p><code>wing_info</code> answers in mm, mm² and radians:</p>
+<ul>
+<li><code>half_span</code> (the panels' spans together), <code>half_span_with_tip</code>, <code>wingspan</code> (from one end to the other with the wingtips; of a single half the same as <code>half_span_with_tip</code>) and <code>planform_area</code> (each panel's mean chord, along its chord distribution, times its span, of every half there is, without the wingtips);</li>
+<li><code>stations</code>, the root's first: <code>id</code> (<code>root</code> or the section's), <code>name</code>, <code>at</code> (its distance from the root's plane), <code>point</code> (its quarter chord before the incidence), <code>chord</code>, <code>incidence_angle</code>, <code>twist_angle</code> (against the station before; null at the root), <code>profile</code> (the airfoil's designation or its file's name; null when it has none) and <code>outline</code>;</li>
+<li><code>panels</code>: <code>id</code>, <code>name</code>, <code>start</code> and <code>end</code> (distances from the root's plane), <code>chord_distribution</code> (<code>linear</code> or <code>elliptical</code>), <code>outline</code> (a closed line round the panel: its inner section, trailing edge, outer section and leading edge) and <code>station</code> (the closed outline of its outer section);</li>
+<li><code>mirrored_panels</code> with both halves: the same of the mirrored one;</li>
+<li><code>tip_alignment</code> with an aligned wingtip: <code>chord_ratio</code> (the point of the chord), <code>line</code> (that point's line through the last panel and on to the tip's end, without the tip's own <code>offset</code>, <code>height</code> and <code>sweep_angle</code>) and <code>end_point</code> (where the tip has that point with them); of a wing with both halves the first one's.</li></ul>
+<p>The points are in the component's coordinates, the wing's plane taken at the timeline's marker. When the plane cannot be found, <code>error</code> says so beside the numbers and the points are null.</p>
+<h2 id="chord-distribution-of-a-panel">Chord distribution of a panel</h2>
+<p>With <code>{&quot;type&quot;: &quot;elliptical&quot;}</code> the chord follows an ellipse between the same two end chords: it leaves the wider end evenly and narrows ever faster towards the narrower one. With <code>cA</code> and <code>cB</code> the chords of the inner and the outer end and <code>s</code> the share of the panel's span, a panel that narrows outwards has the chord <code>√((1 − s²) cA² + s² cB²)</code>; one that widens is the same seen from its outer end.</p>
+<pre><code class="language-json">{&quot;id&quot;: &quot;p2&quot;, &quot;span&quot;: &quot;500 mm&quot;, &quot;chord&quot;: &quot;80 mm&quot;, &quot;chord_distribution&quot;: {&quot;type&quot;: &quot;elliptical&quot;}}
+{&quot;id&quot;: &quot;p3&quot;, &quot;span&quot;: &quot;250 mm&quot;, &quot;chord&quot;: &quot;40 mm&quot;,
+ &quot;chord_distribution&quot;: {&quot;type&quot;: &quot;elliptical&quot;, &quot;start_ratio&quot;: &quot;50 %&quot;, &quot;end_ratio&quot;: &quot;100 %&quot;}}</code></pre>
+<p><code>start_ratio</code> and <code>end_ratio</code> say which part of the ellipse the panel has: 0 % is its wide end and 100 % its narrow end. Both are given or neither, from 0 % to 100 % and different; left out, the panel has all of it. A split writes them, so that its two parts are the panel.</p>
+<p>The end chords, the stations' places and the line at <code>sweep_reference_ratio</code> stay where they are; the leading and the trailing edge bend by their distance from that line. No end is closed to a point: that is a <a href="../topics/wing-a-solid-panel-from-two-airfoils.html#wingtips">wingtip's</a>. The solid, the ribs and the spars all follow the bent edges.</p>
+<h2 id="wingtips">Wingtips</h2>
+<p><code>wingtip</code> goes on from the last station's whole outline. Its <code>extension</code> runs along the span and comes on top of the panels' spans. Every value may be left out.</p>
+<pre><code class="language-json">{&quot;type&quot;: &quot;wing&quot;, &quot;plane&quot;: &quot;xy&quot;, &quot;span&quot;: 400, &quot;root_chord&quot;: 200, &quot;tip_chord&quot;: 120,
+ &quot;root_profile&quot;: {&quot;type&quot;: &quot;naca_four_digit&quot;, &quot;camber_ratio&quot;: 0.02,
+                  &quot;camber_position_ratio&quot;: 0.4, &quot;thickness_ratio&quot;: 0.12},
+ &quot;wingtip&quot;: {&quot;type&quot;: &quot;raked&quot;, &quot;extension&quot;: &quot;40 mm&quot;, &quot;sweep_angle&quot;: &quot;40 deg&quot;,
+             &quot;chord_ratio&quot;: &quot;45 %&quot;, &quot;separate_body&quot;: true},
+ &quot;operation&quot;: &quot;new_body&quot;}</code></pre>
+<div class="table"><table>
+<thead><tr><th><code>type</code></th><th>Shape</th><th>Values</th></tr></thead>
+<tbody>
+<tr><td><code>flat</code></td><td>the plane end of the last panel</td><td></td></tr>
+<tr><td><code>beveled</code></td><td>the last panel goes on to a plane end at an angle</td><td><code>extension</code> (of its farthest point; left out: 10 % of the last chord), <code>rotation_angle</code> (positive: the upper edge is the longer; left out: 30°)</td></tr>
+<tr><td><code>rounded</code></td><td>from the upper to the lower surface in a half ellipse</td><td><code>extension</code> (where the section is thickest; left out: half that thickness)</td></tr>
+<tr><td><code>elliptical</code></td><td>the section shrinks along an ellipse to a point</td><td><code>extension</code> (left out: 25 % of the chord), <code>termination_ratio</code> (the point's place on the chord; left out: 50 %) or <code>alignment</code>, <code>offset</code> (moves it aft), <code>height</code> (moves it up)</td></tr>
+<tr><td><code>raked</code></td><td>a swept panel to a smaller end</td><td><code>extension</code> (left out: 25 % of the chord), <code>sweep_angle</code> (left out: 45°, with an <code>alignment</code> 0), <code>alignment</code>, <code>chord_ratio</code> (the end's chord over the station's; left out: 50 %), <code>height</code>, <code>rotation_angle</code> (the end's incidence less the station's), <code>leading_edge_radius</code>, <code>trailing_edge_radius</code> (the end's corners seen from above)</td></tr>
+<tr><td><code>pointed</code></td><td>straight lines to a point</td><td><code>extension</code> (left out: 50 % of the chord), <code>termination_ratio</code> or <code>alignment</code>, <code>offset</code>, <code>height</code>, as <code>elliptical</code></td></tr>
+</tbody></table></div>
+<p><code>separate_body</code> (not of <code>flat</code>) makes the tip a body of its own. The slots are <code>wingtip.extension</code>, <code>wingtip.sweep_angle</code> and so on.</p>
+<p><strong><code>alignment</code></strong> keeps the tip's end on the line that a point of the chord has in the last panel, gone on past its last station as seen from above. The end is the point of an <code>elliptical</code> or a <code>pointed</code> tip, and the point at the same share of a <code>raked</code> one's end chord; <code>flat</code>, <code>beveled</code> and <code>rounded</code> tips have no such point and refuse it.</p>
+<div class="table"><table>
+<thead><tr><th><code>alignment</code></th><th>The point of the chord</th></tr></thead>
+<tbody>
+<tr><td>left out</td><td>the tip is placed as above</td></tr>
+<tr><td><code>{&quot;type&quot;: &quot;leading_edge&quot;}</code></td><td>0 %</td></tr>
+<tr><td><code>{&quot;type&quot;: &quot;quarter_chord&quot;}</code></td><td>25 %</td></tr>
+<tr><td><code>{&quot;type&quot;: &quot;mid_chord&quot;}</code></td><td>50 %</td></tr>
+<tr><td><code>{&quot;type&quot;: &quot;trailing_edge&quot;}</code></td><td>100 %</td></tr>
+<tr><td><code>{&quot;type&quot;: &quot;custom&quot;, &quot;chord_ratio&quot;: &quot;30 %&quot;}</code></td><td>its <code>chord_ratio</code>, 0 % to 100 %</td></tr>
+</tbody></table></div>
+<pre><code class="language-json">{&quot;type&quot;: &quot;elliptical&quot;, &quot;extension&quot;: &quot;40 mm&quot;, &quot;alignment&quot;: {&quot;type&quot;: &quot;quarter_chord&quot;}}
+{&quot;type&quot;: &quot;raked&quot;, &quot;alignment&quot;: {&quot;type&quot;: &quot;custom&quot;, &quot;chord_ratio&quot;: &quot;TipLine = 30 %&quot;}, &quot;sweep_angle&quot;: &quot;10 deg&quot;}</code></pre>
+<p>It takes the place of <code>termination_ratio</code>: both together are refused. <code>offset</code> and <code>height</code> move the end from the line. A raked tip's <code>sweep_angle</code> is then measured from the line, positive aft, and is 0 when left out. The last station stays as it is, and the tip follows every change of the panel. The custom ratio's slot is <code>wingtip.alignment.chord_ratio</code>.</p>
+<h2 id="both-halves-and-separate-bodies">Both halves and separate bodies</h2>
+<p><code>symmetry</code> <code>both</code> makes the half that the spans give and its mirror image in the root's plane. Joined they are one solid without a wall at the root; <code>mirrored</code> makes only the other half.</p>
+<p><code>bodies</code> <code>halves</code> (only with <code>both</code>) gives each half a body, <code>panels</code> each panel. These and a wingtip's <code>separate_body</code> need the operation <code>new_body</code> or <code>new_component</code>, as several bodies are not joined to or cut from others.</p>
+<div class="table"><table>
+<thead><tr><th>Body</th><th></th></tr></thead>
+<tbody>
+<tr><td><code>&lt;feature&gt;.b0</code></td><td>the joined wing, or the first half</td></tr>
+<tr><td><code>b500000</code></td><td>the mirrored half</td></tr>
+<tr><td><code>b2</code>, <code>b500002</code></td><td>the panel <code>p2</code> and its mirrored one</td></tr>
+<tr><td><code>b499000</code>, <code>b999000</code></td><td>the separate wingtip and its mirrored one</td></tr>
+</tbody></table></div>
+<p>They are named after the feature and what they are (Wing1 Panel 2, Wing1 Wingtip (mirrored)) until renamed. When there are several, they are in a body folder with the wing's name, which follows a rename of the wing; a body you moved to another folder stays there.</p>
 <h2 id="the-wings-faces-and-accuracy">The wing's faces and accuracy</h2>
 <ul>
 <li><strong>Faces</strong>: <code>&lt;feature&gt;:upper</code>, <code>lower</code>, <code>trailing_edge</code> (none when it is sharp), <code>root</code> and <code>tip</code>, whatever the values are. What refers to them, a plane on the tip or a hole through the upper surface, follows every change of size, angle and profile. The leading edge is <code>E{&lt;feature&gt;:lower|&lt;feature&gt;:upper}</code>.</li>
-<li><strong>Accuracy</strong>: the surfaces are within 0.000 002 of the longer chord (0.0006 mm for 300 mm) of the profiles' fitted curves, which are within 0.000 002 of the chord of the exact airfoil. Without twist the surfaces are ruled, straight along the span; with it as many sections are made between the ends as that takes.</li>
+<li><strong>Faces of the other panels</strong> have the section's id: <code>upper(p2)</code>, <code>lower(p2)</code>, <code>trailing_edge(p2)</code>; those of <code>p1</code> have none. The mirrored half of a wing with both adds <code>m</code>: <code>upper(m)</code>, <code>upper(p2,m)</code>, <code>tip(m)</code>. <code>tip</code> is the wing's flat end, whichever section it is at. A joined wing with both halves has no <code>root</code>.</li>
+<li><strong>Faces of a wingtip</strong>: <code>wingtip_upper</code>, <code>wingtip_lower</code>, <code>wingtip_trailing_edge</code> and <code>tip</code> where it ends in a flat end; a rounded one's surface is <code>wingtip_side</code>. A separate panel's flat ends are <code>start(p2)</code> and <code>end(p2)</code>, a separate wingtip's inner one is <code>wingtip_base</code>.</li>
+<li><strong>Accuracy</strong>: the surfaces are within 0.000 002 of the longer chord (0.0006 mm for 300 mm) of the profiles' fitted curves, which are within 0.000 002 of the chord of the exact airfoil. Without twist and with a linear chord the surfaces are ruled, straight along the span; else as many sections are made between the ends as that takes.</li>
 <li><strong>Checked</strong>: the solid has exactly those faces and the panel's volume, or the feature fails.</li></ul>
-<p>Refused in words, and a parameter changed into one of these fails the feature with the same words: a span of 0 or under 0.02 mm, a chord of 0 or less, an angle beyond its limit, a twist axis off the chord, a profile or a trailing edge outside its ranges, a trailing edge that is not sharp and thinner than 0.000 002 of the wing's size (the diagonal of its box: 0.0018 mm for the panel above) or than 0.0002 mm (of a standard edge that is a 6A-series profile's, 0.0042 of its thickness: 0.076 mm on a 180 mm chord of 10 %), a panel twisted too far for its span (more than 64 sections), profiles so different that the surfaces cross between them, and one end sharp while the other is not (choose <code>sharp</code> or <code>custom</code>; a 6-series profile ends in a point by its definition).</p>
+<p>Refused in words, and a parameter changed into one of these fails the feature with the same words: a span of 0 or under 0.02 mm, a chord of 0 or less, an angle beyond its limit, a twist axis off the chord, spans to both sides, a section with both an incidence and a twist, one of the ratios of an elliptical chord distribution without the other, an <code>alignment</code> beside a <code>termination_ratio</code> or on a wingtip without a point, <code>span</code> beside <code>sections</code>, separate bodies with a join or a cut, a profile or a trailing edge outside its ranges, a trailing edge that is not sharp and thinner than 0.000 002 of the wing's size (the diagonal of its box: 0.0018 mm for the panel above) or than 0.0002 mm (of a standard edge that is a 6A-series profile's, 0.0042 of its thickness: 0.076 mm on a 180 mm chord of 10 %), a panel twisted too far for its span (more than 64 sections), profiles so different that the surfaces cross between them, one station sharp while another is not (choose <code>sharp</code> or <code>custom</code>; a 6-series profile ends in a point by its definition), and a beveled wingtip whose end would cut into the last panel, as it does with the default values on a section thicker than about 17 % (use a longer extension or a smaller angle).</p>
 </main>
-<footer>Generated from the sources of MitCad 0.97.0.</footer>
+<footer>Generated from the sources of MitCad 0.98.0.</footer>
 </body>
 </html>

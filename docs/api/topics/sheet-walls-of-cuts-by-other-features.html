@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.97.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.98.0</span></header>
 <main>
 <h1 id="sheet-walls-of-cuts-by-other-features">Sheet Walls of cuts by other features</h1>
 <p>An <code>extrude</code>, a <code>revolve</code> or a <code>combine</code> with the operation <code>cut</code>, and a <code>hole</code> (which always cuts), take <code>sheet_walls</code>, the walls they leave in a folded sheet's material.</p>
@@ -23,10 +23,10 @@
 <li>A Revolve with another operation and <code>sheet_walls</code> is refused (<code>only a cut chooses the walls it leaves in sheet metal</code>).</li></ul>
 <p><strong>In a bend</strong> (every cut that chooses its walls: Extrude, Combine, Hole, Revolve): <code>square</code> removes what the cutter took on either surface of the bend, as on a flat face: where one surface's loss holds the other's, that loss alone, else both. Both footprints are taken in the bend's developed coordinates (the angle times the neutral radius), so the rebuilt wall is radial through the thickness and no sliver of the bend's inner surface stays inside the cutter. Where the losses cannot be cut, the cut's warning gives the reason in the preview (<code>its walls cannot be made square to the sheet, so the body is no longer sheet metal: …</code>).</p>
 <p><strong>A cut without <code>sheet_walls</code></strong> (an <code>extrude</code> or <code>revolve</code> cut, a <code>combine</code> cut or a <code>hole</code> saved without the field) is cut square in the bends it crosses and keeps the cutter's walls elsewhere. When that leaves the sheet body without a valid sheet, the feature succeeds with a warning (status <code>warning</code>) that the panel's preview and the Timeline show: <code>the body is no longer sheet metal and has no Flat Pattern: &lt;reason&gt;</code>. Where the re-derived sheet is not the cut's result (the adapter's reason <code>the result is not the sheet's material changed through its thickness (…)</code>, with volumes), the reason is given in words in its place, in the warning and in the sheet's invalidation, and so in the Flat Pattern's diagnostic too: <code>the cut keeps the cutter's walls outside the bends, and they do not go through the sheet's thickness square to the material, so the sheet cannot be flattened; choose the Sheet Walls Square to Sheet to keep it sheet metal</code>. A reason the adapter already gives in words is kept as it is. Other features that replace a sheet body without <code>sheet_walls</code> (fillets, joins, moves, an import's stored bodies) say it in their own ways; a cut that keeps a valid sheet warns nothing.</p>
-<h2 id="rounded-and-bevelled-corners-of-a-lofted-flange-or-a-contour-roll">Rounded and bevelled corners of a lofted flange or a contour roll</h2>
+<h2 id="rounded-and-beveled-corners-of-a-lofted-flange-or-a-contour-roll">Rounded and beveled corners of a lofted flange or a contour roll</h2>
 <p>A <code>fillet</code> or a <code>chamfer</code> on an edge through the thickness of a lofted flange's flat facet or of a contour roll's flat region (a roll of its own) is re-derived as a cut: its faces stand square to the sheet, and the blank loses the rounded or bevelled corner (by the facet's map exactly, by the roll's map on a roll). Where the edge of such a face ends within the sheet's tolerance (0.1 nm) of the chart's edge, the cut is closed along the boundary without a line or a piece of no length.</p>
 <p><code>sheet_corner_round</code> and <code>sheet_corner_chamfer</code> take these corners too (<a href="../topics/sheet-process-profiles.html#corner-round-and-corner-chamfer-on-a-lofted-flange-or-a-contour-roll">Corner Round and Corner Chamfer on a lofted flange or a contour roll</a>).</p>
 </main>
-<footer>Generated from the sources of MitCad 0.97.0.</footer>
+<footer>Generated from the sources of MitCad 0.98.0.</footer>
 </body>
 </html>

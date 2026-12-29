@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.97.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.98.0</span></header>
 <main>
 <h1 id="sheet_rules"><code>sheet_rules</code></h1>
 <p>Sheet Rules: the fabrication values of sheet-metal bodies.</p>
@@ -61,6 +61,7 @@
 <tr><td><code>kerf</code></td><td>Optional: the cutting beam's width, mm, at least 0, default 0 (<a href="../topics/sheet-process-profiles.html">Sheet process profiles</a>).</td></tr>
 <tr><td><code>flute</code></td><td>Optional: the board's flute, for a crease table.</td></tr>
 <tr><td><code>standard_box</code></td><td>Optional: the options of the standard box the rules were made for (<a href="../topics/commands.html#add_standard_box"><code>add_standard_box</code></a>).</td></tr>
+<tr><td><code>manufacturing</code></td><td>Optional: what the shop can cut and bend, for the Manufacturing Check (<a href="../topics/limits-for-the-manufacturing-check.html">Limits for the Manufacturing Check</a>).</td></tr>
 </tbody></table></div>
 <p>Values: lengths must be finite and exceed the modelling tolerance, <code>1e-7 mm</code>; K must be finite in <code>[0,1]</code>; <code>kerf</code> and a <code>slit</code> bend relief's width and depth may be 0. The rule slots are <code>thickness</code>, <code>bend_radius</code>, <code>allowance.k</code>, <code>allowance.allowance</code>, <code>allowance.deduction</code>, <code>allowance.rows[i].thickness|allowance|deduction</code>, <code>allowance.slit_length|gap|pitch|slit_width</code>, <code>kerf</code> and the reliefs' <code>width</code> and <code>depth</code> (K unitless, the rest lengths). A wrong value fails with <code>invalid sheet rule &lt;slot&gt;: &lt;value&gt;</code>; a Rectangular or Round bend relief without a size fails in words (<a href="../topics/sheet-metal-bodies.html#bend-reliefs">Bend reliefs</a>), and a <code>slit</code> as the corner relief with <code>A corner relief is Rectangular, Round or Tear: the slit of a bend relief's Tear does not relieve a corner.</code> A <code>tear</code> bend relief is the rectangular slot of designs saved with it; commands refuse it for a relief they set (<a href="../topics/sheet-metal-bodies.html#bend-reliefs">Bend reliefs</a>).</p>
 <p><code>flange_corner_relief</code>: <code>add_feature</code> and <code>edit_feature</code> of <code>sheet_rules</code> set it to true unless the definition gives <code>false</code>. Rules saved without it keep their flange corners without that relief until the rules are edited. A Flange cuts the rules' corner relief at its corners with other bends only while it is true, and only when the rules' process is metal (or left out); the relief follows rule edits on recompute (<a href="../topics/feature-definitions.html#sheet_corner_relief"><code>sheet_corner_relief</code></a>). Imported designs set it to false and keep the file's corners. The walls of a flange on several edges still meet by their miters and corner gaps.</p>
@@ -85,6 +86,6 @@
 <p><strong>Unfold equation.</strong> <code>expression</code> is an expression of the parameter language (the expression rules) with three names: <code>thickness</code> and <code>radius</code> (lengths) and <code>angle</code> (the fold's angle, without its sign). Its result is the fold's flat length: a length, an angle times a length (an arc, so <code>angle * (radius + 0.44 * thickness)</code> is the K-factor 0.44 exactly), or a plain number in mm. It is checked when the command runs, by evaluating it for a sample fold (2 mm sheet, 2 mm radius, 90°): an expression that does not read, uses another name (&quot;the unfold equation uses “thicknes”: it may use thickness, radius and angle only&quot;) or gives no length is refused. A fold for which it gives 0 or less is refused in words. Rolled (curved) faces need a K-factor with either method.</p>
 <p><strong>In the application.</strong> Sheet Rules (and a Face's or Contour's own rules) offer <strong>Bend Table</strong> and <strong>Equation</strong> under <strong>Allowance</strong> (app/COMMANDS.md).</p>
 </main>
-<footer>Generated from the sources of MitCad 0.97.0.</footer>
+<footer>Generated from the sources of MitCad 0.98.0.</footer>
 </body>
 </html>

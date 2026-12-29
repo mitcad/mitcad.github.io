@@ -24,3 +24,4 @@ A command of [Commands › Timeline and parameters](../topics/commands.md#timeli
 ## Also described in
 
 - [Commands › Timeline and parameters › Feature names are not unique](../topics/commands.md#feature-names-are-not-unique)
+- [The name a feature takes by default](../topics/the-name-a-feature-takes-by-default.md)

@@ -116,7 +116,7 @@ What a held end meets (its `curve` or `point`) may be in another component than 
 ```
 
 - `links`: the body of the edges or of the vertex an end meets, read in its component and moved into the curve's coordinates.
-- `datum_links`: the sketch, 3D sketch, construction point or curve feature (`{"feature": "F3"}`) whose curve or point an end meets. Its curves and points are moved into the curve's coordinates by the link's placements (a sketch's or 3D sketch's pieces moved whole, a curve feature's as a linked Intersection Curve's; a sketch point, a construction point and a derived part's mount frame, linked by the part, as a construction feature's datum references).
+- `datum_links`: the sketch, 3D sketch, construction point or curve feature (`{"feature": "F3"}`) whose curve or point an end meets; a joint origin's point is its origin. Its curves and points are moved into the curve's coordinates by the link's placements (a sketch's or 3D sketch's pieces moved whole, a curve feature's as a linked Intersection Curve's; a sketch point, a construction point and a derived part's mount frame, linked by the part, as a construction feature's datum references).
 
 At each recompute the link's placements are read again, so the end follows the other component's curve when that curve changes and when its occurrence moves or turns (the place, the direction and the curvature vector moved together); the nearer end of the curve is chosen in the curve's coordinates. Without the link a sketch or curve feature of another component is refused (`… is in Rail; a feature of Root cannot use it`), and a body of another component fails the curve.
 

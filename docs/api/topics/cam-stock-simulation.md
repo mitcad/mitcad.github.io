@@ -5,6 +5,7 @@
 - The grid is an eighth of the smallest tool's diameter apart (at least 0.01 mm), coarser until it has at most `max_nodes` nodes (1 000 000 by default); what lies between nodes is not seen.
 - Heights are written to the micrometre as **runs**: pairs of a height (µm) and a count of nodes, row by row from the grid's `origin` (X first); in a snapshot a pair `0, -n` is `n` nodes unchanged since the one before.
 - The setup's bodies, meshed and seen from above on the same grid, are the **part**: the material left over it (`remaining`) is the stock's height less the part's at each node where the part is, a **gouge** the part's lowest height round a node less the stock's, and the material **beside** it the stock left where the part is not.
+- `loose_pieces`: the pieces of the stock that nothing holds after the last move simulated, of at least 25 mm²: material more than 0.02 mm above the stock's bottom that does not reach the edge of the stock before the cut. `size` and `at` (its middle) are in work coordinates along X and Y, within a step of the grid; `operation` is the first after which nothing held it. A warning: nothing is refused for them. A tab narrower than the grid's step can be missed, undercuts are not seen, and a piece that reaches the stock's edge is not told.
 - `alone`: also each operation run on its own from the uncut stock, its rapids that cut the stock (`rapid_cuts_alone`).
 
 The collision check of the spindle assembly takes the stock as cut by the same simulation unless its options ask for the stock before the cut (`"stock": "before_cut"`).

@@ -7,10 +7,10 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.97.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.98.0</span></header>
 <main>
 <h1 id="drafting_named_view"><code>drafting_named_view</code></h1>
-<p>Saves, edits or deletes a named view of a drawing's 2D drafting, one undo step: a window of the model space (or with sheet of that sheet's paper space, millimetres) saved under a name by its center and height (width the height when left out) or by two window corners, the view of that name saved again; rename, category, description and layer_state change a view; delete removes it. Restoring a view is the user's (View on the command line, the drawing panel): read the windows with drafting_named_views.</p>
+<p>Saves, edits or deletes a named view of a drawing's 2D drafting, one undo step: a window of the model space (or with sheet of that sheet's paper space, millimeters) saved under a name by its center and height (width the height when left out) or by two window corners, the view of that name saved again; rename, category, description and layer_state change a view; delete removes it. Restoring a view is the user's (View on the command line, the drawing panel): read the windows with drafting_named_views.</p>
 <p>A command of <a href="../topics/2d-drafting.html#drafting_named_view">2D drafting › 2D drafting: named views › <code>drafting_named_view</code></a>. Run as <code>{&quot;cmd&quot;: &quot;drafting_named_view&quot;, …}</code>.</p>
 <h2 id="fields">Fields</h2>
 <div class="table"><table>
@@ -74,6 +74,6 @@
 <ul>
 <li><code>drafting_named_view</code> <code>{drawing, name, sheet?, center?, height?, width?, window?, twist?, category?, description?, layer_state?, rename?, delete?}</code>, one undo step: with <code>center</code> and <code>height</code> (<code>width</code> the height when left out) or <code>window</code> (two opposite corners) it saves that window under the name, of the model space, or with <code>sheet</code> (from 0) of that sheet's paper space; a view of that name (any case) is saved again, keeping its handle, its details, its UCS and the groups it was read with (its twist too unless <code>twist</code> is given). Without a window it changes the view of that name: <code>rename</code>, <code>category</code>, <code>description</code>, <code>layer_state</code>; <code>delete</code> removes it. Answers the view as the query does (<code>deleted</code> with its name for a deletion). Refused in words: a name DXF's tables do not take (empty, over 255 letters, one of <code>&lt; &gt; / \ &quot; : ; ? * | , =</code> or backquote), a name another view has, the name of a 3D view the file keeps, both a window and a middle, a window of no size, a detail over 255 letters or of more than one line, a view that is not there.</li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.97.0.</footer>
+<footer>Generated from the sources of MitCad 0.98.0.</footer>
 </body>
 </html>

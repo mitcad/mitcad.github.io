@@ -1,6 +1,6 @@
 # `use_simulation_infill`
 
-Uses a print strength study's optimised infill in the design: its own print values and the wall loops chosen go into its body's print settings, and the zones become the body's Infill Zones feature (infill_zones), or replace those of the one it has. Slicer 3MF exports write the zones as modifier volumes. Needs current results of a study with infill set. One undo step.
+Uses a print strength study's optimized infill in the design: its own print values and the wall loops chosen go into its body's print settings, and the zones become the body's Infill Zones feature (infill_zones), or replace those of the one it has. Slicer 3MF exports write the zones as modifier volumes. Needs current results of a study with infill set. One undo step.
 
 A command of [Simulation studies: an optimized infill](../topics/simulation-studies-an-optimized-infill.md). Run as `{"cmd": "use_simulation_infill", …}`.
 
@@ -43,7 +43,7 @@ A print strength study with an `infill` part looks for the wall loops and the in
 
 | `infill` field | Value | Left out |
 |---|---|---|
-| `target` | the interior's mean density with the study's own wall loops, %; with the shell it is the mass budget | the study's infill density |
+| `target` | the interior's mean density with the study's own wall loops, %; with the shell it is the mass budget; or `lightest` ("Simulation studies: the lightest shape and the lightest print" below) | the study's infill density |
 | `levels` | the densities the zones are printed in, 2 to 5 | 3 |
 | `floor`, `cap` | the lowest and highest density, % | 10 and 70 |
 | `member_size` | the smallest member, mm: the filter's radius and the smallest zone follow it | twice the line width |

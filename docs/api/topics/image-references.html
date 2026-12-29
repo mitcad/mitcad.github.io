@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.97.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.98.0</span></header>
 <main>
 <h1 id="image-references">Image references</h1>
 <p>Images placed in the design to model from, such as a photo of a part or a scanned drawing: the browser's Images folder. An image reference keeps the image file's bytes (PNG, JPEG, BMP, WebP or HEIF, at most 32 MB and 32768 pixels on a side) embedded in the design, no path; it changes no geometry, and every command below is an undo step that recomputes nothing.</p>
@@ -17,7 +17,7 @@
 <li><strong>Its size</strong> is <code>scale</code>, the size of a pixel (mm). A new image takes the size its file states (PNG's <code>pHYs</code>, JPEG's JFIF density, BMP's pixels per metre), else 96 pixels to the inch; <code>width</code> (mm) sets the scale from the image's width instead.</li>
 <li><strong>Pixels</strong> are counted from the image's top left corner, <code>u</code> to the right and <code>v</code> down, <code>[0, 0]</code> to <code>[width, height]</code>.</li>
 <li><strong>Calibration</strong> scales the image about its first point so that two points are a typed distance apart: the first point stays where it is.</li>
-<li><strong>Display:</strong> <code>opacity</code> (0 to 1, a new image 0.5), its light bulb (<code>visible</code>), and <code>through</code>: drawn through the bodies (over them) instead of hidden behind them. The view never picks an image.</li>
+<li><strong>Display:</strong> <code>opacity</code> (0 to 1, a new image 0.5), its light bulb (<code>visible</code>), and <code>through</code>: drawn through the bodies (over them) instead of hidden behind them. The view never picks an image. <code>model_render</code> draws the images shown, and the decals, as the view does (&quot;Image references and decals&quot;).</li>
 <li><strong>HEIF</strong> (<code>.heic</code>, <code>.heif</code>): the file's primary image, a still image coded with HEVC (an <code>hvc1</code> item, or a <code>grid</code> or <code>iden</code> of <code>hvc1</code> tiles), 8 to 10 bits per channel, with or without an alpha plane. Its <code>pixels</code> are the image as it is shown: the <code>ispe</code> size, then the transformations in the file's order (<code>irot</code> turns a quarter or three swap the width and height, <code>clap</code> crops, rounded; <code>imir</code> mirrors), which the application's decoder applies too. A HEIF file states no pixel size (96 to the inch). Refused with the reason: AVIF (AV1), other codecs (<code>coded as 'jpeg'</code>), an image sequence without a still image, a protected item, more than 10 bits per channel, a file cut short. The model keeps the file's bytes as they are; decoding the pixels is the application's, with the operating system's decoder (app/COMMANDS.md, &quot;Image references&quot;), and its Insert › Image Reference embeds a HEIF file as a PNG file of the upright image (<code>data</code>), so that the design opens where no HEIF decoder is.</li>
 <li><strong>The <code>.f3d</code> import</strong> leaves canvases out (the stream decoder does not read their records or the images they keep).</li></ul>
 <div class="table"><table>
@@ -89,6 +89,6 @@
 <p>The sketch's <strong>Trace Image</strong> command (<code>sketch.trace_image</code>, app/COMMANDS.md &quot;Trace Image&quot;) previews the command with its panel's settings and keeps it on OK; the live piece of its magnetic path, from the last point to the pointer, is <code>image_reference_trace</code> with two <code>points</code>, <code>least_size</code> 0 and <code>constraints</code> false, read at each move of the pointer. The image decoded last is kept by its format and its file's SHA-256, so that tracing the same image again does not decode it again.</p>
 <p>Classes: both are the model's own.</p>
 </main>
-<footer>Generated from the sources of MitCad 0.97.0.</footer>
+<footer>Generated from the sources of MitCad 0.98.0.</footer>
 </body>
 </html>

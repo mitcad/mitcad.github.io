@@ -13,7 +13,8 @@ A query of [Parameters › Formula assistance](../topics/parameters.md#formula-a
 | `parameter` |  |  |  |  | (evaluates in that existing parameter's unit) |
 | `tokens_only` |  |  |  |  | and for an equation curve's formula `variable` |
 | `variable_value` |  |  |  |  |  |
-| `variable_unit` |  |  |  |  | (below) |
+| `variable_unit` |  |  |  |  |  |
+| `expression_units` |  |  |  |  | (below) |
 
 The fields as the reference lists them; a blank Required means it does not say.
 

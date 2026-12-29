@@ -32,7 +32,7 @@ Each polygon (a triangle or a convex piece of one) keeps its triangle's gradient
  "errors": {}}
 ```
 
-`triangles` are those turned to the eye, `polygons` those painted (more where some were cut in pieces, fewer where a hidden one was cut away whole), `hidden_shown` the sample points where a triangle behind the nearest one is painted last, `worst` the most by which it lies behind (view millimetres), `unpainted` the points no polygon paints.
+`triangles` are those turned to the eye (the pieces a section leaves of one, where it cuts it, count each), `polygons` those painted (more where some were cut in pieces, fewer where a hidden one was cut away whole), `hidden_shown` the sample points where a triangle behind the nearest one is painted last, `worst` the most by which it lies behind (view millimetres), `unpainted` the points no polygon paints.
 
 ## Shaded views without their edges
 

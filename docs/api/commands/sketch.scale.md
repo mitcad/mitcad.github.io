@@ -11,8 +11,8 @@ A command of [Sketch commands › Scaling a sketch](../topics/sketch-commands.md
 | `drawing_sketch` | object | mm |  | yes, or `sketch` | In place of sketch: a sketch under a drawing view, which the command edits as it edits a design sketch, in the sketch's own coordinates (true size, mm), changing nothing of the design; give either sketch or drawing_sketch, not both |
 | `factor` | number |  |  | yes | The factor |
 | `sketch` | string |  |  | yes, or `drawing_sketch` | The sketch (a planar sketch's uid); give either sketch or drawing_sketch, not both |
-| `angle` | number | rad |  | no | Radians, counter-clockwise: also turns the scaled geometry about the centre in the same edit, its horizontal and vertical constraints turned as a rotation turns them (0 when left out) |
-| `center` | string or array of number | mm |  | no | The centre; the sketch origin when left out: an existing point "p<n>", or [x, y] in mm (numbers: it is read once and cannot follow parameters) |
+| `angle` | number | rad |  | no | Radians, counter-clockwise: also turns the scaled geometry about the center in the same edit, its horizontal and vertical constraints turned as a rotation turns them (0 when left out) |
+| `center` | string or array of number | mm |  | no | The center; the sketch origin when left out: an existing point "p<n>", or [x, y] in mm (numbers: it is read once and cannot follow parameters) |
 | `copy` | boolean |  | `false` | no | Scales copies; the selection stays |
 | `dimensions` | one of `scale`, `keep` |  | `scale` | no | The driving lengths among them (dimensions, offset distances, pattern spacings): multiplied by the factor, or kept and the scaled geometry solved with them |
 | `entities` | array of string |  |  | no | The points, curves and texts to scale (p<n>, c<n>, t<n>); the whole sketch when left out |

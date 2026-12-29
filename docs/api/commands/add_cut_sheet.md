@@ -8,17 +8,21 @@ A command of [Cut sheets](../topics/cut-sheets.md). Run as `{"cmd": "add_cut_she
 
 | Field | Type | Unit | Default | Required | Description |
 |---|---|---|---|---|---|
-| `bodies` | array of string or object |  |  | no | The bodies it starts with as parts: each a body's uid or name, or {"body", "occurrence", "count"} with the occurrence path that places it and how many of it (the command's count when left out) |
+| `bodies` | array of string or object |  |  | no | The bodies it starts with as parts: each a body's uid or name, or {"body", "occurrence", "count", "grain"} with the occurrence path that places it, how many of it (the command's count when left out) and its grain (length, width or free; a BUILD panel's own, else free, when left out) |
 | `component` | string |  |  | no | The component (uid or name) |
 | `count` | integer |  |  | no | How many of each |
 | `cutting` | object |  |  | no | The plasma torch's settings of the cut sheet's grbl program; add_cut_sheet: each left out takes its default, edit_cut_sheet: each left out stays as it is |
+| `edge` | number or string | mm |  | no | The room from the sheet's edges when it is not gap; mm or an expression |
 | `flat` | boolean |  | `false` | no | Each body's Flat Pattern as its part (its developed blank, outline and bend lines) instead of a face's outline; a sheet-metal body only, and no face |
-| `gap` | number | mm |  | no | The room between nested parts and from the edges, mm; 5 when left out |
-| `height` | number | mm |  | no | The material's height, mm (default 300) |
-| `kerf` | number | mm |  | no | The cutting beam's width, mm (0 to 10): the export moves outer outlines out and holes in by half of it |
+| `gap` | number or string | mm |  | no | The room between two cuts and from the edges; as nested last when left out, else 5 mm; mm or an expression |
+| `grain` | one of `width`, `height` |  |  | no | Which way the material's grain runs; along the width by default |
+| `height` | number or string | mm |  | no | The material's height (default 300); mm or an expression |
+| `kerf` | number or string or null | mm |  | no | The width the cut takes away, mm (0 to 10; 0: none) or an expression, for every part; null: From Rules, each part's own Sheet Rules' kerf. Outer outlines are cut half of it outside, holes half of it inside |
 | `name` | string |  |  | no | Its name; default the next free one |
-| `nest` | boolean |  | `false` | no | The parts placed by simple automatic nesting |
-| `width` | number | mm |  | no | The material's width, mm (default 600) |
+| `nest` | boolean |  | `false` | no | The parts nested by their outlines; those that do not fit go on to further cut sheets of the same size |
+| `offcut` | object |  |  | no | The offcut the first sheet is cut from: a closed sketch profile without holes; further sheets are width by height |
+| `sheets` | integer |  |  | no | The most sheets the parts may take (an offcut not counted); as many as needed when left out |
+| `width` | number or string | mm |  | no | The material's width (default 600); mm or an expression |
 
 ## Example
 
@@ -47,9 +51,9 @@ A command of [Cut sheets](../topics/cut-sheets.md). Run as `{"cmd": "add_cut_she
 
 ## Result
 
-drawing, name, component, parts (their ids), warnings.
+drawing, name, component, parts (their ids), sheets (each cut sheet made with its drawing, name, how many parts it has and how much of it they cover), warnings.
 
-`drawing`, `name`, `component`, `parts` (their ids), `warnings`; undo step `Add CutSheet1`
+`drawing`, `name`, `component`, `parts` (their ids), `sheets` (as `nest_cut_sheet`'s), `warnings`; undo step `Add CutSheet1`
 
 ## In the reference
 
@@ -64,7 +68,6 @@ drawing, name, component, parts (their ids), warnings.
 
 - [Commands › add_flat_pack](../topics/commands.md#add_flat_pack)
 - [Commands › nest_cut_sheet](../topics/commands.md#nest_cut_sheet)
-- [Sheet process profiles › Kerf compensation of cut sheets](../topics/sheet-process-profiles.md#kerf-compensation-of-cut-sheets)
 - [Bills of Materials](../topics/bills-of-materials.md)
 - [Cut sheets](../topics/cut-sheets.md)
 - [Cut sheets › Flat Pattern parts, marks and tears](../topics/cut-sheets.md#flat-pattern-parts-marks-and-tears)

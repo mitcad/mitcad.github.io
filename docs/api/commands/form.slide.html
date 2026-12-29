@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>form.slide – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.98.0</span></header>
+<main>
+<h1 id="formslide"><code>form.slide</code></h1>
+<p>Slides a cage edge, or a chain or loop of edges that meet, over the faces beside it: each vertex goes that part of the way along its own edge leading away on the chosen side, so a loop on a curved cage follows the cage (Edit Form's Slide Edge). Faces, ids and creases stay. Refused when the edges branch or do not meet, or when a vertex has no edge or more than one leading away on that side.</p>
+<p>A command of <a href="../topics/form-an-edge-or-loop-slid-over-the-faces-beside-it.html">Form: an edge or loop slid over the faces beside it</a>. Run as <code>{&quot;cmd&quot;: &quot;form.slide&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>by</code></td><td>number</td><td></td><td></td><td>yes</td><td>The part of the way to the next edge: positive to the left of the first edge from a to b, seen from outside; negative to its right</td></tr>
+<tr><td><code>edges</code></td><td>array of array of integer</td><td></td><td></td><td>yes</td><td>The edges: one, or one chain or loop; the first one's direction says which side is which</td></tr>
+<tr><td><code>form</code></td><td>string</td><td></td><td></td><td>yes</td><td>The Form (its uid)</td></tr>
+<tr><td><code>preview</code></td><td>boolean</td><td></td><td><code>false</code></td><td>no</td><td>Nothing changes: the answer has the edited cage and its limit mesh (3 steps), for an editor's drag</td></tr>
+</tbody></table></div>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;by&quot;: 0.25,
+  &quot;cmd&quot;: &quot;form.slide&quot;,
+  &quot;edges&quot;: [
+    [
+      9,
+      10
+    ],
+    [
+      10,
+      11
+    ]
+  ],
+  &quot;form&quot;: &quot;F1&quot;
+}</code></pre>
+<h2 id="result">Result</h2>
+<p>moved; undo step Slide Edge in &lt;Form&gt;.</p>
+<p><code>moved</code>: the stored vertices that moved; undo step <code>Slide Edge in Form1</code></p>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li>Refused in words, with nothing changed:</li>
+<li>Refused when the edges branch or do not meet, or when a vertex has no edge or more than one leading away on that side.</li></ul>
+<h2 id="in-the-reference">In the reference</h2>
+<p><code>form.slide</code> moves an edge of a Form's cage, or a chain or loop of edges that meet, towards the next edges without a change of the cage's connectivity (Edit Form's Slide Edge):</p>
+<p>Refused in words, with nothing changed:</p>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;form.slide&quot;, &quot;form&quot;: &quot;F1&quot;, &quot;edges&quot;: [[9, 10], [10, 11]], &quot;by&quot;: 0.25}</code></pre>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/form-an-edge-or-loop-slid-over-the-faces-beside-it.html">Form: an edge or loop slid over the faces beside it</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.98.0.</footer>
+</body>
+</html>

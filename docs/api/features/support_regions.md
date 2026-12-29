@@ -64,7 +64,7 @@ A `support_regions` feature marks areas of a solid or mesh body as **support enf
 | `regions` | 1 to 100 regions, in order; a later region overrides an earlier one where they overlap |
 | `regions[].state` | `enforcer` or `blocker` |
 | `regions[].faces` | whole faces of the body by their names (they follow the design's changes as other features' faces do) |
-| `regions[].profiles` | sketch profiles (`{"sketch", "region"}`, of a sketch of the body's own component) projected along the sketch's normal onto the body |
+| `regions[].profiles` | sketch profiles (`{"sketch", "region"}`, of a sketch of the body's own component; `r{t<n>}` a whole text's letters) projected along the sketch's normal onto the body |
 
 A region needs faces, profiles or both; with both it takes what its profiles cover of its faces (a sketch profile projected onto a face). A profile covers the triangles of the body whose middles lie inside it seen along the sketch's normal and that the sketch's plane sees through it: nothing of the body lies between such a triangle and the plane. That is the side of the body facing the plane when the plane lies outside it (a circle sketched on or below the downward face of a part printed upright marks that face's area under it, not the faces above it), and the surfaces on both sides when the plane passes through the body. A triangle on the plane is seen, and hides those behind it; one standing across the plane is not seen.
 

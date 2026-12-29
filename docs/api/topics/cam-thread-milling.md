@@ -11,7 +11,7 @@ A Thread Milling cuts a thread in drilled holes or on round bosses with a thread
 ## A Thread Milling's kind
 
 - The thread, one of:
-  - nothing: the one the Hole feature of the picked holes gives (its size, hand and depth);
+  - nothing: the one the design has on the picked holes or bosses (its size, hand, start and depth; [The threads CAM reads from the design](../topics/the-threads-cam-reads-from-the-design.md));
   - `thread` `{standard, designation}`: a size of the thread table (`thread_sizes`);
   - `diameter` (the major diameter) and `pitch`, with `starts` (1).
 - `side` `inside` or `outside`; left out: outside when the pick is a boss's wall, else inside. `left_hand` true or false; left out: the hole's own thread's hand, else right.
@@ -31,7 +31,7 @@ Inputs are a Helical Bore's ([its holes](../topics/cam-helical-bore.md#a-helical
 
 ## What a Thread Milling refuses
 
-- A pick without a thread when none is given, holes of different threads, holes and bosses together, a taper pipe thread.
+- A pick without a thread when none is given (a copy at another size that no size of its thread's series suits says so), holes of different threads, holes and bosses together, a taper pipe thread.
 - A tool that is no thread mill, one as wide as the hole, one whose rows are of another pitch, one that sticks out less than the thread is deep, and one whose shank is as wide as the hole, or wider than the thread mill, and starts above less than that depth.
 - Holes not drilled, or a boss's surroundings not cut, by the setup's operations before it, unless `already_drilled`.
 - A narrower step above the thread, a round edge or a sketch circle without `depths.bottom`, a lathe setup.

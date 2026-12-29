@@ -1,6 +1,6 @@
 # Simulation studies: vibration
 
-A study of `kind` `vibration` tells how strongly its bodies shake and how large their stress gets while loads swing, or while the supports shake, over a range of frequencies; or what a random shaking of the supports does. The bodies, materials (with a density), supports, bonded contacts, point masses and mesh are the study's own, as a modal study's are.
+A study of `kind` `vibration`, **Vibration** in the app, tells how strongly its bodies shake and how large their stress gets while loads swing, or while the supports shake, over a range of frequencies (a harmonic response); or what a random shaking of the supports does (a random vibration). The bodies, materials (with a density), supports, bonded contacts, point masses and mesh are the study's own, as a modal study's are.
 
 ```json
 {"cmd": "add_simulation_study", "kind": "vibration", "bodies": ["Bracket"],

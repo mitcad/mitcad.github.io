@@ -59,6 +59,6 @@ The kernel builds each face's band at once over the developed face: the faces of
 - A band that ends inside the face (Full Length off, or a face that runs on into a chamfer or a cone from its edge) is built at once too: the teeth's tops end on the edge of the face going on, which is split at their ends, so the tops and that face share the arcs between; each groove ends in a flat wall (named `knurl_end_low` or `knurl_end_high`) between the groove's flanks and the arc between two tops.
 - Only where an end meets the body otherwise (no single flat face across the axis there) is the knurled band, closed by planar ends and a core cylinder, glued in the ring's place.
 - A crossed knurl's cells are placed along the axis so that no corner lies near a band's end (no slivers).
-- Material under the face that is not whole all round the band (a flat, a cross hole, a wall thinner than the knurl is deep) is refused.
+- Material under the face that is not whole all round the band (a flat, a cross hole, a wall thinner than the knurl is deep) is refused: the volume the ring's cut took must be the whole ring's, within 1e-5. It is measured on the faces the cut changed (`changed_volume`), so nothing elsewhere on the body, a modelled thread on a stud say, takes part.
 
 The bodies keep their ids; the knurl's faces are `<feature>:knurl(<face>)#k`, the grooves' end walls `<feature>:knurl_end_low(<face>)` and `<feature>:knurl_end_high(<face>)`. The feature's tool (the preview) is the knurled bands.

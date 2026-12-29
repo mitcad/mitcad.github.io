@@ -9,7 +9,7 @@ A command of [Library textures](../topics/library-textures.md). Run as `{"cmd": 
 | Field | Type | Unit | Default | Required | Description |
 |---|---|---|---|---|---|
 | `appearance` | string |  |  | yes | The library appearance (the appearances query lists its online_texture) |
-| `texture` | object or null | mm or rad |  | no | The texture, or null for none: an image repeated over the body (path, or data: the image's bytes as base64 with path the file's name), size [width, height] in mm (default [100, 100]), rotation (radians), projection, and the set's other maps (normal, roughness, metalness, occlusion, displacement: each {path or data, channel, factor}; the displacement map's amount in mm, default 0.5), source, and tint (a colour multiplying the image's); path may be left out when another map has an image |
+| `texture` | object or null | mm or rad |  | no | The texture, or null for none: an image repeated over the body (path, or data: the image's bytes as base64 with path the file's name), size [width, height] in mm (default [100, 100]), rotation (radians), projection, and the set's other maps (normal, roughness, metalness, occlusion, displacement: each {path or data, channel, factor}; the displacement map's amount in mm, default 0.5), source, and tint (a color multiplying the image's); path may be left out when another map has an image |
 
 ## Example
 

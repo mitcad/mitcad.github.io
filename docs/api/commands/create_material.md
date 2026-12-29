@@ -17,6 +17,7 @@ A command of [Materials](../topics/materials.md). Run as `{"cmd": "create_materi
 | `filament` | object |  |  | no | Print Filament values by key in the key map's JSON form (model_reference {"query": "print_keys"}); in edit_material a key's null removes it |
 | `id` | string |  |  | no | create: its id (the next free custom<n> when left out); edit: the material changed (needed: the API refuses an edit without it) |
 | `library` | one of `user`, `project` |  |  | no | user or project: the command works on that library's item instead of the design's material (base is read-only) |
+| `machining` | object or null |  |  | no | How it is cut (null: not set): what it cuts like, and cutting values of its own, which go over the shop's and MitCad's |
 | `name` | string |  |  | no | Its name (Material <n> when left out on create) |
 | `origin` | object or null |  |  | no | The library item it was copied from, {library, id, version, declined} (null: none) |
 | `project` | string |  |  | no | The project's folder, when the design is in one (the project library's place) |
@@ -63,3 +64,4 @@ id (with library also library, version, path, warnings).
 - [A filament's colour is its appearance](../topics/a-filaments-colour-is-its-appearance.md)
 - [Materials › A body's appearance and its material](../topics/materials.md#a-bodys-appearance-and-its-material)
 - [Material properties](../topics/material-properties.md)
+- [What a material cuts like](../topics/what-a-material-cuts-like.md)

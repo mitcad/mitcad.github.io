@@ -34,3 +34,4 @@ drawing, view, shown (how many choices).
 ## Also described in
 
 - [Hidden lines and center marks in drawing views](../topics/hidden-lines-and-center-marks-in-drawing-views.md)
+- [Hide one edge of a view](../topics/hide-one-edge-of-a-view.md)

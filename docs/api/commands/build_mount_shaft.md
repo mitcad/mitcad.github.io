@@ -1,6 +1,6 @@
 # `build_mount_shaft`
 
-Mounts a component as a shaft into a hole of any body of the design: its round face (or its shaft mount frame) goes coaxially into the hole's round wall or rim, its tip into the hole from the side the hole opens on, flush with the mouth at depth 0. One joint in the Build host (revolute by default, rigid with an angle about the axis); nothing is cut. A component mounted as a shaft already is mounted again (its edit), its shaft and hole kept when left out. One undo step.
+Mounts a component as a shaft into a hole of any body of the design: its round face (or its shaft mount frame) goes coaxially into the hole's round wall or rim, its tip into the hole from the side the hole opens on, flush with the mouth at depth 0. One joint in the Build host (revolute by default, rigid with an angle about the axis); nothing is cut. A component mounted as a shaft already is mounted again (its edit), its shaft and hole kept when left out. With series it joins the operation of another mounted component (build_mounts' operation), which the timeline shows as one cell. One undo step.
 
 A command of [Mount Component: a shaft into a hole](../topics/mount-component-a-shaft-into-a-hole.md). Run as `{"cmd": "build_mount_shaft", …}`.
 
@@ -16,6 +16,7 @@ A command of [Mount Component: a shaft into a hole](../topics/mount-component-a-
 | `hole` | object |  |  | no | The hole: {"occurrence" (the path from the Build host to the hole's component, "" for the host's own bodies), "geometry" (the hole's round face, its rim or the joint origin of its mount frame) or "frame" (the name of its mount frame), "point" (the click in the Build host, which picks the end of a hole open at both ends)}; an edit keeps its record's when left out |
 | `joint` | one of `revolute`, `rigid` |  |  | no | revolute (the shaft turns freely about its axis, the default) or rigid |
 | `point` | array of number |  |  | no | The preview's only; the command refuses it |
+| `series` | string |  |  | no | A component mounted by Mount Component (uid or name) whose operation this mount joins, on a profile or as a shaft; a shaft that is in it already stays one mount of it |
 | `shaft` | object |  |  | no | The shaft's round face on the component ({"body", "face"}); left out: its shaft mount frame, or in an edit the face its record keeps |
 
 ## Example
@@ -36,6 +37,18 @@ A command of [Mount Component: a shaft into a hole](../topics/mount-component-a-
     "body": "F4.b0",
     "face": "F4:side0"
   }
+}
+```
+
+```json
+{
+  "cmd": "build_mount_shaft",
+  "component": "Pin",
+  "hole": {
+    "frame": "bore",
+    "occurrence": "Block:1"
+  },
+  "series": "Rod"
 }
 ```
 
@@ -60,3 +73,4 @@ as `build_mount`'s: `component`, `occurrence`, `joint`, empty `points`, `holes` 
 - [Mount Component](../topics/mount-component.md)
 - [Mount Component: a shaft into a hole](../topics/mount-component-a-shaft-into-a-hole.md)
 - [Placing on a hole frame](../topics/placing-on-a-hole-frame.md)
+- [The mounts of one operation](../topics/the-mounts-of-one-operation.md)

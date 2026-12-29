@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Living Hinge – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.98.0</span></header>
+<main>
+<h1 id="living-hinge">Living Hinge</h1>
+<pre><code class="language-json">{&quot;type&quot;: &quot;living_hinge&quot;, &quot;profiles&quot;: [{&quot;sketch&quot;: &quot;F2&quot;, &quot;region&quot;: &quot;r{c1[c4,c2],c2[c1,c3],c3[c2,c4],c4[c3,c1]}&quot;}],
+ &quot;slit_length&quot;: &quot;20 mm&quot;, &quot;gap&quot;: &quot;3 mm&quot;, &quot;pitch&quot;: &quot;1.5 mm&quot;, &quot;slit_width&quot;: &quot;0.2 mm&quot;,
+ &quot;through_all&quot;: true, &quot;angle&quot;: &quot;90 deg&quot;}
+{&quot;type&quot;: &quot;living_hinge&quot;, &quot;profiles&quot;: [{&quot;sketch&quot;: &quot;F2&quot;, &quot;region&quot;: &quot;r{c1[c4,c2],c2[c1,c3],c3[c2,c4],c4[c3,c1]}&quot;}],
+ &quot;slit_length&quot;: 20, &quot;gap&quot;: 3, &quot;pitch&quot;: 2, &quot;slit_width&quot;: 0.8, &quot;depth&quot;: 2, &quot;direction&quot;: &quot;symmetric&quot;,
+ &quot;anchor&quot;: {&quot;sketch&quot;: &quot;F2&quot;, &quot;point&quot;: &quot;p9&quot;}, &quot;edge_slits&quot;: &quot;shorten&quot;, &quot;margin&quot;: 1, &quot;targets&quot;: [&quot;F1.b0&quot;]}</code></pre>
+<p>Rows of staggered slits cut through a flat plate inside the closed profiles of a sketch, so that the plate bends there. The slits are in the body, which stays flat: a part to print, or to cut as it is. A <a href="../topics/sheet-process-profiles.html#kerf-bends-living-hinges">kerf bend</a> bends a laser sheet's plate instead and has its slits in the Flat Pattern only, and Kerf Cuts (manufacturing.md) cuts grooves part of the way into a board. The application's command is Living Hinge in Solid › Modify, after Bend Again (app/command-notes/living-hinge.md).</p>
+<div class="table"><table>
+<thead><tr><th>Field</th><th></th></tr></thead>
+<tbody>
+<tr><td><code>profiles</code></td><td>The area: regions of one planar sketch, read as <a href="../topics/cell-grid.html">Cell Grid</a>'s field: a loop inside a profile is kept clear, profiles side by side are one area.</td></tr>
+<tr><td><code>slit_length</code>, <code>slit_width</code></td><td>A slit from tip to tip, and its width, &gt; 0; its ends are round.</td></tr>
+<tr><td><code>gap</code></td><td>The material between two slits of a row, &gt; 0.</td></tr>
+<tr><td><code>pitch</code></td><td>Between the centre lines of two rows, more than <code>slit_width</code>.</td></tr>
+<tr><td><code>through_all</code>, <code>depth</code></td><td>Through every target, both ways from the sketch, or a depth &gt; 0.</td></tr>
+<tr><td><code>direction</code></td><td>Which way a depth goes: <code>negative</code> (default, into the face a sketch lies on), <code>positive</code> (along the sketch's normal) or <code>symmetric</code> (the depth to each side).</td></tr>
+<tr><td><code>angle</code></td><td>The slits' direction from the sketch's x axis; default 0. The plate bends about lines along the slits. (The panel gives the direction of the area's longer side.)</td></tr>
+<tr><td><code>anchor</code></td><td>A point (as Cell Grid's <code>anchor</code>) a slit's middle sits on, projected onto the sketch's plane; none: the slits are centred on the area.</td></tr>
+<tr><td><code>edge_slits</code></td><td>What happens at the plate's own edge, below: <code>run_out</code> (default), <code>shorten</code>, <code>whole</code>.</td></tr>
+<tr><td><code>margin</code></td><td>The least material between a slit and the area's edges, the loops kept clear and the plate's edge where no slit runs out, mm, from 0 (default).</td></tr>
+<tr><td><code>targets</code></td><td>The bodies cut; none: every body the slits reach. A target they do not reach is a warning.</td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>The lattice.</strong> Rows lie <code>pitch</code> apart, as many as fit across the area with half a slit's width and the margin at either side, <code>floor((V - slit_width - 2 margin) / pitch) + 1</code> over an area <code>V</code> wide, centred on it. Along a row the slits' middles lie <code>slit_length + gap</code> apart, and each row is shifted half of that from its neighbours.</li>
+<li><strong>The edges.</strong> An edge of the area inside the plate and a loop kept clear end a slit half its width and the margin before them. At the plate's own edge, of two neighbouring rows the one whose slit's middle is nearer the edge runs out through it (<code>run_out</code>), and the other keeps <code>min(gap / 2, pitch - slit_width)</code>, or the margin where that is more, so that no strip hangs by one end. <code>shorten</code> runs no slit out and <code>whole</code> keeps the slits that need no change only; both leave a solid border along the edge, which keeps the plate from bending: a warning. A piece shorter than the gap is left out. No slit runs out through an edge at a flat slant to it.</li>
+<li><strong>The plate's edge</strong> is its outline halfway between its two flat faces parallel to the sketch; of a body of several levels, or of several bodies, the outline of all of them together.</li>
+<li><strong>One operation.</strong> The slits are swept as one tool and cut once. The bodies keep their ids; the input shapes are not changed. The plate has to stay as many pieces as it was: a hinge that would cut one off is refused.</li>
+<li><strong>Names.</strong> A slit's faces are named by its row and its place along it, counted from the area's middle (or the anchor), as <code>cell_grid</code>'s cells are, so that a longer or wider area keeps the names of the slits it had.</li>
+<li><strong>What it says.</strong> The remarks (<code>remarks</code> of the preview, the <code>timeline</code> and the <code>feature</code> query): <code>95 slits (rows: 27, whole: 41, shortened: 26, run out: 28)</code> (<code>1 slit (rows: 1, …)</code> for one), and where the slits go through a plate of one thickness <code>t</code>, <code>the slits close at an inside radius of 9.75 mm and an angle of 206.3°</code>: the radius <code>t pitch / (2 slit_width) - t / 2</code> at which the two sides of a slit meet, and the angle <code>2 rows slit_width / t</code> they all close at. That is the slits' geometry, not what the material takes.</li>
+<li><strong>The most slits</strong> in one feature is 1000, as Cell Grid's cells (<code>MAX_SLITS</code>); more are refused with their number before anything is cut.</li>
+<li><strong>Sheet metal.</strong> In a sheet metal part the slits are an ordinary cut's openings: they are in its Flat Pattern. Slits that a Flat Pattern cannot hold (a depth that does not go through) are refused with the reason.</li>
+<li><strong>Refused in words</strong>: a slit length, width or gap of 0 or less, a pitch not over the slit width, a slit not longer than wide, a negative margin, an area with no room for one slit, a sketch on a curved face, a body without flat faces parallel to the sketch. Slits not longer than the gap are a warning: the rows do not overlap and the plate hardly bends.</li></ul>
+<p><strong>On a cut sheet</strong> a slit no wider than the sheet's <code>kerf</code> is cut in one pass: <a href="../topics/cut-sheets.html#kerf-compensation-on-cut-sheets">Kerf compensation on cut sheets</a>.</p>
+<p>The <code>.solidcraft</code> import maps the file's <code>living_hinge</code> to it (solidcraft.md).</p>
+</main>
+<footer>Generated from the sources of MitCad 0.98.0.</footer>
+</body>
+</html>

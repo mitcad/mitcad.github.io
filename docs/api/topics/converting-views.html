@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Converting views – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.98.0</span></header>
+<main>
+<h1 id="converting-views">Converting views</h1>
+<p>A projected view may be made a base view of its own, and a base view a projected view of another view, with everything on it kept:</p>
+<div class="table"><table>
+<thead><tr><th>Command</th><th>Fields</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>convert_drawing_view</code></td><td><code>drawing</code>, <code>view</code>, <code>to</code>: <code>&quot;base&quot;</code> (a projected view) or <code>&quot;projected&quot;</code> (a base view), then with <code>parent</code>: the view on the same sheet it is to come from</td><td><code>drawing</code>, <code>view</code>, <code>type</code>; to projected also <code>parent</code> and <code>side</code></td></tr>
+</tbody></table></div>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;convert_drawing_view&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;view&quot;: 2, &quot;to&quot;: &quot;base&quot;}
+→ {&quot;drawing&quot;: &quot;D1&quot;, &quot;view&quot;: 2, &quot;type&quot;: &quot;base&quot;}
+{&quot;cmd&quot;: &quot;convert_drawing_view&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;view&quot;: 3, &quot;to&quot;: &quot;projected&quot;, &quot;parent&quot;: 1}
+→ {&quot;drawing&quot;: &quot;D1&quot;, &quot;view&quot;: 3, &quot;type&quot;: &quot;projected&quot;, &quot;parent&quot;: 1, &quot;side&quot;: &quot;right&quot;}</code></pre>
+<p>One undo step: <code>Convert view 2 of Drawing1 to a base view</code>, <code>Convert view 3 of Drawing1 to a projected view</code>. The view keeps its id, what it draws, its label, annotations, sketches, local sections, line styles, center marks and settings, and the views projected, sectioned or detailed from it.</p>
+<p><strong>To a base view.</strong> The view looks where it looked (<code>direction</code>: the standard view's name where it is one, else <code>toward_eye</code> and <code>x_axis</code>), at its place and with its <code>rotation</code>. What it took from its parent becomes its own: scale with its notation, style, subject, explode view, frame and inherited breaks (<code>inherit_breaks</code> off). Its old parent and that view's other views stay as they were; deleting the old parent no longer deletes it.</p>
+<p><strong>To a projected view.</strong> Allowed where a view projected from <code>parent</code> to one side, by the sheet's projection method, would look the same way and turned the same on the sheet, and where both show the same: the subject, the explode view and the frame. The view moves onto its parent's line, with the views from it: to the same y on the right or left, to the same x above or below; a view from a corner stays where it is. It stays on the side of its parent where it stands. From then on it moves with its parent (<code>aligned</code>). Its scale and style stay its own where they differ from the parent's, else it takes the parent's. Its breaks stay its own: <code>inherit_breaks</code> is off. The view and those from it come after <code>parent</code> in the sheet's order.</p>
+<p>Refused in words, the drawing unchanged:</p>
+<ul>
+<li>a view that is not a projected view (to base) or not a base view (to projected);</li>
+<li><code>parent</code> left out, the view itself, on another sheet, or one of the views that come from the view;</li>
+<li>a view that looks another way than every view projected from <code>parent</code>, or the same way but turned otherwise on the sheet: its direction is never changed;</li>
+<li>two views that show different things;</li>
+<li>a view of a Flat Pattern, of the model space or of a linked design's drawing, and a cut sheet's components.</li></ul>
+<p>A design file has a view's <code>given_direction</code> only where a conversion would otherwise change how dimensions on a view along no axis of the model are measured; the view's next <code>direction</code> or <code>side</code> drops it.</p>
+<p>The application: app/command-notes/convert-drawing-view.md.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.98.0.</footer>
+</body>
+</html>

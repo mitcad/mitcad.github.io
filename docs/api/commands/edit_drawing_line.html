@@ -7,10 +7,10 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.97.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.98.0</span></header>
 <main>
 <h1 id="edit_drawing_line"><code>edit_drawing_line</code></h1>
-<p>A width, a pattern, a color and whether they are drawn for the lines of an edge, a body or an occurrence in one view, or (reset) the view's own lines again; several edges at once with edges, one undo step. A new choice starts as its lines are drawn. Not on a cut sheet.</p>
+<p>A width, a pattern, a color and whether they are drawn for the lines of an edge, a body or an occurrence in one view, or (reset) the view's own lines again; several edges at once with edges, one undo step. A new choice starts as its lines are drawn. An edge given only shown is hidden or drawn again and nothing else (Hide Edge, Show Edge…); the drawing query's view lists such edges in hidden_edges. Not on a cut sheet.</p>
 <p>A command of <a href="../topics/line-styles-in-drawing-views.html">Line styles in drawing views</a>. Run as <code>{&quot;cmd&quot;: &quot;edit_drawing_line&quot;, …}</code>.</p>
 <h2 id="fields">Fields</h2>
 <div class="table"><table>
@@ -43,7 +43,7 @@
   &quot;width&quot;: &quot;thick&quot;
 }</code></pre>
 <h2 id="result">Result</h2>
-<p><code>drawing</code>, <code>view</code>, <code>line</code> (the choice as kept, null after a reset), with <code>edges</code> <code>lines</code> (each one's); one undo step <code>Edit line in view 1 of Drawing1</code> or <code>Reset line in view 1 of Drawing1</code> (<code>Edit lines …</code>, <code>Reset lines …</code> with <code>edges</code>); a reset of what has no choice changes nothing</p>
+<p><code>drawing</code>, <code>view</code>, <code>line</code> (the choice as kept, null after a reset), with <code>edges</code> <code>lines</code> (each one's); one undo step <code>Edit line in view 1 of Drawing1</code> or <code>Reset line in view 1 of Drawing1</code> (<code>Edit lines …</code>, <code>Reset lines …</code> with <code>edges</code>; <code>Hide edge …</code>, <code>Show edge …</code> when edges are given <code>shown</code> alone: <a href="../topics/hide-one-edge-of-a-view.html">Hide one edge of a view</a>); a reset of what has no choice changes nothing</p>
 <h2 id="in-the-reference">In the reference</h2>
 <pre><code class="language-json">{&quot;cmd&quot;: &quot;edit_drawing_line&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;view&quot;: 1, &quot;body&quot;: &quot;F2.b0&quot;,
  &quot;edge&quot;: &quot;E{F2:end(r{…})|F2:side(c1[c4,c2])}&quot;, &quot;width&quot;: &quot;thick&quot;, &quot;pattern&quot;: &quot;phantom&quot;}</code></pre>
@@ -51,8 +51,9 @@
 <h2 id="also-described-in">Also described in</h2>
 <ul>
 <li><a href="../topics/line-styles-in-drawing-views.html">Line styles in drawing views</a></li>
-<li><a href="../topics/hidden-lines-and-center-marks-in-drawing-views.html">Hidden lines and center marks in drawing views</a></li></ul>
+<li><a href="../topics/hidden-lines-and-center-marks-in-drawing-views.html">Hidden lines and center marks in drawing views</a></li>
+<li><a href="../topics/hide-one-edge-of-a-view.html">Hide one edge of a view</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.97.0.</footer>
+<footer>Generated from the sources of MitCad 0.98.0.</footer>
 </body>
 </html>

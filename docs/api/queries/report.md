@@ -24,7 +24,6 @@ No fields.
 
 - [Queries](../topics/queries.md)
 - [Scripts](../topics/scripts.md)
-- [Feature definitions › A curved edge ending on a lower rim](../topics/feature-definitions.md#a-curved-edge-ending-on-a-lower-rim)
 - [Import and export › .f3d import with the timeline](../topics/import-and-export.md#f3d-import-with-the-timeline)
 - [Import and export › Import reports › Row statuses and the verdict](../topics/import-and-export.md#row-statuses-and-the-verdict)
 - [Import and export › Import reports › The time of each item](../topics/import-and-export.md#the-time-of-each-item)
@@ -42,3 +41,4 @@ No fields.
 - [Print profiles › Import from a slicer](../topics/print-profiles.md#import-from-a-slicer)
 - [Simulation studies: Show Mesh, markers and the report](../topics/simulation-studies-show-mesh-markers-and-the-report.md)
 - [Simulation studies: propeller performance](../topics/simulation-studies-propeller-performance.md)
+- [Simulation studies: aerodynamics of an aircraft](../topics/simulation-studies-aerodynamics-of-an-aircraft.md)

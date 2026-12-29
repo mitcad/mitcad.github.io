@@ -46,7 +46,7 @@ With `comma`, every number the drawing writes itself takes a comma, on the sheet
 
 - dimension values and their tolerances (symmetric, deviations, limits, a fit's deviations), angles, a feature control frame's zone, the model's annotations a view brings in, the sketch dimensions a view retrieves, hole callouts (`value_text`);
 - the cells MitCad works out in its tables: a parts list's number properties (a mass, an area, a volume) and its material values, a hole table's sizes and positions, a bend table's angles and radii; a table sorted by such a column orders `2,5` before `12,5` (`compare_cells`);
-- a detail view's default label's scale, a Flat Pattern's bend notes;
+- the scale in a view's default label (a detail's, or a view's that is not at the sheet's; also in the views' `label` of the `drawing` query, and a detail's in that of the `drawings` query), a Flat Pattern's bend notes;
 - an edge break symbol's limits (`±0,05`, `+0,3` over `-0,1`) and a weld symbol's sizes, lengths and gaps (`a4,5`, `s8,5`, `2×12,5 (37,5)`, by AWS A2.4 `10 (8,5)`); a weld's tail text stays as typed;
 - the values filled into notes, texts in views and on the sheet, and title block fields: `{param:Name}` numbers, a mass worked out or stored as a number, `{scale}`, a property whose value is a number.
 

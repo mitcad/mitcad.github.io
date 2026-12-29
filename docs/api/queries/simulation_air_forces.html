@@ -7,10 +7,10 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.97.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.98.0</span></header>
 <main>
 <h1 id="simulation_air_forces"><code>simulation_air_forces</code></h1>
-<p>Gives a solved aerodynamics study's aircraft at any speed, angle of attack, sideslip and deflection of its control surfaces, without a new solve: the forces, moments and coefficients, the lift along the span and how close each part is to its stall, and the range in which the method holds.</p>
+<p>Gives a solved aircraft study's aircraft at any speed, angle of attack, sideslip and deflection of its control surfaces, without a new solve: the forces, moments and coefficients, the lift along the span and how close each part is to its stall, and the range in which the method holds.</p>
 <p>A query of <a href="../topics/simulation-studies-an-aircrafts-air-forces-in-any-flight.html">Simulation studies: an aircraft's air forces in any flight</a>. Asked as <code>{&quot;query&quot;: &quot;simulation_air_forces&quot;, …}</code>.</p>
 <h2 id="fields">Fields</h2>
 <p>The reference's text below describes its fields.</p>
@@ -23,16 +23,16 @@
   &quot;query&quot;: &quot;simulation_air_forces&quot;,
   &quot;sideslip&quot;: 0,
   &quot;speed&quot;: 10,
-  &quot;study&quot;: &quot;Aerodynamics1&quot;
+  &quot;study&quot;: &quot;Aircraft1&quot;
 }</code></pre>
 <h2 id="refusals-and-errors">Refusals and errors</h2>
 <ul>
-<li>Beyond it the query is refused in words, as before the solve (<code>Aerodynamics1: solve it first</code>) and after a change (<code>Aerodynamics1: it changed since it was solved: solve it again first</code>).</li></ul>
+<li>Beyond it the query is refused in words, as before the solve (<code>Aircraft1: solve it first</code>) and after a change (<code>Aircraft1: it changed since it was solved: solve it again first</code>).</li></ul>
 <h2 id="in-the-reference">In the reference</h2>
 <p><code>simulation_air_forces</code> gives the aircraft of a solved aerodynamics study (&quot;Simulation studies: aerodynamics of an aircraft&quot;) at any speed, angle of attack, sideslip and deflection of its control surfaces, for numbers and a picture that follow a slider. It needs no new solve: the study's matrix is kept in the session, and only the strips are brought to their sections' lift again, a million multiplications near the solved flight and at most about six million farther off. Results that came from the results folder work their matrix out once, with the first query.</p>
-<pre><code class="language-json">{&quot;query&quot;: &quot;simulation_air_forces&quot;, &quot;study&quot;: &quot;Aerodynamics1&quot;, &quot;speed&quot;: 10, &quot;angle&quot;: 4,
+<pre><code class="language-json">{&quot;query&quot;: &quot;simulation_air_forces&quot;, &quot;study&quot;: &quot;Aircraft1&quot;, &quot;speed&quot;: 10, &quot;angle&quot;: 4,
  &quot;sideslip&quot;: 0, &quot;controls&quot;: {&quot;Elevator&quot;: -3}}
-→ {&quot;study&quot;: &quot;Aerodynamics1&quot;, &quot;speed&quot;: 10, &quot;angle&quot;: 4, &quot;sideslip&quot;: 0,
+→ {&quot;study&quot;: &quot;Aircraft1&quot;, &quot;speed&quot;: 10, &quot;angle&quot;: 4, &quot;sideslip&quot;: 0,
    &quot;controls&quot;: {&quot;Elevator&quot;: -3, &quot;Ailerons&quot;: 0, &quot;Rudder&quot;: 0},
    &quot;coefficients&quot;: {&quot;lift&quot;: 0.78, &quot;drag&quot;: 0.047, &quot;induced_drag&quot;: 0.023, &quot;profile_drag&quot;: 0.024,
                     &quot;body_drag&quot;: 0, &quot;side&quot;: 0, &quot;roll&quot;: 0, &quot;pitch&quot;: 0.02, &quot;yaw&quot;: 0},
@@ -46,12 +46,12 @@
 <li><code>speed</code> (m/s), <code>angle</code> and <code>sideslip</code> (degrees, the air from the right positive) and <code>controls</code>, each surface's deflection by its name (degrees: the trailing edge down, ailerons that roll to the right and a rudder that turns the nose to the right are positive). What is left out is as in the solved flight, <code>solved</code>; with nothing given the answer is the stored result.</li>
 <li><code>coefficients</code> are by the wing's area, <code>roll</code> and <code>yaw</code> also by its span and <code>pitch</code> by its mean chord; <code>forces</code> are in N, their moments about the center of gravity in N·m. <code>side</code> points to the right, <code>roll</code> is to the right, <code>pitch</code> nose up, <code>yaw</code> nose to the right.</li>
 <li><code>load_factor</code> is the lift in weights (null without a mass). <code>strips</code> are as in <code>simulation_results</code>; <code>stall_margin</code> is the least of theirs, below 0 when a part is past its stall, which <code>warnings</code> says too.</li>
-<li><code>range</code> is where the method holds for this aircraft, for a slider's ends: <code>angle</code> from a little lift downward to just past the highest lift, <code>speed</code> from a Reynolds number of 20,000 to 0.3 times the speed of sound. Beyond it the query is refused in words, as before the solve (<code>Aerodynamics1: solve it first</code>) and after a change (<code>Aerodynamics1: it changed since it was solved: solve it again first</code>).</li></ul>
+<li><code>range</code> is where the method holds for this aircraft, for a slider's ends: <code>angle</code> from a little lift downward to just past the highest lift, <code>speed</code> from a Reynolds number of 20,000 to 0.3 times the speed of sound. Beyond it the query is refused in words, as before the solve (<code>Aircraft1: solve it first</code>) and after a change (<code>Aircraft1: it changed since it was solved: solve it again first</code>).</li></ul>
 <h2 id="also-described-in">Also described in</h2>
 <ul>
 <li><a href="../topics/simulation-studies-aerodynamics-of-an-aircraft.html">Simulation studies: aerodynamics of an aircraft</a></li>
 <li><a href="../topics/simulation-studies-experimental.html">Simulation studies: experimental</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.97.0.</footer>
+<footer>Generated from the sources of MitCad 0.98.0.</footer>
 </body>
 </html>

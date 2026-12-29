@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section Depth – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.98.0</span></header>
+<main>
+<h1 id="section-depth">Section Depth</h1>
+<p>How far behind its cut a section view shows, so that a rib or a wall farther back does not clutter it. Without one it shows everything behind the cut, as before.</p>
+<div class="table"><table>
+<thead><tr><th><code>depth</code></th><th>Set by</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td>model millimetres</td><td><code>add_drawing_view</code> (<code>section</code>)</td><td>the new section view shows what lies within it behind the cut</td></tr>
+<tr><td>model millimetres</td><td><code>edit_drawing_view</code></td><td>sets it; one undo step, <code>Edit view 3 of Drawing1</code></td></tr>
+<tr><td><code>{&quot;leg&quot;: k, &quot;to&quot;: [x, y]}</code></td><td><code>edit_drawing_view</code></td><td>as far as the sheet point on the parent lies behind the plane of the cutting line's leg <code>k</code> (0 the first, and a straight line's only one): the depth line dragged</td></tr>
+<tr><td><code>null</code></td><td><code>edit_drawing_view</code></td><td>removes it</td></tr>
+</tbody></table></div>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;edit_drawing_view&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;view&quot;: 2, &quot;depth&quot;: 20}
+{&quot;cmd&quot;: &quot;edit_drawing_view&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;view&quot;: 2, &quot;depth&quot;: {&quot;leg&quot;: 0, &quot;to&quot;: [231.5, 150]}}</code></pre>
+<p>Refused: a depth not above 0 (<code>a section's depth is more than zero</code>, also of a point on the cut or in front of it), one for a cross-section (<code>a cross-section shows nothing behind its plane: only a section view has a depth</code>), for a view that is no section (<code>view 1 has no section depth</code>), and a leg the line does not have. A section view with a depth made a cross-section keeps it unused, and shows it again as a section view.</p>
+<p><strong>What is left out.</strong> What lies farther behind the cutting plane than the depth, along its normal; the cut faces and their hatching stay as they are.</p>
+<ul>
+<li>A section limited to its line (Only Along the Line, a half section): only within its stretch; beside it the part stays whole.</li>
+<li>An offset section: behind each leg's own plane, within its stretch.</li>
+<li>An angled section: behind each leg's own plane, of what the leg shows.</li>
+<li>A body left whole in the section (not sectioned) ends at the depth too.</li></ul>
+<p>The same everywhere the section is drawn: the projection, whose cache keys on the depth, details of the section, a shaded view, cosmetic threads and weld beads, the sheet and the PDF, SVG, DXF and DWG. A pick beyond it is none, and an annotation on one is broken (<code>the edge lies beyond the section's depth</code>, <code>the point lies beyond the section's depth</code>) until the depth reaches it again; an edge that runs on beyond it ends there.</p>
+<p>The color of a shaded section ends exactly where its lines do: at the depth, at the cutting plane and at the ends of a line it is limited to, also in the middle of an inclined flat face or a cone.</p>
+<p><strong>In the design and the queries.</strong> The view's <code>kind</code> has <code>&quot;depth&quot;: 20</code>, left out without one: a file from before opens as it was. The <code>drawing</code> query gives a section's <code>depth</code> (null without one) and, in its <code>cut_line</code>, <code>depth_lines</code>: for each leg its index <code>leg</code>, the <code>line</code> on the sheet where the depth ends behind it, parallel to the leg (an angled section's meet on the planes halving its bends, and a leg whose line closes up there has none), and <code>behind</code>, the way the depth grows. They are for the application's handles; no group of the sheet draws them, and no export has them.</p>
+<p><strong>The application.</strong> Section Depth (mm) is a field of Section View's panel and of a placed section view's, and the depth line of a selected section is dragged on its parent; a section line's corners also turn along a straight edge or square to it (app/command-notes/section-depth.md).</p>
+</main>
+<footer>Generated from the sources of MitCad 0.98.0.</footer>
+</body>
+</html>

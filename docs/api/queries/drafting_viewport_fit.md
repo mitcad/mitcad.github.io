@@ -1,6 +1,6 @@
 # `drafting_viewport_fit`
 
-Gives the scale (sheet millimetres per model millimetre) and the place at which a window of a drawing's model space fits a frame on a sheet, as drafting_add_viewport's fit takes it, without changing the design.
+Gives the scale (sheet millimeters per model millimeter) and the place at which a window of a drawing's model space fits a frame on a sheet, as drafting_add_viewport's fit takes it, without changing the design.
 
 A query of [2D drafting: the model space on a sheet › `drafting_viewport_fit` query](../topics/2d-drafting-the-model-space-on-a-sheet.md#drafting_viewport_fit-query). Asked as `{"query": "drafting_viewport_fit", …}`.
 

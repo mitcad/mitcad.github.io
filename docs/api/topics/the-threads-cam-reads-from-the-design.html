@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The threads CAM reads from the design – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.98.0</span></header>
+<main>
+<h1 id="the-threads-cam-reads-from-the-design">The threads CAM reads from the design</h1>
+<p>CAM takes the threads of a setup's bodies from the resolver of the <code>interference</code> and <code>threads</code> queries, by body and face: a Hole feature's or a Thread feature's, cosmetic or modelled, of this design, of a linked one or of a library part, on the copies patterns and mirrors made and on machined occurrences. On a copy at another size it is the size of the thread's series that suits the copy. They are read once for each revision of the design. That resolver takes a modelled thread of this design along with its wall's history: the moves, scales and joins of the bodies it was on since, so Threading and Thread Milling take it from a picked face there too. It leaves out the modelled threads of a pattern's copies at another size and of faces that a pattern put a Thread feature on by their places; <code>cam_holes</code> reads those by the wall's name.</p>
+<ul>
+<li><code>cam_holes</code>: a hole's or a boss's <code>thread</code> is the one on its drilled wall (a boss's largest). Another step's is in that step, <code>steps[].thread</code>, the same fields. A copy whose original has a thread and that has none itself tells why in <code>thread_problem</code>, in words.</li>
+<li><code>cam_turn_face</code> adds <code>thread</code> when the model has one on the face: <code>{standard, designation (both null for a size of its own), words (&quot;M20x1.5 LH&quot;), pitch, diameter (the crest: the major diameter outside, the minor inside), hand: right|left, inside, starts, modelled, z_start, z_end}</code>, its own ends in the work's Z. Of a modelled thread the answer's own <code>z_start</code>, <code>z_end</code> and <code>diameter</code> are the thread's.</li>
+<li><code>thread_notice</code> of an operation of <code>cam_setups</code> and <code>cam_operations</code>, and among the <code>values</code> of <code>cam_operation_auto</code>: a <code>turn_thread</code> or a <code>thread_mill</code> whose thread is not the one the model has on its picks. <code>{message, changes}</code>; <code>changes</code> go to <code>cam_operation_edit</code> as they are and take the model's thread. They are left out where the operation cannot cut it (Threading and a thread of several starts). A fit is no difference: a typed diameter within 0.35 of the pitch. <code>cam_post</code> lists the message among its <code>warnings</code>.</li>
+<li><code>holes_notice</code> of an operation: a Hole Selection by <code>same_thread</code> that was saved by an earlier version, which did not read these threads, and finds other holes now: <code>{message, before, after}</code>, the numbers of its holes, until <code>cam_generate</code> has computed it. The file keeps <code>threads_told</code> on an operation that has nothing to tell.</li>
+<li><code>cam_setup_sheet</code> writes under an operation's name the threads it cuts: a tap's holes', a Thread Milling's and a Threading's.</li>
+<li>An operation that reads a thread is out of date when the thread changes: a Hole feature's, a Thread feature's, or a linked design's after <code>update_link</code>.</li>
+<li>The <code>threads</code> query gives a modelled thread that was measured before it was cut its <code>wall</code>: the two ends of the bore or the shaft on its axis.</li></ul>
+<pre><code class="language-json">{&quot;query&quot;: &quot;cam_operation_auto&quot;, &quot;setup&quot;: 1, &quot;operation&quot;: 4, &quot;changes&quot;: {}}</code></pre>
+<pre><code class="language-json">{&quot;values&quot;: {&quot;thread_notice&quot;: {
+  &quot;message&quot;: &quot;The thread is M20x2 in the operation and M20x1.5 in the model.&quot;,
+  &quot;changes&quot;: {&quot;kind&quot;: {&quot;type&quot;: &quot;turn_thread&quot;, &quot;side&quot;: &quot;outside&quot;, &quot;pitch&quot;: 1.5, &quot;diameter&quot;: 20,
+    &quot;thread&quot;: {&quot;standard&quot;: &quot;iso_metric&quot;, &quot;designation&quot;: &quot;M20x1.5&quot;}}, &quot;spindle&quot;: &quot;cw&quot;}}}}</code></pre>
+</main>
+<footer>Generated from the sources of MitCad 0.98.0.</footer>
+</body>
+</html>

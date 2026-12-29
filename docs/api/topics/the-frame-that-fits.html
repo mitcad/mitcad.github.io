@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The frame that fits – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.98.0</span></header>
+<main>
+<h1 id="the-frame-that-fits">The frame that fits</h1>
+<p>A component with several mount frames, a press end and a threaded end, goes in by the one that fits what was picked when the placement asks for it with <code>frame_choice</code> <code>&quot;fit&quot;</code> instead of naming a <code>frame</code> (<code>insert_component</code> and <code>mount_preview</code>; Place Component's Mount Frame <em>Automatic</em> asks so). Without <code>frame</code> and <code>frame_choice</code> the first frame is used.</p>
+<pre><code class="language-json">{&quot;query&quot;: &quot;mount_preview&quot;, &quot;library&quot;: {&quot;id&quot;: &quot;test-fittings&quot;, &quot;component&quot;: &quot;fitting&quot;, &quot;config&quot;: &quot;22 x 3/4&quot;},
+ &quot;mount&quot;: {&quot;frame_choice&quot;: &quot;fit&quot;, &quot;size&quot;: &quot;by_hole&quot;,
+           &quot;at&quot;: {&quot;occurrence&quot;: &quot;Elbow:1&quot;, &quot;geometry&quot;: {&quot;body&quot;: &quot;F1.b0&quot;, &quot;edge&quot;: &quot;E{F2:side0|F2:top}&quot;}, &quot;toward&quot;: [0, 0, 1]}}}
+→ {&quot;frame&quot;: &quot;end_b&quot;, &quot;frame_choice&quot;: {&quot;by&quot;: &quot;thread&quot;, &quot;thread&quot;: &quot;G 1&quot;, &quot;diameter&quot;: 30.291,
+   &quot;place&quot;: {&quot;body&quot;: &quot;F1.b0&quot;, &quot;edge&quot;: &quot;E{F2:top|F3:hole0.wall}&quot;}}, &quot;size&quot;: {&quot;config&quot;: &quot;22 x 1&quot;, &quot;…&quot;: &quot;…&quot;}, &quot;…&quot;: &quot;…&quot;}</code></pre>
+<p><strong>The order.</strong> What the target alone decides goes first, as without <code>frame_choice</code>: a shaft groove's frame, the edge frames of <a href="../topics/mount-frames.html#edge-to-edge">boards edge to edge</a>, a foot on a grid or on a flat face. Then every frame is compared with what the pick offers, and the first of these is taken:</p>
+<div class="table"><table>
+<thead><tr><th><code>by</code></th><th>The frame</th></tr></thead>
+<tbody>
+<tr><td><code>thread</code></td><td>a threaded end whose thread goes with the thread there: an outside one into a hole, an inside one onto a pipe's end</td></tr>
+<tr><td><code>diameter</code></td><td>an end that fits by its diameter: a <code>shaft</code> into a hole, a <code>hole</code> onto a round end, a threaded end where there is no thread</td></tr>
+<tr><td><code>kind</code></td><td>the first frame of a kind that goes on what was picked. At a thread the first threaded end of the side that goes there, though its size does not fit: <code>size_problem</code> then says so</td></tr>
+<tr><td><code>first</code></td><td>none goes there: the component's first frame, and the placement is refused as before</td></tr>
+</tbody></table></div>
+<p>&quot;Fits&quot; is judged as <a href="../topics/placing-on-a-hole-frame.html">the size by the hole</a>: in the size the component has or, with <code>size</code> <code>&quot;by_hole&quot;</code> or <code>&quot;by_diameter&quot;</code>, in any size it has. A size it has goes before another, then the side that was picked before the other one, and of equal ends (a nipple's) the first in the component's order. For the frames in <code>size_kept</code>, and without <code>size</code>, only the size it has counts. The size is chosen for the frame taken.</p>
+<p><strong>What a pick offers.</strong> The end of a collar, a pipe or a nipple is a ring with a round outside and a hole on one axis. A pick on its outer edge, its outer round face, its flat face, the hole's rim or its wall offers both sides, the one picked first. The two are one end when nothing goes on over either of them and they end within the ring's width of each other, so that a chamfer or a countersink changes nothing, and a flange under a neck is no end. The way out of a round outside is its own, whatever side it is seen from. When a thread took the only round face of the other side, the component's own <code>hole</code> or <code>shaft</code> frame at that end is used. Of a thread that is only a shape, its diameter counts.</p>
+<p>A mount frame that is picked, by <code>at.frame</code> or as its joint origin, offers its own thread, diameter and kind, and nothing else.</p>
+<p>A component that is taken for the other side stands as if that had been picked: on the hole's axis, to its shoulder, with its gap; the joint is on the hole's rim.</p>
+<p><strong>The answer.</strong> <code>frame</code> has the name of the frame taken, and the placed component's joint is on that frame; the wish is not kept. Replace Component, Edit Joint and Mount Component keep the frame there is. <code>frame_choice</code> says why it was taken:</p>
+<div class="table"><table>
+<thead><tr><th>Field of <code>frame_choice</code></th><th>Value</th></tr></thead>
+<tbody>
+<tr><td><code>by</code></td><td><code>thread</code>, <code>diameter</code>, <code>kind</code> or <code>first</code>, as above</td></tr>
+<tr><td><code>thread</code></td><td>the thread there that the end goes with (<code>G 1</code>), by <code>thread</code> only</td></tr>
+<tr><td><code>diameter</code></td><td>the diameter of the hole or the round end there, mm; left out where it is not known, and by <code>kind</code> and <code>first</code></td></tr>
+<tr><td><code>place</code></td><td>the geometry the component goes on, when that is the other side of what was picked: the hole's rim (<code>target.geometry</code> has it too). Left out otherwise</td></tr>
+</tbody></table></div>
+<p>A size that a person set and that does not fit gives one of these as <code>size_problem</code>, for a hole or a <code>round end</code>: <code>Fitting in this size does not fit the hole's thread G 1</code>, <code>Fitting in this size does not fit the hole, which is 30.3 mm in diameter</code>.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.98.0.</footer>
+</body>
+</html>

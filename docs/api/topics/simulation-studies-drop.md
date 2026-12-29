@@ -1,6 +1,6 @@
 # Simulation studies: drop
 
-A study of the kind `drop` lets its bodies fall on a hard floor, or strikes them with a hard ball, and solves what happens in time with their inertia. `add_simulation_study` and `edit_simulation_study` take its settings as `drop`; the whole object replaces the study's:
+A study of the kind `drop`, **Drop Test** in the app and named `DropTest1` when no name is given, lets its bodies fall on a hard floor, or strikes them with a hard ball, and solves what happens in time with their inertia. `add_simulation_study` and `edit_simulation_study` take its settings as `drop`; the whole object replaces the study's:
 
 ```json
 {"cmd": "add_simulation_study", "kind": "drop", "bodies": ["Case"],
@@ -29,7 +29,8 @@ A study of the kind `drop` lets its bodies fall on a hard floor, or strikes them
 
 - `end`, `planned` (the time that would have been solved; the solve ends earlier when the impact is over), `automatic`, `touched` (the first moment of contact, null for none), `touching_at_end`, `steps`, `shortest_step`, `seconds` and `estimated_seconds`;
 - `highest_stress`: the highest von Mises stress of the whole time with `value`, `at`, `body` and `time`: at each place that of the most stressed element around it. A chosen moment shows the mean of those elements, which is lower;
-- `bodies`: for each `name`, `mass` (kg), `highest_stress`, `yield_strength`, `tensile_strength`, `passes_yield_strength`, `passes_tensile_strength`, `plastic_strain`, `permanent_displacement`, `deceleration` (g, of its center of mass), `broken_elements`, and how it was calculated (`elastic`, `breaks`, `follows_strain_rate`);
+- `bodies`: for each `name`, `mass` (kg), `highest_stress`, `yield_strength`, `tensile_strength`, `passes_yield_strength`, `passes_tensile_strength`, `plastic_strain`, `yielded_by` (the first moment kept at which it has yielded, null for one that has not), `permanent_displacement`, `deceleration` (g, of its center of mass), `broken_elements`, and how it was calculated (`elastic`, `breaks`, `follows_strain_rate`);
+- `largest_displacement`: the largest of the moments kept, `value` (mm) and `time`, null when nothing moves;
 - `floor_force`, `ball_force` (N): the highest with its `time`, null for none;
 - `curves`: `times` with `floor_force`, `ball_force`, `support_force`, `decelerations` (by body) and `energies`;
 - `energies` at the end (J): `motion`, `elastic`, `plastic`, `wave_damping`, `floor`, `friction`, `contact`, `gravity` and `missing`. `energy_error` is the largest share that was missing at any time: the solve's check of itself;

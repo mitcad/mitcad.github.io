@@ -1,6 +1,6 @@
 # `discard_history`
 
-Discard History: the bodies a component's timeline leaves become bodies of one new base feature and the sketches, construction geometry and modelling features that made them are removed; what refers to the bodies follows them. Linked and library components are refused; BUILD parts and sheet metal bodies keep their features. With flatten, the bodies of the visible occurrences inside become the component's own and those occurrences go. One undo step; the discard_history query tells what it would do first.
+Discard History: the bodies a component's timeline leaves become bodies of one new base feature and the sketches, construction geometry and modeling features that made them are removed; what refers to the bodies follows them. Linked and library components are refused; BUILD parts and sheet metal bodies keep their features. With flatten, the bodies of the visible occurrences inside become the component's own and those occurrences go. One undo step; the discard_history query tells what it would do first.
 
 A command of [Discard History](../topics/discard-history.md). Run as `{"cmd": "discard_history", …}`.
 

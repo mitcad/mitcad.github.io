@@ -128,7 +128,7 @@ The result is taken when it is one closed solid with a bevel on every selected e
 
 #### A bevel past a notch's short side to the bevel of the notch's back
 
-The rim's bevel ends at each side's outer vertex, cut by the notch's wall, and reaches the top past the whole side; the back's bevel ends at the side's inner vertex, cut by the same wall. The side goes, the top's edge on the wall's plane runs from the back's bevel to the rim's, and the wall grows over the step between the two bevels. The same body at a fifteenth of the size (a 0.29 notch, a bevel of 0.24 and 0.12) builds with the guide of [A small chamfer along edges that are not smooth enough](../topics/feature-definitions.md#a-small-chamfer-along-edges-that-are-not-smooth-enough).
+The rim's bevel ends at each side's outer vertex, cut by the notch's wall, and reaches the top past the whole side; the back's bevel ends at the side's inner vertex, cut by the same wall. The side goes, the top's edge on the wall's plane runs from the back's bevel to the rim's, and the wall grows over the step between the two bevels. The rim's bevel alone in such a notch, without the back's, would need a new face on the wall's plane facing the other way, which the kernel does not make: that chamfer is refused. The same body at a fifteenth of the size (a 0.29 notch, a bevel of 0.24 and 0.12) builds with the guide of [A small chamfer along edges that are not smooth enough](../topics/feature-definitions.md#a-small-chamfer-along-edges-that-are-not-smooth-enough).
 
 #### A short edge between converging edges consumed by the bevels
 

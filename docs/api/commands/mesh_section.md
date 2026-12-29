@@ -13,7 +13,7 @@ A command of [Mesh tools for reverse engineering › Mesh sections into sketches
 | `extent` | one of `plane`, `mesh` |  |  | no | plane (default): the first section on the plane, the rest spacing apart; mesh: count sections spread over the mesh's extent along the plane's normal, the plane need not cut the mesh |
 | `plane` | string or object |  |  | no | Instead of sketch: a new sketch on this plane: xy, xz, yz, a construction plane "F4" or a planar face {"face", "body"} |
 | `sketch` | string |  |  | no | Into this sketch; or plane |
-| `spacing` | number | mm |  | no | mm between neighbouring sections along the first sketch's normal (not 0 with count above 1; not with extent mesh) |
+| `spacing` | number | mm |  | no | mm between neighboring sections along the first sketch's normal (not 0 with count above 1; not with extent mesh) |
 | `tolerance` | number | mm |  | no | How far a curve may lie from the section's points, mm (more than 0, at most 10; default 0.05) |
 
 - sketch or plane, one of the two.

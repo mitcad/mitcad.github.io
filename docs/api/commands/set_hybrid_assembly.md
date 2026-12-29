@@ -1,6 +1,6 @@
 # `set_hybrid_assembly`
 
-Allows components beside modelled bodies in the root (a hybrid assembly) without asking again, or asks again.
+Allows components beside modeled bodies in the root (a hybrid assembly) without asking again, or asks again.
 
 A command of [Moving features and occurrences between components › Moving features into components](../topics/moving-features-and-occurrences-between-components.md#moving-features-into-components). Run as `{"cmd": "set_hybrid_assembly", …}`.
 

@@ -8,7 +8,7 @@ A command of [Simulation studies: parameters, kept results and ranges](../topics
 
 | Field | Type | Unit | Default | Required | Description |
 |---|---|---|---|---|---|
-| `name` | string |  |  | yes | The propeller, pump, airflow or aerodynamics study |
+| `name` | string |  |  | yes | The propeller, pump, external flow (kind airflow) or aircraft (kind aerodynamics) study |
 | `result` | string |  |  | no | The kept result |
 | `step` | integer |  |  | no | The step of the study's last range (simulation_range), from 1 |
 

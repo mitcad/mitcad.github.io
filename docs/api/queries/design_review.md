@@ -74,4 +74,5 @@ A component scope selects features owned by that component; `C0` selects only th
 
 - [Feature definitions](../topics/feature-definitions.md)
 - [Modeling hints in MCP command results](../topics/modeling-hints-in-mcp-command-results.md)
+- [Manufacturing check](../topics/manufacturing-check.md)
 - [Design review](../topics/design-review.md)

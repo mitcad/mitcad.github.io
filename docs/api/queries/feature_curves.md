@@ -18,7 +18,7 @@ none
 
 ## Result
 
-`[{"uid", "name", "points"}]` in timeline order: each [curve feature](../topics/curve-features.md) before the timeline marker that evaluated (an Intersection, Helix, Equation, Isoparametric, Blend, Composite Curve, a Curve on Face, an Offset Curve, a Curve Through Points, a Reference Edges, a cosmetic weld, a Move of curves), its curve as one polyline in its component's coordinates ([Drawn curves follow their shape](../topics/curve-features.md#drawn-curves-follow-their-shape)); a curve whose pieces do not all join also has `polylines`, one for each run of pieces that join, which the view draws instead. A curve that a Move before the marker moved without a copy is not listed: it is drawn where the Move put it, as the Move's own curve
+`[{"uid", "name", "points"}]` in timeline order: each [curve feature](../topics/curve-features.md) before the timeline marker that evaluated (an Intersection, Helix, Equation, Isoparametric, Blend, Composite Curve, a Curve on Face, an Offset Curve, a Curve Through Points, a Silhouette Curve, a Reference Edges, a cosmetic weld, a Move of curves), its curve as one polyline in its component's coordinates ([Drawn curves follow their shape](../topics/curve-features.md#drawn-curves-follow-their-shape)); a curve whose pieces do not all join also has `polylines`, one for each run of pieces that join, which the view draws instead. A curve that a Move before the marker moved without a copy is not listed: it is drawn where the Move put it, as the Move's own curve
 
 ## Also described in
 

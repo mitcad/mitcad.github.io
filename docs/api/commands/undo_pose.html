@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>undo_pose – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.98.0</span></header>
+<main>
+<h1 id="undo_pose"><code>undo_pose</code></h1>
+<p>Takes the newest pose_occurrences back, unless a step of the design came after it (undo takes that one): each occurrence posed as it was before, or not posed. An occurrence posed otherwise since, or held by a joint now, is left as it is.</p>
+<p>A command of <a href="../topics/the-history-of-drag-poses.html">The history of drag poses</a>. Run as <code>{&quot;cmd&quot;: &quot;undo_pose&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>step</code></td><td>integer</td><td></td><td></td><td>no</td><td>The step to take back, also when it is not the newest; it is then not kept for redo_pose. The newest when left out</td></tr>
+</tbody></table></div>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;undo_pose&quot;
+}</code></pre>
+<h2 id="result">Result</h2>
+<p>label, step, occurrences (uids); label and step null when there was nothing to take back.</p>
+<p><code>label</code> (<code>Pose Arm:1, Cover:1</code>), <code>step</code>, <code>occurrences</code> (uids): each posed as it was before the drag, or not posed and its Assembly Pose off; all null and empty when there is nothing to take back. With <code>step</code> that one, also out of turn: it is then not kept for <code>redo_pose</code></p>
+<h2 id="in-the-reference">In the reference</h2>
+<p><code>pose_occurrences</code> poses several components by one motion, a drag's release, and records it: <code>undo_pose</code> and <code>redo_pose</code> take such drags back and make them again one by one, as many as there were. The application's Undo and Redo run them in the order the drags were made in among the design's steps. It is no step of the design's undo: <code>undo</code>, <code>redo</code>, <code>undo_depth</code>, <code>modified</code> and the timeline do not see it, no file keeps it, and each document has its own.</p>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;pose_occurrences&quot;, &quot;occurrences&quot;: [&quot;Arm:1&quot;, &quot;Cover:1&quot;], &quot;by&quot;: {&quot;translation&quot;: [0, 40, 0]}}
+{&quot;cmd&quot;: &quot;undo_pose&quot;}
+{&quot;cmd&quot;: &quot;redo_pose&quot;}</code></pre>
+<ul>
+<li><strong>Which comes next.</strong> The <code>document</code> query has <code>pose_undo</code>, the number of the drag that comes before the step <code>undo</code> would take, only while there is one, and <code>pose_redo</code> for Redo. While it has it, <code>undo_pose</code> is next, else <code>undo</code>; <code>undo_pose</code> does nothing while a step of the design is newer.</li></ul>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/movement-levels-of-components.html">Movement levels of components</a></li>
+<li><a href="../topics/the-history-of-drag-poses.html">The history of drag poses</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.98.0.</footer>
+</body>
+</html>

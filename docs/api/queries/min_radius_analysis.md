@@ -8,7 +8,7 @@ A query of [Minimum radius analysis](../topics/minimum-radius-analysis.md). Aske
 
 | Field | Type | Unit | Default | Required | Description |
 |---|---|---|---|---|---|
-| `bodies` |  |  |  |  | `faces` as above (every body at the marker when both are empty or left out) |
+| `bodies` |  |  |  |  | `faces` as above (every body at the marker but a [reference wing](../topics/wing-structure-ribs-and-spars-made-to-a-wing.md) when both are empty or left out) |
 | `limit` | value | mm |  |  | (mm; none when left out) |
 | `deviation` | value | mm |  |  | (mm, the marked faces' mesh; the 3MF export's 0.03 when left out) |
 | `triangles` |  |  |  |  | (true; false: the numbers only) |

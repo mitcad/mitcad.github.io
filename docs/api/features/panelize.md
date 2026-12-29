@@ -10,7 +10,8 @@ A feature definition of type `panelize` is the `def` of [add_feature](../command
 |---|---|---|---|---|---|
 | `body`, `faces` |  |  |  |  | planar faces of the body (a face that is not planar fails: `a face to panelize is not planar: panels are made of planar faces`, the face in its places), each listed once, at least one. |
 | `thickness` | value | mm |  |  | (a slot, mm, > 0; `the panel thickness must be greater than zero` otherwise): each face's slab is the face extruded this far into the body, intersected with it. |
-| `remove_remainder` | boolean |  | `false` | no | (default false): the body left after this step is removed (the block inside a cabinet, on the last step). |
+| `split_remainder` | boolean |  | `false` | no | (default false; the app's Panelize panel has it on for a new Panelize): each loose solid of what is left is a body, as the pieces of a cut are. |
+| `remove_remainder` | boolean |  | `false` | no | (default false): the body left after this step is removed, all its pieces (the block inside a cabinet, on the last step). |
 | `sheet_parts` | boolean |  | `false` | no | (default false) and `rules`: each panel a sheet part, see [Panelize's Sheet Parts](../topics/panelize.md#panelizes-sheet-parts). |
 | `result` |  |  |  | no | `bodies` (default) or `components`. |
 
@@ -37,12 +38,13 @@ A feature that splits planar faces of a body off as panels of one thickness, for
 - `body`, `faces`: planar faces of the body (a face that is not planar fails: `a face to panelize is not planar: panels are made of planar faces`, the face in its places), each listed once, at least one.
 - `thickness` (a slot, mm, > 0; `the panel thickness must be greater than zero` otherwise): each face's slab is the face extruded this far into the body, intersected with it. Each slab is a body of its own, `<feature>.b<i>` for the i-th face; several solids of one slab are one body.
 - What is left of the body (the slabs cut off) stays the body, with its id, so the next Panelize works on it: panels made in an earlier step run through the corners, and the order of the steps decides the joints. Nothing left removes the body.
-- `remove_remainder` (default false): the body left after this step is removed (the block inside a cabinet, on the last step).
+- `split_remainder` (default false; the app's Panelize panel has it on for a new Panelize): each loose solid of what is left is a body, as the pieces of a cut are. One keeps the body's id and name; the others are new bodies `<feature>.b100000`, `<feature>.b100001` and so on, numbered clear of the panels, and have the body's material and appearance until they get their own. Later evaluations match the pieces with those before by volume and place, so that an edit of the faces or of an earlier feature keeps each piece's id and name. Left out, what is left stays one body in however many solids, as a Panelize saved without the field has it.
+- `remove_remainder` (default false): the body left after this step is removed, all its pieces (the block inside a cabinet, on the last step).
 - `sheet_parts` (default false) and `rules`: each panel a sheet part, see [Panelize's Sheet Parts](../topics/panelize.md#panelizes-sheet-parts).
 - The slabs of one step must not overlap: faces that meet at an edge go in separate steps.
 - `result`: `bodies` (default) or `components`. With `components` the document adds a `component_from_bodies` feature right after the Panelize for each panel, in the same undo step: each panel moves into a component of its own, placed where it is. An edit keeps those in step (new faces get one, faces gone and a change to `bodies` remove them; a component that has features, occurrences or drawings of its own refuses that: `Left has features, occurrences or drawings of its own; delete them first, or keep Result Components`). They use the panels, so the Panelize is deleted with its dependents.
 - Names: after the recompute, a panel without a name is named by its face's outward normal in the component's axes, `Left` (−X), `Right` (+X), `Front` (−Y), `Back` (+Y), `Bottom` (−Z), `Top` (+Z), else `Panel <n>` (the face's place in `faces`), unique among the bodies of its component (`Left (2)`); the component made for it takes the same name.
-- Materials: when the Panelize is added or edited, each panel without looks of its own takes the body's material and appearance (with `components` also the default material of the body's component, which its own component would not give it).
+- Materials: when the Panelize is added or edited, each panel without looks of its own takes the body's material and appearance (those of the body it was split from when it is a piece without its own; with `components` also the default material of the body's component, which its own component would not give it).
 
 A cabinet of a box is three steps: the sides, the back, then the top and bottom with `remove_remainder`. A 600 × 400 × 300 box with 18 mm panels gives sides of 2 160 000 mm³, a back of 3 045 600 mm³ and a top and bottom of 3 878 064 mm³ each, and no remainder.
 

@@ -1,6 +1,6 @@
 # `simulation_topology_shape`
 
-Gives the shape a topology study's optimization left: its surface as triangles at a density threshold, smoothed, with its volume, for showing it before it is made a body.
+Gives the shape a topology optimization left: its surface as triangles at a density threshold, smoothed, with its volume, for showing it before it is made a body.
 
 A query of [Topology studies](../topics/topology-studies.md). Asked as `{"query": "simulation_topology_shape", …}`.
 

@@ -9,7 +9,7 @@ A command of [Render settings › Render lights](../topics/render-settings.md#re
 | Field | Type | Unit | Default | Required | Description |
 |---|---|---|---|---|---|
 | `angle` | number | rad |  | no | Sun: the angular diameter of the sun's disc, radians (0: sharp shadows) |
-| `color` | array of number |  |  | no | Its colour: sRGB [r, g, b], each in [0, 1] |
+| `color` | array of number |  |  | no | Its color: sRGB [r, g, b], each in [0, 1] |
 | `direction` | array of number |  |  | no | Where it shines (spot, area, sun), a vector |
 | `enabled` | boolean |  | `true` | no | Off: kept but not lighting |
 | `id` | string |  |  | no | Its id (the next free light<n> when left out) |

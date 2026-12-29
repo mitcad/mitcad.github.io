@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>thread_profile – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.98.0</span></header>
+<main>
+<h1 id="thread_profile"><code>thread_profile</code></h1>
+<p>Gives the major, minor and pitch diameters calculated for a custom thread's profile from its major diameter, pitch and basis, on a shaft or in a hole.</p>
+<p>A query of <a href="../topics/a-custom-threads-own-profile-diameters.html">A custom thread's own profile diameters</a>. Asked as <code>{&quot;query&quot;: &quot;thread_profile&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<p>The reference's text below describes its fields.</p>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;basis&quot;: &quot;trapezoidal&quot;,
+  &quot;major&quot;: 20,
+  &quot;pitch&quot;: 4,
+  &quot;query&quot;: &quot;thread_profile&quot;
+}</code></pre>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li>Without <code>diameters</code> the calculated profile still needs its core: the same size at 20 mm is refused (&quot;... is too coarse for its diameter of 20 mm: the 60-degree profile leaves no core ...&quot;).</li></ul>
+<h2 id="in-the-reference">In the reference</h2>
+<p>A modelled custom thread has two sets of diameters. <code>custom.major</code> and <code>custom.pitch</code> are its size: its name, its callouts and its axial pitch. <code>diameters</code> is the profile that is cut (its minor diameter, its major one and the pitch diameter between them), calculated from the size when left out. A thread that gives them needs no calculated profile, so a pitch too coarse for one is no fault there: one turn of 30 mm over a rod 20 mm across with a root of 10 mm is</p>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;add_feature&quot;, &quot;def&quot;: {&quot;type&quot;: &quot;thread&quot;,
+  &quot;faces&quot;: [{&quot;body&quot;: &quot;F2.b0&quot;, &quot;face&quot;: &quot;F2:side0&quot;}],
+  &quot;thread&quot;: {&quot;standard&quot;: &quot;custom&quot;},
+  &quot;custom&quot;: {&quot;designation&quot;: &quot;M20x30&quot;, &quot;major&quot;: 20, &quot;pitch&quot;: 30},
+  &quot;diameters&quot;: {&quot;major&quot;: 20, &quot;minor&quot;: 10, &quot;pitch&quot;: 15}, &quot;modeled&quot;: true}}</code></pre>
+<p>and <code>custom.major</code> 35 cuts the same solid. The checks of such a thread:</p>
+<ul>
+<li>every size finite and greater than zero, and the diameters growing from the minor to the pitch to the major one;</li>
+<li>the flanks, half a pitch wide at the pitch diameter and at the basis's angle, reach the major and the minor diameter before they meet (&quot;the thread's flanks meet before its major diameter: ...&quot;);</li>
+<li>the clearances leave the given profile its core and its crests;</li>
+<li>the fit warning compares the face with the given diameters, and a <code>shell</code> keeps clear of the given root.</li></ul>
+<p>Without <code>diameters</code> the calculated profile still needs its core: the same size at 20 mm is refused (&quot;... is too coarse for its diameter of 20 mm: the 60-degree profile leaves no core ...&quot;). The default end chamfer of a custom thread goes past the root that is cut, the given one where there is one. A root so near the axis that nothing of the shaft's end would be left asks for a <code>chamfer_diameter</code>.</p>
+<p><strong>The <code>threads</code> query</strong> lists the size's <code>major_diameter</code>, <code>minor_diameter</code>, <code>pitch_diameter</code> and <code>pitch</code> as before, the middle two null where the size's calculated profile has no core. A thread feature that gives its diameters also has</p>
+<pre><code class="language-json">&quot;profile&quot;: {&quot;major_diameter&quot;: 20, &quot;minor_diameter&quot;: 10, &quot;pitch_diameter&quot;: 15}</code></pre>
+<p>so that the basic size and the geometry stay apart. Where <code>minor_diameter</code> is null, the view's cosmetic rings and the drawing's thread lines take the profile's.</p>
+<p><strong>The <code>thread_profile</code> query</strong> (<code>major</code> and <code>pitch</code> in mm; <code>basis</code> as a custom thread's, ISO metric when left out; <code>internal</code>, false when left out) gives the calculated profile of a custom size: <code>major_diameter</code>, <code>minor_diameter</code> and <code>pitch_diameter</code>, the last two null where the pitch leaves no core. The Thread panel starts a profile of its own from them.</p>
+<p><strong>The <code>thread_chamfer</code> query</strong> takes the optional <code>diameters</code> (<code>major</code>, <code>minor</code> and <code>pitch</code>, mm) for <code>custom</code>: the default chamfer goes past that profile's root.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.98.0.</footer>
+</body>
+</html>

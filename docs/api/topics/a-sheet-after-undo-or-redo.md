@@ -11,6 +11,6 @@ Undo and Redo may take a sheet or its whole drawing away, or give the sheet anot
 → {"drawing": "D1", "drawing_stays": true, "sheet": null}
 ```
 
-Nothing is changed or computed. Without a step to take, or with one that would be refused (while the design is edited in place, by the project's design policy), the sheet stays where it is. A drawing or a sheet the design does not have is refused. A sheet that differs in nothing between the two states is found wherever it is; one the step itself changes is found at its place, or by its name when the step also changes how many sheets the drawing has. One renamed in a step that also adds or deletes sheets counts as gone.
+Nothing is changed or computed. Without a step to take, or with one that would be refused (while the design is edited in place, by the project's design policy), the sheet stays where it is. A drawing or a sheet the design does not have is refused. A sheet that differs in nothing between the two states is found wherever it is; one the step itself changes is found at its place, or by its name when the step also changes how many sheets the drawing has. One renamed in a step that also adds or deletes sheets counts as gone. A sheet linked to another by its views (a view on another sheet than its parent) also changes with the order of the sheets, and is found by its name and its views first.
 
 The application: app/COMMANDS.md.

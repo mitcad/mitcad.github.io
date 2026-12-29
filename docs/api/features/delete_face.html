@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.97.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.98.0</span></header>
 <main>
 <h1 id="delete_face"><code>delete_face</code></h1>
 <p>Removes the faces of one body and heals it (the geometry kernel's defeaturing): the neighbouring faces extend, and are trimmed by each other, until they close the gap.</p>
@@ -34,9 +34,9 @@
 <li><strong>Closed over.</strong> Where the faces around lie on the same surfaces as the deleted faces (a region <code>split_face</code> cut out of a face), they close over them and the body keeps its shape: only the edges around the deleted faces go. The feature then has a remark (shown in the command panel while it is open, an <code>info</code> notice in the results of <code>add_feature</code> and <code>edit_feature</code>, nothing in the timeline's level): <code>The faces around lie on the same surfaces as the deleted faces and close over them, so the body's shape is unchanged: only the edges around the deleted faces are gone.</code> It is given where points inside each deleted face (every face the name stands for) all lie within 1e-5 mm of the healed body's faces; a kernel that cannot list or measure the points says nothing.</li>
 <li>A rounding between faces a file stores as B-splines (planar B-spline patches, an extruded side as a B-spline surface closed but not periodic round the outline) is taken away as on a body of planes.</li>
 <li>Several parts deleted together (faces that do not touch each other) are closed each as it is alone, so their order in <code>faces</code> does not change the body, also where they border one free-form face and one of them is many times longer than another.</li>
-<li>Refused, the body keeping its faces: &quot;the faces cannot be deleted: the neighbouring faces do not close the gap&quot; (two opposite sides of a box), &quot;a face could not be deleted&quot;.</li></ul>
+<li>Refused, the body keeping its faces: &quot;the faces cannot be deleted: the neighboring faces do not close the gap&quot; (two opposite sides of a box), &quot;a face could not be deleted&quot;.</li></ul>
 <p>The <code>.f3d</code> import reads the file's deletes so (an overhang's underside, a channel's wall) as parametric items checked against the file's states.</p>
 </main>
-<footer>Generated from the sources of MitCad 0.97.0.</footer>
+<footer>Generated from the sources of MitCad 0.98.0.</footer>
 </body>
 </html>

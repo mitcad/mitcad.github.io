@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Views moved to another sheet – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.98.0</span></header>
+<main>
+<h1 id="views-moved-to-another-sheet">Views moved to another sheet</h1>
+<div class="table"><table>
+<thead><tr><th>Command</th><th>Fields</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>move_drawing_views</code></td><td><code>drawing</code>, <code>views</code> (their ids, on whichever sheets), <code>sheet</code> (the sheet they go on, from 0)</td><td><code>drawing</code>, <code>sheet</code>, <code>views</code> (those moved), <code>links_removed</code> (how many leaders and offsets were removed); undo step <code>Move view 3 to Sheet2 of Drawing1</code> or <code>Move 3 views to Sheet2 of Drawing1</code></td></tr>
+</tbody></table></div>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;move_drawing_views&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;views&quot;: [3], &quot;sheet&quot;: 1}
+→ {&quot;drawing&quot;: &quot;D1&quot;, &quot;sheet&quot;: 1, &quot;views&quot;: [3], &quot;links_removed&quot;: 0}</code></pre>
+<p>The view that moves is the same view, not a copy: it keeps its id and its letter, its annotations with their inspection balloons, the fiducials on it, its view sketches, drawn lines, breaks, local sections, label, line styles and hidden marks, and the frame of a model space view its layer and its lock. A linked drawing view moves too. Views on the sheet already stay as they are; when none moves there is no undo step.</p>
+<p><strong>Its place.</strong> Each view keeps its place on the sheet when the views moved fit there: inside the frame, off the title block and clear of the other views. Otherwise they go together, as they stand to each other, to the nearest place in the sheet's area for views, moved on clear of the others.</p>
+<p><strong>What does not go along.</strong> The views made from a moved view stay on their sheet unless they are among <code>views</code>, and keep it as their parent. A revolved cross-section lies on its parent: it goes with it, and is refused alone. A leader or an offset between two of the sheet's views goes along when both move; one to a view left behind is removed (<code>links_removed</code>). The sheet's own choices are the new sheet's: a section takes its hatching, a projected view keeps the direction it looks in where the two sheets' projection methods differ (its <code>side</code> is then the opposite one).</p>
+<p><strong>A parent on another sheet.</strong> A projected, section, detail or auxiliary view keeps its link: it follows its parent's direction, scale, style and bodies and the model, and keeps its letter. Its cutting line, circle or viewing arrow stays drawn on the parent's sheet, with the child's sheet named beside the letter; the view's default label names the parent's sheet. The number is the sheet's place in the drawing, as its title block's:</p>
+<div class="table"><table>
+<thead><tr><th>Drawing standard</th><th>Beside the letter and in the label</th></tr></thead>
+<tbody>
+<tr><td>ISO</td><td><code>(SHEET 2)</code></td></tr>
+<tr><td>ASME</td><td><code>SEE SHEET 2</code></td></tr>
+</tbody></table></div>
+<p><strong>Its scale.</strong> A view keeps its scale, except one at the sheet's scale (<a href="../topics/views-at-the-sheets-scale.html">Views at the sheet's scale</a>): it takes the scale of the sheet it goes to, and stays at the scale it had when it becomes the view that sheet's scale is taken from. A view whose scale is not its sheet's says it after the parent's sheet: <code>SECTION A-A (SHEET 1) (1:2)</code>.</p>
+<p><strong>The zone in its label.</strong> A section's or a detail's label with <code>show_zone</code> names the zone its line or circle is in on the parent's sheet too, while that sheet has zones (<a href="../topics/a-sheets-zones.html">A sheet's zones</a>): <code>(SHEET 1 A2)</code> or <code>SEE SHEET 1 A2</code> in the place of the sheet alone, <code>SECTION A-A (SHEET 1 A2) (1:2)</code>.</p>
+<p>A label typed by hand stays as typed, but for that zone after it. While the sheets differ, <code>aligned</code> and <code>inherit_breaks</code> are kept but do nothing; they hold again when the view is back on its parent's sheet. <code>delete_drawing_view</code> deletes the views made from the view on every sheet, and <code>delete_drawing_sheet</code> those made from its views. <code>duplicate_drawing_sheet</code> copies a view whose parent is on another sheet with the same parent, and <code>paste_drawing_items</code> pastes one without its parent; a view beside its parent is still pasted with it only.</p>
+<p>In the <code>drawing</code> query, and in the <code>drawings</code> query's <code>contents</code>, such a view has <code>parent_sheet</code>, its parent's sheet (from 0). The sheet the parent is on lists the views whose lines and circles it draws in <code>callouts</code>: each as the views are listed, with <code>sheet</code> (the view's own) and no <code>box</code>. A view whose out-of-date base view is on another sheet has <code>out_of_date_from_sheet</code> beside <code>out_of_date_from</code>, and its sheet's <code>out_of_date_views</code> lists it.</p>
+<p>The design file keeps the parent's id as it does for a view beside its parent, so a design without such views is written as before. A program version without this section's command refuses a design that has them.</p>
+<p>The application: app/command-notes/move-views-to-sheet.md.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.98.0.</footer>
+</body>
+</html>

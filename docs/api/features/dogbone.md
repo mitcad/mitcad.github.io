@@ -13,6 +13,7 @@ A feature definition of type `dogbone` is the `def` of [add_feature](../commands
 | `diameter` | value | mm | `6.35 mm` | no | (> 0, default 6.35 mm) and `extra` (>= 0, default 0.1 mm): value slots `diameter` and `extra`; without them the defaults. |
 | `dogbone_type` |  |  |  | no | `diagonal` (the default) puts the cylinder's centre on the corner's bisector, `diameter / 2 - extra` from the corner; `along_side` (a T-bone) keeps it `diameter / 2` off one face of the corner and… |
 | `axis` |  |  |  | no | the router bit's axis in the component's coordinates (any length, not zero), `[0, 0, 1]` by default; it chooses the corners of `faces` and of the body. |
+| `cutter` |  |  |  |  | the tool the diameter was taken from, for the panel only ([a feature's cutter](../topics/cnc-library-items-and-their-places.md#a-features-cutter)). |
 
 Lengths are in mm and angles in radians; every length, angle, count and factor is a value (a number or an expression). A blank Required means the reference does not say; `type` is always required.
 
@@ -58,5 +59,6 @@ Relief cuts at a body's inside corners, so that a router bit of the tool's diame
 - `diameter` (> 0, default 6.35 mm) and `extra` (>= 0, default 0.1 mm): value slots `diameter` and `extra`; without them the defaults.
 - `dogbone_type`: `diagonal` (the default) puts the cylinder's centre on the corner's bisector, `diameter / 2 - extra` from the corner; `along_side` (a T-bone) keeps it `diameter / 2` off one face of the corner and moves it `extra` beyond the corner along that face, so that it notches only the other face: the picked face (in `faces`) the edge came from, otherwise the longer of the corner's two faces (the one that reaches farther from the edge).
 - `axis`: the router bit's axis in the component's coordinates (any length, not zero), `[0, 0, 1]` by default; it chooses the corners of `faces` and of the body.
+- `cutter`: the tool the diameter was taken from, for the panel only ([a feature's cutter](../topics/cnc-library-items-and-their-places.md#a-features-cutter)).
 
 The reliefs' faces are named `<feature>:dogbone(<edge>)` along each cylinder and `dogbone_start(<edge>)`, `dogbone_end(<edge>)` at its ends, `<edge>` the corner's edge name. The preview's tool is the cylinders; the timeline shows the picked edges and faces ([Feature inputs](../topics/feature-inputs.md)). A mesh body is refused as in the other surface operations.

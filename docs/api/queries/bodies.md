@@ -41,6 +41,7 @@ The fields as the reference lists them; a blank Required means it does not say.
 - [Parameter commands and queries › A parameter's range tried on a copy](../topics/parameter-commands-and-queries.md#a-parameters-range-tried-on-a-copy)
 - [Feature definitions › derive](../topics/feature-definitions.md#derive)
 - [Feature definitions › reference_faces, reference_edges › Reference Geometry in exported files](../topics/feature-definitions.md#reference-geometry-in-exported-files)
+- [Trim, Extend, Break and Offset in a 3D sketch › silhouette_curve](../topics/trim-extend-break-and-offset-in-a-3d-sketch.md#silhouette_curve)
 - [Measurement objects](../topics/measurement-objects.md)
 - [Physical Properties](../topics/physical-properties.md)
 - [Physical Properties › Placed bodies, boxes and topology](../topics/physical-properties.md#placed-bodies-boxes-and-topology)
@@ -50,4 +51,3 @@ The fields as the reference lists them; a blank Required means it does not say.
 - [Draft analysis](../topics/draft-analysis.md)
 - [Minimum radius analysis](../topics/minimum-radius-analysis.md)
 - [Surface quality analyses](../topics/surface-quality-analyses.md)
-- [Accessibility analysis](../topics/accessibility-analysis.md)

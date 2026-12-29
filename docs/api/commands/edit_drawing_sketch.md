@@ -1,6 +1,6 @@
 # `edit_drawing_sketch`
 
-Edits a sketch under a drawing view: the edits in order, then the sketch solved in true size. One undo step, refused as a whole when the sketch no longer solves or a new constraint contradicts or repeats the others. Points are sheet points in millimetres, or a sketch point's id (p3).
+Edits a sketch under a drawing view: the edits in order, then the sketch solved in true size. One undo step, refused as a whole when the sketch no longer solves or a new constraint contradicts or repeats the others. Points are sheet points in millimeters, or a sketch point's id (p3).
 
 A command of [Drawing sketches](../topics/drawing-sketches.md). Run as `{"cmd": "edit_drawing_sketch", …}`.
 

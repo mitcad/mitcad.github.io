@@ -1,8 +1,8 @@
 # Simulation studies: test flight
 
-The aircraft of an aerodynamics study flies as a rigid body with six degrees of freedom: at 480 steps a second the air forces are summed over the strips of its wings and tail, each with its own speed, angle and section data, so that damping, stall and a bad balance follow from the design. The aircraft is the study's ("Simulation studies: aerodynamics of an aircraft"): its model is worked out from the bodies as they are, so a flight needs no solve before it. A flight changes nothing: not the design, not the study's results, not the undo history. A study of any other kind is refused (`Bracket cannot fly: only an aerodynamics study gives the air forces of a flight`).
+The aircraft of an aerodynamics study flies as a rigid body with six degrees of freedom: at 480 steps a second the air forces are summed over the strips of its wings and tail, each with its own speed, angle and section data, so that damping, stall and a bad balance follow from the design. The aircraft is the study's ("Simulation studies: aerodynamics of an aircraft"): its model is worked out from the bodies as they are, so a flight needs no solve before it. A flight changes nothing: not the design, not the study's results, not the undo history. A study of any other kind is refused (`Bracket cannot fly: only an aircraft study gives the air forces of a flight`).
 
-A study keeps how its flight starts in `flight`, given to `add_simulation_study` and `edit_simulation_study` (the whole object replaces the study's; changing it keeps the results current; a study of another kind refuses it: `Bracket: only an aerodynamics study takes flight settings`):
+A study keeps how its flight starts in `flight`, given to `add_simulation_study` and `edit_simulation_study` (the whole object replaces the study's; changing it keeps the results current; a study of another kind refuses it: `Bracket: only an aircraft study takes flight settings`):
 
 | Field | Meaning | When left out |
 |---|---|---|
@@ -27,7 +27,7 @@ A study keeps how its flight starts in `flight`, given to `add_simulation_study`
 - An aircraft that cannot be balanced is refused in words (`hands off, the nose rises at every speed: move the center of gravity forward, or give a speed to start from`). With a `speed` it flies all the same.
 
 ```json
-{"query": "simulation_flight", "study": "Aerodynamics1", "seconds": 20, "every": 0.5,
+{"query": "simulation_flight", "study": "Aircraft1", "seconds": 20, "every": 0.5,
  "controls": [{"t": 0}, {"t": 2, "elevator": 0.3}, {"t": 3}],
  "start": {"height": 50, "wind_speed": 3}}
 ```

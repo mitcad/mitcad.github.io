@@ -34,6 +34,8 @@ The fields as the reference lists them; a blank Required means it does not say.
 
 ## Also described in
 
+- [The thread of a body scaled after it](../topics/the-thread-of-a-body-scaled-after-it.md)
 - [CAM: Drill and holes › The holes of a setup's bodies](../topics/cam-drill-and-holes.md#the-holes-of-a-setups-bodies)
 - [CAM: Drill and holes › Hole Selection on Drill](../topics/cam-drill-and-holes.md#hole-selection-on-drill)
 - [CAM: Drill and holes › Make Hole Operations](../topics/cam-drill-and-holes.md#make-hole-operations)
+- [The threads CAM reads from the design](../topics/the-threads-cam-reads-from-the-design.md)

@@ -1,6 +1,6 @@
 # `set_analysis_visible`
 
-Shows an analysis (hiding the others) or hides it; an interference check is never shown.
+Shows an analysis (hiding the others) or hides it; an interference check, a tolerance stack or a manufacturing check is never shown.
 
 A command of [Analyses](../topics/analyses.md). Run as `{"cmd": "set_analysis_visible", …}`.
 
@@ -23,11 +23,11 @@ A command of [Analyses](../topics/analyses.md). Run as `{"cmd": "set_analysis_vi
 
 ## Result
 
-undo step `Show Section1` / `Hide Section1` unless nothing changes; showing hides the others. Showing an interference check is refused in words, hiding it changes nothing
+undo step `Show Section1` / `Hide Section1` unless nothing changes; showing hides the others. Showing an interference check or a tolerance stack is refused in words, hiding it changes nothing
 
 ## Refusals and errors
 
-- Showing an interference check is refused in words, hiding it changes nothing
+- Showing an interference check or a tolerance stack is refused in words, hiding it changes nothing
 
 ## Also described in
 

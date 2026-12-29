@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.97.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.98.0</span></header>
 <main>
 <h1 id="cam-turning-into-undercuts">CAM: turning into undercuts</h1>
 <p>A <code>turn_rough</code>'s or <code>turn_finish</code>'s <code>kind</code> takes <code>plunge</code>: how it goes into undercuts, walls that fall towards the chuck (a neck, a recess in a bore, a ball's back).</p>
@@ -33,6 +33,6 @@
 <p><strong>A plunging finish after roughings</strong> may take an undercut deeper than its insert's depth of cut when the roughings before it leave no more than the insert cuts. The roughings that count: <code>turn_rough</code> operations before the finish in the setup, of the finish's side and on its spindle (<code>sub_spindle</code> alike), following the same geometry (the same points profile, or both the model), not suppressed, not refused for their place (the main spindle's after the sub-spindle's), and whose toolpath can be computed (its tool, its values and its passes valid); each within its own limits. One roughing at angle <code>a</code> leaves, at a point of the finish's contour, the depth from that point up to the roughing's own contour at <code>a</code> (along X, as the finish's refusal measures the undercut; zero where the roughing plunged at least as far), plus the larger of its two stocks to leave, plus by how much its nose radius is bigger than the finishing tool's (what it leaves in the inside corners). The least any of them leaves counts, at the point where it is most. With one that leaves too much, the finish fails in words: &quot;After the roughing before it, 2.2 mm (radius) is left in the undercut, 0.7 mm more than the insert's depth of cut (1.5 mm): let the roughing plunge as far as the finish or leave less stock, or finish it with Don't plunge.&quot;, the point as its place, and for agents &quot;After the roughing before it, the undercut at Z -12 has 2.2 mm (radius) left, 0.7 mm more than the insert's depth of cut (1.5 mm).&quot;</p>
 <p><strong>Out of date:</strong> a plunging finish's fingerprint holds those of the roughings of its side before it on its spindle, in order: editing one (its kind, tool, depth of cut, stocks to leave, heights), suppressing it, or moving it or the finish across the other puts the finish out of date too; the other operations stay as they were.</p>
 </main>
-<footer>Generated from the sources of MitCad 0.97.0.</footer>
+<footer>Generated from the sources of MitCad 0.98.0.</footer>
 </body>
 </html>

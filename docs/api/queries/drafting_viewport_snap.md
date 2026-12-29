@@ -1,6 +1,6 @@
 # `drafting_viewport_snap`
 
-Gives the drafted item and its point that a click on a model space view of a sheet takes: the nearest end, middle, centre or insertion point of its 2D drafting, a block reference's too, and where that lies on the sheet.
+Gives the drafted item and its point that a click on a model space view of a sheet takes: the nearest end, middle, center or insertion point of its 2D drafting, a block reference's too, and where that lies on the sheet.
 
 A query of [Leaders and offsets between a sheet's views › `drafting_viewport_snap` query](../topics/leaders-and-offsets-between-a-sheets-views.md#drafting_viewport_snap-query). Asked as `{"query": "drafting_viewport_snap", …}`.
 
@@ -41,3 +41,4 @@ The application: app/COMMANDS.md.
 ## Also described in
 
 - [Leaders and offsets between a sheet's views](../topics/leaders-and-offsets-between-a-sheets-views.md)
+- [2D drafting: the model space on a sheet](../topics/2d-drafting-the-model-space-on-a-sheet.md)

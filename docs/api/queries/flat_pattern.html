@@ -7,11 +7,11 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.97.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.98.0</span></header>
 <main>
 <h1 id="flat_pattern"><code>flat_pattern</code></h1>
 <p>Gives the flat pattern of a sheet-metal body: every bend developed while the fixed panel stays, with its outlines and bend lines in the fixed panel's coordinates.</p>
-<p>A query of <a href="../topics/measure.html#a-sheet-bodys-flat-pattern-boundary">Measure › A sheet body's Flat Pattern boundary</a>. Asked as <code>{&quot;query&quot;: &quot;flat_pattern&quot;, …}</code>.</p>
+<p>A query of <a href="../topics/queries.html#flat_pattern">Queries › flat_pattern</a>. Asked as <code>{&quot;query&quot;: &quot;flat_pattern&quot;, …}</code>.</p>
 <h2 id="fields">Fields</h2>
 <p>The reference's text below describes its fields.</p>
 <h2 id="example">Example</h2>
@@ -21,29 +21,34 @@
 }</code></pre>
 <h2 id="refusals-and-errors">Refusals and errors</h2>
 <ul>
-<li>A sheet whose Flat Pattern cannot be developed has <code>flat_pattern</code> with <code>refusal</code>, the Flat Pattern's own words why (<em>the Flat Pattern of Bracket is invalid: …</em>), and <code>detail</code>, the agent's text with the ids, where it says more.</li></ul>
+<li>A sheet feature's refusal on such a body is its own;</li></ul>
 <h2 id="in-the-reference">In the reference</h2>
-<p>The answer for a whole body (<code>{&quot;body&quot;: …}</code>, its entity form <code>{&quot;kind&quot;: &quot;body&quot;, …}</code> or its name) that is a sheet-metal body at the marker has <code>flat_pattern</code>, the lengths of its developed blank's boundary in mm:</p>
+<p>The Flat Pattern of a sheet-metal body as evaluated at the marker (<a href="../topics/flat-pattern.html">Flat Pattern</a>). An MCP read-only query.</p>
+<pre><code class="language-json">{&quot;query&quot;: &quot;flat_pattern&quot;,&quot;body&quot;:&quot;F3.b0&quot;}</code></pre>
+<p>Omitting <code>body</code> lists every item. Every bend is developed while the fixed panel stays where it is, seen from the item's Seen From side (<a href="../topics/flat-pattern.html#seen-from-and-the-drawings-frame">Seen From and the drawing's frame</a>).</p>
+<p><strong>A valid answer</strong> has <code>status: &quot;valid&quot;</code>, the source <code>sheet_version</code>, <code>stationary</code>, <code>x_axis</code>, <code>reference_side</code>, <code>thickness</code>, the 3D <code>frame</code> of the drawing on the viewed surface in the body's coordinates (<code>origin</code>, <code>x_axis</code>, <code>y_axis</code>, <code>normal</code>; its normal away from the material), <code>regions</code> (the union of all developed charts: one closed material region, exterior loop first, then holes, as exact bounded curves), the developed <code>area</code>, the developed solid's <code>volume</code>, 2D <code>bounds</code>, <code>domains</code> (<code>domain</code> and <code>to_flat</code>, each chart's isometry into the drawing), <code>bends</code>, <code>settings</code> (the item's, its kept <code>bend_order</code> among them) and <code>bend_order</code>. Each bend has <code>bend</code>, signed <code>angle</code>, <code>radius</code>, <code>k_factor</code>, <code>allowance</code>, <code>direction</code> (<code>up</code> when its inside is on the viewed side, otherwise <code>down</code>), <code>centerlines</code> at <code>u = BA/2</code> and <code>tangents</code> at <code>u = 0</code> and <code>u = BA</code>, each line clipped to the bend's remaining material; a kerf bend's also has <code>slits</code>, the slits in place of reliefs (<a href="../topics/sheet-process-profiles.html#kerf-bends-living-hinges">Kerf bends</a>). <code>bend_order</code> is <code>{&quot;set&quot;: false, &quot;bends&quot;: [{&quot;number&quot;: 1, &quot;bend&quot;: {&quot;feature&quot;: &quot;F5&quot;, &quot;slot&quot;: 0}}, …], &quot;automatic&quot;: [{&quot;feature&quot;: &quot;F5&quot;, &quot;slot&quot;: 0}, …]}</code>: <code>set</code> whether an order is kept, <code>bends</code> the order in force with numbers, <code>automatic</code> the sheet's bends in their automatic order (also while an order is set; empty for a sheet without bends).</p>
+<p>A valid answer also has:</p>
 <ul>
-<li><code>outer_boundary_length</code>: the outer contour of the blank (of each piece of material, added together): the outer cutting perimeter;</li>
-<li><code>inner_boundary_length</code>: its holes and cut-outs added together;</li>
-<li><code>boundary_length</code>: the two added.</li></ul>
-<p>They are the lengths of the contours the Flat Pattern DXF cuts (<code>CUT_OUTER</code> and <code>CUT_INNER</code>), read from the developed outline the developed solid (<code>flat_pattern_shape</code>) is made of: each region's first contour is outer, its others inner, consecutive pieces of one line or circle joined, a Tear's slit closed across its mouth and counted once as its cut line, as the drawing writes it. Bend lines, tangent lines, facet lines, beads and forms are no boundary. Lines, arcs and circles are exact; an ellipse or spline contour is measured along the curve. The pattern is developed with the Flat Pattern item's settings, or, for a sheet without an item, with those a new item gets, as an export takes them. A sheet whose Flat Pattern cannot be developed has <code>flat_pattern</code> with <code>refusal</code>, the Flat Pattern's own words why (<em>the Flat Pattern of Bracket is invalid: …</em>), and <code>detail</code>, the agent's text with the ids, where it says more. A body that is no sheet, a face, an edge, a vertex and a datum have no <code>flat_pattern</code>. On a folded part an edge across a bend is an arc of the inner or outer skin, whose length is not the bend's developed length: only these values are the blank's.</p>
-<pre><code class="language-json">{&quot;query&quot;: &quot;measure&quot;, &quot;a&quot;: {&quot;body&quot;: &quot;F3.b0&quot;}}
-→ {&quot;a&quot;: {&quot;kind&quot;: &quot;body&quot;, &quot;volume&quot;: …, &quot;area&quot;: …,
-         &quot;flat_pattern&quot;: {&quot;outer_boundary_length&quot;: 382.619…,
-                          &quot;inner_boundary_length&quot;: 31.415…,
-                          &quot;boundary_length&quot;: 414.035…}}}</code></pre>
-<p>Measure shows them under Bodies as the group <strong>Body 1: Flat Pattern</strong> with <strong>Total boundary length</strong>, <strong>Outer</strong> and <strong>Inner</strong> (<em>Measure: face sets with Tangent Chain and a sheet's Flat Pattern</em>).</p>
+<li><code>tears</code>: each Tear bend relief's slit as one cut line <code>{start, end, length}</code>, from the middle of its mouth on the outline to the middle of its bottom, in flat coordinates (a notch of the outline whose bottom is the Tear clearance long between two sides square to it). The outline and its area keep the notch as the body has it. The blank of a fold whose bend ends at a line torn by a slit is the blank less the slits' Tear clearance.</li>
+<li><code>forms</code>: one per punch (<code>feature</code>, <code>form</code>, <code>&quot;component&quot;</code> for a component's form, <code>flat</code>, <code>direction</code> <code>up</code> when the forms stand out of the viewed side, <code>points</code>, and <code>curves</code> as lines, arcs and circles in flat coordinates); empty without forms (<a href="../topics/feature-definitions.html#sheet_punch">sheet_punch</a>).</li>
+<li><code>beads</code>: <code>feature</code>, <code>direction</code>, <code>outline</code> and <code>centerlines</code> as lines and arcs in flat coordinates (<a href="../topics/feature-definitions.html#sheet_bead">sheet_bead</a>).</li>
+<li><code>approximation</code>, for a sheet laid flat by triangulation (<a href="../topics/feature-definitions.html#sheet_convert">sheet_convert</a> with <code>development</code> <code>triangulated</code>): <code>method</code> (<code>triangulation</code>), <code>triangles</code>, <code>edges</code> (the largest difference, mm, of a length along the pattern's edges from the faces'), <code>across</code> (of a length across it: the faces' lines between the edges, the straight lines between them, the diagonals not laid), <code>seam</code> (opened at a seam), <code>holes</code> (the number of holes laid out) and <code>folds</code> (<code>start</code>, <code>end</code> in flat coordinates and <code>angle</code> in degrees, positive folded towards the side seen: where two triangles meet at 0.01° or more; kept only where there is material). A pattern split where its strip's edges meet is two fans touching at a point: the Flat Pattern builds a blank of each fan and shows them together, and its <code>area</code> and <code>volume</code> are both fans'.</li></ul>
+<p><strong>Other answers.</strong> A sheet without a body or sheet state at the marker gives <code>status: &quot;unavailable&quot;</code>; an invalid sheet, a stale or inconsistent development, a self-overlap or a developed solid that does not build gives <code>invalid</code>; a later failure that blocks the sheet gives <code>blocked</code>. They return <code>diagnostics</code> and no <code>regions</code>, so nothing can be exported from them. For an invalid or blocked sheet the one diagnostic says why in words, as a sheet feature on that sheet does: the feature that took the sheet meaning away by its name, its reason and what can be done, without internal ids:</p>
+<ul>
+<li>a change that only removed material points to Sheet Cut (<code>this body is no longer sheet metal: Extrude2 changed it in a way its sheet metal cannot hold (the cut keeps the cutter's walls, …); to cut across bends, use Sheet Cut instead</code>); so does a change without a sheet-metal form, such as a Scale;</li>
+<li>one that added material points to the sheet's features that add it (<code>… (it adds material where it crosses a bend); to add material to sheet metal, use Face, Flange or Extend instead</code>);</li>
+<li>an import's fallback, the body its file stores in place of an item the import could not rebuild (a base feature that replaces the body), says so, why that body is no sheet and that the feature's import note gives the import's reason (<code>this body is no longer sheet metal: the import could not rebuild Flange5 and took the body the file stores for it, which its sheet metal cannot hold (the file's body adds material outside the sheet's flat faces); the feature's import note says why it was not rebuilt; to unfold the finished part, convert it with Convert to Sheet Metal</code>); where the feature carries the import's note (<code>Stands in for Flange4 (sheet walls … pass through each other. …)</code>), the diagnostic names the import's own reason from it instead, the first item's reason in its brackets, its first sentence (<code>this body is no longer sheet metal: the import could not rebuild Flange4 (sheet walls Flange4 (bend) and Flange4 (bend 4) pass through each other) and took the body the file stores for it, which its sheet metal cannot hold (the file's body adds material outside the sheet's flat faces); to unfold the finished part, convert it with Convert to Sheet Metal</code>); without a note (a base feature made by a script) it points to the note. A sheet feature's refusal on such a body is its own;</li>
+<li>the feature that failed on a blocked sheet (<code>this body's sheet metal is blocked: Move1 failed on it</code>).</li></ul>
+<p>The browser's Flat Pattern row shows that diagnostic. The sheet's stored diagnostics with the features' ids are its <code>causes</code> (<code>feature</code>, <code>message</code>), for agents. Every other diagnostic is in words too: the body is &quot;this body&quot;, the walls a failed development names are named by their features as the timeline names them (<code>SheetFlange3</code>, <code>SheetFlange3 (wall 2)</code>, <code>SheetFlange1 (bend)</code>), the feature of an overlay by its name; the same diagnostics with the ids (<code>body F3.b0 has no Flat Pattern</code>, <code>panel F6 slot 0 does not develop flat: …</code>) are its <code>details</code>, given only where they differ.</p>
 <h2 id="also-described-in">Also described in</h2>
 <ul>
 <li><a href="../topics/measure.html">Measure</a></li>
+<li><a href="../topics/measure.html#a-sheet-bodys-flat-pattern-boundary">Measure › A sheet body's Flat Pattern boundary</a></li>
 <li><a href="../topics/feature-definitions.html#sheet-corners-away-from-bends">Feature definitions › Sheet corners away from bends</a></li>
 <li><a href="../topics/sheet-metal-bodies.html#bend-reliefs">Sheet-metal bodies › Bend reliefs</a></li>
 <li><a href="../topics/feature-definitions.html#sheet_punch">Feature definitions › sheet_punch</a></li>
 <li><a href="../topics/feature-definitions.html#sheet_bead">Feature definitions › sheet_bead</a></li>
 <li><a href="../topics/queries.html#sheet_bodies">Queries › sheet_bodies</a></li>
-<li><a href="../topics/queries.html#flat_pattern">Queries › flat_pattern</a></li>
 <li><a href="../topics/flat-pattern.html#bend-order">Flat Pattern › Bend Order</a></li>
 <li><a href="../topics/flat-pattern.html#dxf-export">Flat Pattern › DXF export</a></li>
 <li><a href="../topics/insert-sheet-parts.html#sheet_swept_flange">Insert Sheet Parts › sheet_swept_flange</a></li>
@@ -55,6 +60,6 @@
 <li><a href="../topics/par-psm-and-asm-import.html">.par, .psm and .asm import</a></li>
 <li><a href="../topics/tear-slits-in-flat-pattern-views.html">Tear slits in Flat Pattern views</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.97.0.</footer>
+<footer>Generated from the sources of MitCad 0.98.0.</footer>
 </body>
 </html>

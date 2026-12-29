@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>build_mount_take_out – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.98.0</span></header>
+<main>
+<h1 id="build_mount_take_out"><code>build_mount_take_out</code></h1>
+<p>Takes one mount out of the operation that made it with others (a Count set, a pattern's copies or one panel's series; build_mounts' operation): it becomes a mount of its own, with its place, joint, holes and screws as they are, edited by build_mount_edit alone. The others stay joined: without the first the next one leads them, a Count set without one from between (build_mounts' breaks_spacing) becomes a series of mounts at their own places, and one left alone is a single mount. Nothing is moved. One undo step.</p>
+<p>A command of <a href="../topics/mount-component.html">Mount Component</a>. Run as <code>{&quot;cmd&quot;: &quot;build_mount_take_out&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>component</code></td><td>string</td><td></td><td></td><td>yes</td><td>The mounted component (uid or name)</td></tr>
+</tbody></table></div>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;build_mount_take_out&quot;,
+  &quot;component&quot;: &quot;Bracket&quot;
+}</code></pre>
+<h2 id="result">Result</h2>
+<p>component, rest (the components that stay), rest_kind (repeat, pattern or series; null for one alone). Refused in words for a component that is not mounted or is mounted on its own. model_reference {&quot;section&quot;: &quot;Mount Component&quot;}.</p>
+<p><code>component</code>, <code>rest</code>, <code>rest_kind</code>; one undo step <code>Take &lt;name&gt; out of &lt;n&gt; mounts</code> (<a href="../topics/the-mounts-of-one-operation.html">The mounts of one operation</a>)</p>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li>Refused in words for a component that is not mounted or is mounted on its own. model_reference {&quot;section&quot;: &quot;Mount Component&quot;}.</li></ul>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/the-mounts-of-one-operation.html">The mounts of one operation</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.98.0.</footer>
+</body>
+</html>

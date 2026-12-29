@@ -9,6 +9,7 @@ A command of [Drawings in the design](../topics/drawings-in-the-design.md). Run 
 | Field | Type | Unit | Default | Required | Description |
 |---|---|---|---|---|---|
 | `drawing` | string |  |  | yes | The drawing: its id (D1) or name |
+| `center_dimension_text` | boolean |  |  | no | Center Dimension Text: while Snap to Grid is on, a linear dimension placed, dragged or re-attached on the grid keeps its text in the middle between its extension lines, the middle of its line on the grid |
 | `center_pattern` | one of `continuous`, `dashed`, `chain`, `phantom`, `null` |  |  | no | The pattern of its center marks and centerlines added by hand without their own; null: long dash dotted (a small circle's cross continuous) |
 | `center_reach` | number or null | mm |  | no | How much further every end of its center marks and centerlines added by hand reaches, paper mm, -100 to 100, added to each one's own; null: 0; null sets it back to its default |
 | `decimal_separator` | one of `point`, `comma` |  |  | no | Decimal Separator: the numbers the drawing writes (dimensions, tolerances, computed table cells, filled values) with a point (12.5) or a comma (12,5) |
@@ -77,4 +78,6 @@ On a cut sheet ([Cut sheets](../topics/cut-sheets.md)) the generic commands work
 - [Annotations on drawing views › Dimensions › Linear and ordinate dimensions](../topics/annotations-on-drawing-views.md#linear-and-ordinate-dimensions)
 - [Weld symbols on drawing views](../topics/weld-symbols-on-drawing-views.md)
 - [Drawing settings that annotations follow](../topics/drawing-settings-that-annotations-follow.md)
+- [Dimension text kept in the middle on the grid](../topics/dimension-text-kept-in-the-middle-on-the-grid.md)
 - [Cut sheets › Cut sheet parts](../topics/cut-sheets.md#cut-sheet-parts)
+- [2D drafting › `drafting_snap`](../topics/2d-drafting.md#drafting_snap)

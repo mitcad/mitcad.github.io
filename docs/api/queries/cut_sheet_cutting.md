@@ -44,4 +44,5 @@ the plasma torch's cutting paths and what keeps the sheet from being cut ([below
 ## Also described in
 
 - [Cut sheets](../topics/cut-sheets.md)
+- [Cut sheets › Kerf compensation on cut sheets](../topics/cut-sheets.md#kerf-compensation-on-cut-sheets)
 - [Cut sheets › Cutting a cut sheet with a plasma torch](../topics/cut-sheets.md#cutting-a-cut-sheet-with-a-plasma-torch)

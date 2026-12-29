@@ -8,7 +8,7 @@ A query of [Filament changes at print heights](../topics/filament-changes-at-pri
 
 | Field | Type | Unit | Default | Required | Description |
 |---|---|---|---|---|---|
-| `bodies` |  |  |  |  | (uids; every shown printed body when left out) |
+| `bodies` |  |  |  |  | (uids; when left out every shown printed body, a [reference wing](../topics/wing-structure-ribs-and-spars-made-to-a-wing.md) only when a plate has it) |
 
 The fields as the reference lists them; a blank Required means it does not say.
 

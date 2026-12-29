@@ -8,7 +8,7 @@ How smoothly a body's faces meet across its edges, for Inspect › Continuity An
 | `angle` | the angle between the faces' normals out of the material, degrees | G1: tangent |
 | `curvature` | the difference of the faces' normal curvatures across the edge (square to it in the first face's tangent plane), 1/mm, compared only where the normals agree within the `angle` tolerance (elsewhere the edge is G0 at best; 0 when they agree nowhere); `curvature_percent` the same as a share of the larger of the two curvatures, or of 1 / the body's size (its box's diagonal) where both are flatter | G2: curvature continuous |
 
-The worst value of each along the edge is kept, with where it is. An edge reaches the highest class whose tolerance it keeps together with every class before it: `g2` needs `g1` and `g0`, `g1` needs `g0`; `none` is a gap wider than its tolerance. A seam (where a closed face meets itself) is measured between its two sides. A free edge (one face) and an edge none of whose samples has a normal on both faces (a pole) are `unmeasured`. Degenerate edges are left out.
+The worst value of each along the edge is kept, with where it is. An edge reaches the highest class whose tolerance it keeps together with every class before it: `g2` needs `g1` and `g0`, `g1` needs `g0`; `none` is a gap wider than its tolerance. A seam (where a closed face meets itself) is measured between its two sides. A free edge (one face) and an edge none of whose samples has a normal on both faces (a pole) are `unmeasured`. A sample where a face comes to a point (the corner a loft's side tapers to, a cone's apex) has no normal there and is passed over. Degenerate edges are left out.
 
 | Query | Fields | Result |
 |---|---|---|

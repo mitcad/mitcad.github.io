@@ -42,3 +42,4 @@ drawing, view, frozen_layers.
 ## Also described in
 
 - [2D drafting: the model space on a sheet](../topics/2d-drafting-the-model-space-on-a-sheet.md)
+- [2D drafting: details of a model space view](../topics/2d-drafting-details-of-a-model-space-view.md)

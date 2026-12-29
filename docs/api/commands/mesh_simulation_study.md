@@ -21,7 +21,7 @@ A command of [Simulation studies: load cases, forces by geometry, reactions and 
 
 ## Result
 
-study, nodes, elements, bodies (each body's checks), idealised (the beams and shells, which only the solve divides), from_cache (the mesh was there already).
+study, nodes, elements, bodies (each body's checks), idealized (the beams and shells, which only the solve divides), from_cache (the mesh was there already).
 
 `study`, `nodes`, `elements`, `bodies` (each body's checks), `idealised`, `from_cache`
 
@@ -46,3 +46,4 @@ study, nodes, elements, bodies (each body's checks), idealised (the beams and sh
 ## Also described in
 
 - [Simulation studies: load cases, forces by geometry, reactions and the mesh before the solve](../topics/simulation-studies-load-cases-forces-by-geometry-reactions-and-the-mesh-before-the-solve.md)
+- [Simulation studies: whose results they are](../topics/simulation-studies-whose-results-they-are.md)

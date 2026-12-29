@@ -48,4 +48,3 @@ the limits, `bodies`, `findings`, `counts`, `unlisted` and `gaps_between` (below
 ## Also described in
 
 - [Check geometry](../topics/check-geometry.md)
-- [Feature definitions › Ends on smoothly joined swept faces](../topics/feature-definitions.md#ends-on-smoothly-joined-swept-faces)

@@ -26,8 +26,12 @@ The reference's text below describes its fields.
 
 Arguments: `setup` (a lathe setup), `input` (`{"kind": "face", "body", "face", "occurrence"}`), `inside` (false), `sub_spindle` (false: the main spindle's work coordinates)
 
-The face in the setup's work coordinates as the generation measures a threaded face for the values left out, and as the panel fills Z Start, Z End and X1 from it: `z_start` (towards the face), `z_end` (towards the chuck), `diameter` (the largest outside, the smallest in a bore). Refused in words: a setup not on a lathe, a body not in the design, a face not on the turned profile
+The face in the setup's work coordinates as the generation measures a threaded face for the values left out, and as the panel fills Z Start, Z End and X1 from it: `z_start` (towards the face), `z_end` (towards the chuck), `diameter` (the largest outside, the smallest in a bore); `thread` when the model has one on the face ([The threads CAM reads from the design](../topics/the-threads-cam-reads-from-the-design.md)). Refused in words: a setup not on a lathe, a body not in the design, a face not on the turned profile
 
 ## Refusals and errors
 
 - Refused in words: a setup not on a lathe, a body not in the design, a face not on the turned profile
+
+## Also described in
+
+- [The threads CAM reads from the design](../topics/the-threads-cam-reads-from-the-design.md)

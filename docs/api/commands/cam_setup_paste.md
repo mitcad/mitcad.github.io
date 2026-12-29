@@ -1,6 +1,6 @@
 # `cam_setup_paste`
 
-Makes a copy of a CAM setup with its operations, toolpath patterns and manual G-code, last among the setups, as one undo step: a setup of this design (setup) whole, or another design's (copied) without its bodies, fixtures, work zero and the operations' picks. What names an operation (a rest machining, a V-Carve Clearance, a pattern, manual G-code) names its copy. Give setup or copied.
+Makes a copy of a CAM setup with its operations, toolpath patterns and manual G-code, last among the setups, as one undo step: a setup of this design (setup) whole, or another design's (copied) without its bodies, fixtures, work zero and the operations' picks (a toolpath pattern's picked direction or axis comes in numbers; a pattern whose axis was not found is left out: patterns_left_out). What names an operation (a rest machining, a V-Carve Clearance, a pattern, manual G-code) names its copy. Give setup or copied.
 
 A command of [CAM: Copies of operations and setups](../topics/cam-copies-of-operations-and-setups.md). Run as `{"cmd": "cam_setup_paste", …}`.
 

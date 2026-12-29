@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>add_assembly_instructions – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.98.0</span></header>
+<main>
+<h1 id="add_assembly_instructions"><code>add_assembly_instructions</code></h1>
+<p>Makes a drawing of assembly instructions of an explode view in one undo step: a cover (the design assembled and its name), parts pages (each different component once with picture, name, Bill of Materials number and count, library fasteners at 1:1) and a page for each step or for 2, 4 or 6 of them. The design is put together in the opposite order to the explode view, so step 1 is the view's last step. A step's picture shows what is in place before it light and what the step adds in its color, with trail lines ending in an arrowhead. The pages are ordinary sheets without a title block; they follow the design and the explode view, and keep what is added or moved on them. A step's note (edit_explode_view) is on its page.</p>
+<p>A command of <a href="../topics/assembly-instructions.html">Assembly instructions</a>. Run as <code>{&quot;cmd&quot;: &quot;add_assembly_instructions&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>explode</code></td><td>string</td><td></td><td></td><td>yes</td><td>The explode view, by name; it needs a step</td></tr>
+<tr><td><code>cover</code></td><td>boolean</td><td></td><td><code>true</code></td><td>no</td><td>The cover</td></tr>
+<tr><td><code>name</code></td><td>string</td><td></td><td></td><td>no</td><td>The drawing's name; the component's name with Instructions after it when left out, made free</td></tr>
+<tr><td><code>orientation</code></td><td>one of <code>landscape</code>, <code>portrait</code></td><td></td><td></td><td>no</td><td>The pages' orientation; portrait when left out</td></tr>
+<tr><td><code>parts_page</code></td><td>boolean</td><td></td><td><code>true</code></td><td>no</td><td>The pages of the parts needed</td></tr>
+<tr><td><code>size</code></td><td>one of <code>A4</code>, <code>A3</code>, <code>A2</code>, <code>A1</code>, <code>A0</code>, <code>ANSI_A</code>, <code>ANSI_B</code>, <code>ANSI_C</code>, <code>ANSI_D</code>, <code>ANSI_E</code> or object</td><td>mm</td><td></td><td>no</td><td>The sheet size: a named one, or {&quot;width&quot;, &quot;height&quot;} in mm of the user's own (10 to 10 000 each way)</td></tr>
+<tr><td><code>steps_per_page</code></td><td>one of <code>1</code>, <code>2</code>, <code>4</code>, <code>6</code></td><td></td><td><code>1</code></td><td>no</td><td>How many steps a page shows</td></tr>
+<tr><td><code>words</code></td><td>object</td><td></td><td></td><td>no</td><td>The pages' texts in another language than English; {n} stands for the number, the count or the scale</td></tr>
+</tbody></table></div>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;add_assembly_instructions&quot;,
+  &quot;explode&quot;: &quot;Explode1&quot;
+}</code></pre>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;add_assembly_instructions&quot;,
+  &quot;cover&quot;: false,
+  &quot;explode&quot;: &quot;Explode1&quot;,
+  &quot;name&quot;: &quot;Cabinet Instructions&quot;,
+  &quot;steps_per_page&quot;: 4
+}</code></pre>
+<h2 id="result">Result</h2>
+<p>drawing, name, component, sheets [{sheet, name, page: cover | parts | steps}], steps [{step, id, name, note, sheet, view, components [{component, name, number, count}]}], warnings (a step whose parts are hidden behind what is in place). model_reference {&quot;section&quot;: &quot;Assembly instructions&quot;}.</p>
+<p><code>drawing</code>, <code>name</code>, <code>component</code>, <code>sheets</code> <code>[{sheet, name, page}]</code> (<code>page</code>: <code>cover</code>, <code>parts</code> or <code>steps</code>), <code>steps</code> <code>[{step, id, name, note, sheet, view, components}]</code> (<code>components</code>: <code>[{component, name, number, count}]</code>, what the step adds), <code>warnings</code>; undo step <code>Add &lt;name&gt;</code></p>
+<h2 id="in-the-reference">In the reference</h2>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;add_assembly_instructions&quot;, &quot;explode&quot;: &quot;Explode1&quot;}
+{&quot;cmd&quot;: &quot;add_assembly_instructions&quot;, &quot;explode&quot;: &quot;Explode1&quot;, &quot;steps_per_page&quot;: 4, &quot;cover&quot;: false}</code></pre>
+<p>The drawing is of the explode view's component and an ordinary one: its pages are sheets with base and detail views and text notes, without a frame, a title block or dimensions, each with its number at the foot. It shows the bodies the 3D view shows when it is made. The pictures made on the pages have no label with their scale until one is given with <code>label</code>; a detail's is its letter.</p>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/assembly-instructions.html">Assembly instructions</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.98.0.</footer>
+</body>
+</html>

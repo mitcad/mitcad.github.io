@@ -10,7 +10,7 @@ A query of [Queries](../topics/queries.md). Asked as `{"query": "thread_chamfer"
 |---|---|---|---|---|---|
 | `designation` |  |  |  |  |  |
 | `standard` |  |  |  |  | (`iso_metric` when left out) |
-| `internal` |  |  |  |  | (false when left out), for `custom` `major` and `pitch` instead of `designation` |
+| `internal` |  |  |  | no | (false when left out), for `custom` `major` and `pitch` instead of `designation`, and optionally the `diameters` of [a profile of its own](../topics/a-custom-threads-own-profile-diameters.md) |
 
 The fields as the reference lists them; a blank Required means it does not say.
 
@@ -32,3 +32,4 @@ the size's default end chamfer ([thread](../topics/feature-definitions.md#thread
 
 - [Feature definitions › thread](../topics/feature-definitions.md#thread)
 - [Feature definitions › thread › Custom threads with a basis, a designation and a class](../topics/feature-definitions.md#custom-threads-with-a-basis-a-designation-and-a-class)
+- [A custom thread's own profile diameters](../topics/a-custom-threads-own-profile-diameters.md)

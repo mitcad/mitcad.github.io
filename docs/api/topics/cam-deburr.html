@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.97.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.98.0</span></header>
 <main>
 <h1 id="cam-deburr">CAM: Deburr</h1>
 <p>A Deburr breaks the sharp edges of the setup's bodies with a chamfer mill: every one the tool reaches from above, level or running up and down.</p>
@@ -26,9 +26,10 @@
 <li>Inputs: <code>edges</code> and <code>body</code>, none for all of the setup's bodies.</li>
 <li>Of the operation's own fields it uses <code>depths.bottom</code> (the tip goes no lower), <code>heights</code> and <code>direction</code>. It has no <code>step_down</code>, <code>stepover</code>, <code>stock_to_leave</code>, ramp, helix, tabs or leads.</li>
 <li>The tool an engraving cutter, a chamfer mill or a ball end mill (which has no <code>tip_offset</code>); a mill's setup only.</li>
+<li>A <code>lollipop</code> (no <code>tip_offset</code>) or a <code>dovetail_mill</code> breaks the edges underneath instead, from below: the lower rims of through holes, down the hole's middle, and what it reaches from beside the part. The tool needs a <code>neck</code> (or a shank narrower than its head), which says how far it reaches. Nothing is assumed cut: a way down through what the setup's stock still has after its earlier operations is left out and told, and so is one whose head would go into stock left on a wall, and an edge with stock under it. The notes say how far the tip goes below the part; where that is into the machine's table (its <code>position</code> and the setup's <code>placement</code> given), <code>cam_playback</code> has a problem of <code>kind</code> <code>table</code>, which holds a checked <code>cam_post</code>.</li>
 <li><code>cam_operation_auto</code> gives <code>deburr_width</code>, <code>deburr_tip_offset</code>, <code>deburr_min_angle</code> and <code>deburr_clearance</code> with the source <code>set</code>, <code>default</code>, <code>sharp_tip</code>, <code>flat_tip</code> or <code>ball</code>.</li></ul>
-<p>What it leaves is told in the operation's <code>notes</code>, with how long it is and why: upright corners, an edge the tool's cone does not lie between the faces of (with the tool angle that would), an edge where the tool would touch the part, a fixture or the holder, a rim too narrow for the tool, one below the Bottom. It is an error only when nothing is left to cut.</p>
+<p>What it leaves is told in the operation's <code>notes</code>, with how long it is and why: upright corners, an edge the tool's cone does not lie between the faces of (with the tool angle that would), an edge where the tool would touch the part, a fixture or the holder, a rim too narrow for the tool, one below the Bottom; from below also a head too wide for the hole, a neck too thick or too short (with the length it needs) and stock in the way. It is an error only when nothing is left to cut.</p>
 </main>
-<footer>Generated from the sources of MitCad 0.97.0.</footer>
+<footer>Generated from the sources of MitCad 0.98.0.</footer>
 </body>
 </html>

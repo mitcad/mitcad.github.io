@@ -50,7 +50,6 @@ The `drawing` query gives the drawing's `sheets`, each with `name`, `size`, `ori
 - [Feature definitions › Threads on drawings › A thread whose face does not fit it](../topics/feature-definitions.md#a-thread-whose-face-does-not-fit-it)
 - [Commands › add_flat_pack](../topics/commands.md#add_flat_pack)
 - [Commands › nest_cut_sheet](../topics/commands.md#nest_cut_sheet)
-- [Sheet process profiles › Kerf compensation of cut sheets](../topics/sheet-process-profiles.md#kerf-compensation-of-cut-sheets)
 - [Insert Sheet Parts › sheet_swept_flange](../topics/insert-sheet-parts.md#sheet_swept_flange)
 - [Exploded views › Exploded views in drawings, export and Measure](../topics/exploded-views.md#exploded-views-in-drawings-export-and-measure)
 - [Update Link's preview and Re-attach](../topics/update-links-preview-and-re-attach.md)
@@ -60,3 +59,4 @@ The `drawing` query gives the drawing's `sheets`, each with `name`, `size`, `ori
 - [Drawings in the design › A drawing in the design file](../topics/drawings-in-the-design.md#a-drawing-in-the-design-file)
 - [Drawing settings](../topics/drawing-settings.md)
 - [Drawing settings › The dimensioning standard](../topics/drawing-settings.md#the-dimensioning-standard)
+- [Drawing settings › The decimal separator](../topics/drawing-settings.md#the-decimal-separator)

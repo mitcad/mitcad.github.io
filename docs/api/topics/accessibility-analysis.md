@@ -20,7 +20,7 @@ An accessibility analysis is kept in the document as an [analysis](../topics/ana
 | `occurrence` | the direction's or plane's occurrence, as a section's |
 | `flip` | the direction reversed; not with the plane method |
 | `tool_radius` | mm, 0 or more (default 0: a ray) |
-| `obstacles` | picks `{"body"}` (its every placement), `{"body", "occurrence"}` or `{"occurrence"}` (every body it places; `""` all); empty: only the analysed bodies; left out: every shown body |
+| `obstacles` | picks `{"body"}` (its every placement), `{"body", "occurrence"}` or `{"occurrence"}` (every body it places, without a [reference wing](../topics/wing-structure-ribs-and-spars-made-to-a-wing.md) where there is another; `""` all); empty: only the analysed bodies; left out: every shown body but a reference wing |
 
 The analysed bodies are always in their own way. Other fields are refused; so are no body, a negative tool radius, the plane method without a plane, and a body, obstacle, occurrence or direction not there at the marker. The `analyses` query adds `approach` (`{"direction": [x, y, z]}` or `{"plane": {"origin", "normal"}}`, design coordinates) or `error` in words. Reorient turns the direction and plane with the bodies.
 

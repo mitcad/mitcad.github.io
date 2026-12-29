@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CNC library items and their places – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.98.0</span></header>
+<main>
+<h1 id="cnc-library-items-and-their-places">CNC library items and their places</h1>
+<p>Tool libraries, machines with their tool cribs, posts, holders, fixtures, templates and cutting data are kept in the user's CAM library and in a project's (<code>cam-library</code> in the project's folder), in the same folders and file forms (docs/cam.md, &quot;Where CNC items live&quot;).</p>
+<p><strong><code>library</code> and <code>project</code>.</strong> <code>library</code> is <code>user</code> or <code>project</code>; <code>project</code> is the project's folder, by default the project the design's file is in.</p>
+<ul>
+<li>A command that writes (<code>cam_holder_save</code>, <code>cam_fixture_save</code>, <code>cam_template_save</code>, <code>cam_template_delete</code>, <code>cam_cutting_data_put</code>) without <code>library</code> writes to the user's library.</li>
+<li>A command or a query that takes an item by its name or id (<code>cam_fixture_insert</code>, <code>cam_template_insert</code>, <code>cam_template_plan</code>, <code>cam_holders</code> with <code>name</code>, a tool's holder, a machine's post) without <code>library</code> takes the project's of the name, else the user's.</li>
+<li>A query that lists (<code>cam_fixture_library</code>, <code>cam_templates</code>) without <code>library</code> lists both, the project's first; each row has its <code>library</code>, its <code>path</code>, its <code>revision</code> and <code>shadowed</code>, true for a user's item whose name the project has too. <code>cam_holders</code>' <code>own</code> leaves such a one out unless <code>all</code> is true; a design's holder has <code>source_library</code>, the library that has one of its name, and <code>changed</code>, true when that one differs. <code>cam_library</code> and <code>cam_tool_libraries</code> have <code>revision</code> in their rows too.</li>
+<li><code>cam_cutting_data</code> without <code>library</code> gives the user's file; <code>library</code> in the answer says whose it is. Its <code>used</code> is what the calculator uses for the design: <code>{mill_materials, router_materials, lists_from, shop, from}</code>, the project's numbers first and then the user's, one by one, <code>from</code> naming the library of each (<code>{&lt;material&gt;: {&lt;number&gt;: &quot;project&quot; or &quot;user&quot;}}</code>).</li></ul>
+<p><strong>Saves after another's.</strong> <code>revision</code> is the start of the SHA-256 of the item's file. A command with <code>expected_revision</code> (<code>expected_version</code> for a machine, a tool library, a template or the cutting data) is refused when the file is no longer the one read (&quot;Shrink 20 was changed elsewhere since you opened it: open it again and repeat the change.&quot;), and writes nothing. Without it the command writes as it did before.</p>
+<p><strong>What comes along.</strong> A command that writes a machine or a tool library into the project's library (<code>cam_machine_to_library</code>, <code>cam_library_put</code>, <code>cam_library_tool_put</code>, <code>cam_tool_library_tool_put</code>, <code>cam_crib_add</code>, <code>cam_crib_update</code>, <code>cam_item_copy</code>) also copies there the holders of the user's own that its tools name and the post of the user's own the machine writes with, unless the project has one of the name; <code>brought</code> in the answer lists them: <code>[{&quot;kind&quot;: &quot;holder&quot;, &quot;name&quot;: &quot;Shrink 20&quot;}]</code>.</p>
+<h2 id="the-cutters-of-a-design-command">The cutters of a design command</h2>
+<p><code>{&quot;query&quot;: &quot;cam_cutters&quot;, &quot;for&quot;: &quot;dogbone&quot;}</code> lists the tools whose sizes a design command can take: <code>for</code> is <code>router_edge</code> (router bits), <code>kerf_cuts</code> (flat, bull nose and ball end mills, V-bits and chamfer mills), <code>dogbone</code> or <code>mortise_tenon</code> (flat end mills and straight router bits). The answer is <code>{&quot;groups&quot;: [{&quot;place&quot;, &quot;kind&quot;, &quot;name&quot;, &quot;tools&quot;: [{&quot;cutter&quot;, &quot;number&quot;, &quot;diameter&quot;, &quot;flute_length&quot;, &quot;shape&quot;}]}]}</code>: <code>place</code> is <code>design</code>, <code>project</code> or <code>user</code>, in that order, <code>kind</code> <code>machine</code> or <code>library</code>; <code>number</code> is null in a tool library. A group without a suitable tool is left out. <code>design</code> false leaves the design's machines out, <code>libraries</code> false the libraries (no file is read then); <code>project</code> as above.</p>
+<h2 id="a-features-cutter">A feature's cutter</h2>
+<p><code>router_edge</code>, <code>kerf_cuts</code>, <code>dogbone</code> and <code>mortise_tenon</code> take an optional <code>cutter</code>, a row's <code>cutter</code> of <code>cam_cutters</code>: which tool the sizes were copied from.</p>
+<pre><code class="language-json">{&quot;type&quot;: &quot;dogbone&quot;, &quot;body&quot;: &quot;F1.b0&quot;, &quot;diameter&quot;: 6,
+ &quot;cutter&quot;: {&quot;name&quot;: &quot;6 mm flat&quot;, &quot;key&quot;: &quot;user/library/shop/t-0123456789ab&quot;, &quot;kind&quot;: &quot;flat&quot;,
+            &quot;sizes&quot;: {&quot;diameter&quot;: 6, &quot;flute_length&quot;: 22}}}</code></pre>
+<p>The feature is built from its own sizes alone: <code>cutter</code> changes no geometry, has no value slots, and a library that changed or is not there changes nothing. The panel compares <code>sizes</code> with the tool now and offers the new ones. The preview report of a <code>dogbone</code> or a <code>mortise_tenon</code> has <code>cut_depth</code>, how deep the cutter goes (mm), by which the panel marks shorter tools.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.98.0.</footer>
+</body>
+</html>

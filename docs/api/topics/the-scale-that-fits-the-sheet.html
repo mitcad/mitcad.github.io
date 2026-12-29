@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The scale that fits the sheet – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.98.0</span></header>
+<main>
+<h1 id="the-scale-that-fits-the-sheet">The scale that fits the sheet</h1>
+<p><code>&quot;scale&quot;: &quot;fit&quot;</code> takes one of ISO 5455's scales, 50:1 to 1:1000.</p>
+<p><strong>A base view</strong> (<code>add_drawing_view</code>, <code>edit_drawing_view</code>): the largest at which the box of what it draws takes at most two fifths of the sheet's area for views each way; when none does, the largest at which it fits in that area. The box is of the bodies the view shows, without those it alone hides, at their places in its explode view and in the frame it is oriented in. A body without a size (empty, or unbounded) counts for nothing. A view that draws nothing keeps the scale it has. The lines of an unbounded body that have no end are not drawn, in any view.</p>
+<p><strong>A layout</strong> (<code>add_drawing</code>'s <code>layout</code>, <code>export_drawing</code>): the largest at which the views fit beside the room of their dimensions, hole callouts and hole table.</p>
+<p>What is left beside the title block, the callouts or the hole table chooses no scale when it is less than a tenth of the length it is part of. The scale is then the largest at which the views' own boxes fit: a layout's in the area for views, with the room around the views drawn together; where the title block leaves no such area, on the whole sheet. <code>1:1000</code> is taken only for what is that large.</p>
+<p>When the views do not fit at the scale taken, <code>warnings</code> of the command's result says <code>at 1:1 the views do not fit on the sheet</code>. A view's command has <code>warnings</code> only then. The application shows it in the message band.</p>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;edit_drawing_view&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;view&quot;: 1, &quot;scale&quot;: &quot;fit&quot;}
+→ {&quot;drawing&quot;: &quot;D1&quot;, &quot;view&quot;: 1, &quot;warnings&quot;: [&quot;at 1:1 the views do not fit on the sheet&quot;]}</code></pre>
+</main>
+<footer>Generated from the sources of MitCad 0.98.0.</footer>
+</body>
+</html>

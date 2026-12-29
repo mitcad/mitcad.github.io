@@ -65,4 +65,5 @@ Notes: a line across each corner and its distance (and distance or angle) dimens
 - [Sketch commands › Sketch Chamfer › Sketch Chamfer at several corners at once](../topics/sketch-commands.md#sketch-chamfer-at-several-corners-at-once)
 - [Sketch commands › Sketch Chamfer and Fillet keep midpoints and equal lengths](../topics/sketch-commands.md#sketch-chamfer-and-fillet-keep-midpoints-and-equal-lengths)
 - [Sketch commands › Sketch offsets › Deleting a derived offset's whole result](../topics/sketch-commands.md#deleting-a-derived-offsets-whole-result)
+- [Sketch commands › Sketch blocks](../topics/sketch-commands.md#sketch-blocks)
 - [Kinds of sketch dimensions › Angle dimensions](../topics/kinds-of-sketch-dimensions.md#angle-dimensions)

@@ -36,6 +36,15 @@ The fields as the reference lists them; a blank Required means it does not say.
 }
 ```
 
+```json
+{
+  "changes": {},
+  "operation": 4,
+  "query": "cam_operation_auto",
+  "setup": 1
+}
+```
+
 ## Result
 
 `values`: `{field: entry}` for the fields that can be worked out ([Auto values](../topics/cam-an-operations-fields.md#auto-values-of-an-operations-empty-fields)). Refused only for a setup or operation that is not there, or a new operation without `kind` or `tool`
@@ -60,3 +69,5 @@ The fields as the reference lists them; a blank Required means it does not say.
 - [CAM: V-Carve Clearance](../topics/cam-v-carve-clearance.md)
 - [CAM: Helical Bore › A Helical Bore's holes and their bottoms](../topics/cam-helical-bore.md#a-helical-bores-holes-and-their-bottoms)
 - [CAM: Thread Milling › A Thread Milling's worked out values](../topics/cam-thread-milling.md#a-thread-millings-worked-out-values)
+- [CAM: Slope Finishing](../topics/cam-slope-finishing.md)
+- [The threads CAM reads from the design](../topics/the-threads-cam-reads-from-the-design.md)

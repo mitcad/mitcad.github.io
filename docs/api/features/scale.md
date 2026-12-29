@@ -46,4 +46,4 @@ A scale makes scaled copies of bodies in their place, about a point.
 - `point`: the point scaled about (`"origin"`, a vertex, a construction point, …).
 - `scale`: `{"type": "uniform", "factor"}` or `{"type": "non_uniform", "x", "y", "z"}` along the model axes; factors greater than zero.
 
-A non-uniform scale turns faces into B-splines; the names stay.
+The names stay. A non-uniform scale keeps planes, B-splines and the cylinders and cones it scales alike in every direction across their axis, also those of a modelled thread (a hole along Z scaled by 1.25, 1.25 and 2). A body with a face it puts out of round gets all its faces as B-splines.

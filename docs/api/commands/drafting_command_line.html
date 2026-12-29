@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.97.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.98.0</span></header>
 <main>
 <h1 id="drafting_command_line"><code>drafting_command_line</code></h1>
 <p>Gives the design's drafting command line one input, as a person types it in a drawing: input text starts a command by its id, name or alias (line, l) or answers the running command's prompt (a point 10,5 or @20&lt;45, a distance, an option's name, U to take back the last value); point, option, enter, cancel (Esc), back and repeat give the rest. A command typed now starts in the drawing's model space, or with sheet in that sheet's paper space, or with sheet and view in the model space through that model space viewport; a running one goes on in its own. Typed coordinates are read in the place's current UCS (ucs command); * before them gives world coordinates. Each command that changes the drawing is one undo step when it ends.</p>
@@ -55,11 +55,11 @@
   &quot;sheet&quot;: 0
 }</code></pre>
 <h2 id="result">Result</h2>
-<p>command (the running one), prompt (ask, prompt, options, default, base), message (why an input was refused), ended (finished or cancelled), report (what a measure or List reports: rows of key, name, shown value and value), clipboard (the clip a copy that ended gave, for drafting_paste), drawing, undo (the label of the step a command that ended made), history (the lines this input added to the command history: the prompt with its answer, what the line said), undo_request (what U, Undo or Redo typed asks: {action: undo, steps} or {action: redo}; run undo that many times, or redo).</p>
+<p>command (the running one), prompt (ask, prompt, options, default, base), message (why an input was refused), ended (&quot;finished&quot; or &quot;cancelled&quot;), report (what a measure or List reports: rows of key, name, shown value and value), clipboard (the clip a copy that ended gave, for drafting_paste), drawing, undo (the label of the step a command that ended made), history (the lines this input added to the command history: the prompt with its answer, what the line said), undo_request (what U, Undo or Redo typed asks: {action: undo, steps} or {action: redo}; run undo that many times, or redo).</p>
 <h2 id="refusals-and-errors">Refusals and errors</h2>
 <ul>
 <li>A value the objects cannot take is refused in words and asked again.</li>
-<li>Result: command (the running one), prompt (ask, prompt, options, default, base), message (why an input was refused), ended (finished or cancelled), report (what a measure or List reports: rows of key, name, shown value and value), clipboard (the clip a copy that ended gave, for drafting_paste), drawing, undo (the label of the step a command that ended made), history (the lines this input added to the command history: the prompt with its answer, what the line said), undo_request (what U, Undo or Redo typed asks: {action: undo, steps} or {action: redo}; run undo that many times, or redo).</li></ul>
+<li>Result: command (the running one), prompt (ask, prompt, options, default, base), message (why an input was refused), ended (&quot;finished&quot; or &quot;cancelled&quot;), report (what a measure or List reports: rows of key, name, shown value and value), clipboard (the clip a copy that ended gave, for drafting_paste), drawing, undo (the label of the step a command that ended made), history (the lines this input added to the command history: the prompt with its answer, what the line said), undo_request (what U, Undo or Redo typed asks: {action: undo, steps} or {action: redo}; run undo that many times, or redo).</li></ul>
 <h2 id="in-the-reference">In the reference</h2>
 <p>The Model tab's <strong>Sketch Mode</strong> (app/COMMANDS.md &quot;2D drafting: Sketch Mode on the Model tab&quot;) offers the Design sketch's tools on the drawing's own model space entities: its drawing and modify tools are the drafting commands (<code>line</code>, <code>rectangle</code>, <code>circle</code>, <code>arc</code>, <code>trim</code>, <code>offset</code>, …), its constraints <code>geometric_constraint</code> with the kind given as the first step's option, and its Dimension the command <strong><code>sketch_dimension</code></strong> (Sketch Dimension) on <code>drafting_command_line</code>. No sketch object, feature or copy is made: the entities and constraints are the drawing's, saved with it, and any drafting command edits them.</p>
 <p><code>sketch_dimension</code> measures what is picked, as the sketch's Dimension:</p>
@@ -94,6 +94,6 @@
 <li><a href="../topics/2d-drafting-a-block-from-a-list-or-a-file.html">2D drafting: a block from a list or a file</a></li>
 <li><a href="../topics/2d-drafting-the-quick-select-and-image-adjust-dialogs.html">2D drafting: the Quick Select and Image Adjust dialogs</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.97.0.</footer>
+<footer>Generated from the sources of MitCad 0.98.0.</footer>
 </body>
 </html>

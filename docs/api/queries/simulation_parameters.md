@@ -1,6 +1,6 @@
 # `simulation_parameters`
 
-Gives the design's parameters a propeller, pump, airflow or aerodynamics study lists, with their values now, their limits, and why one cannot be changed.
+Gives the design's parameters a propeller, pump, external flow or aircraft study lists, with their values now, their limits, and why one cannot be changed.
 
 A query of [Simulation studies: parameters, kept results and ranges](../topics/simulation-studies-parameters-kept-results-and-ranges.md). Asked as `{"query": "simulation_parameters", …}`.
 

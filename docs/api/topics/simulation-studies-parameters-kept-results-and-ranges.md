@@ -1,6 +1,6 @@
 # Simulation studies: parameters, kept results and ranges
 
-A flow study (propeller, pump, airflow or aerodynamics) lists the design's parameters its user chose, changes them, keeps its results under names to compare, and solves a range of one or two of them. The same commands serve the four kinds; a study of any other kind is refused.
+A flow study (propeller, pump, external flow or aerodynamics) lists the design's parameters its user chose, changes them, keeps its results under names to compare, and solves a range of one or two of them. The same commands serve the four kinds; a study of any other kind is refused.
 
 | Command | Fields | Result |
 |---|---|---|

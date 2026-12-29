@@ -186,7 +186,7 @@ Splines, closed lines, different angles at the two ends and several curved folds
 
 ## sheet_swept_flange
 
-A flange of an open profile carried along connected edges of one flat face of a sheet, joined to it. The edges may be lines, arcs and other curves; a sharp corner between two straight ones is rounded, in the flange and in the face.
+A flange of an open profile carried along connected edges of one flat face of a sheet, joined to it. The edges may be lines, arcs and other curves; a sharp corner between two of them is rounded, in the flange and in the face.
 
 ```json
 {"type":"sheet_swept_flange","body":"F3.b0","sketch":"F4","curves":["c4","c5"],
@@ -201,11 +201,11 @@ A flange of an open profile carried along connected edges of one flat face of a 
 - `sketch`, `curves`: the flange profile, sketch lines and arcs joined end to end, in a plane square to the path at one of its ends. It starts on the edge's corner there, on the face's front or back, and is that surface of the sheet carried on. A corner between two lines is a bend. Where the first line leaves the face at an angle the bend starts at the edge.
 - `path`: free edges of one flat face that follow each other along its outline, in any order; two ends are needed. `tangent_chain` (default false) goes on along the edges that run on tangent.
 - `radius`, `k_factor`: the inside radius and the K-factor of the bends along the flange (longitudinal). `k_factor` lays the profile's arcs flat too.
-- `transverse_radius`: the least radius the flange has where a sharp corner of the path is rounded. A picked arc or curve stays as it is. `transverse_k_factor`: the K-factor through the thickness where the path turns.
+- `transverse_radius`: the least radius the flange has where a sharp corner of the path is rounded, by an arc tangent to the two edges, whether they are lines, arcs or other curves. A picked arc or curve keeps its shape and is only shortened there. `transverse_k_factor`: the K-factor through the thickness where the path turns.
 
 Each of the four left out is the sheet's rules' (their bend radius, their K-factor). Radii are positive, K-factors from 0 to 1. Rules that develop by a table, an equation or measured allowances give no K-factor, so the flange needs its own.
 
-**The sheet** stays one body and gets the panel `{"feature":F,"slot":0}`, whose chart (`"type":"swept"`) is the blank beside the face in the face's own coordinates. Its boundary references are `{"type":"generated","feature":F, "slot":n}`: 1 across the path's start, 2 across its end, `1000 + i` along the path's run `i`, and `2000 + 4 i + p` on the free edge, `p` 1 for the straight part of a straight run, 0 and 2 for its parts before and after that which a turn is laid flat over, 0 for a curved run. The arcs that round the face are `5001`, `5002`, …. The first free corner is `1` to `2001`.
+**The sheet** stays one body and gets the panel `{"feature":F,"slot":0}`, whose chart (`"type":"swept"`) is the blank beside the face in the face's own coordinates. Its boundary references are `{"type":"generated","feature":F, "slot":n}`: 1 across the path's start, 2 across its end, `1000 + i` along the path's run `i` (one for a curve that turns both ways, by the first of its runs), and `2000 + 4 i + p` on the free edge, `p` 1 for the straight part of a straight run, 0 and 2 for its parts before and after that which a turn is laid flat over, 0 for a curved run, 2 and 3 for the parts at its start and its end which the turn beside it is laid flat over. The arcs that round the face are `5001`, `5002`, …. The first free corner is `1` to `2001`.
 
 **The Flat Pattern** keeps the area of the formed neutral surface where the path turns, and the profile's developed length beside straight edges. The latter is exact. A flange that turns cannot be laid flat without stretching, so `flat_pattern` (and a drawing's flat view in `drawing`) then has
 
@@ -216,8 +216,199 @@ Each of the four left out is the sheet's rules' (their bend radius, their K-fact
   "formed_edge":42.261,"blank_edge":51.238,"strain":-0.1752}]}
 ```
 
-one entry for each turn: `turn` in radians (positive about a center on the flange's side), the area of the neutral surface over it and of the blank there, and the free edge's length formed and on the blank; `strain` is how far that edge is stretched (negative: shrunk). The pattern's `bends` are the profile's arcs (slots from 0, along the flange) and then the path's turns (across it), each with its own radius, K-factor and allowance. A bend along a path that turns has `"curved":true`: its center line is a curve drawn as short lines, with one note in a drawing.
+one entry for each turn: `turn` in radians (positive about a center on the flange's side), the area of the neutral surface over it and of the blank there, and the free edge's length formed and on the blank; `strain` is how far that edge is stretched (negative: shrunk). They are taken over the part of the path the turn is laid flat over: its arc and parts of the edges beside it, straight or curved. What a tighter turn takes of an arc or a curve is counted with that turn. The pattern's `bends` are the profile's arcs (slots from 0, along the flange) and then the path's turns (across it), each with its own radius, K-factor and allowance. A bend along a path that turns has `"curved":true`: its center line is a curve drawn as short lines, with one note in a drawing.
 
 **Sheet features on it.** `sheet_cut` on a flat part of the flange or on the sheet's flat faces (also across the edge between them, where the profile starts in the face's plane), `sheet_corner_round`, `sheet_corner_chamfer`, and holes and cuts through the thickness by other features. `sheet_unfold` lays the flange flat whole: `bends` empty or any of its bends, together with other bends of the sheet that are listed; `stationary` a face of the sheet or the flange's panel, with `stationary_at` the point of it that stays. `sheet_refold` forms it again as it was; it is refused if the sheet was changed while the flange lay flat.
 
-**Refused, in words:** a closed path; edges of several faces, or ones that do not follow each other; a sharp corner beside an arc or a curve; radii the path has no room for; a flange that reaches past the center of a turn; a blank that would run over itself or over the face; a profile that stays in the face's plane; a second swept flange on the sheet; other sheet metal features while the flange is formed; a cut across the flange's bends. A free edge stretched by more than 40 % is a warning.
+**Refused, in words:** a closed path; edges of several faces, or ones that do not follow each other; a sharp corner beside an arc or a curve where no arc of the radius fits; radii the path has no room for; a flange that reaches past the center of a turn; a turn towards the flange whose blank would fold over itself (a steep corner with short edges beside it, or beside an arc that itself turns towards the flange); a blank that would run over itself or over the face; a profile that stays in the face's plane; a second swept flange on the sheet; other sheet metal features while the flange is formed; a cut across the flange's bends. A free edge stretched by more than 40 % is a warning.
+
+### Folding: a sheet between its flat pattern and the finished part
+
+The `sheet_folding` query gives a sheet body at a stage of its folding. It reads the body and its Flat Pattern as they are (a new item's settings when it has none) and changes nothing.
+
+```json
+{"query": "sheet_folding", "body": "F3.b0", "percent": 40}
+{"query": "sheet_folding", "body": "F3.b0", "fold": 2, "degrees": 45, "collision": true}
+```
+
+| Field | Meaning |
+|---|---|
+| `body` | the sheet-metal body |
+| `percent` | the place on the way: 0 the flat pattern, 100 (the default) the finished part. Each step has an equal part of it |
+| `fold`, `degrees` | instead of `percent`: a fold by its number in the Bend Order turned by so many degrees (its whole angle when left out), the folds before it done |
+| `together` | true: every fold by the same share of its angle. Not with `fold` |
+| `mesh` | `none` (the default), `full` (lists), `packed` (base64 of 32-bit little-endian numbers) or `moved` (packed `points` and `normals` alone: the triangles are the same at every stage) |
+| `collision` | true: also look for the first stage, from the flat pattern to this one, at which the sheet runs into itself |
+
+The answer:
+
+| Field | Meaning |
+|---|---|
+| `percent`, `together`, `steps` | the place, and how many steps the folding has |
+| `folds` | each fold: `number` in the Bend Order (null without a bend line, and for rolled and formed faces together), `bend`, `degrees` in the finished part (signed as the bend's angle), `turned` at this stage, `open` (an Unfold leaves it flat), `from` and `to` (the part of the way it turns in, percent) |
+| `fold` | the step under way: `step`, `numbers`, `degrees` now, `of` the whole angle, `walls` (indices of the bends and faces that turn); null with `together` |
+| `volume`, `bounds` | of the stage, mm³ and mm, in the body's component |
+| `notes` | what the stage does not show, or shows another way, in words |
+| `mesh` | `points`, `normals`, `triangles`, `owners` (each triangle's panel or bend), `lines` (the sheet's edges as pairs of points), `walls` (`domain` and `name` of each owner) |
+| `collision` | null, or the first one: `percent`, `fold` as above, `at` (where they meet), `walls` (the two: `owner`, `domain`, `name`) |
+| `collision_notes` | what the search does not look at, in words |
+
+**The stage.** A bend turned by the share `s` of its angle lies on the neutral radius `Rn / s`, so its developed length `BA = |angle| Rn` is the same at every stage whatever the allowance method; at 0 it is the Flat Pattern's strip and at 100 the bend's cylinder. A stage's volume differs from the part's by `BA width t (t/2 - K t) / Rn (1 - s)` for each bend. A rolled face turns the same way, a cone and a lofted transition strip by strip between their generators or rulings; both ends are exact. Folds on one line that hold the same two walls turn together.
+
+**The collision.** The walls are looked at 0.01 mm in from their surfaces and free edges, so that walls that only touch pass. Tools and dies are not looked at. With `collision` a live query runs as a model job ([Long live queries as model jobs](../topics/long-live-queries-as-model-jobs.md)).
+
+**Refused**, in words: a body that is no sheet or whose Flat Pattern is not valid, a sheet with no folds, one laid flat approximately (by triangles), one folded along a curved line or with a swept flange, a ring of walls that does not stay closed while its folds turn, a fold there is not and an angle past the fold's own.
+
+## The Sheet Rules Library
+
+Sheet rules made once and used in every design: in **This project** (`project`), **My library** (`user`) and **Built-in** (`built_in`: common thicknesses of steel, stainless steel and aluminum, read only).
+
+**Files.** One JSON file per item in `sheet-rules/` of the user's library folder (`MITCAD_PRINT_LIBRARY_DIR` or the one the application sets) and in `print-library/sheet-rules/` of the project:
+
+```json
+{"format": "mitcad-sheet-rules", "schema": 1, "rules": [
+  {"id": "t0123456789ab", "version": 1, "name": "Shop 1.5",
+   "category": "Brake", "material": {"id": "steel", "name": "Steel"},
+   "rules": {"thickness": 1.5, "bend_radius": 2,
+             "allowance": {"type": "bend_deduction", "deduction": 2.9},
+             "reference_side": "front",
+             "bend_relief": {"type": "round", "width": 1.5, "depth": 3.5},
+             "corner_relief": {"type": "round", "width": 1.5, "depth": 3.5},
+             "process": "metal"}}]}
+```
+
+- `rules` has every field of a `sheet_rules` definition as fixed numbers in mm. A bend table is its rows, a shipped table's too, never a path.
+- `id` is unique in its place and has nothing to do with the file's name. `name` is unique in its place, one line of at most 100 characters. `category` (free text) and `material` may be left out; the material is a label that never sets a body's.
+- `version` is 1 when made and rises with each change of a value; another name, category or material does not raise it.
+- A file that cannot be read, is of a newer `schema`, or holds an id or a name another file of the place has is reported (`problems`) and left out; the others load. The folders are read on every call. An exported file has the same form with any number of items.
+
+**Choosing library rules.** The `rules` a sheet feature is added with (those that take new rules inline: `sheet_face`, a sheet of its own from `sheet_contour_flange`, `sheet_contour_roll`, `sheet_lofted_flange`, `sheet_bump_bend` and `sheet_convert`) and a `sheet_rules` definition itself may name them:
+
+```json
+{"cmd": "add_feature", "def": {"type": "sheet_face",
+ "profiles": [{"sketch": "F1", "region": "r{…}"}],
+ "rules": {"library_rules": {"library": "user", "id": "t0123456789ab",
+                             "project": "<project folder>"}}}}
+```
+
+Such a command is of the file IO class. The model adds a `sheet_rules` feature with a full copy before the feature, in its undo step, named as the library's rules (`Shop 1.5 (2)` when the design has that name); for a `sheet_rules` definition the query `default_feature_name` says that name beforehand ([The name a feature takes by default](../topics/the-name-a-feature-takes-by-default.md)). `library_rules` gives every value, so other fields beside it are refused; `project` is needed only for `project`. The copy keeps where it came from:
+
+```json
+"origin": {"library": "user", "id": "t0123456789ab", "name": "Shop 1.5",
+           "version": 1}
+```
+
+A design never reads a library to rebuild. `declined` in an origin is the newer version the design kept its own values over. An `edit_feature` that changes a value takes the origin away; one that changes none, whether it names the origin or not, keeps it.
+
+**Queries** (class file IO; `project` is the project's folder):
+
+- `sheet_rules_library` (`project`, `body`): `places` in the order This project, My library, Built-in, each with `library`, `title`, `folder` and `rules` (`id`, `version`, `name`, `category`, `material`, `rules`, `library`, `read_only`, `for_material`, and `file` and `stamp` but for built-in ones), by category and name; `problems` (`library`, `file`, `message`, `text`); `design`: the design's rules but a standard box's (`feature`, `name`, `origin`, `rules` evaluated, and `update`, the newer item offered); `material`: the material of `body`, or without it of new bodies of the active component, which `for_material` compares with.
+- `sheet_rules_library_import` (`library`, `path`, `clashes`, `project`): what Import… would do, nothing written.
+
+**Commands** (namespace `sheet_rules_library.`, class file IO; each that writes a file or the design is one undo step that takes the file back too; the values in `rules` may be expressions and are stored evaluated; `stamp` as the query gave it: refused when the file changed since):
+
+- `new` (`library`, `rules`: `name`, `category`, `material`, `rules`), `edit` (`library`, `id`, `rules` with the fields that change, `stamp`; `"material": null` takes the material away), `delete` (`library`, `id`, `stamp`; designs keep their copies). Built-in rules are refused.
+- `duplicate` (`library`, `id`, `to`): a copy with an id of its own, version 1 and a free name in `to` (the same place when left out); built-in rules too. **Duplicate** and a library item's **Copy to** in the interface.
+- `save` (`feature`, `library`, `rules`): the design's rules `feature` with their values now as a new item, named as the feature or as `rules` says; parameters they follow stay the design's. The design's rules then come from that item. A standard box's rules are refused.
+- `export` (`library`, `ids`, `path`): all of the place without `ids`. Answers `path` and `count`.
+- `import` (`library`, `path`, `clashes`: `keep_existing`, `replace` or `keep_both`): the file is checked whole first; items the place has with other values follow the one choice and are refused without it. Answers `added`, `replaced`, `matched`, `kept`, `clashes`, `files`.
+- `update` (`features`, all offered when left out): the design's rules take the newer values, all or none; their sheets recompute. `keep` (`features`): they keep theirs, and that version is not offered again.
+- `sheet_rules_library.detach` (`feature`), of the class Model, as it reads no file: the design's rules forget their origin and are offered no update.
+
+```json
+{"cmd": "sheet_rules_library.detach", "feature": "F2"}
+```
+
+The design changes only by `save`, `update`, `keep` and `detach`: an edit in the library changes none.
+
+## Contour Flange by Tangent Length
+
+A [sheet_contour](../topics/feature-definitions.md#sheet_contour)'s and a [sheet_contour_flange](../topics/feature-definitions.md#sheet_contour_flange)'s section is read by default from virtual sharp to virtual sharp: a line's finished straight is shorter than the line by the setbacks of the bends at its ends. Three optional fields say otherwise; each is left out of a definition at its default, so a design saved before them is unchanged.
+
+```json
+{"type":"sheet_contour","rules":"F1","sketch":"F2","curves":["c1","c4","c6"],
+ "width":50,"length":"tangent",
+ "lines":[{"curve":"c4","length":"virtual_sharp"}]}
+{"type":"sheet_contour_flange","body":"F3.b0",
+ "boundary":{"panel":{"feature":"F3","slot":0},"curve":{"type":"sketch","sketch":"F2","segment":"c2[c1,c3]"}},
+ "sketch":"F4","curves":["c1","c4"],"length":"tangent","position":"inside"}
+```
+
+- `length` (Measured): `virtual_sharp` (Virtual Sharp, the default), or `tangent` (Tangent Length): each line is as long as its finished straight, between the tangent lines of the bends at its ends, or a tangent line and a free end.
+- `lines` (the panel's Lines list): lines of the section with a reading of their own, `{"curve":"c4","length":"virtual_sharp"}`. It decides that line's straight alone. A curve outside `curves`, one listed twice and an arc are refused.
+- `position` (Position, on an edge only): where the first bend lies against the edge, as a flange's: `bend_line`, `inside`, `outside`, `edge` (At Edge), `side_tangent` (Tangent to Side). Left out, Section Start: the section's start is the first bend's virtual sharp, whatever `length` says. The walls are the same at every position. On several edges `edge` is refused, as a flange's is.
+
+Under `tangent` the section's first point stays where it is drawn and every line keeps its direction; the virtual sharps after it follow from the straights, the thickness, the radius and the angles. An edit of the thickness, the bend radius or an angle so keeps every such straight and moves what comes after it. At an arc ([Arcs in a Contour Flange's chain](../topics/sheet-process-profiles.md#arcs-in-a-contour-flanges-chain)) the lines beside it are tangent lengths as drawn, whatever `length` says. The Flat Pattern, the reliefs and the ids are as for the same sheet drawn from virtual sharp to virtual sharp.
+
+**Straights in the view.** Where any line is measured by its Tangent Length the preview's `flange_sizes` has `lines`, one entry per line in the section's order (each chain's after the one before): `{"origin":[x,y,z],"direction":[x,y,z],"length":l}`, along the wall's front face from the bend before it, in mm in the feature's component; on several edges those of the first edge. A `sheet_contour` gives `lines` alone.
+
+**Refused in words,** nothing shortened or moved to fit: a line measured virtual sharp to virtual sharp that its bends use up, by its number and length (`contour line 2 (30.0000 mm) is not longer than the setbacks of its bends`; on an edge `Line 2 of the cross-section, 1.5 mm long, is too short for the bends at its ends`); on an edge a face less deep than the first bend's start (`The bend of the section's first line would start 43 mm inside the edge, but the face is only 35 mm deep there`); walls that meet, with the lines they are and their straights after it (`Lines 1 and 4 of the section have straights of 40 mm and 50 mm.`); two lines that turn back onto each other.
+
+## sheet_jog
+
+A step in a sheet along one straight sketch line: two bends of the same angle in opposite directions with a flat wall between them, one feature with the sheet's own panels and bends. Both bends are the [Fold](../topics/feature-definitions.md#sheet_fold)'s.
+
+```json
+{"type":"sheet_jog","body":"F3.b0","panel":{"feature":"F3","slot":0},
+ "line":{"sketch":"F4","curve":"c1"},"stationary_side":"left",
+ "offset":"10 mm","measure":"outside","angle":"90 deg","position":"bend_line"}
+```
+
+| Field | Meaning |
+|---|---|
+| `body`, `panel` | the sheet and the flat face to step |
+| `line` | one straight sketch line on the face's front or back: the first bend's |
+| `stationary_side` | `left` or `right` of the directed line: the side that stays |
+| `offset` | how far the moved part steps, more than 0, measured as `measure` says |
+| `measure` | `outside` (the default), `inside` or `overall`, see below |
+| `angle` | both bends' angle, more than 0 and at most 90 degrees; 90 when left out |
+| `position` | where the first bend lies against the line, as a Fold's (`bend_line`, `inside`, `outside`, `edge`) |
+| `flip` | true: the step rises towards the sheet's front instead of its back |
+| `radius`, `relief`, `allowance` | of both bends, in place of the rules', as a Fold's |
+| `keep_length` | true (the default): the sheet keeps its length along the fixed face; false: it is folded from the blank as it is |
+
+**The offset** is a distance between two parallel faces. With `h` from a surface of the fixed face to the same surface of the moved one and the thickness `t`:
+
+| `measure` | From, to | `offset` |
+|---|---|---|
+| `outside` | the fixed face's outer side, the one the step rises from, to the moved face's outer side | `h` |
+| `inside` | the clear step: the fixed face's outer side to the moved face's side towards it | `h - t` |
+| `overall` | the whole height, both thicknesses with it | `h + t` |
+
+!The offset measured Outside, Inside and Overall
+
+**The sizes.** With the angle `a`, the inside radii `r1` and `r2` and `m = r1 + r2 + t` the two bends rise `m (1 - cos a)` by themselves. The wall between them is `w = (h - m (1 - cos a)) / sin a` long, and the step spans `p = m sin a + w cos a` along the fixed face. It takes `b1 + w + b2` of the blank, `b1` and `b2` the bends' allowances.
+
+- **`keep_length`**: the moved part stays where the flat sheet had it, and the blank gets the difference `b1 + w + b2 - p`, which the Flat Pattern shows. The material is added across the middle of the step, or where the first bend ends when that lies further. What crosses that place goes straight on over the added length: a side square to the line is longer, a hole becomes longer with it, an oblique side gets a straight piece. Beyond it the bends, walls, beads and punched forms on the sheet move along. Where the step takes less than it spans (a small K-factor and hardly a wall), the blank gets shorter the same way.
+- **Without it** the blank stays as it is and the part gets shorter by that difference.
+
+**The least offset** is the one with no wall, `w = 0`: the second bend starts where the first one ends. A smaller one is refused with it: `The offset is too small for the step's two bends: the least that fits is 8 mm. A smaller angle or bend radius needs less.`
+
+**The preview** lists `flange_sizes` as [a flange's](../topics/feature-definitions.md#flange-sizes-in-the-view): `angle` on the first bend's axis (turning from the fixed face onto the wall, the other way round about its `axis` with `flip`), `offset` (`{origin, direction}`: from the surface it is measured from, where the second bend ends), and in place of `offset`, when it is too small, `least_offset`: the least one that fits, in mm as `measure` measures it, rounded up to 0.001 mm.
+
+**What it makes.** The bends are `{"feature":F,"slot":0}` (along the line) and `{"feature":F,"slot":1}`; the panels are `{"feature":F,"slot":0}`, the wall (none at the least offset), and `{"feature":F,"slot":1}`, the moved part. These names and the moved part's boundaries stay when the offset, the angle or the line changes, so features on it stay. [sheet_unfold](../topics/feature-definitions.md#sheet_unfold) and [sheet_refold](../topics/feature-definitions.md#sheet_refold) take the two bends together or one by one; the Flat Pattern, the Bend Order, bend notes, bend tables and the DXF have both, one up and one down.
+
+Holes across the line, oblique sides, a line past the outline or one that ends inside the face (with the bend relief there), bends beside it and what moves along are as for a Fold, at both bends.
+
+**Refused, in words:** a sheet of the Laser Sheet process, which does not fold; a curved line; an offset below the least; a sheet that ends inside the step; a bend, a bead or a punched form across the step; with `keep_length` a closed spline across the step, and a blank to be shortened with corners all along the step; and what a Fold refuses.
+
+## Flange: hems that meet at a corner
+
+A Flange with the `hem` form `flat` or `open` goes on several edges (`boundaries`), and on one edge beside a hem the sheet has already. The flange of 180 degrees at Position `edge` without a `hem`, as imports make it, is such a hem too. At an outside corner of one flat face, where two edges end at one point:
+
+- each leg is cut on the line that halves the corner, `corner_gap / 2` off it (left out: the sheet's thickness; it must be above 0);
+- each bend runs on, square, to the corner of the two bends' tangent lines (Position `edge`: the face's own corner). The part of its moving line that its leg leaves is a free edge (strip curves `44 + 100 k` before the leg's root and `45 + 100 k` after it).
+
+The corner's gap is recorded as any corner's (`gaps`), the rules' corner relief is cut there as at any flange corner, and Unfold, Refold and the Flat Pattern hold the cut legs.
+
+**A hem beside one that is there.** Where a new hem on a whole edge would lie on the leg of a hem on the next edge, both legs are mitered: the new Flange cuts the standing leg too, with its own `corner_gap`. Legs that lie clear of each other (cut back before, or on two heights a thickness or more apart) stay as they are, and `corner_gap` does nothing.
+
+Refused in words, the walls and the corner as places: another `hem` form on several edges (`A hem on several edges, or with a corner gap, is Flat or Open; …`); a gap of 0 (`Hems that meet at a corner need a Corner Gap above 0; …`); another `miter` or `corner_shape` at such a corner; at Position `edge` an inside corner or one across a bend or a gap (`At Edge, hems meet only at an outside corner of one flat face, …`; `side_tangent` miters hems there as it miters any walls).
+
+```json
+{"type":"sheet_flange","body":"F3.b0",
+ "boundary":{"panel":{"feature":"F3","slot":0},"curve":{"type":"sketch","sketch":"F2","segment":"c1[c4,c2]"}},
+ "boundaries":[{"panel":{"feature":"F3","slot":0},"curve":{"type":"sketch","sketch":"F2","segment":"c2[c1,c3]"}}],
+ "angle":3.141592653589793,"length":{"mode":"outer_tangent","value":10},"position":"edge",
+ "hem":{"form":"open","gap":3},"corner_gap":1}
+```

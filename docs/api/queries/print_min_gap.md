@@ -64,5 +64,6 @@ The second is a wheel lying on a plate with its peg in the plate's hole, 0.1 mm 
 ## Also described in
 
 - [Long live queries as model jobs](../topics/long-live-queries-as-model-jobs.md)
+- [Manufacturing check](../topics/manufacturing-check.md)
 - [Narrow gaps between bodies printed in place](../topics/narrow-gaps-between-bodies-printed-in-place.md)
 - [Design review](../topics/design-review.md)

@@ -79,3 +79,4 @@ Notes: offsets the chain to the right of its direction (a closed curve: a positi
 - [Sketch commands › Sketch offsets › Offset's Maintain Source Construction Mode](../topics/sketch-commands.md#offsets-maintain-source-construction-mode)
 - [Sketch commands › Sketch offsets › An outward offset of the automatic face outline bounds a band](../topics/sketch-commands.md#an-outward-offset-of-the-automatic-face-outline-bounds-a-band)
 - [Projections › Projected outlines and their offsets](../topics/projections.md#projected-outlines-and-their-offsets)
+- [Trim, Extend, Break and Offset in a 3D sketch](../topics/trim-extend-break-and-offset-in-a-3d-sketch.md)

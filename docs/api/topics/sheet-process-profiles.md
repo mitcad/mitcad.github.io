@@ -22,7 +22,7 @@ The [sheet_rules](../topics/feature-definitions.md#sheet_rules) fields of the pr
 | Field | Meaning |
 |---|---|
 | `process` | `metal`, `board` or `laser_sheet`. Left out, the rules' component's material gives it: the material's own `sheet_process` (`create_material` and `edit_material` take it, null takes it away), else its class's (metal for Metal, laser sheet for Wood and General Plastic), else metal. Board is never taken from a class: a board material says so by its own `sheet_process`. |
-| `kerf` | mm, at least 0, default 0: the width the cutting beam takes away. Cut sheets compensate for it ([Kerf compensation of cut sheets](../topics/sheet-process-profiles.md#kerf-compensation-of-cut-sheets)), and a kerf bend's slits take it as their width when the lattice gives none. |
+| `kerf` | mm, at least 0, default 0: the width the cutting beam takes away. Cut sheets compensate each part for its own rules' ([Kerf compensation of cut sheets](../topics/sheet-process-profiles.md#kerf-compensation-of-cut-sheets)), and a kerf bend's slits take it as their width when the lattice gives none. |
 | `flute` | The board's flute, for the crease table. |
 
 The Materials window's **Sheet Process** (By Class, which names the class's profile, or Metal, Board, Laser Sheet) sets a material's `sheet_process` (`edit_material`).
@@ -89,7 +89,7 @@ A cut sheet's part takes `marks` (`add_cut_sheet_parts` with the parts, `edit_cu
 
 ## Kerf compensation of cut sheets
 
-`add_cut_sheet` and `edit_cut_sheet` take `kerf` (mm, 0 to 10; 0 or left out: none); the `drawing` query of a cut sheet gives it. `export_cut_sheet` moves each loop's path half the kerf away from the material, outer loops out and holes in, so the beam leaves each part at its size: each piece is moved along its normals, a line as a line and an arc as an arc about its centre, other curves as the lines of their points; where two lines meet the corner is mitred, a mitre longer than four times the offset bevelled; where an arc meets another piece the path turns about the corner outside it, or both end where they cross inside it.
+A cut sheet takes each part's kerf from the part's own Sheet Rules, or has one of its own for every part ([Kerf compensation on cut sheets](../topics/cut-sheets.md#kerf-compensation-on-cut-sheets)). `export_cut_sheet` moves each loop's path half the kerf away from the material, outer loops out and holes in, so the beam leaves each part at its size: each piece is moved along its normals, a line as a line and an arc as an arc about its centre, other curves as the lines of their points; where two lines meet the corner is mitred, a mitre longer than four times the offset bevelled; where an arc meets another piece the path turns about the corner outside it, or both end where they cross inside it. A slit no wider than the kerf is written once, as its centre line ([Kerf compensation on cut sheets](../topics/cut-sheets.md#kerf-compensation-on-cut-sheets)).
 
 ## Arcs in a Contour Flange's chain
 

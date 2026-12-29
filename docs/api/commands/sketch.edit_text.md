@@ -11,7 +11,7 @@ A command of [Sketch commands › Texts in exported files](../topics/sketch-comm
 | `id` | string |  |  | yes | The text (t<n>) |
 | `sketch` | string |  |  | yes | The sketch (a planar sketch's uid) |
 | `align` | one of `left`, `center`, `right` |  |  | no | Horizontal alignment |
-| `angle` | number or string | mm or rad |  | no | Its angle; a parameter or expression is followed, a number replaces one: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters ("40 mm", "w / 2", "90 deg") |
+| `angle` | number or string | mm or rad |  | no | Its angle; a parameter or expression is followed, a number replaces one. A text in a frame: turns the frame about its corner (the value of a driving angle dimension on the frame's side changes): a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters ("40 mm", "w / 2", "90 deg") |
 | `at` | array of number or string | mm |  | no | Where it starts: [x, y], sketch coordinates; each a number in mm, or a parameter or expression ("w / 2") the text follows |
 | `bold` | boolean |  |  | no |  |
 | `cap_height` | boolean |  |  | no |  |

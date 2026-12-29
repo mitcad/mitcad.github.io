@@ -9,7 +9,7 @@ A command of [Comments](../topics/comments.md). Run as `{"cmd": "retarget_commen
 | Field | Type | Unit | Default | Required | Description |
 |---|---|---|---|---|---|
 | `id` | string |  |  | yes | The comment (C3) |
-| `target` | object | mm |  | yes | What the comment is pinned to: {"feature"}, {"body"} with face, edge or vertex, {"sketch"} with curve, point, constraint or dimension, {"parameter"}, {"at": [x, y, z]} (mm in its component's coordinates) with component, or {"design": true} (the whole design, also an empty one); occurrence places a body or a point's component |
+| `target` | object | mm |  | yes | What the comment is pinned to: {"feature"}, {"body"} with face, edge or vertex, {"sketch"} with curve, point, constraint or dimension, {"parameter"}, {"at": [x, y, z]} (mm in its component's coordinates) with component, {"cam_setup"}, {"cam_operation"} or {"cam_pattern"} with an id, or {"design": true} (the whole design, also an empty one); occurrence places a body or a point's component |
 
 ## Example
 

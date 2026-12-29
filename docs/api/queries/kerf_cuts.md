@@ -44,3 +44,5 @@ The fields as the reference lists them; a blank Required means it does not say.
 
 - [Kerf Cuts: `kerf_cuts`](../topics/kerf-cuts-kerf_cuts.md)
 - [Bend Board: `bend_board`](../topics/bend-board-bend_board.md)
+- [CNC library items and their places › The cutters of a design command](../topics/cnc-library-items-and-their-places.md#the-cutters-of-a-design-command)
+- [CNC library items and their places › A feature's cutter](../topics/cnc-library-items-and-their-places.md#a-features-cutter)

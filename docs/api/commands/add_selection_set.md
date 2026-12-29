@@ -24,7 +24,7 @@ A command of [Selection sets](../topics/selection-sets.md). Run as `{"cmd": "add
       "feature": "F1"
     }
   ],
-  "name": "Favourites"
+  "name": "Favorites"
 }
 ```
 

@@ -11,7 +11,7 @@ A body's appearance and material, a face's appearance, a feature's suppression a
 
 An occurrence's visibility takes a condition the same way: [`set_occurrence_visible`](../topics/components-and-occurrences.md#component-commands-and-queries).
 
-A feature's suppression follows a condition the same way: `suppress_feature` with `expression` ([Timeline and parameters](../topics/commands.md#timeline-and-parameters)), undo step `Suppress Extrude2 When`.
+A feature's suppression follows a condition the same way: `suppress_feature` with `expression` ([Timeline and parameters](../topics/commands.md#timeline-and-parameters)), undo step `Suppress Extrude2 When`. The features of a linked design take one too, its base feature among them, as they are suppressed by hand: the condition is this design's and stays through Update Link. Those of the assembly around a design edited in place are refused.
 
 ```json
 {"cmd": "suppress_feature", "uid": "F3", "expression": "Holes == 'No'"}

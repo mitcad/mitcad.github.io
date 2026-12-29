@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flow data of components – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.98.0</span></header>
+<main>
+<h1 id="flow-data-of-components">Flow data of components</h1>
+<p>What a component tells about the flow of a liquid or a gas through it: its ends (its mount frames), the laws of the paths between them, junctions and stores. The format of a block, with an example of each kind of part, is in docs/libraries.md. The design keeps a block as it is written. Its values are worked out when they are read, so they follow every change of a parameter, a row or a component's options. MitCad does not calculate flows with them yet.</p>
+<div class="table"><table>
+<thead><tr><th>Command</th><th>Fields</th><th>Effect</th></tr></thead>
+<tbody>
+<tr><td><code>set_flow_data</code></td><td><code>component</code> (uid or name; the design's root when left out), <code>data</code> (the block), <code>sources</code> (an object by ids, merged into the design's sources; a null takes one out)</td><td>sets the component's block in the place of what it had; undo step <code>Set Flow Data of Pump</code>, nothing recomputes; expressions are kept trimmed, with decimal points; refused in words: a value that cannot be worked out (<code>the path main: a value cannot be worked out: …</code>), an end without a mount frame (<code>the end end_c: there is no mount frame of its name</code>), a list that is not one, a path without an id or with one that is there already, a linked component, and a component made from a design with options that has flow data (<code>the flow data of … are those of the design it is made from; they change only there</code>); an unknown key or kind is kept; result the component's entry as the query gives it</td></tr>
+<tr><td><code>edit_flow_data</code></td><td><code>component</code>, <code>changes</code> (keys of the block with their new values, a null takes a key out), <code>sources</code></td><td>changes these keys whole, what is left out stays; undo step <code>Edit Flow Data of Pump</code> (none when nothing changes); refused as <code>set_flow_data</code> is, and for a component without flow data (<code>… has no flow data</code>); result the entry</td></tr>
+<tr><td><code>remove_flow_data</code></td><td><code>component</code></td><td>removes the block with the sources that no other block names; undo step <code>Remove Flow Data of Pump</code>; result <code>component</code></td></tr>
+</tbody></table></div>
+<div class="table"><table>
+<thead><tr><th>Query</th><th>Fields</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>flow_data</code></td><td><code>component</code> (uid or name) or <code>occurrence</code> (its component's), or neither</td><td>the component's entry (refused without flow data: <code>… has no flow data</code>); without fields <code>components</code>, the entries of all that the design uses, each component once</td></tr>
+</tbody></table></div>
+<p>An entry has:</p>
+<ul>
+<li><code>component</code>, <code>name</code>;</li>
+<li><code>origin</code>: <code>own</code> (its own block, which the commands change), <code>design</code> (the design it is linked from gave it), <code>options</code> (its source design's, in its row and options) or <code>mirrored</code>;</li>
+<li><code>row</code> (its configuration row, or null) and <code>options</code> (its options as written);</li>
+<li><code>written</code>: the block as written, or null; <code>sources</code>: the sources that it names;</li>
+<li><code>evaluated</code>: the block with numbers only, points inline and its <code>sources</code> in it, without the paths, junctions and stores whose <code>when</code> does not hold and without suppressed ends and the paths to them. A part that gives no value has <code>not_calculated</code> with why;</li>
+<li><code>problems</code>: the parts whose values are not worked out, each <code>part</code> (<code>end</code>, <code>position</code>, <code>path</code>, <code>junction</code>, <code>store</code>, <code>block</code>), <code>id</code> and <code>text</code>;</li>
+<li><code>not_calculated</code>: every part that a calculation gives no number for, in the same form: the problems, a path whose loss is not known, an unknown key or kind;</li>
+<li><code>replaced_by</code>: the component around it whose flow data take the place of its own (<code>component</code>, <code>name</code>), or null.</li>
+<li><strong>Renames and deletes:</strong> renaming a mount frame, a parameter, a table or a column rewrites the blocks. A parameter, a table, a column or a mount frame that a block uses cannot be deleted (<code>… is used by the flow data of Pump</code>), and a feature's parameter that a block uses stays as a user parameter when the feature goes. The <code>tables</code> query lists no problem for a table whose rows a block picks by a key, because each point of a curve repeats it.</li>
+<li><strong>Inserts:</strong> the data go with a component as <a href="../topics/purchased-items-of-a-design.html">purchased items</a> do. A design inserted with options gives them from its kept source in the component's row and options. A linked design, and a copy without its features, has the evaluated block, which is read again with the design's file, a new version of the library or another row. A copy with its features (Insert as a copy, Paste, Make Unique, Convert to Features, Save Component as Design) keeps the block as written, and the parameters and tables it reads come along under the names they get.</li>
+<li><strong>A design taken as one body</strong> (linked without its components, or a part with options) gives its own block, or that of its only component with one. When several components inside it have flow data and it has none itself, they are not calculated, because it is not known how they are connected.</li>
+<li><strong>A mirrored component</strong> has no mount frames, so its entry says that it is not calculated.</li>
+<li><strong>Libraries:</strong> <code>library_check</code> looks at the data in every row; its answer has <code>drops</code>, each path's drop at 1 m/s in words. A component in the answers of <code>library_show</code> has <code>flow</code>: <code>laws</code> (the kinds of its laws) and <code>all_known</code> (whether every path is known in every row), or null without flow data and while the design is not read.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.98.0.</footer>
+</body>
+</html>

@@ -1,6 +1,6 @@
 # `edit_drawing_line`
 
-A width, a pattern, a color and whether they are drawn for the lines of an edge, a body or an occurrence in one view, or (reset) the view's own lines again; several edges at once with edges, one undo step. A new choice starts as its lines are drawn. Not on a cut sheet.
+A width, a pattern, a color and whether they are drawn for the lines of an edge, a body or an occurrence in one view, or (reset) the view's own lines again; several edges at once with edges, one undo step. A new choice starts as its lines are drawn. An edge given only shown is hidden or drawn again and nothing else (Hide Edge, Show Edge…); the drawing query's view lists such edges in hidden_edges. Not on a cut sheet.
 
 A command of [Line styles in drawing views](../topics/line-styles-in-drawing-views.md). Run as `{"cmd": "edit_drawing_line", …}`.
 
@@ -40,7 +40,7 @@ A command of [Line styles in drawing views](../topics/line-styles-in-drawing-vie
 
 ## Result
 
-`drawing`, `view`, `line` (the choice as kept, null after a reset), with `edges` `lines` (each one's); one undo step `Edit line in view 1 of Drawing1` or `Reset line in view 1 of Drawing1` (`Edit lines …`, `Reset lines …` with `edges`); a reset of what has no choice changes nothing
+`drawing`, `view`, `line` (the choice as kept, null after a reset), with `edges` `lines` (each one's); one undo step `Edit line in view 1 of Drawing1` or `Reset line in view 1 of Drawing1` (`Edit lines …`, `Reset lines …` with `edges`; `Hide edge …`, `Show edge …` when edges are given `shown` alone: [Hide one edge of a view](../topics/hide-one-edge-of-a-view.md)); a reset of what has no choice changes nothing
 
 ## In the reference
 
@@ -55,3 +55,4 @@ A command of [Line styles in drawing views](../topics/line-styles-in-drawing-vie
 
 - [Line styles in drawing views](../topics/line-styles-in-drawing-views.md)
 - [Hidden lines and center marks in drawing views](../topics/hidden-lines-and-center-marks-in-drawing-views.md)
+- [Hide one edge of a view](../topics/hide-one-edge-of-a-view.md)

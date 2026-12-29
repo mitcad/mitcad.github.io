@@ -23,14 +23,14 @@ A command of [Selection sets](../topics/selection-sets.md). Run as `{"cmd": "set
     }
   ],
   "cmd": "set_selection_set_members",
-  "name": "Favourites"
+  "name": "Favorites"
 }
 ```
 
 ```json
 {
   "cmd": "set_selection_set_members",
-  "name": "Favourites",
+  "name": "Favorites",
   "remove": [
     {
       "body": "F2.b0"

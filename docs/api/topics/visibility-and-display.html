@@ -7,14 +7,14 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.97.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.98.0</span></header>
 <main>
 <h1 id="visibility-and-display">Visibility and display</h1>
 <p>What the view shows of the design, and how. None of these commands changes geometry or recomputes anything; each is an undo step unless nothing changes.</p>
 <div class="table"><table>
 <thead><tr><th>Command</th><th>Fields</th><th>Result</th></tr></thead>
 <tbody>
-<tr><td><code>set_feature_visible</code></td><td><code>uid</code>: a feature the view draws that has no bodies of its own: a sketch (planar or 3D), a curve feature (Intersection Curve, Helix Curve, Equation Curve, Curve on Face, Offset Curve, Composite Curve, Curve through Points, Blend Curve, Isoparametric Curve, Reference Edges, a cosmetic weld, a Move of curves), a construction plane, axis or point, a coordinate system or a joint origin; <code>visible</code></td><td>undo step <code>Show Sketch1</code> / <code>Hide Plane1</code> / <code>Hide 3DSketch1</code>. Any other feature is refused (<code>Extrude1 has no visibility of its own; show or hide its bodies</code>)</td></tr>
+<tr><td><code>set_feature_visible</code></td><td><code>uid</code>: a feature the view draws that has no bodies of its own: a sketch (planar or 3D), a curve feature (Intersection Curve, Helix Curve, Equation Curve, Curve on Face, Offset Curve, Composite Curve, Curve through Points, Blend Curve, Isoparametric Curve, Silhouette Curve, Reference Edges, a cosmetic weld, a Move of curves), a construction plane, axis or point, a coordinate system or a joint origin; <code>visible</code></td><td>undo step <code>Show Sketch1</code> / <code>Hide Plane1</code> / <code>Hide 3DSketch1</code>. Any other feature is refused (<code>Extrude1 has no visibility of its own; show or hide its bodies</code>)</td></tr>
 <tr><td><code>set_body_visible</code></td><td><code>uid</code>, <code>visible</code>, or <code>expression</code>: a condition of parameters, the body shown while it holds (Show When; <a href="../topics/bindings-values-from-expressions.html">Bindings</a>)</td><td>undo step <code>Hide Body1</code> / <code>Show Body1</code>, <code>Show Body1 When</code> with <code>expression</code>; the body must exist at the marker</td></tr>
 <tr><td><code>set_origin_visible</code></td><td><code>visible</code>, <code>opening</code> (default false: an undo step; true: as a new design opens, with no undo step and no new revision, so the document stays as modified as it was; the application shows the origin of every new design it opens so)</td><td>the root's Origin folder shown or hidden; undo step <code>Show Origin</code> / <code>Hide Origin</code></td></tr>
 <tr><td><code>set_isolation</code></td><td><code>items</code>: <code>{&quot;body&quot;: &quot;F3.b0&quot;, &quot;occurrence&quot;: &quot;O1&quot;}</code> (a body, in the occurrence that places it, none for the root's) or <code>{&quot;occurrence&quot;: &quot;O1/O4&quot;}</code> (an occurrence by its path); none: unisolate</td><td>undo step <code>Isolate 2 item(s)</code> / <code>Unisolate</code>; an occurrence that is not there is refused</td></tr>
@@ -125,6 +125,6 @@
 <li>Body names are unique within a component (<code>rename_body</code> refuses a name another body of the same component has); bodies of different components may share one, as an imported design's do. A command that takes a body by name finds the first body of that name at the marker; give the uid where names repeat.</li>
 <li>The application's browser lists a component's folders under its Bodies folder, before the bodies in no folder, each with the bodies in it; a folder's eye shows whether a body in it is shown and shows or hides them all (their light bulbs, one undo step: <code>Hide Glass</code>; bodies that follow Show When stay as they are).</li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.97.0.</footer>
+<footer>Generated from the sources of MitCad 0.98.0.</footer>
 </body>
 </html>

@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.97.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.98.0</span></header>
 <main>
 <h1 id="cam-lathe-posts">CAM: lathe posts</h1>
 <p><code>cam_post</code> writes a lathe setup's program in its dialect (the setup's <code>dialect</code>, else its machine's <code>controller</code>), reads it back before giving it, and refuses a program that does not read back as meant. The milling dialects do not post a lathe setup (&quot;MitCad does not write lathe G-code for that controller.&quot;). The dialects, their labels and <code>cam_post</code>'s fields are in <a href="../topics/cam-posts-machines-and-tool-libraries.html">CAM: posts, machines and tool libraries</a>. Blocks of the user's own: <a href="../topics/cam-manual-g-code.html">CAM: manual G-code</a>.</p>
@@ -45,6 +45,6 @@
 <li>MitCad does not know the G30 position. The toolpaths, the lathe check and the simulation take the setup's change position as where the tool changes. Set that position near the G30 position. At the machine, check that the G30 position is clear of the chuck, the stock and the part for every tool on the turret. Check also the way there: G30 goes straight from where the last cut left the tool, and on a Fanuc control each axis may move at its own rapid rate, so the path need not be a straight line. On LinuxCNC check that a remapped M6 does not move to another position first. With <code>change_g30</code> off the program goes to the setup's change position by a rapid.</li>
 <li><strong>The program check</strong> reads G30 as a move to a place the program does not say. A move that names only one of X and Z right after it is refused, unless it is a rapid while the spindle stands (a live tool's approach leg). Refused, in words: a G30 with X or Z; on a Fanuc control one without both U0. and W0., or with other values, or with a P other than 2 (another reference point); on LinuxCNC one with U or W; a G30 with anything else in its block (another G code, a T word); a G30 in polar or cylindrical interpolation or the tilted working plane. G30.1 is not read.</li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.97.0.</footer>
+<footer>Generated from the sources of MitCad 0.98.0.</footer>
 </body>
 </html>

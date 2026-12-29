@@ -35,6 +35,7 @@ the sketch's definition with its last solve: `uid`, `name`, `plane`, `frame`, `s
 - [Errors](../topics/errors.md)
 - [Notices](../topics/notices.md)
 - [Design policy](../topics/design-policy.md)
+- [Dependencies of a design object](../topics/dependencies-of-a-design-object.md)
 - [Files and version history › Comparison of versions](../topics/files-and-version-history.md#comparison-of-versions)
 - [Parameters › Parameter limits](../topics/parameters.md#parameter-limits)
 - [Parameters › Text parameters](../topics/parameters.md#text-parameters)
@@ -46,4 +47,3 @@ the sketch's definition with its last solve: `uid`, `name`, `plane`, `frame`, `s
 - [Sketch-wide behaviour › The order of a sketch's items](../topics/sketch-wide-behaviour.md#the-order-of-a-sketchs-items)
 - [Sketch-wide behaviour › The work steps of a sketch](../topics/sketch-wide-behaviour.md#the-work-steps-of-a-sketch)
 - [Sketch-wide behaviour › The closed loop of a sketch curve](../topics/sketch-wide-behaviour.md#the-closed-loop-of-a-sketch-curve)
-- [Sketch-wide behaviour › A sketch's curves in an IGES file](../topics/sketch-wide-behaviour.md#a-sketchs-curves-in-an-iges-file)

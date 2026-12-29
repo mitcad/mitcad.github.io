@@ -7,4 +7,4 @@ The design presets and the explicit source saves (File > New Design, `new_design
 - **Edit in Place on a configured link** is refused for a configured flat component and for the root of a configured linked subassembly: "<name> is linked with options; change the placement options, or open the shared source design". Neither representation reaches a source save.
 - **Write access revoked while editing in place.** The source's save is refused ("cannot write …") and its file stays as it was; Finish is refused while edits are pending; `keep_pending` ends the mode with the edits still in the source's document; the holder's Save writes the holder only.
 
-The new design is empty before the copy, so the parameters keep their names and the bindings stay as they were written.
+The new design is empty before the copy, so the parameters keep their names and the bindings stay as they were written. The curves keep the units their formulas were written in, here as in a copy into a design with other units (`expression_units`, [Equation curves in a sketch](../topics/sketch-commands.md#equation-curves-in-a-sketch)).

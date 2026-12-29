@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dimension text kept in the middle on the grid – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.98.0</span></header>
+<main>
+<h1 id="dimension-text-kept-in-the-middle-on-the-grid">Dimension text kept in the middle on the grid</h1>
+<p><code>edit_drawing</code> takes <code>center_dimension_text</code> (a boolean, false when a drawing has none; the <code>drawing</code> query answers it): the drawing's Center Dimension Text. It acts only while <code>snap_grid</code> is on too, on <code>linear</code> dimensions, whatever their direction, on a view (its view's grid) or of what is drawn on the sheet (the sheet's grid):</p>
+<ul>
+<li>the text stays in the middle between the extension lines (no <code>text_offset</code>);</li>
+<li>the middle of the dimension line goes to where the way it moves out along (square to the dimension, through the middle of its picks) crosses the grid's line nearest the click or the drop: a horizontal dimension's line lies on a grid row, a vertical one's on a column, a slanted one's middle on a row when it runs nearer horizontal, else on a column. Dimensions over the same middle, one outside the other, are then evenly spaced. Along its line the middle is the picks' own, so that it is a grid point only where that way passes through one.</li></ul>
+<p>What follows it, with the <code>on_grid</code> of <a href="../topics/drawing-annotations-commands-and-queries.html#add_drawing_annotation"><code>add_drawing_annotation</code></a> and <a href="../topics/drawing-annotations-commands-and-queries.html#edit_drawing_annotation"><code>edit_drawing_annotation</code></a>:</p>
+<div class="table"><table>
+<thead><tr><th>With <code>on_grid</code></th><th>Fields</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>add_drawing_annotation</code></td><td><code>at</code>, <code>on_grid</code></td><td>placed so, in place of the text's slide along the line; every text of a <code>series</code> in the middle, the first line on the grid, the others from it as always</td></tr>
+<tr><td><code>edit_drawing_annotation</code></td><td><code>move</code> (or <code>at</code>), <code>on_grid</code></td><td>dragged (placed) so</td></tr>
+<tr><td><code>edit_drawing_annotation</code></td><td><code>picks</code>, <code>on_grid</code></td><td>re-attached: from where its line is with the new picks</td></tr>
+</tbody></table></div>
+<p>A click or a drag that takes the text clearly beyond an extension line (further from the middle than half the way between the picks) leaves it there, on the grid point nearest, as with the setting off. An edit's <code>on_grid</code> changes nothing with either setting off, or on any other type. A dimension stays as it is until it is moved, re-attached or centered. An ASME value drawn past the line's end for want of room has no <code>text_offset</code> and stays drawn there.</p>
+<p><code>drawing_snap</code> of a placing click answers <code>at</code> as the line's middle and <code>text_at</code> the same place; of a drag, the <code>move</code> that takes the line and the text there, <code>line_offset</code>, <code>text_offset</code> (null) and the <code>preview</code>. The application then runs the command with <code>on_grid</code>. With <code>together</code> (several items dragged by one snap) the drag snaps as with the setting off, and each linear dimension's own <code>on_grid</code> puts it on the grid.</p>
+<p><strong>Center Text.</strong> <code>edit_drawing_annotation</code> with <code>&quot;center_text&quot;: true</code> puts a linear dimension's text back in the middle, and its line's middle on the grid while Snap to Grid and Center Dimension Text are both on; one undo step. Refused on any other type: <code>only a linear dimension's text goes back to the middle between its extension lines</code>.</p>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;edit_drawing&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;snap_grid&quot;: true, &quot;center_dimension_text&quot;: true}
+{&quot;cmd&quot;: &quot;edit_drawing_annotation&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;annotation&quot;: 3, &quot;center_text&quot;: true}</code></pre>
+<p>Files: the drawing's <code>center_dimension_text</code>, left out when false.</p>
+<p>The application: center-dimension-text.md.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.98.0.</footer>
+</body>
+</html>

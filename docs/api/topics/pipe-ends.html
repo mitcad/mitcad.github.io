@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pipe ends – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.98.0</span></header>
+<main>
+<h1 id="pipe-ends">Pipe ends</h1>
+<p>A mount frame (<a href="../topics/mount-frames.html">Mount frames</a>) may say that it is an end of a piping component: <code>mount.port</code>. The Piping tool (<a href="../topics/piping.html">Piping</a>) joins components by these ends; a frame without it is as before.</p>
+<pre><code class="language-json">{&quot;type&quot;: &quot;joint_origin&quot;, &quot;geometry&quot;: &quot;F5&quot;,
+ &quot;mount&quot;: {&quot;name&quot;: &quot;end_a&quot;, &quot;kind&quot;: &quot;hole&quot;,
+           &quot;port&quot;: {&quot;joint&quot;: &quot;press&quot;, &quot;side&quot;: &quot;inside&quot;, &quot;size&quot;: &quot;Size&quot;, &quot;diameter&quot;: &quot;D&quot;, &quot;depth&quot;: &quot;Depth&quot;}}}
+{&quot;type&quot;: &quot;joint_origin&quot;, &quot;geometry&quot;: &quot;xy&quot;, &quot;flip&quot;: true,
+ &quot;mount&quot;: {&quot;name&quot;: &quot;face&quot;, &quot;kind&quot;: &quot;face&quot;,
+           &quot;port&quot;: {&quot;joint&quot;: &quot;flange&quot;, &quot;size&quot;: &quot;DN 50&quot;, &quot;class&quot;: &quot;PN 16&quot;, &quot;standard&quot;: &quot;EN 1092-1&quot;, &quot;gap&quot;: 2,
+                    &quot;bolts&quot;: {&quot;count&quot;: 4, &quot;circle&quot;: 125, &quot;hole&quot;: 18, &quot;size&quot;: &quot;M16&quot;, &quot;thickness&quot;: 18}}}}</code></pre>
+<div class="table"><table>
+<thead><tr><th>Field of <code>port</code></th><th>Value</th></tr></thead>
+<tbody>
+<tr><td><code>joint</code></td><td><code>thread</code>, <code>press</code>, <code>butt_weld</code>, <code>socket_weld</code>, <code>flange</code>, <code>solder</code>, <code>compression</code>, <code>push_fit</code>, <code>glue</code> or <code>groove</code>; required</td></tr>
+<tr><td><code>side</code></td><td><code>outside</code> or <code>inside</code>; none for <code>butt_weld</code> and <code>flange</code>, required for the others</td></tr>
+<tr><td><code>size</code>, <code>class</code>, <code>standard</code></td><td>texts: the size as the library writes it, a flange's pressure class, the standard</td></tr>
+<tr><td><code>diameter</code></td><td>the pipe's outside diameter; required but for <code>thread</code> and <code>flange</code></td></tr>
+<tr><td><code>wall</code></td><td>the wall of a welded end, less than half the diameter</td></tr>
+<tr><td><code>depth</code></td><td>the insertion depth, required for an <code>inside</code> end; not for <code>thread</code>, <code>butt_weld</code> and <code>flange</code></td></tr>
+<tr><td><code>gap</code></td><td>a butt weld's root gap or a flange's gasket, 0 or more</td></tr>
+<tr><td><code>bolts</code></td><td>a flange's, required there: <code>count</code> (2 to 200), <code>circle</code>, <code>size</code>, optionally <code>hole</code> and <code>thickness</code></td></tr>
+</tbody></table></div>
+<ul>
+<li>The frame lies at the end with its z out of the component; a flange's x axis lies midway between two bolt holes.</li>
+<li>Every value is a number or a text, or a parameter or an expression of them: a plain string that is a text of the design's parameters is taken as one, as a grid's <code>system</code> is.</li>
+<li>A <code>thread</code> end has the frame's <code>thread</code> (<a href="../topics/threaded-ends.html">Threaded ends</a>) on the same side; no other end has one.</li>
+<li><code>mount_frames</code>, <code>mount_preview</code> and <code>insert_component</code> give a frame's <code>port</code> with the values of its row.</li>
+<li>A library's <code>mounts</code> have the same <code>port</code> with the numbers of the design as saved, and its <code>piping</code> block says what the component is (docs/libraries.md). A component placed with options keeps the block in its library source (<code>piping</code>), beside <code>build</code>.</li>
+<li>Refused in words, such as <code>a socket gives its insertion depth</code>, <code>a flange gives its bolts</code> and <code>a pipe end gives the pipe's outside diameter</code>.</li></ul>
+<p>An end may have other joint origins of its own, such as a mount frame at the stop of a socket: one on its axis that points the same way, from the rim to the <code>depth</code>, is the same end, so a joint on it takes the end.</p>
+<p>Which ends go together: threads as <code>thread_mates</code> compares them; a plain pipe end (<code>press</code>, <code>solder</code>, <code>compression</code>, <code>push_fit</code>, outside) into any of their sockets of its outside diameter; a butt weld's or an outside socket weld's end into a socket weld; <code>glue</code> and <code>groove</code> into their own; butt welds by the outside diameter, with a note where the walls differ; flanges by size, pressure class, standard and bolt circle.</p>
+<p><strong>The piping libraries.</strong> <code>library_piping</code> (a library command) lists the libraries on this computer with piping components, each at the version that this MitCad uses (one that has only versions for a newer MitCad is left out, as in <code>build_piping_choices</code>): <code>libraries</code>, each with its <code>id</code> and <code>closed</code> (true for one for Pro or Enterprise subscribers), and <code>designs_read</code>, how many designs of libraries were read for their ends since the program started (an index has them, so none is). With <code>offers</code> false it also forgets what <code>piping_libraries</code> kept. <code>piping_libraries</code> (a MitCad Cloud command; <code>service</code>, <code>cache</code>: the library cache's folder) asks which of MitCad Cloud's the account may download: those with a component in the curated group Piping and a version that it can fetch and this MitCad can use, the newest such one. It answers <code>shown</code> (one of them is for Pro or Enterprise) and <code>libraries</code> (each <code>library</code>, <code>name</code>, <code>version</code>, <code>access</code>, <code>on_computer</code>), and keeps the components of those that are not on this computer in the cache (<code>mitcad-piping-offers.json</code>), from their manifests and indexes alone, so that <code>build_piping_choices</code> lists them (<code>picked.offered</code>: the version to get with <code>community_library_fetch</code> before it is placed). While <code>subscriber_libraries_shown</code> is false it answers <code>shown</code> false and offers nothing. A library without an index is not offered.</p>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;library_piping&quot;}</code></pre>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;piping_libraries&quot;, &quot;service&quot;: &quot;https://cloud.mitcad.org&quot;, &quot;cache&quot;: &quot;/home/me/libraries&quot;}</code></pre>
+</main>
+<footer>Generated from the sources of MitCad 0.98.0.</footer>
+</body>
+</html>

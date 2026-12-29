@@ -10,7 +10,7 @@ A command of [Render settings › Render lights](../topics/render-settings.md#re
 |---|---|---|---|---|---|
 | `id` | string |  |  | yes | The light (light1); needed |
 | `angle` | number | rad |  | no | Sun: the angular diameter of the sun's disc, radians (0: sharp shadows) |
-| `color` | array of number |  |  | no | Its colour: sRGB [r, g, b], each in [0, 1] |
+| `color` | array of number |  |  | no | Its color: sRGB [r, g, b], each in [0, 1] |
 | `direction` | array of number |  |  | no | Where it shines (spot, area, sun), a vector |
 | `enabled` | boolean |  | `true` | no | Off: kept but not lighting |
 | `name` | string |  |  | no | Its name (Light<n> when left out) |

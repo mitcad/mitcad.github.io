@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.97.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.98.0</span></header>
 <main>
 <h1 id="groove-welds-along-a-seam-and-across-a-gap">Groove welds along a seam and across a gap</h1>
 <p>A <code>groove</code> <a href="../topics/feature-definitions.html#weld">weld</a> needs no contact: it also joins two faces that look at each other across a gap, the <em>lips</em> of a seam. They are of two parts set apart by their root gap, or of one part named as both <code>body</code> and <code>other</code>, such as a tube rolled of sheet:</p>
@@ -17,11 +17,11 @@
 <li><strong>Without <code>edges</code></strong> the weld runs along the longest seam there is. Of its edges as long, on each side of each lip, it takes one whose side face has nothing of the parts in front of it: a tube's outside, not its bore. Two parts that meet face to face along any edge are welded there, as before; a gap is looked for only where they do not.</li>
 <li><strong>How wide.</strong> A gap is a seam up to 10 mm, three times <code>size</code> or the root gap (<code>root_gap</code>, or <code>root_gap1</code> and <code>root_gap2</code> together), whichever is most. A wider one at a named edge is refused: &quot;the gap at the edge is too wide for this groove; to weld across it, make the root gap as wide as the gap&quot;.</li>
 <li><strong>The section</strong> stands midway between the lips. Its root is as wide as the lips are apart <code>size</code> below the side face (at most, along the seam), or as the root gap where that is wider: half on each side, or with <code>root_gap1</code> and <code>root_gap2</code> each from a joint that parts the lips' distance as the two are to each other, so that a gap of 3 between plates is filled by 1 and 2 without cutting a square edge. Its mouth is on each side the root's part there and what that side's bevel angle opens, at least the lips' distance there. Lips that are not parallel, such as a rolled sheet's that stand radially, are so filled all the way. Where the side faces rise beside the seam (the bore, plates out of line) the mouth is raised to where the flanks come out of them, so that no metal is left over the bead. The bead is filled to <code>size</code> and no deeper: <code>size</code> the wall's thickness fills the seam right through.</li>
-<li><strong>The preparation</strong> is cut out of both lips. A square groove (<code>angle</code> 0) needs no root gap along an open seam of one part; as wide as the gap, it fills it and cuts nothing.</li>
+<li><strong>The preparation</strong> is cut out of both lips. A square groove (<code>angle</code> 0) needs no root gap across a gap, of one part or of two: it is then as wide as the gap is, also after the parts have moved, fills it and cuts nothing. A root gap given is a fixed width, and cuts where the parts come nearer than that. Such a groove may be solid between parts of other components, read through <code>links</code>; one that would cut into them is refused (&quot;a solid groove weld cuts its preparation into both parts, so both must be parts of the weld's own component&quot;).</li>
 <li><strong><code>side</code></strong> <code>other</code> or <code>both</code>: the seam's edge on the lip's other side face. <code>length</code>, <code>pitch</code>, <code>process</code> and <code>bead</code> are as for any groove.</li>
 <li><strong>Refused in words</strong>: &quot;no seam of the part fits this groove&quot; (with why the longest does not take it, such as &quot;the groove is deeper than the parts&quot;), &quot;no face of the part faces the edge across a seam&quot;. <code>fillet</code>, <code>spot</code> and <code>stake</code> still need two different parts that meet.</li>
-<li>The <a href="../topics/queries.html#welds"><code>welds</code></a> row of a part's own seam has the part once in <code>parts</code>.</li></ul>
+<li>The <a href="../topics/queries.html#welds"><code>welds</code></a> row of a part's own seam has the part once in <code>parts</code>; its <code>root_gap</code> is the definition's, 0 for one that takes the gap as it is.</li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.97.0.</footer>
+<footer>Generated from the sources of MitCad 0.98.0.</footer>
 </body>
 </html>

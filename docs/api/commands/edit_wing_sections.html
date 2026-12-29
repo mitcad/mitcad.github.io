@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>edit_wing_sections – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.98.0</span></header>
+<main>
+<h1 id="edit_wing_sections"><code>edit_wing_sections</code></h1>
+<p>Edits the sections of a Wing, each a panel and the station at its outer end, keeping the formulas, parameters and names of what the edit does not touch. A wing with one panel in span and tip_chord becomes one with sections, its panel p1. add: a section outside the last; insert: one before <code>section</code>, at half its span; split: the panel in two at at_ratio, the shape kept (each part has its part of an elliptical chord distribution), <code>section</code> the outer part; remove; duplicate: a copy after it with values of its own; rename: name and station_name; move: to the place <code>to</code>; copy_profile: an own airfoil with the values of the station <code>from</code>; reset_profile: the airfoil of the previous station or the root again. An edit the wing cannot have is refused and changes nothing. One undo step.</p>
+<p>A command of <a href="../topics/wing-a-solid-panel-from-two-airfoils.html#a-wing-of-several-sections">Wing: a solid panel from two airfoils › A wing of several sections</a>. Run as <code>{&quot;cmd&quot;: &quot;edit_wing_sections&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>op</code></td><td>one of <code>add</code>, <code>insert</code>, <code>split</code>, <code>remove</code>, <code>duplicate</code>, <code>rename</code>, <code>move</code>, <code>copy_profile</code>, <code>reset_profile</code></td><td></td><td></td><td>yes</td><td>The edit</td></tr>
+<tr><td><code>uid</code></td><td>string</td><td></td><td></td><td>yes</td><td>The wing, by uid (F2)</td></tr>
+<tr><td><code>at_ratio</code></td><td>number or string</td><td></td><td><code>0.5</code></td><td>no</td><td>split: where, as a share of the panel's span from its inner end: 0.25, &quot;25 %&quot; or an expression</td></tr>
+<tr><td><code>from</code></td><td>string</td><td></td><td></td><td>no</td><td>copy_profile: the station whose airfoil is copied</td></tr>
+<tr><td><code>name</code></td><td>string</td><td></td><td></td><td>no</td><td>rename: the panel's name; empty: the automatic one again</td></tr>
+<tr><td><code>profile</code></td><td>one of <code>previous</code>, <code>root</code></td><td></td><td></td><td>no</td><td>reset_profile: the station whose airfoil the section follows</td></tr>
+<tr><td><code>section</code></td><td>string</td><td></td><td></td><td>no</td><td>The section by its id (p2); every edit but add needs it. The root only to rename its station</td></tr>
+<tr><td><code>station_name</code></td><td>string</td><td></td><td></td><td>no</td><td>rename: the station's name; empty: the automatic one again</td></tr>
+<tr><td><code>to</code></td><td>integer</td><td></td><td></td><td>no</td><td>move: the section's place in the order, 0 next to the root</td></tr>
+</tbody></table></div>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;edit_wing_sections&quot;,
+  &quot;op&quot;: &quot;add&quot;,
+  &quot;uid&quot;: &quot;F1&quot;
+}</code></pre>
+<h2 id="result">Result</h2>
+<p>section (the one to go on with: the new one, the one edited, or the neighbor of one removed), parameters, and user_parameters, notes and warnings when there are any.</p>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li>A split is refused while something outside the wing uses that parameter.</li>
+<li>An edit that the wing cannot have (the last section removed, a split at 0 %, a field the edit does not take) is refused in words, and the design stays as it was.</li>
+<li>An edit the wing cannot have is refused and changes nothing.</li></ul>
+<h2 id="in-the-reference">In the reference</h2>
+<p><code>sections</code> lists the panels from the root outwards. Each section is a panel and the station at the panel's outer end; its inner end is the section before it, or the root. Neighbors share their station, so no gap is left between panels of different dihedral, and a plane or a hole that refers to one panel's face stays there while the others change.</p>
+<pre><code class="language-json">{&quot;type&quot;: &quot;wing&quot;, &quot;at&quot;: {&quot;face&quot;: &quot;xz&quot;, &quot;flip&quot;: true}, &quot;root_chord&quot;: &quot;RootChord = 300 mm&quot;,
+ &quot;incidence_angle&quot;: &quot;2 deg&quot;,
+ &quot;root_profile&quot;: {&quot;type&quot;: &quot;naca_four_digit&quot;, &quot;camber_ratio&quot;: &quot;2 %&quot;,
+                  &quot;camber_position_ratio&quot;: &quot;40 %&quot;, &quot;thickness_ratio&quot;: &quot;12 %&quot;},
+ &quot;sections&quot;: [
+   {&quot;id&quot;: &quot;p1&quot;, &quot;name&quot;: &quot;Inner&quot;, &quot;span&quot;: &quot;400 mm&quot;, &quot;chord&quot;: &quot;RootChord&quot;},
+   {&quot;id&quot;: &quot;p2&quot;, &quot;name&quot;: &quot;Middle&quot;, &quot;span&quot;: &quot;350 mm&quot;, &quot;sweep_angle&quot;: &quot;6 deg&quot;,
+    &quot;sweep_reference_ratio&quot;: &quot;0 %&quot;, &quot;dihedral_angle&quot;: &quot;4 deg&quot;, &quot;chord&quot;: &quot;220 mm&quot;,
+    &quot;twist_angle&quot;: &quot;-1 deg&quot;},
+   {&quot;id&quot;: &quot;p3&quot;, &quot;name&quot;: &quot;Outer&quot;, &quot;station_name&quot;: &quot;Tip&quot;, &quot;span&quot;: &quot;250 mm&quot;,
+    &quot;sweep_angle&quot;: &quot;15 deg&quot;, &quot;dihedral_angle&quot;: &quot;8 deg&quot;, &quot;chord&quot;: &quot;120 mm&quot;,
+    &quot;incidence_angle&quot;: &quot;-1 deg&quot;,
+    &quot;profile&quot;: {&quot;type&quot;: &quot;naca_four_digit&quot;, &quot;camber_ratio&quot;: 0,
+                &quot;camber_position_ratio&quot;: 0, &quot;thickness_ratio&quot;: &quot;9 %&quot;}}],
+ &quot;wingtip&quot;: {&quot;type&quot;: &quot;rounded&quot;}, &quot;symmetry&quot;: &quot;both&quot;, &quot;operation&quot;: &quot;new_body&quot;}</code></pre>
+<div class="table"><table>
+<thead><tr><th>Field of a section</th><th>Unit</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>id</code></td><td></td><td><code>p1</code> to <code>p499</code>, each once. It names the section's parameters, faces and bodies and stays with it wherever it is in the list</td></tr>
+<tr><td><code>name</code>, <code>station_name</code></td><td></td><td>the panel's and the station's names; left out: Panel 2 and Station 2 after the id</td></tr>
+<tr><td><code>span</code></td><td>length</td><td>the panel's own, along the plane's normal. All spans have the same sign</td></tr>
+<tr><td><code>sweep_angle</code></td><td>angle</td><td>of the line through the chords' points at <code>sweep_reference_ratio</code>; left out: 0. Less than 90° either way</td></tr>
+<tr><td><code>sweep_reference_ratio</code></td><td>share of the chord</td><td>0 the leading edge, 1 the trailing edge; left out: 0.25</td></tr>
+<tr><td><code>dihedral_angle</code></td><td>angle</td><td>of the quarter chord line of this panel; left out: 0. Less than 90° either way</td></tr>
+<tr><td><code>chord</code></td><td>length</td><td>the station's; left out: that of the station before</td></tr>
+<tr><td><code>incidence_angle</code></td><td>angle</td><td>the station's own incidence, against the plane's x axis</td></tr>
+<tr><td><code>twist_angle</code></td><td>angle</td><td>or its incidence less that of the station before. A section has one of the two; with neither it has the incidence of the station before</td></tr>
+<tr><td><code>twist_axis_ratio</code></td><td>share of the chord</td><td>as the wing's, for this station; left out: the wing's</td></tr>
+<tr><td><code>profile</code></td><td></td><td><code>previous</code> (left out: that of the station before), <code>root</code>, or an airfoil of its own</td></tr>
+<tr><td><code>trailing_edge</code></td><td></td><td>as the wing's, for this station; left out: the wing's</td></tr>
+<tr><td><code>chord_distribution</code></td><td></td><td>how the panel's chord goes from its inner end to its outer end: <code>{&quot;type&quot;: &quot;linear&quot;}</code> (left out) or <code>{&quot;type&quot;: &quot;elliptical&quot;}</code>, <a href="../topics/wing-a-solid-panel-from-two-airfoils.html#chord-distribution-of-a-panel">below</a></td></tr>
+</tbody></table></div>
+<p>The slots of <code>p1</code> are those of a single panel (<code>span</code>, <code>tip_chord</code>, <code>sweep_angle</code>, <code>dihedral_angle</code>, <code>twist_angle</code>, <code>tip_profile.thickness_ratio</code>), so its parameters stay when the wing gets more sections. Every other value's slot is <code>sections[p2].chord</code>, <code>sections[p2].profile.thickness_ratio</code>, <code>sections[p1].incidence_angle</code>, <code>sections[p2].chord_distribution.start_ratio</code> and so on.</p>
+<p>Along each panel the chord (unless its distribution is elliptical), the incidence and the twist axis change evenly and the shape goes from one section to the next, as the table of <a href="../topics/wing-a-solid-panel-from-two-airfoils.html#the-wings-axes-and-signs">the axes and signs</a> says of a single panel.</p>
+<p><strong>Editing the sections.</strong> <code>edit_wing_sections</code> changes the list in one undo step and keeps the formulas, parameters and names of what it does not touch. Send a whole new list with <code>edit_feature</code> only to set values.</p>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;edit_wing_sections&quot;, &quot;uid&quot;: &quot;F1&quot;, &quot;op&quot;: &quot;split&quot;, &quot;section&quot;: &quot;p2&quot;, &quot;at_ratio&quot;: &quot;40 %&quot;}
+{&quot;cmd&quot;: &quot;edit_wing_sections&quot;, &quot;uid&quot;: &quot;F1&quot;, &quot;op&quot;: &quot;rename&quot;, &quot;section&quot;: &quot;p2&quot;, &quot;name&quot;: &quot;Aileron&quot;, &quot;station_name&quot;: &quot;Aileron End&quot;}
+{&quot;cmd&quot;: &quot;edit_wing_sections&quot;, &quot;uid&quot;: &quot;F1&quot;, &quot;op&quot;: &quot;copy_profile&quot;, &quot;section&quot;: &quot;p1&quot;, &quot;from&quot;: &quot;root&quot;}</code></pre>
+<div class="table"><table>
+<thead><tr><th><code>op</code></th><th>Other fields</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>add</code></td><td></td><td>a section outside the last one, with its span, chord and angles; its profile follows the last one's, its chord distribution is linear</td></tr>
+<tr><td><code>insert</code></td><td><code>section</code></td><td>a section before it: its panel is parted in the middle, the shape stays</td></tr>
+<tr><td><code>split</code></td><td><code>section</code>, <code>at_ratio</code> (left out: 50 %)</td><td>the panel in two at that share of its span from its inner end; the shape stays. <code>section</code> stays the outer part, the new section is the inner one</td></tr>
+<tr><td><code>remove</code></td><td><code>section</code></td><td>takes it away; the sections outside it move in. The next one takes over the airfoil and the chord it followed</td></tr>
+<tr><td><code>duplicate</code></td><td><code>section</code></td><td>a copy after it, with values of its own</td></tr>
+<tr><td><code>rename</code></td><td><code>section</code> (also <code>root</code>), <code>name</code>, <code>station_name</code></td><td>the names; an empty one brings the automatic name back</td></tr>
+<tr><td><code>move</code></td><td><code>section</code>, <code>to</code></td><td>its place in the order, 0 next to the root; every section keeps its airfoil and its chord</td></tr>
+<tr><td><code>copy_profile</code></td><td><code>section</code>, <code>from</code> (a section or <code>root</code>)</td><td>an airfoil of its own with the values of that station's</td></tr>
+<tr><td><code>reset_profile</code></td><td><code>section</code>, <code>profile</code> (<code>previous</code> or <code>root</code>)</td><td>follows that station's airfoil again</td></tr>
+</tbody></table></div>
+<p>A new section has the number after the highest one in the wing. A split station between two different airfoils gets the section that is there as a stored airfoil, as no designation names it. A span that is a formula stays one: <code>HalfSpan * 0.6</code> split at 25 % is <code>(HalfSpan * 0.6) * 0.25</code> and <code>(HalfSpan * 0.6) * 0.75</code>. What else in the wing uses the divided span or twist by its parameter keeps its value and its link: <code>Span / 4</code> becomes <code>(Span / 0.75) / 4</code>. The parts of a panel with an elliptical chord distribution get the <code>start_ratio</code> and the <code>end_ratio</code> of their parts of it, formulas where the panel had formulas. A split is refused while something outside the wing uses that parameter. A wing with a single panel gets <code>sections</code> with its first edit, its panel being <code>p1</code>.</p>
+<p>The answer has <code>section</code>, the one to go on with (the new one of <code>add</code>, <code>insert</code>, <code>split</code> and <code>duplicate</code>, the neighbor of a removed one, else the one edited), and <code>parameters</code>, <code>user_parameters</code>, <code>notes</code> and <code>warnings</code> as <code>edit_feature</code> has them. An edit that the wing cannot have (the last section removed, a split at 0 %, a field the edit does not take) is refused in words, and the design stays as it was.</p>
+<div class="table"><table>
+<thead><tr><th>Query</th><th>Fields</th><th>Answer</th></tr></thead>
+<tbody>
+<tr><td><code>wing_sections</code></td><td><code>def</code> (a definition not made yet, with its expressions) or <code>uid</code>, and the fields of <code>edit_wing_sections</code></td><td><code>def</code>, the definition after the edit, and <code>section</code>. What did not change is as it was given. With both, <code>uid</code> is the wing that <code>def</code> edits. Nothing changes in the design</td></tr>
+<tr><td><code>wing_info</code></td><td><code>uid</code> or <code>def</code>, or both as above</td><td>the numbers and lines below; for values that make no wing only <code>error</code>, a sentence, with <code>error_detail</code> and <code>places</code> where there are some</td></tr>
+</tbody></table></div>
+<pre><code class="language-json">{&quot;query&quot;: &quot;wing_sections&quot;, &quot;op&quot;: &quot;split&quot;, &quot;section&quot;: &quot;p1&quot;, &quot;at_ratio&quot;: &quot;50 %&quot;,
+ &quot;def&quot;: {&quot;type&quot;: &quot;wing&quot;, &quot;plane&quot;: &quot;xy&quot;, &quot;span&quot;: &quot;Span = 800 mm&quot;, &quot;root_chord&quot;: &quot;300 mm&quot;,
+         &quot;root_profile&quot;: {&quot;type&quot;: &quot;naca_four_digit&quot;, &quot;camber_ratio&quot;: 0,
+                          &quot;camber_position_ratio&quot;: 0, &quot;thickness_ratio&quot;: &quot;12 %&quot;},
+         &quot;operation&quot;: &quot;new_body&quot;}}
+{&quot;query&quot;: &quot;wing_info&quot;, &quot;uid&quot;: &quot;F1&quot;}</code></pre>
+<p><code>wing_info</code> answers in mm, mm² and radians:</p>
+<ul>
+<li><code>half_span</code> (the panels' spans together), <code>half_span_with_tip</code>, <code>wingspan</code> (from one end to the other with the wingtips; of a single half the same as <code>half_span_with_tip</code>) and <code>planform_area</code> (each panel's mean chord, along its chord distribution, times its span, of every half there is, without the wingtips);</li>
+<li><code>stations</code>, the root's first: <code>id</code> (<code>root</code> or the section's), <code>name</code>, <code>at</code> (its distance from the root's plane), <code>point</code> (its quarter chord before the incidence), <code>chord</code>, <code>incidence_angle</code>, <code>twist_angle</code> (against the station before; null at the root), <code>profile</code> (the airfoil's designation or its file's name; null when it has none) and <code>outline</code>;</li>
+<li><code>panels</code>: <code>id</code>, <code>name</code>, <code>start</code> and <code>end</code> (distances from the root's plane), <code>chord_distribution</code> (<code>linear</code> or <code>elliptical</code>), <code>outline</code> (a closed line round the panel: its inner section, trailing edge, outer section and leading edge) and <code>station</code> (the closed outline of its outer section);</li>
+<li><code>mirrored_panels</code> with both halves: the same of the mirrored one;</li>
+<li><code>tip_alignment</code> with an aligned wingtip: <code>chord_ratio</code> (the point of the chord), <code>line</code> (that point's line through the last panel and on to the tip's end, without the tip's own <code>offset</code>, <code>height</code> and <code>sweep_angle</code>) and <code>end_point</code> (where the tip has that point with them); of a wing with both halves the first one's.</li></ul>
+<p>The points are in the component's coordinates, the wing's plane taken at the timeline's marker. When the plane cannot be found, <code>error</code> says so beside the numbers and the points are null.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.98.0.</footer>
+</body>
+</html>

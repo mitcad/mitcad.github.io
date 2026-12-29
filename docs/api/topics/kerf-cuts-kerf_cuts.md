@@ -29,7 +29,7 @@ A row of parallel kerfs cut into the side of a flat board that ends up inside a 
 
 With square kerfs (ψ = 0) the angle is at most 360° (`the bend's angle is more than 360°: the board would overlap itself`); slanted kerfs have no such cap (see "Slanted kerfs and helices" below).
 
-The values are checked when the feature is added or edited, and a value out of range refuses the command (`the kerf cuts' radius must be greater than zero, got -300`): `radius`, `width`, `height`, `kerf_width`, `flute_length`, `diameter`, `min_thickness` and a ball's `tip` greater than zero; `distance`, a flat `tip` and `glue_gap` not negative; `angle` more than 0° and, at ψ = 0, at most 360°; `included_angle` from 0° to less than 180°. A value a choice needs and the definition leaves out is refused too (`the kerf cuts need a radius`).
+The values are checked when the feature is added or edited, and a value out of range refuses the command (`the kerf cuts' radius must be greater than zero, got -300`): `radius`, `width`, `height`, `kerf_width`, `flute_length`, `diameter`, `min_thickness` and a ball's `tip` greater than zero; `distance`, a flat `tip` and `glue_gap` not negative; `angle` more than 0° and, at ψ = 0, at most 360°; `included_angle` from 0° to less than 180°. A value a choice needs and the definition leaves out is refused too (`the kerf cuts need a radius`). `cutter` is the tool the sizes were taken from, for the panel only ([a feature's cutter](../topics/cnc-library-items-and-their-places.md#a-features-cutter)).
 
 **The tool.** `tool`:
 

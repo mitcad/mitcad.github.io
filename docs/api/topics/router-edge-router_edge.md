@@ -23,6 +23,7 @@ A woodworking router bit's profile cut into a body as the bit cuts it. The route
 | `profile_sketch` | a custom profile drawn in a sketch instead of `points`: `{"sketch", "curves"}` ([a profile drawn in a sketch](../topics/router-edge-router_edge.md#a-router-bits-profile-drawn-in-a-sketch)) |
 | `depth` | how deep the cutter's lowest point goes below the face; left out: the profile's height, which is what a roundover, cove, ogee or bead is set to; a straight or dovetail bit's `length` is the depth when left out, and one of them is needed |
 | `ends` | a path's ends: `through` (default: both run out through the body), `stopped` (both end with the bit's round), `stopped_start`, `stopped_end` |
+| `cutter` | the tool the sizes were taken from, for the panel only ([a feature's cutter](../topics/cnc-library-items-and-their-places.md#a-features-cutter)) |
 
 ## Router bits
 

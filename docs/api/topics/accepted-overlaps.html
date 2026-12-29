@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accepted overlaps – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.98.0</span></header>
+<main>
+<h1 id="accepted-overlaps">Accepted overlaps</h1>
+<p>Some bodies overlap because they are meant to: a pin pressed into its hole, a seal squeezed in its groove. Such an overlap is accepted by a command and kept with the design. Every <a href="../topics/interference.html">interference</a> check, kept or not, then lists it apart from the overlaps that are faults, and tells it again when it gets worse.</p>
+<div class="table"><table>
+<thead><tr><th>Command</th><th>Fields</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>accept_overlap</code></td><td><code>pairs</code>: <code>a</code> and <code>b</code> of each, a body as the <code>interference</code> query takes it (a uid or <code>{&quot;body&quot;, &quot;occurrence&quot;}</code>); <code>note</code> (why it is meant; may be <code>&quot;&quot;</code>, but an agent must give one); <code>every</code> (default false: the two placements given; true: every placement of both bodies); <code>volume_limit</code> (percent, default 10), <code>depth_limit</code> (mm, default 0.01); <code>threads</code> (default true, as the query's)</td><td><code>accepted</code>: each overlap accepted, <code>id</code>, <code>names</code>, <code>note</code>, <code>volume</code>, <code>depth</code>, <code>volume_limit</code>, <code>depth_limit</code>, <code>every</code>; undo step <code>Accept Overlap</code> / <code>Accept 3 Overlaps</code></td></tr>
+<tr><td><code>edit_accepted_overlap</code></td><td><code>id</code>, and any of <code>note</code>, <code>volume_limit</code>, <code>depth_limit</code>; the rest stays</td><td><code>accepted</code>, as above; undo step <code>Edit Accepted Overlap</code>, none when nothing changes</td></tr>
+<tr><td><code>remove_accepted_overlap</code></td><td><code>ids</code></td><td>none; undo step <code>Stop Accepting Overlap</code> / <code>Stop Accepting 3 Overlaps</code></td></tr>
+</tbody></table></div>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;accept_overlap&quot;, &quot;pairs&quot;: [{&quot;a&quot;: &quot;F2.b0&quot;, &quot;b&quot;: &quot;F4.b0&quot;}], &quot;note&quot;: &quot;H7/p6 press fit&quot;}
+{&quot;accepted&quot;: [{&quot;id&quot;: 1, &quot;names&quot;: [&quot;Plate&quot;, &quot;Pin&quot;], &quot;note&quot;: &quot;H7/p6 press fit&quot;,
+  &quot;volume&quot;: 3.141, &quot;depth&quot;: 0.02, &quot;volume_limit&quot;: 10, &quot;depth_limit&quot;: 0.01, &quot;every&quot;: false}]}
+
+{&quot;query&quot;: &quot;interference&quot;}
+{&quot;bodies&quot;: 2, &quot;pairs&quot;: [], &quot;accepted&quot;: [{&quot;a&quot;: &quot;F2.b0&quot;, &quot;b&quot;: &quot;F4.b0&quot;, &quot;names&quot;: [&quot;Plate&quot;, &quot;Pin&quot;],
+  &quot;volume&quot;: 3.141, &quot;excused_volume&quot;: 0, &quot;remaining_volume&quot;: 3.141, &quot;kind&quot;: &quot;solid&quot;,
+  &quot;state&quot;: &quot;accepted&quot;, &quot;depth&quot;: 0.02,
+  &quot;accepted&quot;: {&quot;id&quot;: 1, &quot;note&quot;: &quot;H7/p6 press fit&quot;, &quot;volume&quot;: 3.141, &quot;depth&quot;: 0.02,
+    &quot;volume_limit&quot;: 10, &quot;depth_limit&quot;: 0.01, &quot;every&quot;: false}}]}</code></pre>
+<ul>
+<li><strong>What is accepted</strong> is the overlap of the moment the command runs, which measures it: its volume, its greatest depth and its place. What matching threads share by design is taken off first (<a href="../topics/threaded-joints-in-the-interference-check.html">Threaded joints in the interference check</a>), so only the rest is accepted; with <code>&quot;threads&quot;: false</code> the whole overlap is. Bodies that do not overlap, that overlap only where their threads mate, or whose overlap could not be computed are refused.</li>
+<li><strong>The depth</strong> is the greatest distance from a point of one body's surface inside the other to the other's surface: a pin 0.04 mm wider than its hole goes 0.02 mm deep.</li>
+<li><strong>The place</strong> is the box of each separate piece of the overlap, in the coordinates of each of the two bodies.</li>
+<li><strong>An accepted overlap has grown</strong> when its volume is more than <code>volume_limit</code> percent larger than accepted, its depth more than <code>depth_limit</code> mm deeper, or when it is at another place: the middle of one of its pieces is outside every piece accepted, whatever the limits (a deeper overlap that still covers the middle of the piece accepted may have its own up to <code>depth_limit</code> outside it). A smaller overlap stays accepted. A pair that has grown is back in <code>pairs</code>, with <code>grown</code>: <code>in</code> (<code>volume</code>, <code>depth</code>, <code>place</code>: what is past the limits), <code>depth</code> (now) and <code>accepted</code> (what was accepted). Accepting it again takes the overlap it has now, under the same <code>id</code>.</li>
+<li><strong>By placement.</strong> Without <code>every</code> the two bodies are meant where the given occurrences place them, and the overlap must stay at its place on both. With <code>every</code> all placements of both count, also those added later, each with the same limits; the overlaps of all the placements given are accepted together (the largest volume and depth, every place), and each overlap must be at an accepted place on one of the two bodies: a dowel pin overlaps at the same place of the pin in every hole of the plate, a seal that slides in its bore at the same place of the seal. A body placed more than once needs its occurrence without <code>every</code>. Accepting for every placement replaces what was accepted for single placements of the two.</li>
+<li><strong>The bodies</strong> are kept by their ids. A new name, a moved component and added features change nothing; Body Transfer, moving, copying and replacing components take the overlaps along as they do a kept check's bodies. A copy of a component with both bodies has the overlap too.</li>
+<li><strong>A linked design's own</strong> accepted overlaps hold in the design that links it, at each of its placements, with <code>from</code> (the linked component's name) in place of <code>id</code>: they are changed in their own design. They are taken whenever the linked design is read, and kept with the link. This design's own come first, and an overlap that any of them accepts is accepted.</li></ul>
+<p>The query's <code>accepted</code> lists the overlaps accepted in the check, each with the pair's fields and <code>state</code>:</p>
+<div class="table"><table>
+<thead><tr><th><code>state</code></th><th>The two bodies</th></tr></thead>
+<tbody>
+<tr><td><code>accepted</code></td><td>overlap, within the limits; <code>depth</code> is the depth now</td></tr>
+<tr><td><code>gone</code></td><td>overlap no longer</td></tr>
+<tr><td><code>threads</code></td><td>overlap only where their threads mate; the pair is in <code>pairs</code> as a threaded joint</td></tr>
+<tr><td><code>uncomputed</code></td><td>are among the pairs that could not be computed, so are not accepted</td></tr>
+<tr><td><code>broken</code></td><td>a body is not in the design at the timeline marker, or not placed where it was; it has the name it had</td></tr>
+</tbody></table></div>
+<p>A check without <code>bodies</code> lists all of them; one of chosen bodies those whose two bodies are both checked. <code>accepted</code> is there only when there is something to list: a design that accepts none is answered, and written, as before. A pair whose depth or place could not be measured stays in <code>pairs</code>, with that in its <code>diagnostics</code>.</p>
+<p><a href="../topics/interference-over-a-motion.html">Over a motion</a> a pair is compared at every position at which its overlap was measured, the largest first. It is accepted when it is within the limits at all of them, and is then neither in <code>pairs</code> nor in <code>overlapping</code>, nor does it keep the motion from being <code>clear</code>. Else it stays there with <code>grown</code>, whose <code>at</code> is a position where it is past the limits. A seal that slides in its bore moves along one of the two bodies: accept it with <code>every</code>. The overlaps that are gone or broken are told by a check without a motion.</p>
+<p>Design file: <code>accepted_overlaps</code>, and <code>overlaps</code> in a component's <code>link</code>. The version comparison lists the ones added, deleted and changed.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.98.0.</footer>
+</body>
+</html>

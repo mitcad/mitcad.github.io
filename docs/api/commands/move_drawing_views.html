@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>move_drawing_views – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.98.0</span></header>
+<main>
+<h1 id="move_drawing_views"><code>move_drawing_views</code></h1>
+<p>Moves views to another sheet of their drawing: the same views (ids, letters) with their annotations, sketches, drawn lines, breaks, local sections, labels and choices. Each keeps its place where it fits the sheet, else they go together clear of the other views. The views made from one stay and keep it as their parent: its cutting line, circle and letters stay on the parent's sheet, naming the other sheet. Leaders and offsets to a view left behind are removed. A revolved cross-section goes with its parent only; not on a cut sheet. One undo step; views on the sheet already change nothing.</p>
+<p>A command of <a href="../topics/views-moved-to-another-sheet.html">Views moved to another sheet</a>. Run as <code>{&quot;cmd&quot;: &quot;move_drawing_views&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>drawing</code></td><td>string</td><td></td><td></td><td>yes</td><td>The drawing: its id (D1) or name</td></tr>
+<tr><td><code>sheet</code></td><td>integer</td><td></td><td></td><td>yes</td><td>The sheet they go on, from 0</td></tr>
+<tr><td><code>views</code></td><td>array of integer</td><td></td><td></td><td>yes</td><td>The views moved, by their ids in the drawing, on whichever sheets they are (the drawing query lists them)</td></tr>
+</tbody></table></div>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;move_drawing_views&quot;,
+  &quot;drawing&quot;: &quot;D1&quot;,
+  &quot;sheet&quot;: 1,
+  &quot;views&quot;: [
+    3,
+    4
+  ]
+}</code></pre>
+<h2 id="result">Result</h2>
+<p>drawing, sheet, views (those moved), links_removed (how many leaders and offsets).</p>
+<p><code>drawing</code>, <code>sheet</code>, <code>views</code> (those moved), <code>links_removed</code> (how many leaders and offsets were removed); undo step <code>Move view 3 to Sheet2 of Drawing1</code> or <code>Move 3 views to Sheet2 of Drawing1</code></p>
+<h2 id="in-the-reference">In the reference</h2>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;move_drawing_views&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;views&quot;: [3], &quot;sheet&quot;: 1}
+→ {&quot;drawing&quot;: &quot;D1&quot;, &quot;sheet&quot;: 1, &quot;views&quot;: [3], &quot;links_removed&quot;: 0}</code></pre>
+<p>The view that moves is the same view, not a copy: it keeps its id and its letter, its annotations with their inspection balloons, the fiducials on it, its view sketches, drawn lines, breaks, local sections, label, line styles and hidden marks, and the frame of a model space view its layer and its lock. A linked drawing view moves too. Views on the sheet already stay as they are; when none moves there is no undo step.</p>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/views-moved-to-another-sheet.html">Views moved to another sheet</a></li>
+<li><a href="../topics/2d-drafting-details-of-a-model-space-view.html">2D drafting: details of a model space view</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.98.0.</footer>
+</body>
+</html>

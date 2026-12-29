@@ -40,6 +40,7 @@ Notes: a point takes the curves that use it, a curve its points no other curve u
 - [Sketch commands › Remove Point on a spline](../topics/sketch-commands.md#remove-point-on-a-spline)
 - [Sketch commands › Copy and paste of sketch geometry](../topics/sketch-commands.md#copy-and-paste-of-sketch-geometry)
 - [Sketch commands › Sketch offsets › Sketch offsets to both sides](../topics/sketch-commands.md#sketch-offsets-to-both-sides)
+- [Sketch commands › Sketch offsets › One sketch dimension label per offset distance](../topics/sketch-commands.md#one-sketch-dimension-label-per-offset-distance)
 - [Sketch commands › Sketch offsets › Deleting a derived offset's whole result](../topics/sketch-commands.md#deleting-a-derived-offsets-whole-result)
 - [Sketch commands › A projection's own point stays](../topics/sketch-commands.md#a-projections-own-point-stays)
 - [Sketch commands › Sketch blocks](../topics/sketch-commands.md#sketch-blocks)

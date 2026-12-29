@@ -89,4 +89,4 @@ The fields as the reference lists them; a blank Required means it does not say.
 - [Picks on drawing views › The corners a sheet shows](../topics/picks-on-drawing-views.md#the-corners-a-sheet-shows)
 - [Picks on drawing views › Where a Break's clicks snap](../topics/picks-on-drawing-views.md#where-a-breaks-clicks-snap)
 - [Picks on drawing views › Picks kept between picks](../topics/picks-on-drawing-views.md#picks-kept-between-picks)
-- [Annotations on drawing views](../topics/annotations-on-drawing-views.md)
+- [Hide one edge of a view](../topics/hide-one-edge-of-a-view.md)

@@ -8,7 +8,7 @@ A command of [Sketch commands › Texts in exported files](../topics/sketch-comm
 
 | Field | Type | Unit | Default | Required | Description |
 |---|---|---|---|---|---|
-| `center` | string or array of number or string | mm |  | yes | Its centre: an existing point "p<n>", or [x, y] for a new point; a coordinate is a number (mm) or a text, an expression of parameters ("w", "w/2", "h + 3"), kept as a dimension from the sketch's origin so that the point follows the parameters (model_reference {"section": "Point coordinates as expressions"}) |
+| `center` | string or array of number or string | mm |  | yes | Its center: an existing point "p<n>", or [x, y] for a new point; a coordinate is a number (mm) or a text, an expression of parameters ("w", "w/2", "h + 3"), kept as a dimension from the sketch's origin so that the point follows the parameters (model_reference {"section": "Point coordinates as expressions"}) |
 | `major` | string or array of number or string | mm |  | yes | The end of its major axis: an existing point "p<n>", or [x, y] for a new point; a coordinate is a number (mm) or a text, an expression of parameters ("w", "w/2", "h + 3"), kept as a dimension from the sketch's origin so that the point follows the parameters (model_reference {"section": "Point coordinates as expressions"}) |
 | `minor_radius` | number | mm |  | yes | Its minor radius, mm |
 | `sketch` | string |  |  | yes | The sketch (a planar sketch's uid) |

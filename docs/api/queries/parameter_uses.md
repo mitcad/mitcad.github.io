@@ -51,3 +51,5 @@ An unknown name is refused (`unknown parameter w`); an unused parameter has an e
 - [Parameter commands and queries › Where Used of a parameter](../topics/parameter-commands-and-queries.md#where-used-of-a-parameter)
 - [Parameter commands and queries › Parameters by model location](../topics/parameter-commands-and-queries.md#parameters-by-model-location)
 - [Exploded views › Explode views and edits of the design](../topics/exploded-views.md#explode-views-and-edits-of-the-design)
+- [Cut sheets › A cut sheet's lengths](../topics/cut-sheets.md#a-cut-sheets-lengths)
+- [Nest Parts › A nest's lengths](../topics/nest-parts.md#a-nests-lengths)

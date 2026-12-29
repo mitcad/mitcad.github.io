@@ -8,7 +8,7 @@ A command of [Simulation studies: parameters, kept results and ranges](../topics
 
 | Field | Type | Unit | Default | Required | Description |
 |---|---|---|---|---|---|
-| `name` | string |  |  | yes | The propeller, pump, airflow or aerodynamics study |
+| `name` | string |  |  | yes | The propeller, pump, external flow (kind airflow) or aircraft (kind aerodynamics) study |
 | `parameters` | array of string |  |  | yes | The parameters by name, in the order they are shown; [] for none |
 
 ## Example

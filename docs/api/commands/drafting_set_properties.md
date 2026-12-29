@@ -15,7 +15,7 @@ A command of [2D drafting › `drafting_set_properties`](../topics/2d-drafting.m
 | `layer` | string |  |  | no | A layer, by name (any case) or handle |
 | `linetype` | string |  |  | no | ByLayer, ByBlock, or a line type the drawing has loaded, by name or handle |
 | `linetype_scale` | number |  |  | no |  |
-| `lineweight` | integer |  |  | no | A line weight in hundredths of a millimetre, one of 0, 5, 9, 13, 15, 18, 20, 25, 30, 35, 40, 50, 53, 60, 70, 80, 90, 100, 106, 120, 140, 158, 200, 211; -3 the default; for an entity also -1 (by layer) or -2 (by block) |
+| `lineweight` | integer |  |  | no | A line weight in hundredths of a millimeter, one of 0, 5, 9, 13, 15, 18, 20, 25, 30, 35, 40, 50, 53, 60, 70, 80, 90, 100, 106, 120, 140, 158, 200, 211; -3 the default; for an entity also -1 (by layer) or -2 (by block) |
 | `plot_style` | string |  |  | no | ByLayer, ByBlock or a named plot style of the drawing's table, in a drawing of named plot styles |
 | `selected` | boolean |  |  | no | the space's selection instead of handles |
 | `sheet` | integer |  |  | no | A sheet (from 0): the entities of its paper space; left out, of the drawing's model space |

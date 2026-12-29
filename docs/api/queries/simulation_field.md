@@ -1,6 +1,6 @@
 # `simulation_field`
 
-Gives the outside of a solved study's mesh colored by a result (a stress, a temperature, the air's speed or pressure), with the lowest and highest values, the probes labeled and, when asked, a section; a study solved over time at a chosen time.
+Gives the outside of a solved study's mesh colored by a result (a stress, a temperature, the flow's speed or pressure), with the lowest and highest values, the probes labeled and, when asked, a section; a study solved over time at a chosen time.
 
 A query of [Simulation studies](../topics/simulation-studies.md). Asked as `{"query": "simulation_field", …}`.
 

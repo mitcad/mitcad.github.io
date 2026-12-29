@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.97.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.98.0</span></header>
 <main>
 <h1 id="a-sheet-after-undo-or-redo">A sheet after Undo or Redo</h1>
 <p>Undo and Redo may take a sheet or its whole drawing away, or give the sheet another place. An editor with work on the sheet that is not in the design yet asks before the step runs:</p>
@@ -18,9 +18,9 @@
 </tbody></table></div>
 <pre><code class="language-json">{&quot;query&quot;: &quot;drawing_sheet_after&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;sheet&quot;: 3, &quot;step&quot;: &quot;undo&quot;}
 → {&quot;drawing&quot;: &quot;D1&quot;, &quot;drawing_stays&quot;: true, &quot;sheet&quot;: null}</code></pre>
-<p>Nothing is changed or computed. Without a step to take, or with one that would be refused (while the design is edited in place, by the project's design policy), the sheet stays where it is. A drawing or a sheet the design does not have is refused. A sheet that differs in nothing between the two states is found wherever it is; one the step itself changes is found at its place, or by its name when the step also changes how many sheets the drawing has. One renamed in a step that also adds or deletes sheets counts as gone.</p>
+<p>Nothing is changed or computed. Without a step to take, or with one that would be refused (while the design is edited in place, by the project's design policy), the sheet stays where it is. A drawing or a sheet the design does not have is refused. A sheet that differs in nothing between the two states is found wherever it is; one the step itself changes is found at its place, or by its name when the step also changes how many sheets the drawing has. One renamed in a step that also adds or deletes sheets counts as gone. A sheet linked to another by its views (a view on another sheet than its parent) also changes with the order of the sheets, and is found by its name and its views first.</p>
 <p>The application: app/COMMANDS.md.</p>
 </main>
-<footer>Generated from the sources of MitCad 0.97.0.</footer>
+<footer>Generated from the sources of MitCad 0.98.0.</footer>
 </body>
 </html>
