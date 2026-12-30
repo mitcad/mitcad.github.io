@@ -159,38 +159,55 @@
           <p class="kicker">Why MitCad</p>
           <h2>A tool, not a toy.</h2>
           <p>You should not have to collect a pile of plugins before your CAD
-            program can do the job. In MitCad the whole job is built in, from
-            configurable components to manufacturing.</p>
+            program can do the job. In MitCad the whole job is built in, and one model
+            carries it from configurable components to manufacturing.</p>
         </header>
 
-        <div class="reasons">
-          <div class="reason">
-            <h3>One model carries it all</h3>
-            <div>
-              <p>Everything the part needs is saved in its design. Open it a year later, or send it to a colleague, and it is all there.</p>
-              <ul class="chips"><li>Sketches and features</li><li>Options and variants</li><li>Materials</li><li>Drawings</li><li>Simulation studies</li><li>3D print settings</li><li>CNC setups</li></ul>
-            </div>
-          </div>
-          <div class="reason">
-            <h3>Change it once</h3>
-            <div>
-              <p>Make a bracket 20 mm longer. The drawing shows the new length, and the slicer gets the new shape with the same print settings. Studies and toolpaths are marked out of date, ready to run again with the settings they had.</p>
-            </div>
-          </div>
-          <div class="reason">
-            <h3>Simulate it before you make it</h3>
-            <div>
-              <p>Studies run on the design itself, with no export to another program.</p>
-              <ul class="chips"><li>Strength</li><li>Buckling</li><li>Vibration</li><li>Heat</li><li>Fatigue</li><li>Drop test</li><li>Topology optimization</li><li>3D print strength</li><li>Air and water flow</li><li>Model aircraft</li><li>Propellers</li><li>Pumps</li></ul>
-            </div>
-          </div>
-          <div class="reason">
-            <h3>Parametric component libraries</h3>
-            <div>
-              <p>Library parts have options, not just fixed sizes. Even Gridfinity needs no plugin: type in the inside of a drawer and the baseplate fills it, then choose the size and compartments of each bin.</p>
-              <ul class="chips"><li>Gridfinity</li><li>Screws, nuts and washers</li><li>Slot profiles</li><li>Pneumatic cylinders</li><li>Your own parts</li></ul>
-            </div>
-          </div>
+        <div class="tiles">
+          <figure class="tile t-model">
+            <svg id="why-model" viewBox="0 0 640 470" role="img" aria-label="The bracket as a 3D model with its length"></svg>
+            <figcaption>
+              <label class="slide" for="why-length"><span>Length</span><input type="range" id="why-length" min="60" max="130" value="80"><output id="why-length-out" for="why-length">80 mm</output></label>
+              <h3>Change the model once</h3>
+              <p>Length is a parameter of the design, and a rule adds holes as the bracket grows. Drag it and watch the other pictures.</p>
+            </figcaption>
+          </figure>
+          <figure class="tile t-sheet">
+            <svg id="why-sheet" viewBox="0 0 420 480" role="img" aria-label="A drawing sheet with two views of the same bracket"></svg>
+            <figcaption>
+              <h3>The drawing follows</h3>
+              <p>Views, dimensions and parts lists come from the model.</p>
+            </figcaption>
+          </figure>
+          <figure class="tile t-study">
+            <svg id="why-study" viewBox="0 0 400 322" role="img" aria-label="The bracket coloured by stress, bent under a load"></svg>
+            <figcaption>
+              <h3>Test it</h3>
+              <p>Strength, buckling, vibration, heat, fatigue, drop tests, print strength, and air and water flow. Solve again after a change: loads and supports are kept.</p>
+            </figcaption>
+          </figure>
+          <figure class="tile t-print">
+            <svg id="why-print" viewBox="0 0 400 322" role="img" aria-label="The bracket half printed on a build plate"></svg>
+            <figcaption>
+              <h3>Print it</h3>
+              <p>Printer, filament, plates and settings are saved in the design and go to your slicer with the part.</p>
+            </figcaption>
+          </figure>
+          <figure class="tile t-mill">
+            <svg id="why-mill" viewBox="0 0 400 322" role="img" aria-label="The bracket in its stock with a toolpath and an end mill"></svg>
+            <figcaption>
+              <h3>Machine it</h3>
+              <p>Machine, tools, setups and operations are saved there too. Generate the toolpaths again for the new shape.</p>
+            </figcaption>
+          </figure>
+          <figure class="tile t-grid">
+            <svg id="why-grid" viewBox="0 0 640 415" role="img" aria-label="A drawer with a Gridfinity baseplate and bins"></svg>
+            <figcaption>
+              <label class="slide" for="why-drawer"><span>Drawer</span><input type="range" id="why-drawer" min="140" max="310" value="260"><output id="why-drawer-out" for="why-drawer">260 mm, 6 cells across</output></label>
+              <h3>Even Gridfinity needs no plugin</h3>
+              <p>The component libraries hold parametric parts. Give the width of your drawer, and the baseplate fills it with cells. Bins, screws, slot profiles and pneumatic cylinders have their options too, and so can the parts you add yourself.</p>
+            </figcaption>
+          </figure>
         </div>
 
         <ul class="facts">
@@ -419,5 +436,6 @@
   </footer>
 
   <script src="site.js" defer></script>
+  <script src="why.js" defer></script>
 </body>
 </html>

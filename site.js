@@ -58,7 +58,7 @@
   }
 
   // Entrance on scroll.
-  var items = document.querySelectorAll(".card, .dl, .format-table, .reason, .community, .section-head");
+  var items = document.querySelectorAll(".card, .dl, .format-table, .community, .section-head");
   if ("IntersectionObserver" in window &&
       !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     var io = new IntersectionObserver(function (entries) {
