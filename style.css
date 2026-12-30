@@ -76,7 +76,7 @@ p { margin: 0; }
 .brand { display: flex; align-items: center; gap: 10px; color: var(--text); font-weight: 700; font-size: 1.12rem; letter-spacing: -.01em; }
 .brand:hover { color: #fff; }
 .links { display: flex; align-items: center; gap: 28px; }
-.links a { color: var(--muted); font-size: .95rem; font-weight: 500; transition: color .15s; }
+.links a { white-space: nowrap; color: var(--muted); font-size: .95rem; font-weight: 500; transition: color .15s; }
 .links a:hover { color: var(--text); }
 .links .gh { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border: 1px solid var(--line-strong); border-radius: 999px; color: var(--text); }
 .links .gh:hover { border-color: var(--accent); background: rgba(74, 154, 240, .1); }
@@ -195,13 +195,20 @@ h1 { font-size: clamp(2.5rem, 5.2vw, 4.25rem); font-weight: 800; margin: 22px 0 
 .tag.hist { color: #b6f0c8; background: rgba(74, 222, 128, .1); border-color: rgba(74, 222, 128, .3); }
 .no { color: var(--faint); }
 
-/* Why */
-.why { display: grid; grid-template-columns: 220px 1fr; gap: 56px; align-items: center; max-width: 980px; }
-.why-mark { display: grid; place-items: center; aspect-ratio: 1; border-radius: 32px; border: 1px solid var(--line-strong); background: radial-gradient(circle at 50% 40%, rgba(74, 154, 240, .25), transparent 70%); }
-.why-mark img { filter: drop-shadow(0 20px 40px rgba(31, 111, 224, .5)); }
-.why h2 { margin-bottom: 18px; }
-.why p:not(.kicker) { color: var(--muted); font-size: 1.08rem; }
-.facts { list-style: none; padding: 0; margin: 32px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+/* Why: what the design carries, and what one change does */
+.carry { display: grid; grid-template-columns: 1.1fr 1fr; gap: 56px; align-items: start; }
+.carry h3 { font-size: 1.25rem; margin-bottom: 20px; }
+.carry dl { margin: 0; border-top: 1px solid var(--line-strong); }
+.carry dl div { display: grid; grid-template-columns: 9.5em 1fr; gap: 16px; padding: 13px 0; border-bottom: 1px solid var(--line); }
+.carry dt { font-weight: 650; }
+.carry dt em { display: block; font-style: normal; font-weight: 500; font-size: .8rem; color: #f3c969; }
+.carry dd { margin: 0; color: var(--muted); }
+.carry ol { margin: 0; padding-left: 1.3em; color: var(--muted); }
+.carry li { padding: 0 0 16px 6px; }
+.carry li::marker { color: var(--accent-2); font-weight: 650; }
+.carry li b { color: var(--text); }
+.carry-change p { padding-top: 18px; border-top: 1px solid var(--line-strong); font-size: 1.08rem; }
+.facts { list-style: none; padding: 0; margin: 56px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 .facts li { padding: 16px 18px; border-left: 2px solid var(--accent); background: rgba(74, 154, 240, .05); border-radius: 0 10px 10px 0; }
 .facts b { display: block; font-size: .98rem; }
 .facts span { font-size: .88rem; color: var(--muted); }
@@ -249,8 +256,7 @@ h1 { font-size: clamp(2.5rem, 5.2vw, 4.25rem); font-weight: 800; margin: 22px 0 
   .hero { padding-top: 64px; }
   .hero-art { max-width: 520px; margin: 0 auto; }
   .cards { grid-template-columns: repeat(2, 1fr); }
-  .why { grid-template-columns: 1fr; text-align: left; }
-  .why-mark { width: 160px; }
+  .carry { grid-template-columns: 1fr; gap: 44px; }
   .facts { grid-template-columns: 1fr; }
 }
 @media (max-width: 760px) {
@@ -264,6 +270,7 @@ h1 { font-size: clamp(2.5rem, 5.2vw, 4.25rem); font-weight: 800; margin: 22px 0 
   .menu-toggle:checked ~ .links { display: flex; }
   .cards, .downloads, .shots { grid-template-columns: 1fr; }
   .section { padding: 80px 0; }
+  .carry dl div { grid-template-columns: 1fr; gap: 2px; }
   .row { grid-template-columns: 1.2fr 1fr 1fr; padding: 12px 14px; font-size: .85rem; }
   .community { padding: 32px 24px; }
 }
