@@ -32,4 +32,4 @@ name.
 
 ## Also described in
 
-- [Display States › Display States in renders, drawing views and exports](../topics/display-states.md#display-states-in-renders-drawing-views-and-exports)
+- [Display States › Display States in renders and exports](../topics/display-states.md#display-states-in-renders-and-exports)

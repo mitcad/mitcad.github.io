@@ -2,7 +2,7 @@
 
 Gives a CAM tool as it would be kept, with the outlines of a turning tool's insert and holder, or a milling tool's outline and its holder of the holder library.
 
-A query of [CAM: tool shapes, holders, machine tables and fixtures](../topics/cam-tool-shapes-holders-machine-tables-and-fixtures.md). Asked as `{"query": "cam_tool_shape", …}`.
+A query of [CAM: tool shapes, holders and fixtures](../topics/cam-tool-shapes-holders-and-fixtures.md). Asked as `{"query": "cam_tool_shape", …}`.
 
 ## Fields
 

@@ -90,4 +90,4 @@ The command line's Insert does the same: at **Block name** a file's path (where 
 
 ## Also described in
 
-- [2D drafting › `drafting_insert_block`](../topics/2d-drafting.md#drafting_insert_block)
+- [2D drafting › Blocks › `drafting_insert_block`](../topics/2d-drafting.md#drafting_insert_block)

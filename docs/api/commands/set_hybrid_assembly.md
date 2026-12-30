@@ -2,7 +2,7 @@
 
 Allows components beside modeled bodies in the root (a hybrid assembly) without asking again, or asks again.
 
-A command of [Moving features and occurrences between components › Moving features into components](../topics/moving-features-and-occurrences-between-components.md#moving-features-into-components). Run as `{"cmd": "set_hybrid_assembly", …}`.
+A command of [Moving items between components › Moving features into components](../topics/moving-items-between-components.md#moving-features-into-components). Run as `{"cmd": "set_hybrid_assembly", …}`.
 
 ## Fields
 
@@ -31,4 +31,4 @@ A command of [Moving features and occurrences between components › Moving feat
 
 ## Also described in
 
-- [Moving features and occurrences between components › Moving features into components](../topics/moving-features-and-occurrences-between-components.md#moving-features-into-components)
+- [Moving items between components › Moving features into components](../topics/moving-items-between-components.md#moving-features-into-components)

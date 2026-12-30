@@ -2,7 +2,7 @@
 
 Finds a simulation study's bonded contacts again: the faces of different bodies within the contact tolerance of each other, one row per pair of bodies that touch; rows added by hand are kept. One undo step (none when nothing changes).
 
-A command of [Simulation studies: contacts between bodies](../topics/simulation-studies-contacts-between-bodies.md). Run as `{"cmd": "find_simulation_contacts", …}`.
+A command of [Simulation: contacts between bodies](../topics/simulation-contacts-between-bodies.md). Run as `{"cmd": "find_simulation_contacts", …}`.
 
 ## Fields
 
@@ -31,8 +31,8 @@ contacts.
 
 ## Also described in
 
-- [Simulation studies: contacts between bodies](../topics/simulation-studies-contacts-between-bodies.md)
-- [Simulation studies: contacts that open and slide, bolt preload](../topics/simulation-studies-contacts-that-open-and-slide-bolt-preload.md)
-- [Simulation studies: bolts found on the design](../topics/simulation-studies-bolts-found-on-the-design.md)
-- [Simulation studies: bodies where their occurrences place them](../topics/simulation-studies-bodies-where-their-occurrences-place-them.md)
-- [Simulation studies: a component placed more than once](../topics/simulation-studies-a-component-placed-more-than-once.md)
+- [Simulation: contacts between bodies](../topics/simulation-contacts-between-bodies.md)
+- [Simulation: sliding contacts, bolt preload](../topics/simulation-sliding-contacts-bolt-preload.md)
+- [Simulation: bolts found on the design](../topics/simulation-bolts-found-on-the-design.md)
+- [Simulation: bodies in their occurrences](../topics/simulation-bodies-in-their-occurrences.md)
+- [Simulation: a component placed repeatedly](../topics/simulation-a-component-placed-repeatedly.md)

@@ -2,7 +2,7 @@
 
 Opens an external reference of a drawing's 2D drafting for editing in place, one undo step: the reference is hidden and its entities copied into the space where it shows them as the working set; every other entity of the drawing is locked (drawn faded, snapped to, but not selected, changed or erased) until drafting_close_xref_edit. A nested reference is reached through nested. Saving it back writes the reference's file, which MCP refuses; MCP may discard the edit.
 
-A command of [2D drafting › `drafting_edit_xref`](../topics/2d-drafting.md#drafting_edit_xref). Run as `{"cmd": "drafting_edit_xref", …}`.
+A command of [2D drafting › References clipped, opened and edited › `drafting_edit_xref`](../topics/2d-drafting.md#drafting_edit_xref). Run as `{"cmd": "drafting_edit_xref", …}`.
 
 ## Fields
 

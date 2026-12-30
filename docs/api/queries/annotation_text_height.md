@@ -2,7 +2,7 @@
 
 Gives the text height of annotations: the one set, the one in use and the automatic one, with the series of heights to choose from.
 
-A query of [Annotations' look: text height, Auto colour and placement › `annotation_text_height`](../topics/annotations-look-text-height-auto-colour-and-placement.md#annotation_text_height). Asked as `{"query": "annotation_text_height", …}`.
+A query of [Annotations' height, colour and placement › `annotation_text_height`](../topics/annotations-height-colour-and-placement.md#annotation_text_height). Asked as `{"query": "annotation_text_height", …}`.
 
 ## Fields
 
@@ -22,4 +22,4 @@ none
 
 ## Also described in
 
-- [Annotations' look: text height, Auto colour and placement › `set_annotation_text_height`](../topics/annotations-look-text-height-auto-colour-and-placement.md#set_annotation_text_height)
+- [Annotations' height, colour and placement › `set_annotation_text_height`](../topics/annotations-height-colour-and-placement.md#set_annotation_text_height)

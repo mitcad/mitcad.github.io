@@ -55,7 +55,7 @@ A sketch dimension can measure from a circle's or arc's tangent side instead of 
 - `tangent_circle_distance` (`a`, `b`: circles or arcs, two different ones; optional `side`): with `side` `outside` (the default, not written) the gap between two circles outside each other, the distance of their centres minus both radii; with `inside`, one within the other, the gap between the inner circle's far side and the outer circle: the larger radius minus the smaller one minus the distance of the centres. Which one is the outer is taken from the radii when the dimension is added; `a` and `b` may come in either order.
 - `tangent_point_distance` (`circle`: a circle or arc, `point`; optional `side`): with `outside` (the default) the point's distance from the centre minus the radius, for a point outside the circle; with `inside` the radius minus that distance. The point may be another circle's centre: the distance from one circle's tangent side to the other's centre.
 - From a circle's side to a line: `tangent_distance` (`circle`, `line`); between centres, the usual `distance` and `point_line_distance` of the centre points.
-- The far side of each, and `tangent_distance`'s sides, are in [Tangent dimensions to the far side](../topics/kinds-of-sketch-dimensions.md#tangent-dimensions-to-the-far-side) and [Tangent distance from a line that cuts the circle](../topics/kinds-of-sketch-dimensions.md#tangent-distance-from-a-line-that-cuts-the-circle).
+- The far side of each, and `tangent_distance`'s sides, are in [Tangent dimensions to the far side](../topics/kinds-of-sketch-dimensions.md#tangent-dimensions-to-the-far-side) and [Tangent distance from a cutting line](../topics/kinds-of-sketch-dimensions.md#tangent-distance-from-a-cutting-line).
 
 ```json
 {"cmd": "sketch.add_dimension", "sketch": "F1",
@@ -71,7 +71,7 @@ The Sketch Dimension tool makes them from its right-click menu: Center or Tangen
 
 A tangent dimension can measure to a circle's or arc's far side, the side away from the other item, instead of its near side: from a line to the top of an arc above it. `side` takes `far` on each tangent dimension:
 
-- `tangent_distance` (`circle`, `line`): `far` measures the centre's distance from the line plus the radius. It takes `outside` (the near side, the default, not written), `far` and `inside` (the depth of a circle the line cuts, see [Tangent distance from a line that cuts the circle](../topics/kinds-of-sketch-dimensions.md#tangent-distance-from-a-line-that-cuts-the-circle)); `near_far` is refused (`k5: a tangent distance to a line takes side outside, inside or far`).
+- `tangent_distance` (`circle`, `line`): `far` measures the centre's distance from the line plus the radius. It takes `outside` (the near side, the default, not written), `far` and `inside` (the depth of a circle the line cuts, see [Tangent distance from a cutting line](../topics/kinds-of-sketch-dimensions.md#tangent-distance-from-a-cutting-line)); `near_far` is refused (`k5: a tangent distance to a line takes side outside, inside or far`).
 - `tangent_point_distance` (`circle`, `point`): `far` measures the point's distance from the centre plus the radius, for a point inside the circle or outside it. It takes `outside`, `inside` and `far`; `near_far` is refused (`k5: a tangent distance to a point takes side outside, inside or far`).
 - `tangent_circle_distance` (`a`, `b`): `far` measures between the outer tangents, the distance of the centres plus both radii; `near_far` from `a`'s near side to `b`'s far side, the distance minus `a`'s radius plus `b`'s.
 
@@ -88,7 +88,7 @@ As with the near side the value must not be negative, the measurement is along t
 
 The Sketch Dimension tool makes them from its right-click menu's **Tangent Far** (Sketch Dimension).
 
-## Tangent distance from a line that cuts the circle
+## Tangent distance from a cutting line
 
 A `tangent_distance` from a line that cuts the circle (or an arc's whole circle) takes `"side": "inside"`: the depth the circle reaches across the line, its radius minus the centre's distance from the line. An arc over a chord, its ends held on a line, gets its radius from that depth and the span: 10 deep over 50 is a radius of 36.25, and nothing is left free once the ends are held symmetric about a centerline.
 
@@ -98,13 +98,13 @@ A `tangent_distance` from a line that cuts the circle (or an arc's whole circle)
  "value": 10}
 ```
 
-- **Which side of the line.** An arc's depth is measured on the side of the line its middle is on; a circle's on the side its `cap` names (see [A full circle keeps its cap past the radius](../topics/kinds-of-sketch-dimensions.md#a-full-circle-keeps-its-cap-past-the-radius)).
+- **Which side of the line.** An arc's depth is measured on the side of the line its middle is on; a circle's on the side its `cap` names (see [A full circle's cap past the radius](../topics/kinds-of-sketch-dimensions.md#a-full-circles-cap-past-the-radius)).
 - **Measured.** The same depth in the sketch query's `measured`, in the solver and in the Sketch Dimension preview. The value must not be negative; 0 is a line touching the circle.
 - **The Sketch Dimension tool** writes `inside` for a newly placed **Tangent Near** from a circle or arc to a line (a sketch line or a body edge it projects, linked) when the line cuts the circle; the preview logs `Sketch Dimension preview: tangent_distance inside 3.00`. A line clear of the circle keeps the gap, without a side.
 - **Without a side.** A `tangent_distance` without a side measures the centre's distance minus the radius, also across a line that cuts the circle (a negative value, driven).
 - **Made driving.** `sketch.set_driven` with `driven: false`, or `sketch.set_dimension` with a value, on such a driven dimension whose value is negative makes it `inside` first: it then drives the depth, starting from the depth it measures. Its reference parameter becomes its parameter, reading the positive depth; when other parameters use it, the result's `notes` say so ("the dimension now measures how far the circle reaches across the line, a positive value: what uses its value reads that from now on"), with the parameters in the note's detail.
 
-## A full circle keeps its cap past the radius
+## A full circle's cap past the radius
 
 A `tangent_distance` with `"side": "inside"` on a full circle (not an arc) stores the side of the line its cap is on, `"cap": "left"` or `"right"`, looking along the line from its start to its end. A depth past the radius takes the centre across the line onto that side; the cap stays where it was placed through value edits, undo, redo, a recompute and saving and opening again, where the sketch is set up again from its stored positions and the centre alone does not tell the side.
 
@@ -133,7 +133,7 @@ The dimension keeps its id, its curve (a circle or an arc), its `text` position 
 
 In the application: Make Diameter / Make Radius in a placed dimension's context menu, the value editor's R/Ø switch and Preferences › Sketch › Circle and arc dimensions ("Circle and arc dimensions: radius or diameter").
 
-## Placed dimension values follow translated geometry
+## Placed values follow translated geometry
 
 A dimension's placed value (`text`, set by `sketch.add_dimension` or `sketch.set_dimension_text`) moves with its geometry in every `sketch.drag` and `sketch.move`:
 

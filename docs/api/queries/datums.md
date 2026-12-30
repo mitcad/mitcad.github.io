@@ -23,7 +23,7 @@ The fields as the reference lists them; a blank Required means it does not say.
 
 ## Result
 
-per datum: `uid`, `name`, `type` and its geometry; `display_size` where set; `"screen_size": true` where Keep Screen Size is on; a construction plane's or axis's `drawn` (below)
+per datum: `uid`, `name`, `type` and its geometry; `display_size` where set; `"screen_size": true` where Keep Screen Size is on; `folder` where it is in [a folder of the Construction folder](../topics/folders-of-sketches-and-construction.md); a construction plane's or axis's `drawn` (below)
 
 ## In the reference
 
@@ -43,4 +43,5 @@ per datum: `uid`, `name`, `type` and its geometry; `display_size` where set; `"s
 - [Measure](../topics/measure.md)
 - [Joints › Joint features › Joint origin feature: joint_origin](../topics/joints.md#joint-origin-feature-joint_origin)
 - [Annotations › `geometric_characteristics`](../topics/annotations.md#geometric_characteristics)
-- [Visibility and display › Display size of construction planes and axes](../topics/visibility-and-display.md#display-size-of-construction-planes-and-axes)
+- [Visibility and display › Display size of planes and axes](../topics/visibility-and-display.md#display-size-of-planes-and-axes)
+- [Folders of sketches and construction](../topics/folders-of-sketches-and-construction.md)

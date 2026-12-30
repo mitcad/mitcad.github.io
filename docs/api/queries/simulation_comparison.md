@@ -2,7 +2,7 @@
 
 Compares a flow study's kept results and its present one side by side: the parameters, the settings (those that differ are marked), every number by name with its unit and every curve, one value per result.
 
-A query of [Simulation studies: parameters, kept results and ranges](../topics/simulation-studies-parameters-kept-results-and-ranges.md). Asked as `{"query": "simulation_comparison", …}`.
+A query of [Simulation: parameters and kept results](../topics/simulation-parameters-and-kept-results.md). Asked as `{"query": "simulation_comparison", …}`.
 
 ## Fields
 
@@ -27,4 +27,5 @@ The fields as the reference lists them; a blank Required means it does not say.
 
 ## Also described in
 
-- [Simulation studies: experimental](../topics/simulation-studies-experimental.md)
+- [Simulation: experimental](../topics/simulation-experimental.md)
+- [Linked wings](../topics/linked-wings.md)

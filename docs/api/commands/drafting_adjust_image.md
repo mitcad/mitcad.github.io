@@ -2,7 +2,7 @@
 
 Adjusts images and PDF underlays of a drawing's 2D drafting, one undo step; what is left out is kept. An image's brightness, contrast and fade are 0 to 100 (50, 50 and 0 as attached) and transparent leaves its background pixels out; an underlay's contrast is 20 to 100, its fade 0 to 80, monochrome draws it in its pen's color. Other entities among the handles are left as they are.
 
-A command of [2D drafting › `drafting_adjust_image`](../topics/2d-drafting.md#drafting_adjust_image). Run as `{"cmd": "drafting_adjust_image", …}`.
+A command of [2D drafting › Images and PDF underlays › `drafting_adjust_image`](../topics/2d-drafting.md#drafting_adjust_image). Run as `{"cmd": "drafting_adjust_image", …}`.
 
 ## Fields
 
@@ -44,4 +44,4 @@ drawing, adjusted (how many).
 
 ## Also described in
 
-- [2D drafting: the Quick Select and Image Adjust dialogs](../topics/2d-drafting-the-quick-select-and-image-adjust-dialogs.md)
+- [2D drafting: Quick Select and Image Adjust](../topics/2d-drafting-quick-select-and-image-adjust.md)

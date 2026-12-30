@@ -48,5 +48,5 @@ component, face (feature, name), holes (feature, name, diameter). Refusals in wo
 - [Mount Component › Mount setup](../topics/mount-component.md#mount-setup)
 - [Mount Component › The preview](../topics/mount-component.md#the-preview)
 - [Mount Component › The mounts listed](../topics/mount-component.md#the-mounts-listed)
-- [Mount Component › Replace Component of a Build part or a mounted component](../topics/mount-component.md#replace-component-of-a-build-part-or-a-mounted-component)
+- [Mount Component › Replacing Build and mounted parts](../topics/mount-component.md#replacing-build-and-mounted-parts)
 - [Mount Component: a shaft into a hole](../topics/mount-component-a-shaft-into-a-hole.md)

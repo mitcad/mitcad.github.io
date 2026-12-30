@@ -22,7 +22,7 @@ No fields.
 
 ## In the reference
 
-- **Display state**, as the Origin folder is ([Visibility and display](../topics/visibility-and-display.md)): the commands recompute nothing, a project does not version them, and the design file keeps the marker in its display state, `"display": {"center_of_mass": {"visible": false}}` (left out without a marker). The `document` query's `display` has `center_of_mass` (`{"visible": bool}`) while there is a marker.
+- **Display state**, as the Origin folder is ([Visibility and display](../topics/visibility-and-display.md)): the commands recompute nothing, and the design file keeps the marker, versioned in a project, in its display state, `"display": {"center_of_mass": {"visible": false}}` (left out without a marker). The `document` query's `display` has `center_of_mass` (`{"visible": bool}`) while there is a marker.
 
 ## Also described in
 

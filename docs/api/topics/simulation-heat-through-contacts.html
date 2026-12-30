@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulation: heat through contacts – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.99.0</span></header>
+<main>
+<h1 id="simulation-heat-through-contacts">Simulation: heat through contacts</h1>
+<ul>
+<li><strong>Bonded contacts conduct heat.</strong> In a thermal study (and in the heat conduction a thermal stress study solves for its temperatures) each contact that is not suppressed carries the heat between its bodies: a perfect contact (no <code>conductance</code>) holds its sides at one temperature, tied as the static analysis ties the displacements, so bodies bonded on matching meshes conduct as one body; a contact with a <code>conductance</code> (W/(m²·K), above 0) passes <code>h (T_s − T_m)</code> per area between its sides, the resistance <code>1/h</code> in series with the bodies'. A body bonded to one whose temperature is determined needs no fixed temperature, convection or radiation of its own. A thermal stress study whose temperatures come from a thermal study takes that study's contacts for its heat (their faces checked as the conditions' are: <code>the temperatures' study Heat: contact Glue: face F9:top is on none of the study's bodies</code>); the contacts and their conductances are part of its results key.</li></ul>
+<pre><code class="language-json">{&quot;contacts&quot;: [{&quot;name&quot;: &quot;Glue&quot;, &quot;sides&quot;: [[&quot;F1:top&quot;], [&quot;F2:bottom&quot;]], &quot;conductance&quot;: 4000}]}</code></pre>
+<ul>
+<li><strong>Check:</strong> a <code>conductance</code> is only a thermal study's (<code>Expansion: contact Glue: only a thermal study's contact takes a contact conductance</code>) and positive (<code>Heat: contact Glue: its contact conductance must be positive</code>).</li>
+<li><strong>Radiation to surroundings at absolute zero</strong> (space: <code>ambient</code> −273.15 °C) is accepted; below it is refused (<code>Heat: Glow: its ambient temperature must not be below absolute zero</code>). Newton's method starts at least at the temperature where the radiating faces give off the heat the fluxes and the heat generation bring in, so that surroundings at absolute zero do not start it where radiation's tangent vanishes.</li>
+<li><strong>Units:</strong> the commands, queries and results stay in °C, W/m², W/m³, W/(m²·K), W/(m·K) and W; the Simulate workspace shows an inch design's values in °F, BTU/(h·ft²), BTU/(h·ft³), BTU/(h·ft²·°F), BTU/(h·ft·°F) and BTU/h (the Simulate workspace's thermal units).</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.99.0.</footer>
+</body>
+</html>

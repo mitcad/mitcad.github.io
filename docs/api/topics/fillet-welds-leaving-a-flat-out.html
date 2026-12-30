@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fillet welds leaving a flat out – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.99.0</span></header>
+<main>
+<h1 id="fillet-welds-leaving-a-flat-out">Fillet welds leaving a flat out</h1>
+<p>Along a curved joint edge the corner between the parts may open until their faces lie nearly flat to each other: a branch pipe set so far to the side that it touches the main pipe's side leaves no corner where they touch. A <a href="../topics/feature-definitions.html#weld">fillet weld</a> stops before such a place and goes on where it fits again:</p>
+<ul>
+<li><strong>Where it stops.</strong> Along an edge neither straight nor circular the weld reads the corner at the edge's points (about 1 mm apart), and between two of them where it could be flat there alone. A place is left out where the faces are more than about 168.5° apart, or where the straight face from toe to toe would cut into round faces that bend away from the corner (long legs beside a flat place). A stretch's end lies within 0.001 mm of where the fillet begins to fit; a stretch shorter than 1 mm between two gaps is left out with them. The gap is never bridged: the bead ends there with its section, and each stretch is a weld of its own (an intermittent weld is centred along each).</li>
+<li><strong>On the faces.</strong> A solid bead of a weld with a gap has its legs bent with the faces: cubics through the points laid on them, in place of straight steps, which cut up to a few micrometres under a round face between the points; the parts are not cut from it, and its faces and their names are those of the section's curves. A weld without a gap is instead lofted a little into the parts, which are cut from it (<strong>Legs on the parts' own faces</strong> above).</li>
+<li><strong>What is said.</strong> The weld is built with a warning (&quot;the weld is not complete: it leaves out the places where the parts' faces lie too flat to each other for a fillet weld of this size&quot;), in its preview too. The notice's <code>places</code> are a box about each gap, or the edge where a whole edge is left out. The <a href="../topics/queries.html#welds"><code>welds</code></a> row has its <code>gaps</code>, and the weld is not all around, nor is its symbol on a drawing, whose arrow points at the welded part of the edge.</li>
+<li><strong>Picked and found alike.</strong> A curved edge that is flat all along is left out with the same warning when another edge is welded: one picked, or, with no edges picked, one that goes on where a welded edge ends.</li>
+<li><strong>Still refused.</strong> A joint where no fillet fits anywhere (&quot;the parts' faces at the edge lie nearly flat to each other; …&quot;), a straight or round edge that is flat, and a place outside the gaps that a face does not bear: a toe without a face, a side face too short.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.99.0.</footer>
+</body>
+</html>

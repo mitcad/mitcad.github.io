@@ -6,7 +6,7 @@ A **local section** (a broken-out section) is an in-place cut of a base, project
 
 `edit_drawing_view` takes:
 
-- `add_local_section: {"boundary": [[x, y], …], "depth": d}`: the boundary's corners as sheet points (at least three, the last not repeated, its sides not crossing, enclosing an area), `depth` model mm above 0. Kept in the view's own coordinates, so it moves, scales and turns with the view (a turn on the sheet turns it), and follows the model. Its other fields: `shape`, `sketch_at` or `sketch` ([Boundaries](../topics/local-sections.md#boundaries)) and `depth_from` ([A local section's depth picked on a view across it](../topics/local-sections.md#a-local-sections-depth-picked-on-a-view-across-it)).
+- `add_local_section: {"boundary": [[x, y], …], "depth": d}`: the boundary's corners as sheet points (at least three, the last not repeated, its sides not crossing, enclosing an area), `depth` model mm above 0. Kept in the view's own coordinates, so it moves, scales and turns with the view (a turn on the sheet turns it), and follows the model. Its other fields: `shape`, `sketch_at` or `sketch` ([Boundaries](../topics/local-sections.md#boundaries)) and `depth_from` ([A local section's picked depth](../topics/local-sections.md#a-local-sections-picked-depth)).
 - `local_sections: [ … ]`: all of them, in the same form (an empty list removes them).
 - `local_section_depth: {"index": k, "depth": d}`: the `k`-th one's depth; a depth pick it had is given up.
 - `remove_local_section: k`: the `k`-th one taken out.
@@ -52,7 +52,7 @@ A sketched boundary is linked to the lines and arcs drawn in the view that it ru
 - **Given again:** `add_local_section` and each entry of `local_sections` take `sketch: [id, …]`, the ids of lines and arcs drawn in the view (as the query lists a linked one's `sketch`), in place of `sketch_at`: the closed loop of those, from the first, linked. So `local_sections` can give an existing sketched boundary again (with another depth, beside the others). Refused in words: an id that is no line or arc drawn in the view, one given twice, lines and arcs that do not close a boundary, branch or close before the last one, `sketch` with `sketch_at`, corners or another `shape`.
 - A sketched boundary without `sketch` in a file is a copy, which edits of the lines do not move.
 
-## A local section's depth picked on a view across it
+## A local section's picked depth
 
 A local section's depth is its value, measured from the front of what the view shows, or **picked on a view across it**: an edge, an axis or a hole's centre that another view shows. Its plane then lies through what was picked, square to the view's direction, and follows the model.
 
@@ -75,7 +75,7 @@ The `drawing` query and files list a local section's `depth_from` (`view`, `pick
 
 The panel: app/COMMANDS.md.
 
-## Draft past features in its way: notes on the kernel
+## Draft past features: kernel notes
 
 These two notes describe the Draft feature, not drawings; they sit here because the reference's move placed them with the local-section boundaries.
 

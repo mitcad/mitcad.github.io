@@ -2,7 +2,7 @@
 
 Tells what moving features into a component would do (the component, the bodies it would get and whether the design becomes a hybrid assembly), without changing anything.
 
-A query of [Moving features and occurrences between components › Moving features into components](../topics/moving-features-and-occurrences-between-components.md#moving-features-into-components). Asked as `{"query": "move_to_component", …}`.
+A query of [Moving items between components › Moving features into components](../topics/moving-items-between-components.md#moving-features-into-components). Asked as `{"query": "move_to_component", …}`.
 
 ## Fields
 
@@ -29,7 +29,7 @@ as the command, without the top-level `name` and `names`: `component`, `bodies`,
 
 ## In the reference
 
-A design often starts in the root: sketches, extrudes and fillets made there, and components only later. The root then holds modelled bodies and components (a hybrid assembly). `move_to_component` moves the features themselves into new components placed where they were, as if they had been made there, or into an existing component ([Choosing an existing or new destination](../topics/moving-features-and-occurrences-between-components.md#choosing-an-existing-or-new-destination)).
+A design often starts in the root: sketches, extrudes and fillets made there, and components only later. The root then holds modelled bodies and components (a hybrid assembly). `move_to_component` moves the features themselves into new components placed where they were, as if they had been made there, or into an existing component ([Choosing an existing or new destination](../topics/moving-items-between-components.md#choosing-an-existing-or-new-destination)).
 
 ## Also described in
 
@@ -39,9 +39,10 @@ A design often starts in the root: sketches, extrudes and fillets made there, an
 - [Feature definitions › construction_plane, construction_axis, construction_point › Construction planes moved into a component placed differently](../topics/feature-definitions.md#construction-planes-moved-into-a-component-placed-differently)
 - [Construction sets](../topics/construction-sets.md)
 - [Selection sets](../topics/selection-sets.md)
-- [Moving features and occurrences between components › Moving features into components](../topics/moving-features-and-occurrences-between-components.md#moving-features-into-components)
-- [Moving features and occurrences between components › Body transfers: body_transfer](../topics/moving-features-and-occurrences-between-components.md#body-transfers-body_transfer)
-- [Links between components in copies and moves](../topics/links-between-components-in-copies-and-moves.md)
+- [Directions of a moved body](../topics/directions-of-a-moved-body.md)
+- [Moving items between components › Moving features into components](../topics/moving-items-between-components.md#moving-features-into-components)
+- [Moving items between components › Body transfers: body_transfer](../topics/moving-items-between-components.md#body-transfers-body_transfer)
+- [Component links in copies and moves](../topics/component-links-in-copies-and-moves.md)
 - [When components were made and copied](../topics/when-components-were-made-and-copied.md)
 - [Decals](../topics/decals.md)
 - [Simulation studies in copies and moves](../topics/simulation-studies-in-copies-and-moves.md)

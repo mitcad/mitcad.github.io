@@ -2,7 +2,7 @@
 
 How large a construction plane (its square's side) or axis (its line) is drawn; only the drawing changes.
 
-A command of [Visibility and display › Display size of construction planes and axes](../topics/visibility-and-display.md#display-size-of-construction-planes-and-axes). Run as `{"cmd": "set_datum_display_size", …}`.
+A command of [Visibility and display › Display size of planes and axes](../topics/visibility-and-display.md#display-size-of-planes-and-axes). Run as `{"cmd": "set_datum_display_size", …}`.
 
 ## Fields
 

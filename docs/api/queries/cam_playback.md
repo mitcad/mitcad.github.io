@@ -39,6 +39,6 @@ A new session (`session` left out, not the model's, or the design changed): `{se
 
 - [CAM: Deburr](../topics/cam-deburr.md)
 - [CAM: toolpath patterns and Sort by Tool › Toolpath patterns](../topics/cam-toolpath-patterns-and-sort-by-tool.md#toolpath-patterns)
-- [CAM: posts, machines and tool libraries › CAM: Post Process of some of a setup's operations](../topics/cam-posts-machines-and-tool-libraries.md#cam-post-process-of-some-of-a-setups-operations)
+- [CAM: posts, machines and tool libraries › CAM: Post Process of chosen operations](../topics/cam-posts-machines-and-tool-libraries.md#cam-post-process-of-chosen-operations)
 - [CAM: posts, machines and tool libraries › CAM: the post gate](../topics/cam-posts-machines-and-tool-libraries.md#cam-the-post-gate)
-- [CAM: tool shapes, holders, machine tables and fixtures](../topics/cam-tool-shapes-holders-machine-tables-and-fixtures.md)
+- [CAM: tool shapes, holders and fixtures](../topics/cam-tool-shapes-holders-and-fixtures.md)

@@ -28,5 +28,5 @@ driven: it only measures, its parameter goes when nothing else uses it; driving:
 
 ## Also described in
 
-- [Sketch commands › Make Driven and Make Driving on a sketch dimension](../topics/sketch-commands.md#make-driven-and-make-driving-on-a-sketch-dimension)
+- [Sketch commands › Make Driven and Make Driving](../topics/sketch-commands.md#make-driven-and-make-driving)
 - [3D sketch commands › Editing 3D sketches › Editing in the application](../topics/3d-sketch-commands.md#editing-in-the-application)

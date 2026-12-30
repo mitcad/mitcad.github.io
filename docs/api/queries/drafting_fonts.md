@@ -2,7 +2,7 @@
 
 Lists the shape fonts a drawing's text styles and line types name, where each comes from (found, the user's font map, an alternative, the default font, or missing) and every substitution among them with its count.
 
-A query of [2D drafting › `drafting_fonts`](../topics/2d-drafting.md#drafting_fonts). Asked as `{"query": "drafting_fonts", …}`.
+A query of [2D drafting › Shape fonts and their substitution › `drafting_fonts`](../topics/2d-drafting.md#drafting_fonts). Asked as `{"query": "drafting_fonts", …}`.
 
 ## Fields
 

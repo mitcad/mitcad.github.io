@@ -43,7 +43,7 @@ Copies of bodies of other components as new bodies of the feature's component (`
 
 - `bodies`: the bodies to copy, each once. The copies are the bodies `<derive>.b<j>` in the order listed, their faces named `<derive>:inst1(<name>)`.
 - `links`: one occurrence link per body of another component, as a combine's `tool_links` ([Geometry of other components](../topics/geometry-of-other-components.md)); a body without one is the derive's own component's.
-- `from_component`: the component every body is copied from, in its own coordinates: no placement moves the copies, so they lie in the derive's component as they lie in theirs (a Mirror of components' mirrored component copies its source's bodies so, [Mirrored components of asymmetric components](../topics/splits.md#mirrored-components-of-asymmetric-components)); not with `links` (`bodies copied in their component's own coordinates take no links`).
+- `from_component`: the component every body is copied from, in its own coordinates: no placement moves the copies, so they lie in the derive's component as they lie in theirs (a Mirror of components' mirrored component copies its source's bodies so, [Mirrored asymmetric components](../topics/splits.md#mirrored-asymmetric-components)); not with `links` (`bodies copied in their component's own coordinates take no links`).
 - Refused: an empty list (`no bodies selected`), a body listed twice (`body F12.b0 is listed more than once`) and a link for a body that is not listed (`body F12.b0 is linked but not derived`).
 - Paste New and moves of occurrences carry the links like a combine's: Paste New of a component that holds the source's occurrence links the copy to its own copy of it.
 

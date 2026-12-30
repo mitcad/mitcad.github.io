@@ -59,11 +59,11 @@ A command of [CAM: setups, operations and machines › CAM setup and operation c
 
 ## Also described in
 
-- [Turn Threading from the thread table and the picked face](../topics/turn-threading-from-the-thread-table-and-the-picked-face.md)
+- [Turn Threading from the thread table](../topics/turn-threading-from-the-thread-table.md)
 - [CAM: setups, operations and machines › The setup's and an operation's eye](../topics/cam-setups-operations-and-machines.md#the-setups-and-an-operations-eye)
 - [CAM: setups, operations and machines › CAM setup and operation queries](../topics/cam-setups-operations-and-machines.md#cam-setup-and-operation-queries)
 - [CAM: an operation's fields](../topics/cam-an-operations-fields.md)
-- [CAM: an operation's fields › Automatic Bottom of a milling Contour and Drill](../topics/cam-an-operations-fields.md#automatic-bottom-of-a-milling-contour-and-drill)
+- [CAM: an operation's fields › Automatic Bottom in milling](../topics/cam-an-operations-fields.md#automatic-bottom-in-milling)
 - [CAM: Contour › A Contour's outlines and their sides](../topics/cam-contour.md#a-contours-outlines-and-their-sides)
 - [CAM: Contour › Ramp down the contour](../topics/cam-contour.md#ramp-down-the-contour)
 - [CAM: Adaptive Clearing](../topics/cam-adaptive-clearing.md)

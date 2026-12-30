@@ -2,7 +2,7 @@
 
 Explodes 2D drafting block references into their blocks' entities, placed where the references show them, every copy of an array, keeping the look: an entity on layer 0 goes onto the reference's layer and by-block properties become the reference's; attribute values become texts. One undo step.
 
-A command of [2D drafting › `drafting_explode`](../topics/2d-drafting.md#drafting_explode). Run as `{"cmd": "drafting_explode", …}`.
+A command of [2D drafting › Blocks › `drafting_explode`](../topics/2d-drafting.md#drafting_explode). Run as `{"cmd": "drafting_explode", …}`.
 
 ## Fields
 

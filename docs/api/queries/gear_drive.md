@@ -40,3 +40,4 @@ The fields as the reference lists them; a blank Required means it does not say.
 - [Gear Drive](../topics/gear-drive.md)
 - [Gear Drive › The lists](../topics/gear-drive.md#the-lists)
 - [Component libraries › The parts list](../topics/component-libraries.md#the-parts-list)
+- [Deleting Build operations](../topics/deleting-build-operations.md)

@@ -1,6 +1,6 @@
 # `paste_bodies`
 
-Paste: bodies the copy_bodies query copied (from this design or another) as the bodies of one new base feature in the active component, at the timeline marker, each placed in the active component's coordinates as it was in the copied design's, with its name, material and appearances. No link and no history. One undo step.
+Paste: bodies the copy_bodies query copied (from this design or another) as the bodies of one new base feature in the active component, at the timeline marker, each placed in the active component's coordinates as it was in the copied design's, with its name, material, appearances, the filament materials of its painted faces, grain direction and print orientation. No link and no history. One undo step.
 
 A command of [Commands › paste_bodies](../topics/commands.md#paste_bodies). Run as `{"cmd": "paste_bodies", …}`.
 
@@ -38,3 +38,4 @@ feature, feature_name, bodies, names, component.
 - [Feature definitions › base](../topics/feature-definitions.md#base)
 - [Commands › paste_bodies](../topics/commands.md#paste_bodies)
 - [Queries › copy_bodies](../topics/queries.md#copy_bodies)
+- [Appearances that follow a feature's faces › Filament materials of single faces](../topics/appearances-that-follow-a-features-faces.md#filament-materials-of-single-faces)

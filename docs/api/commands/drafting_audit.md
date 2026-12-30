@@ -2,7 +2,7 @@
 
 Finds what is wrong in a drawing (entities on missing layers or with missing line types, styles or blocks, invalid geometry, blocks holding themselves, references to missing entities, constraints on them, missing layer 0 or current entries, a next handle in use) and fixes it as one undo step; fix false only reports.
 
-A command of [2D drafting › `drafting_audit`](../topics/2d-drafting.md#drafting_audit). Run as `{"cmd": "drafting_audit", …}`.
+A command of [2D drafting › Purge, audit and overkill › `drafting_audit`](../topics/2d-drafting.md#drafting_audit). Run as `{"cmd": "drafting_audit", …}`.
 
 ## Fields
 

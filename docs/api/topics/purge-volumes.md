@@ -16,7 +16,7 @@ How much the printer purges when it changes from one filament to another (`print
 
 | Query | Fields | Result |
 |---|---|---|
-| `purge_volumes` | `bodies` (uids of the bodies printed, in order; the design's but a [reference wing](../topics/wing-structure-ribs-and-spars-made-to-a-wing.md) when left out) | `multiplier`; `slots`: `{material, name, color, appearance, purge_into, purge_out, bodies}` (the export's slots, above; the values used: the material's own or its colour's); `volumes[from][to]`: `{computed, volume, edited}` (`volume` the one used, `edited` set by hand) |
+| `purge_volumes` | `bodies` (uids of the bodies printed, in order; the design's but a [reference wing](../topics/wing-structure-ribs-and-spars.md) when left out) | `multiplier`; `slots`: `{material, name, color, appearance, purge_into, purge_out, bodies}` (the export's slots, above; the values used: the material's own or its colour's); `volumes[from][to]`: `{computed, volume, edited}` (`volume` the one used, `edited` set by hand) |
 | `purge_defaults` | `color` (`#RRGGBB`; mid grey when left out) | `{purge_into, purge_out}`: what a material of that colour without its own values takes (the material editor's empty fields) |
 
 The design file keeps the pairs set by hand as `"purge_volumes": [{"from", "to", "volume"}]`, left out when there are none. Deleting a design material (`delete_material`, or a library's delete that removes an unused copy) takes its pairs away in the same undo step, so that a new material that gets its id (the first free `custom{n}`) starts computed; undo brings them back with the material. A design material that took a built-in's place keeps them for the built-in of its id.

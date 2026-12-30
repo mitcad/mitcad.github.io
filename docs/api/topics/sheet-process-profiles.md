@@ -103,13 +103,13 @@ A [sheet_contour](../topics/feature-definitions.md#sheet_contour)'s `curves` may
 
 The Contour Flange command's *Section* takes such arcs too; on an edge ([sheet_contour_flange](../topics/feature-definitions.md#sheet_contour_flange)) the section stays lines only. The `.sldprt` import reads a base flange whose profile draws an arc between its walls as such a chain.
 
-## Unfold and Refold of a Contour Roll, and the faces of its blank
+## Unfold and Refold of a Contour Roll
 
 A Contour Roll's Flat Pattern has a face for each straight and each bent region, as a flange's has, and Unfold lays the roll flat whole.
 
 - **The blank's faces.** The developed solid of a Flat Pattern whose sheet has a Contour Roll (of its own, along a path or about an axis, or joined to a sheet's edge) has the roll's front and back faces divided at its bends' tangent lines (the limits of each arc of its section and of its path, where they lie inside the material and once each): each straight and each bent region is a face of its own (`<F>:sheet_front(0)#k`, `sheet_back`), still one blank of the same size, thickness, area and volume. The bends, their lines, the DXF and the bend table are as before.
 - **Unfold with no bends** (`sheet_unfold`, `bends` empty) on a Contour Roll of its own lays the whole roll flat, as its Flat Pattern lays it: the roll's chart keeps its material coordinates (its arcs opened at their developed lengths) in the plane touching the roll where its blank starts, and the sheet records the rolled chart for the Refold (`opened_panels`). `stationary` is the roll's panel (`{"feature": <roll>, "slot": 0}`, which the `sheet_reference` query answers for the roll's front and back faces). The flat sheet then takes the other sheet metal features as any flat sheet does.
-- **Bends.** An Unfold with bends on a roll opens chosen arcs of it and keeps the others rolled ([Unfold and Refold of chosen arcs of a Contour Roll](../topics/insert-sheet-parts.md#unfold-and-refold-of-chosen-arcs-of-a-contour-roll)). A roll joined to a sheet's edge is refused, as by every sheet metal feature.
+- **Bends.** An Unfold with bends on a roll opens chosen arcs of it and keeps the others rolled ([Unfold of a Contour Roll's chosen arcs](../topics/insert-sheet-parts.md#unfold-of-a-contour-rolls-chosen-arcs)). A roll joined to a sheet's edge is refused, as by every sheet metal feature.
 - **Refold** (`sheet_refold` of that Unfold, `bends` empty) gives the rolled body back exactly as it was just before the Unfold and the rolled chart with it. The kernel's sheet construction builds no rolled chart (the roll's feature builds its body), so the sheet must not have changed while it lay flat; a cut, an extension, a flange or a move made in between is refused in words: "the contour roll was changed while it lay flat (cut, extended, given a flange or moved): Refold folds a contour roll back only as the Unfold laid it flat; make the change before the Unfold or after the Refold".
 
 ```json
@@ -133,7 +133,7 @@ On the sheet of a [sheet_lofted_flange](../topics/feature-definitions.md#sheet_l
 
 The blank's shape and area do not depend on the face: only its place and frame. Drawings' Flat Pattern views follow the blank's frame ([Seen From and the drawing's frame](../topics/flat-pattern.md#seen-from-and-the-drawings-frame)).
 
-## Across Bends on a lofted flange or a contour roll
+## Across Bends on flanges and rolls
 
 A developed [sheet_cut](../topics/feature-definitions.md#sheet_cut) on a lofted flange's sheet or on a contour roll's sheet (a roll of its own about an axis) takes `open_bends`: the folds of the lofted flange or the arcs of the roll's profile the cut crosses, numbered as the Flat Pattern numbers its bends (`{feature, slot}`: the lofted flange's k-th fold line, the roll's k-th arc). A pick of a fold's or an arc's face gives the bend ([sheet_reference](../topics/queries.md#sheet_reference) answers `fold`).
 
@@ -147,7 +147,7 @@ A developed [sheet_cut](../topics/feature-definitions.md#sheet_cut) on a lofted 
 - **The cut.** Each segment of the profile is followed on the sheet by its points on the front and the back (and a little past each), joined into the cut's walls; the walls stand square to the sheet in every region they cross, a fold or an arc included. The body is the part the cut leaves on the stationary side; the sheet is re-derived from it as for any cut, the walls met on the front laid into the blank, so the Flat Pattern shows the profile as drawn.
 - **Refusals.** A cut that runs across a fold or an arc not listed: `the cut runs across a fold of the lofted flange that Across Bends does not list: add that bend, or keep the cut within the facet its sketch lies on` (for a roll, `… an arc of the contour roll's profile …`). A listed bend that is none, or one of another feature: `a bend listed in Across Bends is not a fold of the lofted flange: …` / `… is not an arc of the contour roll's profile: …`. A roll along a path (`a sheet cut on a contour roll along a path does not cross the arcs of its profile: …`) and a roll joined to a sheet (`… does not cross the arcs of its profile or the bend to the sheet: …`) refuse `open_bends`. A cut that adds material, parts the sheet or takes it all is refused in words as within one region.
 
-## Corner Round and Corner Chamfer on a lofted flange or a contour roll
+## Corner Round on lofted flanges and rolls
 
 [sheet_corner_round](../topics/feature-definitions.md#sheet_corner_round) and [sheet_corner_chamfer](../topics/feature-definitions.md#sheet_corner_chamfer) take the free corners of a lofted flange's blank and of a contour roll's blank (a roll of its own or one joined to a sheet): the corners are picked on the body as on any sheet, their sides the outline curves of the body's chart.
 

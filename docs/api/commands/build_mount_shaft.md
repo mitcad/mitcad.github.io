@@ -74,3 +74,4 @@ as `build_mount`'s: `component`, `occurrence`, `joint`, empty `points`, `holes` 
 - [Mount Component: a shaft into a hole](../topics/mount-component-a-shaft-into-a-hole.md)
 - [Placing on a hole frame](../topics/placing-on-a-hole-frame.md)
 - [The mounts of one operation](../topics/the-mounts-of-one-operation.md)
+- [Frames in flexible occurrences](../topics/frames-in-flexible-occurrences.md)

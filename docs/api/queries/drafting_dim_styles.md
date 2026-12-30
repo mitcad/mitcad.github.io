@@ -2,7 +2,7 @@
 
 Lists a drawing's 2D drafting dimension styles, each with the dimension variables its dimensions are drawn with by their DXF names (DIMTXT, DIMDEC, DIMTOL, DIMTP, DIMTM, DIMLIM, DIMTDEC and the others), and the current style new dimensions take.
 
-A query of [2D drafting › `drafting_dim_styles`](../topics/2d-drafting.md#drafting_dim_styles). Asked as `{"query": "drafting_dim_styles", …}`.
+A query of [2D drafting › A dimension style's own variables › `drafting_dim_styles`](../topics/2d-drafting.md#drafting_dim_styles). Asked as `{"query": "drafting_dim_styles", …}`.
 
 ## Fields
 
@@ -28,4 +28,4 @@ The reference's text below describes its fields.
 
 ## Also described in
 
-- [2D drafting › `drafting_edit_dim_style`](../topics/2d-drafting.md#drafting_edit_dim_style)
+- [2D drafting › A dimension style's own variables › `drafting_edit_dim_style`](../topics/2d-drafting.md#drafting_edit_dim_style)

@@ -35,3 +35,4 @@ the record follows another source of the same kind (a point for an attachment, a
 
 - [Geometry a later feature moves](../topics/geometry-a-later-feature-moves.md)
 - [3D sketch commands › Editing 3D sketches › Editing in the application](../topics/3d-sketch-commands.md#editing-in-the-application)
+- [Replace Component](../topics/replace-component.md)

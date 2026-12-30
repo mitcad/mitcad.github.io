@@ -75,7 +75,7 @@ The section below describes its fields.
 
 ## In the reference
 
-An `infill_zones` feature gives zones of a solid or mesh body infill densities of their own, for the slicer. The feature changes no geometry: the body stays as it is. A print strength study's [`use_simulation_infill`](../topics/simulation-studies-an-optimized-infill.md) makes it, a 3MF import of a slicer's modifier volumes makes it, and it can be written with `add_feature` and `edit_feature`.
+An `infill_zones` feature gives zones of a solid or mesh body infill densities of their own, for the slicer. The feature changes no geometry: the body stays as it is. A print strength study's [`use_simulation_infill`](../topics/simulation-an-optimized-infill.md) makes it, a 3MF import of a slicer's modifier volumes makes it, and it can be written with `add_feature` and `edit_feature`.
 
 ```json
 {"cmd": "add_feature", "def": {"type": "infill_zones", "body": "F2.b0",

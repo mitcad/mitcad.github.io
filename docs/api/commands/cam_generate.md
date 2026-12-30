@@ -49,10 +49,10 @@ setups (each with its operations' state, cut_length, duration, moves and error, 
 
 ## Also described in
 
-- [CAM: setups, operations and machines › Out of date, failed operations and a setup's error](../topics/cam-setups-operations-and-machines.md#out-of-date-failed-operations-and-a-setups-error)
+- [CAM: setups, operations and machines › Out of date and failed operations](../topics/cam-setups-operations-and-machines.md#out-of-date-and-failed-operations)
 - [CAM: setups, operations and machines › Duplicating an operation](../topics/cam-setups-operations-and-machines.md#duplicating-an-operation)
-- [CAM: an operation's fields › Automatic Bottom of a milling Contour and Drill](../topics/cam-an-operations-fields.md#automatic-bottom-of-a-milling-contour-and-drill)
-- [CAM: an operation's fields › Automatic Bottom of a milling Contour and Drill › Auto Bottom of a contour on picked edges](../topics/cam-an-operations-fields.md#auto-bottom-of-a-contour-on-picked-edges)
+- [CAM: an operation's fields › Automatic Bottom in milling](../topics/cam-an-operations-fields.md#automatic-bottom-in-milling)
+- [CAM: an operation's fields › Automatic Bottom in milling › Auto Bottom of a contour on picked edges](../topics/cam-an-operations-fields.md#auto-bottom-of-a-contour-on-picked-edges)
 - [CAM: 2D Chamfer](../topics/cam-2d-chamfer.md)
 - [CAM: Adaptive Clearing](../topics/cam-adaptive-clearing.md)
 - [CAM: Rest Machining](../topics/cam-rest-machining.md)
@@ -65,7 +65,7 @@ setups (each with its operations' state, cut_length, duration, moves and error, 
 - [CAM: live tools on a lathe's C axis](../topics/cam-live-tools-on-a-lathes-c-axis.md)
 - [CAM: the sub-spindle › Handing the part over to the sub-spindle](../topics/cam-the-sub-spindle.md#handing-the-part-over-to-the-sub-spindle)
 - [CAM: the sub-spindle › The sub-spindle's body and its moving zones](../topics/cam-the-sub-spindle.md#the-sub-spindles-body-and-its-moving-zones)
-- [CAM: the sub-spindle › Operations on the main spindle after the sub-spindle's](../topics/cam-the-sub-spindle.md#operations-on-the-main-spindle-after-the-sub-spindles)
-- [CAM: the turret's body and the zones in the lathe check](../topics/cam-the-turrets-body-and-the-zones-in-the-lathe-check.md)
-- [CAM: tool shapes, holders, machine tables and fixtures](../topics/cam-tool-shapes-holders-machine-tables-and-fixtures.md)
+- [CAM: the sub-spindle › Main spindle after the sub-spindle](../topics/cam-the-sub-spindle.md#main-spindle-after-the-sub-spindle)
+- [CAM: turret and zones in the lathe check](../topics/cam-turret-and-zones-in-the-lathe-check.md)
+- [CAM: tool shapes, holders and fixtures](../topics/cam-tool-shapes-holders-and-fixtures.md)
 - [CAM: Trace](../topics/cam-trace.md)

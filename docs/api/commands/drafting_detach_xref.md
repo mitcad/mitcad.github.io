@@ -2,7 +2,7 @@
 
 Detaches an external reference of a drawing's 2D drafting, one undo step: its block, every reference of it in the spaces and the blocks, and the layers, styles and blocks its drawing brought that nothing else uses go.
 
-A command of [2D drafting › `drafting_detach_xref`](../topics/2d-drafting.md#drafting_detach_xref). Run as `{"cmd": "drafting_detach_xref", …}`.
+A command of [2D drafting › Dynamic blocks and external references › `drafting_detach_xref`](../topics/2d-drafting.md#drafting_detach_xref). Run as `{"cmd": "drafting_detach_xref", …}`.
 
 ## Fields
 

@@ -30,7 +30,7 @@ A command of [Drawings in the design](../topics/drawings-in-the-design.md). Run 
 | `explode_step` | integer |  |  | no | One step of its explode view alone, by its number in assembly instructions (1 is the first thing put in place: the explode view's last step); 0 shows every step done |
 | `flip` | boolean |  | `false` | no | A section seen the other way; an auxiliary view looking from the other side of its edge |
 | `flipped` | boolean |  |  | no | A Flat Pattern view's Flip: its blank seen from the other side of the body's Seen From (bend directions, notes and bend tables follow), or false to follow the body's Seen From again |
-| `frame` | one of `component`, `assembly` |  |  | no | What a base view is oriented in: component (the shown occurrence's own origin and axes, so it keeps its orientation when the occurrence moves or turns; only for an occurrence subject) or assembly (the drawing's component's); the default is component for an occurrence subject and assembly otherwise. Its direction's axes are this frame's |
+| `frame` | one of `component`, `assembly` |  |  | no | What a base view is oriented in: component (the shown occurrence's own origin and axes, so it keeps its orientation when the occurrence moves or turns; only for an occurrence subject or a flat_pattern with its occurrence) or assembly (the drawing's component's); the default is component for those and assembly otherwise. Its direction's axes are this frame's |
 | `hatch` | boolean |  |  | no | A section's cut faces hatched |
 | `hidden` | boolean |  |  | no | Hidden on the sheet (kept with its annotations and links, not drawn, exported or printed), or shown again |
 | `hidden_placements` | array of object |  |  | no | The bodies and components this view alone hides, all of them (an empty list shows them all again); each must be in the view |
@@ -119,7 +119,7 @@ On a cut sheet ([Cut sheets](../topics/cut-sheets.md)) the generic commands work
 
 ## Also described in
 
-- [Exploded views › Exploded views in drawings, export and Measure](../topics/exploded-views.md#exploded-views-in-drawings-export-and-measure)
+- [Exploded views › Exploded views in drawings and export](../topics/exploded-views.md#exploded-views-in-drawings-and-export)
 - [Drawings in the design](../topics/drawings-in-the-design.md)
 - [Drawing settings › Labels and letters of views](../topics/drawing-settings.md#labels-and-letters-of-views)
 - [Views](../topics/views.md)

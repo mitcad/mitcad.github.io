@@ -2,7 +2,7 @@
 
 Clips an image or a PDF underlay of a drawing's 2D drafting, one undo step: op new gives a new boundary (points: two opposite corners of a rectangle, or a polygon of three points or more, in the space; inverted keeps what is outside it), on and off apply the boundary it has or not, delete takes the boundary away, invert switches what it keeps.
 
-A command of [2D drafting › `drafting_clip_image`](../topics/2d-drafting.md#drafting_clip_image). Run as `{"cmd": "drafting_clip_image", …}`.
+A command of [2D drafting › Images and PDF underlays › `drafting_clip_image`](../topics/2d-drafting.md#drafting_clip_image). Run as `{"cmd": "drafting_clip_image", …}`.
 
 ## Fields
 

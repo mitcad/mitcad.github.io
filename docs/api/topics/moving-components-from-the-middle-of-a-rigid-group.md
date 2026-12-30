@@ -1,5 +1,0 @@
-# Moving components from the middle of a rigid group
-
-A `move_occurrence` with Point to Point's `"origin": "middle"` starts from the middle of what moves: the box around the moved occurrences, what is placed in them and every occurrence a rigid group in effect before the move joins to them ([Rigid groups](../topics/rigid-groups.md)). A column of four panels in a rigid group, one of them picked, moves so that the column's middle reaches the target, for example a base's top face, whose point is its middle as a joint origin's Face center. The points of a move also take a straight edge (its middle) and a planar face (its middle): [Points of a move on edges and faces, and the middle of what moves](../topics/points-of-a-move-on-edges-and-faces-and-the-middle-of-what-moves.md).
-
-Constraint and Constraint Set keep their references: a planar face is a plane and a straight edge an axis there ([Constraint references and types](../topics/assembly-constraints.md#constraint-references-and-types)); a joint origin gives Face center and Edge midpoint ([Joint origins](../topics/joints.md#joint-origins)).

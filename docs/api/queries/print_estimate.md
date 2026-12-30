@@ -31,4 +31,4 @@ The fields as the reference lists them; a blank Required means it does not say.
 
 - [Infill Zones: infill_zones](../topics/infill-zones-infill_zones.md)
 - [Materials › What a body is made of](../topics/materials.md#what-a-body-is-made-of)
-- [Simulation studies: print strength](../topics/simulation-studies-print-strength.md)
+- [Simulation: print strength](../topics/simulation-print-strength.md)

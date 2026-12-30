@@ -33,7 +33,7 @@ The `joints` query gives such a joint `threads`, and `joint_gap` answers the sam
 | `beyond` | the outside thread begins past the end of the inside one |
 | `same_way` | the two ends point the same way (`flip`) |
 | `bottom` | the outside end reaches the end of an inside thread that is not `through` |
-| `size` | the diameters or the profiles differ. `R` and `G` fit in `Rp` |
+| `size` | the diameters or the profiles differ. `R` and `G` fit in `Rp`, and `R` in `G` |
 | `pitch`, `hand`, `starts` | these differ |
 
 A `joint_offset_snaps` for `offset` takes the joint's `gap` too, and its `shift` is then where the threaded ends stand, so a panel shows a snap at `value − shift` as for an offset measured from faces.

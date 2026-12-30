@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.98.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.99.0</span></header>
 <main>
 <h1 id="placing-on-a-hole-frame">Placing on a hole frame</h1>
 <p>A component with a <code>shaft</code> mount frame (a pin's axis) goes on a <code>hole</code> mount frame of another component, and one with a <code>hole</code> frame (a hub, a nut) on a <code>shaft</code> frame, as on a hole's rim or a shaft's round face: the axes meet, the placed frame's origin is on the other's and its z the opposite way, so a pin starts at the hole's face and points into it. <code>offset</code> leaves a gap along the axis, <code>flip</code> turns the placed component over at the same face, <code>rotate</code> turns it about the axis.</p>
@@ -40,7 +40,7 @@
 <tr><td>a <strong>pin</strong> or an axle: another <code>shaft</code> frame with a <code>diameter</code></td><td>the largest size that goes into the hole with at most 0.5 mm to spare (the clearance <code>build_mount_shaft</code> allows without a warning). A thread in the hole does not count</td></tr>
 <tr><td>a <strong>screw</strong>: a <code>shaft</code> frame without a <code>diameter</code>, with an outside metric or inch thread on its axis</td><td>the size of the thread the screw goes to, diameter and pitch; without one, the largest size that goes through the hole, of one diameter the coarse pitch</td></tr>
 </tbody></table></div>
-<p>A size chosen at one end leaves the component's other ends as they are, also where one option names the sizes of both (<code>22 x 3/4</code>): the row with the same pipe is taken. The ends of a component whose sizes go together, a nipple's, change together.</p>
+<p>A size chosen at one end leaves the component's other ends as they are, also where one option names the sizes of both (<code>22 x 3/4</code>): the row with the same pipe is taken. The ends of a component whose sizes go together, a nipple's, change together. So do pipe ends (frames with a <code>port</code>) whose <code>size</code> names one nominal bore for all of them: an adapter <code>22 (DN 20)</code> x <code>DN 20 (3/4&quot;)</code> on a 1 in thread becomes <code>28 (DN 25)</code> x <code>DN 25 (1&quot;)</code>, when the table has that row with the other options (the material) as they are, and <code>options</code> then names the pipe's option too. With a frame in <code>size_kept</code> the other ends stay.</p>
 <p>Wood screws, nails, rivet nuts, nuts and washers have no size a hole chooses.</p>
 <p>A screw goes on past the part it is placed on, so its way is followed along the axis through the holes in line in every shown body: the first thread that the screw reaches through the wider holes before it is the screw's, and without one the narrowest hole on the way says how large the screw may be. The next hole counts as behind the last one while no solid material lies between them and the gap is no larger than the narrowest hole so far is wide. What a screw clamps lies closer than that: a gasket, or the play of a clip or a weld nut, is thinner than the screw, and a washer or a spacer is a hole in line itself. A thread that happens to lie on the same axis elsewhere in a machine is farther away, and does not choose the screw.</p>
 <p>Only the option that sets the size changes: the length and the material asked for in <code>config</code> or <code>parameters</code> stay. In a closed table that is a row, in an open one a listed value of the option. The words, of the refusal and of <code>size_problem</code>:</p>
@@ -82,9 +82,10 @@
 <ul>
 <li><code>appearance</code>: the body's, as the <code>appearances</code> query lists one (without <code>bodies</code>, <code>faces</code> and <code>features</code>), in the row and the values asked for; null for the default look. It is the appearance <code>insert_component</code> gives the body.</li>
 <li><code>faces</code>: the appearances of the faces painted in the part's design, each with the faces' places among the body's faces, from 0.</li>
+<li><code>grain</code>: the body's own grain direction in the part's design, a unit vector in the part's coordinates (as <code>frames</code>); left out without one. The placement turns it.</li>
 <li>An appearance of the part's own design keeps the id it has there: another library's may have the same id for another look, and the insert then gives it a free one (<code>finish_brass_2</code>). Its embedded images are in <code>images</code>, by the map (<code>base_color</code>, <code>normal</code>, ...) as base64, as <code>appearance_image</code> cannot give them yet. A library appearance is listed as this design shows it, without <code>images</code>.</li></ul>
 <p>Without <code>looks</code> the answer has no <code>looks</code>. Nothing changes in the design.</p>
 </main>
-<footer>Generated from the sources of MitCad 0.98.0.</footer>
+<footer>Generated from the sources of MitCad 0.99.0.</footer>
 </body>
 </html>

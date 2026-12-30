@@ -7,10 +7,10 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.98.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.99.0</span></header>
 <main>
 <h1 id="build_mount_preview"><code>build_mount_preview</code></h1>
-<p>Previews mounting a component on a BUILD profile's side: where it goes, each hole the profile gets with its size, depth and screw length, and the warnings, without changing the design.</p>
+<p>Previews mounting a component on a BUILD profile's side or a flat face of a solid body: where it goes and how far from which edges, the holes there it fits, each hole made with its size, depth and screw length, whose the holes are, what does not fit and the warnings, without changing the design.</p>
 <p>A query of <a href="../topics/mount-component.html">Mount Component</a>. Asked as <code>{&quot;query&quot;: &quot;build_mount_preview&quot;, …}</code>.</p>
 <h2 id="fields">Fields</h2>
 <div class="table"><table>
@@ -42,13 +42,54 @@
     &quot;distance&quot;: 120
   }
 }</code></pre>
+<pre><code class="language-json">{
+  &quot;at&quot;: {
+    &quot;geometry&quot;: {
+      &quot;body&quot;: &quot;F5.b0&quot;,
+      &quot;face&quot;: &quot;F5:top&quot;
+    },
+    &quot;occurrence&quot;: &quot;O2&quot;,
+    &quot;point&quot;: [
+      60.5,
+      40.2,
+      10
+    ],
+    &quot;snap&quot;: 4
+  },
+  &quot;component&quot;: &quot;Bracket&quot;,
+  &quot;query&quot;: &quot;build_mount_preview&quot;
+}</code></pre>
+<pre><code class="language-json">{
+  &quot;at&quot;: {
+    &quot;geometry&quot;: {
+      &quot;body&quot;: &quot;F5.b0&quot;,
+      &quot;face&quot;: &quot;F5:top&quot;
+    },
+    &quot;occurrence&quot;: &quot;O2&quot;,
+    &quot;point&quot;: [
+      60.5,
+      40.2,
+      10
+    ]
+  },
+  &quot;component&quot;: &quot;Bracket&quot;,
+  &quot;measure_from&quot;: {
+    &quot;edge&quot;: {
+      &quot;body&quot;: &quot;F5.b0&quot;,
+      &quot;edge&quot;: &quot;E{F5:side1|F5:top}&quot;
+    }
+  },
+  &quot;query&quot;: &quot;build_mount_preview&quot;
+}</code></pre>
 <h2 id="result">Result</h2>
-<p>what <code>build_mount</code> would do, nothing changed: <code>component</code>, <code>name</code>, <code>profile</code>, <code>side</code>, <code>face</code>, <code>from</code>, <code>offset</code>, <code>from_ends</code> (<code>{a, b}</code>: where the profile's end A and end B are), <code>lift</code>, <code>placement</code> (<code>origin</code>, <code>x</code>, <code>y</code>, <code>z</code> in the design), <code>holes</code> (each <code>frame</code>, <code>diameter</code>, <code>kind</code>, <code>size</code>, <code>drill</code>, <code>thread</code>, <code>depth</code>, <code>over_slot</code>, <code>at</code>, <code>screw_length</code>, <code>crossings</code>, <code>hardware</code>, <code>rivet_nut</code>), <code>warnings</code>; <code>moved</code> and <code>occurrence</code> for a component in the design; <code>copies</code> with <code>repeat</code> (<a href="../topics/mount-component.html#the-preview">The preview</a>)</p>
+<p>what <code>build_mount</code> would do, nothing changed: <code>component</code>, <code>name</code>, <code>target</code> and <code>target_name</code> (the component it goes on), <code>profile</code>, <code>side</code>, <code>from</code> and <code>offset</code> (null on a flat face), <code>on_face</code>, <code>holes_in</code>, <code>holes_in_assembly</code>, <code>holes_note</code>, <code>blocked</code> (<a href="../topics/mount-component-on-a-flat-face.html">Mount Component on a flat face</a>), <code>face</code>, <code>from_ends</code> (<code>{a, b}</code>: where the profile's end A and end B are), <code>lift</code>, <code>placement</code> (<code>origin</code>, <code>x</code>, <code>y</code>, <code>z</code> in the design), <code>holes</code> (each <code>frame</code>, <code>diameter</code>, <code>kind</code>, <code>size</code>, <code>drill</code>, <code>thread</code>, <code>depth</code>, <code>over_slot</code>, <code>at</code>, <code>screw_length</code>, <code>crossings</code>, <code>hardware</code>, <code>rivet_nut</code>, <code>existing</code>, <code>fit</code>), <code>warnings</code>; <code>moved</code> and <code>occurrence</code> for a component in the design; <code>copies</code> with <code>repeat</code> (<a href="../topics/mount-component.html#the-preview">The preview</a>)</p>
 <h2 id="also-described-in">Also described in</h2>
 <ul>
 <li><a href="../topics/mount-component.html#mounting">Mount Component › Mounting</a></li>
-<li><a href="../topics/mount-component.html#the-preview">Mount Component › The preview</a></li></ul>
+<li><a href="../topics/mount-component.html#the-preview">Mount Component › The preview</a></li>
+<li><a href="../topics/mount-component-on-a-flat-face.html#the-previews-on_face">Mount Component on a flat face › The preview's <code>on_face</code></a></li>
+<li><a href="../topics/build-profile-assemblies.html#the-standard-a-part-is-named-by">BUILD: profile assemblies › A part's automatic name › The standard a part is named by</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.98.0.</footer>
+<footer>Generated from the sources of MitCad 0.99.0.</footer>
 </body>
 </html>

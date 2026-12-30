@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shell where a face narrows away – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.99.0</span></header>
+<main>
+<h1 id="shell-where-a-face-narrows-away">Shell where a face narrows away</h1>
+<p>An open shell (a face removed) with a sharp wall inside builds a body on which a kept face narrows towards one end until, moved in by the wall, it ends before the wall does. From there on the insides of the faces on both its sides meet each other, along an edge the body has not, and the geometry kernel's offset, which intersects the offset of a face only with those of the faces beside it, may not close. An example is a wing section lofted along two rails from a section with a blunt trailing edge, 35.5 high and in two halves, to one with a sharp trailing edge, its blunt end removed: with a 2 mm wall the two halves of the blunt edge end some 1.4 mm before the inside of the far end. The kernel closes the offset of some such lofts and not of others that differ from them by little.</p>
+<p>Where the kernel's wall and the ways of the cavity before it fail, the cavity is then what lies on the inside of every kept face's surface moved in by the wall and of the removed faces' surfaces where they are: each surface, extended past its face, is intersected with every other, and the volumes they make on the inside of all the faces round them are the cavity. It is tried for a body of at most 24 faces whose kept faces meet one another only along sharp convex edges, and taken only where it comes no nearer to a kept face than the wall. The surfaces are those of the wall asked for, not an approximation. The faces keep the names of a shell (<code>&lt;feature&gt;:offset(&lt;face&gt;)</code>), and nothing is left out, so the feature has no warning for it.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.99.0.</footer>
+</body>
+</html>

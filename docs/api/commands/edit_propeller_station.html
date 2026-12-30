@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>edit_propeller_station – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.99.0</span></header>
+<main>
+<h1 id="edit_propeller_station"><code>edit_propeller_station</code></h1>
+<p>Changes fields of one station of a Propeller's blade as one undo step. changes takes the station's fields: name, radius or radius_ratio (one takes the other's place), section (its own fields that change, or a whole one of another type) and blade_angle; null takes a field away. The id stays.</p>
+<p>A command of <a href="../topics/propeller-a-hub-and-equal-blades.html#station-commands">Propeller: a hub and equal blades › Station commands</a>. Run as <code>{&quot;cmd&quot;: &quot;edit_propeller_station&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>changes</code></td><td>object</td><td></td><td></td><td>yes</td><td>The fields that change</td></tr>
+<tr><td><code>station</code></td><td>string</td><td></td><td></td><td>yes</td><td>The station's id (s2)</td></tr>
+<tr><td><code>uid</code></td><td>string</td><td></td><td></td><td>yes</td><td>The Propeller feature (F1)</td></tr>
+</tbody></table></div>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;changes&quot;: {
+    &quot;section&quot;: {
+      &quot;chord&quot;: &quot;38 mm&quot;
+    }
+  },
+  &quot;cmd&quot;: &quot;edit_propeller_station&quot;,
+  &quot;station&quot;: &quot;s3&quot;,
+  &quot;uid&quot;: &quot;F1&quot;
+}</code></pre>
+<pre><code class="language-json">{
+  &quot;changes&quot;: {
+    &quot;name&quot;: null,
+    &quot;radius_ratio&quot;: &quot;30 %&quot;
+  },
+  &quot;cmd&quot;: &quot;edit_propeller_station&quot;,
+  &quot;station&quot;: &quot;s2&quot;,
+  &quot;uid&quot;: &quot;F1&quot;
+}</code></pre>
+<h2 id="result">Result</h2>
+<p>parameters.</p>
+<p><code>parameters</code></p>
+<h2 id="in-the-reference">In the reference</h2>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;add_propeller_station&quot;, &quot;uid&quot;: &quot;F1&quot;, &quot;station&quot;: {&quot;radius_ratio&quot;: &quot;70 %&quot;, &quot;name&quot;: &quot;Outer&quot;}}
+{&quot;cmd&quot;: &quot;add_propeller_station&quot;, &quot;uid&quot;: &quot;F1&quot;, &quot;station&quot;: {&quot;radius&quot;: &quot;90 mm&quot;}, &quot;like&quot;: &quot;s4&quot;}
+{&quot;cmd&quot;: &quot;edit_propeller_station&quot;, &quot;uid&quot;: &quot;F1&quot;, &quot;station&quot;: &quot;s4&quot;, &quot;changes&quot;: {&quot;section&quot;: {&quot;chord&quot;: &quot;36 mm&quot;}}}
+{&quot;cmd&quot;: &quot;remove_propeller_stations&quot;, &quot;uid&quot;: &quot;F1&quot;, &quot;stations&quot;: [&quot;s7&quot;]}</code></pre>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/propeller-a-hub-and-equal-blades.html#station-commands">Propeller: a hub and equal blades › Station commands</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.99.0.</footer>
+</body>
+</html>

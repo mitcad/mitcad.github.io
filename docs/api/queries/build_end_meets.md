@@ -34,3 +34,4 @@ The fields as the reference lists them; a blank Required means it does not say.
 
 - [BUILD: profile assemblies › Commands](../topics/build-profile-assemblies.md#commands)
 - [BUILD: profile assemblies › Joint conditions](../topics/build-profile-assemblies.md#joint-conditions)
+- [Copes](../topics/copes.md)

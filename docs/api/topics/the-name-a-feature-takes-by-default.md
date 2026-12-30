@@ -1,6 +1,6 @@
 # The name a feature takes by default
 
-`add_feature` without a `name` gives the feature its default name: the word of its type and a number (`Extrude3`), or by its type with `name_by_kind` ([Joints and motion links named after their type](../topics/joints-and-motion-links-named-after-their-type.md)). Sheet rules copied from a library are named after the library's rules (`Shop 1.5`, or `Shop 1.5 (2)` when the design has that name; [The Sheet Rules Library](../topics/insert-sheet-parts.md#the-sheet-rules-library)). The query `default_feature_name` says which name that is before the feature is added; the application shows it in the name field of a command's panel.
+`add_feature` without a `name` gives the feature its default name: the word of its type and a number (`Extrude3`), or by its type with `name_by_kind` ([Joints named after their type](../topics/joints-named-after-their-type.md)). Sheet rules copied from a library are named after the library's rules (`Shop 1.5`, or `Shop 1.5 (2)` when the design has that name; [The Sheet Rules Library](../topics/insert-sheet-parts.md#the-sheet-rules-library)). The query `default_feature_name` says which name that is before the feature is added; the application shows it in the name field of a command's panel.
 
 ```json
 {"query": "default_feature_name", "def": {"type": "extrude"}}

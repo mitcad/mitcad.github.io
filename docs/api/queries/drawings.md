@@ -36,5 +36,5 @@ the design's drawings and cut sheets, each `drawing`, `name`, `kind` (`drawing` 
 - [Views moved to another sheet](../topics/views-moved-to-another-sheet.md)
 - [Import and export › Export Drawing Pack › What a design offers a pack: pack_items](../topics/import-and-export.md#what-a-design-offers-a-pack-pack_items)
 - [Cut sheets](../topics/cut-sheets.md)
-- [Display States › Display States in renders, drawing views and exports](../topics/display-states.md#display-states-in-renders-drawing-views-and-exports)
+- [Display States › Display States in renders and exports](../topics/display-states.md#display-states-in-renders-and-exports)
 - [2D drafting: a block from a list or a file › `drafting_file_blocks` query](../topics/2d-drafting-a-block-from-a-list-or-a-file.md#drafting_file_blocks-query)

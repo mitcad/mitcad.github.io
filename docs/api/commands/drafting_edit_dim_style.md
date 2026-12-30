@@ -2,7 +2,7 @@
 
 Sets dimension variables of a drawing's 2D drafting dimension style in one undo step, by their DXF names: DIMTXT, DIMASZ, DIMEXO, DIMEXE, DIMGAP, DIMSCALE, DIMDEC, DIMZIN, DIMTOL with DIMTP and DIMTM, DIMLIM, DIMTDEC, DIMTZIN and the others Dimension Override takes; all checked first. The style's dimensions are drawn again with them; one with an override of a variable keeps its own. Lengths in the drawing's unit.
 
-A command of [2D drafting › `drafting_edit_dim_style`](../topics/2d-drafting.md#drafting_edit_dim_style). Run as `{"cmd": "drafting_edit_dim_style", …}`.
+A command of [2D drafting › A dimension style's own variables › `drafting_edit_dim_style`](../topics/2d-drafting.md#drafting_edit_dim_style). Run as `{"cmd": "drafting_edit_dim_style", …}`.
 
 ## Fields
 

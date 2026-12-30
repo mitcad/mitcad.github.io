@@ -2,12 +2,12 @@
 
 ## Design files
 
-A design is one `.mitcad` file. The file format (version 2, a single-file design; version 3, a design in a project; the B-rep store, the per-user display state) is in docs/architecture.md. What callers see:
+A design is one `.mitcad` file. The file format (version 2, a single-file design; version 3, a design in a project; the B-rep store, what is hidden or shown) is in docs/architecture.md. What callers see:
 
 - In a project (a folder with `.mitcad/project.json`, the nearest one above the file) a base feature body's `brep` refers to its data in the project's store: `{"format": "occt", "compression": "zlib", "size": 6146, "sha256": "3fa9…e1"}`, the data in `.mitcad/brep/3f/3fa9…e1.brep.zlib`. A `brep` with `sha256` in a command is such a reference too.
 - A reference whose data is missing or damaged stays a reference: its base feature fails (`body 0: its B-rep data … is missing from the project store (.mitcad/brep)`) and the `document` query's `warnings` say so. Saving a document with an unresolved reference keeps it, so even a single-file design is then version 3.
 - Sizes are checked before data is inflated: a `brep` whose `size` is above 512 MiB, or more than 64 times its zlib data plus 1 MiB, does not load (`B-rep size … is too large …`), nor does a file whose B-rep data adds up to more than 2 GiB; a store file of such a size is damaged (`the file … is damaged: its declared size is …`). A library source's design in the store that decodes to more than its limit leaves the source a reference with the warning `library_sources[0] (S1): the file … is damaged: it decodes to more than … bytes`.
-- The display state is written to `.mitcad/local/display/<path in the project>.json` in a project, inside the file otherwise.
+- What is hidden or shown (`display`) is in the design file, versioned with it in a project. Only what is isolated is per user in a project: `.mitcad/local/display/<path in the project>.json` (`{"format": "mitcad-local", "version": 1, "display": {"isolated": [...]}}`). MitCad before that kept the whole display there: a design without `display` takes it from there when it is opened, not modified by that, and its next save writes it into the design; one with `display`, also an empty one, takes only `isolated`.
 
 No JSON commands; Rust and the bridge (names in brackets):
 
@@ -30,7 +30,7 @@ What differs between two designs, `from` and `to` (two design files, two version
 - **Components**, **occurrences** (placements as `moved by [x, y, z] mm and turned a deg`), **bodies** (names, visibility, material, appearance), **timeline groups**, **named views**, **analyses** and the sheet-metal **Flat Pattern** items by body uid (`Flat Pattern of Bracket`: fixed panel, orientation, viewed side and display choice).
 - **CNC**: the setups, operations and toolpath patterns, the machines with their tools, the nests, and the posts and tool holders the design keeps, by their ids (a machine by its name, a tool by its number, a pattern by its operations): added, deleted, renamed, moved in the order or to another setup, and changed field by field with the names the panels give the fields and the values in the design's unit (`Feed 800 mm/min -> 1000 mm/min`); a changed expression with the value it gives, as a feature's. What Generate and posting write is no change: the kept toolpaths and their fingerprints (`generated`), `posted` and `next_id`.
 - **Geometry** (optional): the volume and area of each body at the marker of the two computed documents, and their sums.
-- The display state is not compared (it is per user).
+- What is hidden or shown is one field change of `document`, `display`, whose text names what of it changed (`display: the folders' eyes, View › Show`). Isolate is not compared (it is per user).
 
 | Field | Content |
 |---|---|

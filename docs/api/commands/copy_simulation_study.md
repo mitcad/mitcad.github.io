@@ -29,4 +29,4 @@ name.
 
 ## Also described in
 
-- [Simulation studies: copies, contours, iso-surfaces, views side by side and coordinate systems](../topics/simulation-studies-copies-contours-iso-surfaces-views-side-by-side-and-coordinate-systems.md)
+- [Simulation: copies, contours and views side by side](../topics/simulation-copies-contours-and-views-side-by-side.md)

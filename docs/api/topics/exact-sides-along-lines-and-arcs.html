@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exact sides along lines and arcs – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.99.0</span></header>
+<main>
+<h1 id="exact-sides-along-lines-and-arcs">Exact sides along lines and arcs</h1>
+<p>A Sweep (perpendicular, without a frame the user picks, twists, tapers, end scales or guides) or a Pipe along a smooth path in no plane that runs straight somewhere (a Blend Curve's straight end) carries its frames along the path, and the geometry kernel approximates every side of such a sweep as a B-spline surface, also where the path is a line or an arc. Each side along a straight or circular piece of the path is then put on the surface the profile edge sweeps there exactly: along a line a cylinder (a circle square to it), a plane (a line) or the edge's extrusion surface; along an arc a torus (a circle centred on the path), a cylinder, cone or plane (a line) or the edge's surface of revolution. Only the sides along spline pieces of the path keep their B-spline surfaces. The body has one side per piece of the path and profile edge, as before, with the same names; later booleans and roundings meet the analytic surfaces. A side whose built surface lies farther than twice the sweep's tolerance (0.2 µm) from the exact one, or whose body does not check valid on it, stays as built; with <code>MITCAD_SWEEP_TRACE</code> set a <code>sweep-trace:</code> line on standard error says which and why. Along a path in a plane, a helix, and in the other frame modes the kernel builds those sides exact already, or the frame turns the profile along them. Surface Sweep does the same for its sheets (see <a href="../topics/surface-sweep-exact-sides.html">Surface Sweep: exact sides</a>).</p>
+<pre><code class="language-json">{&quot;type&quot;: &quot;sweep&quot;, &quot;profiles&quot;: [{&quot;sketch&quot;: &quot;F6&quot;, &quot;region&quot;: &quot;r{c2}&quot;}],
+ &quot;path&quot;: {&quot;feature&quot;: &quot;F7&quot;}, &quot;operation&quot;: &quot;new_body&quot;}</code></pre>
+<p>(F7 a Composite Curve of a line, a Blend Curve and a line in no plane: the sides along the lines are cylinders, the Blend Curve's a B-spline.)</p>
+</main>
+<footer>Generated from the sources of MitCad 0.99.0.</footer>
+</body>
+</html>

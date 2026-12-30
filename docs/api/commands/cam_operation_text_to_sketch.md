@@ -2,7 +2,7 @@
 
 Edit as Sketch of a V-Carve's typed text: makes the operation's typed text a sketch of its own in the design's root, on the work plane at the text's height (a text along an edge or curve along a fixed construction copy of it), and replaces the typed text by that sketch's whole text, so the V-Carve carves the same and follows edits of the sketch. One undo step.
 
-A command of [CAM: V-Carve's whole sketches, typed text and letters](../topics/cam-v-carves-whole-sketches-typed-text-and-letters.md). Run as `{"cmd": "cam_operation_text_to_sketch", …}`.
+A command of [CAM: V-Carve's sketches and text](../topics/cam-v-carves-sketches-and-text.md). Run as `{"cmd": "cam_operation_text_to_sketch", …}`.
 
 ## Fields
 

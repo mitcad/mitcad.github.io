@@ -2,7 +2,7 @@
 
 Gives streamlines of a solved external flow or cooling study for drawing: the paths the fluid takes past the bodies, with its speed and the time at each point, spread over the bodies or around a point.
 
-A query of [Simulation studies: airflow](../topics/simulation-studies-airflow.md). Asked as `{"query": "simulation_flow_lines", …}`.
+A query of [Simulation: airflow](../topics/simulation-airflow.md). Asked as `{"query": "simulation_flow_lines", …}`.
 
 ## Fields
 
@@ -79,4 +79,4 @@ With `at`, `probe` has the flow's `velocity` (m/s), `air_speed`, `pressure` (Pa 
 
 ## Also described in
 
-- [Simulation studies: cooling](../topics/simulation-studies-cooling.md)
+- [Simulation: cooling](../topics/simulation-cooling.md)

@@ -2,7 +2,7 @@
 
 Gives a print strength study's print values, each with where it comes from (the study, the body's print settings or print orientation), the shear strength along the layers, its materials, what is missing in words, the print's mass and filament, the Infill Zones and an optimized infill's estimates.
 
-A query of [Simulation studies: print strength](../topics/simulation-studies-print-strength.md). Asked as `{"query": "simulation_print", …}`.
+A query of [Simulation: print strength](../topics/simulation-print-strength.md). Asked as `{"query": "simulation_print", …}`.
 
 ## Fields
 
@@ -59,4 +59,4 @@ Limits, as the manual states them: linear and advisory; no residual stresses, wa
 
 ## Also described in
 
-- [Simulation studies: an optimized infill](../topics/simulation-studies-an-optimized-infill.md)
+- [Simulation: an optimized infill](../topics/simulation-an-optimized-infill.md)

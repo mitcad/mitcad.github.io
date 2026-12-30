@@ -2,7 +2,7 @@
 
 Makes one change of a 2D drafting spline (Edit Spline), one undo step. A spline through fit points has its control points worked out again from its fit points, end tangents, fit tolerance and kinks after each fit data change; a control point change drops its fit data. edit: close, open, join (objects meeting its ends joined into it and erased), add_fit (at, after index or before it), delete_fit (index), kink (a corner at the spline's point nearest at), move_fit (index to at), purge_fit (fit data dropped, the shape kept), tangents (start_tangent, end_tangent; left out: free of bend), tolerance (value), to_fit (fit points at its knots, the shape kept), add_control (at the spline's point nearest at, the shape kept), delete_control (index), elevate_order (value: the new order, the shape kept), move_control (index to at), weight (index, value), reverse, to_polyline (value: segments per knot span, 0 to 99; the spline's handle becomes the polyline's). Read the spline back with drafting_properties or drafting_query (fit, control, knots, weights, start_tangent, end_tangent, fit_tolerance, kinks).
 
-A command of [2D drafting › `drafting_edit_spline`](../topics/2d-drafting.md#drafting_edit_spline). Run as `{"cmd": "drafting_edit_spline", …}`.
+A command of [2D drafting › Edit Spline › `drafting_edit_spline`](../topics/2d-drafting.md#drafting_edit_spline). Run as `{"cmd": "drafting_edit_spline", …}`.
 
 ## Fields
 

@@ -93,7 +93,7 @@ uid, name, parameters, state, solved.
 - [Joints › The component that holds the picks](../topics/joints.md#the-component-that-holds-the-picks)
 - [Joints › Joint drags › Return to the rest value on release](../topics/joints.md#return-to-the-rest-value-on-release)
 - [Joints › Joints in library designs](../topics/joints.md#joints-in-library-designs)
-- [Joints and motion links named after their type](../topics/joints-and-motion-links-named-after-their-type.md)
+- [Joints named after their type](../topics/joints-named-after-their-type.md)
 - [Offsets measured from faces](../topics/offsets-measured-from-faces.md)
 - [Gap: joints of threaded ends](../topics/gap-joints-of-threaded-ends.md)
 - [Motion study keys for a flexible occurrence](../topics/motion-study-keys-for-a-flexible-occurrence.md)

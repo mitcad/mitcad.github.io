@@ -29,7 +29,7 @@ A command of [Appearances](../topics/appearances.md). Run as `{"cmd": "set_body_
 ## Also described in
 
 - [Bindings: values from expressions](../topics/bindings-values-from-expressions.md)
-- [Bodies › New bodies take their source's material and appearance](../topics/bodies.md#new-bodies-take-their-sources-material-and-appearance)
+- [Bodies › Material and appearance of new bodies](../topics/bodies.md#material-and-appearance-of-new-bodies)
 - [Import and export › .f3d import with the timeline › Appearances and materials of an .f3d file](../topics/import-and-export.md#appearances-and-materials-of-an-f3d-file)
 - [A filament's colour is its appearance](../topics/a-filaments-colour-is-its-appearance.md)
 - [Appearances › Appearances of faces](../topics/appearances.md#appearances-of-faces)

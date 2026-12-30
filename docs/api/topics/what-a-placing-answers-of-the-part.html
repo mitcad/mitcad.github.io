@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What a placing answers of the part – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.99.0</span></header>
+<main>
+<h1 id="what-a-placing-answers-of-the-part">What a placing answers of the part</h1>
+<p>The answers of <code>build_place</code>, <code>build_connect</code> and <code>build_panel</code> have <code>part</code>, the uid of the derived part, and <code>mounts</code>, the names of its mount frames, so that the next command can name them. In one command array a reference inside a text does it (core.md, <em>References within a command array</em>):</p>
+<pre><code class="language-json">[{&quot;cmd&quot;: &quot;build_place&quot;, &quot;as&quot;: &quot;a&quot;, &quot;part&quot;: {&quot;source&quot;: &quot;S1&quot;}, &quot;at&quot;: {&quot;point&quot;: [0, 0, 0]}, &quot;length&quot;: 600},
+ {&quot;cmd&quot;: &quot;build_place&quot;, &quot;part&quot;: {&quot;source&quot;: &quot;S1&quot;}, &quot;length&quot;: 300,
+  &quot;at&quot;: {&quot;occurrence&quot;: {&quot;ref&quot;: &quot;a.occurrence&quot;}, &quot;direction&quot;: [1, 0, 0],
+         &quot;geometry&quot;: {&quot;mount&quot;: {&quot;ref&quot;: &quot;&lt;a.part&gt;:mount(end_b)&quot;}}}}]</code></pre>
+<p>A placing that is cut to length, and its <code>build_preview</code>, also have <code>axis</code> (<code>{start, direction}</code>: the end that was placed and the way into the part) in the Build host's coordinates, as <code>at.point</code> is. A part <strong>lying</strong> on a plane or a face rests on it: <code>at.point</code> is on the plane, and the part's axis above it by half its section. Then <code>lifted</code> (<code>{distance, direction}</code>, mm) and <code>note</code>, in words, say so. To have the axis at a point, give the point that much lower.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.99.0.</footer>
+</body>
+</html>

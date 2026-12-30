@@ -2,7 +2,7 @@
 
 Gives whether the window asks before keeping a change that moves components off assembly constraints that hold now, and the constraint rows the last refused change would have moved off. Nothing changes.
 
-A query of [Asking before moving components off assembly constraints](../topics/asking-before-moving-components-off-assembly-constraints.md). Asked as `{"query": "constraint_question", …}`.
+A query of [Asking before moves off constraints](../topics/asking-before-moves-off-constraints.md). Asked as `{"query": "constraint_question", …}`.
 
 ## Fields
 
@@ -41,8 +41,8 @@ none
 → {"uid": "F6", "name": "Move2", …}
 ```
 
-The application tells the document to ask (app/COMMANDS.md, "Asking before moving components off assembly constraints") and shows the question; Continue sends `break_constraints`.
+The application tells the document to ask (app/COMMANDS.md, "Asking before moves off constraints") and shows the question; Continue sends `break_constraints`.
 
 ## Also described in
 
-- [Asking before moving components off assembly constraints](../topics/asking-before-moving-components-off-assembly-constraints.md)
+- [Asking before moves off constraints](../topics/asking-before-moves-off-constraints.md)

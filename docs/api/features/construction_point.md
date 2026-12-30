@@ -205,7 +205,7 @@ The panel: app/COMMANDS.md, Drag handles of construction points and Coordinate S
 
 #### Display size and Keep Screen Size
 
-How large the application draws a construction plane or axis is its display size ([Display size of construction planes and axes](../topics/visibility-and-display.md#display-size-of-construction-planes-and-axes), `set_datum_display_size`); where it is drawn without one is the `drawn` of the [datum queries](../topics/datum-queries-datums-and-datum.md). The size can be given with the feature, in the same undo step, and a plane or axis can be drawn at a size on the screen instead of in millimetres.
+How large the application draws a construction plane or axis is its display size ([Display size of planes and axes](../topics/visibility-and-display.md#display-size-of-planes-and-axes), `set_datum_display_size`); where it is drawn without one is the `drawn` of the [datum queries](../topics/datum-queries-datums-and-datum.md). The size can be given with the feature, in the same undo step, and a plane or axis can be drawn at a size on the screen instead of in millimetres.
 
 | Command | Fields | Result |
 |---|---|---|
@@ -234,7 +234,7 @@ Linked (`linked`), the sketch keeps a projection whose `source` is `{"datum": "F
 
 #### Construction planes moved into a component placed differently
 
-`move_to_component` with an existing `destination` ([Choosing an existing or new destination](../topics/moving-features-and-occurrences-between-components.md#choosing-an-existing-or-new-destination)) also takes construction planes when the destination is placed differently from the source: the plane is made again in the destination's coordinates and keeps its place and orientation in the design, its definition (an Offset Plane's distance, a plane through points or lines) and its parameters. Its origin datums (`"xy"`, `"x"`, `"origin"`, …) and fixed planes, axes and points become fixed ones where they were (`{"origin", "normal", "x_axis"}`, `{"origin", "direction"}`, `{"point"}`), a fixed plane's frame is moved along; construction features, faces, edges and sketches it is made from go with it (the move's dependency plan) or, held by other components, are read through its links. A sketch on such a plane moves with it and keeps its frame on the plane.
+`move_to_component` with an existing `destination` ([Choosing an existing or new destination](../topics/moving-items-between-components.md#choosing-an-existing-or-new-destination)) also takes construction planes when the destination is placed differently from the source: the plane is made again in the destination's coordinates and keeps its place and orientation in the design, its definition (an Offset Plane's distance, a plane through points or lines) and its parameters. Its origin datums (`"xy"`, `"x"`, `"origin"`, …) and fixed planes, axes and points become fixed ones where they were (`{"origin", "normal", "x_axis"}`, `{"origin", "direction"}`, `{"point"}`), a fixed plane's frame is moved along; construction features, faces, edges and sketches it is made from go with it (the move's dependency plan) or, held by other components, are read through its links. A sketch on such a plane moves with it and keeps its frame on the plane.
 
 What each definition keeps:
 

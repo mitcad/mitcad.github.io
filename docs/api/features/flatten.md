@@ -2,7 +2,7 @@
 
 Faces of a body laid flat as one net, for paper templates and models: a new surface body whose faces lie in one plane, one flat face `<feature>:flat(<face>)` for each source face, at its own size and…
 
-A feature definition of type `flatten` is the `def` of [add_feature](../commands/add_feature.md) and [edit_feature](../commands/edit_feature.md), and what the `feature` query gives; its section: [Surface Sweep: exact sides along a path's lines and arcs › flatten](../topics/surface-sweep-exact-sides-along-a-paths-lines-and-arcs.md#flatten).
+A feature definition of type `flatten` is the `def` of [add_feature](../commands/add_feature.md) and [edit_feature](../commands/edit_feature.md), and what the `feature` query gives; its section: [Surface Sweep: exact sides › flatten](../topics/surface-sweep-exact-sides.md#flatten).
 
 ## Fields
 

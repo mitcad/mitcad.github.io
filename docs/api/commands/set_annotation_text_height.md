@@ -2,7 +2,7 @@
 
 Sets the height of the annotations' texts in the design.
 
-A command of [Annotations' look: text height, Auto colour and placement › `set_annotation_text_height`](../topics/annotations-look-text-height-auto-colour-and-placement.md#set_annotation_text_height). Run as `{"cmd": "set_annotation_text_height", …}`.
+A command of [Annotations' height, colour and placement › `set_annotation_text_height`](../topics/annotations-height-colour-and-placement.md#set_annotation_text_height). Run as `{"cmd": "set_annotation_text_height", …}`.
 
 ## Fields
 
@@ -36,4 +36,4 @@ undo step `Annotation Text Height` (nothing to recompute), none when nothing cha
 
 ## Also described in
 
-- [Annotations' look: text height, Auto colour and placement](../topics/annotations-look-text-height-auto-colour-and-placement.md)
+- [Annotations' height, colour and placement](../topics/annotations-height-colour-and-placement.md)

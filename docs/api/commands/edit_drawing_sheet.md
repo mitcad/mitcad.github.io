@@ -52,7 +52,7 @@ drawing, sheet.
 - [Sheets](../topics/sheets.md)
 - [Sheets › Sheet sizes](../topics/sheets.md#sheet-sizes)
 - [Drawing templates and revisions](../topics/drawing-templates-and-revisions.md)
-- [Drawing templates and revisions › Templates without a frame or a title block](../topics/drawing-templates-and-revisions.md#templates-without-a-frame-or-a-title-block)
+- [Drawing templates and revisions › Templates without frame or title block](../topics/drawing-templates-and-revisions.md#templates-without-frame-or-title-block)
 - [Drawing templates and revisions › Import Template…: a template read from a file](../topics/drawing-templates-and-revisions.md#import-template-a-template-read-from-a-file)
 - [Drawing templates and revisions › Tests of templates and revisions](../topics/drawing-templates-and-revisions.md#tests-of-templates-and-revisions)
 - [How views are projected › Projected once, inside the command](../topics/how-views-are-projected.md#projected-once-inside-the-command)

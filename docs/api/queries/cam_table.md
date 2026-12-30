@@ -2,7 +2,7 @@
 
 Gives the table of a CAM setup's machine (T-slot table, grid plate with named holes, or a flat bed) in the setup's work coordinates, as the simulation draws it: at its known position on the machine, otherwise centered under the stock.
 
-A query of [CAM: tool shapes, holders, machine tables and fixtures](../topics/cam-tool-shapes-holders-machine-tables-and-fixtures.md). Asked as `{"query": "cam_table", …}`.
+A query of [CAM: tool shapes, holders and fixtures](../topics/cam-tool-shapes-holders-and-fixtures.md). Asked as `{"query": "cam_table", …}`.
 
 ## Fields
 

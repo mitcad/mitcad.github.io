@@ -2,7 +2,7 @@
 
 What holds for a sketch as a whole, beyond the lists its [definition](../topics/feature-definitions.md#sketch) stores: its evaluation and profile regions, the entities that stand for its axes and origin, the order of its items and its work steps, its closed loops, its length decimal places, when it stays shown, what an edit holds, and its curves written to a file.
 
-## Evaluation and profile regions of a sketch
+## Evaluation and profile regions
 
 Evaluation solves the sketch: an over- or inconsistently constrained sketch fails with the conflicting constraint ids; a solve that does not converge is tried again at a tolerance of 1e-7 of the sketch's size, so that fixed geometry that misses itself by rounding still solves. It then cuts the non-construction curves into profile regions: the faces of the planar arrangement, with islands as holes. Overlapping shapes split into separate regions, and curves on each other (a circle drawn twice) bound them once, the one with the lower id; a spline that follows a curve within a micron, a projected edge, replaces it: they are one edge.
 
@@ -10,7 +10,7 @@ A region reference whose key the changed sketch does not have means the regions 
 
 A file's `shapes` (rectangles and circles, an early form of the definition) are read as entities, constraints and dimensions with the same curve ids and parameters.
 
-## The sketch's axes and origin as entities
+## Sketch axes and origin as entities
 
 Constraints and dimensions refer to the sketch's own x and y axes and its origin through entities that stand for them, made on demand the first time something refers to them (`sketch.axis`):
 
@@ -63,7 +63,7 @@ The `sketch` query's `steps` lists them in the order they were made: each record
 
 `{"query": "sketch_loop", "sketch": "F1", "curve": "c3"}` answers `{"curves": ["c3", "c6", "c8", "c10"]}`: the curves of the smallest closed loop the curve bounds, each once, in the loop's order; what a double-click on the curve selects in the app (app/COMMANDS.md, "Chain selection by a double-click"). The curves of the picked one's kind (construction or not; never both, the sketch's axes and texts left out) are arranged as profile regions are: cut at their crossings, dangling and bridging pieces dropped. Of the regions whose outer loop runs along the curve, the one whose outer loop encloses the least area (its holes counted in) gives the loop, so it passes points where more than two curves meet: on a rectangle with a line leaving one corner, a side gives the four sides. `curves` is empty when the curve bounds no loop (that line, an open polyline), and for a point or an id the sketch's curves lack. The geometry is the `sketch` query's: the last evaluation's solve, else solved by the query, linked projections where their sources are; a sketch that does not solve is an error.
 
-## Sketch curves in loops and chains far from the origin
+## Loops and chains far from the origin
 
 - A profile of curves or a Boundary Surface loop: ends join and joins inside curves are found by it; the in-plane check allows ten times it.
 - A path pattern's sketch chain: a U with ends 10 mm apart 200 km away stays open.
@@ -94,7 +94,7 @@ The `document` query's `units` answers `sketch_length_decimals` (the places of t
 
 A new design starts with the application's preferences for new designs (Preferences: **Default sketch length decimal places** for each unit, **Trim trailing zeros from sketch lengths**, **Sketch angle decimal places**, **Trim trailing zeros from sketch angles**) as its initial state, not a change: no undo step, not modified. The bridge's `new_design_document_with(unit, preset, sketch_display)` makes it, and the projects' `new_design` takes the same object as `sketch_display`: an object of the file's fields above, each optional, a unit's places equal to 4 left out of the design; a field the version does not know, a key that is no length unit or places beyond 12 are refused in words.
 
-## Sketches kept shown for construction features
+## Sketches shown for construction
 
 - `All` (the default, and what a file's import, the CLI and scripts use): a planar sketch hides when its first consumer comes.
 - `None`: a shown sketch that gets its first consumer keeps its light bulb on, set in the command's undo step.
@@ -102,7 +102,7 @@ A new design starts with the application's preferences for new designs (Preferen
 
 With every choice, a sketch already hidden, by hand or as used, stays hidden; losing the last consumer of any kind shows it by default. The choice does not change which features use a sketch, the dependency checks or the Browser's grouping, and a preference change rewrites no light bulb.
 
-## A sketch edit's rolled-back results held
+## Rolled-back results held
 
 Edit Sketch (2D and 3D sketches, also a sketch of a component's occurrence) rolls the timeline back with `set_marker` and `hold_results` true: the results of the features before the move stay held while the marker is before where it was, and are released once a recompute brings the marker back there or past it (a `set_marker`, or the undo of the marker's move), or to the timeline's end when a feature went during the edit, with the memory cache trimmed to its budget at once. Held results are not dropped for the budget (nor by `clear_cache`), so the move back takes every feature nothing changed for from them: nothing is evaluated after an unchanged edit, whatever the budget, and the bodies keep their display meshes. A move forward or to where the marker is holds nothing; a failed or cancelled move keeps what was held before; Recompute All releases them. `hold_results` defaults to false: a marker moved by hand holds nothing, and the cache budget applies as usual. The answer is that of any `set_marker` (`recomputed`: the number of features evaluated, 0 for the move back after an unchanged edit; `error`); the undo step is the same "Move Timeline Marker".
 
@@ -137,6 +137,6 @@ The result is `{"path", "format": "iges", "curves": <count>, "units", "construct
 
 File › Export offers it with IGES and a design that has sketches: Source Bodies (the default) or Sketch, the sketch, and the file's Unit (app/COMMANDS.md). `mitcad-cli export-sketch <design> <sketch> <out.igs>` and the MCP server's export with `format` `iges` and `sketch` write it too.
 
-## Reported designs of sketch, sheet and pattern edits
+## Reported sketch, sheet and pattern edits
 
 Four reported designs are tested as they are, each in its folder under `MITCAD_MITCAD_REPORTED` (never committed; a test is skipped without it).

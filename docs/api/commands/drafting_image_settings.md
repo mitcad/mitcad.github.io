@@ -2,7 +2,7 @@
 
 Sets a drawing's image settings, one undo step: image_frame (IMAGEFRAME) 0 draws no frames, 1 frames shown and plotted, 2 shown and not plotted; underlay_snaps (PDFOSNAP) lets the object snaps find the PDF underlays' geometry.
 
-A command of [2D drafting › `drafting_underlay_layer`, `drafting_detach_image`, `drafting_image_settings`](../topics/2d-drafting.md#drafting_underlay_layer-drafting_detach_image-drafting_image_settings). Run as `{"cmd": "drafting_image_settings", …}`.
+A command of [2D drafting › Images and PDF underlays › `drafting_underlay_layer`, `drafting_detach_image`, `drafting_image_settings`](../topics/2d-drafting.md#drafting_underlay_layer-drafting_detach_image-drafting_image_settings). Run as `{"cmd": "drafting_image_settings", …}`.
 
 ## Fields
 

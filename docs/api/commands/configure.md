@@ -55,7 +55,7 @@ The `configure` query takes one of its three forms: `library` with `component` o
 - [Options of inserted components › Which components have options](../topics/options-of-inserted-components.md#which-components-have-options)
 - [Components and occurrences › Component commands and queries › Inserting with options, and through MCP](../topics/components-and-occurrences.md#inserting-with-options-and-through-mcp)
 - [Joints › Joints in library designs › Joints of library designs with options](../topics/joints.md#joints-of-library-designs-with-options)
-- [A whole design linked with its components › Options of a linked tree](../topics/a-whole-design-linked-with-its-components.md#options-of-a-linked-tree)
+- [A design linked with its components › Options of a linked tree](../topics/a-design-linked-with-its-components.md#options-of-a-linked-tree)
 - [Component libraries › Configuration tables](../topics/component-libraries.md#configuration-tables)
 - [Component libraries › Library parts](../topics/component-libraries.md#library-parts)
 - [Component libraries › Parts cut to length](../topics/component-libraries.md#parts-cut-to-length)

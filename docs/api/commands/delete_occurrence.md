@@ -23,18 +23,19 @@ A command of [Components and occurrences › Component commands and queries](../
 
 deleted (features); notices for the cut-scope exclusions it dropped.
 
-`deleted`: features; `notices` for the cut-scope exclusions it dropped. What a joint that goes with it placed stays where it is, a move of it on the timeline taken into account
+`deleted`: features; `notices` for the cut-scope exclusions it dropped. What a joint that goes with it placed stays where it is, with what is joined to it, a move of it on the timeline taken into account ([What stays when a joint goes](../topics/components-and-occurrences.md#occurrences-and-placements-in-commands))
 
 ## Also described in
 
 - [Commands › Timeline and parameters](../topics/commands.md#timeline-and-parameters)
 - [Feature definitions › Assembly scope for Extrude Cut](../topics/feature-definitions.md#assembly-scope-for-extrude-cut)
-- [Splits › Mirrored components of asymmetric components](../topics/splits.md#mirrored-components-of-asymmetric-components)
+- [Splits › Mirrored asymmetric components](../topics/splits.md#mirrored-asymmetric-components)
 - [Components and occurrences](../topics/components-and-occurrences.md)
 - [Components and occurrences › Component commands and queries › Occurrences and placements in commands](../topics/components-and-occurrences.md#occurrences-and-placements-in-commands)
-- [Datums and patterns of components in an assembly › Release a copy from its pattern](../topics/datums-and-patterns-of-components-in-an-assembly.md#release-a-copy-from-its-pattern)
+- [Assembly datums and patterns › Release a copy from its pattern](../topics/assembly-datums-and-patterns.md#release-a-copy-from-its-pattern)
 - [Joints › Joint commands and queries](../topics/joints.md#joint-commands-and-queries)
 - [Assembly constraints › How constraint sets recompute](../topics/assembly-constraints.md#how-constraint-sets-recompute)
 - [Rigid groups › How rigid groups hold](../topics/rigid-groups.md#how-rigid-groups-hold)
 - [Flexible subassemblies › Free parts of a flexible occurrence](../topics/flexible-subassemblies.md#free-parts-of-a-flexible-occurrence)
 - [BUILD: profile assemblies › Joint conditions](../topics/build-profile-assemblies.md#joint-conditions)
+- [Deleting Build operations](../topics/deleting-build-operations.md)

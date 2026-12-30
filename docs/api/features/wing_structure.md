@@ -2,7 +2,7 @@
 
 `wing_structure` makes the ribs and the spars of an earlier `wing` of the same component, to its shape.
 
-A feature definition of type `wing_structure` is the `def` of [add_feature](../commands/add_feature.md) and [edit_feature](../commands/edit_feature.md), and what the `feature` query gives; its section: [Wing Structure: ribs and spars made to a wing](../topics/wing-structure-ribs-and-spars-made-to-a-wing.md).
+A feature definition of type `wing_structure` is the `def` of [add_feature](../commands/add_feature.md) and [edit_feature](../commands/edit_feature.md), and what the `feature` query gives; its section: [Wing Structure: ribs and spars](../topics/wing-structure-ribs-and-spars.md).
 
 ## Fields
 
@@ -89,13 +89,14 @@ The section below describes its fields.
 | `sides` | of a wing with both halves: `both` (left out), `first` or `mirrored` |
 | `source_use` | `reference` (left out): the wing is only the shape, and its bodies are left out of mass, parts lists and every output that names no bodies. `physical`: they count as any body |
 | `skin` | `upper_allowance`, `lower_allowance`: room for a skin, square to the wing's surfaces; left out: none |
-| `ribs` | [rib groups](../topics/wing-structure-ribs-and-spars-made-to-a-wing.md#rib-groups) |
-| `overrides` | [single ribs' own values](../topics/wing-structure-ribs-and-spars-made-to-a-wing.md#overrides-of-single-ribs) |
-| `spars` | [spars](../topics/wing-structure-ribs-and-spars-made-to-a-wing.md#spars-and-their-openings) |
+| `ribs` | [rib groups](../topics/wing-structure-ribs-and-spars.md#rib-groups) |
+| `overrides` | [single ribs' own values](../topics/wing-structure-ribs-and-spars.md#overrides-of-single-ribs) |
+| `spars` | [spars](../topics/wing-structure-ribs-and-spars.md#spars-and-their-openings) |
 | `minimum_material` | what an opening leaves to the rib's edge or to another opening at least before that is a warning; left out: 2 mm |
 | `output` | `bodies` (left out), `components` (a component for each body) or `joined` (what touches is one solid) |
+| `edges`, `skins`, `lightening`, `joints`, `controls` | [edge stock, skins, lightening openings, joints and control surfaces](../topics/wing-edges-skins-joints.md); left out: none |
 
-A structure has at least one rib group or spar. Every length, angle and share is a value (a number, an expression or a parameter); a `_ratio` also takes a percentage. The slots are named by the ids, never by the place in a list: `ribs[r1].thickness`, `ribs[r1].distribution.spacing`, `overrides[r1:root].thickness`, `overrides[r1:p1.3/6/root-p1].thickness` (with the rib's `of` and `between`), `spars[s1].section.diameter`, `spars[s1].start.chord_ratio`, `skin.upper_allowance`.
+A structure has at least one rib group, spar, edge member, skin, joint or control surface. A group also has `grain`, how the fibers of its sheet run (`chord`, left out, `span` or `diagonal`). Every length, angle and share is a value (a number, an expression or a parameter); a `_ratio` also takes a percentage. The slots are named by the ids, never by the place in a list: `ribs[r1].thickness`, `ribs[r1].distribution.spacing`, `overrides[r1:root].thickness`, `overrides[r1:p1.3/6/root-p1].thickness` (with the rib's `of` and `between`), `spars[s1].section.diameter`, `spars[s1].start.chord_ratio`, `skin.upper_allowance`.
 
 ### Rib groups
 
@@ -108,7 +109,7 @@ A structure has at least one rib group or spar. Every length, angle and share is
 | `root_rib`, `tip_rib`, `boundary_ribs` | whether the ends and the panels' shared stations have a rib; left out: true |
 | `doubled` | the ends with two ribs: `root`, `tip` or a section's id for the station outside it; `double_gap` is left between them |
 | `start_offset`, `end_offset` | how far from its ends the ribs start and end |
-| `exclude` | ribs left out, by their keys without the group: `"p1.3"`; stored with their [places](../topics/wing-structure-ribs-and-spars-made-to-a-wing.md#overrides-of-single-ribs), `{"rib": "p1.3", "of": 6, …}` |
+| `exclude` | ribs left out, by their keys without the group: `"p1.3"`; stored with their [places](../topics/wing-structure-ribs-and-spars.md#overrides-of-single-ribs), `{"rib": "p1.3", "of": 6, …}` |
 | `extra` | more ribs: `id` (`x1` to `x389`), `panel` and `distance` from its inner end, or `ratio` of its span |
 | `thickness` | of the ribs. A rib is centered on its place; those of the root and the tip lie inside the wing. With both halves the root's is one, centered on the root's plane, unless doubled |
 | `material` | a material's id |
@@ -167,9 +168,15 @@ A straight spar stays straight: when it leaves the wing, that is a warning. A fl
 
 - **Bodies** have numbers made of what they are, so that names, materials and later features stay with their rib when others come and go. `ribs[].body` and `spars[].members[].body` of `wing_structure_info` give them: `F2.b1000000` is the root rib of `r1`, `F2.b1001003` its rib `p1.3`, `F2.b1000` the spar `s1`. A joined structure is `F2.b0`.
 - **Names** follow the definition until you rename a body: Rib 4, Main Spar, Main Spar Panel 2, Rib 4 (mirrored). They are in the body folders Wing Structure1 Ribs and Wing Structure1 Spars.
-- **Materials**: the body's own (`set_body_material`), else the override's, else the group's or the spar's, else what any body has. The built-in ones have typical densities ([Built-in materials](../topics/materials.md#built-in-materials)).
+- **Materials**: the body's own (`set_body_material`), else the override's, else the group's or the spar's, else what any body has. A design that links this one gives its ribs and spars the same. The built-in ones have typical densities ([Built-in materials](../topics/materials.md#built-in-materials)).
 - **`components`**: each body is a component's, kept in step with the structure in the same undo step. An edit that would remove a component with features, components or drawings of its own is refused.
 - **The reference wing** is left out of `properties` without `bodies`, of parts lists, exports and prints that name no bodies; such an answer has `left_out`, each with `body`, `name`, `reason`, `"reference": true` and `reference_of`, the structure's name when it is in this design. An export of the visible bodies, or of an occurrence, lists a wing that is among those alone. `save_as_single_body` and a pack's component files list it too, and a URDF package in `skipped`. In `bodies` and `instances` it has `reference` and `reference_of`. Packs, title blocks, purge volumes, the build volume, analyses and CAM setups that name no bodies, contact sets and a cable's obstacles leave it out as well. A component picked as a whole stands for its other bodies, and for the wing when it places nothing else. Named, it is measured and written; a body item puts it on a print plate, where it is printed and analysed. A design that links this one takes it as a reference too. A copy of it (pasted, Move/Copy with Copy, a Mirror or a pattern of bodies) is a reference when the same command copies a body of its structure too, and a body as any other alone.
+
+#### A structure in studies and formulas
+
+An aircraft study takes its wing's shape from a Wing or a Wing Structure by `surfaces[].wing` ([an aircraft linked to its wing](../topics/linked-wings.md)): the outer shape also of open ribs, the structure's ailerons and flaps, and the mass of its parts, each once. `wing_structure_comparison` tells whether two structures have the same outer shape and how their ribs, spars, volume, mass, center of gravity and inertia differ.
+
+The number of ribs, the length of the spars, the volume, the mass and the center of gravity are values of a [Measured Parameter](../topics/feature-definitions.md#a-wings-values) for later features' formulas. The wing and the structure themselves cannot use them.
 
 ### What does not fit
 

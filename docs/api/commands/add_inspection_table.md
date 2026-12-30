@@ -2,7 +2,7 @@
 
 Inspection Table: one row per inspection balloon of the drawing, on whatever sheet: its item, name, dimension, tolerance, fiducials, and blank cells to fill in by hand (fields of the exported PDF's form), with a final sign-off row. Starts with the format its sheet's template keeps. One undo step.
 
-A command of [Inspection balloons, fiducials and inspection tables](../topics/inspection-balloons-fiducials-and-inspection-tables.md). Run as `{"cmd": "add_inspection_table", …}`.
+A command of [Inspection balloons and tables](../topics/inspection-balloons-and-tables.md). Run as `{"cmd": "add_inspection_table", …}`.
 
 ## Fields
 
@@ -13,7 +13,7 @@ A command of [Inspection balloons, fiducials and inspection tables](../topics/in
 | `own_columns` | array of string |  |  | no | The names of its own columns |
 | `sheet` | integer |  | `0` | no | The sheet by its index |
 | `sign_off` | boolean |  | `true` | no | The final sign-off row: Serial Number, Purchase Order, Company Name, Signatory, Date-Time, Signature |
-| `table` | object |  |  | no | Its settings: columns (item, name, dimension, tolerance, fiducial, inspected_value, inspection_date, inspector, own:<name>), sort, descending, title, column_formats, row_height, header_row, header_style, split_rows, dock (model_reference {"section": "Inspection balloons, fiducials and inspection tables"}) |
+| `table` | object |  |  | no | Its settings: columns (item, name, dimension, tolerance, fiducial, inspected_value, inspection_date, inspector, own:<name>), sort, descending, title, column_formats, row_height, header_row, header_style, split_rows, dock (model_reference {"section": "Inspection balloons and tables"}) |
 
 ## Example
 
@@ -51,4 +51,4 @@ drawing, annotation.
 
 ## Also described in
 
-- [Inspection balloons, fiducials and inspection tables](../topics/inspection-balloons-fiducials-and-inspection-tables.md)
+- [Inspection balloons and tables](../topics/inspection-balloons-and-tables.md)

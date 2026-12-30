@@ -7,16 +7,16 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.98.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.99.0</span></header>
 <main>
 <h1 id="sketch-fillet-on-a-mirrored-arc">Sketch Fillet on a mirrored arc</h1>
 <p><code>sketch.fillet</code> at a corner of a circular arc that a <code>symmetric</code> of the whole curve ties to another arc (as <code>sketch.mirror</code> ties a copied arc, or such a constraint added directly, also one of the ends only) rounds only the picked corner:</p>
 <ul>
 <li>Before the arc's end moves to the fillet, the symmetry moves to a new construction arc along the arc's old extent (its <strong>full side</strong>: the same centre and the old ends), as <code>sketch.trim</code> and <code>sketch.extend</code> do (<code>whole_full_side</code>). The symmetry keeps its strength (<code>radii</code>, <code>centres</code>). So the other arc keeps its ends where they were, joined to its neighbours, and its own corners can be rounded in turn, by curves or by corner points, one after another in either order or all at once.</li>
-<li>Either arc of the pair, and either arc of a line–arc or arc–arc corner, is handled; a line's symmetry already moved to the line's full side (<a href="../topics/sketch-commands.html#sketch-chamfer-and-fillet-keep-midpoints-and-equal-lengths">Sketch Chamfer and Fillet keep midpoints and equal lengths</a>).</li>
+<li>Either arc of the pair, and either arc of a line–arc or arc–arc corner, is handled; a line's symmetry already moved to the line's full side (<a href="../topics/sketch-commands.html#sketch-chamfer-and-fillet-keep-midpoints">Sketch Chamfer and Fillet keep midpoints</a>).</li>
 <li>The old corner stays as a point on the arc's circle. While the arc and its full side still share the arc's other end, the full side holds the corner there; the point-on-curve that a fillet of an arc otherwise adds is left out, as it would repeat that. A fillet at the arc's other end adds it, which ties the arc to the full side's circle.</li>
 <li>The sketch solves with no new conflict or repeat and the freedom it had; a later dimension change still moves both arcs together. Each fillet is one undo step.</li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.98.0.</footer>
+<footer>Generated from the sources of MitCad 0.99.0.</footer>
 </body>
 </html>

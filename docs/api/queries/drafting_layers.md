@@ -2,7 +2,7 @@
 
 Lists a drawing's 2D drafting layers with their colors, line types, line weights, transparency, states and entity counts, the current layer, the saved layer states, the loaded and loadable line types, the standard line weights and the line display; for a viewport also its own frozen layers.
 
-A query of [2D drafting › `drafting_layers`](../topics/2d-drafting.md#drafting_layers). Asked as `{"query": "drafting_layers", …}`.
+A query of [2D drafting › Layers, line types and the Properties palette › `drafting_layers`](../topics/2d-drafting.md#drafting_layers). Asked as `{"query": "drafting_layers", …}`.
 
 ## Fields
 
@@ -29,5 +29,5 @@ The reference's text below describes its fields.
 
 ## Also described in
 
-- [2D drafting › `drafting_load_linetype`](../topics/2d-drafting.md#drafting_load_linetype)
-- [2D drafting: what new entities take, the drawing panel's defaults](../topics/2d-drafting-what-new-entities-take-the-drawing-panels-defaults.md)
+- [2D drafting › Layers, line types and the Properties palette › `drafting_load_linetype`](../topics/2d-drafting.md#drafting_load_linetype)
+- [2D drafting: defaults of new entities](../topics/2d-drafting-defaults-of-new-entities.md)

@@ -22,3 +22,7 @@ A command of [Simulation studies](../topics/simulation-studies.md). Run as `{"cm
 ## Result
 
 undo step `Delete Bracket`
+
+## Also described in
+
+- [Simulation studies](../topics/simulation-studies.md)

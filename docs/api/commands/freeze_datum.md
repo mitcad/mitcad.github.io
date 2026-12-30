@@ -2,7 +2,7 @@
 
 Freeze in Place: a construction plane, axis or point that references other components' geometry is fixed where it is now and keeps no reference to them, so it stays when they are deleted. One undo step.
 
-A command of [Datums and patterns of components in an assembly › Freeze a datum in place](../topics/datums-and-patterns-of-components-in-an-assembly.md#freeze-a-datum-in-place). Run as `{"cmd": "freeze_datum", …}`.
+A command of [Assembly datums and patterns › Freeze a datum in place](../topics/assembly-datums-and-patterns.md#freeze-a-datum-in-place). Run as `{"cmd": "freeze_datum", …}`.
 
 ## Fields
 
@@ -33,4 +33,4 @@ feature.
 
 ## Also described in
 
-- [Datums and patterns of components in an assembly › Freeze a datum in place](../topics/datums-and-patterns-of-components-in-an-assembly.md#freeze-a-datum-in-place)
+- [Assembly datums and patterns › Freeze a datum in place](../topics/assembly-datums-and-patterns.md#freeze-a-datum-in-place)

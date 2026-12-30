@@ -2,7 +2,7 @@
 
 Lists the nuts, screws and washers of the slot connectors that touch each other, their connector or other fasteners, with how far they overlap in mm.
 
-A query of [A sketch's region as a profile's section › A connector's fasteners keep clear of each other](../topics/a-sketchs-region-as-a-profiles-section.md#a-connectors-fasteners-keep-clear-of-each-other). Asked as `{"query": "build_clashes", …}`.
+A query of [A sketch's region as a profile's section › Connector fasteners kept clear](../topics/a-sketchs-region-as-a-profiles-section.md#connector-fasteners-kept-clear). Asked as `{"query": "build_clashes", …}`.
 
 ## Fields
 

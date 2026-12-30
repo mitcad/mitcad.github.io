@@ -2,7 +2,7 @@
 
 Pastes a drafting clip (from the drafting_copy query, the clipboard a drafting_command_line copy gave, or a sketch_fragment's clip) into a 2D sketch through the sketch's own DXF import, as one undo step: lines, polylines, circles, arcs, ellipses, splines, points and texts, block references broken into their blocks' entities, scaled to millimeters; an entity marked MITCAD_SKETCH (as drafting_from_sketch marks a sketch's) as construction geometry or a center line, whatever its layer; hatches, dimensions, leaders and the like left out and counted.
 
-A command of [2D drafting › `drafting_to_sketch`](../topics/2d-drafting.md#drafting_to_sketch). Run as `{"cmd": "drafting_to_sketch", …}`.
+A command of [2D drafting › Sketch interop › `drafting_to_sketch`](../topics/2d-drafting.md#drafting_to_sketch). Run as `{"cmd": "drafting_to_sketch", …}`.
 
 ## Fields
 

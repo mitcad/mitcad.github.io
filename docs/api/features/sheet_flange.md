@@ -88,7 +88,7 @@ The optional fields are left out of a saved definition when not used (`run`, `re
 | `body`, `boundary` | The sheet body and the straight free edge the flange is on. |
 | `angle` | The signed bend angle, nonzero, less than a full turn either way. |
 | `length` | `{"mode", "value"}`: `tangent`, `inner`, `outer`, `outer_tangent`; `to` for a picked end. |
-| `position` | `bend_line` (the default), `inside`, `outside`, `side_tangent`, `edge`. |
+| `position` | `bend_line` (the default), `inside`, `outside`, `side_tangent`, `edge`. A Fold's `bend_end` is refused. |
 | `radius` | The inside radius in place of the rules'. |
 | `offsets`, `width` | `{"start", "end"}`, or `{"type": "middle", "before", "after", "root"?}` / `{"type": "between", …}`. |
 | `relief` | The bend relief in place of the rules' `bend_relief`. |

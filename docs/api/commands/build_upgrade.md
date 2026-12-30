@@ -32,4 +32,4 @@ upgraded, count (and warnings and clashes when their fasteners touch). model_ref
 - [BUILD: profile assemblies › Classes](../topics/build-profile-assemblies.md#classes)
 - [BUILD: profile assemblies › A connector's fasteners in its holes](../topics/build-profile-assemblies.md#a-connectors-fasteners-in-its-holes)
 - [BUILD: profile assemblies › A connector's side and slot: Flip and Slot](../topics/build-profile-assemblies.md#a-connectors-side-and-slot-flip-and-slot)
-- [A sketch's region as a profile's section › A connector's fasteners keep clear of each other](../topics/a-sketchs-region-as-a-profiles-section.md#a-connectors-fasteners-keep-clear-of-each-other)
+- [A sketch's region as a profile's section › Connector fasteners kept clear](../topics/a-sketchs-region-as-a-profiles-section.md#connector-fasteners-kept-clear)

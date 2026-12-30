@@ -46,8 +46,8 @@ A command of [Materials](../topics/materials.md). Run as `{"cmd": "set_body_mate
 ## Also described in
 
 - [Bindings: values from expressions](../topics/bindings-values-from-expressions.md)
-- [Bodies › New bodies take their source's material and appearance](../topics/bodies.md#new-bodies-take-their-sources-material-and-appearance)
-- [Wing Structure: ribs and spars made to a wing › Bodies, components and materials](../topics/wing-structure-ribs-and-spars-made-to-a-wing.md#bodies-components-and-materials)
+- [Bodies › Material and appearance of new bodies](../topics/bodies.md#material-and-appearance-of-new-bodies)
+- [Wing Structure: ribs and spars › Bodies, components and materials](../topics/wing-structure-ribs-and-spars.md#bodies-components-and-materials)
 - [Component libraries › Materials of inserted components](../topics/component-libraries.md#materials-of-inserted-components)
 - [Import and export › .f3d import with the timeline › Appearances and materials of an .f3d file](../topics/import-and-export.md#appearances-and-materials-of-an-f3d-file)
 - [CAM: the stock is a material of the design](../topics/cam-the-stock-is-a-material-of-the-design.md)

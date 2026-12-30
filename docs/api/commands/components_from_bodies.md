@@ -33,4 +33,4 @@ components (feature, component, name each).
 - [Gear Drive](../topics/gear-drive.md)
 - [Components and occurrences](../topics/components-and-occurrences.md)
 - [Components and occurrences › Component features: component_from_bodies, capture_position](../topics/components-and-occurrences.md#component-features-component_from_bodies-capture_position)
-- [Moving features and occurrences between components](../topics/moving-features-and-occurrences-between-components.md)
+- [Moving items between components](../topics/moving-items-between-components.md)

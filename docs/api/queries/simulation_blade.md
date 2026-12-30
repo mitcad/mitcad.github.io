@@ -2,7 +2,7 @@
 
 Gives the blades MitCad finds on a propeller study's bodies, before any solve: their count, the diameter, where the blades begin, the axis and the direction of rotation, and by radius the chord, the twist, the thickness and the section's outline, with what to check in words.
 
-A query of [Simulation studies: propeller performance](../topics/simulation-studies-propeller-performance.md). Asked as `{"query": "simulation_blade", …}`.
+A query of [Simulation: propeller performance](../topics/simulation-propeller-performance.md). Asked as `{"query": "simulation_blade", …}`.
 
 ## Fields
 
@@ -90,3 +90,7 @@ Neither names faces or takes a coordinate system. Studies with beams or shells a
 **Method.** Blade element momentum theory: at each radius one equation in the inflow angle, with the losses at tip and hub, solved in a bracket, standing still as in flight. Each section's lift and drag over every angle come from its own outline (thin airfoil theory, a drag and a highest lift fitted to wind tunnel tests of airfoils, a flat plate's past stall), with the delay of stall by the rotation and the air's compressibility.
 
 Limits, also in `limits`: an estimate for an open propeller with the wind straight along its axis, thrust and shaft power mostly within 30 % of twelve measured model propellers of 9 in, at some points about 35 % off, so leave a margin when choosing a motor; blades swept back in their plane counted as straight ones (thrust about 5 % too high with tips swept by 45 degrees); rigid blades; nothing behind or in front of the propeller; no ducts, propellers behind each other, wind from the side, descent into the propeller's own wake, noise or water. Blade tips faster than 0.7 times the speed of sound are refused.
+
+## Also described in
+
+- [Propeller: a hub and equal blades › A propeller in a propeller study](../topics/propeller-a-hub-and-equal-blades.md#a-propeller-in-a-propeller-study)

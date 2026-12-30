@@ -2,7 +2,7 @@
 
 Unites, subtracts or intersects regions, one undo step, also regions that touch or overlap along edges: the result goes into the first region of handles (its handle and properties), the others are erased. union and intersect take two regions or more; subtract takes the regions to subtract from in handles and those to take away in subtract. Another entity, a region whose shape MitCad cannot read and an empty result are refused, nothing changed.
 
-A command of [2D drafting › `drafting_region_boolean`](../topics/2d-drafting.md#drafting_region_boolean). Run as `{"cmd": "drafting_region_boolean", …}`.
+A command of [2D drafting › Drafting regions › `drafting_region_boolean`](../topics/2d-drafting.md#drafting_region_boolean). Run as `{"cmd": "drafting_region_boolean", …}`.
 
 ## Fields
 

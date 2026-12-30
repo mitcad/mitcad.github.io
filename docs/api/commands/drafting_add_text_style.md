@@ -2,7 +2,7 @@
 
 Adds a text style to a drawing's 2D drafting as Standard is: the sheets' font, each text's own height, width factor 1, upright, in one undo step. A name is refused when empty, with one of < > / \ " : ; ? * | , = ` or another style's (without case).
 
-A command of [2D drafting › `drafting_add_text_style`](../topics/2d-drafting.md#drafting_add_text_style). Run as `{"cmd": "drafting_add_text_style", …}`.
+A command of [2D drafting › Texts, multileaders, tables and text styles › `drafting_add_text_style`](../topics/2d-drafting.md#drafting_add_text_style). Run as `{"cmd": "drafting_add_text_style", …}`.
 
 ## Fields
 

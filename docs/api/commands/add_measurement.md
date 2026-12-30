@@ -68,4 +68,4 @@ The kinds (`kind`) and the picks they take:
 - [Measurement objects](../topics/measurement-objects.md)
 - [Annotations](../topics/annotations.md)
 - [Annotations › `add_annotation`](../topics/annotations.md#add_annotation)
-- [Annotations' look: text height, Auto colour and placement](../topics/annotations-look-text-height-auto-colour-and-placement.md)
+- [Annotations' height, colour and placement](../topics/annotations-height-colour-and-placement.md)

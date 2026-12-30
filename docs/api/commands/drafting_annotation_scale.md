@@ -2,7 +2,7 @@
 
 Sets a drawing's current annotation scale ($CANNOSCALE) in one undo step: a scale of its scale list, by name or ratio. New text, dimensions, leaders, hatches and block references of an annotative style or block take it, and the model space's own view shows their representations at it.
 
-A command of [2D drafting › `drafting_annotation_scale`](../topics/2d-drafting.md#drafting_annotation_scale). Run as `{"cmd": "drafting_annotation_scale", …}`.
+A command of [2D drafting › Annotation scaling › `drafting_annotation_scale`](../topics/2d-drafting.md#drafting_annotation_scale). Run as `{"cmd": "drafting_annotation_scale", …}`.
 
 ## Fields
 
@@ -39,4 +39,4 @@ drawing, scales, current, own_list.
 
 ## Also described in
 
-- [2D drafting › `drafting_scale_list`](../topics/2d-drafting.md#drafting_scale_list)
+- [2D drafting › Annotation scaling › `drafting_scale_list`](../topics/2d-drafting.md#drafting_scale_list)

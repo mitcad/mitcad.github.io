@@ -11,7 +11,7 @@ A feature that leaves a body in several pieces (a Cut or Intersect of `extrude`,
 - A remembered piece that no piece matches is not made: its id goes to no other piece, and new pieces get new ids. `remove_body` passes such a body by with a warning (`body F4.b1 is a piece Extrude2 no longer makes (its pieces changed): nothing to remove`); any other feature that names it fails with the same words. A piece like it that comes back gets the id again.
 - A body left whole that never was in pieces is not remembered: when a later edit splits it, its pieces come in geometric order as the first time. Pieces the geometry kernel cannot measure (no volume) also come in geometric order.
 - Sheet-metal cuts (`sheet_cut`) keep the geometric order.
-- A `split_body` by a single plane also matches the pieces by their sides of the plane ([Split Body's pieces by the sides of its plane](../topics/splits.md#split-bodys-pieces-by-the-sides-of-its-plane)).
+- A `split_body` by a single plane also matches the pieces by their sides of the plane ([Split Body's pieces by side](../topics/splits.md#split-bodys-pieces-by-side)).
 
 What a feature remembers is saved with it in the design file, so a design opens with the ids it was saved with:
 
@@ -24,7 +24,7 @@ What a feature remembers is saved with it in the design file, so a design opens 
 
 `body` is the body split (`pass` numbers the splits of one body when the feature splits it more than once, as a pattern's copies do), `size` the diagonal of the pieces' bounding box (mm), each piece's `volume` (mm³) and `centre` (mm, in its component's coordinates), and `gone` for a piece the last evaluation did not make. A file without `split_pieces` opens in geometric order and takes it on its first recompute. The document takes what each evaluation remembers without an undo step; it is an input of the feature's evaluation like a parameter, and a result fits both what it was evaluated with and what it leaves, so the recompute cache and the result store reuse results.
 
-## Split Body's pieces by the sides of its plane
+## Split Body's pieces by side
 
 A `split_body` whose tool is a single plane (no `more_tools`) gives its pieces their ids as [Body ids of a split's pieces](../topics/splits.md#body-ids-of-a-splits-pieces) says, and also by the side of the plane each piece lies on (front along the plane's normal, judged by the piece's centre of mass), so that a piece keeps its id however much its size changes: a 40 x 50 x 30 mm box split by the xy plane keeps its lower piece as the box's body and its upper piece as `F3.b0` when its length becomes 20 mm (each piece 2.5 times smaller, beyond the factor of two of the matching by measures) and 50 mm again, and a `shell` of the upper piece at the cut face (`F3:split`) keeps building.
 
@@ -58,7 +58,7 @@ Curves that bound regions cut as the regions' edges and are not lengthened, with
 
 `split_for_bed` cuts a body larger than the printer's bed into pieces with connectors (`connector`: `pins`, `dovetail` or `none`): see split-for-bed.md. The body is laid on the bed by its print orientation first ([A body's print orientation](../topics/a-bodys-print-orientation.md)); its pieces and pins take it as a direction, so the plates and the 3D print export lay them the same way. A body without one splits as it lies in the design (−Z down).
 
-## Mirrored components of asymmetric components
+## Mirrored asymmetric components
 
 ```json
 {"type": "mirror", "objects": {"type": "components", "occurrences": ["O1"]},

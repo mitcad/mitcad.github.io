@@ -2,7 +2,7 @@
 
 Layer Match: moves entities of a drawing's model space, or with sheet of that sheet's paper space, onto a layer given by name or handle, or onto another entity's layer, in one undo step. Entities on a locked layer are refused.
 
-A command of [2D drafting › `drafting_match_layer`](../topics/2d-drafting.md#drafting_match_layer). Run as `{"cmd": "drafting_match_layer", …}`.
+A command of [2D drafting › Layers, line types and the Properties palette › `drafting_match_layer`](../topics/2d-drafting.md#drafting_match_layer). Run as `{"cmd": "drafting_match_layer", …}`.
 
 ## Fields
 

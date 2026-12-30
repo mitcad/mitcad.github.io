@@ -81,7 +81,7 @@ A body in CNC setups is checked with those setups' directions and machine only. 
 {"cmd": "add_analysis", "def": {"type": "manufacturing", "bodies": ["F3.b0"], "limits": {"hole_to_bend": 5}}}
 ```
 
-As an [interference check](../topics/interference.md#interference-checks-kept-in-the-document) it is not drawn, so `visible` cannot be set; the query with its `name` gives the results of the design as it is now.
+As an [interference check](../topics/interference.md#kept-interference-checks) it is not drawn, so `visible` cannot be set; the query with its `name` gives the results of the design as it is now.
 
 In the live server the query is a [model job](../topics/long-live-queries-as-model-jobs.md) with its progress and Cancel, unless `check` is `false`. The findings of a component are kept by all they depend on (its bodies, limits, method and what they come from), so that a component that did not change is not worked out again. A Cancel also stops the kernel inside its operations, and nothing of the component it stopped in is kept.
 

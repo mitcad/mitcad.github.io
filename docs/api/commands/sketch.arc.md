@@ -55,8 +55,8 @@ Notes: `tangent` adds a tangent constraint; `normal` leaves `from` square to its
 
 ## Also described in
 
-- [References between the entries of a command array](../topics/references-between-the-entries-of-a-command-array.md)
+- [References within a command array](../topics/references-within-a-command-array.md)
 - [Point coordinates as expressions](../topics/point-coordinates-as-expressions.md)
 - [Sketch commands › Midpoint lines and normal arcs](../topics/sketch-commands.md#midpoint-lines-and-normal-arcs)
-- [Tangent arcs from a point where curves meet](../topics/tangent-arcs-from-a-point-where-curves-meet.md)
-- [Tangent arcs from partway along a curve](../topics/tangent-arcs-from-partway-along-a-curve.md)
+- [Tangent arcs from a shared point](../topics/tangent-arcs-from-a-shared-point.md)
+- [Tangent arcs from inside a curve](../topics/tangent-arcs-from-inside-a-curve.md)

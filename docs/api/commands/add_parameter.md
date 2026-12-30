@@ -75,7 +75,7 @@ A command of [Commands › Timeline and parameters](../topics/commands.md#timeli
 - [Values › Formulas in the style of spreadsheets](../topics/values.md#formulas-in-the-style-of-spreadsheets)
 - [Values › Refused expressions in words](../topics/values.md#refused-expressions-in-words)
 - [Commands › Timeline and parameters](../topics/commands.md#timeline-and-parameters)
-- [References between the entries of a command array](../topics/references-between-the-entries-of-a-command-array.md)
+- [References within a command array](../topics/references-within-a-command-array.md)
 - [Parameters › Parameter limits](../topics/parameters.md#parameter-limits)
 - [Parameters › Allowed values](../topics/parameters.md#allowed-values)
 - [Parameters › Text parameters](../topics/parameters.md#text-parameters)

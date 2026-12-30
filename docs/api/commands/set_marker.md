@@ -39,7 +39,7 @@ A command of [Commands › Timeline and parameters](../topics/commands.md#timeli
 
 - [Commands](../topics/commands.md)
 - [Commands › Timeline and parameters](../topics/commands.md#timeline-and-parameters)
-- [Sketch-wide behaviour › A sketch edit's rolled-back results held](../topics/sketch-wide-behaviour.md#a-sketch-edits-rolled-back-results-held)
+- [Sketch-wide behaviour › Rolled-back results held](../topics/sketch-wide-behaviour.md#rolled-back-results-held)
 - [Where a sketch edit shows the components](../topics/where-a-sketch-edit-shows-the-components.md)
 - [Geometry a later feature moves](../topics/geometry-a-later-feature-moves.md)
 - [When components were made and copied](../topics/when-components-were-made-and-copied.md)

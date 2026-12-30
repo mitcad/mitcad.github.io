@@ -2,7 +2,7 @@
 
 Gives where a face picked for lathe threading lies in a lathe setup's work coordinates: its start and end along the axis and its diameter, without changing the design.
 
-A query of [Turn Threading from the thread table and the picked face](../topics/turn-threading-from-the-thread-table-and-the-picked-face.md). Asked as `{"query": "cam_turn_face", …}`.
+A query of [Turn Threading from the thread table](../topics/turn-threading-from-the-thread-table.md). Asked as `{"query": "cam_turn_face", …}`.
 
 ## Fields
 

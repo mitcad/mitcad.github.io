@@ -43,7 +43,7 @@ Turn Roughing and Turn Finishing take `turning.profile` (a profile's id; the mod
 - **Edited into another setup** (`cam_operation_edit` with `setup`), the operation follows the profile `changes` name in `turning.profile`, one of the setup it goes into, else the model: the ids are each setup's own, and the profile it followed stays behind. The tool, the profile and the other changes are checked once, in that setup, so they may be ones the setup it leaves does not have. One undo step.
 - **What a toolpath depends on:** an operation's fingerprint counts only the profile it follows, and of that profile only its rows, with their values as the parameters evaluate them; its name and its eye do not count. Editing the rows of the profile an operation follows puts that operation out of date (and a finish counting a roughing that follows it), and so does a change of a parameter its rows use. Adding a profile, copying one, renaming one, hiding one or editing another profile's rows leaves the generated toolpaths up to date; so does deleting an unused one. Operations without `profile` follow the model.
 
-## Points profiles edited, copied, shown and deleted
+## Editing points profiles
 
 The application edits a profile from the operations that follow it (the Points Profile panel), copies it as the base of another contour, draws it on the stock with its eye in the Browser, and deletes it from the Browser (app/COMMANDS.md).
 

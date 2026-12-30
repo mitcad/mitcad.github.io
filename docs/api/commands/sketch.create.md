@@ -38,31 +38,31 @@ A command of [Sketch commands › Texts in exported files](../topics/sketch-comm
 
 uid, name.
 
-Notes: adds a planar sketch at the timeline marker; one undo step `Add Sketch2`; result `uid`, `name`; with `project_face`, `projected` (the outline's entities) or `warnings` (why it was not projected); refusals of a plane or an origin as in [A sketch's origin on its plane](../topics/sketch-commands.md#a-sketchs-origin-on-its-plane) and [Sketches on cylindrical and conical faces](../topics/sketch-commands.md#sketches-on-cylindrical-and-conical-faces)
+Notes: adds a planar sketch at the timeline marker; one undo step `Add Sketch2`; result `uid`, `name`; with `project_face`, `projected` (the outline's entities) or `warnings` (why it was not projected); refusals of a plane or an origin as in [A sketch's origin on its plane](../topics/sketch-commands.md#a-sketchs-origin-on-its-plane) and [Sketches on round faces](../topics/sketch-commands.md#sketches-on-round-faces)
 
 ## Refusals and errors
 
-- adds a planar sketch at the timeline marker; one undo step `Add Sketch2`; result `uid`, `name`; with `project_face`, `projected` (the outline's entities) or `warnings` (why it was not projected); refusals of a plane or an origin as in [A sketch's origin on its plane](../topics/sketch-commands.md#a-sketchs-origin-on-its-plane) and [Sketches on cylindrical and conical faces](../topics/sketch-commands.md#sketches-on-cylindrical-and-conical-faces)
+- adds a planar sketch at the timeline marker; one undo step `Add Sketch2`; result `uid`, `name`; with `project_face`, `projected` (the outline's entities) or `warnings` (why it was not projected); refusals of a plane or an origin as in [A sketch's origin on its plane](../topics/sketch-commands.md#a-sketchs-origin-on-its-plane) and [Sketches on round faces](../topics/sketch-commands.md#sketches-on-round-faces)
 
 ## Also described in
 
-- [Identities and names › A face sketch keeps its place when the face tilts](../topics/identities-and-names.md#a-face-sketch-keeps-its-place-when-the-face-tilts)
+- [Identities and names › A face sketch on a tilted face](../topics/identities-and-names.md#a-face-sketch-on-a-tilted-face)
 - [Commands › Timeline and parameters › Feature names are not unique](../topics/commands.md#feature-names-are-not-unique)
-- [References between the entries of a command array](../topics/references-between-the-entries-of-a-command-array.md)
+- [References within a command array](../topics/references-within-a-command-array.md)
 - [Feature definitions › sketch › Plane, origin and frame of a sketch](../topics/feature-definitions.md#plane-origin-and-frame-of-a-sketch)
 - [Sketch-wide behaviour › A sketch's curves in an IGES file](../topics/sketch-wide-behaviour.md#a-sketchs-curves-in-an-iges-file)
 - [Sketch commands](../topics/sketch-commands.md)
 - [Sketch commands › An upright sketch frame](../topics/sketch-commands.md#an-upright-sketch-frame)
 - [Sketch commands › A sketch's origin on its plane](../topics/sketch-commands.md#a-sketchs-origin-on-its-plane)
 - [Sketch commands › Redefine Sketch Plane](../topics/sketch-commands.md#redefine-sketch-plane)
-- [Sketch commands › Sketches on cylindrical and conical faces](../topics/sketch-commands.md#sketches-on-cylindrical-and-conical-faces)
+- [Sketch commands › Sketches on round faces](../topics/sketch-commands.md#sketches-on-round-faces)
 - [One sketch per DXF layer](../topics/one-sketch-per-dxf-layer.md)
 - [Profiles › Profile selections](../topics/profiles.md#profile-selections)
 - [Projections › The face's outline in a sketch on a face](../topics/projections.md#the-faces-outline-in-a-sketch-on-a-face)
 - [Projections › The face's outline as construction geometry](../topics/projections.md#the-faces-outline-as-construction-geometry)
 - [Geometry of other components](../topics/geometry-of-other-components.md)
 - [Feature definitions › coordinate_system](../topics/feature-definitions.md#coordinate_system)
-- [Bodies › Designs without bodies linked for their sketches and construction geometry](../topics/bodies.md#designs-without-bodies-linked-for-their-sketches-and-construction-geometry)
+- [Bodies › Linked designs without bodies](../topics/bodies.md#linked-designs-without-bodies)
 - [Insert Sheet Parts](../topics/insert-sheet-parts.md)
 - [When components were made and copied](../topics/when-components-were-made-and-copied.md)
 - [Mesh tools for reverse engineering › Mesh sections into sketches](../topics/mesh-tools-for-reverse-engineering.md#mesh-sections-into-sketches)

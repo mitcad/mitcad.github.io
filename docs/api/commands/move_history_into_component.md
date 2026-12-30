@@ -2,7 +2,7 @@
 
 Moves a base feature's history into the component its bodies are in.
 
-A command of [Moving features and occurrences between components › Moving features into components](../topics/moving-features-and-occurrences-between-components.md#moving-features-into-components). Run as `{"cmd": "move_history_into_component", …}`.
+A command of [Moving items between components › Moving features into components](../topics/moving-items-between-components.md#moving-features-into-components). Run as `{"cmd": "move_history_into_component", …}`.
 
 ## Fields
 
@@ -38,6 +38,6 @@ component, name, features.
 
 - [Construction sets](../topics/construction-sets.md)
 - [Selection sets](../topics/selection-sets.md)
-- [Moving features and occurrences between components › Moving features into components](../topics/moving-features-and-occurrences-between-components.md#moving-features-into-components)
+- [Moving items between components › Moving features into components](../topics/moving-items-between-components.md#moving-features-into-components)
 - [When components were made and copied](../topics/when-components-were-made-and-copied.md)
 - [Decals](../topics/decals.md)

@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.98.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.99.0</span></header>
 <main>
 <h1 id="an-import-that-runs-out-of-memory">An import that runs out of memory</h1>
 <p>An import reads a file that may need more memory than the system has left. Every import runs under a memory guard, whatever process runs it (the application, its import process, <code>mitcad-cli</code>, the MCP server). It measures the process against its limits and against the memory the system has left, every 0.02 s; the memory is low at 85 % of the tightest limit, or from 50 % on when it grows so fast that it would get there within 0.1 s. What an import does then:</p>
@@ -21,6 +21,6 @@
 <p>An import that is taken back fails with <code>the file could not be imported because it needs more memory than the system has left: the import was stopped at &lt;memory in use&gt; before the system would end the process, and the design is as it was before the import</code>. No undo step of it stays, nor one for Redo; Redo offers the steps it offered before the import. The component of a missing file stays empty and marked. The same holds for a <code>locate_missing_file</code> that fails part way for another reason. Reading the file itself is not interrupted: the import stops after it.</p>
 <p>In an array of commands with an import among them, the other commands run under the guard of the model commands, as they do alone.</p>
 </main>
-<footer>Generated from the sources of MitCad 0.98.0.</footer>
+<footer>Generated from the sources of MitCad 0.99.0.</footer>
 </body>
 </html>

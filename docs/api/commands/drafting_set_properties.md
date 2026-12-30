@@ -2,7 +2,7 @@
 
 Sets properties of entities of a drawing's model space, or with sheet of that sheet's paper space (the Properties palette), in one undo step: their layer, color, line type, line weight, line type scale, transparency and, in a drawing of named plot styles, plot style, and with entities of one kind their own rows (as drafting_properties lists them, typed in the drawing's units). The entities are handles, or with selected the space's selection. Entities on a locked layer are refused.
 
-A command of [2D drafting › `drafting_set_properties`](../topics/2d-drafting.md#drafting_set_properties). Run as `{"cmd": "drafting_set_properties", …}`.
+A command of [2D drafting › Layers, line types and the Properties palette › `drafting_set_properties`](../topics/2d-drafting.md#drafting_set_properties). Run as `{"cmd": "drafting_set_properties", …}`.
 
 ## Fields
 
@@ -69,5 +69,5 @@ handles (at most 1000), count.
 ```
 
 - The Properties palette's change of a selection (of `sheet`'s paper space, else the model space): `layer`, `color` (256 by layer, 0 by block, an index or `"#rrggbb"`), `linetype` (`ByLayer`, `ByBlock` or a loaded one), `lineweight` (-1 by layer, -2 by block, -3 the default or a standard weight), `linetype_scale`, `transparency` (`"by_layer"`, `"by_block"` or `{"alpha": 0…255}`); fields left out stay.
-- `geometry` (entities of one type): their own values by key, each typed as the command line reads it (lengths in the drawing's unit, angles in its format, points `x,y`); the keys are those `drafting_properties` marks `editable` (every type's rows, the selection instead of `handles` and `plot_style`: "2D drafting: the Properties palette of every entity kind" below).
+- `geometry` (entities of one type): their own values by key, each typed as the command line reads it (lengths in the drawing's unit, angles in its format, points `x,y`); the keys are those `drafting_properties` marks `editable` (every type's rows, the selection instead of `handles` and `plot_style`: "The Properties palette by entity kind" below).
 - Refused for an entity on a locked layer. One undo step, `Change the properties of 2 entities of the model space of Drawing1`. Answer: `drawing`, `handles`.

@@ -47,7 +47,7 @@ The fields as the reference lists them; a blank Required means it does not say.
 
 ## Result
 
-`values`: `{field: entry}` for the fields that can be worked out ([Auto values](../topics/cam-an-operations-fields.md#auto-values-of-an-operations-empty-fields)). Refused only for a setup or operation that is not there, or a new operation without `kind` or `tool`
+`values`: `{field: entry}` for the fields that can be worked out ([Auto values](../topics/cam-an-operations-fields.md#auto-values-of-empty-fields)). Refused only for a setup or operation that is not there, or a new operation without `kind` or `tool`
 
 ## Refusals and errors
 
@@ -55,9 +55,9 @@ The fields as the reference lists them; a blank Required means it does not say.
 
 ## Also described in
 
-- [CAM: an operation's fields › Automatic Bottom of a milling Contour and Drill](../topics/cam-an-operations-fields.md#automatic-bottom-of-a-milling-contour-and-drill)
-- [CAM: an operation's fields › Automatic Bottom of a milling Contour and Drill › Auto Bottom of a contour on picked edges](../topics/cam-an-operations-fields.md#auto-bottom-of-a-contour-on-picked-edges)
-- [CAM: an operation's fields › Auto values of an operation's empty fields](../topics/cam-an-operations-fields.md#auto-values-of-an-operations-empty-fields)
+- [CAM: an operation's fields › Automatic Bottom in milling](../topics/cam-an-operations-fields.md#automatic-bottom-in-milling)
+- [CAM: an operation's fields › Automatic Bottom in milling › Auto Bottom of a contour on picked edges](../topics/cam-an-operations-fields.md#auto-bottom-of-a-contour-on-picked-edges)
+- [CAM: an operation's fields › Auto values of empty fields](../topics/cam-an-operations-fields.md#auto-values-of-empty-fields)
 - [CAM: 2D Chamfer](../topics/cam-2d-chamfer.md)
 - [CAM: Deburr](../topics/cam-deburr.md)
 - [CAM: Adaptive Clearing](../topics/cam-adaptive-clearing.md)

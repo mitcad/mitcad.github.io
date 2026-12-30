@@ -24,15 +24,15 @@ The fields as the reference lists them; a blank Required means it does not say.
 
 ## Result
 
-`body` alone: `kind` `edges`, `chains`: the groups of two or more edges (names) that a fillet or chamfer with a tangent chain rounds together when one of them is selected. With `faces: true`: `kind` `faces`, `chains`: the groups of two or more faces (each by its first name) that a shell, draft, replace face or offset face with a tangent chain takes together. With `edge` (or `face`): `chain`, the chain that holds the edge (face), or the edge (face) alone, and `count`, its length. An edge or face the body lacks is an error; a missing edge's error lists existing edges that share a face with it ([Suggestions for an edge that is not found](../topics/identities-and-names.md#suggestions-for-an-edge-that-is-not-found))
+`body` alone: `kind` `edges`, `chains`: the groups of two or more edges (names) that a fillet or chamfer with a tangent chain rounds together when one of them is selected. With `faces: true`: `kind` `faces`, `chains`: the groups of two or more faces (each by its first name) that a shell, draft, replace face or offset face with a tangent chain takes together. With `edge` (or `face`): `chain`, the chain that holds the edge (face), or the edge (face) alone, and `count`, its length. An edge or face the body lacks is an error; a missing edge's error lists existing edges that share a face with it ([Suggestions for a missing edge](../topics/identities-and-names.md#suggestions-for-a-missing-edge))
 
 ## Refusals and errors
 
-- An edge or face the body lacks is an error; a missing edge's error lists existing edges that share a face with it ([Suggestions for an edge that is not found](../topics/identities-and-names.md#suggestions-for-an-edge-that-is-not-found))
+- An edge or face the body lacks is an error; a missing edge's error lists existing edges that share a face with it ([Suggestions for a missing edge](../topics/identities-and-names.md#suggestions-for-a-missing-edge))
 
 ## Also described in
 
-- [Identities and names › Suggestions for an edge that is not found](../topics/identities-and-names.md#suggestions-for-an-edge-that-is-not-found)
+- [Identities and names › Suggestions for a missing edge](../topics/identities-and-names.md#suggestions-for-a-missing-edge)
 - [Queries](../topics/queries.md)
 - [Feature definitions › Patterns › path_pattern](../topics/feature-definitions.md#path_pattern)
 - [Feature definitions › What roundings and bevels share › Tangent chains of the dressups](../topics/feature-definitions.md#tangent-chains-of-the-dressups)

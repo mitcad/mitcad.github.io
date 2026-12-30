@@ -31,9 +31,13 @@ as `set_component_parameters` with `occurrence`: the occurrence moves to the var
 
 ## In the reference
 
-- **Options belong to the component.** All of its occurrences share them; a second configuration is a second component (both use one source). `set_component_parameters` with `occurrence` moves that occurrence to the component of the new values (one the design has, else a new one), and a component left without occurrences goes; without it, the component's variants change too. A source that keeps values per occurrence (`per_occurrence` user parameters) takes them with `set_occurrence_parameters`.
+- **Options belong to the component.** All of its occurrences share them; a second configuration is a second component (both use one source). `set_component_parameters` with `occurrence` moves that occurrence to the component of the new values (one the design has, else a new one), and a component left without occurrences goes; without it, the component's variants change too. A component made this way for one occurrence of a linked design, and those inside it, have their origins hidden or shown (`set_folder_visible` with `origins`) as those they came from; one the design has keeps its own setting. A source that keeps values per occurrence (`per_occurrence` user parameters) takes them with `set_occurrence_parameters`.
 
 ## Also described in
 
 - [Options of inserted components](../topics/options-of-inserted-components.md)
-- [A whole design linked with its components › Options of a linked tree](../topics/a-whole-design-linked-with-its-components.md#options-of-a-linked-tree)
+- [A design linked with its components › Options of a linked tree](../topics/a-design-linked-with-its-components.md#options-of-a-linked-tree)
+- [Mount frames › Origins of inserted components](../topics/mount-frames.md#origins-of-inserted-components)
+- [Modeled Threads of a library component](../topics/modeled-threads-of-a-library-component.md)
+- [Mount Component on a flat face › Failed features of a placed part's source](../topics/mount-component-on-a-flat-face.md#failed-features-of-a-placed-parts-source)
+- [Display States](../topics/display-states.md)

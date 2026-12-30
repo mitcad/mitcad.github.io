@@ -30,17 +30,17 @@ The fields as the reference lists them; a blank Required means it does not say.
 
 **A body's own values from the Make tab.** The Make tab's body card adds and clears a body's own print values with the property commands; there is no command of its own:
 
-- **Add Print Value…** sets the chosen printer or process key on the body at the value the body prints with: `set_property` with the body's uid as `owner`, `set` `Print Process` (or `Print Printer`), the key and the `value` that `print_settings` gives for the body (its `values[].value`, as the profile or the nearer level holds it). One undo step, `Set perimeters`. A value typed on the card afterwards is another `set_property` (`Set perimeters` again).
+- **Add Print Value…** sets the chosen printer or process key on the body at the value the body prints with: `set_property` with the body's uid as `owner`, `set` `Print Process` (or `Print Printer`), the key and the `value` that `print_settings` gives for the body (its `values[].value`, as the profile or the nearer level holds it). One undo step, `Set perimeters`. A value typed on the card afterwards is another `set_property` (`Set perimeters` again). 100 % infill can bring the pattern with it, a second `set_property` before it in the same undo step ([100 % infill](../topics/100--infill-and-its-patterns.md)).
 - These are the body-level properties of the `Print` property sets: `print_settings` gives them `from: property`, `level: body`, [`make_differences`](../topics/bodies.md#bodies-that-differ-from-their-component) lists their plain names, and the 3MF exports write them as the body's own (PrusaSlicer's object `perimeters`, Bambu Studio's part `wall_loops`, Cura's `wall_line_count`).
 
 ## Also described in
 
 - [Print profiles › The Print property sets](../topics/print-profiles.md#the-print-property-sets)
 - [Print profiles › Export to a slicer](../topics/print-profiles.md#export-to-a-slicer)
-- [A filament's variants per printer and nozzle](../topics/a-filaments-variants-per-printer-and-nozzle.md)
+- [A filament's variants](../topics/a-filaments-variants.md)
 - [A filament's colour is its appearance](../topics/a-filaments-colour-is-its-appearance.md)
 - [Print plates](../topics/print-plates.md)
 - [Infill Zones: infill_zones](../topics/infill-zones-infill_zones.md)
 - [Materials](../topics/materials.md)
 - [Material and process notes](../topics/material-and-process-notes.md)
-- [Simulation studies: print strength](../topics/simulation-studies-print-strength.md)
+- [Simulation: print strength](../topics/simulation-print-strength.md)

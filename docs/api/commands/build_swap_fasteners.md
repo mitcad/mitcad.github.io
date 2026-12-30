@@ -9,9 +9,9 @@ A command of [BUILD: choosing and swapping fasteners](../topics/build-choosing-a
 | Field | Type | Unit | Default | Required | Description |
 |---|---|---|---|---|---|
 | `fasteners` | array of string |  |  | yes | The fasteners to swap (components) |
-| `part` | object |  |  | yes | The fastener they become; its config the size (left out: a wood fastener sized from the members it joins, another its default row): {"source": "S<n>", "config"} reuses a source of the design (a library part is {"library", "url", "rev", "component", "config"}, which MCP refuses) |
+| `part` | object |  |  | yes | The fastener they become; its config the size (left out: a wood fastener sized from the members it joins, another its default row): {"source": "S<n>", "config"} reuses a source of the design; {"library", "component", "config"} takes a component of a library installed in MitCad |
 
-- MCP runs it only with part.source, a source the design has ("S1": the library_parts query lists them); a part read from a library (part.library, url, rev) is refused.
+- MCP runs it with part.source, a source the design has ("S1": the library_parts query lists them), or with part.library and part.component, a component of a library installed in MitCad (the installed_libraries query lists them; read from this computer, never fetched); a library that is not installed is refused: install it in MitCad first.
 
 ## Example
 
@@ -58,10 +58,12 @@ The wood fastener of a timber frame and of a spacing set, its size and count, an
 - **Which can replace which.** A wood screw or nail (a `wood` block) only another wood fastener (`... is no wood screw or nail: C41 is driven into timber`); a connector's nut, screw or washer only another fastener without `wood`, and when both name slot `systems`, one that fits (`the systems do not fit: ...`). Another part is refused (`... is no fastener`).
 - **The size.** `part.config` names the row. Left out, a wood fastener at a junction is sized from the junction's members as `build_connect` sizes it (once per junction); one without a junction (a hanger's screws) and a connector's fastener take the source's default row.
 - **The warnings** of each wood fastener at its junction for the new size, as `build_connect` gives them (embedment, edges, the member's end, through), numbered by the fastener's place at its junction.
-- **Clear of each other.** A connector's fasteners move along elongated holes where the new size would touch another, in the same undo step ([A connector's fasteners keep clear of each other](../topics/a-sketchs-region-as-a-profiles-section.md#a-connectors-fasteners-keep-clear-of-each-other)).
+- **Clear of each other.** A connector's fasteners move along elongated holes where the new size would touch another, in the same undo step ([Connector fasteners kept clear](../topics/a-sketchs-region-as-a-profiles-section.md#connector-fasteners-kept-clear)).
 - The answer: `swapped` (the components), `count`, `designation`, `sizes` (`[{component, config, diameter, length}]`, the diameter and length a wood fastener's) and `warnings`; `clashes` and `notices` when a connector's fasteners still touch.
 
 ## Also described in
 
 - [BUILD: profile assemblies › Classes](../topics/build-profile-assemblies.md#classes)
-- [A sketch's region as a profile's section › A connector's fasteners keep clear of each other](../topics/a-sketchs-region-as-a-profiles-section.md#a-connectors-fasteners-keep-clear-of-each-other)
+- [BUILD: profile assemblies › A part's automatic name › The standard a part is named by](../topics/build-profile-assemblies.md#the-standard-a-part-is-named-by)
+- [A sketch's region as a profile's section › Connector fasteners kept clear](../topics/a-sketchs-region-as-a-profiles-section.md#connector-fasteners-kept-clear)
+- [Another part for placed profiles](../topics/another-part-for-placed-profiles.md)

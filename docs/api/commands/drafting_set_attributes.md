@@ -2,7 +2,7 @@
 
 Sets attribute values of a 2D drafting block reference by tag. One undo step.
 
-A command of [2D drafting › `drafting_set_attributes`](../topics/2d-drafting.md#drafting_set_attributes). Run as `{"cmd": "drafting_set_attributes", …}`.
+A command of [2D drafting › Blocks › `drafting_set_attributes`](../topics/2d-drafting.md#drafting_set_attributes). Run as `{"cmd": "drafting_set_attributes", …}`.
 
 ## Fields
 

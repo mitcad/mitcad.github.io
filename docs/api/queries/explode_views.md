@@ -23,5 +23,5 @@ every view in the order added: `name`, `component`, `component_name`, `seconds` 
 ## Also described in
 
 - [Exploded views › Explode view steps](../topics/exploded-views.md#explode-view-steps)
-- [Exploded views › Exploded views in the design file and the application](../topics/exploded-views.md#exploded-views-in-the-design-file-and-the-application)
+- [Exploded views › Exploded views in the file and the app](../topics/exploded-views.md#exploded-views-in-the-file-and-the-app)
 - [One step of an explode view](../topics/one-step-of-an-explode-view.md)

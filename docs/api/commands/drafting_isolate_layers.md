@@ -2,7 +2,7 @@
 
 Isolates layers of a drawing's 2D drafting in one undo step: the layers given and those of the entities given on and thawed, every other layer off; the current layer becomes the first of them unless it is one. The states before the first isolation are kept for drafting_unisolate_layers.
 
-A command of [2D drafting › `drafting_isolate_layers`](../topics/2d-drafting.md#drafting_isolate_layers). Run as `{"cmd": "drafting_isolate_layers", …}`.
+A command of [2D drafting › Layers, line types and the Properties palette › `drafting_isolate_layers`](../topics/2d-drafting.md#drafting_isolate_layers). Run as `{"cmd": "drafting_isolate_layers", …}`.
 
 ## Fields
 

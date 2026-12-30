@@ -66,9 +66,9 @@ The distance between an extrusion's end face and a datum plane, and the area of 
 
 ## Also described in
 
-- [Sketch commands › Sketch dimensions from a line's or an arc's midpoint](../topics/sketch-commands.md#sketch-dimensions-from-a-lines-or-an-arcs-midpoint)
-- [Kinds of sketch dimensions › Tangent distance from a line that cuts the circle](../topics/kinds-of-sketch-dimensions.md#tangent-distance-from-a-line-that-cuts-the-circle)
-- [Kinds of sketch dimensions › A full circle keeps its cap past the radius](../topics/kinds-of-sketch-dimensions.md#a-full-circle-keeps-its-cap-past-the-radius)
+- [Sketch commands › Sketch dimensions from midpoints](../topics/sketch-commands.md#sketch-dimensions-from-midpoints)
+- [Kinds of sketch dimensions › Tangent distance from a cutting line](../topics/kinds-of-sketch-dimensions.md#tangent-distance-from-a-cutting-line)
+- [Kinds of sketch dimensions › A full circle's cap past the radius](../topics/kinds-of-sketch-dimensions.md#a-full-circles-cap-past-the-radius)
 - [Feature definitions › measured_parameter](../topics/feature-definitions.md#measured_parameter)
 - [Measure](../topics/measure.md)
 - [Measure › Measure in the design](../topics/measure.md#measure-in-the-design)
@@ -83,6 +83,6 @@ The distance between an extrusion's end face and a datum plane, and the area of 
 - [Interference](../topics/interference.md)
 - [Tolerance stack](../topics/tolerance-stack.md)
 - [Manufacturing check](../topics/manufacturing-check.md)
+- [Linear and radial dimension of a body's faces](../topics/linear-and-radial-dimension-of-a-bodys-faces.md)
 - [Insert Sheet Parts › sheet_jog](../topics/insert-sheet-parts.md#sheet_jog)
-- [Exploded views › Exploded views in drawings, export and Measure](../topics/exploded-views.md#exploded-views-in-drawings-export-and-measure)
-- [Assembly paths](../topics/assembly-paths.md)
+- [Exploded views › Exploded views in drawings and export](../topics/exploded-views.md#exploded-views-in-drawings-and-export)

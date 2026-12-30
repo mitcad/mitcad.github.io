@@ -2,7 +2,7 @@
 
 Closes the external reference edited in place in a drawing's 2D drafting, one undo step. save false discards the changes and writes nothing. Save (the default) writes the working set back into the reference's file and reloads every reference of it: file IO, which MCP refuses; give save false.
 
-A command of [2D drafting › `drafting_close_xref_edit`](../topics/2d-drafting.md#drafting_close_xref_edit). Run as `{"cmd": "drafting_close_xref_edit", …}`.
+A command of [2D drafting › References clipped, opened and edited › `drafting_close_xref_edit`](../topics/2d-drafting.md#drafting_close_xref_edit). Run as `{"cmd": "drafting_close_xref_edit", …}`.
 
 ## Fields
 

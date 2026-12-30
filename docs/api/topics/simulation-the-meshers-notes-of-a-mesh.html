@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulation: the mesher's notes of a mesh – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.99.0</span></header>
+<main>
+<h1 id="simulation-the-meshers-notes-of-a-mesh">Simulation: the mesher's notes of a mesh</h1>
+<p><code>simulation_mesh_body</code> also answers <code>notes</code>: the analysis mesher's notes on the body's mesh, in words. A stage that stopped early is one. Another says the remeshed surface was left out because it crossed itself, so the surface was sized by splits and flips alone.</p>
+<p><code>worst_elements</code> lists the three elements with the lowest radius ratio in the finished mesh, the worst first, then the one with the dihedral angle nearest 0° or 180° when it is none of them: <code>radius_ratio</code>, <code>min_dihedral</code> and <code>max_dihedral</code> (degrees), <code>shortest_edge</code> and <code>longest_edge</code> (mm), <code>corners</code> (what each of the four lies on: <code>inside</code> the body, one face by its surface's kind, <code>plane</code>, <code>cylinder</code>, <code>cone</code>, <code>sphere</code>, <code>torus</code> or <code>free-form</code>, the <code>edge</code> between two faces, or a <code>corner</code> of three or more), <code>at</code> (where each corner is, mm), <code>off</code> (how far each lies off the exact surface or curve it belongs on, mm; 0 on a free-form face, where that is not measured), and how many of its six edges run inside the body (<code>edges_inside</code>), inside one face (<code>edges_on_face</code>) and between two (<code>edges_between_faces</code>), with those kept straighter than their face for their elements' validity (<code>edges_kept_straight</code>). <code>poor_elements</code> counts the elements with a radius ratio under 0.3 by the places their corners lie at (<code>corners</code>, in alphabetical order), the five most frequent: <code>elements</code>, and <code>needles</code>, those whose shortest edge is under a fifth of the longest. The same script prints them as each body's <code>worst elements:</code> and <code>poor elements:</code> lines.</p>
+<pre><code class="language-json">{&quot;body&quot;: &quot;Body1&quot;, &quot;volume_difference&quot;: -0.0012, &quot;node_distance&quot;: 0.004,
+ &quot;straightened&quot;: 0, &quot;unsnapped&quot;: 0, &quot;missing_faces&quot;: 0, &quot;notes&quot;: [],
+ &quot;worst_elements&quot;: [{&quot;radius_ratio&quot;: 0.31, &quot;min_dihedral&quot;: 17.4,
+  &quot;max_dihedral&quot;: 148.2, &quot;shortest_edge&quot;: 0.8, &quot;longest_edge&quot;: 2.1,
+  &quot;corners&quot;: [&quot;corner&quot;, &quot;edge&quot;, &quot;cylinder&quot;, &quot;inside&quot;],
+  &quot;at&quot;: [[0, 0, 0], [2, 0, 0], [1, 1.5, 0.4], [1, 0.6, 1]],
+  &quot;off&quot;: [0, 0, 0.03, 0], &quot;edges_inside&quot;: 3,
+  &quot;edges_on_face&quot;: 1, &quot;edges_between_faces&quot;: 2, &quot;edges_kept_straight&quot;: 0}],
+ &quot;poor_elements&quot;: [{&quot;corners&quot;: [&quot;edge&quot;, &quot;edge&quot;, &quot;edge&quot;, &quot;inside&quot;],
+  &quot;elements&quot;: 12, &quot;needles&quot;: 9}]}</code></pre>
+</main>
+<footer>Generated from the sources of MitCad 0.99.0.</footer>
+</body>
+</html>

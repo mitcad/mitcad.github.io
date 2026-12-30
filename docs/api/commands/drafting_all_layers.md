@@ -2,7 +2,7 @@
 
 Thaws, turns on or unlocks every layer of a drawing's 2D drafting (Thaw All Layers, Turn All Layers On, Unlock All Layers) in one undo step, one change drafting_layer_previous gives back.
 
-A command of [2D drafting › `drafting_all_layers`](../topics/2d-drafting.md#drafting_all_layers). Run as `{"cmd": "drafting_all_layers", …}`.
+A command of [2D drafting › Layer delete, merge and states › `drafting_all_layers`](../topics/2d-drafting.md#drafting_all_layers). Run as `{"cmd": "drafting_all_layers", …}`.
 
 ## Fields
 

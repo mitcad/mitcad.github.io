@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulation: what the numbers leave out – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.99.0</span></header>
+<main>
+<h1 id="simulation-what-the-numbers-leave-out">Simulation: what the numbers leave out</h1>
+<p><code>method_notes</code> (an array of texts, empty for none) in the answers of <code>solve_simulation_study</code> and <code>simulation_results</code> says what a study's supports, bolts and thermal conditions leave out of its numbers, where the numbers are read: the Results panel and the report show it with <code>material_notes</code>, and a fatigue study has its static study's among its <code>warnings</code>.</p>
+<ul>
+<li>A <code>pin</code> that holds radially also pulls on its faces, where a real pin only presses: beside it the largest stress of a lug was 70 % too low (static, thermal stress and nonlinear studies).</li>
+<li>A <code>connector</code> on a whole face much larger than its head, and the thread's higher stress of a library fastener: as Check's <code>notes</code>.</li>
+<li>The modes that move across a <code>frictionless</code> support (modal, buckling and vibration studies): as Check's <code>notes</code>.</li>
+<li><code>radiation</code>: each face sees only the surroundings, so fins, channels and cavities get warmer than shown, their rise up to about twice as large (thermal and thermal stress studies).</li>
+<li>A <code>temperature</code> held at edges or vertices only: the heat through it has no area, and the bodies get the hotter the finer the mesh is. Also a note of Check.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.99.0.</footer>
+</body>
+</html>

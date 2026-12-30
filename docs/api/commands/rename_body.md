@@ -41,5 +41,5 @@ with `formula`: `name`, the name it gives
 - [Names by formulas](../topics/names-by-formulas.md)
 - [Feature definitions › reference_faces, reference_edges › What a reference makes](../topics/feature-definitions.md#what-a-reference-makes)
 - [Feature definitions › reference_faces, reference_edges › Reference Geometry in exported files](../topics/feature-definitions.md#reference-geometry-in-exported-files)
-- [Bodies › Looks and body names of a linked design's bodies](../topics/bodies.md#looks-and-body-names-of-a-linked-designs-bodies)
+- [Bodies › Looks and names of linked bodies](../topics/bodies.md#looks-and-names-of-linked-bodies)
 - [Visibility and display › Folders of the Bodies folder](../topics/visibility-and-display.md#folders-of-the-bodies-folder)

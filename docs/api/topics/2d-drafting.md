@@ -1,6 +1,8 @@
 # 2D drafting
 
-## `drafting_add`
+## Model space and paper spaces
+
+### `drafting_add`
 
 ```json
 {"cmd": "drafting_add", "drawing": "D1",
@@ -13,7 +15,7 @@
 - One undo step, `Add 2 entities to the model space of Drawing1`.
 - Answer: `drawing`, `handles` (in the order given).
 
-## `drafting_modify`
+### `drafting_modify`
 
 ```json
 {"cmd": "drafting_modify", "drawing": "D1",
@@ -23,7 +25,7 @@
 - Each entity replaces the one with its `handle` whole (its layer kept when left out), in its place in the draw order. One undo step; refused, with nothing changed, for a handle the space lacks.
 - Answer: `drawing`, `handles`.
 
-## `drafting_erase`
+### `drafting_erase`
 
 ```json
 {"cmd": "drafting_erase", "drawing": "D1", "sheet": 0, "handles": ["2A", "2B"]}
@@ -31,7 +33,7 @@
 
 - One undo step; refused, with nothing erased, for a handle the space lacks. Answer: `drawing`, `erased`.
 
-## `drafting_pick`
+### `drafting_pick`
 
 ```json
 {"query": "drafting_pick", "drawing": "D1", "at": [10, 0.2], "tolerance": 0.5}
@@ -42,16 +44,18 @@
 - `beside_items` (default false): only what a click on a sheet with no command running selects as drafting, such as a placed symbol: not a line, an arc, a circle or a text the sheet lists as an item of its own (`drawing`'s annotations), nor a view's frame, nor what cannot be selected.
 - `window` (two opposite corners) and `pixel` (a length above 0), as in `drafting_selection`: the answer's `highlight` then draws the entity found.
 
-## `drafting_query`
+### `drafting_query`
 
 ```json
 {"query": "drafting_query", "drawing": "D1", "window": [[0, 0], [100, 50]]}
 ```
 
 - The space's `entities` inside the window (two opposite corners), in draw order; with `"crossing": true` also those the window crosses.
-- Filters and pages: `types` (DXF types, `["LINE", "ARC"]`, without case) and `layer` (by name or handle; refused in words for a layer the drawing lacks) keep only those; `offset` (from 0) and `limit` give a page of what matches. With any of them the answer also has `total` (how many match) and `offset`. MCP's `model_query` gives at most 500 entities unless `limit` is given (2D drafting: agents and mitcad-cli, below).
+- Filters and pages: `types` (DXF types, `["LINE", "ARC"]`, without case) and `layer` (by name or handle; refused in words for a layer the drawing lacks) keep only those; `offset` (from 0) and `limit` give a page of what matches. With any of them the answer also has `total` (how many match) and `offset`. MCP's `model_query` gives at most 500 entities unless `limit` is given (Drafting by agents and mitcad-cli).
 
-## `drafting_units`
+## Drawing units and header variables
+
+### `drafting_units`
 
 ```json
 {"cmd": "drafting_units", "drawing": "D1", "unit": "inches",
@@ -67,7 +71,9 @@
 
 **Line weights** are the 24 standard ones and the three special values only; a DXF file's other weight is read as the nearest standard one.
 
-## `drafting_command_line`
+## The command line as a JSON command
+
+### `drafting_command_line`
 
 ```json
 {"cmd": "drafting_command_line", "drawing": "D1", "sheet": 0,
@@ -80,7 +86,7 @@
 - The command line is the design's: a command runs on one drawing at a time. An input on another drawing ends the running command first (what it did stays); so does anything else that changes the design while it runs (another command, Undo): the next input then starts afresh.
 - Answer: the response of "The command line" (`command`, `outer`, `prompt`, `message`, `ended`) with `drawing` and, when a command ended having changed the drawing, `undo`, the label of its step.
 
-## `drafting_aliases`
+### `drafting_aliases`
 
 ```json
 {"cmd": "drafting_aliases", "text": "ln, line\n"}
@@ -89,7 +95,7 @@
 - Reads the user's alias file into the design's command line: the classic aliases again, then the file's over them (a line `alias, command` each, `;` or `#` comments). Changes nothing in the design (no undo step).
 - Answer: `problems` (a line each the file could not give, in words) and `commands` as `drafting_commands` gives them.
 
-## `drafting_commands`
+### `drafting_commands`
 
 ```json
 {"query": "drafting_commands"}
@@ -97,7 +103,9 @@
 
 - `commands`: each command of the command line with its `id`, `name`, `aliases` (sorted) and `transparent`, for completion; `running`: the running command's id (null when none); `last`: the last one started, which Enter repeats.
 
-## `drafting_snap_settings`
+## Snaps and tracking
+
+### `drafting_snap_settings`
 
 ```json
 {"cmd": "drafting_snap_settings", "drawing": "D1",
@@ -109,7 +117,7 @@
 - One undo step, `Change the snaps of Drawing1`; refused, with nothing changed, for a polar angle or a grid spacing out of range.
 - Answer: `drawing`, `snaps` (all the settings). The `drawing` query gives them too, as `drafting_snaps` (the defaults for a drawing without drafting).
 
-## `drafting_snap`
+### `drafting_snap`
 
 ```json
 {"query": "drafting_snap", "drawing": "D1", "sheet": 0, "at": [70.4, 100.4],
@@ -122,11 +130,14 @@
 - `sheet_snaps` (default false; the application sends it on a sheet): the point also snaps to what the sheet's views show of the model, as the sheet's Line does (`drawing_pick` with `"want": "snap"` and `"quadrants": true`), within the aperture: an edge's end (`endpoint`), a straight edge's middle (`midpoint`), a circle's or an arc's `center` and its `quadrant`s, whichever snaps run, while the object snaps are on; with an override the nearest of its kind, though a point of another kind is nearer. The nearer of such a point and the space's own object snap holds; the answer's `view` is the view it is of. Where no object snap holds and the drawing's Snap to Grid is on (`snap_grid`, `grid` of `edit_drawing`), the point lands on the sheet's grid (`guide` `grid`), before polar tracking and tracking; with ortho it slides along its axis onto the grid.
 - `free` (default false): placed freely, as with Shift or Alt held: no running snap, no tracking and no grid; ortho and a typed override hold.
 - `except`: handles of the space not snapped to (those a drag moves).
+- `running_changes` (default none): object snaps turned on or off over the drawing's running ones for this query alone, by name (`{"midpoint": true, "center": false}`): the application's Object snap menu, whose choices are not saved. A kind left out runs as the drawing has it. With `sheet_snaps` a kind turned off is not taken from a view either: the nearest view point of another kind holds. While `object_snaps` is off none of them runs, and an override still holds alone.
 - Answer: `point` (where a click lands), `snap` (the object snap that holds) or `guide` (`polar`, `ortho`, `tracking`, `grid`; neither for a free point), `entities` (the handles it is on), `lines` (the guide, extension, parallel, perpendicular and tangent lines, `from` and `to`), `distance` and `angle` from the base point (radians), `hint` (in English, the guide's distance and angle in the drawing's formats: `Polar: 100.5000 < 0°`), `acquired` (the tracking points, `at` and `snap`) and `looked_at` (how many entities were tested).
 - Only what is drawn is snapped to: not an invisible entity, one whose layer is off or frozen (in a block too), nor the reference a block is edited in place through. A locked layer's entities are snapped to.
 - The acquired points are kept per drawing and space for the session, not saved.
 
-## `drafting_add_layer`
+## Layers, line types and the Properties palette
+
+### `drafting_add_layer`
 
 ```json
 {"cmd": "drafting_add_layer", "drawing": "D1", "name": "Walls", "current": true}
@@ -135,7 +146,7 @@
 - `name` left out: the next free `LayerN`. `current`: make it current.
 - One undo step, `Add layer Walls to Drawing1`. Answer: `drawing`, `layer` (its handle), `name`.
 
-## `drafting_edit_layer`
+### `drafting_edit_layer`
 
 ```json
 {"cmd": "drafting_edit_layer", "drawing": "D1", "layer": "Walls", "color": 1,
@@ -146,7 +157,7 @@
 - `layer` by name or handle; every other field optional, checked all before any is set: `name` (layer `0` keeps its), `color` (1 to 255 or `"#rrggbb"`), `linetype` (a loaded one by name or handle), `lineweight` (a standard weight or -3, the default), `on`, `frozen`, `locked`, `plot`, `description`, `current`.
 - One undo step, `Edit layer Walls of Drawing1`. Answer: `drawing`, `layer`.
 
-## `drafting_current_layer`
+### `drafting_current_layer`
 
 ```json
 {"cmd": "drafting_current_layer", "drawing": "D1", "layer": "Walls"}
@@ -155,7 +166,7 @@
 
 - The layer by name or handle, or an entity's layer (Make Layer of Selection Current; of `sheet`'s paper space, else the model space). Refused for a frozen layer. Answer: `drawing`, `layer`.
 
-## `drafting_isolate_layers`
+### `drafting_isolate_layers`
 
 ```json
 {"cmd": "drafting_isolate_layers", "drawing": "D1", "layers": ["Walls"], "handles": ["2A"]}
@@ -163,7 +174,7 @@
 
 - The layers given and those of the entities given are turned on and thawed, every other layer off; the current layer becomes the first of them unless it is one. A second isolation keeps the first one's states. Answer: `drawing`, `layers` (handles).
 
-## `drafting_unisolate_layers`
+### `drafting_unisolate_layers`
 
 ```json
 {"cmd": "drafting_unisolate_layers", "drawing": "D1"}
@@ -171,7 +182,7 @@
 
 - Gives the layers the states they had before the first isolation and the current layer back; refused when none are isolated.
 
-## `drafting_layer_previous`
+### `drafting_layer_previous`
 
 ```json
 {"cmd": "drafting_layer_previous", "drawing": "D1"}
@@ -179,7 +190,7 @@
 
 - Gives the layers back their states (on, frozen, locked, plot, color, line type, line weight) and the current layer as they were before the last change of states; names and new layers stay. Answer: `drawing`, `previous` (how many more steps back there are).
 
-## `drafting_match_layer`
+### `drafting_match_layer`
 
 ```json
 {"cmd": "drafting_match_layer", "drawing": "D1", "handles": ["2B", "2C"], "entity": "2A"}
@@ -187,7 +198,7 @@
 
 - Layer Match: the entities onto a `layer` (by name or handle) or onto another `entity`'s layer, of `sheet`'s paper space or the model space. Answer: `drawing`, `layer`, `handles`.
 
-## `drafting_load_linetype`
+### `drafting_load_linetype`
 
 ```json
 {"cmd": "drafting_load_linetype", "drawing": "D1", "names": ["HIDDEN"]}
@@ -195,7 +206,7 @@
 
 - Loads line types of the drawing's library by name (the ISO set for a metric drawing, the imperial set for inches and feet; `drafting_layers` lists those not loaded); one already loaded stays. Answer: `drawing`, `linetypes` (handles).
 
-## `drafting_line_display`
+### `drafting_line_display`
 
 ```json
 {"cmd": "drafting_line_display", "drawing": "D1", "ltscale": 2, "celtscale": 1,
@@ -204,7 +215,7 @@
 
 - `ltscale` (`$LTSCALE`, every line type's dashes), `celtscale` (`$CELTSCALE`, the scale new entities take), `lineweights_shown` (`$LWDISPLAY`: line weights on the screen; they always plot). Answer: the three.
 
-## `drafting_viewport_layers`
+### `drafting_viewport_layers`
 
 ```json
 {"cmd": "drafting_viewport_layers", "drawing": "D1", "view": 3,
@@ -213,7 +224,7 @@
 
 - Freezes and thaws layers (by name or handle) in one model space viewport only: its view's `frozen_layers`. Answer: `drawing`, `view`, `frozen_layers`.
 
-## `drafting_set_properties`
+### `drafting_set_properties`
 
 ```json
 {"cmd": "drafting_set_properties", "drawing": "D1", "handles": ["2A", "2B"],
@@ -224,10 +235,10 @@
 ```
 
 - The Properties palette's change of a selection (of `sheet`'s paper space, else the model space): `layer`, `color` (256 by layer, 0 by block, an index or `"#rrggbb"`), `linetype` (`ByLayer`, `ByBlock` or a loaded one), `lineweight` (-1 by layer, -2 by block, -3 the default or a standard weight), `linetype_scale`, `transparency` (`"by_layer"`, `"by_block"` or `{"alpha": 0…255}`); fields left out stay.
-- `geometry` (entities of one type): their own values by key, each typed as the command line reads it (lengths in the drawing's unit, angles in its format, points `x,y`); the keys are those `drafting_properties` marks `editable` (every type's rows, the selection instead of `handles` and `plot_style`: "2D drafting: the Properties palette of every entity kind" below).
+- `geometry` (entities of one type): their own values by key, each typed as the command line reads it (lengths in the drawing's unit, angles in its format, points `x,y`); the keys are those `drafting_properties` marks `editable` (every type's rows, the selection instead of `handles` and `plot_style`: "The Properties palette by entity kind" below).
 - Refused for an entity on a locked layer. One undo step, `Change the properties of 2 entities of the model space of Drawing1`. Answer: `drawing`, `handles`.
 
-## `drafting_match_properties`
+### `drafting_match_properties`
 
 ```json
 {"cmd": "drafting_match_properties", "drawing": "D1", "source": "2A",
@@ -237,7 +248,7 @@
 - Copies the source's `layer`, `color`, `linetype`, `lineweight`, `linetype_scale`, `transparency` and `plot_style` (those named, else all) onto the entities. Refused for an entity on a locked layer.
 - `properties` takes the special properties of the command line's Match Properties too, copied as it copies them, each only between entities of the kinds that have it: `text` (a text's or multiline text's style and height; a text's width factor and oblique angle from a text), `dimension` (its style and overrides, laid out again), `hatch` (pattern, angle, scale and spacing, or the solid or gradient fill; its boundary stays), `polyline` (its width), `viewport` (its scale and frozen layers; its center and size stay), `table` (its style) and `multileader` (its style, leader type, arrow and arrow size, landing, dogleg and landing gap). Left out, `properties` is the general ones only. One undo step. Answer: `drawing`, `handles`; `not_copied` (when there are any) lists the named special properties no entity took, because the source or every entity is of a kind without them.
 
-## `drafting_layers`
+### `drafting_layers`
 
 ```json
 {"query": "drafting_layers", "drawing": "D1", "view": 3}
@@ -246,7 +257,7 @@
 - `layers` (layer `0` first, then by name): `handle`, `name`, `color`, `color_name` (`Red` … `White`, `Color 30`, `#rrggbb`), `rgb`, `linetype` (its name), `lineweight`, `lineweight_name` (`0.35 mm`, `Default`), `on`, `frozen`, `locked`, `plot`, `description`, `current`; with `view` (a model space viewport) also `viewport_frozen`.
 - `current` (its name), `isolated`, `previous` (Layer Previous steps), `linetypes` (`handle`, `name`, `description`, `pattern`, `elements`: a complex line type's shapes and texts), `library` (the library's names not loaded), `lineweights` (-3 and the 24 standard weights), `ltscale`, `celtscale`, `lineweights_shown`.
 
-## `drafting_properties`
+### `drafting_properties`
 
 ```json
 {"query": "drafting_properties", "drawing": "D1", "sheet": 0, "handles": ["2A"]}
@@ -254,9 +265,11 @@
 
 - `count` (the entities found), `handles` (theirs, the handles not found in the space left out), `type` (their DXF type when they share one), and the properties they share, null where they differ: `layer` (its name), `color` with `color_name`, `linetype` (`ByLayer`, `ByBlock` or its name), `lineweight` with `lineweight_name`, `linetype_scale`, `transparency`; `locked` (one is on a locked layer).
 - For one entity also `handle`, `drawn` (`rgb`, `linetype`, `lineweight_name` as drawn, by layer resolved) and `geometry`: rows of `key`, `label`, `kind` (`length`, `angle`, `sweep`, `area`, `number`, `point`, `text`), `value`, `shown` (in the drawing's formats, as it can be typed again) and `editable`. A line has `start`, `end`, `length` (editable along its direction), `angle`, `delta_x`, `delta_y`; a circle `center`, `radius`, `diameter`, `circumference`, `area`; an arc `center`, `radius`, `start_angle`, `end_angle`, `total_angle`, `arc_length`; an ellipse `center` and its radii; a point `at`; a polyline `vertices`, `width`, `length` and, closed, `area`; a construction line or ray `base`, `angle`; a text `text`, `at`, `height`, `rotation` (a multiline text also `width`); a block reference `at`, `rotation`, `scale_x`, `scale_y`.
-- `selected`, `types`, `rows` (every type's own rows), `transparency_name` and plot styles: "2D drafting: the Properties palette of every entity kind" below.
+- `selected`, `types`, `rows` (every type's own rows), `transparency_name` and plot styles: "The Properties palette by entity kind" below.
 
-## `drafting_view`
+## The drafting view
+
+### `drafting_view`
 
 ```json
 {"query": "drafting_view", "drawing": "D1", "window": [[0, 0], [400, 300]],
@@ -275,7 +288,9 @@ The `drawing` query's `"drafting_drawn": true` leaves the lines of model space v
 
 The drafting command line's **Zoom** (`Z`) and **Pan** (`P`) are transparent: typed during another command (`Z`, `'zoom`) they run and the command goes on. They change no drawing; their last response carries `view`, what the view is to do: `{"change": "window", "min": […], "max": […]}`, `{"change": "extents"}`, `{"change": "scale", "factor": 2}` (Zoom's In; Out 0.5), `{"change": "previous"}` or `{"change": "pan", "by": [dx, dy]}` (what is shown moves by it).
 
-## `drafting_select`
+## Selection and grips
+
+### `drafting_select`
 
 ```json
 {"cmd": "drafting_select", "drawing": "D1", "how": "window",
@@ -287,7 +302,7 @@ The drafting command line's **Zoom** (`Z`) and **Pan** (`P`) are transparent: ty
 - `ctrl`, `shift`: the keys held; `rule`: `mitcad` (the default) or `classic`.
 - Answer: `drawing`, `count`, `handles` (the first 1000), `previous` (how many), `selecting` (a command asks for a selection on the space now); a click's `picked` (or null) and `under` (how many entities are under it); a window's `kind` and `found`.
 
-## `drafting_selection`
+### `drafting_selection`
 
 ```json
 {"query": "drafting_selection", "drawing": "D1",
@@ -317,7 +332,7 @@ The command line (`drafting_command_line`) writes and edits them, each command o
 
 A text typed for a multiline text, a multileader or a table cell keeps its formatting codes; its line breaks become paragraphs (`\P`).
 
-## `drafting_add_text_style`
+### `drafting_add_text_style`
 
 ```json
 {"cmd": "drafting_add_text_style", "drawing": "D1", "name": "Notes", "current": true}
@@ -326,7 +341,7 @@ A text typed for a multiline text, a multileader or a table cell keeps its forma
 - `name` left out: the next free `StyleN`; refused when empty, with one of `<>/\":;?*|,=` and a backquote, or another style's (without case). A new style is as `Standard` is.
 - One undo step, `Add text style Notes to Drawing1`. Answer: `drawing`, `style` (its handle), `name`.
 
-## `drafting_edit_text_style`
+### `drafting_edit_text_style`
 
 ```json
 {"cmd": "drafting_edit_text_style", "drawing": "D1", "style": "Notes",
@@ -336,7 +351,7 @@ A text typed for a multiline text, a multileader or a table cell keeps its forma
 - `style` by name or handle; `name`, `font`, `big_font`, `height` (0 or more), `width_factor` (above 0, at most 100), `oblique` (radians, at most 85° either way), `backwards`, `upside_down`, `current`: those given, checked all first.
 - One undo step, `Edit text style Notes of Drawing1`. Answer: `drawing`, `style`.
 
-## `drafting_text_styles`
+### `drafting_text_styles`
 
 ```json
 {"query": "drafting_text_styles", "drawing": "D1"}
@@ -345,7 +360,9 @@ A text typed for a multiline text, a multileader or a table cell keeps its forma
 - `styles` (`Standard` first, then by name): `handle`, `name`, `font`, `font_kind` (`sheet`, `true_type`, `shape`, `named`), `big_font`, `height`, `width_factor`, `oblique`, `backwards`, `upside_down`.
 - `current`: the current style's name.
 
-## `drafting_define_block`
+## Blocks
+
+### `drafting_define_block`
 
 ```json
 {"cmd": "drafting_define_block", "drawing": "D1", "name": "Door",
@@ -356,7 +373,7 @@ A text typed for a multiline text, a multileader or a table cell keeps its forma
 - Refused for entities on a locked layer unless they are kept.
 - One undo step, `Define the block Door in Drawing1`. Answer: `drawing`, `block` (its handle), `reference` (`convert`'s; else null).
 
-## `drafting_insert_block`
+### `drafting_insert_block`
 
 ```json
 {"cmd": "drafting_insert_block", "drawing": "D1", "block": "Door",
@@ -368,7 +385,7 @@ A text typed for a multiline text, a multileader or a table cell keeps its forma
 - On top of the space's draw order. One undo step. Answer: `drawing`, `handle`.
 - `file`, `base` and `file_drawing` take the block from a `.dxf`, `.dwg` or `.mitcad` file: "2D drafting: a block from a list or a file" below.
 
-## `drafting_set_attributes`
+### `drafting_set_attributes`
 
 ```json
 {"cmd": "drafting_set_attributes", "drawing": "D1", "handle": "2C",
@@ -377,7 +394,7 @@ A text typed for a multiline text, a multileader or a table cell keeps its forma
 
 - The values of a block reference's attributes by tag; refused for a tag it does not have or a reference on a locked layer. One undo step. Answer: `drawing`, `handle`.
 
-## `drafting_explode`
+### `drafting_explode`
 
 ```json
 {"cmd": "drafting_explode", "drawing": "D1", "handles": ["2C"]}
@@ -386,7 +403,7 @@ A text typed for a multiline text, a multileader or a table cell keeps its forma
 - Block references become their blocks' entities, placed where they show them, every copy of an array (at most 10 000 copies), in the reference's place in the draw order with new handles, keeping the look: an entity on layer `0` goes onto the reference's layer, by-block properties become the reference's. The attributes' visible values and constant attribute definitions become texts; the other attribute definitions are left out. A nested reference stays a reference (explode it again).
 - Refused for an entity that is no block reference, a reference on a locked layer, or one scaled unequally whose block has shapes it cannot keep. One undo step. Answer: `drawing`, `handles` (the new entities).
 
-## `drafting_edit_block`
+### `drafting_edit_block`
 
 ```json
 {"cmd": "drafting_edit_block", "drawing": "D1", "reference": "2C"}
@@ -395,7 +412,7 @@ A text typed for a multiline text, a multileader or a table cell keeps its forma
 - `reference`: a block reference of the space, its block opened where it shows it; or `block` (by name or handle), opened at the block's own coordinates. Refused while another block is being edited.
 - One undo step, `Edit the block Door in place`. Answer: `drawing`, `editing` (`block`, `paper`, `reference`, `placement` as `[a, b, c, d, e, f]` (x' = a x + c y + e, y' = b x + d y + f), `working`: the copies' handles, `first_new`: entities from this handle on drawn since belong to the block).
 
-## `drafting_close_block`
+### `drafting_close_block`
 
 ```json
 {"cmd": "drafting_close_block", "drawing": "D1", "save": true}
@@ -404,7 +421,7 @@ A text typed for a multiline text, a multileader or a table cell keeps its forma
 - `save` (the default) puts the working entities into the block, mapped back, and every reference follows; refused, with the edit still open, for a reference of the block itself among them (directly or through another block). `"save": false` discards them.
 - One undo step. Answer: `drawing`, `block`, `saved`.
 
-## `drafting_blocks`
+### `drafting_blocks`
 
 ```json
 {"query": "drafting_blocks", "drawing": "D1"}
@@ -423,9 +440,11 @@ The drafting command line's measures and List report without changing the drawin
 - **CopyClip**: entities until Enter, copied with the lower left corner of their extents as the base point. **CopyBase**: a base point first. The clip holds the entities in draw order, the layers, line types, text, dimension, multiline, multileader and table styles, image definitions and blocks (nested ones too) they use, the space's unit and `left_out`: how many were not copied (regions, viewports, entities MitCad does not read).
 - **PasteClip**: an insertion point, where the clip's base point goes. Every entity gets a new handle; their references to each other (a hatch's boundaries, a leader's annotation) and to the tables follow. A layer, style or block the drawing has by that name is the drawing's (its own wins); one it lacks is copied in; an anonymous block (a dimension's) is copied under a free `*D` name. Between spaces of different units the clip is scaled by their ratio (an inch clip in a millimeter drawing 25.4 times larger); a unitless space takes it as it is. Refused when the clipboard holds no clip; recorded as one undo step (`PasteClip in the model space of Drawing2`).
 
-The command line's response carries, besides "The command line"'s fields, `report` when a measure or List reports: `kind` (`distance`, `radius`, `angle`, `area`, `list`), `rows` (each `key`, `name`, `shown` in the drawing's formats, `value`: a number in the space's unit, an angle in radians, an area in square units, or a point or a text, and `main` for the main one) and for List `groups` (`title`, `handle`, `rows`); and `clipboard`, the clip, when CopyClip or CopyBase ends. The clipboard is the design's command line's: a copy in one drawing pastes in another of the same design; another design's command line is given a clip with `drafting_command_line`'s `clipboard`. A clip's `source` is `drafting`, or `sketch` for a sketch's curves made into entities, which paste alike ("2D drafting: sketch interop").
+The command line's response carries, besides "The command line"'s fields, `report` when a measure or List reports: `kind` (`distance`, `radius`, `angle`, `area`, `list`), `rows` (each `key`, `name`, `shown` in the drawing's formats, `value`: a number in the space's unit, an angle in radians, an area in square units, or a point or a text, and `main` for the main one) and for List `groups` (`title`, `handle`, `rows`); and `clipboard`, the clip, when CopyClip or CopyBase ends. The clipboard is the design's command line's: a copy in one drawing pastes in another of the same design; another design's command line is given a clip with `drafting_command_line`'s `clipboard`. A clip's `source` is `drafting`, or `sketch` for a sketch's curves made into entities, which paste alike ("Sketch interop").
 
-## `drafting_copy`
+## The command line's clipboard
+
+### `drafting_copy`
 
 ```json
 {"query": "drafting_copy", "drawing": "D1", "sheet": 0,
@@ -435,7 +454,7 @@ The command line's response carries, besides "The command line"'s fields, `repor
 - `drawing`: by id or name; `sheet` (from 0) its paper space, left out the model space. `handles`: the entities to copy, each in that space. `base`: the base point; left out, the lower left corner of their extents.
 - Answer: `drawing`, `clip` (as above) and `left_out`.
 
-## `drafting_paste`
+### `drafting_paste`
 
 ```json
 {"cmd": "drafting_paste", "drawing": "D2", "at": [100, 50],
@@ -447,7 +466,9 @@ The command line's response carries, besides "The command line"'s fields, `repor
 - One undo step (`Paste 2 entities into the model space of Drawing2`).
 - Answer: `drawing` and `handles`, the pasted entities in draw order.
 
-## `drafting_annotation_scale`
+## Annotation scaling
+
+### `drafting_annotation_scale`
 
 ```json
 {"cmd": "drafting_annotation_scale", "drawing": "D1", "scale": "1:50"}
@@ -455,7 +476,7 @@ The command line's response carries, besides "The command line"'s fields, `repor
 
 - Sets `$CANNOSCALE` to a scale of the list, by name or ratio; refused for one the list lacks. One undo step. Answer: `drawing`, `scales`, `current`, `own_list` (as `drafting_scales`).
 
-## `drafting_scale_list`
+### `drafting_scale_list`
 
 ```json
 {"cmd": "drafting_scale_list", "drawing": "D1", "add": ["1:25"], "remove": ["1:20"]}
@@ -463,7 +484,7 @@ The command line's response carries, besides "The command line"'s fields, `repor
 
 - `reset`: the standard list of the drawing's measurement back first (a file's scale of the same name keeps its `SCALE` object; the others' go); `add`: scales typed `1:25` or `3/8" = 1'-0"`, refused for a name the list has; `remove`: scales by name, refused for the current scale and the last one. Objects keep their representations of a scale taken out. One undo step. Answer as `drafting_annotation_scale`.
 
-## `drafting_object_scales`
+### `drafting_object_scales`
 
 ```json
 {"cmd": "drafting_object_scales", "drawing": "D1", "handles": ["2A"],
@@ -472,7 +493,7 @@ The command line's response carries, besides "The command line"'s fields, `repor
 
 - `sheet` (from 0): that sheet's paper space, else the model space. In order: `annotative` true makes the entities annotative at the current scale (kinds that cannot be are passed over), false makes them not (their default representation stays); `add` adds scales of the list; `remove` takes scales (each keeps at least one; when its default goes, the next is the default and the entity's fields become it); `reset_positions` puts every representation back at the default's place. Refused when it asks for no change or names an entity not in the space. One undo step. Answer: `drawing`, `changed`, `skipped`, `entities` (`handle`, `annotative`, `scales` by name).
 
-## `drafting_scales`
+### `drafting_scales`
 
 ```json
 {"query": "drafting_scales", "drawing": "D1"}
@@ -480,7 +501,9 @@ The command line's response carries, besides "The command line"'s fields, `repor
 
 - `scales` (the list: `name`, `paper`, `drawing`, `factor`), `current` (the current annotation scale, the same fields), `own_list` (the drawing has a list of its own).
 
-## `drafting_fonts`
+## Shape fonts and their substitution
+
+### `drafting_fonts`
 
 ```json
 {"query": "drafting_fonts", "drawing": "D1"}
@@ -491,7 +514,9 @@ The command line's response carries, besides "The command line"'s fields, `repor
 
 A multiline text's `\f` naming a shape font draws its run in that font. Setting up the library (`drafting_font_setup`) changes the tiles' style key, so open views draw again with the new fonts. Picking and extents still box a text in the sheets' font.
 
-## `drafting_hatch_patterns`
+## The user's hatch pattern file
+
+### `drafting_hatch_patterns`
 
 ```json
 {"cmd": "drafting_hatch_patterns", "text": "*BRICKS, my bricks\n0, 0,0, 0,6\n90, 0,0, 6,6, 6,-6\n"}
@@ -502,7 +527,9 @@ A multiline text's `\f` naming a shape font draws its run in that font. Setting 
 - A line that cannot be read is left out and said in `problems`, in words: `Line 3 of the pattern file is no “angle, x, y, dx, dy” line.`, a line before the first pattern's name, a pattern without a name or without lines, lines no distance apart. The rest of the file is read.
 - Answer: `problems`, `user` (the names of the file's patterns) and `patterns` (every pattern name there is now: `SOLID`, `_USER`, MitCad's own, then the user's that are not MitCad's).
 
-## `drafting_page_setup`
+## Plotting
+
+### `drafting_page_setup`
 
 ```json
 {"cmd": "drafting_page_setup", "drawing": "D1", "sheet": 0, "style_table": "monochrome.ctb",
@@ -513,7 +540,7 @@ A multiline text's `\f` naming a shape font draws its run in that font. Setting 
 - A table whose kind does not fit the drawing's plot style mode is a warning in words.
 - Answer: `drawing`, `sheet`, `settings` (`style_table`, `plot_styles`, `lineweights`, `scale_lineweights`, `paper` with `name`, `width` and `height` or null, `fit`, `quarter_turns`, `page_setup`: the page setup it was taken from), `warnings`.
 
-## `drafting_plot_style_table`
+### `drafting_plot_style_table`
 
 ```json
 {"cmd": "drafting_plot_style_table", "drawing": "D1", "path": "/plot styles/pens.ctb"}
@@ -521,7 +548,7 @@ A multiline text's `\f` naming a shape font draws its run in that font. Setting 
 
 - `path`: a `.ctb` or `.stb` file, compressed as written by other programs or as plain text, loaded into the drawing (a table of its file name is replaced); refused in words for a file that cannot be read as one. `remove`: a table of the drawing's own taken out, by file name. One undo step. Answer: `drawing`, `loaded` (`name`, `kind`: `color` or `named`, `description`, `styles`, `builtin`), `removed`, `tables` (as `drafting_plot_setup`).
 
-## `drafting_plot_setup`
+### `drafting_plot_setup`
 
 ```json
 {"query": "drafting_plot_setup", "drawing": "D1", "sheet": 0}
@@ -529,7 +556,9 @@ A multiline text's `\f` naming a shape font draws its run in that font. Setting 
 
 - `sheet` (from 0): that sheet, else every sheet. Answer: `drawing`, `sheets` (each `sheet`, `settings` as `drafting_page_setup` answers them, `page`: the paper's `width` and `height` and the `scale` the sheet is plotted at), `page_setups` (the file's: `name`, `source`: `named` or `layout`, `device`, `paper`, `margins`, `style_table`, `plot_styles`, `lineweights`, `scale_lineweights`, `fit`, `quarter_turns`), `tables` (the drawing's own, then MitCad's), and `color_dependent` (the drawing's plot style mode).
 
-## `drafting_edit_dim_style`
+## A dimension style's own variables
+
+### `drafting_edit_dim_style`
 
 ```json
 {"cmd": "drafting_edit_dim_style", "drawing": "D1", "style": "Standard",
@@ -539,7 +568,7 @@ A multiline text's `\f` naming a shape font draws its run in that font. Setting 
 - `style` by name (without case) or handle; left out, the current one. `set`: at least one variable by its DXF name (any case) with its value, a number, or a text (DIMPOST's, DIMDSEP's character; a number typed as a text is read as one); all checked before anything changes.
 - One undo step, `Edit dimension style Standard of Drawing1`. Answer: `drawing`, `style` (its handle), `name`, `variables` (as `drafting_dim_styles` gives them), `redrawn` (how many dimensions lost their file's block).
 
-## `drafting_dim_styles`
+### `drafting_dim_styles`
 
 ```json
 {"query": "drafting_dim_styles", "drawing": "D1"}
@@ -548,7 +577,9 @@ A multiline text's `\f` naming a shape font draws its run in that font. Setting 
 - `styles` (`Standard` first, then by name): `handle`, `name`, `variables`: every variable above by its DXF name with the value the style's dimensions are drawn with (its default where the style has none of its own): a number, DIMPOST's text, DIMDSEP's character.
 - `current`: the current style's name. A drawing without drafting shows a new one's `Standard`.
 
-## `drafting_add_constraint`
+## Drafting constraints
+
+### `drafting_add_constraint`
 
 ```json
 {"cmd": "drafting_add_constraint", "drawing": "D1", "kind": "aligned",
@@ -560,7 +591,7 @@ A multiline text's `\f` naming a shape font draws its run in that font. Setting 
 - The `expression` follows the design's parameters, and the tables it looks values up in itself (`INDEX(Sizes.Value; 1)`): an edit of a cell or an import of the table's CSV gives the constraint its new value and solves its group again, in the edit's undo step.
 - One undo step, `Add Aligned constraint to Drawing1`. Answer: `drawing`, `constraint` (`handle`, `kind`, `refs`, `dimensional` with `name`, `expression`, `value`: drawing unit or radians, `form`), `groups` (as `drafting_constraints`).
 
-## `drafting_edit_constraint`
+### `drafting_edit_constraint`
 
 ```json
 {"cmd": "drafting_edit_constraint", "drawing": "D1", "constraint": "d1",
@@ -569,7 +600,7 @@ A multiline text's `\f` naming a shape font draws its run in that font. Setting 
 
 - `constraint` by handle or name. `expression` (its group solved again; refused when the geometry cannot reach it), `name` (the expressions that use it follow), `form`, `style`, `text_at`: at least one.
 
-## `drafting_delete_constraints`
+### `drafting_delete_constraints`
 
 ```json
 {"cmd": "drafting_delete_constraints", "drawing": "D1", "entities": ["2A"]}
@@ -577,7 +608,7 @@ A multiline text's `\f` naming a shape font draws its run in that font. Setting 
 
 - `constraints` by handle or name, and every constraint on the `entities`; the entities stay. Answer: `removed` (how many).
 
-## `drafting_convert_dimensions`
+### `drafting_convert_dimensions`
 
 ```json
 {"cmd": "drafting_convert_dimensions", "drawing": "D1", "dimensions": ["3C"]}
@@ -585,7 +616,7 @@ A multiline text's `\f` naming a shape font draws its run in that font. Setting 
 
 - Each associative dimension tied to what it measures (aligned, a horizontal or vertical linear, radius, diameter, a two-line angular) becomes an annotational dimensional constraint of its value, style and text place; the dimension goes. Answer: `constraints`.
 
-## `drafting_constraints`
+### `drafting_constraints`
 
 ```json
 {"query": "drafting_constraints", "drawing": "D1", "entities": ["2A"]}
@@ -593,7 +624,9 @@ A multiline text's `\f` naming a shape font draws its run in that font. Setting 
 
 - The constraints of the space (`sheet`), or of the groups of the `entities` given, and `groups`: `entities`, `constraints`, `dof`, `fully_constrained` (entities), `redundant` and `conflicting` (constraints), `solved`.
 
-## `drafting_from_sketch`
+## Sketch interop
+
+### `drafting_from_sketch`
 
 A sketch's curves, points and texts into a drawing's space.
 
@@ -612,7 +645,7 @@ A sketch's curves, points and texts into a drawing's space.
 - `at` (optional): where the base point goes; at the base point itself when left out, so a whole sketch keeps its coordinates.
 - One undo step, `Copy Sketch1 into the model space of Drawing1`. Answer: `drawing`, `handles` (the new entities in draw order) and `left_out` (curves no entity holds, as a spline whose knots do not fit).
 
-## `drafting_to_sketch`
+### `drafting_to_sketch`
 
 A drafting clip into a 2D sketch.
 
@@ -626,7 +659,7 @@ A drafting clip into a 2D sketch.
 - Refused in words when nothing of the clip is left for a sketch.
 - One undo step, `Paste into Sketch1`. Answer: the sketch edit's report (`entities`, `texts`, `status`, …) with `made` (its new curves, points and texts, to select), `curves`, `points`, `text_count`, of them `construction` (curves), `center_lines` and `construction_points`, `left_out`, `skipped` (what the import skipped, each with its entity's place) and, when it skipped any, a warning that counts them in words (`warnings`, with `warning_messages` as a sketch command's).
 
-## `drafting_clip_outline`
+### `drafting_clip_outline`
 
 What a sketch takes of a clip, in millimeters, for the sketch's Paste preview.
 
@@ -637,7 +670,9 @@ What a sketch takes of a clip, in millimeters, for the sketch's Paste preview.
 
 Answer: `base`, `outline` (polylines: curves sampled, a text as its box) and `points` of what comes as profile geometry, `construction` and `construction_points` the same of what comes as construction geometry and center lines, `entities` (how many the sketch would get) and `left_out`.
 
-## `drafting_detach_xref`
+## Dynamic blocks and external references
+
+### `drafting_detach_xref`
 
 ```json
 {"cmd": "drafting_detach_xref", "drawing": "D1", "xref": "site"}
@@ -645,18 +680,18 @@ Answer: `base`, `outline` (polylines: curves sampled, a text as its box) and `po
 
 Takes the reference out: its block, every reference of it in the spaces and the blocks, and the entries it brought that nothing else uses. Answer: `drawing`, `xref`, `references` (how many went).
 
-## `drafting_dynamic_blocks`
+### `drafting_dynamic_blocks`
 
 ```json
 {"query": "drafting_dynamic_blocks", "drawing": "D1", "references": ["2A0"]}
 ```
 
-- `blocks`: each dynamic block (its block record's extension dictionary has `ACAD_ENHANCEDBLOCK`, an `ACAD_EVALUATION_GRAPH`): `block`, `name` (its `AcDbDynamicBlockTrueName`, else the block's), `guid`, `graph`, `read` (false: the nodes known by class only, for a DXF file or a drawing before R2010, whose layout no sample shows), `nodes` (the graph's, in its order: `handle`, `class`, `kind` `parameter`, `action`, `grip` or `other` by the class's ending, `name` (the first string), `strings`, the block's `entities` and the graph's other `nodes` it names), `visibility` (its visibility parameter: `node`, `name`, `label`, `description`, the `entities` it governs and its `states`, each with its `name`, `entities` and `nodes`), `parameters` and `actions` (those decoded: "2D drafting: dynamic block values"), `kept` (the classes whose own data stays as stored, with counts).
+- `blocks`: each dynamic block (its block record's extension dictionary has `ACAD_ENHANCEDBLOCK`, an `ACAD_EVALUATION_GRAPH`): `block`, `name` (its `AcDbDynamicBlockTrueName`, else the block's), `guid`, `graph`, `read` (false: the nodes known by class only, for a DXF file or a drawing before R2010, whose layout no sample shows), `nodes` (the graph's, in its order: `handle`, `class`, `kind` `parameter`, `action`, `grip` or `other` by the class's ending, `name` (the first string), `strings`, the block's `entities` and the graph's other `nodes` it names), `visibility` (its visibility parameter: `node`, `name`, `label`, `description`, the `entities` it governs and its `states`, each with its `name`, `entities` and `nodes`), `parameters` and `actions` (those decoded: "Dynamic block values"), `kept` (the classes whose own data stays as stored, with counts).
 - `references` (in the model space, or `sheet`'s paper space): for each handle given that is a dynamic block's reference, `reference`, `block` (the dynamic block), `name`, `representation` (the anonymous `*U` block it shows it as, tagged `AcDbBlockRepBTag`), `visibility_state` (from its `AcDbBlockRepresentation` records) and `values`.
 
 The query looks at the drawing's objects, never at every entity.
 
-## `drafting_set_visibility_state`
+### `drafting_set_visibility_state`
 
 ```json
 {"cmd": "drafting_set_visibility_state", "drawing": "D1", "reference": "2A0",
@@ -667,7 +702,9 @@ Sets the visibility state a dynamic block's reference (in the model space, or `s
 
 The external reference commands read files only when the input carries `base`, the design's folder (empty: none, absolute paths only); `drafting_command_line` with `base` is file IO, which the app gives and MCP refuses.
 
-## `drafting_purge`
+## Purge, audit and overkill
+
+### `drafting_purge`
 
 ```json
 {"cmd": "drafting_purge", "drawing": "D1", "kinds": ["layers", "blocks"], "names": ["Old*"]}
@@ -680,7 +717,7 @@ The external reference commands read files only when the input carries `base`, t
 - Never purged: layer 0 and `Defpoints`, `Continuous`, `ByLayer` and `ByBlock`, the styles named `Standard`, the model and paper space blocks, external references, the block being edited.
 - Constraints on the entities erased go with them. Answer: `drawing`, `count`, `removed` (by kind, each entry's `handle` and `name`; an entity's name is empty). Undo label `Purge Drawing1`.
 
-## `drafting_purgeable`
+### `drafting_purgeable`
 
 ```json
 {"query": "drafting_purgeable", "drawing": "D1"}
@@ -688,7 +725,7 @@ The external reference commands read files only when the input carries `base`, t
 
 - What `drafting_purge` of every kind (zero-length geometry and empty texts too) would remove, the drawing left as it is: `drawing`, `count`, `removed` as above.
 
-## `drafting_audit`
+### `drafting_audit`
 
 ```json
 {"cmd": "drafting_audit", "drawing": "D1", "fix": false}
@@ -706,7 +743,7 @@ The external reference commands read files only when the input carries `base`, t
   - `missing_entity`: references to entities that do not exist (a group's members, a hatch's boundary objects, a leader's annotation); dropped; `lost_constraint`: constraints on them, deleted.
 - Answer: `drawing`, `count`, `fixed`, `found` (per defect: `count`, `name` in words, as the command line's report shows it, `handles` of what has it, at most 100, `left` unfixed), `message` (`Audit found 2 defects and fixed them.`). Undo label `Audit Drawing1`.
 
-## `drafting_overkill`
+### `drafting_overkill`
 
 ```json
 {"cmd": "drafting_overkill", "drawing": "D1", "sheet": 0, "handles": ["2A", "2B"],
@@ -721,7 +758,9 @@ The external reference commands read files only when the input carries `base`, t
 
 On the command line: **Purge** asks `Unused entries to purge` (All, Layers, Line Types, Text Styles, Dimension Styles, Blocks, Multiline Styles, Multileader Styles, Table Styles, Groups, Zero-Length Geometry, Empty Texts; All by Enter, the named kinds), then for table entries `Names to purge (* for all)`, several separated by commas; the report: `Purged` and a row per kind. **Audit** asks `Fix the defects found?` (No by Enter: the check alone); the report: `Defects found` and a row per defect found, `1 found`, `1 fixed`. **Overkill** asks `Select entities to remove duplicates from`, then `Press Enter to remove the duplicates, or change a setting` (Tolerance, Ignore, Overlaps, End to End; Ignore lists the properties ignored and switches the one picked); the report: `Entities erased`, `Duplicates`, `Overlaps combined`. Purge keeps the layers the sheets' model space views freeze.
 
-## `drafting_set_dynamic_value`
+## Dynamic block values
+
+### `drafting_set_dynamic_value`
 
 ```json
 {"cmd": "drafting_set_dynamic_value", "drawing": "D1", "reference": "2A0",
@@ -734,7 +773,7 @@ Refused in words, nothing changed: another entity, a parameter the block has not
 
 **On the command line** (`drafting_command_line`): **Dynamic Value** (`dynamic_value`) asks `Select a dynamic block reference`, then `Parameter` (the reference's settable parameters by their labels, the first offered), then the value: a distance's listed values as options (the one it holds offered), or a distance typed or measured; an XY parameter's horizontal, then its vertical distance; a flip's states, the visibility states or the lookup rows as options.
 
-## 2D drafting: the command line's history, Undo and Redo typed, Line Type, Match Properties, Units and variables
+## Command line history, Undo and variables
 
 No new JSON command: these are the command line's own, run through `drafting_command_line` ("The command line as a JSON command").
 
@@ -758,7 +797,9 @@ Inside a running command `U` stays Back (its last value taken back).
 
 Each of these commands that changed the drawing is one undo step named after it (`Variable in the model space of Drawing1`, `Match Properties in …`, `Units in …`, `Line Type in …`).
 
-## `drafting_delete_layers`
+## Layer delete, merge and states
+
+### `drafting_delete_layers`
 
 ```json
 {"cmd": "drafting_delete_layers", "drawing": "D1", "layers": ["Old"],
@@ -767,7 +808,7 @@ Each of these commands that changed the drawing is one undo step named after it 
 
 Deletes `layers`. Layers without entities go at once; layers with entities (in any space or block) only with `entities`: `move` (to the layer `to`, layer `0` when left out) or `erase` (erased with them), else refused in words with their number (`The layer has 2 entities: move them to another layer or erase them with it.`). Refused too, nothing changed: layer `0`, `Defpoints`, the current layer, a layer an external reference brings (`site|Walls`), `to` among the layers deleted. The model space viewports' frozen layers, Unisolate, Layer Previous and the saved layer states forget a deleted layer. Answer: `drawing`, `layers` (the names deleted), `entities` (how many moved or erased), `message` (in words: `Deleted layer “Old” and moved 2 entities to layer “Walls”.`). Undo label `Delete layer Old of Drawing1`.
 
-## `drafting_merge_layers`
+### `drafting_merge_layers`
 
 ```json
 {"cmd": "drafting_merge_layers", "drawing": "D1",
@@ -776,7 +817,7 @@ Deletes `layers`. Layers without entities go at once; layers with entities (in a
 
 Moves the entities of `layers` (in every space and block) to the layer `into` and deletes `layers`, as a delete above forgets them; a merged current layer makes `into` current (refused when `into` is frozen). Refused: layer `0`, `Defpoints`, a reference's layer, `into` among `layers`. Answer: `drawing`, `layers`, `into`, `entities`, `current` (`into` became current), `message`. Undo label `Merge layers into Walls of Drawing1`.
 
-## `drafting_layer_state`
+### `drafting_layer_state`
 
 ```json
 {"cmd": "drafting_layer_state", "drawing": "D1", "operation": "restore",
@@ -792,7 +833,7 @@ A drawing's saved layer states, by `operation`:
 
 The states are kept in DXF's own form, as a file has them: the LAYER table's extension dictionary holds `ACAD_LAYERSTATES`, a dictionary of one `XRECORD` per state (the properties' mask in 91: 1 on, 2 frozen, 4 locked, 8 plot, 16 VP Freeze, 32 color, 64 line type, 128 line weight, 256 plot style, 1024 transparency; the description in 301, the current layer in 302, then per layer its handle in 330, flags in 90, color index in 62 and a true color in 92, line weight in 370, line type in 331, plot style in 1 or 390, transparency in 440). A file's own states are read so and written back as they were; a state saved or changed in MitCad is written in the same form. The same holds for a `.dwg` file: the LAYER table's control object keeps its extension dictionary when the DWG writer writes it and the DWG reader reads it, so a `.dwg` file's own states are the opened drawing's (`drafting_import_dwg`) and import from it, and a drawing's states are saved in the `.dwg` it is written to. Undo labels `Save layer state Plan of Drawing1`, `Restore layer state …`, `Rename …`, `Describe …`, `Delete …`, `Import layer states into Drawing1`.
 
-## `drafting_all_layers`
+### `drafting_all_layers`
 
 ```json
 {"cmd": "drafting_all_layers", "drawing": "D1", "operation": "thaw"}
@@ -802,7 +843,9 @@ Thaws (`thaw`), turns on (`on`) or unlocks (`unlock`) every layer: one change `d
 
 **Thaw All Layers** (`laythw`) and **Turn All Layers On** (`layon`) run as they start. Of the selected entities' layers: **Layer Off** (`layoff`), **Layer Freeze** (`layfrz`; in a model space viewport frozen in that viewport only), **Layer Lock** (`laylck`), **Layer Unlock** (`layulk`, an entity of a locked layer picked), **Layer Delete** (`laydel`, erasing their entities after Yes), **Layer Merge** (`laymrg`, into the layer of an entity picked, after Yes) and **Change to Current Layer** (`laycur`). Each change of the layers' states is one change Layer Previous gives back. A state saved through the command line in a model space viewport keeps that viewport's frozen layers, and one restored there gives them back to it; the response's `viewport_layers` (`freeze`, `thaw`) says what a command froze and thawed in its viewport.
 
-## `drafting_boundary`
+## Drafting regions
+
+### `drafting_boundary`
 
 ```json
 {"cmd": "drafting_boundary", "drawing": "D1", "points": [[50, 30]],
@@ -811,7 +854,7 @@ Thaws (`thaw`), turns on (`on`) or unlocks (`unlock`) every layer: one change `d
 
 For each point (in the model space, or `sheet`'s paper space) the smallest area closed by lines, arcs, circles, polylines, ellipses, splines and regions that holds it, as Hatch finds it, and with `islands` (true by default) the islands bordering it: each loop becomes a closed polyline (`object_type` `polyline`, the default: arcs as bulges, a whole circle as two, elliptical and spline pieces as arcs no farther than 0.01 mm) or a region of its own (`region`), counter-clockwise, on the current layer with the current properties. One undo step (`Boundary in Drawing1`). Refused, nothing changed: no point, a point outside every closed area (Hatch's words). Answer: `drawing`, `handles`.
 
-## `drafting_region`
+### `drafting_region`
 
 ```json
 {"cmd": "drafting_region", "drawing": "D1", "handles": ["2A", "2B"]}
@@ -819,7 +862,7 @@ For each point (in the model space, or `sheet`'s paper space) the smallest area 
 
 Each closed polyline (or one whose ends meet), circle, full ellipse and closed spline among `handles`, and each chain of lines, arcs, open polylines, elliptical arcs and open splines meeting end to end that closes, becomes a region on the current layer; the objects used are erased. One undo step (`Region in Drawing1`). Refused when nothing closes (`The selected objects form no closed loop.`). Answer: `drawing`, `handles` (the regions), `erased`, `not_closed` (the objects that form no closed loop).
 
-## `drafting_region_boolean`
+### `drafting_region_boolean`
 
 ```json
 {"cmd": "drafting_region_boolean", "drawing": "D1", "operation": "subtract",
@@ -830,7 +873,9 @@ Each closed polyline (or one whose ends meet), circle, full ellipse and closed s
 
 **On the command line** (`drafting_command_line`): **Boundary** (`boundary`, `BO`) asks `Pick an internal point` with the options `Object type` (`Polyline`, `Region`) and `Islands` (`Island detection`: `Detect`, `Ignore`), a point each run's objects, Enter ends, the note `Boundary made 2 regions.`; **Region** (`region`, `REG`) asks `Select objects`, the note `2 regions made. 1 object forms no closed loop.`; **Union** (`union`, `UNI`) and **Intersect** (`intersect`, `IN`) ask `Select regions`; **Subtract** (`subtract`, `SU`) asks `Select regions to subtract from`, then `Select regions to subtract`. Explode takes regions; Area's Object asks `Select a circle, an ellipse, a polyline, a spline, a hatch or a region`.
 
-## `drafting_clip_image`
+## Images and PDF underlays
+
+### `drafting_clip_image`
 
 ```json
 {"cmd": "drafting_clip_image", "drawing": "D1", "handle": "2A", "op": "new", "points": [[10, 60], [35, 85]]}
@@ -838,7 +883,7 @@ Each closed polyline (or one whose ends meet), circle, full ellipse and closed s
 
 - `op`: `new` with `points` (two opposite corners of a rectangle, or a polygon of three points or more, in the space; `inverted` keeps what is outside it), `on`, `off` (the boundary kept, not applied), `delete`, `invert`. An image or a PDF underlay; `sheet` as above.
 
-## `drafting_adjust_image`
+### `drafting_adjust_image`
 
 ```json
 {"cmd": "drafting_adjust_image", "drawing": "D1", "handles": ["2A"], "brightness": 60, "contrast": 50, "fade": 30, "transparent": true}
@@ -846,7 +891,7 @@ Each closed polyline (or one whose ends meet), circle, full ellipse and closed s
 
 - An image's `brightness`, `contrast` and `fade` are 0 to 100 (50, 50 and 0 as attached); `transparent` leaves its background pixels out (`TRANSPARENCY`). An underlay's `contrast` is 20 to 100, its `fade` 0 to 80, `monochrome` draws it in its pen's color. What is left out is kept; other entities among `handles` are left as they are. Result: `adjusted` (how many).
 
-## `drafting_underlay_layer`, `drafting_detach_image`, `drafting_image_settings`
+### `drafting_underlay_layer`, `drafting_detach_image`, `drafting_image_settings`
 
 ```json
 {"cmd": "drafting_underlay_layer", "drawing": "D1", "handle": "2B", "layer": "Notes", "on": false}
@@ -858,7 +903,9 @@ Each closed polyline (or one whose ends meet), circle, full ellipse and closed s
 - `drafting_detach_image` takes an image file or PDF page out, by its name or its definition's handle, with every image or underlay of it.
 - `drafting_image_settings`: `image_frame` (`IMAGEFRAME`: 0 no frames, 1 shown and plotted, 2 shown and not plotted), `underlay_snaps` (`PDFOSNAP`: the object snaps find the underlays' end points, mid points, centers and nearest points).
 
-## `drafting_edit_spline`
+## Edit Spline
+
+### `drafting_edit_spline`
 
 ```json
 {"cmd": "drafting_edit_spline", "drawing": "D1", "spline": "2A",
@@ -893,7 +940,9 @@ The fit data edits (`add_fit`, `delete_fit`, `kink`, `move_fit`, `purge_fit`, `t
 
 **On the command line** (`drafting_command_line`): **Edit Spline** (`splinedit`, alias `SPE`) asks `Select a spline` (a spline selected before it is taken), then `Spline option` with Close or Open, Join, Fit data (a spline with fit points), Edit vertex, Method (Fit or CV: the spline given fit points at its knots or its fit data purged, its shape kept), Convert to polyline (`Precision (0 to 99)`, 10 by Enter; the command ends), Reverse, Undo (the command's last edit taken back) and Exit (Enter). Fit data's options: Add, Close or Open, Delete, Kink, Move, Purge, Tangents, Tolerance, Exit; Edit vertex's: Add, Delete, Elevate order, Move, Weight, Exit. The whole command is one undo step (`Edit Spline in the model space of Drawing1`).
 
-## `drafting_edit_polyline`
+## Edit Polyline
+
+### `drafting_edit_polyline`
 
 ```json
 {"cmd": "drafting_edit_polyline", "drawing": "D1", "handles": ["2A"],
@@ -912,7 +961,9 @@ Refused in words, nothing changed: an object that is no polyline, line or arc, a
 
 **Grips**: a polyline's grips are its vertices (a fitted one's frame) and the middle of each segment (not of a fitted one's). Dragging a vertex grip moves the vertex; a straight segment's middle moves the segment, an arc's middle makes the arc run through the point. With a grip of a polyline hot, Grip Edit's prompt offers besides its modes Add Vertex (`Point of the new vertex`) and Remove Vertex on a vertex grip, Add Vertex and Convert to Arc (`Point the arc runs through`) or Convert to Line on a middle grip.
 
-## `drafting_mtext_format`
+## Rich multiline texts
+
+### `drafting_mtext_format`
 
 ```json
 {"query": "drafting_mtext_format", "text": "{\\pxi-3,l3,t3;1.^IOne\n2.^ITwo}\n\\S1#2;"}
@@ -920,7 +971,7 @@ Refused in words, nothing changed: an object that is no polyline, line or arc, a
 
 A multiline text's codes (as a command asks them: a line break a new paragraph) as the editor's paragraphs: `{"paragraphs": [...]}`, each with `spans` and, where set, `align` (`left`, `center`, `right`), `first`, `left`, `right`, `before`, `after` (in heights of the text), `tabs` (`at`, `kind`: `left`, `center`, `right`, `decimal`), `spacing` (`style`, `factor`) and `column_break`. A span has `text` (a tab as a tab, a backslash and braces as their codes, a stack as its parts and separator) and, where set, `font`, `bold`, `italic`, `height` (over the text's), `absolute_height`, `width_factor`, `oblique` (radians), `tracking`, `color` with `rgb` (`#rrggbb`, for showing), `underline`, `overline`, `strike`, `valign` and `stack` (`top`, `bottom`, `kind`: `bar`, `diagonal`, `tolerance`). It reads no drawing.
 
-## `drafting_mtext_codes`
+### `drafting_mtext_codes`
 
 ```json
 {"query": "drafting_mtext_codes", "paragraphs": [
@@ -930,7 +981,9 @@ A multiline text's codes (as a command asks them: a line break a new paragraph) 
 
 Such paragraphs as codes again: `{"text": "{\\pxqc;Plain {\\fArial|b1|i0;bold}}"}`: each paragraph after `\P` (`\N` when it starts a column), its properties in braces of its own, each span's format in braces of its own; a span's text as typed (codes typed stay codes), a tab as `^I`.
 
-## `drafting_plot_style_mode`
+## Plot style tables and named plot styles
+
+### `drafting_plot_style_mode`
 
 ```json
 {"cmd": "drafting_plot_style_mode", "drawing": "D1", "mode": "named", "table": "monochrome.ctb"}
@@ -940,7 +993,7 @@ Such paragraphs as codes again: `{"text": "{\\pxqc;Plain {\\fArial|b1|i0;bold}}"
 - `mode` `color`: every layer's and entity's named style dropped (by layer again), the current plot style by layer, and the sheets plotting with a named table take `table` (a `.ctb`; none when left out).
 - Refused, in words, for a drawing in the mode already. One undo step. Answer: `drawing`, `color_dependent`, `table` (the named table made), `layers`, `entities`, `sheets` (how many changed), `tables`.
 
-## `drafting_current_plot_style`
+### `drafting_current_plot_style`
 
 ```json
 {"cmd": "drafting_current_plot_style", "drawing": "D1", "style": "Thick"}
@@ -948,7 +1001,9 @@ Such paragraphs as codes again: `{"text": "{\\pxqc;Plain {\\fArial|b1|i0;bold}}"
 
 - `style`: `ByLayer`, `ByBlock` or a named style (added to the drawing's names when it lacks it), the style new entities take. Refused in a color-dependent drawing. One undo step. Answer: `drawing`, `style`.
 
-## `drafting_clip_xref`
+## References clipped, opened and edited
+
+### `drafting_clip_xref`
 
 ```json
 {"cmd": "drafting_clip_xref", "drawing": "D1", "reference": "2A0", "boundary": [[0, 0], [40, 30]]}
@@ -959,7 +1014,7 @@ Such paragraphs as codes again: `{"text": "{\\pxqc;Plain {\\fArial|b1|i0;bold}}"
 
 `reference`: a block reference or an external reference by its handle, in the model space or a sheet's paper space (`sheet`). `boundary`, in the space's coordinates: two points are a rectangle's corners, three or more a polygon; it replaces an old boundary; `invert` keeps what lies outside it. Without a boundary: `on` turns clipping on or off, `invert` inverts the reference's own boundary, `delete` takes it out, `generate_polyline` draws it as a closed polyline on the current layer (its handle is `polyline`). Refused in words: a boundary enclosing nothing or whose sides cross (`The clip boundary's sides cross each other.`), a reference without a boundary for `on`, `invert` and `generate_polyline` (`The reference has no clip boundary.`), an entity that is no block reference. One undo step. Result: `drawing`, `reference`, `clip` (`boundary` in the block's coordinates, `inverted`, `on`, the kept `front` and `back`; null without one), `polyline`.
 
-## `drafting_set_clip_frame`
+### `drafting_set_clip_frame`
 
 ```json
 {"cmd": "drafting_set_clip_frame", "drawing": "D1", "frame": "plotted"}
@@ -969,7 +1024,7 @@ The drawing's clip frame (`hidden`, `plotted` or `shown`), one undo step. The co
 
 **Open Reference.** The command line's Open Reference (`XOPEN`, and External References › Open by name) answers `open`: the absolute path of the reference's file (a nested reference's own file, picked as Edit Reference picks one), which the app opens in a tab of its own as File › Open opens a `.dxf` or `.dwg` file (a tab opened from it already comes forward). Refused in words when the file is not found (`The drawing file of site, plans/site.dxf, is not found.`) or is no drawing file.
 
-## `drafting_edit_xref`
+### `drafting_edit_xref`
 
 ```json
 {"cmd": "drafting_edit_xref", "drawing": "D1", "reference": "2A0", "base": "C:/projects/house"}
@@ -978,7 +1033,7 @@ The drawing's clip frame (`hidden`, `plotted` or `shown`), one undo step. The co
 
 Opens the external reference `reference` (or the last of `nested` under it) for editing in place, one undo step. With `base` (file IO) its file is checked first as above and the file's handles are paired with the working set; without it (as MCP opens it) nothing is read and the file is checked when it is saved. `unsaved`: drawing files open in the app with changes not saved. Result: `drawing`, `editing` (`block`, `name`, `path`, `reference`, `working`). `drafting_xrefs` and `drafting_blocks` (`editing.xref`, the path) give a running reference edit.
 
-## `drafting_close_xref_edit`
+### `drafting_close_xref_edit`
 
 ```json
 {"cmd": "drafting_close_xref_edit", "drawing": "D1", "base": "C:/projects/house"}
@@ -992,7 +1047,7 @@ Closes the reference edited in place, one undo step: `save` (the default; file I
 
 **MCP and the CLI.** MCP may clip, set the clip frame and open and discard an edit (without `base`); Save, an edit opened with `base` and `drafting_xref_file` read or write files, which MCP refuses by their class (`command_class_with`). The app does them, and so does `mitcad-cli run --open design.mitcad --save …` with a command script whose lines give `base`.
 
-## 2D drafting: named views
+## Drafting named views
 
 ### `drafting_named_view`
 

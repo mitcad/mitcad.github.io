@@ -2,7 +2,7 @@
 
 Loads line types from the drawing's line type library (the ISO set for a metric drawing, the imperial one for inches and feet) by name, in one undo step; one the drawing has already stays.
 
-A command of [2D drafting › `drafting_load_linetype`](../topics/2d-drafting.md#drafting_load_linetype). Run as `{"cmd": "drafting_load_linetype", …}`.
+A command of [2D drafting › Layers, line types and the Properties palette › `drafting_load_linetype`](../topics/2d-drafting.md#drafting_load_linetype). Run as `{"cmd": "drafting_load_linetype", …}`.
 
 ## Fields
 
@@ -37,4 +37,4 @@ drawing, linetypes (their handles).
 
 ## Also described in
 
-- [2D drafting › 2D drafting: the command line's history, Undo and Redo typed, Line Type, Match Properties, Units and variables](../topics/2d-drafting.md#2d-drafting-the-command-lines-history-undo-and-redo-typed-line-type-match-properties-units-and-variables)
+- [2D drafting › Command line history, Undo and variables](../topics/2d-drafting.md#command-line-history-undo-and-variables)

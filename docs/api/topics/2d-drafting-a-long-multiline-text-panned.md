@@ -6,13 +6,13 @@ A multiline text is laid out once per change, not per view: its layout is kept b
 
 - The `drafting_view` answer carries `laid_out`: how many multiline texts it laid out (those found kept not counted); a view that only draws texts drawn before answers 0. `layouts_made` counts them on the calling thread.
 
-## 2D drafting: a dynamic block's parameters held but not read
+## 2D drafting: a dynamic block's unread parameters
 
-Adds to "2D drafting: dynamic block values": `drafting_set_dynamic_value` (and **Dynamic Value**, Grip Edit) naming a parameter node the block holds but MitCad does not decode (by its name, any case) refuses it by that name instead of as a parameter the block has not, nothing changed: an aligned, linear, angular, radial or diametric constraint parameter as `The block's constraints drive “D1” in a form MitCad does not read: it is not set.`, any other (a rotation, point, polar or array parameter, a node whose data did not read in its layout) as `MitCad does not read the block's parameter “Turn”: it is not set.` A name no node has is refused as before (`The block has no parameter “Depth”.`). `drafting_dynamic_blocks` still lists such nodes in `nodes` and counts their classes in `kept`.
+Adds to "Dynamic block values": `drafting_set_dynamic_value` (and **Dynamic Value**, Grip Edit) naming a parameter node the block holds but MitCad does not decode (by its name, any case) refuses it by that name instead of as a parameter the block has not, nothing changed: an aligned, linear, angular, radial or diametric constraint parameter as `The block's constraints drive “D1” in a form MitCad does not read: it is not set.`, any other (a rotation, point, polar or array parameter, a node whose data did not read in its layout) as `MitCad does not read the block's parameter “Turn”: it is not set.` A name no node has is refused as before (`The block has no parameter “Depth”.`). `drafting_dynamic_blocks` still lists such nodes in `nodes` and counts their classes in `kept`.
 
 Only the horizontal and vertical constraint parameters are decoded and solved: no file MitCad may use holds a node of the other kinds or a block properties table ("Dynamic blocks").
 
-## 2D drafting: Radius, Diameter and Arc Length on a polyline's arc segment
+## 2D drafting: dimensions on a polyline's arc
 
 Adds to "Dimensions and dimension styles" and to a polyline's segments: **Radius** (`dim_radius`), **Diameter** (`dim_diameter`) and **Arc Length** (`dim_arc`) take a polyline's arc segment (a vertex's bulge) picked as they take an arc: the segment nearest to where it was picked. Their first prompts are `Arc, circle or polyline's arc segment` and `Arc or polyline's arc segment`; a straight segment picked is refused as `Pick an arc, a circle or a polyline's arc segment.` and `Pick an arc or a polyline's arc segment.`.
 

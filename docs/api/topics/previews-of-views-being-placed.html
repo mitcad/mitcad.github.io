@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.98.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.99.0</span></header>
 <main>
 <h1 id="previews-of-views-being-placed">Previews of views being placed</h1>
 <p>The <code>drawing_view_preview</code> query answers the view an <code>add_drawing_view</code> command would add, worked out and placed exactly as the command does it (the same code: its subject, direction or camera, frame, explode, style, scale with <code>&quot;fit&quot;</code>, a projected view's side from <code>at</code>, a section's plane, a detail's circle, an auxiliary view's edge, <code>on_grid</code> and the alignment with its parent), without keeping anything: no view, no undo step. The application draws it under the pointer while a view tool places a view.</p>
@@ -22,6 +22,6 @@
 <p>The answer: <code>drawing</code>, <code>sheet</code>, <code>view</code> (the id it would get), <code>type</code>, <code>place</code> (its place, as the command would keep it), <code>scale</code> (sheet mm per model mm), <code>box</code> (its box on the sheet, two corners), <code>lines</code> (its visible edges and its cut faces' outlines, each a polyline of sheet points relative to <code>place</code>; no hidden edges, no shading), <code>points</code>, <code>thinned</code>, <code>offset</code> (its place before the grid and its line, less <code>at</code>), <code>motion</code> (<code>free</code>; <code>along</code>, with <code>along</code> a unit direction on the sheet: kept in line with its parent, it moves along the line through <code>place</code> only; <code>fixed</code>: a revolved cross-section on its line), <code>grid</code> (the step its place was snapped to, when it was), a projected view's <code>side</code>, and <code>projections</code> as a drawing command's.</p>
 <p><strong>Moved without asking again.</strong> For another <code>at</code> with the same key (the command's other fields; for a projected view the same <code>side</code>, for an auxiliary view the same side of its edge) the view lands at <code>at + offset</code>, on the grid of step <code>grid</code> through the sheet's origin when the answer has one, then on the line through <code>place</code> along <code>along</code> (<code>motion: along</code>) or at <code>place</code> (<code>fixed</code>): where <code>add_drawing_view</code> puts it, with the same <code>lines</code> about its place. The projection's cache key has no place in it, so asking again at another point, and the command after the preview, project nothing again (the projections say <code>cached</code>). Nothing of the sheet is shaded for a preview: shading is no part of a projection's key.</p>
 </main>
-<footer>Generated from the sources of MitCad 0.98.0.</footer>
+<footer>Generated from the sources of MitCad 0.99.0.</footer>
 </body>
 </html>

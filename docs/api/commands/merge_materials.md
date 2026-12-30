@@ -2,7 +2,7 @@
 
 Merges one filament's separate materials into one with variants: the first takes the others.
 
-A command of [A filament's variants per printer and nozzle](../topics/a-filaments-variants-per-printer-and-nozzle.md). Run as `{"cmd": "merge_materials", …}`.
+A command of [A filament's variants](../topics/a-filaments-variants.md). Run as `{"cmd": "merge_materials", …}`.
 
 ## Fields
 
@@ -40,5 +40,5 @@ id, warnings.
 
 ## Also described in
 
-- [A filament's variants per printer and nozzle](../topics/a-filaments-variants-per-printer-and-nozzle.md)
+- [A filament's variants](../topics/a-filaments-variants.md)
 - [A filament's colour is its appearance](../topics/a-filaments-colour-is-its-appearance.md)

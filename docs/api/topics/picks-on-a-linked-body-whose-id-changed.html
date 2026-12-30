@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Picks on a linked body whose id changed – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.99.0</span></header>
+<main>
+<h1 id="picks-on-a-linked-body-whose-id-changed">Picks on a linked body whose id changed</h1>
+<p>A linked body keeps its id while it comes from the same body of the linked design (<a href="../topics/names-and-ids-of-a-linked-designs-bodies.html">Names and ids of a linked design's bodies</a>). When the feature that made it there is replaced by another (an Extrude Cut that cut a sheet metal part in two by a Sheet Cut), the body comes from another body, so it gets a new id and the old one stays unused. Whatever used the old id, a joint's or constraint's origin, a sketch's projection, any feature's pick with its <code>links</code>, a drawing's annotation, a comment, follows it to the new body when the linked file is read again (<code>update_link</code>, <code>update_links</code>, <code>link_update_preview</code>, Edit in Place).</p>
+<p>A pick is followed as a whole: its body and every face, edge and vertex of it that it names. It goes to a new body when</p>
+<ul>
+<li>that body is in the same link and in the same occurrence of the linked design as the old one (<code>O3/F2.b0</code>: in <code>O3</code>), never in another placement of the same part;</li>
+<li>it has every picked face, by a name that only that face had on the old body and only one face has on the new one, on a surface of the same type; a name that a rebuilt sheet gave anew is looked through (below);</li>
+<li>a picked edge or vertex is there between those faces: as many edges between the two as before, on curves of the same type;</li>
+<li>it did not have these faces before the update, no other body has them all now that did not then, and no other body that went had them.</li></ul>
+<p>A sheet feature rebuilds the sheet, and its faces get other names: a piece of the front that a cut had split (<code>F3:sheet_front(0)#1</code>) is whole again (<code>F3:sheet_front(0)</code>), and the wall of a hole (<code>F5:side0</code>) lies along a curve of the sheet (<code>F3:sheet_side0(F5:sheet_curve(0))</code>). Such a face is the one that the same feature made, on the same surface at the same place (within 0.01 mm). A curve's number only counts the curves its feature made, so it tells a hole that moved only where that feature made no other. A hole that moved in the same update as its name changed is not told: <code>owner_changed</code>.</p>
+<p>The order of bodies and faces and a hole's size decide nothing. A body named alone (a Combine's tool, a drawing view's body) goes to the one new body with any of the names that only the old one had.</p>
+<p>A pick that goes nowhere is marked as a gone face is (<code>F3:replaced(…)</code>), and the update's <code>messages</code> say why, one line per feature:</p>
+<div class="table"><table>
+<thead><tr><th>What became of it</th><th>The message</th><th>In <code>broken</code></th></tr></thead>
+<tbody>
+<tr><td>a face is gone</td><td><code>Joint1: a face it uses on Board is no longer in the linked design; it stays, marked as broken, until it is given another face</code></td><td></td></tr>
+<tr><td>the faces are there, their edge is not (<code>an edge</code>, <code>a vertex</code>)</td><td><code>Joint1: an edge it uses on Board is no longer in the linked design; …</code></td><td></td></tr>
+<tr><td>the body is gone with all of it</td><td><code>Joint1: the body it uses on Board is no longer in the linked design; …</code></td><td></td></tr>
+<tr><td>several bodies have it, or another than its own</td><td><code>Joint1: the geometry it uses on Board may be on another body of the linked design now, and which one could not be told for certain; it stays, marked as broken, until you edit it and pick the geometry again</code></td><td><code>&quot;reason&quot;: &quot;owner_changed&quot;</code></td></tr>
+</tbody></table></div>
+<p>A joint on such geometry has an error that says to pick it again: <code>the edge it uses was not found when the linked design of Board was read again: pick the edge again</code>, or, when its body is not there, <code>the body it uses is no longer in the linked design of Board: another body may have its geometry now, so pick the geometry again</code>. Neither says that the geometry was deleted. The ids are in the error's detail. <code>edit_feature</code> with another <code>geometry</code> in the broken origin repairs the joint; everything else of it and its dependents stay.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.99.0.</footer>
+</body>
+</html>

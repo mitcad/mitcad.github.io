@@ -47,7 +47,7 @@ Notes: the copies follow (the stored record and what a new count keeps: [sketch]
 ## Also described in
 
 - [Values](../topics/values.md)
-- [Point coordinates as expressions in 3D sketches](../topics/point-coordinates-as-expressions-in-3d-sketches.md)
+- [3D sketch coordinates as expressions](../topics/3d-sketch-coordinates-as-expressions.md)
 - [Feature definitions › sketch › Patterns of a sketch](../topics/feature-definitions.md#patterns-of-a-sketch)
 - [Sketch commands › Sketch patterns](../topics/sketch-commands.md#sketch-patterns)
 - [Sketch commands › Sketch patterns › Guided copies and size increments of sketch rectangular patterns](../topics/sketch-commands.md#guided-copies-and-size-increments-of-sketch-rectangular-patterns)

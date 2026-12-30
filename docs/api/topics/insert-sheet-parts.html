@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.98.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.99.0</span></header>
 <main>
 <h1 id="insert-sheet-parts">Insert Sheet Parts</h1>
 <p>Insert Sheet Parts (the Sheet Parts tab's <strong>Insert Sheet Parts…</strong>) makes sheet parts, each in a component of its own, from a 2D drawing (DXF, DWG or SVG) of flat parts: a cut sheet of a laser, a router's or a boat builder's panels. It is two commands, so that the closed profiles can be chosen by hand in between, as Extrude's profiles are picked in a sketch:</p>
@@ -66,7 +66,7 @@
 <li>A cut sheet in the source sketch's component, as large as the parts' box with <code>layout_margin</code> round it, each part placed (<code>add_cut_sheet_parts</code>' <code>at</code>) with the middle of its box where the drawing has it: a flat part seen along its top face (<code>sheet_back(0)</code>, a mirrored copy's <code>sheet_front(0)</code>), turned back to the drawing's way round when the sketch's plane is not seen with the design's X across it; a folded part as its blank (<code>flat</code>), its Flat Pattern seen from the back, which is the blank as drawn.</li>
 <li>A CAM nest per thickness of the flat parts (<code>nest_parts</code> with <code>places</code>, <a href="../topics/nest-parts.html">Nest Parts</a>): one sheet of the same size, each copy where the drawing has it, its setup machining them there. Folded parts are left out of the nests, with a warning. The source sketch may be in any component: each part goes to the nest by its occurrence path from the root (<code>O1/O4</code>). Of a component placed several times the nest takes its first placement, the one its cut sheet is seen in, so each profile is cut once.</li></ul>
 <p><code>layout</code> answers <code>{cut_sheet, width, height, margin, parts: [{part, component, occurrence, place}], nests: [{nest, thickness, copies}]}</code>.</p>
-<h2 id="unfold-and-refold-of-chosen-arcs-of-a-contour-roll">Unfold and Refold of chosen arcs of a Contour Roll</h2>
+<h2 id="unfold-of-a-contour-rolls-chosen-arcs">Unfold of a Contour Roll's chosen arcs</h2>
 <p>Unfold opens chosen arcs of a Contour Roll of its own and keeps the others rolled; Refold rolls them back.</p>
 <ul>
 <li><strong>The roll's arcs.</strong> A roll's arcs are its bends in the Flat Pattern, by the same ids <code>{&quot;feature&quot;: &lt;roll&gt;, &quot;slot&quot;: k}</code>: the arcs of its section (its bent corners and drawn arcs) in order across the blank, then the arcs of its path in order along it; a roll about an axis has its turn about the axis as its last arc.</li>
@@ -276,7 +276,7 @@
 <tr><td><code>offset</code></td><td>how far the moved part steps, more than 0, measured as <code>measure</code> says</td></tr>
 <tr><td><code>measure</code></td><td><code>outside</code> (the default), <code>inside</code> or <code>overall</code>, see below</td></tr>
 <tr><td><code>angle</code></td><td>both bends' angle, more than 0 and at most 90 degrees; 90 when left out</td></tr>
-<tr><td><code>position</code></td><td>where the first bend lies against the line, as a Fold's (<code>bend_line</code>, <code>inside</code>, <code>outside</code>, <code>edge</code>)</td></tr>
+<tr><td><code>position</code></td><td>where the first bend lies against the line, as a Fold's (<code>bend_line</code>, <code>inside</code>, <code>outside</code>, <code>edge</code>, <code>bend_end</code>)</td></tr>
 <tr><td><code>flip</code></td><td>true: the step rises towards the sheet's front instead of its back</td></tr>
 <tr><td><code>radius</code>, <code>relief</code>, <code>allowance</code></td><td>of both bends, in place of the rules', as a Fold's</td></tr>
 <tr><td><code>keep_length</code></td><td>true (the default): the sheet keeps its length along the fixed face; false: it is folded from the blank as it is</td></tr>
@@ -313,6 +313,6 @@
  &quot;angle&quot;:3.141592653589793,&quot;length&quot;:{&quot;mode&quot;:&quot;outer_tangent&quot;,&quot;value&quot;:10},&quot;position&quot;:&quot;edge&quot;,
  &quot;hem&quot;:{&quot;form&quot;:&quot;open&quot;,&quot;gap&quot;:3},&quot;corner_gap&quot;:1}</code></pre>
 </main>
-<footer>Generated from the sources of MitCad 0.98.0.</footer>
+<footer>Generated from the sources of MitCad 0.99.0.</footer>
 </body>
 </html>

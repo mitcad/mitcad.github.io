@@ -2,7 +2,7 @@
 
 Show All Center Marks: the automatic center marks and centerlines of a view hidden one by one drawn again, one undo step; none hidden changes nothing.
 
-A command of [Hidden lines and center marks in drawing views](../topics/hidden-lines-and-center-marks-in-drawing-views.md). Run as `{"cmd": "show_drawing_center_marks", …}`.
+A command of [Hidden lines and center marks](../topics/hidden-lines-and-center-marks.md). Run as `{"cmd": "show_drawing_center_marks", …}`.
 
 ## Fields
 

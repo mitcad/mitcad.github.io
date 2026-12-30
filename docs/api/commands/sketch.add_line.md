@@ -74,7 +74,7 @@ Notes: `midpoint` makes a point at `center` (or takes the existing point given) 
 
 ## Also described in
 
-- [References between the entries of a command array](../topics/references-between-the-entries-of-a-command-array.md)
+- [References within a command array](../topics/references-within-a-command-array.md)
 - [Point coordinates as expressions](../topics/point-coordinates-as-expressions.md)
 - [Feature definitions › sketch › Offsets of a sketch](../topics/feature-definitions.md#offsets-of-a-sketch)
 - [Sketch commands › Midpoint lines and normal arcs](../topics/sketch-commands.md#midpoint-lines-and-normal-arcs)

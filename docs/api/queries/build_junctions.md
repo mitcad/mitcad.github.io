@@ -1,6 +1,6 @@
 # `build_junctions`
 
-Lists where BUILD parts meet: each junction's kind and the ends that meet there.
+Lists where BUILD parts meet: each junction's kind, the ends that meet there and what connects them.
 
 A query of [BUILD: profile assemblies › Queries](../topics/build-profile-assemblies.md#queries). Asked as `{"query": "build_junctions", …}`.
 
@@ -22,7 +22,7 @@ The fields as the reference lists them; a blank Required means it does not say.
 
 ## Result
 
-`junctions`: `id` (`<a's component>:<a's at>|<b's component>:<b's at>`, stable while the two parts and their meeting stay), `kind` (`L`, `T`, `cross`, `inline`), `a` and `b` (`component`, `occurrence`, `at` (`end_a`, `end_b`, the slot frame, or `side` on a closed side), `frame` (the part's own axes at its end A), `at_frame` (the `at` frame)), `angle` (between the axes), `systems` (`B8/30`), `space` (the free room in the inner corner: `{"x", "y", "z"}`: along a, along b to its farther end, across), `connectors` (components already there), `wood` (two timber members, [Lists](../topics/build-timber-construction.md#lists)); *How junctions are found* below
+`junctions`: `id` (`<a's component>:<a's at>|<b's component>:<b's at>`, stable while the two parts and their meeting stay), `kind` (`L`, `T`, `cross`, `inline`), `a` and `b` (`component`, `occurrence`, `at` (`end_a`, `end_b`, the slot frame, or `side` on a closed side), `frame` (the part's own axes at its end A), `at_frame` (the `at` frame)), `angle` (between the axes), `systems` (`B8/30`), `space` (the free room in the inner corner: `{"x", "y", "z"}`: along a, along b to its farther end, across), `connectors` (components already there), `connection` (what connects them, or null) and `alike` ([Connections](../topics/connections.md)), `wood` (two timber members, [Lists](../topics/build-timber-construction.md#lists)); *How junctions are found* below
 
 ## Also described in
 
@@ -35,3 +35,4 @@ The fields as the reference lists them; a blank Required means it does not say.
 - [BUILD: timber construction › Lists](../topics/build-timber-construction.md#lists)
 - [BUILD: timber construction › Pickers](../topics/build-timber-construction.md#pickers)
 - [BUILD: timber construction › Frames of members](../topics/build-timber-construction.md#frames-of-members)
+- [Connections](../topics/connections.md)

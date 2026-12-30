@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Form: an edge or loop slid – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.99.0</span></header>
+<main>
+<h1 id="form-an-edge-or-loop-slid">Form: an edge or loop slid</h1>
+<p><code>form.slide</code> moves an edge of a Form's cage, or a chain or loop of edges that meet, towards the next edges without a change of the cage's connectivity (Edit Form's Slide Edge):</p>
+<div class="table"><table>
+<thead><tr><th>Command</th><th>Fields</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>form.slide</code></td><td><code>form</code>, <code>edges</code> ([a, b], ids in the whole cage: one edge, or one chain or loop), <code>by</code> (-0.99 to 0.99: the part of the way to the next edge), <code>preview</code></td><td><code>moved</code>: the stored vertices that moved; undo step <code>Slide Edge in Form1</code></td></tr>
+</tbody></table></div>
+<p>A positive <code>by</code> slides over the faces on the left of the first edge, going from its a to its b and seen from outside; a negative one over the faces on its right. The other edges take the first one's direction along the chain. Each vertex of the edges goes the part <code>by</code> of the way along its own edge of the cage that leads away on that side, so a loop on a curved or uneven cage follows it, which no single move does. Every way is read from the cage before the slide. Faces, ids, creases and corners stay.</p>
+<p>On a symmetric cage the halves stay equal: a mirrored edge slides its stored one, a loop through both halves slides as one, edges picked together with their mirror images count once, and a vertex on the symmetry plane slides along the plane only.</p>
+<p>Refused in words, with nothing changed:</p>
+<ul>
+<li><code>by</code> outside its range (<code>an edge slides at most 0.99 of the way to the next edge, so that no face collapses</code>);</li>
+<li>edges that branch or do not meet (<code>the picked edges do not meet: pick one edge, or one chain or loop of edges</code>);</li>
+<li>no face on that side, as at the end of an open cage;</li>
+<li>a vertex with no edge leading away on that side (the ring round a cylinder's cap) or with more than one (the outside of a corner);</li>
+<li>two picked edges that would slide into each other over one face, and an edge that would leave the symmetry plane or land on it.</li></ul>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;form.slide&quot;, &quot;form&quot;: &quot;F1&quot;, &quot;edges&quot;: [[9, 10], [10, 11]], &quot;by&quot;: 0.25}</code></pre>
+<h2 id="sweeps-pipes-and-helices-of-many-turns">Sweeps, pipes and helices of many turns</h2>
+<p>The kernel approximates each swept side in pieces along the path, 100 for each of its curves unless it is asked for more. A helix needs up to four a turn, and where the pieces run out the last one takes all the turns that are left. So a path that makes more than some six turns along one curve gets 16 pieces a turn, for:</p>
+<ul>
+<li>a Helix, solid or <code>surface</code>, without a growth or flat ends, by its <code>revolutions</code>;</li>
+<li>a Sweep, solid or surface, and a Pipe along a Helix Curve, one with a growth too, or along any other curve that winds as often, by the turns the path's frame makes. (A sweep with a twist, a taper, an end scale or guide rails is lofted through copies of its profile instead.)</li></ul>
+<p>Where the sides of such a sweep still lie off the motion, the feature fails instead of keeping the wrong shape: a helix whose sides lie more than 0.0001 mm off with <code>the helix is too long for this profile: use fewer revolutions</code>, a sweep or pipe whose sides lie more than 0.001 mm off with <code>the path has too many turns for this profile: shorten the path or give it fewer turns</code>.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.99.0.</footer>
+</body>
+</html>

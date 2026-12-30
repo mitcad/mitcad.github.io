@@ -2,7 +2,7 @@
 
 Lists, in timeline order, the features that insert, move or join the given occurrences and bodies: what made, links or patterns an occurrence, Move/Copy and Capture Position of it or of the body, joints and rigid groups that use it; and the timeline's entries of the occurrences. Nothing changes.
 
-A query of [Queries › The features that insert, move or join picks](../topics/queries.md#the-features-that-insert-move-or-join-picks). Asked as `{"query": "placement_features", …}`.
+A query of [Queries › Features that insert, move or join](../topics/queries.md#features-that-insert-move-or-join). Asked as `{"query": "placement_features", …}`.
 
 ## Fields
 
@@ -46,4 +46,4 @@ Nothing changes.
 ## Also described in
 
 - [Queries](../topics/queries.md)
-- [Queries › The features that insert, move or join picks](../topics/queries.md#the-features-that-insert-move-or-join-picks)
+- [Queries › Features that insert, move or join](../topics/queries.md#features-that-insert-move-or-join)

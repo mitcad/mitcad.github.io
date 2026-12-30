@@ -35,7 +35,7 @@ A command of [Commands › Timeline and parameters](../topics/commands.md#timeli
 
 - [Values](../topics/values.md)
 - [Commands › Timeline and parameters](../topics/commands.md#timeline-and-parameters)
-- [Adding a feature in the middle of the timeline](../topics/adding-a-feature-in-the-middle-of-the-timeline.md)
+- [Adding a feature mid-timeline](../topics/adding-a-feature-mid-timeline.md)
 - [Failed features in command results](../topics/failed-features-in-command-results.md)
 - [Queries](../topics/queries.md)
 - [When components were made and copied](../topics/when-components-were-made-and-copied.md)

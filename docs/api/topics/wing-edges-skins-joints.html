@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wing edges, skins, joints – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.99.0</span></header>
+<main>
+<h1 id="wing-edges-skins-joints">Wing edges, skins, joints</h1>
+<p>A <a href="../topics/wing-structure-ribs-and-spars.html"><code>wing_structure</code></a> also makes what is built round its ribs and spars. Each list is optional; a structure without them is what it was. Every value is a parameter as a rib group's are, its slot named by the ids: <code>edges[e1].section.width</code>, <code>skins[k1].thickness</code>, <code>lightening[l1].kept[x1].start_ratio</code>, <code>joints[j1].pins[x1].diameter</code>, <code>controls[c1].hinges.width</code>. Everything is worked out on the wing, so all of it follows the wing, and the ribs and spars make room for it by themselves.</p>
+<pre><code class="language-json">{&quot;type&quot;: &quot;wing_structure&quot;, &quot;source&quot;: &quot;F1&quot;,
+ &quot;ribs&quot;: [{&quot;id&quot;: &quot;r1&quot;, &quot;distribution&quot;: {&quot;type&quot;: &quot;max_spacing&quot;, &quot;spacing&quot;: 100}, &quot;thickness&quot;: 2}],
+ &quot;spars&quot;: [{&quot;id&quot;: &quot;s1&quot;, &quot;section&quot;: {&quot;type&quot;: &quot;tube&quot;, &quot;diameter&quot;: 12, &quot;wall&quot;: 1},
+            &quot;start&quot;: {&quot;panel&quot;: &quot;p1&quot;, &quot;at_ratio&quot;: 0, &quot;chord_ratio&quot;: &quot;30 %&quot;},
+            &quot;end&quot;: {&quot;panel&quot;: &quot;p2&quot;, &quot;at_ratio&quot;: 1, &quot;chord_ratio&quot;: &quot;30 %&quot;},
+            &quot;path&quot;: {&quot;type&quot;: &quot;per_panel&quot;}}],
+ &quot;edges&quot;: [{&quot;id&quot;: &quot;e1&quot;, &quot;side&quot;: &quot;trailing&quot;, &quot;section&quot;: {&quot;type&quot;: &quot;triangular&quot;, &quot;width&quot;: 25},
+            &quot;start&quot;: {&quot;panel&quot;: &quot;p1&quot;, &quot;at_ratio&quot;: 0}, &quot;end&quot;: {&quot;panel&quot;: &quot;p2&quot;, &quot;at_ratio&quot;: 1},
+            &quot;clearance&quot;: 0.1, &quot;material&quot;: &quot;wood_balsa&quot;}],
+ &quot;skins&quot;: [{&quot;id&quot;: &quot;k1&quot;, &quot;name&quot;: &quot;D-Box&quot;, &quot;end&quot;: {&quot;spar&quot;: &quot;s1&quot;}, &quot;thickness&quot;: 1.5,
+            &quot;material&quot;: &quot;wood_balsa&quot;}],
+ &quot;lightening&quot;: [{&quot;id&quot;: &quot;l1&quot;, &quot;shape&quot;: {&quot;type&quot;: &quot;round&quot;}, &quot;edge_width&quot;: 5, &quot;web_width&quot;: 6}],
+ &quot;joints&quot;: [{&quot;id&quot;: &quot;j1&quot;, &quot;at&quot;: &quot;p1&quot;, &quot;section&quot;: {&quot;type&quot;: &quot;rod&quot;, &quot;diameter&quot;: 8},
+             &quot;chord_ratio&quot;: &quot;45 %&quot;, &quot;inner_depth&quot;: 80, &quot;outer_depth&quot;: 80, &quot;clearance&quot;: 0.1}],
+ &quot;controls&quot;: [{&quot;id&quot;: &quot;c1&quot;, &quot;kind&quot;: &quot;aileron&quot;, &quot;start&quot;: {&quot;panel&quot;: &quot;p2&quot;, &quot;at_ratio&quot;: &quot;20 %&quot;},
+               &quot;end&quot;: {&quot;panel&quot;: &quot;p2&quot;, &quot;at_ratio&quot;: &quot;90 %&quot;}, &quot;hinge_ratio&quot;: &quot;75 %&quot;, &quot;gap&quot;: 1}]}</code></pre>
+<p>A place along the span (<code>start</code> and <code>end</code> of edge stock and of a control surface) is a <code>panel</code> with <code>at_ratio</code> or <code>at_distance</code> from its inner end.</p>
+<h3 id="edge-stock">Edge stock</h3>
+<div class="table"><table>
+<thead><tr><th>Field of <code>edges[]</code></th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>id</code>, <code>name</code></td><td><code>e1</code> to <code>e499</code>, each once; left out: Leading Edge or Trailing Edge</td></tr>
+<tr><td><code>side</code></td><td><code>leading</code> or <code>trailing</code></td></tr>
+<tr><td><code>section</code></td><td><code>fitted</code> (<code>width</code>, <code>end_width</code>: the wing's own front or rear part), <code>triangular</code> (the same at the trailing edge), <code>rectangle</code> (<code>width</code> along the chord, <code>height</code>), <code>round</code> (<code>diameter</code>) or <code>sketch</code> (<code>profile</code>: a closed profile with its origin at the edge, x into the wing and y up)</td></tr>
+<tr><td><code>start</code>, <code>end</code></td><td>over which part of the span</td></tr>
+<tr><td><code>clearance</code></td><td>between the stock and the ribs; left out: 0</td></tr>
+<tr><td><code>machining_allowance</code></td><td>left on every side of the blank it is cut from; the finished part and the ribs do not change. Left out: 0</td></tr>
+<tr><td><code>material</code>, <code>grain</code></td><td>a material's id; <code>span</code> (left out), <code>chord</code> or <code>diagonal</code></td></tr>
+</tbody></table></div>
+<p>A member is one body in every panel it reaches. A bar, a rod or a sketched section is cut off at the wing's surface, so that nothing stands out of the wing. The ribs end where the stock begins, over their whole thickness. A <code>leading_edge_setback</code> or <code>trailing_edge_setback</code> of the rib is not added to that: the larger of the two counts.</p>
+<h3 id="skins">Skins</h3>
+<div class="table"><table>
+<thead><tr><th>Field of <code>skins[]</code></th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>id</code>, <code>name</code></td><td><code>k1</code> to <code>k499</code>; left out: Skin or Shell</td></tr>
+<tr><td><code>form</code></td><td><code>sheet</code> (left out): in every panel one body round the nose, or an upper and a lower one where it starts behind the leading edge. <code>shell</code>: one closed hollow body over neighboring panels, for printing or laying up</td></tr>
+<tr><td><code>sides</code></td><td><code>both</code> (left out), <code>upper</code> or <code>lower</code></td></tr>
+<tr><td><code>panels</code></td><td>the sections' ids; left out: all of the structure's</td></tr>
+<tr><td><code>start</code>, <code>end</code></td><td>where on the chord it starts and ends: <code>ratio</code>, <code>distance</code> from the leading edge, or <code>spar</code>, the middle of that spar. Left out: the leading and the trailing edge. <code>end</code> at the main spar makes a D-box that follows the spar</td></tr>
+<tr><td><code>thickness</code>, <code>lower_thickness</code></td><td>square to the wing's surface; the lower side's left out: <code>thickness</code></td></tr>
+<tr><td><code>root_wall</code>, <code>tip_wall</code></td><td>a shell's end walls; left out: <code>thickness</code></td></tr>
+<tr><td><code>material</code>, <code>grain</code></td><td>as edge stock's</td></tr>
+</tbody></table></div>
+<p>The outside of a skin is the wing's surface. What lies under it moves in by its thickness: <code>skin</code>, a group's allowances and this thickness are not added, the largest counts. A <code>flat</code> rib stands into a skin over the whole chord by its <code>edge_excess</code> on a leaning or tapered panel; a <code>conforming</code> one touches it all over. <code>skin</code> alone is still room for a covering that is not made. Where the sheets of both surfaces reach the trailing edge they meet in the middle of it, and neither goes into the other. A shell goes all round, so it takes neither <code>sides</code> nor <code>start</code> and <code>end</code>. Where a sheet is thicker than the wing toward a sharp trailing edge it ends there; where nothing is left inside, or a tight curve leaves no offset, the definition is refused in words and the design stays as it was.</p>
+<h3 id="lightening-openings">Lightening openings</h3>
+<div class="table"><table>
+<thead><tr><th>Field of <code>lightening[]</code></th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>id</code>, <code>name</code></td><td><code>l1</code> to <code>l499</code></td></tr>
+<tr><td><code>ribs</code>, <code>exclude</code></td><td>the rib groups' ids (left out: all); ribs without them, by their keys (<code>r1:root</code>)</td></tr>
+<tr><td><code>shape</code></td><td><code>round</code>, <code>ellipse</code>, <code>rounded_rectangle</code> (<code>corner_radius</code>), <code>outline</code> (<code>corner_radius</code>: along the rib's outline between two upright sides) or <code>sketch</code> (<code>profile</code>, put into the middle of each bay)</td></tr>
+<tr><td><code>chord_start_ratio</code>, <code>chord_end_ratio</code></td><td>the part of the chord they are in</td></tr>
+<tr><td><code>kept</code></td><td>parts of the chord that stay whole: <code>id</code> (<code>x1</code>), <code>start_ratio</code>, <code>end_ratio</code></td></tr>
+<tr><td><code>edge_width</code></td><td>the least distance to the rib's outline</td></tr>
+<tr><td><code>web_width</code></td><td>the least distance to any other opening</td></tr>
+<tr><td><code>maximum_width</code>, <code>maximum_height</code></td><td>of one opening; a longer bay gets several</td></tr>
+<tr><td><code>minimum_size</code></td><td>one that would be smaller is left out; left out: 3 mm</td></tr>
+</tbody></table></div>
+<p>The bays are what lies between the openings for spars, joiners and hinges. An opening that does not fit is left out and told (<code>opening_skipped</code>); no width is ever made smaller than asked. An override of a rib has <code>lightening</code>, each with the definition's id (<code>lightening</code>) and <code>edge_width</code>, <code>web_width</code>, <code>maximum_width</code> or <code>maximum_height</code> of its own.</p>
+<h3 id="joints">Joints</h3>
+<div class="table"><table>
+<thead><tr><th>Field of <code>joints[]</code></th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>id</code>, <code>name</code></td><td><code>j1</code> to <code>j499</code>; left out: Joiner</td></tr>
+<tr><td><code>at</code></td><td><code>root</code>, or the section at whose outer end the wing comes apart</td></tr>
+<tr><td><code>form</code></td><td><code>straight</code> (left out) or <code>angled</code>: bent at the joint, along each panel</td></tr>
+<tr><td><code>section</code></td><td><code>rod</code>, <code>tube</code>, <code>rectangle</code>, <code>square_tube</code> or <code>rectangular_tube</code>, as a spar's</td></tr>
+<tr><td><code>chord_ratio</code> or <code>chord_distance</code>, <code>vertical</code></td><td>where it is in the wing's section, as a spar's</td></tr>
+<tr><td><code>inner_depth</code>, <code>outer_depth</code></td><td>how far it goes into the side nearer the root and the other one, along itself</td></tr>
+<tr><td><code>minimum_depth</code></td><td>what it goes in at least; left out: one and a half times its height</td></tr>
+<tr><td><code>clearance</code></td><td>round it in its sockets</td></tr>
+<tr><td><code>sleeve_wall</code></td><td>the wall of a tube round it in each side; left out: none</td></tr>
+<tr><td><code>pins</code></td><td>more pins beside it: <code>id</code> (<code>x1</code> to <code>x8</code>), <code>chord_ratio</code> or <code>chord_distance</code>, <code>diameter</code>, <code>depth</code> into each side, <code>clearance</code></td></tr>
+<tr><td><code>material</code>, <code>sleeve_material</code>, <code>pin_material</code></td><td>materials' ids</td></tr>
+</tbody></table></div>
+<p>At a joint the station has two ribs, one on each side, and the spars, the edge stock and the skins end there, so that the two sides are bodies of their own; with both halves a joint at the root gives each half its own root rib. The joiner's sockets are openings of the ribs with <code>joint</code> in place of <code>spar</code>. A joiner does not cut a spar: one in its way is told. <code>comes_off</code> of <code>wing_structure_info</code> is the direction in which the outer side leaves.</p>
+<h3 id="control-surfaces">Control surfaces</h3>
+<div class="table"><table>
+<thead><tr><th>Field of <code>controls[]</code></th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>id</code>, <code>name</code></td><td><code>c1</code> to <code>c499</code>; left out: Aileron or Flap</td></tr>
+<tr><td><code>kind</code></td><td><code>aileron</code> (the two sides go against each other) or <code>flap</code> (together)</td></tr>
+<tr><td><code>start</code>, <code>end</code></td><td>its span</td></tr>
+<tr><td><code>hinge_ratio</code>, <code>hinge_end_ratio</code></td><td>where on the chord the hinge line is at the start and at the end; left out: as at the start</td></tr>
+<tr><td><code>height</code></td><td>of the hinge line: <code>middle</code> (left out), <code>upper</code> or <code>lower</code></td></tr>
+<tr><td><code>gap</code>, <code>end_clearance</code></td><td>from the wing to the hinge line; at each end, left out: 0. In a panel with dihedral the hinge line leans, so the surface moves along the span as it turns and needs room at its ends: about 1.3 mm at 8 degrees on a chord of 230 mm. Too little is told (<code>control_travel</code>)</td></tr>
+<tr><td><code>bevel_angle</code></td><td>of its nose, to both surfaces; left out: 30 degrees</td></tr>
+<tr><td><code>neutral_angle</code>, <code>up_angle</code>, <code>down_angle</code></td><td>where it rests, positive with the trailing edge down, and how far it goes from there each way, both positive; left out: 0 and 20 degrees</td></tr>
+<tr><td><code>hinges</code></td><td>flat hinges of two leaves and a pin: <code>count</code>, <code>width</code> along the hinge line, <code>leaf</code> into each side, <code>thickness</code>, <code>pin_diameter</code>, <code>clearance</code> of their recesses. Left out: none</td></tr>
+<tr><td><code>material</code>, <code>hinge_material</code></td><td>materials' ids</td></tr>
+</tbody></table></div>
+<p>The surface is a body of its own with the wing's shape behind the hinge line; ribs, skins and edge stock end in front of it. It keeps to one straight hinge line: one that would go over a bend of the wing is refused. Its two sides, the leaves and the pins stay separate bodies also in a <code>joined</code> structure, so that a joint of the assembly can turn them. <code>motion</code> of <code>wing_structure_info</code> has the angles and <code>ratio</code>, 1 or -1: how the side moves for one input.</p>
+<h3 id="more-findings">More findings</h3>
+<div class="table"><table>
+<thead><tr><th>Kind</th><th></th></tr></thead>
+<tbody>
+<tr><td><code>edge_conflict</code></td><td>edge stock runs into a spar or another member, does not meet its neighbor at a panel break, or does not go on into a wingtip</td></tr>
+<tr><td><code>skin_fit</code></td><td>two skins lie in one place, or a rib does not touch the skin over it</td></tr>
+<tr><td><code>opening_skipped</code></td><td>a lightening opening that has no room</td></tr>
+<tr><td><code>joiner_fit</code></td><td>a joiner or a pin stands out of the wing, does not go in deep enough, or something is in its way</td></tr>
+<tr><td><code>control_travel</code></td><td>a control surface runs into the wing, a spar or another one between its two ends of travel</td></tr>
+</tbody></table></div>
+<p><code>wing_structure_info</code> then also has <code>edges</code>, <code>skins</code>, <code>joints</code> and <code>controls</code>, each entry with its <code>members</code>: <code>key</code>, <code>name</code>, <code>body</code>, <code>uid</code>, <code>mirrored</code>, <code>material</code>, <code>stock</code>, and <code>outline</code>, <code>axis</code> or <code>hinge_line</code>. A rib has <code>stock</code>, and <code>lightening</code> (<code>id</code>, <code>width</code>, <code>height</code>, <code>outline</code>) when it has such openings; a finding has <code>parts</code>, the ids of the edge stock, skins, openings, joints and control surfaces it is about, when there are some. <code>stock</code> is what a part is made from: <code>form</code> (<code>sheet</code>, <code>bar</code>, <code>rod</code>, <code>tube</code>, <code>rectangular_tube</code>, <code>block</code>, <code>shell</code>, <code>hardware</code>), its sizes, <code>length</code>, <code>end_angles</code> (radians, from square), <code>grain</code> and <code>flat</code>. A refusal names what it is about in <code>parts</code>.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.99.0.</footer>
+</body>
+</html>

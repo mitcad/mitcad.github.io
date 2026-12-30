@@ -2,7 +2,7 @@
 
 Gives a thermal study the heat transfer coefficients a solved cooling study found: one convection for each face that gives heat to the air, on the bodies both studies have. What an earlier use of the same cooling study put in is replaced. One undo step.
 
-A command of [Simulation studies: cooling](../topics/simulation-studies-cooling.md). Run as `{"cmd": "use_simulation_cooling", …}`.
+A command of [Simulation: cooling](../topics/simulation-cooling.md). Run as `{"cmd": "use_simulation_cooling", …}`.
 
 ## Fields
 

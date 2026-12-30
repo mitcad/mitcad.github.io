@@ -2,7 +2,7 @@
 
 Tells before a parameter's range is solved how many steps it has and about how many seconds they take together, and refuses a range that cannot be solved in words.
 
-A query of [Simulation studies: parameters, kept results and ranges](../topics/simulation-studies-parameters-kept-results-and-ranges.md). Asked as `{"query": "simulation_range_estimate", …}`.
+A query of [Simulation: parameters and kept results](../topics/simulation-parameters-and-kept-results.md). Asked as `{"query": "simulation_range_estimate", …}`.
 
 ## Fields
 

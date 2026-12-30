@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Another part for placed profiles – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.99.0</span></header>
+<main>
+<h1 id="another-part-for-placed-profiles">Another part for placed profiles</h1>
+<p><code>build_edit</code> with <code>part</code> makes placed profiles from another library part in their places, one (<code>component</code>) or several at once (<code>components</code>), whatever way they were placed:</p>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;build_edit&quot;, &quot;components&quot;: [&quot;C2&quot;, &quot;C3&quot;],
+ &quot;part&quot;: {&quot;library&quot;: &quot;example-profiles&quot;, &quot;component&quot;: &quot;p20x20-b6&quot;}}
+{&quot;cmd&quot;: &quot;build_edit&quot;, &quot;component&quot;: &quot;C4&quot;, &quot;part&quot;: {&quot;source&quot;: &quot;S2&quot;}, &quot;parameters&quot;: {&quot;finish&quot;: &quot;\&quot;black\&quot;&quot;}}</code></pre>
+<ul>
+<li><strong>Fields.</strong> <code>part</code> is as <code>build_place</code>'s. <code>components</code> stands beside <code>component</code>, never with it, and takes <code>part</code>, <code>config</code> and <code>parameters</code> for all of them (without <code>part</code>: another row or other values of the parts they are made from). Any other field goes on one <code>component</code>; there it is edited after the part, in the same step.</li>
+<li><strong>All or nothing</strong>, in one undo step (<code>Edit &lt;name&gt;</code>, or <code>Edit &lt;n&gt; components</code>). The order of <code>components</code> makes no difference. A member of a <a href="../topics/build-timber-construction.html#spacing-sets">spacing set</a> brings the whole set along, with a warning.</li>
+<li><strong>What changes.</strong> Profiles cut to length: the first one (at a point, on a plane or a face), on a side, on an end straight or at a corner, by two points, in parallel, in a spacing set, along an edge or a sketch line.</li>
+<li><strong>What stays.</strong> The components, their occurrences, their places in the timeline and their joints with their offsets, <code>from</code>, <code>rotate</code>, <code>flip</code>, <code>tilt</code> and <code>limits</code>; end cuts and shared miters, joint conditions, machining, end caps, <code>grade</code>; the length with the parameter or the expression that drives it; the component's own properties and a name you gave. An automatic name follows the new designation. The other options start from the new part's defaults, then take <code>parameters</code>.</li>
+<li><strong>Another section.</strong> Each profile is seated again as it stood: flush with an end stays flush, on the middle stays on the middle, a corner closes at its outer corner, a lying profile rests on its plane, a bound length ends at the new side, and a panel fills the opening. A member by two points whose length its points gave is cut back again to the members it runs between, also when only those change; its points go with the face it lies on. A length typed for it, or given in the command, stays. When the new part is not cut to the points' distance, or nothing is left between the members, the change is refused as placing it would be. A free one moved off its points since stays where it is, with its length.</li>
+<li><strong>What named the old profile's geometry follows</strong> (joints, bound lengths, connectors, panels, mounted components, sketches, holes, cuts, ...): a mount frame by its name, as Replace Component pairs them (<a href="../topics/how-mount-frames-are-paired.html">How mount frames are paired</a>), else by its side; a face by what it is in the section (its side, its slot and which of the slot's faces, a corner, an end), else by its place.</li></ul>
+<p>The answer:</p>
+<div class="table"><table>
+<thead><tr><th>Field</th><th></th></tr></thead>
+<tbody>
+<tr><td><code>changed</code></td><td><code>part</code>, <code>config</code>, <code>parameters</code>, and what the other fields changed</td></tr>
+<tr><td><code>components</code></td><td>each component: <code>component</code>, <code>name</code>, <code>changed</code>, <code>warnings</code> (a length outside the new part's limits, an option its rules moved)</td></tr>
+<tr><td><code>unmatched</code></td><td>what has no counterpart: <code>feature</code>, <code>name</code>, <code>field</code> (which of its references; <code>length</code> for a bound length that no longer ends on anything) and <code>reason</code>, in words. The feature stays and fails until it is given other geometry; it is never moved to another face unasked</td></tr>
+<tr><td><code>warnings</code></td><td>about what is on the profiles: a connector, a fastener or a cap whose <code>build</code> block does not list the new part's system stays where it is and is named here</td></tr>
+</tbody></table></div>
+<p>Refused in words, with nothing changed: a member of a timber frame (its parts are its <code>frame</code>'s), a part of another role or not cut to length, on either side of the change, <code>component</code> and <code>components</code> together, neither of them, and another field with <code>components</code>.</p>
+<p><a href="../topics/replace-component.html"><code>replace_component</code></a> of a placed profile by a library's profile cut to length is this change. Connectors are removed and connected again; screws and nuts are swapped with <code>build_swap_fasteners</code>.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.99.0.</footer>
+</body>
+</html>

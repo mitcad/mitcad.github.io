@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Standards by region – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.99.0</span></header>
+<main>
+<h1 id="standards-by-region">Standards by region</h1>
+<p><code>library_show</code>, <code>library_search</code> and <code>library_build_candidates</code> give each component its <code>standards_regions</code> beside <code>unit_system</code>: a list of <code>&quot;international&quot;</code>, <code>&quot;europe&quot;</code>, <code>&quot;north_america&quot;</code>, <code>&quot;japan&quot;</code>, <code>&quot;korea&quot;</code>, <code>&quot;china&quot;</code> and <code>&quot;india&quot;</code>, in this order, or null when the region is not known. The <code>refused</code> ones of <code>library_build_candidates</code> have it too. The pickers' Standards filter hides a component whose regions are all other ones than the one it is on, and never one with <code>&quot;international&quot;</code> or null.</p>
+<pre><code class="language-json">{&quot;id&quot;: &quot;clevis-pin&quot;, &quot;standard&quot;: &quot;ISO 2341&quot;, &quot;standards_regions&quot;: [&quot;international&quot;, &quot;japan&quot;], &quot;…&quot;: &quot;…&quot;}</code></pre>
+<p>It is the manifest's <code>standards_regions</code> of the component, else what its <code>standard</code> and its rows' <code>standards</code> name (docs/libraries.md, &quot;Standards by region&quot;). <code>library_check</code> refuses another value: the manifest cannot be read. <code>library_add</code> keeps the field of the component it replaces.</p>
+<p>A component with rows has <code>regions_by_standard</code> beside its <code>standards</code>: an object with the regions of each of them, those not known left out. By it a picker finds the row's standard of its user's region, and gives it as <code>library.standard</code> of <code>insert_component</code>:</p>
+<pre><code class="language-json">{&quot;standards&quot;: [&quot;ISO 2338&quot;, &quot;JIS B 1354&quot;],
+ &quot;regions_by_standard&quot;: {&quot;ISO 2338&quot;: [&quot;international&quot;], &quot;JIS B 1354&quot;: [&quot;japan&quot;]}}</code></pre>
+<p>The cards of <code>library_components</code> and the component of <code>link_target</code> have <code>standards_regions</code> as well. A card that has the field from MitCad Cloud keeps it, without the regions that this version does not know; an empty list there says not known, null here. For a card without it the card's <code>standard</code> is read.</p>
+<p><strong>Counts under a choice.</strong> <code>community_groups</code> takes <code>units</code> (<code>&quot;metric&quot;</code> or <code>&quot;inch&quot;</code>) and <code>region</code> (one of the regions but <code>&quot;international&quot;</code>), both optional; any other value counts all. They go to MitCad Cloud as the <code>unit_system</code> and <code>standards_region</code> of <code>GET /community-groups</code>. A service that counts so gives each group, beside <code>components</code>, <code>components_shown</code>: how many of those the filters on these choices show, by the rules above and those of <code>unit_system</code>. A service that does not leaves it out, and the pickers then show no number for a group until its components are read.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.99.0.</footer>
+</body>
+</html>

@@ -2,7 +2,7 @@
 
 Meshes a simulation study's bodies without solving it, so that the mesh can be looked at first (simulation_mesh); solve_simulation_study then uses this mesh as long as the bodies, their places and the study's mesh sizes stay as they are. The study needs no supports or loads for it. Ask simulation_mesh_estimate first how many elements the sizes give. The design is not changed.
 
-A command of [Simulation studies: load cases, forces by geometry, reactions and the mesh before the solve](../topics/simulation-studies-load-cases-forces-by-geometry-reactions-and-the-mesh-before-the-solve.md). Run as `{"cmd": "mesh_simulation_study", …}`.
+A command of [Simulation: load cases, forces and reactions](../topics/simulation-load-cases-forces-and-reactions.md). Run as `{"cmd": "mesh_simulation_study", …}`.
 
 ## Fields
 
@@ -45,5 +45,5 @@ study, nodes, elements, bodies (each body's checks), idealized (the beams and sh
 
 ## Also described in
 
-- [Simulation studies: load cases, forces by geometry, reactions and the mesh before the solve](../topics/simulation-studies-load-cases-forces-by-geometry-reactions-and-the-mesh-before-the-solve.md)
-- [Simulation studies: whose results they are](../topics/simulation-studies-whose-results-they-are.md)
+- [Simulation: load cases, forces and reactions](../topics/simulation-load-cases-forces-and-reactions.md)
+- [Simulation: whose results they are](../topics/simulation-whose-results-they-are.md)

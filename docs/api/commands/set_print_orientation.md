@@ -1,6 +1,6 @@
 # `set_print_orientation`
 
-Sets how a body lies on the print bed: a planar face of it that goes down, or a direction in the body's own coordinates that points down onto the bed (it needs no face, so it stays where an option of the design changes the body's faces). It replaces the body's print bed face or direction; neither takes it away. The 3MF, STL and OBJ exports on the bed, the print plates and Print Analysis lay the body so.
+Sets how a body lies on the print bed: a planar face of it that goes down, or a direction in the body's own coordinates that points down onto the bed (it needs no face, so it stays where an option of the design changes the body's faces; a move or an align that turns the body turns it too). It replaces the body's print bed face or direction; neither takes it away. The 3MF, STL and OBJ exports on the bed, the print plates and Print Analysis lay the body so.
 
 A command of [A body's print orientation](../topics/a-bodys-print-orientation.md). Run as `{"cmd": "set_print_orientation", …}`.
 
@@ -61,4 +61,4 @@ The application: the Make tab's body card shows and sets it (**On the bed**, **L
 ## Also described in
 
 - [A body's print orientation](../topics/a-bodys-print-orientation.md)
-- [Simulation studies: print strength](../topics/simulation-studies-print-strength.md)
+- [Simulation: print strength](../topics/simulation-print-strength.md)

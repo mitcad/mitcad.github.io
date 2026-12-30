@@ -1,6 +1,6 @@
 # Curve features
 
-A curve feature makes one 3D curve and no body: `intersection_curve`, `helix_curve`, `equation_curve`, `curve_on_face`, `offset_curve`, `composite_curve`, `curve_through_points`, `isoparametric_curve` and [`silhouette_curve`](../topics/trim-extend-break-and-offset-in-a-3d-sketch.md#silhouette_curve) here, and `blend_curve`, `reference_edges`, a cosmetic weld and a `move` of curves elsewhere. What they share:
+A curve feature makes one 3D curve and no body: `intersection_curve`, `helix_curve`, `equation_curve`, `curve_on_face`, `offset_curve`, `composite_curve`, `curve_through_points`, `isoparametric_curve` and [`silhouette_curve`](../topics/editing-curves-in-a-3d-sketch.md#silhouette_curve) here, and `blend_curve`, `reference_edges`, a cosmetic weld and a `move` of curves elsewhere. What they share:
 
 - Every type named above, `blend_curve` and `reference_edges` included, has `"curve_feature": true` in the `timeline` query's entry ([Queries](../topics/queries.md)); the application follows that mark, so these are the features it files under Construction, picks in the view and lets curve inputs take. A cosmetic weld and a Move of curves make curves for the model's inputs but are not marked.
 - Trim and Split Face take the curve as their tool where it lies on the surface ([trim_surface](../topics/feature-definitions.md#trim_surface), [split_face](../topics/feature-definitions.md#split_face)).

@@ -8,7 +8,7 @@ A query of [Symmetry Check](../topics/symmetry-check.md). Asked as `{"query": "s
 
 | Field | Type | Unit | Default | Required | Description |
 |---|---|---|---|---|---|
-| `bodies` |  |  |  |  | (every solid body at the marker but a [reference wing](../topics/wing-structure-ribs-and-spars-made-to-a-wing.md) when empty or left out) |
+| `bodies` |  |  |  |  | (every solid body at the marker but a [reference wing](../topics/wing-structure-ribs-and-spars.md) when empty or left out) |
 | `mode` |  |  |  |  |  |
 | `references` |  |  |  |  |  |
 | `occurrences` |  |  |  |  | `tolerance` as above |
@@ -52,4 +52,4 @@ In the application: Inspect › Symmetry Check (app/COMMANDS.md "Symmetry Check"
 ## Also described in
 
 - [Symmetry Check](../topics/symmetry-check.md)
-- [The symmetry test of mirrored components](../topics/the-symmetry-test-of-mirrored-components.md)
+- [Symmetry test of mirrored components](../topics/symmetry-test-of-mirrored-components.md)

@@ -2,7 +2,7 @@
 
 Reads the holder's or insert's code of a grooving, parting or threading tool (MGEHR 2020-3, 16ER AG60): width, size, hand, inside or outside, thread angle. Null when it is no such code.
 
-A query of [CAM: tool shapes, holders, machine tables and fixtures](../topics/cam-tool-shapes-holders-machine-tables-and-fixtures.md). Asked as `{"query": "cam_lathe_code", …}`.
+A query of [CAM: tool shapes, holders and fixtures](../topics/cam-tool-shapes-holders-and-fixtures.md). Asked as `{"query": "cam_lathe_code", …}`.
 
 ## Fields
 

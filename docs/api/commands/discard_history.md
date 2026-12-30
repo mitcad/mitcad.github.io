@@ -42,10 +42,10 @@ the plan it carried out: the query's fields without `blocked`; one undo step `Di
 ## In the reference
 
 ```json
-{"cmd": "discard_history", "component": "Part"}
+{"cmd": "discard_history", "component": "Bracket"}
 {"cmd": "discard_history", "flatten": true, "one_body_per_component": true}
 {"query": "discard_history", "component": "C3", "flatten": false}
-→ {"component": "C3", "name": "Part", "features": 4, "sketches": 1, "construction": 2,
+→ {"component": "C3", "name": "Bracket", "features": 4, "sketches": 1, "construction": 2,
    "assembly_features": 0, "suppressed": 0, "after_marker": 0, "new_bodies": 6,
    "kept_bodies": 1, "components": 0, "occurrences": 0, "sheet_bodies": 0,
    "build_parts": 0, "kept_components": 0,
@@ -57,5 +57,6 @@ the plan it carried out: the query's fields without `blocked`; one undo step `Di
 
 - [Discard History](../topics/discard-history.md)
 - [Queries](../topics/queries.md)
-- [Links between components in copies and moves](../topics/links-between-components-in-copies-and-moves.md)
+- [Directions of a moved body](../topics/directions-of-a-moved-body.md)
+- [Component links in copies and moves](../topics/component-links-in-copies-and-moves.md)
 - [Simulation studies in copies and moves](../topics/simulation-studies-in-copies-and-moves.md)

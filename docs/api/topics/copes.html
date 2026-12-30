@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Copes – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.99.0</span></header>
+<main>
+<h1 id="copes">Copes</h1>
+<p>A coped end is cut to the outer surface of the member it meets, so that a tube sits on another tube. <code>build_edit</code>'s <code>joint</code> has the condition <code>cope</code>, for an end in a T, in an L (its members need not lie in one plane), and for one that passes beside the other member's axis:</p>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;build_edit&quot;, &quot;component&quot;: &quot;C4&quot;, &quot;joint&quot;: {&quot;end&quot;: &quot;b&quot;, &quot;condition&quot;: &quot;cope&quot;, &quot;gap&quot;: &quot;1 mm&quot;}}</code></pre>
+<ul>
+<li><code>gap</code>: the room left for the weld, the same all round; left out, the one the end has, else 0. <code>with</code>: the member it is cut to; left out, the one it is cut to now, else the nearest the end comes to.</li>
+<li>Round on round, round on square and square on round are cut at any angle from 5 degrees up and any offset at which they still touch. An open section (a beam, an angle) against an open one is cut to its real outline: the flanges are cut so that the web reaches the web.</li>
+<li>The end first reaches past the other member's middle: along sketch lines by the joint's condition <code>far_side</code>, which keeps it there when the lines move, else by the member's own length. Its miter goes.</li>
+<li><strong>It follows</strong> both members: the cut is made anew where they stand whenever they move, turn or change size. The end keeps its frame and its face's name (<code>&lt;F&gt;:end_a</code>, <code>&lt;F&gt;:end_b</code>).</li>
+<li><strong>Several members coped at one member</strong> near each other: each is cut to the ones before it, in the order of the frame's components, where they run into each other.</li>
+<li>Another condition takes the cope off, and so does removing the member it is cut to.</li></ul>
+<p>Refused in words: an end that comes to no member, or not to <code>with</code>; a slot profile or a part that is no profile; an end with an end cap or a plate; a profile tilted on its side; a member that cannot be made long enough.</p>
+<p>The feature is <code>Cope&lt;n&gt;</code>, a feature of the coped member after the joints:</p>
+<pre><code class="language-json">{&quot;type&quot;: &quot;cope&quot;, &quot;member&quot;: &quot;F9&quot;, &quot;end&quot;: &quot;b&quot;, &quot;to&quot;: [&quot;F5&quot;], &quot;gap&quot;: 1}</code></pre>
+<p><code>to</code> lists the derived parts it is cut to, the first the one it sits on, <code>links</code> where they all are seen.</p>
+<p><code>build_end_meets</code> gives each end its <code>cope</code>, null when it comes to no member: <code>components</code> (what it is or would be cut to), <code>coped</code>, <code>gap</code>, <code>angle</code> (between the two, radians) and <code>problem</code> (why it cannot be coped, in words, else null); its joint's <code>condition</code> is then <code>cope</code>. <code>build_parts</code> gives a member its <code>copes</code> (<code>{&quot;a&quot;, &quot;b&quot;}</code>: <code>feature</code>, <code>to</code>, <code>gap</code>, <code>angle</code>). <code>build_cut_list</code> gives a coped member's row <code>coped</code> (<code>{&quot;a&quot;, &quot;b&quot;}</code>: the angles, radians) and as its <code>length</code> the one to saw: the longest side.</p>
+<p><strong>The template to wrap round the tube.</strong> <code>cope_template</code> (<code>component</code>, <code>end</code>) unrolls the outside of a coped end flat: <code>points</code>, each the way round the tube and the height along it from the cut's lowest point, <code>around</code> (the length round the tube), <code>height</code>, <code>name</code>, <code>to</code>, <code>gap</code> and <code>angle</code>. On a cut sheet it is a part body with <code>coped</code> (<code>{&quot;body&quot;: &quot;F9.b0&quot;, &quot;coped&quot;: &quot;b&quot;}</code>). It is drawn 1:1 with the cut as its upper edge, 20 mm of the tube behind it, a straight line along the tube at the cut's longest side and the member's name with its end (<code>Brace (end B)</code>); it prints and is written to DXF and SVG as the other parts. It takes no <code>face</code> and no marks. It follows the cope.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.99.0.</footer>
+</body>
+</html>

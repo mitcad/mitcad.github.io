@@ -2,7 +2,7 @@
 
 Tells what moving an occurrence to another parent would do (the occurrences that move with it and the joints and groups that hold them), without changing anything.
 
-A query of [Moving features and occurrences between components › Moving an occurrence to another parent](../topics/moving-features-and-occurrences-between-components.md#moving-an-occurrence-to-another-parent). Asked as `{"query": "reparent_occurrence", …}`.
+A query of [Moving items between components › Moving an occurrence to another parent](../topics/moving-items-between-components.md#moving-an-occurrence-to-another-parent). Asked as `{"query": "reparent_occurrence", …}`.
 
 ## Fields
 
@@ -41,13 +41,13 @@ The fields as the reference lists them; a blank Required means it does not say.
 - [Geometry of other components › Sketch profiles of another component › Profile links through copies, moves, saves and replacements](../topics/geometry-of-other-components.md#profile-links-through-copies-moves-saves-and-replacements)
 - [Feature definitions › curve_on_face › Curve on Face carried through copies, moves, saves and replacements](../topics/feature-definitions.md#curve-on-face-carried-through-copies-moves-saves-and-replacements)
 - [Selection sets](../topics/selection-sets.md)
-- [Interference › Interference checks kept in the document](../topics/interference.md#interference-checks-kept-in-the-document)
+- [Interference › Kept interference checks](../topics/interference.md#kept-interference-checks)
 - [Feature definitions › move › Free move by values and its pivot](../topics/feature-definitions.md#free-move-by-values-and-its-pivot)
 - [Components and occurrences](../topics/components-and-occurrences.md)
 - [Components and occurrences › Free Move by values](../topics/components-and-occurrences.md#free-move-by-values)
 - [Folders and order of occurrences › Folders of a component's occurrences](../topics/folders-and-order-of-occurrences.md#folders-of-a-components-occurrences)
-- [Moving features and occurrences between components](../topics/moving-features-and-occurrences-between-components.md)
-- [Moving features and occurrences between components › Moving an occurrence to another parent](../topics/moving-features-and-occurrences-between-components.md#moving-an-occurrence-to-another-parent)
+- [Moving items between components](../topics/moving-items-between-components.md)
+- [Moving items between components › Moving an occurrence to another parent](../topics/moving-items-between-components.md#moving-an-occurrence-to-another-parent)
 - [Interference checks › Interference checks kept as analyses](../topics/interference-checks.md#interference-checks-kept-as-analyses)
-- [Links between components in copies and moves](../topics/links-between-components-in-copies-and-moves.md)
+- [Component links in copies and moves](../topics/component-links-in-copies-and-moves.md)
 - [Simulation studies in copies and moves](../topics/simulation-studies-in-copies-and-moves.md)

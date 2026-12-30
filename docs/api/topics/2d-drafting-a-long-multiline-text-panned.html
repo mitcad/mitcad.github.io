@@ -7,17 +7,17 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.98.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.99.0</span></header>
 <main>
 <h1 id="2d-drafting-a-long-multiline-text-panned">2D drafting: a long multiline text panned</h1>
 <p>A multiline text is laid out once per change, not per view: its layout is kept by what it depends on (its text and every field of it, its style's font metrics and look; <code>laid_mtext</code>), shared by the renderer and the text's box (picks, the spatial index). A view that asks again for a text it drew before (a pan past the window it holds, another pixel size, an edit of another entity of the text's chunk, another drawing's view of the same text) takes the kept layout; a text changed in any field is laid out once more. The kept layouts are bounded (about 32 MB, the least recently used half dropped past it).</p>
 <p><code>drafting_view</code> leaves a text's runs that lie wholly outside the window (their box grown by their height and slant) out of its tile, so a long text's tile holds what the window shows of it; a text that meets the window keeps every run that meets it.</p>
 <ul>
 <li>The <code>drafting_view</code> answer carries <code>laid_out</code>: how many multiline texts it laid out (those found kept not counted); a view that only draws texts drawn before answers 0. <code>layouts_made</code> counts them on the calling thread.</li></ul>
-<h2 id="2d-drafting-a-dynamic-blocks-parameters-held-but-not-read">2D drafting: a dynamic block's parameters held but not read</h2>
-<p>Adds to &quot;2D drafting: dynamic block values&quot;: <code>drafting_set_dynamic_value</code> (and <strong>Dynamic Value</strong>, Grip Edit) naming a parameter node the block holds but MitCad does not decode (by its name, any case) refuses it by that name instead of as a parameter the block has not, nothing changed: an aligned, linear, angular, radial or diametric constraint parameter as <code>The block's constraints drive “D1” in a form MitCad does not read: it is not set.</code>, any other (a rotation, point, polar or array parameter, a node whose data did not read in its layout) as <code>MitCad does not read the block's parameter “Turn”: it is not set.</code> A name no node has is refused as before (<code>The block has no parameter “Depth”.</code>). <code>drafting_dynamic_blocks</code> still lists such nodes in <code>nodes</code> and counts their classes in <code>kept</code>.</p>
+<h2 id="2d-drafting-a-dynamic-blocks-unread-parameters">2D drafting: a dynamic block's unread parameters</h2>
+<p>Adds to &quot;Dynamic block values&quot;: <code>drafting_set_dynamic_value</code> (and <strong>Dynamic Value</strong>, Grip Edit) naming a parameter node the block holds but MitCad does not decode (by its name, any case) refuses it by that name instead of as a parameter the block has not, nothing changed: an aligned, linear, angular, radial or diametric constraint parameter as <code>The block's constraints drive “D1” in a form MitCad does not read: it is not set.</code>, any other (a rotation, point, polar or array parameter, a node whose data did not read in its layout) as <code>MitCad does not read the block's parameter “Turn”: it is not set.</code> A name no node has is refused as before (<code>The block has no parameter “Depth”.</code>). <code>drafting_dynamic_blocks</code> still lists such nodes in <code>nodes</code> and counts their classes in <code>kept</code>.</p>
 <p>Only the horizontal and vertical constraint parameters are decoded and solved: no file MitCad may use holds a node of the other kinds or a block properties table (&quot;Dynamic blocks&quot;).</p>
-<h2 id="2d-drafting-radius-diameter-and-arc-length-on-a-polylines-arc-segment">2D drafting: Radius, Diameter and Arc Length on a polyline's arc segment</h2>
+<h2 id="2d-drafting-dimensions-on-a-polylines-arc">2D drafting: dimensions on a polyline's arc</h2>
 <p>Adds to &quot;Dimensions and dimension styles&quot; and to a polyline's segments: <strong>Radius</strong> (<code>dim_radius</code>), <strong>Diameter</strong> (<code>dim_diameter</code>) and <strong>Arc Length</strong> (<code>dim_arc</code>) take a polyline's arc segment (a vertex's bulge) picked as they take an arc: the segment nearest to where it was picked. Their first prompts are <code>Arc, circle or polyline's arc segment</code> and <code>Arc or polyline's arc segment</code>; a straight segment picked is refused as <code>Pick an arc, a circle or a polyline's arc segment.</code> and <code>Pick an arc or a polyline's arc segment.</code>.</p>
 <p>Each is tied to the segment (<code>links</code>, <code>at</code>):</p>
 <ul>
@@ -26,6 +26,6 @@
 <li>Arc Length: its ends (13, 14) the segment's vertices <code>{&quot;vertex&quot;: i}</code>, counter-clockwise (a segment of a negative bulge from its end vertex), its center (15) <code>{&quot;segment_center&quot;: i}</code>.</li></ul>
 <p>The dimension follows the polyline moved, stretched or edited by its grips: a vertex moved with the bulge kept changes the arc's center and radius, and the dimension measures it again. A tie whose segment is no longer an arc (its bulge made 0) or no longer there is let go. A point snapped to an arc segment's center ties to it too. A radius or diameter on an arc segment converts into a dimensional constraint on that segment (<code>drafting_convert_dimensions</code>: a Radius or Diameter constraint on the polyline's <code>segment</code>).</p>
 </main>
-<footer>Generated from the sources of MitCad 0.98.0.</footer>
+<footer>Generated from the sources of MitCad 0.99.0.</footer>
 </body>
 </html>

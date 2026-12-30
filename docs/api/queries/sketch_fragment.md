@@ -49,5 +49,5 @@ a copy of the items for `sketch.paste`: `sketch`, `sketch_name`, `base`, `outlin
 - [Sketch commands › Sketch blocks](../topics/sketch-commands.md#sketch-blocks)
 - [3D sketch commands › Editing 3D sketches](../topics/3d-sketch-commands.md#editing-3d-sketches)
 - [3D sketch commands › Copy and paste of 3D sketch geometry](../topics/3d-sketch-commands.md#copy-and-paste-of-3d-sketch-geometry)
-- [2D drafting › `drafting_from_sketch`](../topics/2d-drafting.md#drafting_from_sketch)
-- [2D drafting › `drafting_to_sketch`](../topics/2d-drafting.md#drafting_to_sketch)
+- [2D drafting › Sketch interop › `drafting_from_sketch`](../topics/2d-drafting.md#drafting_from_sketch)
+- [2D drafting › Sketch interop › `drafting_to_sketch`](../topics/2d-drafting.md#drafting_to_sketch)

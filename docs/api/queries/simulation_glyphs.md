@@ -2,7 +2,7 @@
 
 Gives where a simulation study's supports, loads and contacts are drawn on its bodies: their faces' triangles, edges and vertices, the supports' symbols with the surface's outward normal, and the loads' arrows scaled to their values, for showing them in the view. Nothing changes.
 
-A query of [Simulation studies: what is drawn over the results](../topics/simulation-studies-what-is-drawn-over-the-results.md). Asked as `{"query": "simulation_glyphs", …}`.
+A query of [Simulation: what is drawn over results](../topics/simulation-what-is-drawn-over-results.md). Asked as `{"query": "simulation_glyphs", …}`.
 
 ## Fields
 
@@ -69,6 +69,6 @@ The lines' own vertices come after the surface's in `points` and `values`, in th
 
 ## Also described in
 
-- [Simulation studies: glyphs, probes, sections, whole-body mesh sizes and the mesher's reference](../topics/simulation-studies-glyphs-probes-sections-whole-body-mesh-sizes-and-the-meshers-reference.md)
-- [Simulation studies: BUILD joints, sheet metal shells and member diagrams](../topics/simulation-studies-build-joints-sheet-metal-shells-and-member-diagrams.md)
-- [Simulation studies: elastic supports, point masses, liquids and areas](../topics/simulation-studies-elastic-supports-point-masses-liquids-and-areas.md)
+- [Simulation: glyphs, probes, sections and mesh sizes](../topics/simulation-glyphs-probes-sections-and-mesh-sizes.md)
+- [Simulation: BUILD joints, shells and members](../topics/simulation-build-joints-shells-and-members.md)
+- [Simulation: supports, point masses and liquids](../topics/simulation-supports-point-masses-and-liquids.md)

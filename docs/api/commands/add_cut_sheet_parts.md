@@ -8,7 +8,7 @@ A command of [Cut sheets](../topics/cut-sheets.md). Run as `{"cmd": "add_cut_she
 
 | Field | Type | Unit | Default | Required | Description |
 |---|---|---|---|---|---|
-| `bodies` | array of string or object |  |  | yes | The bodies: each a body's uid or name, or {"body", "occurrence", "count", "grain"} with the occurrence path that places it, how many of it (the command's count when left out) and its grain (length, width or free; a BUILD panel's own, else free, when left out) |
+| `bodies` | array of string or object |  |  | yes | The bodies: each a body's uid or name, or {"body", "occurrence", "count", "grain", "coped"} with the occurrence path that places it, how many of it (the command's count when left out), its grain (length, width or free; a BUILD panel's own, else free, when left out) and, for the template of a coped tube end to wrap round the tube, the end (a or b) |
 | `drawing` | string |  |  | yes | The cut sheet: its id (D1) or name |
 | `at` | array of number | mm |  | no | Where the first one's middle goes; a free place when left out: [x, y] in sheet mm |
 | `count` | integer |  |  | no | How many of each |

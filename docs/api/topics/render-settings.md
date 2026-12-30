@@ -90,7 +90,7 @@ The cameras of the Render workspace's Frame stage: each shot a named camera that
 | `up` | [x, y, z], not zero | [0, 0, 1] | upwards in the image; not along the line of sight |
 | `perspective` | bool | true | a perspective projection; orthographic when false |
 | `height` | more than 0, within 10⁷ mm | 200 | how much of the design the image shows: its height at the target |
-| `display_state` | a Display State's name, or null | null | the bodies the image shows: those the state shows, without applying it; null, the design's ([Display States in renders, drawing views and exports](../topics/display-states.md#display-states-in-renders-drawing-views-and-exports)) |
+| `display_state` | a Display State's name, or null | null | the bodies the image shows: those the state shows, without applying it; null, the design's ([Display States in renders and exports](../topics/display-states.md#display-states-in-renders-and-exports)) |
 
 | Command | Fields | Result |
 |---|---|---|

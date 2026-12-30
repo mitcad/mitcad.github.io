@@ -30,7 +30,7 @@ the joints' values, study, step; contact when a contact set stopped it.
 ## Also described in
 
 - [Motion studies and contact sets › Motion studies, contact sets and contact](../topics/motion-studies-and-contact-sets.md#motion-studies-contact-sets-and-contact)
-- [Joints and motion studies checked for collisions](../topics/joints-and-motion-studies-checked-for-collisions.md)
+- [Joints and motion collision checks](../topics/joints-and-motion-collision-checks.md)
 - [Motion study keys for a flexible occurrence](../topics/motion-study-keys-for-a-flexible-occurrence.md)
 - [Import and export › Animated USDZ](../topics/import-and-export.md#animated-usdz)
 - [Import and export › Saving an assembly as a single body](../topics/import-and-export.md#saving-an-assembly-as-a-single-body)

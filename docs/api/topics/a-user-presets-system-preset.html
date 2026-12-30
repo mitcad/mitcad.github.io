@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.98.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.99.0</span></header>
 <main>
 <h1 id="a-user-presets-system-preset">A user preset's system preset</h1>
 <p>A slicer lays a project's process, filaments and printer over its <strong>system</strong> presets: for each block the project names the system preset it is based on and, in the Bambu Studio family, the keys that differ from it; every other key takes the system preset's value. A preset of the user's own is no system preset. Named as its own base, the slicer shows it as modified, and saving it there lost what it inherited.</p>
@@ -27,7 +27,17 @@
 <li>Every key written is listed when the system preset is not known, and when another member of the family lends the preset's name: its system preset of that name may hold other values.</li>
 <li>A user printer preset with a known system preset counts as a preset of the slicer's own for the relative extrusion reset and the filament change G-code (<a href="../topics/filament-changes-at-print-heights.html">Filament changes at print heights</a>); without one the file's G-code counts.</li></ul>
 <p>A system preset chosen or typed directly is its own base and lists every key written, and a printer read from a 3MF project keeps the base and the keys of that project.</p>
+<h2 id="object-values-in-a-slicers-project">Object values in a slicer's project</h2>
+<p>The Bambu Studio family reads some process values from an object of the 3MF project alone, for all its parts, and drops them on a part without a message. <code>export</code> with <code>bambu_studio</code>, <code>orcaslicer</code> or <code>qidi_studio</code> writes a value that the file's parts do not all share where its slicer reads it, in <code>Metadata/model_settings.config</code>:</p>
+<ul>
+<li><strong>On the <code>&lt;object&gt;</code></strong>, once: the supports, brim, raft, layer height, line width, seam position, wall generator and the family's other keys of an object (a list per slicer). In OrcaSlicer also the accelerations and jerks, which Bambu Studio and QIDI Studio keep once for the whole project.</li>
+<li><strong>In the project</strong>, <code>project_settings.config</code>, and on no object or part: the values the slicer keeps once for the whole project (in the same file, a list per slicer): the first layer's height, line width and speeds, the travel speed, the resolution, the skirt, the prime tower and others, and in Bambu Studio and QIDI Studio every acceleration and jerk.</li>
+<li><strong>On the <code>&lt;part&gt;</code></strong>: every other value (<code>wall_loops</code>, <code>wall_sequence</code>, most speeds).</li></ul>
+<p>A value every part of the file shares is the project's, in <code>project_settings.config</code>, and on no object. An object is a print plate's item (each copy one of its own), a piece on the print bed, or the whole file when it has one object.</p>
+<p>Bodies of one object (an occurrence's, or every body of a file with one object) that print with different values of such a key, or of which only some have one, cannot keep them: the object gets none, and the slicer uses the project's value or its default. The bodies stay one object, and their other values and the other objects are written. A warning names the objects, with the keys in <code>warnings</code> and <code>warning_keys</code> and the same in words in <code>warning_messages</code>: <code>brim_type: the bodies of Kit print with different values, and the slicer keeps one value for a whole object: …</code>. Objects with the same keys share one warning.</p>
+<p>Bodies of one file that differ in a value of the whole project, or of which only some have one, cannot keep it either: the project gets the first body's, whose process it names too, and none when the first body has none, so that the slicer uses its own. One warning has all such keys: <code>outer_wall_acceleration: the bodies print with different values, and the slicer keeps one value for the whole project: …</code>. Bodies on separate plates keep their values with <code>&quot;plates&quot;: &quot;file_per_plate&quot;</code>. The bed surface, and a plate's <code>spiral_mode</code> and <code>print_sequence</code>, have rules of their own. The names of the presets (<code>print_settings_id</code>) are the project's alone, without a warning.</p>
+<p>No such run has been made yet.</p>
 </main>
-<footer>Generated from the sources of MitCad 0.98.0.</footer>
+<footer>Generated from the sources of MitCad 0.99.0.</footer>
 </body>
 </html>

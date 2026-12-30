@@ -46,6 +46,7 @@ The fields as the reference lists them; a blank Required means it does not say.
 - [Datum queries: datums and datum](../topics/datum-queries-datums-and-datum.md)
 - [Measure › Selections by names and as entities](../topics/measure.md#selections-by-names-and-as-entities)
 - [Section Analysis › The section query and the shapes](../topics/section-analysis.md#the-section-query-and-the-shapes)
+- [Replace Component](../topics/replace-component.md)
 - [Picks on drawing views › What a click takes](../topics/picks-on-drawing-views.md#what-a-click-takes)
 - [Picks on drawing views › The choices of a press held still](../topics/picks-on-drawing-views.md#the-choices-of-a-press-held-still)
 - [Annotations](../topics/annotations.md)
@@ -56,4 +57,3 @@ The fields as the reference lists them; a blank Required means it does not say.
 - [Annotations on drawing views › Picks on drawing views › What a click picks](../topics/annotations-on-drawing-views.md#what-a-click-picks)
 - [Annotations on drawing views › Colours, letters and hidden annotations](../topics/annotations-on-drawing-views.md#colours-letters-and-hidden-annotations)
 - [Drawing annotations' commands and queries › `drawing_pick`](../topics/drawing-annotations-commands-and-queries.md#drawing_pick)
-- [Drawing annotations' commands and queries › `drawing`](../topics/drawing-annotations-commands-and-queries.md#drawing)

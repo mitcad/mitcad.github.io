@@ -2,7 +2,7 @@
 
 Adds a layer to a drawing's 2D drafting, white, continuous, the default line weight, on, thawed, unlocked, plotted, in one undo step. A name is refused when empty, longer than 255 letters, with one of < > / \ " : ; ? * | , = ` or another layer's (without case).
 
-A command of [2D drafting › `drafting_add_layer`](../topics/2d-drafting.md#drafting_add_layer). Run as `{"cmd": "drafting_add_layer", …}`.
+A command of [2D drafting › Layers, line types and the Properties palette › `drafting_add_layer`](../topics/2d-drafting.md#drafting_add_layer). Run as `{"cmd": "drafting_add_layer", …}`.
 
 ## Fields
 

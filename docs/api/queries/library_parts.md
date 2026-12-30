@@ -23,7 +23,7 @@ none
 ## Also described in
 
 - [Options of inserted components](../topics/options-of-inserted-components.md)
-- [A whole design linked with its components › Options of a linked tree](../topics/a-whole-design-linked-with-its-components.md#options-of-a-linked-tree)
+- [A design linked with its components › Options of a linked tree](../topics/a-design-linked-with-its-components.md#options-of-a-linked-tree)
 - [Component libraries › The parts list](../topics/component-libraries.md#the-parts-list)
 - [Modeled Threads of a library component](../topics/modeled-threads-of-a-library-component.md)
 - [Print service check](../topics/print-service-check.md)

@@ -2,7 +2,7 @@
 
 A solve that runs the linear solver inside a loop of its own says where that loop is, beside the `stage` and the `fraction` of the prepared solve's progress (`progress`; the app's status line and session log read it). The linear solver's runs inside the loop report no stages of their own.
 
-- **A nonlinear study** has `nonlinear` from its first increment on: the load step being solved (`step` of `steps`), the load factor `reached` (0 to 1), the increment tried (`from`, `to`), the `iteration` within it (of `max_iterations`), how many times it is halved from a whole load step (`halvings` of `max_halvings`), how many `increments` have ended, and how many load steps can be looked at (`kept`) up to which load factor (`kept_load`, null before the first; "Simulation studies: the load steps kept so far"). The stage is `solve`, its `fraction` the load factor reached (`recovery` while a step's stresses are computed).
+- **A nonlinear study** has `nonlinear` from its first increment on: the load step being solved (`step` of `steps`), the load factor `reached` (0 to 1), the increment tried (`from`, `to`), the `iteration` within it (of `max_iterations`), how many times it is halved from a whole load step (`halvings` of `max_halvings`), how many `increments` have ended, and how many load steps can be looked at (`kept`) up to which load factor (`kept_load`, null before the first; "Simulation: the load steps kept so far"). The stage is `solve`, its `fraction` the load factor reached (`recovery` while a step's stresses are computed).
 
 ```json
 {"stage": "solve", "fraction": 0.015,

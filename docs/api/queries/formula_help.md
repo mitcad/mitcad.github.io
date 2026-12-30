@@ -48,4 +48,4 @@ The fields as the reference lists them; a blank Required means it does not say.
 - [Ratios in percent](../topics/ratios-in-percent.md)
 - [Sketch commands › Equation curves in a sketch](../topics/sketch-commands.md#equation-curves-in-a-sketch)
 - [Sketch commands › Equation curves in a sketch › Equation curve variables with a unit](../topics/sketch-commands.md#equation-curve-variables-with-a-unit)
-- [The linked parameter beside a driven dimension](../topics/the-linked-parameter-beside-a-driven-dimension.md)
+- [Linked parameter of a driven dimension](../topics/linked-parameter-of-a-driven-dimension.md)

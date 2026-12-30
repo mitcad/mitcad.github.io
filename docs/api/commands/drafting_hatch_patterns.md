@@ -2,7 +2,7 @@
 
 Reads the user's hatch pattern file, a .pat definition file (*NAME, description; then angle, x, y, dx, dy[, dashes] lines in millimeters; ; starts a comment): its patterns are found before MitCad's own of the same name, replacing the file read before.
 
-A command of [2D drafting › `drafting_hatch_patterns`](../topics/2d-drafting.md#drafting_hatch_patterns). Run as `{"cmd": "drafting_hatch_patterns", …}`.
+A command of [2D drafting › The user's hatch pattern file › `drafting_hatch_patterns`](../topics/2d-drafting.md#drafting_hatch_patterns). Run as `{"cmd": "drafting_hatch_patterns", …}`.
 
 ## Fields
 

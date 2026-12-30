@@ -62,13 +62,13 @@ Notes: a move keeps the constraints (the points are dragged); a copy copies the 
 
 ## Also described in
 
-- [Point coordinates as expressions in 3D sketches](../topics/point-coordinates-as-expressions-in-3d-sketches.md)
+- [3D sketch coordinates as expressions](../topics/3d-sketch-coordinates-as-expressions.md)
 - [Feature definitions › sketch › Offsets of a sketch](../topics/feature-definitions.md#offsets-of-a-sketch)
 - [Sketch commands › Sketch texts and QR codes](../topics/sketch-commands.md#sketch-texts-and-qr-codes)
 - [Sketch commands › Sketch texts and QR codes › Text numbers as parameters](../topics/sketch-commands.md#text-numbers-as-parameters)
 - [Sketch commands › Moving and copying sketch geometry](../topics/sketch-commands.md#moving-and-copying-sketch-geometry)
 - [Sketch commands › Moving and copying sketch geometry › Holding moved geometry where it was dropped](../topics/sketch-commands.md#holding-moved-geometry-where-it-was-dropped)
 - [Sketch commands › Moving and copying sketch geometry › Moving and copying texts](../topics/sketch-commands.md#moving-and-copying-texts)
-- [Adding constraints and dimensions to a sketch › Inactive constraints and dimensions](../topics/adding-constraints-and-dimensions-to-a-sketch.md#inactive-constraints-and-dimensions)
-- [Kinds of sketch dimensions › Placed dimension values follow translated geometry](../topics/kinds-of-sketch-dimensions.md#placed-dimension-values-follow-translated-geometry)
+- [Adding constraints and dimensions › Inactive constraints and dimensions](../topics/adding-constraints-and-dimensions.md#inactive-constraints-and-dimensions)
+- [Kinds of sketch dimensions › Placed values follow translated geometry](../topics/kinds-of-sketch-dimensions.md#placed-values-follow-translated-geometry)
 - [Equal spacing in sketches](../topics/equal-spacing-in-sketches.md)

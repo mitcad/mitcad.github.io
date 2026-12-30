@@ -36,4 +36,4 @@ The fields as the reference lists them; a blank Required means it does not say.
 - [CAM: toolpath patterns and Sort by Tool › Toolpath patterns](../topics/cam-toolpath-patterns-and-sort-by-tool.md#toolpath-patterns)
 - [CAM: toolpath patterns and Sort by Tool › Sort by Tool](../topics/cam-toolpath-patterns-and-sort-by-tool.md#sort-by-tool)
 - [CAM: the setup sheet](../topics/cam-the-setup-sheet.md)
-- [CAM: posts, machines and tool libraries › CAM: Post Process of some of a setup's operations](../topics/cam-posts-machines-and-tool-libraries.md#cam-post-process-of-some-of-a-setups-operations)
+- [CAM: posts, machines and tool libraries › CAM: Post Process of chosen operations](../topics/cam-posts-machines-and-tool-libraries.md#cam-post-process-of-chosen-operations)

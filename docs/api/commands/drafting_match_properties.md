@@ -2,7 +2,7 @@
 
 Match Properties: copies a source entity's properties onto entities of the same space, in one undo step: the general ones (layer, color, linetype, lineweight, linetype_scale, transparency, plot_style), or those named, the special ones too, each only between entities of the kinds that have it: text (a text's or multiline text's style and height; a text's width factor and oblique angle from a text), dimension (its style and overrides, laid out again), hatch (pattern, angle, scale and spacing, or the fill; its boundary stays), polyline (its width), viewport (its scale and frozen layers), table (its style), multileader (its style, leader type, arrow, landing, dogleg and gap). Entities on a locked layer are refused.
 
-A command of [2D drafting › `drafting_match_properties`](../topics/2d-drafting.md#drafting_match_properties). Run as `{"cmd": "drafting_match_properties", …}`.
+A command of [2D drafting › Layers, line types and the Properties palette › `drafting_match_properties`](../topics/2d-drafting.md#drafting_match_properties). Run as `{"cmd": "drafting_match_properties", …}`.
 
 ## Fields
 
@@ -52,4 +52,4 @@ drawing, handles, and not_copied: the named special properties no entity took (t
 
 ## Also described in
 
-- [2D drafting › 2D drafting: the command line's history, Undo and Redo typed, Line Type, Match Properties, Units and variables](../topics/2d-drafting.md#2d-drafting-the-command-lines-history-undo-and-redo-typed-line-type-match-properties-units-and-variables)
+- [2D drafting › Command line history, Undo and variables](../topics/2d-drafting.md#command-line-history-undo-and-variables)

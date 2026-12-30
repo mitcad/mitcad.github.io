@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>delete_set – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.99.0</span></header>
+<main>
+<h1 id="delete_set"><code>delete_set</code></h1>
+<p>Deletes components, bodies, features and Build operations together in one undo step, or nothing when one of them cannot be deleted here. A Build part goes with its caps, screws and holes, a mounted component with its mount, a feature with the features that use it; a Build operation (an id of the build_operations query) goes with what its tool made and leaves the parts it worked on. Nothing is deleted twice.</p>
+<p>A command of <a href="../topics/components-and-occurrences.html#occurrences-and-placements-in-commands">Components and occurrences › Component commands and queries › Occurrences and placements in commands</a>. Run as <code>{&quot;cmd&quot;: &quot;delete_set&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>bodies</code></td><td>array of string</td><td></td><td></td><td>no</td><td>Bodies, taken out by a Remove Body feature</td></tr>
+<tr><td><code>components</code></td><td>array of string</td><td></td><td></td><td>no</td><td>Occurrences (path, uid or name)</td></tr>
+<tr><td><code>features</code></td><td>array of string</td><td></td><td></td><td>no</td><td>Features, with those that use them</td></tr>
+<tr><td><code>operations</code></td><td>array of string</td><td></td><td></td><td>no</td><td>Build operations, by the ids of build_operations</td></tr>
+</tbody></table></div>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;delete_set&quot;,
+  &quot;components&quot;: [
+    &quot;O4&quot;
+  ],
+  &quot;operations&quot;: [
+    &quot;mount:C7&quot;
+  ]
+}</code></pre>
+<h2 id="result">Result</h2>
+<p>delete, along (what went with them and why), stays (parts changed by it), components, features, notices. The delete_set_plan query tells the same first. model_reference {&quot;section&quot;: &quot;Deleting Build operations&quot;}.</p>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li><strong>A rotation's <code>angle</code></strong> is a number in radians or a text with an angle unit (<code>&quot;90 deg&quot;</code>, <code>&quot;1.5 rad&quot;</code>, <code>&quot;45 deg * 2&quot;</code>), evaluated once to radians and not kept as a parameter (it names none); a text without an angle unit (<code>&quot;90&quot;</code>) or of another quantity (<code>&quot;90 mm&quot;</code>) is refused.</li>
+<li><strong>A placement that cannot be read is refused naming its field</strong> and the form it takes, in a command array after its <code>commands[N]:</code>: <code>transform: 3 or 4 rows of 4 numbers</code> (rows of another count or length), <code>transform.translation: 3 numbers in millimeters</code>, <code>transform.rotation: an object with axis and angle</code>, <code>transform.rotation.axis: 3 numbers, not all zero</code>, <code>transform.rotation.angle: a number in radians or an angle with its unit (&quot;90 deg&quot;)</code> (after what is wrong with a text: no angle unit, not an angle, an unknown name), an unknown field by its name (<code></code>transform: unknown field <code>scale</code>; …<code></code>); <code>pose_occurrence</code>'s names <code>by</code>.</li>
+<li>Refused: a grounded occurrence (<code>Plate:2 is grounded</code>), one a timeline feature before the marker places (<code>Plate:2 is placed by Move1 in the timeline; capture the position instead, or edit that feature</code>), one held in a rigid group with a grounded one (<code>Plate:2 is in a rigid group with Base:1, which is grounded</code>) and a part of a linked design.</li>
+<li>With <code>capture</code> a grounded occurrence and a part of a linked design are refused too.</li>
+<li>Refused, with nothing changed:</li>
+<li>A part of a linked design is grounded as the design grounds it: refused.</li>
+<li><strong>Deleting.</strong> <code>delete_occurrence</code> refuses a copy a Pattern at Points made (<code>edit or delete the Pattern at Points feature to remove its copies</code>) and an occurrence inside a linked component.</li></ul>
+<h2 id="in-the-reference">In the reference</h2>
+<ul>
+<li>An occurrence is given by its uid (<code>O3</code>), its name (<code>Plate:2</code>) or its path from the root (<code>Arm:1/Pin:2</code> or <code>O1/O4</code>: the last one).</li>
+<li>A <code>transform</code> is 3 or 4 rows of 4 numbers (a 4x4 matrix ends with <code>[0, 0, 0, 1]</code>), or <code>{&quot;translation&quot;: [x, y, z], &quot;rotation&quot;: {&quot;axis&quot;: [x, y, z], &quot;angle&quot;: a}}</code> (both optional; the rotation about the origin comes first). The same in <code>create_component</code>, <code>set_occurrence_transform</code>, <code>copy_occurrence</code>, <code>paste_new</code>, <code>insert_component</code>, <code>insert_board</code> and <code>pose_occurrence</code>'s <code>by</code>.</li>
+<li><strong>A rotation's <code>angle</code></strong> is a number in radians or a text with an angle unit (<code>&quot;90 deg&quot;</code>, <code>&quot;1.5 rad&quot;</code>, <code>&quot;45 deg * 2&quot;</code>), evaluated once to radians and not kept as a parameter (it names none); a text without an angle unit (<code>&quot;90&quot;</code>) or of another quantity (<code>&quot;90 mm&quot;</code>) is refused. <code>{&quot;translation&quot;: [16, 0, 76.8], &quot;rotation&quot;: {&quot;axis&quot;: [0, 0, 1], &quot;angle&quot;: &quot;90 deg&quot;}}</code> is the placement of <code>&quot;angle&quot;: 1.5707963267948966</code>.</li>
+<li><strong>A placement that cannot be read is refused naming its field</strong> and the form it takes, in a command array after its <code>commands[N]:</code>: <code>transform: 3 or 4 rows of 4 numbers</code> (rows of another count or length), <code>transform.translation: 3 numbers in millimeters</code>, <code>transform.rotation: an object with axis and angle</code>, <code>transform.rotation.axis: 3 numbers, not all zero</code>, <code>transform.rotation.angle: a number in radians or an angle with its unit (&quot;90 deg&quot;)</code> (after what is wrong with a text: no angle unit, not an angle, an unknown name), an unknown field by its name (<code></code>transform: unknown field <code>scale</code>; …<code></code>); <code>pose_occurrence</code>'s names <code>by</code>.</li>
+<li><strong>Placing by <code>set_occurrence_transform</code>.</strong> Without <code>capture</code> it sets the occurrence's own placement, one undo step (<code>Move Plate:1</code>); the occurrences a rigid group holds with it move along by the same motion. Refused: a grounded occurrence (<code>Plate:2 is grounded</code>), one a timeline feature before the marker places (<code>Plate:2 is placed by Move1 in the timeline; capture the position instead, or edit that feature</code>), one held in a rigid group with a grounded one (<code>Plate:2 is in a rigid group with Base:1, which is grounded</code>) and a part of a linked design. With <code>capture</code> a grounded occurrence and a part of a linked design are refused too.</li>
+<li><strong>Keeping a Move as the placement.</strong> <code>fold_occurrence_move</code> (the application's Keep as Placement) deletes a <code>move_occurrence</code> feature and makes the place it gives each of its occurrences the occurrence's own placement, all of them or none, in one undo step. Nothing moves: the features after the Move find the occurrences where it put them, and a free part that a flexible occurrence keeps at a place of its own stays there. The parameters the Move owned go with it, as when it is deleted. Refused, with nothing changed:<ul>
+<li>an occurrence another feature before the marker places too (<code>Lid:1 is placed by Move2 too; …</code>: a Move, a captured position, a pattern's copy), a grounded one, a part of a linked design and one posed for the session (<code>Lid:1 is posed; reset its pose first</code>);</li>
+<li>a feature before the Move that uses where an occurrence is, since it would see it moved (<code>features before Move1 use where Lid:1 is: Joint1. …</code>): a joint, constraint set or rigid group of it, a cut that can reach from one component into another, geometry linked between it and another component, a pattern of components it is in. What is built inside the moved component from its own geometry goes with it and does not count, and neither does a suppressed feature;</li>
+<li>a Move that is suppressed, after the timeline marker or without a result, one another feature refers to, and any other feature.</li></ul>
+</li>
+<li><strong>Grounding.</strong> <code>ground_occurrence</code> grounds an occurrence where it is (joints and drags do not move it), or frees it: <code>Ground Plate:1</code>, <code>Unground Plate:1</code>; nothing when it is so already. A part of a linked design is grounded as the design grounds it: refused.</li>
+<li><strong>Copies.</strong> <code>copy_occurrence</code> and <code>paste_new</code> go into the active component (<code>Paste Plate:2</code>, <code>Paste New Plate (1)</code>). A copy of a flexible occurrence is flexible, with its own joint values. What the copied features refer to in other components follows as <a href="../topics/component-links-in-copies-and-moves.html">Links between components</a> says.</li>
+<li><strong>Deleting.</strong> <code>delete_occurrence</code> refuses a copy a Pattern at Points made (<code>edit or delete the Pattern at Points feature to remove its copies</code>) and an occurrence inside a linked component.</li>
+<li><strong>What stays when a joint goes.</strong> A joint, a rigid group or a constraint set that goes with something else places nothing any more: with a component it is on (<code>delete_occurrence</code>, <code>build_remove</code>), with a feature its geometry is of (<code>delete_feature</code> with <code>dependents</code>), with either in <code>delete_set</code>, or with a mount (<code>build_mount_remove</code>). What it placed stays where it is.<ul>
+<li><strong>With what is joined to it.</strong> So do the components that other joints, rigid groups, constraints and motion links join to what it placed, however many joints away. Each takes the place it is at as its own transform, in the same undo step, so that the joints that are left hold and move nothing. A grounded component and a copy that a pattern places stay by themselves, and nothing is followed through them.</li>
+<li><strong>Parts of a flexible subassembly.</strong> A part of a flexible occurrence that a joint of the assembly placed keeps its place as that occurrence's own placement of it, and what is joined to that part stays with it, also when the flexible occurrence is grounded.</li>
+<li><strong>A joint deleted itself</strong> (its own <code>uid</code> in <code>delete_feature</code> or <code>delete_set</code>) lets what it placed go back where it was placed.</li>
+<li><strong>A joint left broken</strong> by an update of a linked file or a library part, or by other options, keeps everything in place the same way (<a href="../topics/linked-faces-followed-on-a-reread.html">Linked faces followed on a reread</a>).</li></ul>
+</li></ul>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/what-deleting-several-features-takes.html">What deleting several features takes</a></li>
+<li><a href="../topics/deleting-build-operations.html">Deleting Build operations</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.99.0.</footer>
+</body>
+</html>

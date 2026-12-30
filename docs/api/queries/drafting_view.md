@@ -2,7 +2,7 @@
 
 Gives what a window of a drawing's model space, a sheet's paper space or a model space viewport shows at a pixel size, tessellated, as tiles by chunk token, leaving out the tiles of the chunks the asker already holds, and the place's current UCS with the UCS icon's setting.
 
-A query of [2D drafting › `drafting_view`](../topics/2d-drafting.md#drafting_view). Asked as `{"query": "drafting_view", …}`.
+A query of [2D drafting › The drafting view › `drafting_view`](../topics/2d-drafting.md#drafting_view). Asked as `{"query": "drafting_view", …}`.
 
 ## Fields
 
@@ -55,7 +55,7 @@ The drafting command line's **Zoom** (`Z`) and **Pan** (`P`) are transparent: ty
 ## Also described in
 
 - [Drawing sketches › Editing overlays of a drawing sketch](../topics/drawing-sketches.md#editing-overlays-of-a-drawing-sketch)
-- [2D drafting › `drafting_selection`](../topics/2d-drafting.md#drafting_selection)
+- [2D drafting › Selection and grips › `drafting_selection`](../topics/2d-drafting.md#drafting_selection)
 - [2D drafting: a long multiline text panned](../topics/2d-drafting-a-long-multiline-text-panned.md)
 - [2D drafting: live previews of the running command › `drafting_preview`](../topics/2d-drafting-live-previews-of-the-running-command.md#drafting_preview)
 - [2D drafting: the model space on a sheet](../topics/2d-drafting-the-model-space-on-a-sheet.md)

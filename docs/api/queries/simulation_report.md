@@ -2,7 +2,7 @@
 
 Gives a simulation study's report as an HTML page: its bodies, materials, supports, loads, contacts and mesh, and its results with reactions, probes and the convergence history.
 
-A query of [Simulation studies: Show Mesh, markers and the report](../topics/simulation-studies-show-mesh-markers-and-the-report.md). Asked as `{"query": "simulation_report", …}`.
+A query of [Simulation: Show Mesh and the report](../topics/simulation-show-mesh-and-the-report.md). Asked as `{"query": "simulation_report", …}`.
 
 ## Fields
 
@@ -53,10 +53,10 @@ The fields as the reference lists them; a blank Required means it does not say.
 
 ## Also described in
 
-- [Simulation studies: the report's chosen views and a re-solve](../topics/simulation-studies-the-reports-chosen-views-and-a-re-solve.md)
-- [Simulation studies: Show Mesh, markers and the report](../topics/simulation-studies-show-mesh-markers-and-the-report.md)
-- [Simulation studies: bodies where their occurrences place them](../topics/simulation-studies-bodies-where-their-occurrences-place-them.md)
-- [Simulation studies: pump performance](../topics/simulation-studies-pump-performance.md)
-- [Simulation studies: fatigue](../topics/simulation-studies-fatigue.md)
-- [Simulation studies: experimental](../topics/simulation-studies-experimental.md)
-- [Simulation studies: vibration](../topics/simulation-studies-vibration.md)
+- [Simulation: report views and a re-solve](../topics/simulation-report-views-and-a-re-solve.md)
+- [Simulation: Show Mesh and the report](../topics/simulation-show-mesh-and-the-report.md)
+- [Simulation: bodies in their occurrences](../topics/simulation-bodies-in-their-occurrences.md)
+- [Simulation: pump performance](../topics/simulation-pump-performance.md)
+- [Simulation: fatigue](../topics/simulation-fatigue.md)
+- [Simulation: experimental](../topics/simulation-experimental.md)
+- [Simulation: vibration](../topics/simulation-vibration.md)

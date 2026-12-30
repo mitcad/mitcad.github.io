@@ -2,7 +2,7 @@
 
 Erases entities of a drawing's model space, or with sheet of that sheet's paper space, by their handles, in one undo step. Refused for a handle the space lacks.
 
-A command of [2D drafting › `drafting_erase`](../topics/2d-drafting.md#drafting_erase). Run as `{"cmd": "drafting_erase", …}`.
+A command of [2D drafting › Model space and paper spaces › `drafting_erase`](../topics/2d-drafting.md#drafting_erase). Run as `{"cmd": "drafting_erase", …}`.
 
 ## Fields
 

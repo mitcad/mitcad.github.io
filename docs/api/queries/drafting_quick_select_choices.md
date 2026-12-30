@@ -2,7 +2,7 @@
 
 Gives what Quick Select offers in a drawing's model space or a sheet's paper space for the choices made so far: how many entities are selected, the object types there, the chosen type's properties, the operators that compare the chosen property and the values it can be chosen from.
 
-A query of [2D drafting: the Quick Select and Image Adjust dialogs › `drafting_quick_select_choices` query](../topics/2d-drafting-the-quick-select-and-image-adjust-dialogs.md#drafting_quick_select_choices-query). Asked as `{"query": "drafting_quick_select_choices", …}`.
+A query of [2D drafting: Quick Select and Image Adjust › `drafting_quick_select_choices` query](../topics/2d-drafting-quick-select-and-image-adjust.md#drafting_quick_select_choices-query). Asked as `{"query": "drafting_quick_select_choices", …}`.
 
 ## Fields
 
@@ -33,4 +33,4 @@ The reference's text below describes its fields.
 
 ## Also described in
 
-- [2D drafting: the Quick Select and Image Adjust dialogs](../topics/2d-drafting-the-quick-select-and-image-adjust-dialogs.md)
+- [2D drafting: Quick Select and Image Adjust](../topics/2d-drafting-quick-select-and-image-adjust.md)

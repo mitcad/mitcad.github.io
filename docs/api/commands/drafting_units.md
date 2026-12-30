@@ -2,7 +2,7 @@
 
 Sets a drawing's 2D drafting unit and formats in one undo step: the unit its model space's lengths are in, which the drafting commands and queries take and give (a sheet's paper space stays in millimeters), and how lengths and angles are typed and shown. The values stay as they are. Fields left out keep theirs.
 
-A command of [2D drafting › `drafting_units`](../topics/2d-drafting.md#drafting_units). Run as `{"cmd": "drafting_units", …}`.
+A command of [2D drafting › Drawing units and header variables › `drafting_units`](../topics/2d-drafting.md#drafting_units). Run as `{"cmd": "drafting_units", …}`.
 
 ## Fields
 
@@ -56,4 +56,4 @@ drawing, units.
 ## Also described in
 
 - [2D drafting › Measure, inquiry and the clipboard](../topics/2d-drafting.md#measure-inquiry-and-the-clipboard)
-- [2D drafting › 2D drafting: the command line's history, Undo and Redo typed, Line Type, Match Properties, Units and variables](../topics/2d-drafting.md#2d-drafting-the-command-lines-history-undo-and-redo-typed-line-type-match-properties-units-and-variables)
+- [2D drafting › Command line history, Undo and variables](../topics/2d-drafting.md#command-line-history-undo-and-variables)

@@ -13,7 +13,7 @@ The Thread, Gear, Pulley, Bearing, Hole and Split for Print Bed panels offer ord
 | `bearing_element_gap` | printable bearing `element_gap` | 0.6 mm |
 | `bearing_fit_clearance` | printable bearing `fit_clearance` | 0.5 mm |
 | `press_fit_interference` | press-fit hole `press_fit.interference` | 0.1 mm |
-| `print_in_place_gap` | none: Print Analysis' narrow gap reads it ([Narrow gaps between bodies printed in place](../topics/narrow-gaps-between-bodies-printed-in-place.md)) | 0.3 mm |
+| `print_in_place_gap` | none: Print Analysis' narrow gap reads it ([Narrow print-in-place gaps](../topics/narrow-print-in-place-gaps.md)) | 0.3 mm |
 | `hole_roof_sag` | flat-roofed hole `roof_sag` | 0.4 mm |
 | `connector_clearance` | split for the print bed `clearance` ([Split for the print bed](../topics/split-for-the-print-bed-split_for_bed.md)) | 0.15 mm |
 

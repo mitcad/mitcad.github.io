@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.98.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.99.0</span></header>
 <main>
 <h1 id="build_remove"><code>build_remove</code></h1>
 <p>Removes a placed part and what it adds.</p>
@@ -26,7 +26,7 @@
 }</code></pre>
 <h2 id="result">Result</h2>
 <p>removed (components, features, detached, freed), notices. model_reference {&quot;section&quot;: &quot;BUILD: profile assemblies&quot;} (its Commands and Placement).</p>
-<p><code>removed</code>: <code>components</code> (it and what it <code>adds</code>), <code>features</code> (its bound lengths, its holes in other parts, and what depends on them), <code>detached</code> (the bound lengths of other parts that end on it or start from it, detached first, so those parts keep their lengths) and <code>freed</code> (the parts placed on it, not grounded, that stay where they are, freed of it: their joint to it goes, they keep their pose as a part placed without a joint, their bound lengths to it become typed lengths as <code>detached</code> says); the joints of what goes, also those of a part joined to it from outside (a shaft through its hole), go, and what they placed stays where it is, a move of it on the timeline taken into account; <code>notices</code>: one information per freed part in words (&quot;&lt;part&gt; stays where it was, no longer placed on &lt;removed&gt;.&quot;, its occurrence its place) and the cut-scope exclusions it dropped; the ends of profiles along sketch lines whose joints met a removed one's line are left square, one information each (<a href="../topics/build-profile-assemblies.html#joint-conditions">Joint conditions</a>); the cuts <code>with</code> it go out of the other members (<a href="../topics/build-timber-construction.html#joinery">Joinery</a>); an inward end cap removed alone gives its member its length back (<a href="../topics/build-profile-assemblies.html#end-caps">End caps</a>); undo step <code>Remove &lt;name&gt;</code>, which brings all back</p>
+<p><code>removed</code>: <code>components</code> (it and what it <code>adds</code>), <code>features</code> (its bound lengths, its holes in other parts, and what depends on them), <code>detached</code> (the bound lengths of other parts that end on it or start from it, detached first, so those parts keep their lengths) and <code>freed</code> (the parts placed on it, not grounded, that stay where they are, freed of it: their joint to it goes, they keep their pose as a part placed without a joint, their bound lengths to it become typed lengths as <code>detached</code> says); the joints of what goes, also those of a part joined to it from outside (a shaft through its hole), go, and what they placed stays where it is, with what is joined to it, a move of it on the timeline taken into account; <code>notices</code>: one information per freed part in words (&quot;&lt;part&gt; stays where it was, no longer placed on &lt;removed&gt;.&quot;, its occurrence its place) and the cut-scope exclusions it dropped; the ends of profiles along sketch lines whose joints met a removed one's line are left square, one information each (<a href="../topics/build-profile-assemblies.html#joint-conditions">Joint conditions</a>); the cuts <code>with</code> it go out of the other members (<a href="../topics/build-timber-construction.html#joinery">Joinery</a>); an inward end cap removed alone gives its member its length back (<a href="../topics/build-profile-assemblies.html#end-caps">End caps</a>); undo step <code>Remove &lt;name&gt;</code>, which brings all back</p>
 <h2 id="refusals-and-errors">Refusals and errors</h2>
 <ul>
 <li>Nothing is refused and the gone profile's slide parameter goes with it.</li></ul>
@@ -38,6 +38,7 @@
 <ul>
 <li><a href="../topics/commands.html#timeline-and-parameters">Commands › Timeline and parameters</a></li>
 <li><a href="../topics/feature-definitions.html#assembly-scope-for-extrude-cut">Feature definitions › Assembly scope for Extrude Cut</a></li>
+<li><a href="../topics/components-and-occurrences.html#occurrences-and-placements-in-commands">Components and occurrences › Component commands and queries › Occurrences and placements in commands</a></li>
 <li><a href="../topics/flexible-subassemblies.html#free-parts-of-a-flexible-occurrence">Flexible subassemblies › Free parts of a flexible occurrence</a></li>
 <li><a href="../topics/mount-component.html#editing-and-keeping-a-mount-up-to-date">Mount Component › Editing and keeping a mount up to date</a></li>
 <li><a href="../topics/mount-component.html#a-mount-dissolved-or-removed">Mount Component › A mount dissolved or removed</a></li>
@@ -53,8 +54,9 @@
 <li><a href="../topics/build-timber-frames.html">BUILD: timber frames</a></li>
 <li><a href="../topics/build-choosing-and-swapping-fasteners.html">BUILD: choosing and swapping fasteners</a></li>
 <li><a href="../topics/panel-joints.html">Panel joints</a></li>
-<li><a href="../topics/a-frame-along-sketch-lines.html">A frame along sketch lines</a></li></ul>
+<li><a href="../topics/a-frame-along-sketch-lines.html">A frame along sketch lines</a></li>
+<li><a href="../topics/deleting-build-operations.html">Deleting Build operations</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.98.0.</footer>
+<footer>Generated from the sources of MitCad 0.99.0.</footer>
 </body>
 </html>

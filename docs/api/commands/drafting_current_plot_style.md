@@ -2,7 +2,7 @@
 
 Sets the plot style new objects of a drawing of named plot styles take (CPLOTSTYLE), in one undo step: ByLayer, ByBlock or a named style (added to the drawing's names when it lacks it). Refused in a color-dependent drawing.
 
-A command of [2D drafting › `drafting_current_plot_style`](../topics/2d-drafting.md#drafting_current_plot_style). Run as `{"cmd": "drafting_current_plot_style", …}`.
+A command of [2D drafting › Plot style tables and named plot styles › `drafting_current_plot_style`](../topics/2d-drafting.md#drafting_current_plot_style). Run as `{"cmd": "drafting_current_plot_style", …}`.
 
 ## Fields
 
@@ -39,4 +39,4 @@ drawing, style.
 
 ## Also described in
 
-- [2D drafting: what new entities take, the drawing panel's defaults](../topics/2d-drafting-what-new-entities-take-the-drawing-panels-defaults.md)
+- [2D drafting: defaults of new entities](../topics/2d-drafting-defaults-of-new-entities.md)

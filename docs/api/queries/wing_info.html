@@ -7,10 +7,10 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.98.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.99.0</span></header>
 <main>
 <h1 id="wing_info"><code>wing_info</code></h1>
-<p>Gives a wing's numbers from its feature or a definition not made yet: the half span with and without the wingtip, the wingspan and area, each station's place, chord, incidence, twist and airfoil, each panel's outline and the line an aligned wingtip ends on, or in words why the values make no wing.</p>
+<p>Gives a wing's numbers from its feature or a definition not made yet: the half span with and without the wingtip, the wingspan and the area, each station's place, chord, incidence and airfoil, each panel's outline and transition, a winglet's lengths, or in words why the values make no wing.</p>
 <p>A query of <a href="../topics/wing-a-solid-panel-from-two-airfoils.html#a-wing-of-several-sections">Wing: a solid panel from two airfoils › A wing of several sections</a>. Asked as <code>{&quot;query&quot;: &quot;wing_info&quot;, …}</code>.</p>
 <h2 id="fields">Fields</h2>
 <div class="table"><table>
@@ -39,11 +39,14 @@
 <li><code>stations</code>, the root's first: <code>id</code> (<code>root</code> or the section's), <code>name</code>, <code>at</code> (its distance from the root's plane), <code>point</code> (its quarter chord before the incidence), <code>chord</code>, <code>incidence_angle</code>, <code>twist_angle</code> (against the station before; null at the root), <code>profile</code> (the airfoil's designation or its file's name; null when it has none) and <code>outline</code>;</li>
 <li><code>panels</code>: <code>id</code>, <code>name</code>, <code>start</code> and <code>end</code> (distances from the root's plane), <code>chord_distribution</code> (<code>linear</code> or <code>elliptical</code>), <code>outline</code> (a closed line round the panel: its inner section, trailing edge, outer section and leading edge) and <code>station</code> (the closed outline of its outer section);</li>
 <li><code>mirrored_panels</code> with both halves: the same of the mirrored one;</li>
-<li><code>tip_alignment</code> with an aligned wingtip: <code>chord_ratio</code> (the point of the chord), <code>line</code> (that point's line through the last panel and on to the tip's end, without the tip's own <code>offset</code>, <code>height</code> and <code>sweep_angle</code>) and <code>end_point</code> (where the tip has that point with them); of a wing with both halves the first one's.</li></ul>
+<li><code>tip_alignment</code> with an aligned wingtip: <code>chord_ratio</code> (the point of the chord), <code>line</code> (that point's line through the last panel and on to the tip's end, without the tip's own <code>offset</code>, <code>height</code> and <code>sweep_angle</code>) and <code>end_point</code> (where the tip has that point with them); of a wing with both halves the first one's;</li>
+<li><code>developed_half_span</code> and <code>developed_wingspan</code>: the same along the wing as seen from the front, its dihedral and a winglet's length with it;</li>
+<li><code>transition</code> of each of the <code>panels</code>: <code>break</code>, <code>tangent</code> or <code>smooth</code>;</li>
+<li><code>winglet</code>, and <code>mirrored_winglet</code> with both halves: <code>developed_length</code>, <code>junction_length</code> (the bend's), <code>projected_span</code> and <code>projected_height</code> (the tip's quarter chord from the last station, negative below it) and <code>stations</code>: where it starts, where its bend ends and its tip, each with <code>along</code>, <code>point</code>, <code>x_axis</code>, <code>y_axis</code>, <code>normal</code>, <code>chord</code>, <code>incidence_angle</code> and <code>outline</code>.</li></ul>
 <h2 id="also-described-in">Also described in</h2>
 <ul>
 <li><a href="../topics/wing-a-solid-panel-from-two-airfoils.html#a-wing-of-several-sections">Wing: a solid panel from two airfoils › A wing of several sections</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.98.0.</footer>
+<footer>Generated from the sources of MitCad 0.99.0.</footer>
 </body>
 </html>

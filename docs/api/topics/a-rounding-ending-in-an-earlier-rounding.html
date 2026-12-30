@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A rounding ending in an earlier rounding – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.99.0</span></header>
+<main>
+<h1 id="a-rounding-ending-in-an-earlier-rounding">A rounding ending in an earlier rounding</h1>
+<p>A sharp edge can end in a point where an earlier rounding takes its place: a slot's ceiling bends down into the slot's end through a rounding, and the corner between that end and an outer wall is rounded too. The corner face the two leave narrows to a point on the ceiling's edge with the wall; from there on it is tangent to the wall and to the bend, its radius growing from nothing to the earlier rounding's. No sharp edge goes on past that point, so the edge's tangent chain ends there, with Tangent Chain on or off.</p>
+<p>A fillet of the edge rolls on past the point, at its full size: the ball rests on the wall and on the bend, as it rested on the ceiling, until the corner face is as wide as the ball, and the earlier rounding's faces cut it off there. The faces it makes past the point are pieces of the picked edge's rounding (<code>F4:fillet(E{…})#0</code>, <code>#1</code>); the earlier rounding keeps its faces and names, its corner face trimmed.</p>
+<p>It is built where the geometry kernel does not build the rounding (it has no corner for such an end): on the body with the earlier rounding filled back to its sharp edge, the faces beside it continued along their own surfaces, where the picked edge goes on tangentially; the space filled is cut out again afterwards. The earlier rounding is followed from the point face by face, each with one edge across it, to an edge across which the next face is not tangent (up to 11 degrees between two faces count as tangent: a corner face the kernel makes meets its neighbours at a few degrees). The result must be one closed valid solid no larger than the body before; otherwise the fillet goes on to its other ways and refuses in words as before. For convex edges with constant radii (a radius that changes along the edge is laid out over the chain's length, which the part past the point would change), any number of such ends in one fillet.</p>
+<p>Code: <code>fill_ending_roundings</code>, <code>over_ending_roundings</code>.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.99.0.</footer>
+</body>
+</html>

@@ -2,7 +2,7 @@
 
 Gives what the simulation draws for each operation's tool of a setup: a milling tool's revolved outline with its holder or the spindle nose, a turning tool's insert and holder outlines with their thickness.
 
-A query of [CAM: tool shapes, holders, machine tables and fixtures](../topics/cam-tool-shapes-holders-machine-tables-and-fixtures.md). Asked as `{"query": "cam_tool_bodies", …}`.
+A query of [CAM: tool shapes, holders and fixtures](../topics/cam-tool-shapes-holders-and-fixtures.md). Asked as `{"query": "cam_tool_bodies", …}`.
 
 ## Fields
 

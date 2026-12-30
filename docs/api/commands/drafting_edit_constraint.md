@@ -2,7 +2,7 @@
 
 Changes a dimensional constraint of a drawing's 2D drafting, one undo step: its expression (its group solved again with the new value, refused when the geometry cannot reach it), its name (the expressions that use it follow), its form, dimension style or label place.
 
-A command of [2D drafting › `drafting_edit_constraint`](../topics/2d-drafting.md#drafting_edit_constraint). Run as `{"cmd": "drafting_edit_constraint", …}`.
+A command of [2D drafting › Drafting constraints › `drafting_edit_constraint`](../topics/2d-drafting.md#drafting_edit_constraint). Run as `{"cmd": "drafting_edit_constraint", …}`.
 
 ## Fields
 
@@ -48,4 +48,4 @@ drawing, constraint, groups.
 
 ## Also described in
 
-- [2D drafting: Sketch Mode's Dimension on the Model tab](../topics/2d-drafting-sketch-modes-dimension-on-the-model-tab.md)
+- [2D drafting: Dimension on the Model tab](../topics/2d-drafting-dimension-on-the-model-tab.md)

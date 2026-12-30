@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.98.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.99.0</span></header>
 <main>
 <h1 id="manufacturing_check"><code>manufacturing_check</code></h1>
 <p>Checks whether components can be made by their Manufacturing Method (sheet metal, milling, 3D printing or injection molding): per component the method, the limits with their sources, and what is wrong with the measured and the needed size, the cure and the faces.</p>
@@ -74,12 +74,12 @@
 <p>A body in CNC setups is checked with those setups' directions and machine only. A wrong key or value is refused in words.</p>
 <p><strong>Kept in the document</strong> as an analysis (<code>add_analysis</code>, <code>edit_analysis</code>) of type <code>manufacturing</code> with <code>bodies</code>, <code>limits</code>, <code>pull</code>, <code>occurrence</code> and <code>flip</code>, each as above and each optional:</p>
 <pre><code class="language-json">{&quot;cmd&quot;: &quot;add_analysis&quot;, &quot;def&quot;: {&quot;type&quot;: &quot;manufacturing&quot;, &quot;bodies&quot;: [&quot;F3.b0&quot;], &quot;limits&quot;: {&quot;hole_to_bend&quot;: 5}}}</code></pre>
-<p>As an <a href="../topics/interference.html#interference-checks-kept-in-the-document">interference check</a> it is not drawn, so <code>visible</code> cannot be set; the query with its <code>name</code> gives the results of the design as it is now.</p>
+<p>As an <a href="../topics/interference.html#kept-interference-checks">interference check</a> it is not drawn, so <code>visible</code> cannot be set; the query with its <code>name</code> gives the results of the design as it is now.</p>
 <p>In the live server the query is a <a href="../topics/long-live-queries-as-model-jobs.html">model job</a> with its progress and Cancel, unless <code>check</code> is <code>false</code>. The findings of a component are kept by all they depend on (its bodies, limits, method and what they come from), so that a component that did not change is not worked out again. A Cancel also stops the kernel inside its operations, and nothing of the component it stopped in is kept.</p>
 <h2 id="also-described-in">Also described in</h2>
 <ul>
 <li><a href="../topics/long-live-queries-as-model-jobs.html">Long live queries as model jobs</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.98.0.</footer>
+<footer>Generated from the sources of MitCad 0.99.0.</footer>
 </body>
 </html>

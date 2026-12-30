@@ -36,6 +36,7 @@ section (the one to go on with: the new one, the one edited, or the neighbor of 
 
 - A split is refused while something outside the wing uses that parameter.
 - An edit that the wing cannot have (the last section removed, a split at 0 %, a field the edit does not take) is refused in words, and the design stays as it was.
+- A panel beside a transition has a linear chord distribution, and `insert` and `split` of a panel that bends are refused: set its transitions to `break` first.
 - An edit the wing cannot have is refused and changes nothing.
 
 ## In the reference
@@ -75,6 +76,7 @@ section (the one to go on with: the new one, the one edited, or the neighbor of 
 | `profile` |  | `previous` (left out: that of the station before), `root`, or an airfoil of its own |
 | `trailing_edge` |  | as the wing's, for this station; left out: the wing's |
 | `chord_distribution` |  | how the panel's chord goes from its inner end to its outer end: `{"type": "linear"}` (left out) or `{"type": "elliptical"}`, [below](../topics/wing-a-solid-panel-from-two-airfoils.md#chord-distribution-of-a-panel) |
+| `transition` |  | how the panel goes over into the next one outwards: `break` (left out, an edge), `tangent` or `smooth`, [below](../topics/wing-a-solid-panel-from-two-airfoils.md#transitions) |
 
 The slots of `p1` are those of a single panel (`span`, `tip_chord`, `sweep_angle`, `dihedral_angle`, `twist_angle`, `tip_profile.thickness_ratio`), so its parameters stay when the wing gets more sections. Every other value's slot is `sections[p2].chord`, `sections[p2].profile.thickness_ratio`, `sections[p1].incidence_angle`, `sections[p2].chord_distribution.start_ratio` and so on.
 
@@ -124,6 +126,21 @@ The answer has `section`, the one to go on with (the new one of `add`, `insert`,
 - `stations`, the root's first: `id` (`root` or the section's), `name`, `at` (its distance from the root's plane), `point` (its quarter chord before the incidence), `chord`, `incidence_angle`, `twist_angle` (against the station before; null at the root), `profile` (the airfoil's designation or its file's name; null when it has none) and `outline`;
 - `panels`: `id`, `name`, `start` and `end` (distances from the root's plane), `chord_distribution` (`linear` or `elliptical`), `outline` (a closed line round the panel: its inner section, trailing edge, outer section and leading edge) and `station` (the closed outline of its outer section);
 - `mirrored_panels` with both halves: the same of the mirrored one;
-- `tip_alignment` with an aligned wingtip: `chord_ratio` (the point of the chord), `line` (that point's line through the last panel and on to the tip's end, without the tip's own `offset`, `height` and `sweep_angle`) and `end_point` (where the tip has that point with them); of a wing with both halves the first one's.
+- `tip_alignment` with an aligned wingtip: `chord_ratio` (the point of the chord), `line` (that point's line through the last panel and on to the tip's end, without the tip's own `offset`, `height` and `sweep_angle`) and `end_point` (where the tip has that point with them); of a wing with both halves the first one's;
+- `developed_half_span` and `developed_wingspan`: the same along the wing as seen from the front, its dihedral and a winglet's length with it;
+- `transition` of each of the `panels`: `break`, `tangent` or `smooth`;
+- `winglet`, and `mirrored_winglet` with both halves: `developed_length`, `junction_length` (the bend's), `projected_span` and `projected_height` (the tip's quarter chord from the last station, negative below it) and `stations`: where it starts, where its bend ends and its tip, each with `along`, `point`, `x_axis`, `y_axis`, `normal`, `chord`, `incidence_angle` and `outline`.
+
+A guided wingtip whose curves are not found, or make no tip, has an `error`.
 
 The points are in the component's coordinates, the wing's plane taken at the timeline's marker. When the plane cannot be found, `error` says so beside the numbers and the points are null.
+
+A formula uses the span, the area, the aspect ratio and the mean aerodynamic chord through a [Measured Parameter](../topics/feature-definitions.md#a-wings-values) with `wing`: read-only, and for features after it only.
+
+#### Transitions
+
+```json
+{"id": "p1", "span": "400 mm", "chord": "260 mm", "transition": "tangent"}
+```
+
+With `tangent` the next panel starts in this one's direction, which itself stays as it is; with `smooth` both bend, to one direction and one curvature. The stations keep their places, chords, incidences and profiles. On the last section it does nothing. A panel beside a transition has a linear chord distribution, and `insert` and `split` of a panel that bends are refused: set its transitions to `break` first.

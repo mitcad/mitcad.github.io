@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulation: copies, contours and views side by side – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.99.0</span></header>
+<main>
+<h1 id="simulation-copies-contours-and-views-side-by-side">Simulation: copies, contours and views side by side</h1>
+<p>More of the views of a solved study and of its conditions.</p>
+<ul>
+<li><strong>Copy Study:</strong> <code>copy_simulation_study</code> <code>{name, new_name}</code> adds a study with the same type, bodies, settings, materials, supports, loads, contacts and probes, named <code>new_name</code> or <code>&lt;name&gt; Copy</code> (<code>&lt;name&gt; Copy 2</code> and on when taken); its mesh and results are not copied (the session's results are <a href="../topics/simulation-whose-results-they-are.html">the study's own</a>; a results folder may still serve the same inputs to its solve). Answers <code>name</code>; one undo step (<code>Add Bracket Copy</code>); a name in use is refused (<code>a simulation study Stiffer exists</code>).</li>
+<li><strong>More contours:</strong> <code>simulation_field</code>'s <code>quantity</code> also takes <code>stress_xx</code>, <code>stress_yy</code>, <code>stress_zz</code>, <code>stress_xy</code>, <code>stress_yz</code>, <code>stress_zx</code> (MPa), <code>mid_principal</code> (MPa), <code>strain_xx</code> … <code>strain_zx</code> (no unit; the shear ones engineering shear strains γ, twice the tensor's), <code>equivalent_strain</code> (√(⅔ e′ᵢⱼ e′ᵢⱼ), no unit) and <code>safety_factor</code> (each node's body's yield strength over its averaged von Mises stress, at most 100, no unit, and <code>or_more</code> says so: that value stands for itself and everything over it, as 10 does in a print's <code>print_safety</code>, <code>material_safety</code> and <code>layer_safety</code>; <code>null</code> in <code>values</code> and at a probe on a body whose material gives no yield strength, which <code>min</code> and <code>max</code> leave out; refused for mode shapes and when no body's material gives a yield strength). Strains and the safety factor are refused in words on results with beams and shells, which keep stresses only. Probes read them as the field does.</li>
+<li><strong>Iso-surfaces:</strong> <code>iso</code> (at most 8 values in the quantity's unit) answers <code>iso</code>: each <code>{value, points}</code>, the triangles where the quantity equals the value inside the bodies (each tet10 cut into eight linear tetrahedra, marching tetrahedra), nine numbers a triangle, at the nodes as drawn; temperatures and heat fluxes too; refused for contact results.</li>
+<li><strong>Undeformed outline:</strong> <code>outline: true</code> answers <code>outline</code>: the undeformed surface's edges where it turns by more than 30°, six numbers a segment.</li>
+<li><strong>Side by side:</strong> <code>beside</code> <code>{study, load_case}</code> (one of them at least) shows the other load case or study beside: its points moved along X past the first's with a gap of a fifth of its width, the same deformation scale, one <code>min</code> and <code>max</code> over both, iso-surfaces and outlines of both; <code>beside</code> in the answer (<code>study</code>, <code>load_case</code>, <code>current</code>: whether the other's results are of the design as it is now, <code>offset</code>, <code>from_triangle</code>). Refused with a section, and when the other has no results.</li>
+<li><strong>Legend range and bands:</strong> the view's own (the app's Results panel: Range Automatic or Fixed, Bands), not the query's.</li>
+<li><strong>Deformation ×N:</strong> <code>scale</code> N (the panel's Times N).</li>
+<li><strong>Meshing time:</strong> the mesh information's bodies give <code>seconds</code> (each body's meshing, a converging study's last meshing), in <code>simulation_results</code>' and <code>simulation_mesh</code>'s <code>mesh.bodies</code>, Show Mesh's note and the report's mesh table (&quot;Meshing time&quot;).</li>
+<li><strong>Directions in a coordinate system:</strong> a support or load takes <code>frame</code>: <code>{&quot;coordinate_system&quot;: &quot;F12&quot;}</code> (a Coordinate System feature, placed by its component's first placement) or <code>{&quot;occurrence&quot;: &quot;O1/O4&quot;}</code> (a component's axes where the path places it). A force's, a remote load's force and moment, a bearing load's force, gravity's acceleration and a displacement support's axes are given along its axes, a remote load's point in its coordinates; axes picked on the geometry stay the design's. The study is turned into the design's axes when it is keyed, solved and its glyphs drawn, so moving the coordinate system makes the results out of date. Refused: a pressure or a moment about an axis, a fixed, frictionless or pin support given one; both or neither of the two; a coordinate system that is not there (<code>load Tip: its coordinate system: …</code>, also among <code>simulation_check</code>'s problems when it is deleted later).</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.99.0.</footer>
+</body>
+</html>

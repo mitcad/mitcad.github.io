@@ -41,7 +41,7 @@ Result: the limits; `bodies` (each `body`, `name`, `occurrence` when placed by o
 
 Gaps between bodies: with two or more bodies (each placement once; the same body given twice in one placement counts once), the free edges of different bodies are measured too, each body where the design places it, by the same rule as the gaps within a body: the gaps a Stitch of the bodies meets. Each is a `gap` finding, a `warning`, after the bodies' own findings (at most 200; `gaps_between` counts every one found, `unlisted` those not listed): of the first body (`body`, `name`, `occurrence`, its edge in `edges`), the other body in `other` (`body`, `name`, `occurrence`, `edges`), `value`, `largest`, `from` (on the first body's edge), `to`, `at`, `min` and `max` in design coordinates, and `places`: first the `segment` between the closest points in the first body's coordinates, then each body's edge (by name, or a free edge by its opening as above, each with its own `body` and `occurrence`), so that the view paints both edges.
 
-In a model job a cancel ends the query with `the computation was canceled` within a moment, wherever the check is, and starts neither the next body nor the gaps between bodies; the findings so far are not returned.
+In a model job a cancel ends the query with `the computation was canceled` within a moment, wherever the check is, and starts neither the next body nor the gaps between bodies; the findings so far are not returned, and the check stops computing soon after.
 
 A box, a cylinder and a knife edge of 1.7° have no findings. A box's five faces as a surface body have one `opening` (`opening`, 40 mm round for a 10 mm cube); the same shell as a solid has it `invalid`.
 

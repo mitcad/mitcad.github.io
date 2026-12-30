@@ -24,7 +24,7 @@ A command of [BUILD: profile assemblies › Commands](../topics/build-profile-as
 
 removed (components, features, detached, freed), notices. model_reference {"section": "BUILD: profile assemblies"} (its Commands and Placement).
 
-`removed`: `components` (it and what it `adds`), `features` (its bound lengths, its holes in other parts, and what depends on them), `detached` (the bound lengths of other parts that end on it or start from it, detached first, so those parts keep their lengths) and `freed` (the parts placed on it, not grounded, that stay where they are, freed of it: their joint to it goes, they keep their pose as a part placed without a joint, their bound lengths to it become typed lengths as `detached` says); the joints of what goes, also those of a part joined to it from outside (a shaft through its hole), go, and what they placed stays where it is, a move of it on the timeline taken into account; `notices`: one information per freed part in words ("<part> stays where it was, no longer placed on <removed>.", its occurrence its place) and the cut-scope exclusions it dropped; the ends of profiles along sketch lines whose joints met a removed one's line are left square, one information each ([Joint conditions](../topics/build-profile-assemblies.md#joint-conditions)); the cuts `with` it go out of the other members ([Joinery](../topics/build-timber-construction.md#joinery)); an inward end cap removed alone gives its member its length back ([End caps](../topics/build-profile-assemblies.md#end-caps)); undo step `Remove <name>`, which brings all back
+`removed`: `components` (it and what it `adds`), `features` (its bound lengths, its holes in other parts, and what depends on them), `detached` (the bound lengths of other parts that end on it or start from it, detached first, so those parts keep their lengths) and `freed` (the parts placed on it, not grounded, that stay where they are, freed of it: their joint to it goes, they keep their pose as a part placed without a joint, their bound lengths to it become typed lengths as `detached` says); the joints of what goes, also those of a part joined to it from outside (a shaft through its hole), go, and what they placed stays where it is, with what is joined to it, a move of it on the timeline taken into account; `notices`: one information per freed part in words ("<part> stays where it was, no longer placed on <removed>.", its occurrence its place) and the cut-scope exclusions it dropped; the ends of profiles along sketch lines whose joints met a removed one's line are left square, one information each ([Joint conditions](../topics/build-profile-assemblies.md#joint-conditions)); the cuts `with` it go out of the other members ([Joinery](../topics/build-timber-construction.md#joinery)); an inward end cap removed alone gives its member its length back ([End caps](../topics/build-profile-assemblies.md#end-caps)); undo step `Remove <name>`, which brings all back
 
 ## Refusals and errors
 
@@ -40,6 +40,7 @@ A part on the side can be centred in a free stretch and stay centred there:
 
 - [Commands › Timeline and parameters](../topics/commands.md#timeline-and-parameters)
 - [Feature definitions › Assembly scope for Extrude Cut](../topics/feature-definitions.md#assembly-scope-for-extrude-cut)
+- [Components and occurrences › Component commands and queries › Occurrences and placements in commands](../topics/components-and-occurrences.md#occurrences-and-placements-in-commands)
 - [Flexible subassemblies › Free parts of a flexible occurrence](../topics/flexible-subassemblies.md#free-parts-of-a-flexible-occurrence)
 - [Mount Component › Editing and keeping a mount up to date](../topics/mount-component.md#editing-and-keeping-a-mount-up-to-date)
 - [Mount Component › A mount dissolved or removed](../topics/mount-component.md#a-mount-dissolved-or-removed)
@@ -56,3 +57,4 @@ A part on the side can be centred in a free stretch and stay centred there:
 - [BUILD: choosing and swapping fasteners](../topics/build-choosing-and-swapping-fasteners.md)
 - [Panel joints](../topics/panel-joints.md)
 - [A frame along sketch lines](../topics/a-frame-along-sketch-lines.md)
+- [Deleting Build operations](../topics/deleting-build-operations.md)

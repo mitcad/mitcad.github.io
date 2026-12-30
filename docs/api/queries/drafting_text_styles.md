@@ -2,7 +2,7 @@
 
 Lists a drawing's 2D drafting text styles with their fonts and font kinds, fixed heights, width factors, oblique angles and mirroring, and the current style new texts are written in.
 
-A query of [2D drafting › `drafting_text_styles`](../topics/2d-drafting.md#drafting_text_styles). Asked as `{"query": "drafting_text_styles", …}`.
+A query of [2D drafting › Texts, multileaders, tables and text styles › `drafting_text_styles`](../topics/2d-drafting.md#drafting_text_styles). Asked as `{"query": "drafting_text_styles", …}`.
 
 ## Fields
 

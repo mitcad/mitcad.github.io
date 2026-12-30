@@ -31,5 +31,5 @@ undo step `Show Section1` / `Hide Section1` unless nothing changes; showing hide
 
 ## Also described in
 
-- [Interference › Interference checks kept in the document](../topics/interference.md#interference-checks-kept-in-the-document)
+- [Interference › Kept interference checks](../topics/interference.md#kept-interference-checks)
 - [Interference checks › Interference checks kept as analyses](../topics/interference-checks.md#interference-checks-kept-as-analyses)

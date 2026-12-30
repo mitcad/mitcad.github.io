@@ -2,7 +2,7 @@
 
 Freezes or thaws layers in one model space viewport only, in one undo step: its view's frozen_layers.
 
-A command of [2D drafting › `drafting_viewport_layers`](../topics/2d-drafting.md#drafting_viewport_layers). Run as `{"cmd": "drafting_viewport_layers", …}`.
+A command of [2D drafting › Layers, line types and the Properties palette › `drafting_viewport_layers`](../topics/2d-drafting.md#drafting_viewport_layers). Run as `{"cmd": "drafting_viewport_layers", …}`.
 
 ## Fields
 

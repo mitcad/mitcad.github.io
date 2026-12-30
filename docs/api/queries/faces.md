@@ -33,6 +33,19 @@ The fields as the reference lists them; a blank Required means it does not say.
 }
 ```
 
+```json
+{
+  "body": "F2.b0",
+  "geometry": true,
+  "normal": [
+    0,
+    0,
+    1
+  ],
+  "query": "faces"
+}
+```
+
 ## Result
 
 per face: `names`, `surface` (`plane`, `cylinder`, …), `area`; with `"geometry": true` also its surface's geometry and `bbox`; with a filter, `offset` or `limit` an object: `total`, `offset`, `faces` (each also with `index`)
@@ -41,7 +54,7 @@ per face: `names`, `surface` (`plane`, `cylinder`, …), `area`; with `"geometry
 
 - [Queries › Faces and edges with geometry](../topics/queries.md#faces-and-edges-with-geometry)
 - [Queries › Tangent chains](../topics/queries.md#tangent-chains)
-- [References between the entries of a command array](../topics/references-between-the-entries-of-a-command-array.md)
+- [References within a command array](../topics/references-within-a-command-array.md)
 - [Dependencies of a design object](../topics/dependencies-of-a-design-object.md)
 - [Feature definitions › blend_curve › Blend Curve from open edges of surface bodies](../topics/feature-definitions.md#blend-curve-from-open-edges-of-surface-bodies)
 - [Feature definitions › reference_faces, reference_edges › Sources of a reference](../topics/feature-definitions.md#sources-of-a-reference)
@@ -49,7 +62,7 @@ per face: `names`, `surface` (`plane`, `cylinder`, …), `area`; with `"geometry
 - [Feature definitions › curve_on_face](../topics/feature-definitions.md#curve_on_face)
 - [Feature definitions › curve_on_face › Curve on Face across several faces](../topics/feature-definitions.md#curve-on-face-across-several-faces)
 - [Feature definitions › curve_on_face › Curve on Face carried through copies, moves, saves and replacements](../topics/feature-definitions.md#curve-on-face-carried-through-copies-moves-saves-and-replacements)
-- [Trim, Extend, Break and Offset in a 3D sketch › silhouette_curve](../topics/trim-extend-break-and-offset-in-a-3d-sketch.md#silhouette_curve)
+- [Editing curves in a 3D sketch › silhouette_curve](../topics/editing-curves-in-a-3d-sketch.md#silhouette_curve)
 - [Feature definitions › construction_plane, construction_axis, construction_point › How the references read edges and faces](../topics/feature-definitions.md#how-the-references-read-edges-and-faces)
 - [Measure › Selections by names and as entities](../topics/measure.md#selections-by-names-and-as-entities)
 - [Physical Properties](../topics/physical-properties.md)

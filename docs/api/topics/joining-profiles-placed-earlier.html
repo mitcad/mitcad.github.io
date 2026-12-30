@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Joining profiles placed earlier – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.99.0</span></header>
+<main>
+<h1 id="joining-profiles-placed-earlier">Joining profiles placed earlier</h1>
+<p>So a rail placed first and its uprights placed later meet as if their lines were picked together, each member with its own section, alignment, turn and direction.</p>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;build_place&quot;, &quot;part&quot;: {&quot;source&quot;: &quot;S1&quot;},
+ &quot;lines&quot;: {&quot;curves&quot;: [{&quot;sketch&quot;: &quot;F1&quot;, &quot;curve&quot;: &quot;c4&quot;}], &quot;corners&quot;: &quot;butt&quot;, &quot;existing&quot;: true}}</code></pre>
+<ul>
+<li><strong>The rules</strong> are those of lines picked together, the earlier member counted as the one picked first: at an L, <code>mitre</code> cuts both ends with the shared miter, and <code>butt</code> runs the earlier member on to the outer corner and stops the new one at its side; a new end on an earlier member's line between its ends (a T) stops at that member's near side, which stays as it is; an earlier end on a new member's line stops at the new one's near side; new ends that meet at the end of one earlier member stop at its side. <code>none</code> leaves every end as drawn, the earlier ones as they are.</li>
+<li><strong>Which are joined.</strong> An earlier member is joined where it alone meets the new ones, its end is free (no joint, no offset or cut of its own) and the two meet as Ends finds a joint (<em>Joint conditions</em>: their axes cross within 0.5 mm, the ends touch the other's section or come within 5 mm of it). Its joints also leave it within the lengths its part is made in (<code>build.length</code>'s <code>min</code> and <code>max</code>): an end that would take it past them, as a butt that runs a rail of the longest length on to the outer corner, is not joined; when both its ends move it that way, neither is. Anywhere else the earlier member stays as it is, the new ones meet each other as they do without <code>existing</code>, and the reason is among <code>notes</code>. Members of another sketch or another occurrence are never joined: along a sketch in another component (<code>occurrence</code>), those placed along that same occurrence of it are.</li>
+<li><strong>The members a reason is about.</strong> Each reason is also a warning in <code>notices</code> (<a href="../topics/notices.html">Notices</a>), in <code>build_preview</code>'s <code>lines</code> and in the placing's answer: its <code>places</code> are the earlier members it is about, each by its path from the root (<code>{&quot;kind&quot;: &quot;occurrence&quot;, &quot;path&quot;: &quot;O1/O2&quot;}</code>). A reason that several members share is there once, with all of them.</li>
+<li><strong>No second member.</strong> A line that has a member already gets no other one from a whole sketch or from <code>chain</code> (the chain runs on through it); <code>left_out</code> counts them, and it is refused in words when no line is left. A line picked itself still gets a member; the earlier one along it is not joined.</li>
+<li><strong>The answer</strong> adds <code>existing</code>, the earlier members joined, and the notes to <code>warnings</code> and <code>notices</code>. One undo step takes back the new members and the earlier ones' ends. The new members are a frame of their own; the earlier ones stay in theirs, and <code>existing</code> is not kept with the frame: the joints are kept with the ends, as every joint is (<em>Joint conditions</em>), so they follow the sketch and change with <code>build_edit</code>'s <code>joint</code>; the ends left by a removed member become square.</li>
+<li><strong><code>build_preview</code></strong> makes the same plan. Its <code>lines</code> adds <code>existing</code>, each earlier member joined: <code>component</code>, <code>occurrence</code> (its path from the root), <code>name</code>, <code>was</code> and <code>length</code> (now and once joined, mm), <code>changed</code> (whether its length or cuts change; a member a T ends on does not), <code>frame</code> (its end A once joined) and <code>ends</code> (<code>{&quot;a&quot;, &quot;b&quot;}</code>, as the new members'); <code>notes</code> and <code>notices</code>; and <code>left_out</code>. In <code>joints</code>, <code>members</code> and <code>through</code> count the new members first, then <code>existing</code>. Its shape has the changed ones after the new members, as they will be. <code>count</code>, <code>frames</code>, <code>lengths</code> and <code>ends</code> stay the new members' alone.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.99.0.</footer>
+</body>
+</html>

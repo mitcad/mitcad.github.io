@@ -40,4 +40,4 @@ the frame the origin gives at the marker, placed by the path into `component`'s 
 ## Also described in
 
 - [Joints › Joint origins › Origins on a point aimed along a direction](../topics/joints.md#origins-on-a-point-aimed-along-a-direction)
-- [Flexible subassemblies › Where the occurrences inside a flexible occurrence are](../topics/flexible-subassemblies.md#where-the-occurrences-inside-a-flexible-occurrence-are)
+- [Flexible subassemblies › Places inside a flexible occurrence](../topics/flexible-subassemblies.md#places-inside-a-flexible-occurrence)

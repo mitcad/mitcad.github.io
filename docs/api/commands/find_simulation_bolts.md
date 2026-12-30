@@ -2,7 +2,7 @@
 
 Finds a simulation study's bolts: each study body that is an inserted library fastener with a nominal diameter and length (M5x20) or has a modeled external thread, and whose shank passes through holes of at least two other study bodies, becomes a bolt body with its pretension section in the middle of the clamped body under the head and a proposed force preload (70 % of a property class 8.8 bolt's yield strength over its stress area); bolts added by hand stay, a found bolt keeps its name, preload and suppression. One undo step (none when nothing changes).
 
-A command of [Simulation studies: bolts found on the design](../topics/simulation-studies-bolts-found-on-the-design.md). Run as `{"cmd": "find_simulation_bolts", …}`.
+A command of [Simulation: bolts found on the design](../topics/simulation-bolts-found-on-the-design.md). Run as `{"cmd": "find_simulation_bolts", …}`.
 
 ## Fields
 
@@ -40,6 +40,6 @@ bolts.
 
 ## Also described in
 
-- [Simulation studies: bolts found on the design](../topics/simulation-studies-bolts-found-on-the-design.md)
-- [Simulation studies: bodies where their occurrences place them](../topics/simulation-studies-bodies-where-their-occurrences-place-them.md)
-- [Simulation studies: a component placed more than once](../topics/simulation-studies-a-component-placed-more-than-once.md)
+- [Simulation: bolts found on the design](../topics/simulation-bolts-found-on-the-design.md)
+- [Simulation: bodies in their occurrences](../topics/simulation-bodies-in-their-occurrences.md)
+- [Simulation: a component placed repeatedly](../topics/simulation-a-component-placed-repeatedly.md)

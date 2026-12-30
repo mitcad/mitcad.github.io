@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ends touching a curve unattached – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.99.0</span></header>
+<main>
+<h1 id="ends-touching-a-curve-unattached">Ends touching a curve unattached</h1>
+<p>An end that touches another curve is no open end: the regions take the two as joined. Nothing need hold it there, though, and then a drag pulls it off. The <code>sketch</code> query's <code>touching_ends</code> lists each such end: <code>{&quot;point&quot;: [x, y], &quot;curve&quot;: &quot;c8&quot;, &quot;end&quot;: &quot;p6&quot;, &quot;touches&quot;: &quot;c5&quot;}</code>, where it is, the curve that ends there, its end point and the first of the curves it touches (<code>curve</code> itself when only its own other end is there). The Sketch Palette's <strong>Open Ends</strong> draws a hollow red circle round each and does not count them.</p>
+<ul>
+<li><strong>Which ends.</strong> The ends of the sketch's own profile curves that are not in <code>open_ends</code>, from the same cuts and tolerances; no end is in both. Points, construction curves and closed curves have none, and neither has the outline projected when a sketch on a face was made. An own line that ends on that outline or on the face's edge touches it as any other curve.</li>
+<li><strong>What attaches an end</strong> to a curve it meets: the curve has the same point (its end, a fit point); an active <code>coincident</code>, <code>midpoint</code>, <code>segment_coincident</code> or <code>segment_midpoint</code> holds the end on the curve, or on a point or a midpoint (<code>c5:mid</code>) of it, also through further points held together; or both ends are linked projections of one point of their source. One curve is enough: an end held on one of three curves that meet there is attached. An inactive constraint attaches nothing.</li>
+<li><strong>To attach one:</strong> <code>{&quot;cmd&quot;: &quot;sketch.add_constraint&quot;, &quot;sketch&quot;: &quot;F1&quot;, &quot;constraint&quot;: {&quot;type&quot;: &quot;coincident&quot;, &quot;point&quot;: &quot;p6&quot;, &quot;entity&quot;: &quot;c5&quot;}}</code> with its <code>end</code> and <code>touches</code>.</li>
+<li><strong>Imports.</strong> The curves of a DXF or an SVG drawing that end at one place come in with one shared point, so an inserted outline has none; a line that ends on the middle of another's has one.</li>
+<li>It changes no region and nothing in the sketch.</li></ul>
+<p>Example: two lines from one point, and an arc about it that ends on both with a <code>coincident</code> at one end only: <code>open_ends</code> has the lines' two far ends, <code>touching_ends</code> the arc's other end. With a <code>coincident</code> there too it is empty; <code>undo</code> brings the end back, and dragged off the line the end is in <code>open_ends</code> instead.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.99.0.</footer>
+</body>
+</html>

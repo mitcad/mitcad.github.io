@@ -1,8 +1,0 @@
-# The symmetry test of mirrored components
-
-A mirror of components with `about_centre` asks whether each source's contents are symmetric about one of their own planes ([Mirror of components about the centre of their contents](../topics/feature-definitions.md#mirror-of-components-about-the-centre-of-their-contents)). It needs a yes or no per plane, not the class of every face that the `symmetry_check` query gives:
-
-- a plane is given up at the first point whose mirror image lies farther than the tolerance from the bodies: the vertices are looked at about all three planes first, then for each plane left the middles of the faces, and only then the faces' whole images. The planes keep their order, and a plane taken is one every face is symmetric about by the Symmetry Check's rules;
-- The planes left to test share it;
-- a source it cannot settle within the limit counts as symmetric about none of its planes. With `mirror_images` it gets a mirrored component, its exact mirror image either way, whose entry in `mirrored` has `undecided: true`, and the mirror's `infos` say `Bearing is too detailed for a quick symmetry check, so its mirror image is the component Bearing Mirrored, which mirrors its bodies`. Without `mirror_images`, or where that component was deleted by hand, the copy is turned and they say `Bearing is too detailed for a quick symmetry check, so its copy is turned, not mirrored`;
-- the answer is kept while the document is open, by the bodies, their places, the tolerance and the order of the planes: OK after a preview, a recompute or another edit does not test the same contents again. Recompute All does.

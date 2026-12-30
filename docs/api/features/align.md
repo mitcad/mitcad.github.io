@@ -60,4 +60,4 @@ An align moves bodies rigidly so that a point, an axis or a plane of theirs land
 - `flip` (default false): turns the moved geometry over (directions and normals the same way).
 - `angle` (radians, optional): turns the bodies about the target axis or normal.
 
-An align moves the whole way; to move along one axis only, use a `move` by `point_to_point` with `along` ([Point to Point along one axis](../topics/feature-definitions.md#point-to-point-along-one-axis)). Like a move without copy, an align places the bodies as a location on their own shapes.
+An align moves the whole way; to move along one axis only, use a `move` by `point_to_point` with `along` ([Point to Point along one axis](../topics/feature-definitions.md#point-to-point-along-one-axis)). Like a move without copy, an align places the bodies as a location on their own shapes and turns their own directions with them ([Directions of a moved body](../topics/directions-of-a-moved-body.md)).

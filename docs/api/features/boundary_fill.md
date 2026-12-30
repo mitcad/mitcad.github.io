@@ -13,7 +13,7 @@ A feature definition of type `boundary_fill` is the `def` of [add_feature](../co
 | `cells` |  |  |  |  | a point inside each cell to fill, in the coordinates of the feature's component. |
 | `operation` |  |  |  |  | `new_body` (a body per cell, in the order of the points, `<feature>.b<i>`), `new_component` (the same in a new component), or `join`, `cut` and `intersect`: the cells together are one tool that works… |
 | `remove_tools` |  |  |  |  | takes the tools out of the design before the operation; a removed tool cannot be a participant. |
-| `keep_appearances` | boolean |  | `false` | no | (default false, left out when false; the panel's Keep Appearances): a cell's faces keep the looks of the tools they are pieces of, in the new bodies or the bodies the cells change (Faces that keep… |
+| `keep_appearances` | boolean |  | `false` | no | (default false, left out when false; the panel's Keep Appearances): a cell's faces keep the looks of the tools they are pieces of, in the new bodies or the bodies the cells change (Faces keeping tool… |
 
 Lengths are in mm and angles in radians; every length, angle, count and factor is a value (a number or an expression). A blank Required means the reference does not say; `type` is always required.
 
@@ -45,7 +45,7 @@ Solids made of the cells that tool bodies (and planes) enclose, with `add_featur
 - The preview's tool is every closed region, which the panel draws see-through.
 - `operation`: `new_body` (a body per cell, in the order of the points, `<feature>.b<i>`), `new_component` (the same in a new component), or `join`, `cut` and `intersect`: the cells together are one tool that works on `participants` as an extrusion's tool does (none: all bodies of the component, the tools that stay among them; a cut that splits a body makes bodies of the pieces, [Body ids of a split's pieces](../topics/splits.md#body-ids-of-a-splits-pieces)).
 - `remove_tools` takes the tools out of the design before the operation; a removed tool cannot be a participant. Without it the tools stay as they are.
-- `keep_appearances` (default false, left out when false; the panel's Keep Appearances): a cell's faces keep the looks of the tools they are pieces of, in the new bodies or the bodies the cells change ([Faces that keep their tools' appearances](../topics/faces-that-keep-their-tools-appearances.md)).
+- `keep_appearances` (default false, left out when false; the panel's Keep Appearances): a cell's faces keep the looks of the tools they are pieces of, in the new bodies or the bodies the cells change ([Faces keeping tool appearances](../topics/faces-keeping-tool-appearances.md)).
 - Names: a cell's faces are pieces of the tools' faces and keep their names (`F2:top`, pieces of one face side by side merged again, others numbered `#k`), as a boolean keeps them; the fill gives no names of its own.
 - Refused: no tools and no planes (`no tool bodies or planes selected`), a tool or a plane listed twice, a plane reference that is not a plane, fewer than four planes alone (`planes alone close off a region only with four or more`), no points (`no cells picked: a point inside each cell to fill`), participants of a new body. Failures: a point inside no tool (`the point (50, 50, 50) is inside no tool body: no enclosed cell there`) or on a tool's boundary, a point in an open region, a mesh body as a tool, a join, cut or intersection that reaches no participant (`the filled cells do not … any participant body`).
 - The `.solidcraft` import maps the file's boundary fills onto it.

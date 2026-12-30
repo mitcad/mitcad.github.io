@@ -23,7 +23,7 @@ The fields as the reference lists them; a blank Required means it does not say.
 
 ## Result
 
-`component`, `frames`: the mount frames at the marker of the component the path ends in and of those placed in it, each `name`, `kind`, `joint`, `pitch`, `cells`, `footprint`, `height` (when given; the number its value gives now), `system` (a grid's) or `systems` (a foot's), as the names they are now, `feature`, `occurrence` (its path name), `path`, `frame` (`{origin, x_axis, y_axis, z_axis}` in the design)
+`component`, `frames`: the mount frames at the marker of the component the path ends in and of those placed in it, each `name`, `kind`, `joint`, `pitch`, `cells`, `footprint`, `height` (when given; the number its value gives now), `system` (a grid's) or `systems` (a foot's), as the names they are now, `feature`, `occurrence` (its path name), `path`, `frame` (`{origin, x_axis, y_axis, z_axis}` in the design; inside a flexible occurrence where its joints stand now, [Frames in flexible occurrences](../topics/frames-in-flexible-occurrences.md))
 
 ## Refusals and errors
 
@@ -45,3 +45,4 @@ A number stays a number (in the file too, `[3, 2]`); an expression becomes a par
 - [Placing on a hole frame](../topics/placing-on-a-hole-frame.md)
 - [Threaded ends](../topics/threaded-ends.md)
 - [Pipe ends](../topics/pipe-ends.md)
+- [Frames in flexible occurrences](../topics/frames-in-flexible-occurrences.md)

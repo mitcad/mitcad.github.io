@@ -121,7 +121,7 @@ A projected taper on a curved face whose top collapses fails (`the taper collaps
 
 #### Emboss on a sketch on a curved face
 
-A sketch drawn on a cylindrical or conical face, or on a general cone or cylinder ([Sketches on cylindrical and conical faces](../topics/sketch-commands.md#sketches-on-cylindrical-and-conical-faces)), is embossed without a `face`: its profiles are raised or sunk on the sketch's face (`depth`, `mode`, `taper_angle`, and `along_axis`, `around_angle`, `rotation_angle` moving them on the face, as on a wrap). A `face`, `projection` or `direction` of its own is refused (`a sketch on a curved face is embossed on that face: no face, projection or direction of its own`).
+A sketch drawn on a cylindrical or conical face, or on a general cone or cylinder ([Sketches on round faces](../topics/sketch-commands.md#sketches-on-round-faces)), is embossed without a `face`: its profiles are raised or sunk on the sketch's face (`depth`, `mode`, `taper_angle`, and `along_axis`, `around_angle`, `rotation_angle` moving them on the face, as on a wrap). A `face`, `projection` or `direction` of its own is refused (`a sketch on a curved face is embossed on that face: no face, projection or direction of its own`).
 
 On a general cone (straight lines through one point) or a general cylinder (parallel straight lines):
 

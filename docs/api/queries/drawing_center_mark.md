@@ -2,7 +2,7 @@
 
 Tells which automatic center mark or centerline of a drawing view lies at a point on the sheet, named as the view keeps it hidden.
 
-A query of [Hidden lines and center marks in drawing views](../topics/hidden-lines-and-center-marks-in-drawing-views.md). Asked as `{"query": "drawing_center_mark", …}`.
+A query of [Hidden lines and center marks](../topics/hidden-lines-and-center-marks.md). Asked as `{"query": "drawing_center_mark", …}`.
 
 ## Fields
 
@@ -45,4 +45,4 @@ The fields as the reference lists them; a blank Required means it does not say.
 
 ## Also described in
 
-- [Hidden lines and center marks in drawing views](../topics/hidden-lines-and-center-marks-in-drawing-views.md)
+- [Hidden lines and center marks](../topics/hidden-lines-and-center-marks.md)

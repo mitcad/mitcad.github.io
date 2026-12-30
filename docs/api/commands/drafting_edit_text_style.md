@@ -2,7 +2,7 @@
 
 Changes a text style of a drawing's 2D drafting in one undo step: the fields given, checked all first. Standard keeps its name. A single-line text copies the width factor and oblique angle when written; a multiline text takes them when drawn.
 
-A command of [2D drafting › `drafting_edit_text_style`](../topics/2d-drafting.md#drafting_edit_text_style). Run as `{"cmd": "drafting_edit_text_style", …}`.
+A command of [2D drafting › Texts, multileaders, tables and text styles › `drafting_edit_text_style`](../topics/2d-drafting.md#drafting_edit_text_style). Run as `{"cmd": "drafting_edit_text_style", …}`.
 
 ## Fields
 

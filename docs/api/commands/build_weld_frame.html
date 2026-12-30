@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>build_weld_frame – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.99.0</span></header>
+<main>
+<h1 id="build_weld_frame"><code>build_weld_frame</code></h1>
+<p>Welds a frame at once: a Weld feature where two of its members, base, end and splice plates, gussets and end caps meet, a fillet in a corner and a groove where both end flush, in one folded timeline group. A bolted joint gets none between its two sides and a pair welded already is left alone; a joint that cannot be welded is listed with the reason and the others are made. One undo step.</p>
+<p>A command of <a href="../topics/all-welds-of-a-frame.html">All welds of a frame</a>. Run as <code>{&quot;cmd&quot;: &quot;build_weld_frame&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>members</code></td><td>array of string</td><td></td><td></td><td>yes</td><td>Members of the frame (uids or names); a frame's own component stands for all of them</td></tr>
+<tr><td><code>bead</code></td><td>one of <code>solid</code>, <code>cosmetic</code></td><td></td><td><code>solid</code></td><td>no</td><td>The fillets' beads; grooves are cosmetic</td></tr>
+<tr><td><code>frame</code></td><td>boolean</td><td></td><td><code>false</code></td><td>no</td><td>The whole frame they are in, with all that touch it</td></tr>
+<tr><td><code>length</code></td><td>number or string</td><td>mm or rad</td><td></td><td>no</td><td>Intermittent welds: each weld's length, with pitch: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (&quot;40 mm&quot;, &quot;w / 2&quot;, &quot;90 deg&quot;)</td></tr>
+<tr><td><code>pitch</code></td><td>number or string</td><td>mm or rad</td><td></td><td>no</td><td>Intermittent welds: their middles this far apart: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (&quot;40 mm&quot;, &quot;w / 2&quot;, &quot;90 deg&quot;)</td></tr>
+<tr><td><code>process</code></td><td>string</td><td></td><td></td><td>no</td><td>The welding process (an ISO 4063 number or a word)</td></tr>
+<tr><td><code>size</code></td><td>number or string</td><td>mm or rad</td><td></td><td>no</td><td>The welds' size; left out: 0.7 times the thinner wall of each joint, 2 mm at least, to the nearest half: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (&quot;40 mm&quot;, &quot;w / 2&quot;, &quot;90 deg&quot;)</td></tr>
+</tbody></table></div>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;build_weld_frame&quot;,
+  &quot;frame&quot;: true,
+  &quot;members&quot;: [
+    &quot;C2&quot;
+  ]
+}</code></pre>
+<h2 id="result">Result</h2>
+<p>welds (uid, kind, components, size, length), count, group, welded, bolted, left_out (components, names, reason), warnings. The build_frame_welds query previews them. model_reference {&quot;section&quot;: &quot;All welds of a frame&quot;}.</p>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li>Nothing to weld is refused in words.</li>
+<li>The query <code>build_frame_welds</code> with <code>input</code> (the same fields) tells the same without changing the design, each weld with its <code>lines</code> (points in the design's coordinates), and a refusal as <code>problem</code>.</li></ul>
+<h2 id="in-the-reference">In the reference</h2>
+<p><code>build_weld_frame</code> welds a frame in one step: a Weld feature wherever two of its members, base plates, end plates, splice plates, gussets and end caps meet.</p>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;build_weld_frame&quot;, &quot;members&quot;: [&quot;C2&quot;], &quot;frame&quot;: true}
+{&quot;cmd&quot;: &quot;build_weld_frame&quot;, &quot;members&quot;: [&quot;C2&quot;, &quot;C3&quot;, &quot;C4&quot;], &quot;size&quot;: &quot;3 mm&quot;, &quot;bead&quot;: &quot;cosmetic&quot;,
+ &quot;process&quot;: &quot;135&quot;, &quot;length&quot;: 30, &quot;pitch&quot;: 80}</code></pre>
+<ul>
+<li><code>members</code>: members of the frame, or the component of a frame along sketch lines, which stands for all of them. <code>frame</code>: the whole frame they are in, with every member that touches it or that a plate joins to it. A plate or a cap stands for its member; the members' plates and caps are always with them.</li>
+<li>A corner between two parts takes a <strong>fillet</strong>, an edge where both end flush (also a miter) a <strong>groove</strong>.</li>
+<li><code>size</code>: the welds' size; left out, each joint's from its thinner wall: 0.7 times it, 2 mm at least, to the nearest 0.5 mm.</li>
+<li><code>bead</code> (<code>solid</code>, the default, or <code>cosmetic</code>), <code>process</code>, <code>length</code> and <code>pitch</code> (intermittent welds) are the same for all. Grooves are always cosmetic: a solid one would cut its two components. That is said in <code>warnings</code>.</li>
+<li><strong>Left alone</strong>: a pair of parts that has a Weld already, and the two sides of a bolted joint (an end plate with holes and what it is bolted to, a splice plate with holes and its members).</li>
+<li><strong>Left out</strong>: parts that meet but cannot be welded, each with the reason; the others are made. A cope with a gap over 0.01 mm leaves its parts apart, and is left out with that reason.</li></ul>
+<p>Each weld is an ordinary Weld feature of the Build host's component that follows its parts; together they are one folded timeline group (<code>&lt;frame&gt; Welds</code>, else <code>Welds</code>) and one undo step, <code>Weld Frame</code>.</p>
+<p>The answer: <code>welds</code> (<code>uid</code>, <code>kind</code>, <code>components</code>, <code>size</code>, <code>length</code>), <code>count</code>, <code>group</code>, <code>welded</code> and <code>bolted</code> (how many pairs were left alone), <code>left_out</code> (<code>components</code>, <code>names</code>, <code>reason</code>) and <code>warnings</code>. Nothing to weld is refused in words. The query <code>build_frame_welds</code> with <code>input</code> (the same fields) tells the same without changing the design, each weld with its <code>lines</code> (points in the design's coordinates), and a refusal as <code>problem</code>.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.99.0.</footer>
+</body>
+</html>

@@ -99,7 +99,7 @@ The fields as the reference lists them; a blank Required means it does not say.
 - [Joints › Animate Joint's frames](../topics/joints.md#animate-joints-frames)
 - [Assembly constraints › How constraint sets recompute](../topics/assembly-constraints.md#how-constraint-sets-recompute)
 - [Flexible subassemblies › Free parts of a flexible occurrence](../topics/flexible-subassemblies.md#free-parts-of-a-flexible-occurrence)
-- [Flexible subassemblies › Driving, dragging and animating inside a flexible occurrence](../topics/flexible-subassemblies.md#driving-dragging-and-animating-inside-a-flexible-occurrence)
+- [Flexible subassemblies › Motion inside a flexible occurrence](../topics/flexible-subassemblies.md#motion-inside-a-flexible-occurrence)
 - [Flexible subassemblies › Placements kept rigid](../topics/flexible-subassemblies.md#placements-kept-rigid)
 - [Motion studies and contact sets › Motion studies, contact sets and contact](../topics/motion-studies-and-contact-sets.md#motion-studies-contact-sets-and-contact)
 - [BUILD: profile assemblies › Drags and travel limits](../topics/build-profile-assemblies.md#drags-and-travel-limits)

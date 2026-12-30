@@ -2,7 +2,7 @@
 
 Turns a layer of a PDF underlay's page on or off, one undo step; the page's layers: drafting_images.
 
-A command of [2D drafting › `drafting_underlay_layer`, `drafting_detach_image`, `drafting_image_settings`](../topics/2d-drafting.md#drafting_underlay_layer-drafting_detach_image-drafting_image_settings). Run as `{"cmd": "drafting_underlay_layer", …}`.
+A command of [2D drafting › Images and PDF underlays › `drafting_underlay_layer`, `drafting_detach_image`, `drafting_image_settings`](../topics/2d-drafting.md#drafting_underlay_layer-drafting_detach_image-drafting_image_settings). Run as `{"cmd": "drafting_underlay_layer", …}`.
 
 ## Fields
 

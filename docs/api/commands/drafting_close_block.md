@@ -2,7 +2,7 @@
 
 Closes the 2D drafting block edited in place: saved, its working entities and those drawn since it opened become the block's entities and every reference follows; or discarded. Either way they leave the space. One undo step.
 
-A command of [2D drafting › `drafting_close_block`](../topics/2d-drafting.md#drafting_close_block). Run as `{"cmd": "drafting_close_block", …}`.
+A command of [2D drafting › Blocks › `drafting_close_block`](../topics/2d-drafting.md#drafting_close_block). Run as `{"cmd": "drafting_close_block", …}`.
 
 ## Fields
 

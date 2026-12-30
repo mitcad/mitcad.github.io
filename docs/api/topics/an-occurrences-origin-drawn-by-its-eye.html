@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.98.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.99.0</span></header>
 <main>
 <h1 id="an-occurrences-origin-drawn-by-its-eye">An occurrence's origin drawn by its eye</h1>
 <p>Each occurrence's Origin folder in the application's Browser has an eye: on, the application draws that component's origin (point, axes and planes) pale where the occurrence places it, whatever component is active, Root included, so that a component's origin can be seen while positioning it in an assembly. It is not picked in the view (a click takes what lies behind it); the folder's rows pick the origin as before. Display state the design keeps, per occurrence path, off by default; each change is one undo step that recomputes nothing.</p>
@@ -21,8 +21,8 @@
 <ul>
 <li><strong>Per occurrence path.</strong> A component placed in a subassembly that is placed twice has two paths (<code>O1/O2</code>, <code>O3/O2</code>), each with its eye. An occurrence given by its uid or name alone that is placed in more than one place is refused (<code>the occurrence is placed in more than one place: give its path from the root</code>), as one that is not there (<code>there is no such occurrence</code>); the root is refused too (<code>the design's own origin has the Origin folder's light bulb: give an occurrence</code>), whose origin <code>set_origin_visible</code> shows.</li>
 <li><strong>What else decides.</strong> The model keeps the eye only; the application draws the origin while View › Show › Origins shows origins (in the whole design and in the occurrences on the path, <code>set_view_show</code>), the root's Origin folder is shown (<code>set_origin_visible</code>), the component's own origins are shown (<code>set_folder_visible</code>, folder <code>origins</code>), the occurrence and those above it are shown and Isolate keeps it. While the component is the active one its origin is drawn as before, at the occurrence where its sketches are shown, whatever its eyes say.</li>
-<li><strong>The <code>document</code> query</strong> gives <code>display.occurrence_origins</code>: the paths by uids of the occurrences whose eye is on and that are still in the design (left out when none). A deleted occurrence's eye is left out, and an undo that brings the occurrence back brings it back. The eyes stay on their occurrences through Make Unique, Reparent Occurrence and the other commands that change the paths to them (<a href="../topics/links-between-components-in-copies-and-moves.html">Links between components in copies and moves</a>). Saved in the design file under <code>display.occurrence_origins</code>; a design saved before has none. The application allows the command in a read-only document.</li></ul>
+<li><strong>The <code>document</code> query</strong> gives <code>display.occurrence_origins</code>: the paths by uids of the occurrences whose eye is on and that are still in the design (left out when none). A deleted occurrence's eye is left out, and an undo that brings the occurrence back brings it back. The eyes stay on their occurrences through Make Unique, Reparent Occurrence and the other commands that change the paths to them (<a href="../topics/component-links-in-copies-and-moves.html">Component links in copies and moves</a>). Saved in the design file under <code>display.occurrence_origins</code>; a design saved before has none. The application allows the command in a read-only document.</li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.98.0.</footer>
+<footer>Generated from the sources of MitCad 0.99.0.</footer>
 </body>
 </html>

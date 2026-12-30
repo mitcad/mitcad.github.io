@@ -2,7 +2,7 @@
 
 Sets a drawing's clip frame, one undo step: whether the boundaries of clipped references are drawn, on the reference's layer: hidden (not shown), plotted (shown and plotted) or shown (shown, not plotted: a new drawing's). Written to and read from DXF and DWG files.
 
-A command of [2D drafting › `drafting_set_clip_frame`](../topics/2d-drafting.md#drafting_set_clip_frame). Run as `{"cmd": "drafting_set_clip_frame", …}`.
+A command of [2D drafting › References clipped, opened and edited › `drafting_set_clip_frame`](../topics/2d-drafting.md#drafting_set_clip_frame). Run as `{"cmd": "drafting_set_clip_frame", …}`.
 
 ## Fields
 

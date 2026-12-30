@@ -2,7 +2,7 @@
 
 Flies the aircraft of an aircraft study by control inputs over time (elevator, ailerons, rudder, throttle) and gives its states (place, attitude, speed, height, angle of attack), the stalls and the touch of the ground, and why the flight ended. The design is not changed.
 
-A query of [Simulation studies: test flight](../topics/simulation-studies-test-flight.md). Asked as `{"query": "simulation_flight", …}`.
+A query of [Simulation: test flight](../topics/simulation-test-flight.md). Asked as `{"query": "simulation_flight", …}`.
 
 ## Fields
 
@@ -65,5 +65,6 @@ Limits, also in `notes`: rigid fixed-wing models at low speed; stall is quasi-st
 
 ## Also described in
 
-- [Simulation studies: test flight](../topics/simulation-studies-test-flight.md)
-- [Simulation studies: experimental](../topics/simulation-studies-experimental.md)
+- [Simulation: test flight](../topics/simulation-test-flight.md)
+- [Simulation: experimental](../topics/simulation-experimental.md)
+- [Linked wings](../topics/linked-wings.md)

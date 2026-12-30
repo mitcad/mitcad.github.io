@@ -7,11 +7,11 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.98.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.99.0</span></header>
 <main>
 <h1 id="drafting_select"><code>drafting_select</code></h1>
 <p>Changes the selection of a drawing's model space or a sheet's paper space, which a drafting command started takes: a click (the entity nearest to at within tolerance; cycle goes through overlapping ones, nearest first), a window (wholly inside) or crossing (touching) by corners through the spatial index, all, previous (what the last command took), clear, or set, add and remove by handles; filter (Quick Select, the entities of a type meeting a condition on one property) and similar (Select Similar: every entity of the type of handles, or of the selection, alike in compare). rule mitcad (the default): a click replaces the selection, ctrl or shift toggles; classic: a click adds, shift removes. While a command asks for a selection there, clicks and windows add. Entities hidden, on a layer off or frozen, or on a locked layer are never selected. No undo step.</p>
-<p>A command of <a href="../topics/2d-drafting-the-quick-select-and-image-adjust-dialogs.html">2D drafting: the Quick Select and Image Adjust dialogs</a>. Run as <code>{&quot;cmd&quot;: &quot;drafting_select&quot;, …}</code>.</p>
+<p>A command of <a href="../topics/2d-drafting-quick-select-and-image-adjust.html">2D drafting: Quick Select and Image Adjust</a>. Run as <code>{&quot;cmd&quot;: &quot;drafting_select&quot;, …}</code>.</p>
 <h2 id="fields">Fields</h2>
 <div class="table"><table>
 <thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
@@ -74,7 +74,7 @@
 <h2 id="result">Result</h2>
 <p>count, handles (the first 1000), previous, selecting; a click's picked and under, a window's kind and found, a filter's or similar's found.</p>
 <h2 id="in-the-reference">In the reference</h2>
-<p>The Drawing workspace offers Quick Select and Image Adjust as dialogs too (app/COMMANDS.md &quot;2D drafting: the Quick Select and Image Adjust dialogs&quot;); they run the same commands as the command line's <code>qselect</code>, <code>imageadjust</code> and <code>pdfadjust</code>:</p>
+<p>The Drawing workspace offers Quick Select and Image Adjust as dialogs too (app/COMMANDS.md &quot;2D drafting: Quick Select and Image Adjust&quot;); they run the same commands as the command line's <code>qselect</code>, <code>imageadjust</code> and <code>pdfadjust</code>:</p>
 <ul>
 <li><strong>Quick Select</strong> asks <code>drafting_quick_select_choices</code> (below) for what each choice offers and selects with <code>drafting_select</code> <code>how</code> <code>filter</code>. Its <em>Append to current selection</em> is the filter's <strong><code>append</code></strong>: <code>true</code> adds what <code>apply</code> <code>include</code> or <code>exclude</code> finds to the selection instead of replacing it (<code>apply</code> <code>append</code> stays <code>include</code> with it).</li></ul>
 <pre><code class="language-json">{&quot;cmd&quot;: &quot;drafting_select&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;how&quot;: &quot;filter&quot;,
@@ -92,9 +92,9 @@
 <li>It changes nothing and makes no undo step.</li></ul>
 <h2 id="also-described-in">Also described in</h2>
 <ul>
-<li><a href="../topics/2d-drafting.html#drafting_select">2D drafting › <code>drafting_select</code></a></li>
-<li><a href="../topics/2d-drafting-what-new-entities-take-the-drawing-panels-defaults.html">2D drafting: what new entities take, the drawing panel's defaults</a></li></ul>
+<li><a href="../topics/2d-drafting.html#drafting_select">2D drafting › Selection and grips › <code>drafting_select</code></a></li>
+<li><a href="../topics/2d-drafting-defaults-of-new-entities.html">2D drafting: defaults of new entities</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.98.0.</footer>
+<footer>Generated from the sources of MitCad 0.99.0.</footer>
 </body>
 </html>

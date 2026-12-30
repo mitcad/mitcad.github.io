@@ -2,7 +2,7 @@
 
 Lists what a purge of every kind would remove from a drawing, round after round, the drawing left as it is: unused layers, line types, styles and blocks, empty groups, zero-length geometry and empty texts, each with its handle and name.
 
-A query of [2D drafting › `drafting_purgeable`](../topics/2d-drafting.md#drafting_purgeable). Asked as `{"query": "drafting_purgeable", …}`.
+A query of [2D drafting › Purge, audit and overkill › `drafting_purgeable`](../topics/2d-drafting.md#drafting_purgeable). Asked as `{"query": "drafting_purgeable", …}`.
 
 ## Fields
 

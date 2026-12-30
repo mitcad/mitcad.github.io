@@ -7,10 +7,11 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.98.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.99.0</span></header>
 <main>
 <h1 id="2d-drafting">2D drafting</h1>
-<h2 id="drafting_add"><code>drafting_add</code></h2>
+<h2 id="model-space-and-paper-spaces">Model space and paper spaces</h2>
+<h3 id="drafting_add"><code>drafting_add</code></h3>
 <pre><code class="language-json">{&quot;cmd&quot;: &quot;drafting_add&quot;, &quot;drawing&quot;: &quot;D1&quot;,
  &quot;entities&quot;: [{&quot;type&quot;: &quot;LINE&quot;, &quot;start&quot;: [0, 0], &quot;end&quot;: [100, 0]},
               {&quot;type&quot;: &quot;CIRCLE&quot;, &quot;layer&quot;: &quot;0&quot;, &quot;center&quot;: [50, 20], &quot;radius&quot;: 10}]}</code></pre>
@@ -19,29 +20,30 @@
 <li><code>entities</code>: each as the design file keeps it, without <code>handle</code>; <code>layer</code> by name or handle (left out: the current layer); <code>linetype</code> one of the tables'.</li>
 <li>One undo step, <code>Add 2 entities to the model space of Drawing1</code>.</li>
 <li>Answer: <code>drawing</code>, <code>handles</code> (in the order given).</li></ul>
-<h2 id="drafting_modify"><code>drafting_modify</code></h2>
+<h3 id="drafting_modify"><code>drafting_modify</code></h3>
 <pre><code class="language-json">{&quot;cmd&quot;: &quot;drafting_modify&quot;, &quot;drawing&quot;: &quot;D1&quot;,
  &quot;entities&quot;: [{&quot;handle&quot;: &quot;2A&quot;, &quot;type&quot;: &quot;LINE&quot;, &quot;start&quot;: [0, 0], &quot;end&quot;: [50, 0]}]}</code></pre>
 <ul>
 <li>Each entity replaces the one with its <code>handle</code> whole (its layer kept when left out), in its place in the draw order. One undo step; refused, with nothing changed, for a handle the space lacks.</li>
 <li>Answer: <code>drawing</code>, <code>handles</code>.</li></ul>
-<h2 id="drafting_erase"><code>drafting_erase</code></h2>
+<h3 id="drafting_erase"><code>drafting_erase</code></h3>
 <pre><code class="language-json">{&quot;cmd&quot;: &quot;drafting_erase&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;sheet&quot;: 0, &quot;handles&quot;: [&quot;2A&quot;, &quot;2B&quot;]}</code></pre>
 <ul>
 <li>One undo step; refused, with nothing erased, for a handle the space lacks. Answer: <code>drawing</code>, <code>erased</code>.</li></ul>
-<h2 id="drafting_pick"><code>drafting_pick</code></h2>
+<h3 id="drafting_pick"><code>drafting_pick</code></h3>
 <pre><code class="language-json">{&quot;query&quot;: &quot;drafting_pick&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;at&quot;: [10, 0.2], &quot;tolerance&quot;: 0.5}</code></pre>
 <ul>
 <li>The entity of the space (<code>sheet</code> as above) nearest to <code>at</code> within <code>tolerance</code> (the space's unit): <code>entity</code> (null when none) and its <code>distance</code>. Through the space's spatial index: only the chunks near the point are looked at.</li>
 <li><code>types</code> (DXF types, <code>[&quot;LINE&quot;, &quot;LWPOLYLINE&quot;]</code>, without case): only the nearest of those. A dimension is found on its own lines, arrowheads and text, not in the box round its points (unless <code>types</code> asks for dimensions): &quot;2D drafting: a dimension's pick area&quot; at the end.</li>
 <li><code>beside_items</code> (default false): only what a click on a sheet with no command running selects as drafting, such as a placed symbol: not a line, an arc, a circle or a text the sheet lists as an item of its own (<code>drawing</code>'s annotations), nor a view's frame, nor what cannot be selected.</li>
 <li><code>window</code> (two opposite corners) and <code>pixel</code> (a length above 0), as in <code>drafting_selection</code>: the answer's <code>highlight</code> then draws the entity found.</li></ul>
-<h2 id="drafting_query"><code>drafting_query</code></h2>
+<h3 id="drafting_query"><code>drafting_query</code></h3>
 <pre><code class="language-json">{&quot;query&quot;: &quot;drafting_query&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;window&quot;: [[0, 0], [100, 50]]}</code></pre>
 <ul>
 <li>The space's <code>entities</code> inside the window (two opposite corners), in draw order; with <code>&quot;crossing&quot;: true</code> also those the window crosses.</li>
-<li>Filters and pages: <code>types</code> (DXF types, <code>[&quot;LINE&quot;, &quot;ARC&quot;]</code>, without case) and <code>layer</code> (by name or handle; refused in words for a layer the drawing lacks) keep only those; <code>offset</code> (from 0) and <code>limit</code> give a page of what matches. With any of them the answer also has <code>total</code> (how many match) and <code>offset</code>. MCP's <code>model_query</code> gives at most 500 entities unless <code>limit</code> is given (2D drafting: agents and mitcad-cli, below).</li></ul>
-<h2 id="drafting_units"><code>drafting_units</code></h2>
+<li>Filters and pages: <code>types</code> (DXF types, <code>[&quot;LINE&quot;, &quot;ARC&quot;]</code>, without case) and <code>layer</code> (by name or handle; refused in words for a layer the drawing lacks) keep only those; <code>offset</code> (from 0) and <code>limit</code> give a page of what matches. With any of them the answer also has <code>total</code> (how many match) and <code>offset</code>. MCP's <code>model_query</code> gives at most 500 entities unless <code>limit</code> is given (Drafting by agents and mitcad-cli).</li></ul>
+<h2 id="drawing-units-and-header-variables">Drawing units and header variables</h2>
+<h3 id="drafting_units"><code>drafting_units</code></h3>
 <pre><code class="language-json">{&quot;cmd&quot;: &quot;drafting_units&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;unit&quot;: &quot;inches&quot;,
  &quot;length_format&quot;: &quot;architectural&quot;, &quot;length_precision&quot;: 4}</code></pre>
 <ul>
@@ -50,7 +52,8 @@
 <p><strong>The header</strong> is saved with the drawing (the saved form's <code>header</code>, version 3: versions 1 and 2 load as millimeter drawings, their <code>CHAIN</code> line type named <code>CENTER</code>) and read from a DXF file's <code>HEADER</code> section: the unit and formats above, <code>measurement</code> (<code>$MEASUREMENT</code>: <code>metric</code> or <code>imperial</code>; a file without one follows its unit), <code>ltscale</code>, <code>psltscale</code>, <code>msltscale</code>, <code>celtscale</code> (<code>$LTSCALE</code>, <code>$PSLTSCALE</code>, <code>$MSLTSCALE</code>, <code>$CELTSCALE</code>), <code>cannoscale</code> (<code>$CANNOSCALE</code>, <code>&quot;1:1&quot;</code>), <code>pdmode</code>, <code>pdsize</code>, <code>lwdisplay</code>; every other variable kept in <code>others</code> as the file has it (<code>{&quot;name&quot;: &quot;$ACADVER&quot;, &quot;groups&quot;: [[1, &quot;AC1027&quot;]]}</code>), <code>$HANDSEED</code> in the seed. Fields at their defaults are left out. A new entity drawn by a command takes <code>celtscale</code> as its <code>linetype_scale</code>.</p>
 <p><strong>Line types follow the measurement:</strong> a metric (or unitless) drawing's come from the ISO set (millimeters: <code>CENTER</code>, <code>HIDDEN</code>, <code>DASHED</code>, <code>PHANTOM</code> and ISO 128's <code>ACAD_ISO02W100</code> to <code>ACAD_ISO15W100</code>), an imperial one's from the imperial set (inches: <code>CENTER</code>, <code>HIDDEN</code>, <code>DASHED</code>, <code>PHANTOM</code>, <code>DOT</code>, <code>DASHDOT</code>, <code>DIVIDE</code>, <code>BORDER</code>). A DXF file's own line types are kept as they are.</p>
 <p><strong>Line weights</strong> are the 24 standard ones and the three special values only; a DXF file's other weight is read as the nearest standard one.</p>
-<h2 id="drafting_command_line"><code>drafting_command_line</code></h2>
+<h2 id="the-command-line-as-a-json-command">The command line as a JSON command</h2>
+<h3 id="drafting_command_line"><code>drafting_command_line</code></h3>
 <pre><code class="language-json">{&quot;cmd&quot;: &quot;drafting_command_line&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;sheet&quot;: 0,
  &quot;input&quot;: {&quot;input&quot;: &quot;text&quot;, &quot;text&quot;: &quot;l&quot;}}</code></pre>
 <ul>
@@ -59,16 +62,17 @@
 <li>Each input that changes the drawing is recorded at once; when the command ends (finished, Esc, or another started) its steps are merged into one undo step named after it: <code>Line in the model space of Drawing1</code>, <code>Line in the paper space of Sheet1 of Drawing1</code>. <code>U</code> and <code>back</code> take back within the command; Undo afterwards takes back the whole command.</li>
 <li>The command line is the design's: a command runs on one drawing at a time. An input on another drawing ends the running command first (what it did stays); so does anything else that changes the design while it runs (another command, Undo): the next input then starts afresh.</li>
 <li>Answer: the response of &quot;The command line&quot; (<code>command</code>, <code>outer</code>, <code>prompt</code>, <code>message</code>, <code>ended</code>) with <code>drawing</code> and, when a command ended having changed the drawing, <code>undo</code>, the label of its step.</li></ul>
-<h2 id="drafting_aliases"><code>drafting_aliases</code></h2>
+<h3 id="drafting_aliases"><code>drafting_aliases</code></h3>
 <pre><code class="language-json">{&quot;cmd&quot;: &quot;drafting_aliases&quot;, &quot;text&quot;: &quot;ln, line\n&quot;}</code></pre>
 <ul>
 <li>Reads the user's alias file into the design's command line: the classic aliases again, then the file's over them (a line <code>alias, command</code> each, <code>;</code> or <code>#</code> comments). Changes nothing in the design (no undo step).</li>
 <li>Answer: <code>problems</code> (a line each the file could not give, in words) and <code>commands</code> as <code>drafting_commands</code> gives them.</li></ul>
-<h2 id="drafting_commands"><code>drafting_commands</code></h2>
+<h3 id="drafting_commands"><code>drafting_commands</code></h3>
 <pre><code class="language-json">{&quot;query&quot;: &quot;drafting_commands&quot;}</code></pre>
 <ul>
 <li><code>commands</code>: each command of the command line with its <code>id</code>, <code>name</code>, <code>aliases</code> (sorted) and <code>transparent</code>, for completion; <code>running</code>: the running command's id (null when none); <code>last</code>: the last one started, which Enter repeats.</li></ul>
-<h2 id="drafting_snap_settings"><code>drafting_snap_settings</code></h2>
+<h2 id="snaps-and-tracking">Snaps and tracking</h2>
+<h3 id="drafting_snap_settings"><code>drafting_snap_settings</code></h3>
 <pre><code class="language-json">{&quot;cmd&quot;: &quot;drafting_snap_settings&quot;, &quot;drawing&quot;: &quot;D1&quot;,
  &quot;running&quot;: [&quot;endpoint&quot;, &quot;midpoint&quot;, &quot;intersection&quot;], &quot;polar_angle&quot;: 0.5235987755982988}</code></pre>
 <ul>
@@ -76,7 +80,7 @@
 <li>The settings are the drawing's, saved with it (not written to DXF).</li>
 <li>One undo step, <code>Change the snaps of Drawing1</code>; refused, with nothing changed, for a polar angle or a grid spacing out of range.</li>
 <li>Answer: <code>drawing</code>, <code>snaps</code> (all the settings). The <code>drawing</code> query gives them too, as <code>drafting_snaps</code> (the defaults for a drawing without drafting).</li></ul>
-<h2 id="drafting_snap"><code>drafting_snap</code></h2>
+<h3 id="drafting_snap"><code>drafting_snap</code></h3>
 <pre><code class="language-json">{&quot;query&quot;: &quot;drafting_snap&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;sheet&quot;: 0, &quot;at&quot;: [70.4, 100.4],
  &quot;aperture&quot;: 2.5, &quot;time&quot;: 12.75}</code></pre>
 <ul>
@@ -86,57 +90,59 @@
 <li><code>sheet_snaps</code> (default false; the application sends it on a sheet): the point also snaps to what the sheet's views show of the model, as the sheet's Line does (<code>drawing_pick</code> with <code>&quot;want&quot;: &quot;snap&quot;</code> and <code>&quot;quadrants&quot;: true</code>), within the aperture: an edge's end (<code>endpoint</code>), a straight edge's middle (<code>midpoint</code>), a circle's or an arc's <code>center</code> and its <code>quadrant</code>s, whichever snaps run, while the object snaps are on; with an override the nearest of its kind, though a point of another kind is nearer. The nearer of such a point and the space's own object snap holds; the answer's <code>view</code> is the view it is of. Where no object snap holds and the drawing's Snap to Grid is on (<code>snap_grid</code>, <code>grid</code> of <code>edit_drawing</code>), the point lands on the sheet's grid (<code>guide</code> <code>grid</code>), before polar tracking and tracking; with ortho it slides along its axis onto the grid.</li>
 <li><code>free</code> (default false): placed freely, as with Shift or Alt held: no running snap, no tracking and no grid; ortho and a typed override hold.</li>
 <li><code>except</code>: handles of the space not snapped to (those a drag moves).</li>
+<li><code>running_changes</code> (default none): object snaps turned on or off over the drawing's running ones for this query alone, by name (<code>{&quot;midpoint&quot;: true, &quot;center&quot;: false}</code>): the application's Object snap menu, whose choices are not saved. A kind left out runs as the drawing has it. With <code>sheet_snaps</code> a kind turned off is not taken from a view either: the nearest view point of another kind holds. While <code>object_snaps</code> is off none of them runs, and an override still holds alone.</li>
 <li>Answer: <code>point</code> (where a click lands), <code>snap</code> (the object snap that holds) or <code>guide</code> (<code>polar</code>, <code>ortho</code>, <code>tracking</code>, <code>grid</code>; neither for a free point), <code>entities</code> (the handles it is on), <code>lines</code> (the guide, extension, parallel, perpendicular and tangent lines, <code>from</code> and <code>to</code>), <code>distance</code> and <code>angle</code> from the base point (radians), <code>hint</code> (in English, the guide's distance and angle in the drawing's formats: <code>Polar: 100.5000 &lt; 0°</code>), <code>acquired</code> (the tracking points, <code>at</code> and <code>snap</code>) and <code>looked_at</code> (how many entities were tested).</li>
 <li>Only what is drawn is snapped to: not an invisible entity, one whose layer is off or frozen (in a block too), nor the reference a block is edited in place through. A locked layer's entities are snapped to.</li>
 <li>The acquired points are kept per drawing and space for the session, not saved.</li></ul>
-<h2 id="drafting_add_layer"><code>drafting_add_layer</code></h2>
+<h2 id="layers-line-types-and-the-properties-palette">Layers, line types and the Properties palette</h2>
+<h3 id="drafting_add_layer"><code>drafting_add_layer</code></h3>
 <pre><code class="language-json">{&quot;cmd&quot;: &quot;drafting_add_layer&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;name&quot;: &quot;Walls&quot;, &quot;current&quot;: true}</code></pre>
 <ul>
 <li><code>name</code> left out: the next free <code>LayerN</code>. <code>current</code>: make it current.</li>
 <li>One undo step, <code>Add layer Walls to Drawing1</code>. Answer: <code>drawing</code>, <code>layer</code> (its handle), <code>name</code>.</li></ul>
-<h2 id="drafting_edit_layer"><code>drafting_edit_layer</code></h2>
+<h3 id="drafting_edit_layer"><code>drafting_edit_layer</code></h3>
 <pre><code class="language-json">{&quot;cmd&quot;: &quot;drafting_edit_layer&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;layer&quot;: &quot;Walls&quot;, &quot;color&quot;: 1,
  &quot;linetype&quot;: &quot;DASHED&quot;, &quot;lineweight&quot;: 35, &quot;on&quot;: true, &quot;frozen&quot;: false,
  &quot;locked&quot;: false, &quot;plot&quot;: true, &quot;description&quot;: &quot;Outer walls&quot;, &quot;current&quot;: false}</code></pre>
 <ul>
 <li><code>layer</code> by name or handle; every other field optional, checked all before any is set: <code>name</code> (layer <code>0</code> keeps its), <code>color</code> (1 to 255 or <code>&quot;#rrggbb&quot;</code>), <code>linetype</code> (a loaded one by name or handle), <code>lineweight</code> (a standard weight or -3, the default), <code>on</code>, <code>frozen</code>, <code>locked</code>, <code>plot</code>, <code>description</code>, <code>current</code>.</li>
 <li>One undo step, <code>Edit layer Walls of Drawing1</code>. Answer: <code>drawing</code>, <code>layer</code>.</li></ul>
-<h2 id="drafting_current_layer"><code>drafting_current_layer</code></h2>
+<h3 id="drafting_current_layer"><code>drafting_current_layer</code></h3>
 <pre><code class="language-json">{&quot;cmd&quot;: &quot;drafting_current_layer&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;layer&quot;: &quot;Walls&quot;}
 {&quot;cmd&quot;: &quot;drafting_current_layer&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;entity&quot;: &quot;2A&quot;, &quot;sheet&quot;: 0}</code></pre>
 <ul>
 <li>The layer by name or handle, or an entity's layer (Make Layer of Selection Current; of <code>sheet</code>'s paper space, else the model space). Refused for a frozen layer. Answer: <code>drawing</code>, <code>layer</code>.</li></ul>
-<h2 id="drafting_isolate_layers"><code>drafting_isolate_layers</code></h2>
+<h3 id="drafting_isolate_layers"><code>drafting_isolate_layers</code></h3>
 <pre><code class="language-json">{&quot;cmd&quot;: &quot;drafting_isolate_layers&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;layers&quot;: [&quot;Walls&quot;], &quot;handles&quot;: [&quot;2A&quot;]}</code></pre>
 <ul>
 <li>The layers given and those of the entities given are turned on and thawed, every other layer off; the current layer becomes the first of them unless it is one. A second isolation keeps the first one's states. Answer: <code>drawing</code>, <code>layers</code> (handles).</li></ul>
-<h2 id="drafting_unisolate_layers"><code>drafting_unisolate_layers</code></h2>
+<h3 id="drafting_unisolate_layers"><code>drafting_unisolate_layers</code></h3>
 <pre><code class="language-json">{&quot;cmd&quot;: &quot;drafting_unisolate_layers&quot;, &quot;drawing&quot;: &quot;D1&quot;}</code></pre>
 <ul>
 <li>Gives the layers the states they had before the first isolation and the current layer back; refused when none are isolated.</li></ul>
-<h2 id="drafting_layer_previous"><code>drafting_layer_previous</code></h2>
+<h3 id="drafting_layer_previous"><code>drafting_layer_previous</code></h3>
 <pre><code class="language-json">{&quot;cmd&quot;: &quot;drafting_layer_previous&quot;, &quot;drawing&quot;: &quot;D1&quot;}</code></pre>
 <ul>
 <li>Gives the layers back their states (on, frozen, locked, plot, color, line type, line weight) and the current layer as they were before the last change of states; names and new layers stay. Answer: <code>drawing</code>, <code>previous</code> (how many more steps back there are).</li></ul>
-<h2 id="drafting_match_layer"><code>drafting_match_layer</code></h2>
+<h3 id="drafting_match_layer"><code>drafting_match_layer</code></h3>
 <pre><code class="language-json">{&quot;cmd&quot;: &quot;drafting_match_layer&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;handles&quot;: [&quot;2B&quot;, &quot;2C&quot;], &quot;entity&quot;: &quot;2A&quot;}</code></pre>
 <ul>
 <li>Layer Match: the entities onto a <code>layer</code> (by name or handle) or onto another <code>entity</code>'s layer, of <code>sheet</code>'s paper space or the model space. Answer: <code>drawing</code>, <code>layer</code>, <code>handles</code>.</li></ul>
-<h2 id="drafting_load_linetype"><code>drafting_load_linetype</code></h2>
+<h3 id="drafting_load_linetype"><code>drafting_load_linetype</code></h3>
 <pre><code class="language-json">{&quot;cmd&quot;: &quot;drafting_load_linetype&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;names&quot;: [&quot;HIDDEN&quot;]}</code></pre>
 <ul>
 <li>Loads line types of the drawing's library by name (the ISO set for a metric drawing, the imperial set for inches and feet; <code>drafting_layers</code> lists those not loaded); one already loaded stays. Answer: <code>drawing</code>, <code>linetypes</code> (handles).</li></ul>
-<h2 id="drafting_line_display"><code>drafting_line_display</code></h2>
+<h3 id="drafting_line_display"><code>drafting_line_display</code></h3>
 <pre><code class="language-json">{&quot;cmd&quot;: &quot;drafting_line_display&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;ltscale&quot;: 2, &quot;celtscale&quot;: 1,
  &quot;lineweights_shown&quot;: true}</code></pre>
 <ul>
 <li><code>ltscale</code> (<code>$LTSCALE</code>, every line type's dashes), <code>celtscale</code> (<code>$CELTSCALE</code>, the scale new entities take), <code>lineweights_shown</code> (<code>$LWDISPLAY</code>: line weights on the screen; they always plot). Answer: the three.</li></ul>
-<h2 id="drafting_viewport_layers"><code>drafting_viewport_layers</code></h2>
+<h3 id="drafting_viewport_layers"><code>drafting_viewport_layers</code></h3>
 <pre><code class="language-json">{&quot;cmd&quot;: &quot;drafting_viewport_layers&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;view&quot;: 3,
  &quot;freeze&quot;: [&quot;Walls&quot;], &quot;thaw&quot;: [&quot;Grid&quot;]}</code></pre>
 <ul>
 <li>Freezes and thaws layers (by name or handle) in one model space viewport only: its view's <code>frozen_layers</code>. Answer: <code>drawing</code>, <code>view</code>, <code>frozen_layers</code>.</li></ul>
-<h2 id="drafting_set_properties"><code>drafting_set_properties</code></h2>
+<h3 id="drafting_set_properties"><code>drafting_set_properties</code></h3>
 <pre><code class="language-json">{&quot;cmd&quot;: &quot;drafting_set_properties&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;handles&quot;: [&quot;2A&quot;, &quot;2B&quot;],
  &quot;layer&quot;: &quot;Walls&quot;, &quot;color&quot;: 256, &quot;linetype&quot;: &quot;DASHED&quot;, &quot;lineweight&quot;: -1,
  &quot;linetype_scale&quot;: 0.5, &quot;transparency&quot;: &quot;by_layer&quot;}
@@ -144,26 +150,27 @@
  &quot;geometry&quot;: {&quot;diameter&quot;: &quot;25&quot;, &quot;center&quot;: &quot;10,20&quot;}}</code></pre>
 <ul>
 <li>The Properties palette's change of a selection (of <code>sheet</code>'s paper space, else the model space): <code>layer</code>, <code>color</code> (256 by layer, 0 by block, an index or <code>&quot;#rrggbb&quot;</code>), <code>linetype</code> (<code>ByLayer</code>, <code>ByBlock</code> or a loaded one), <code>lineweight</code> (-1 by layer, -2 by block, -3 the default or a standard weight), <code>linetype_scale</code>, <code>transparency</code> (<code>&quot;by_layer&quot;</code>, <code>&quot;by_block&quot;</code> or <code>{&quot;alpha&quot;: 0…255}</code>); fields left out stay.</li>
-<li><code>geometry</code> (entities of one type): their own values by key, each typed as the command line reads it (lengths in the drawing's unit, angles in its format, points <code>x,y</code>); the keys are those <code>drafting_properties</code> marks <code>editable</code> (every type's rows, the selection instead of <code>handles</code> and <code>plot_style</code>: &quot;2D drafting: the Properties palette of every entity kind&quot; below).</li>
+<li><code>geometry</code> (entities of one type): their own values by key, each typed as the command line reads it (lengths in the drawing's unit, angles in its format, points <code>x,y</code>); the keys are those <code>drafting_properties</code> marks <code>editable</code> (every type's rows, the selection instead of <code>handles</code> and <code>plot_style</code>: &quot;The Properties palette by entity kind&quot; below).</li>
 <li>Refused for an entity on a locked layer. One undo step, <code>Change the properties of 2 entities of the model space of Drawing1</code>. Answer: <code>drawing</code>, <code>handles</code>.</li></ul>
-<h2 id="drafting_match_properties"><code>drafting_match_properties</code></h2>
+<h3 id="drafting_match_properties"><code>drafting_match_properties</code></h3>
 <pre><code class="language-json">{&quot;cmd&quot;: &quot;drafting_match_properties&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;source&quot;: &quot;2A&quot;,
  &quot;handles&quot;: [&quot;2B&quot;], &quot;properties&quot;: [&quot;layer&quot;, &quot;color&quot;]}</code></pre>
 <ul>
 <li>Copies the source's <code>layer</code>, <code>color</code>, <code>linetype</code>, <code>lineweight</code>, <code>linetype_scale</code>, <code>transparency</code> and <code>plot_style</code> (those named, else all) onto the entities. Refused for an entity on a locked layer.</li>
 <li><code>properties</code> takes the special properties of the command line's Match Properties too, copied as it copies them, each only between entities of the kinds that have it: <code>text</code> (a text's or multiline text's style and height; a text's width factor and oblique angle from a text), <code>dimension</code> (its style and overrides, laid out again), <code>hatch</code> (pattern, angle, scale and spacing, or the solid or gradient fill; its boundary stays), <code>polyline</code> (its width), <code>viewport</code> (its scale and frozen layers; its center and size stay), <code>table</code> (its style) and <code>multileader</code> (its style, leader type, arrow and arrow size, landing, dogleg and landing gap). Left out, <code>properties</code> is the general ones only. One undo step. Answer: <code>drawing</code>, <code>handles</code>; <code>not_copied</code> (when there are any) lists the named special properties no entity took, because the source or every entity is of a kind without them.</li></ul>
-<h2 id="drafting_layers"><code>drafting_layers</code></h2>
+<h3 id="drafting_layers"><code>drafting_layers</code></h3>
 <pre><code class="language-json">{&quot;query&quot;: &quot;drafting_layers&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;view&quot;: 3}</code></pre>
 <ul>
 <li><code>layers</code> (layer <code>0</code> first, then by name): <code>handle</code>, <code>name</code>, <code>color</code>, <code>color_name</code> (<code>Red</code> … <code>White</code>, <code>Color 30</code>, <code>#rrggbb</code>), <code>rgb</code>, <code>linetype</code> (its name), <code>lineweight</code>, <code>lineweight_name</code> (<code>0.35 mm</code>, <code>Default</code>), <code>on</code>, <code>frozen</code>, <code>locked</code>, <code>plot</code>, <code>description</code>, <code>current</code>; with <code>view</code> (a model space viewport) also <code>viewport_frozen</code>.</li>
 <li><code>current</code> (its name), <code>isolated</code>, <code>previous</code> (Layer Previous steps), <code>linetypes</code> (<code>handle</code>, <code>name</code>, <code>description</code>, <code>pattern</code>, <code>elements</code>: a complex line type's shapes and texts), <code>library</code> (the library's names not loaded), <code>lineweights</code> (-3 and the 24 standard weights), <code>ltscale</code>, <code>celtscale</code>, <code>lineweights_shown</code>.</li></ul>
-<h2 id="drafting_properties"><code>drafting_properties</code></h2>
+<h3 id="drafting_properties"><code>drafting_properties</code></h3>
 <pre><code class="language-json">{&quot;query&quot;: &quot;drafting_properties&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;sheet&quot;: 0, &quot;handles&quot;: [&quot;2A&quot;]}</code></pre>
 <ul>
 <li><code>count</code> (the entities found), <code>handles</code> (theirs, the handles not found in the space left out), <code>type</code> (their DXF type when they share one), and the properties they share, null where they differ: <code>layer</code> (its name), <code>color</code> with <code>color_name</code>, <code>linetype</code> (<code>ByLayer</code>, <code>ByBlock</code> or its name), <code>lineweight</code> with <code>lineweight_name</code>, <code>linetype_scale</code>, <code>transparency</code>; <code>locked</code> (one is on a locked layer).</li>
 <li>For one entity also <code>handle</code>, <code>drawn</code> (<code>rgb</code>, <code>linetype</code>, <code>lineweight_name</code> as drawn, by layer resolved) and <code>geometry</code>: rows of <code>key</code>, <code>label</code>, <code>kind</code> (<code>length</code>, <code>angle</code>, <code>sweep</code>, <code>area</code>, <code>number</code>, <code>point</code>, <code>text</code>), <code>value</code>, <code>shown</code> (in the drawing's formats, as it can be typed again) and <code>editable</code>. A line has <code>start</code>, <code>end</code>, <code>length</code> (editable along its direction), <code>angle</code>, <code>delta_x</code>, <code>delta_y</code>; a circle <code>center</code>, <code>radius</code>, <code>diameter</code>, <code>circumference</code>, <code>area</code>; an arc <code>center</code>, <code>radius</code>, <code>start_angle</code>, <code>end_angle</code>, <code>total_angle</code>, <code>arc_length</code>; an ellipse <code>center</code> and its radii; a point <code>at</code>; a polyline <code>vertices</code>, <code>width</code>, <code>length</code> and, closed, <code>area</code>; a construction line or ray <code>base</code>, <code>angle</code>; a text <code>text</code>, <code>at</code>, <code>height</code>, <code>rotation</code> (a multiline text also <code>width</code>); a block reference <code>at</code>, <code>rotation</code>, <code>scale_x</code>, <code>scale_y</code>.</li>
-<li><code>selected</code>, <code>types</code>, <code>rows</code> (every type's own rows), <code>transparency_name</code> and plot styles: &quot;2D drafting: the Properties palette of every entity kind&quot; below.</li></ul>
-<h2 id="drafting_view"><code>drafting_view</code></h2>
+<li><code>selected</code>, <code>types</code>, <code>rows</code> (every type's own rows), <code>transparency_name</code> and plot styles: &quot;The Properties palette by entity kind&quot; below.</li></ul>
+<h2 id="the-drafting-view">The drafting view</h2>
+<h3 id="drafting_view"><code>drafting_view</code></h3>
 <pre><code class="language-json">{&quot;query&quot;: &quot;drafting_view&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;window&quot;: [[0, 0], [400, 300]],
  &quot;pixel&quot;: 0.5, &quot;view_height&quot;: 300, &quot;known&quot;: [&quot;17&quot;, &quot;18&quot;]}</code></pre>
 <ul>
@@ -176,7 +183,8 @@
 <li>Answer: <code>drawing</code>, <code>units</code> (the drawing's <code>DrawingUnits</code>), <code>style</code> (a key of the header and tables the tiles were drawn with: when it changes, every tile is to be asked for again), <code>chunks</code> (the tokens of the chunks the window meets, in draw order), <code>tiles</code> (those not in <code>known</code>: <code>token</code>, <code>position</code>, <code>entities</code> drawn, <code>groups</code> by pen: <code>color</code> <code>#rrggbb</code> or none for the view's ink, <code>weight</code> in millimeters with <code>$LWDISPLAY</code>, <code>alpha</code>, <code>lines</code> as flat <code>[x0, y0, x1, y1, …]</code> polylines, <code>fills</code> as lists of rings (even-odd), <code>bands</code>, the areas polylines' widths cover, as lists of overlapping rings (filled by the nonzero rule), <code>dots</code>, <code>texts</code> with <code>at</code>, <code>height</code>, <code>rotation</code>, <code>width</code>, <code>text</code>, and <code>wipeouts</code>), <code>shown</code>, <code>culled</code>, <code>extents</code> of the whole space; for a viewport <code>viewport</code>: <code>window</code>, <code>middle</code>, <code>place</code> on the sheet, <code>scale</code> (sheet millimeters per unit) and <code>rotation</code> (the view's turn, degrees counter-clockwise): a model point p lies on the sheet at <code>place + (p - middle) * scale</code>, turned by <code>rotation</code> about <code>place</code>; the tiles are the model space's, not turned; <code>locked</code>: whether the view's frame <code>VIEWPORT</code> has Display Locked, as <code>drafting_add_viewport</code> and <code>drafting_edit_viewport</code> answer it.</li></ul>
 <p>The <code>drawing</code> query's <code>&quot;drafting_drawn&quot;: true</code> leaves the lines of model space viewports out of the sheet's answer (their groups come with no items and <code>&quot;drafting&quot;: true</code>): the application draws them from <code>drafting_view</code>, and a model space edit leaves the sheet's answer as it was.</p>
 <p>The drafting command line's <strong>Zoom</strong> (<code>Z</code>) and <strong>Pan</strong> (<code>P</code>) are transparent: typed during another command (<code>Z</code>, <code>'zoom</code>) they run and the command goes on. They change no drawing; their last response carries <code>view</code>, what the view is to do: <code>{&quot;change&quot;: &quot;window&quot;, &quot;min&quot;: […], &quot;max&quot;: […]}</code>, <code>{&quot;change&quot;: &quot;extents&quot;}</code>, <code>{&quot;change&quot;: &quot;scale&quot;, &quot;factor&quot;: 2}</code> (Zoom's In; Out 0.5), <code>{&quot;change&quot;: &quot;previous&quot;}</code> or <code>{&quot;change&quot;: &quot;pan&quot;, &quot;by&quot;: [dx, dy]}</code> (what is shown moves by it).</p>
-<h2 id="drafting_select"><code>drafting_select</code></h2>
+<h2 id="selection-and-grips">Selection and grips</h2>
+<h3 id="drafting_select"><code>drafting_select</code></h3>
 <pre><code class="language-json">{&quot;cmd&quot;: &quot;drafting_select&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;how&quot;: &quot;window&quot;,
  &quot;corners&quot;: [[0, 0], [100, 50]]}</code></pre>
 <ul>
@@ -184,7 +192,7 @@
 <li><code>how</code>: <code>click</code> (<code>at</code>, <code>tolerance</code> in the space's unit, the view's 5 pixels; <code>cycle</code> from 0 among the entities under it, nearest first, around again; <code>replacing</code>: the handle a cycled click takes the place of), <code>window</code> (<code>corners</code>: where the drag started and ended; <code>kind</code> <code>window</code> or <code>crossing</code>, left out by the drag's direction), <code>all</code>, <code>previous</code>, <code>clear</code>, <code>set</code>, <code>add</code> and <code>remove</code> (<code>handles</code>; set and add refuse an entity the space does not have or that cannot be selected).</li>
 <li><code>ctrl</code>, <code>shift</code>: the keys held; <code>rule</code>: <code>mitcad</code> (the default) or <code>classic</code>.</li>
 <li>Answer: <code>drawing</code>, <code>count</code>, <code>handles</code> (the first 1000), <code>previous</code> (how many), <code>selecting</code> (a command asks for a selection on the space now); a click's <code>picked</code> (or null) and <code>under</code> (how many entities are under it); a window's <code>kind</code> and <code>found</code>.</li></ul>
-<h2 id="drafting_selection"><code>drafting_selection</code></h2>
+<h3 id="drafting_selection"><code>drafting_selection</code></h3>
 <pre><code class="language-json">{&quot;query&quot;: &quot;drafting_selection&quot;, &quot;drawing&quot;: &quot;D1&quot;,
  &quot;window&quot;: [[0, 0], [400, 300]], &quot;pixel&quot;: 0.5}</code></pre>
 <ul>
@@ -206,30 +214,31 @@
 <tr><td>Edit Text</td><td><code>ED</code></td><td>one text, multiline text, multileader or table (then a point in the cell), its new text</td></tr>
 </tbody></table></div>
 <p>A text typed for a multiline text, a multileader or a table cell keeps its formatting codes; its line breaks become paragraphs (<code>\P</code>).</p>
-<h2 id="drafting_add_text_style"><code>drafting_add_text_style</code></h2>
+<h3 id="drafting_add_text_style"><code>drafting_add_text_style</code></h3>
 <pre><code class="language-json">{&quot;cmd&quot;: &quot;drafting_add_text_style&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;name&quot;: &quot;Notes&quot;, &quot;current&quot;: true}</code></pre>
 <ul>
 <li><code>name</code> left out: the next free <code>StyleN</code>; refused when empty, with one of <code>&lt;&gt;/\&quot;:;?*|,=</code> and a backquote, or another style's (without case). A new style is as <code>Standard</code> is.</li>
 <li>One undo step, <code>Add text style Notes to Drawing1</code>. Answer: <code>drawing</code>, <code>style</code> (its handle), <code>name</code>.</li></ul>
-<h2 id="drafting_edit_text_style"><code>drafting_edit_text_style</code></h2>
+<h3 id="drafting_edit_text_style"><code>drafting_edit_text_style</code></h3>
 <pre><code class="language-json">{&quot;cmd&quot;: &quot;drafting_edit_text_style&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;style&quot;: &quot;Notes&quot;,
  &quot;font&quot;: &quot;DejaVu Sans&quot;, &quot;height&quot;: 3.5, &quot;width_factor&quot;: 0.8, &quot;oblique&quot;: 0.26}</code></pre>
 <ul>
 <li><code>style</code> by name or handle; <code>name</code>, <code>font</code>, <code>big_font</code>, <code>height</code> (0 or more), <code>width_factor</code> (above 0, at most 100), <code>oblique</code> (radians, at most 85° either way), <code>backwards</code>, <code>upside_down</code>, <code>current</code>: those given, checked all first.</li>
 <li>One undo step, <code>Edit text style Notes of Drawing1</code>. Answer: <code>drawing</code>, <code>style</code>.</li></ul>
-<h2 id="drafting_text_styles"><code>drafting_text_styles</code></h2>
+<h3 id="drafting_text_styles"><code>drafting_text_styles</code></h3>
 <pre><code class="language-json">{&quot;query&quot;: &quot;drafting_text_styles&quot;, &quot;drawing&quot;: &quot;D1&quot;}</code></pre>
 <ul>
 <li><code>styles</code> (<code>Standard</code> first, then by name): <code>handle</code>, <code>name</code>, <code>font</code>, <code>font_kind</code> (<code>sheet</code>, <code>true_type</code>, <code>shape</code>, <code>named</code>), <code>big_font</code>, <code>height</code>, <code>width_factor</code>, <code>oblique</code>, <code>backwards</code>, <code>upside_down</code>.</li>
 <li><code>current</code>: the current style's name.</li></ul>
-<h2 id="drafting_define_block"><code>drafting_define_block</code></h2>
+<h2 id="blocks">Blocks</h2>
+<h3 id="drafting_define_block"><code>drafting_define_block</code></h3>
 <pre><code class="language-json">{&quot;cmd&quot;: &quot;drafting_define_block&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;name&quot;: &quot;Door&quot;,
  &quot;base&quot;: [0, 0], &quot;handles&quot;: [&quot;2A&quot;, &quot;2B&quot;], &quot;originals&quot;: &quot;convert&quot;}</code></pre>
 <ul>
 <li><code>drawing</code>; <code>sheet</code> (from 0): that sheet's paper space, left out the model space; <code>name</code>: unique in any case, at most 255 letters, none of <code>&lt; &gt; / \ &quot; : ; ? * | , =</code> and the backquote, not starting with <code>*</code>; <code>base</code>: the point references are placed by; <code>handles</code>: the entities, taken in their draw order; <code>originals</code>: <code>convert</code> (the default: a reference of the new block at <code>base</code> where they were, with the attributes' defaults), <code>keep</code> (they stay, the block gets copies) or <code>delete</code>; <code>description</code>.</li>
 <li>Refused for entities on a locked layer unless they are kept.</li>
 <li>One undo step, <code>Define the block Door in Drawing1</code>. Answer: <code>drawing</code>, <code>block</code> (its handle), <code>reference</code> (<code>convert</code>'s; else null).</li></ul>
-<h2 id="drafting_insert_block"><code>drafting_insert_block</code></h2>
+<h3 id="drafting_insert_block"><code>drafting_insert_block</code></h3>
 <pre><code class="language-json">{&quot;cmd&quot;: &quot;drafting_insert_block&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;block&quot;: &quot;Door&quot;,
  &quot;at&quot;: [100, 0], &quot;scale&quot;: 2, &quot;rotation&quot;: 1.5707963267948966,
  &quot;values&quot;: {&quot;NUMBER&quot;: &quot;D7&quot;}}</code></pre>
@@ -237,27 +246,27 @@
 <li><code>block</code>: by name or handle; <code>at</code>; <code>scale</code>: one number or <code>[x, y]</code>, not 0, 1 by default; <code>rotation</code> (radians); <code>columns</code>, <code>rows</code> (from 1) and <code>column_spacing</code>, <code>row_spacing</code>; <code>values</code>: attribute values by tag in any case (an unknown tag is refused; those left out take their defaults); <code>layer</code> by name or handle (left out, the current one).</li>
 <li>On top of the space's draw order. One undo step. Answer: <code>drawing</code>, <code>handle</code>.</li>
 <li><code>file</code>, <code>base</code> and <code>file_drawing</code> take the block from a <code>.dxf</code>, <code>.dwg</code> or <code>.mitcad</code> file: &quot;2D drafting: a block from a list or a file&quot; below.</li></ul>
-<h2 id="drafting_set_attributes"><code>drafting_set_attributes</code></h2>
+<h3 id="drafting_set_attributes"><code>drafting_set_attributes</code></h3>
 <pre><code class="language-json">{&quot;cmd&quot;: &quot;drafting_set_attributes&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;handle&quot;: &quot;2C&quot;,
  &quot;values&quot;: {&quot;NUMBER&quot;: &quot;D8&quot;}}</code></pre>
 <ul>
 <li>The values of a block reference's attributes by tag; refused for a tag it does not have or a reference on a locked layer. One undo step. Answer: <code>drawing</code>, <code>handle</code>.</li></ul>
-<h2 id="drafting_explode"><code>drafting_explode</code></h2>
+<h3 id="drafting_explode"><code>drafting_explode</code></h3>
 <pre><code class="language-json">{&quot;cmd&quot;: &quot;drafting_explode&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;handles&quot;: [&quot;2C&quot;]}</code></pre>
 <ul>
 <li>Block references become their blocks' entities, placed where they show them, every copy of an array (at most 10 000 copies), in the reference's place in the draw order with new handles, keeping the look: an entity on layer <code>0</code> goes onto the reference's layer, by-block properties become the reference's. The attributes' visible values and constant attribute definitions become texts; the other attribute definitions are left out. A nested reference stays a reference (explode it again).</li>
 <li>Refused for an entity that is no block reference, a reference on a locked layer, or one scaled unequally whose block has shapes it cannot keep. One undo step. Answer: <code>drawing</code>, <code>handles</code> (the new entities).</li></ul>
-<h2 id="drafting_edit_block"><code>drafting_edit_block</code></h2>
+<h3 id="drafting_edit_block"><code>drafting_edit_block</code></h3>
 <pre><code class="language-json">{&quot;cmd&quot;: &quot;drafting_edit_block&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;reference&quot;: &quot;2C&quot;}</code></pre>
 <ul>
 <li><code>reference</code>: a block reference of the space, its block opened where it shows it; or <code>block</code> (by name or handle), opened at the block's own coordinates. Refused while another block is being edited.</li>
 <li>One undo step, <code>Edit the block Door in place</code>. Answer: <code>drawing</code>, <code>editing</code> (<code>block</code>, <code>paper</code>, <code>reference</code>, <code>placement</code> as <code>[a, b, c, d, e, f]</code> (x' = a x + c y + e, y' = b x + d y + f), <code>working</code>: the copies' handles, <code>first_new</code>: entities from this handle on drawn since belong to the block).</li></ul>
-<h2 id="drafting_close_block"><code>drafting_close_block</code></h2>
+<h3 id="drafting_close_block"><code>drafting_close_block</code></h3>
 <pre><code class="language-json">{&quot;cmd&quot;: &quot;drafting_close_block&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;save&quot;: true}</code></pre>
 <ul>
 <li><code>save</code> (the default) puts the working entities into the block, mapped back, and every reference follows; refused, with the edit still open, for a reference of the block itself among them (directly or through another block). <code>&quot;save&quot;: false</code> discards them.</li>
 <li>One undo step. Answer: <code>drawing</code>, <code>block</code>, <code>saved</code>.</li></ul>
-<h2 id="drafting_blocks"><code>drafting_blocks</code></h2>
+<h3 id="drafting_blocks"><code>drafting_blocks</code></h3>
 <pre><code class="language-json">{&quot;query&quot;: &quot;drafting_blocks&quot;, &quot;drawing&quot;: &quot;D1&quot;}</code></pre>
 <ul>
 <li>Each block (anonymous ones, such as dimensions' blocks, with <code>&quot;anonymous&quot;: true</code>): <code>name</code>, <code>handle</code>, <code>base</code>, <code>description</code>, <code>entities</code> (how many), <code>attributes</code> (<code>tag</code>, <code>prompt</code>, <code>default</code>, <code>invisible</code>, <code>constant</code>), <code>values</code> (how many values its references carry), <code>blocks</code> (the names of the blocks it holds references of), <code>xref</code>, <code>insertable</code> (offered by Insert's chooser: neither anonymous nor an external reference's); <code>editing</code>: the block edited in place (<code>block</code>, <code>name</code>, <code>reference</code>, <code>working</code>), or null.</li></ul>
@@ -270,14 +279,15 @@
 <li><strong>List</strong> (<code>LI</code>, <code>LS</code>): entities until Enter; for each a group titled by its kind and layer (<code>Line on layer Walls</code>, the handle beside it for agents): <code>layer</code>, <code>color</code>, <code>linetype</code>, <code>lineweight</code>, the Properties palette's geometry rows and, where it has them, <code>length</code>, <code>area</code>, the hatch's <code>pattern</code> or the reference's <code>block</code>.</li>
 <li><strong>CopyClip</strong>: entities until Enter, copied with the lower left corner of their extents as the base point. <strong>CopyBase</strong>: a base point first. The clip holds the entities in draw order, the layers, line types, text, dimension, multiline, multileader and table styles, image definitions and blocks (nested ones too) they use, the space's unit and <code>left_out</code>: how many were not copied (regions, viewports, entities MitCad does not read).</li>
 <li><strong>PasteClip</strong>: an insertion point, where the clip's base point goes. Every entity gets a new handle; their references to each other (a hatch's boundaries, a leader's annotation) and to the tables follow. A layer, style or block the drawing has by that name is the drawing's (its own wins); one it lacks is copied in; an anonymous block (a dimension's) is copied under a free <code>*D</code> name. Between spaces of different units the clip is scaled by their ratio (an inch clip in a millimeter drawing 25.4 times larger); a unitless space takes it as it is. Refused when the clipboard holds no clip; recorded as one undo step (<code>PasteClip in the model space of Drawing2</code>).</li></ul>
-<p>The command line's response carries, besides &quot;The command line&quot;'s fields, <code>report</code> when a measure or List reports: <code>kind</code> (<code>distance</code>, <code>radius</code>, <code>angle</code>, <code>area</code>, <code>list</code>), <code>rows</code> (each <code>key</code>, <code>name</code>, <code>shown</code> in the drawing's formats, <code>value</code>: a number in the space's unit, an angle in radians, an area in square units, or a point or a text, and <code>main</code> for the main one) and for List <code>groups</code> (<code>title</code>, <code>handle</code>, <code>rows</code>); and <code>clipboard</code>, the clip, when CopyClip or CopyBase ends. The clipboard is the design's command line's: a copy in one drawing pastes in another of the same design; another design's command line is given a clip with <code>drafting_command_line</code>'s <code>clipboard</code>. A clip's <code>source</code> is <code>drafting</code>, or <code>sketch</code> for a sketch's curves made into entities, which paste alike (&quot;2D drafting: sketch interop&quot;).</p>
-<h2 id="drafting_copy"><code>drafting_copy</code></h2>
+<p>The command line's response carries, besides &quot;The command line&quot;'s fields, <code>report</code> when a measure or List reports: <code>kind</code> (<code>distance</code>, <code>radius</code>, <code>angle</code>, <code>area</code>, <code>list</code>), <code>rows</code> (each <code>key</code>, <code>name</code>, <code>shown</code> in the drawing's formats, <code>value</code>: a number in the space's unit, an angle in radians, an area in square units, or a point or a text, and <code>main</code> for the main one) and for List <code>groups</code> (<code>title</code>, <code>handle</code>, <code>rows</code>); and <code>clipboard</code>, the clip, when CopyClip or CopyBase ends. The clipboard is the design's command line's: a copy in one drawing pastes in another of the same design; another design's command line is given a clip with <code>drafting_command_line</code>'s <code>clipboard</code>. A clip's <code>source</code> is <code>drafting</code>, or <code>sketch</code> for a sketch's curves made into entities, which paste alike (&quot;Sketch interop&quot;).</p>
+<h2 id="the-command-lines-clipboard">The command line's clipboard</h2>
+<h3 id="drafting_copy"><code>drafting_copy</code></h3>
 <pre><code class="language-json">{&quot;query&quot;: &quot;drafting_copy&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;sheet&quot;: 0,
  &quot;handles&quot;: [&quot;2A&quot;, &quot;2B&quot;], &quot;base&quot;: [0, 0]}</code></pre>
 <ul>
 <li><code>drawing</code>: by id or name; <code>sheet</code> (from 0) its paper space, left out the model space. <code>handles</code>: the entities to copy, each in that space. <code>base</code>: the base point; left out, the lower left corner of their extents.</li>
 <li>Answer: <code>drawing</code>, <code>clip</code> (as above) and <code>left_out</code>.</li></ul>
-<h2 id="drafting_paste"><code>drafting_paste</code></h2>
+<h3 id="drafting_paste"><code>drafting_paste</code></h3>
 <pre><code class="language-json">{&quot;cmd&quot;: &quot;drafting_paste&quot;, &quot;drawing&quot;: &quot;D2&quot;, &quot;at&quot;: [100, 50],
  &quot;clip&quot;: {&quot;version&quot;: 1, &quot;base&quot;: [0, 0],
           &quot;entities&quot;: [{&quot;type&quot;: &quot;LINE&quot;, &quot;start&quot;: [0, 0], &quot;end&quot;: [10, 0]}]}}</code></pre>
@@ -285,63 +295,69 @@
 <li><code>drawing</code>, <code>sheet</code>: the space pasted into, as <code>drafting_copy</code>'s. <code>clip</code>: a clip. <code>at</code>: where its base point goes; left out, at the base point itself.</li>
 <li>One undo step (<code>Paste 2 entities into the model space of Drawing2</code>).</li>
 <li>Answer: <code>drawing</code> and <code>handles</code>, the pasted entities in draw order.</li></ul>
-<h2 id="drafting_annotation_scale"><code>drafting_annotation_scale</code></h2>
+<h2 id="annotation-scaling">Annotation scaling</h2>
+<h3 id="drafting_annotation_scale"><code>drafting_annotation_scale</code></h3>
 <pre><code class="language-json">{&quot;cmd&quot;: &quot;drafting_annotation_scale&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;scale&quot;: &quot;1:50&quot;}</code></pre>
 <ul>
 <li>Sets <code>$CANNOSCALE</code> to a scale of the list, by name or ratio; refused for one the list lacks. One undo step. Answer: <code>drawing</code>, <code>scales</code>, <code>current</code>, <code>own_list</code> (as <code>drafting_scales</code>).</li></ul>
-<h2 id="drafting_scale_list"><code>drafting_scale_list</code></h2>
+<h3 id="drafting_scale_list"><code>drafting_scale_list</code></h3>
 <pre><code class="language-json">{&quot;cmd&quot;: &quot;drafting_scale_list&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;add&quot;: [&quot;1:25&quot;], &quot;remove&quot;: [&quot;1:20&quot;]}</code></pre>
 <ul>
 <li><code>reset</code>: the standard list of the drawing's measurement back first (a file's scale of the same name keeps its <code>SCALE</code> object; the others' go); <code>add</code>: scales typed <code>1:25</code> or <code>3/8&quot; = 1'-0&quot;</code>, refused for a name the list has; <code>remove</code>: scales by name, refused for the current scale and the last one. Objects keep their representations of a scale taken out. One undo step. Answer as <code>drafting_annotation_scale</code>.</li></ul>
-<h2 id="drafting_object_scales"><code>drafting_object_scales</code></h2>
+<h3 id="drafting_object_scales"><code>drafting_object_scales</code></h3>
 <pre><code class="language-json">{&quot;cmd&quot;: &quot;drafting_object_scales&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;handles&quot;: [&quot;2A&quot;],
  &quot;add&quot;: [&quot;1:5&quot;, &quot;1:10&quot;], &quot;remove&quot;: [&quot;1:20&quot;]}</code></pre>
 <ul>
 <li><code>sheet</code> (from 0): that sheet's paper space, else the model space. In order: <code>annotative</code> true makes the entities annotative at the current scale (kinds that cannot be are passed over), false makes them not (their default representation stays); <code>add</code> adds scales of the list; <code>remove</code> takes scales (each keeps at least one; when its default goes, the next is the default and the entity's fields become it); <code>reset_positions</code> puts every representation back at the default's place. Refused when it asks for no change or names an entity not in the space. One undo step. Answer: <code>drawing</code>, <code>changed</code>, <code>skipped</code>, <code>entities</code> (<code>handle</code>, <code>annotative</code>, <code>scales</code> by name).</li></ul>
-<h2 id="drafting_scales"><code>drafting_scales</code></h2>
+<h3 id="drafting_scales"><code>drafting_scales</code></h3>
 <pre><code class="language-json">{&quot;query&quot;: &quot;drafting_scales&quot;, &quot;drawing&quot;: &quot;D1&quot;}</code></pre>
 <ul>
 <li><code>scales</code> (the list: <code>name</code>, <code>paper</code>, <code>drawing</code>, <code>factor</code>), <code>current</code> (the current annotation scale, the same fields), <code>own_list</code> (the drawing has a list of its own).</li></ul>
-<h2 id="drafting_fonts"><code>drafting_fonts</code></h2>
+<h2 id="shape-fonts-and-their-substitution">Shape fonts and their substitution</h2>
+<h3 id="drafting_fonts"><code>drafting_fonts</code></h3>
 <pre><code class="language-json">{&quot;query&quot;: &quot;drafting_fonts&quot;, &quot;drawing&quot;: &quot;D1&quot;}</code></pre>
 <ul>
 <li>Each shape font the drawing's text styles name (fonts and big fonts) and each shape file of its style table, once per file and role, in <code>fonts</code>: <code>font</code> (as the first style naming it gives it), <code>file_name</code> (its file name in lower case), <code>role</code> (<code>text</code>, <code>big</code> or <code>shapes</code>), <code>by</code> (<code>found</code>, <code>map</code>, <code>table</code>, <code>default</code> or <code>missing</code>), <code>used</code> (the file drawn with, <code>MitCad Lines</code> for MitCad's own; null when missing), <code>file</code> (the file read; null for MitCad's own), <code>kind</code> (<code>shapes</code>, <code>unicode</code> or <code>big</code>), <code>substituted</code> (anything but <code>found</code>), <code>unreadable</code> (why a file of its name in the folders could not be read, when one could not) and <code>styles</code> (the text styles naming it).</li>
 <li><code>substitutions</code>: the entries substituted; <code>substituted</code> their count, <code>missing</code> how many of them are missing; <code>folders</code>, <code>default</code> (<code>simplex.shx</code>), <code>builtin</code> (<code>MitCad Lines</code>), <code>codepage</code> (<code>$DWGCODEPAGE</code>) and <code>encoding</code> (<code>shift_jis</code>, <code>gbk</code>, <code>big5</code> or <code>euc_kr</code> for an Asian code page, which a big font's codes are read in; null otherwise).</li></ul>
 <p>A multiline text's <code>\f</code> naming a shape font draws its run in that font. Setting up the library (<code>drafting_font_setup</code>) changes the tiles' style key, so open views draw again with the new fonts. Picking and extents still box a text in the sheets' font.</p>
-<h2 id="drafting_hatch_patterns"><code>drafting_hatch_patterns</code></h2>
+<h2 id="the-users-hatch-pattern-file">The user's hatch pattern file</h2>
+<h3 id="drafting_hatch_patterns"><code>drafting_hatch_patterns</code></h3>
 <pre><code class="language-json">{&quot;cmd&quot;: &quot;drafting_hatch_patterns&quot;, &quot;text&quot;: &quot;*BRICKS, my bricks\n0, 0,0, 0,6\n90, 0,0, 6,6, 6,-6\n&quot;}</code></pre>
 <ul>
 <li><code>text</code>: the file's text. A pattern starts with a line <code>*NAME, description</code>; each of its lines is <code>angle, x, y, dx, dy</code> and then its dashes (a positive length drawn, a negative one a gap, 0 a dot), in millimeters and degrees; <code>;</code> starts a comment. On a drawing in another unit the lengths are scaled to it, as MitCad's own patterns are.</li>
 <li>The file replaces the one read before (an empty text drops the user's patterns). The patterns are the application's, for every design; nothing in the design changes (no undo step).</li>
 <li>A line that cannot be read is left out and said in <code>problems</code>, in words: <code>Line 3 of the pattern file is no “angle, x, y, dx, dy” line.</code>, a line before the first pattern's name, a pattern without a name or without lines, lines no distance apart. The rest of the file is read.</li>
 <li>Answer: <code>problems</code>, <code>user</code> (the names of the file's patterns) and <code>patterns</code> (every pattern name there is now: <code>SOLID</code>, <code>_USER</code>, MitCad's own, then the user's that are not MitCad's).</li></ul>
-<h2 id="drafting_page_setup"><code>drafting_page_setup</code></h2>
+<h2 id="plotting">Plotting</h2>
+<h3 id="drafting_page_setup"><code>drafting_page_setup</code></h3>
 <pre><code class="language-json">{&quot;cmd&quot;: &quot;drafting_page_setup&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;sheet&quot;: 0, &quot;style_table&quot;: &quot;monochrome.ctb&quot;,
  &quot;paper&quot;: &quot;A4&quot;, &quot;orientation&quot;: &quot;portrait&quot;, &quot;fit&quot;: true, &quot;quarter_turns&quot;: 1}</code></pre>
 <ul>
 <li>In order: <code>reset</code> puts the defaults back (no table, line weights plotted, the sheet's size at 1:1); <code>from</code> takes a page setup of the drawing's file by name (case aside); then the fields given: <code>style_table</code> (empty for none; refused for a table the drawing lacks: load it first), <code>plot_styles</code>, <code>lineweights</code>, <code>scale_lineweights</code>, <code>paper</code> (a named size or <code>{&quot;width&quot;, &quot;height&quot;}</code> in millimeters, as <code>add_drawing</code>'s <code>size</code>; <code>orientation</code>, landscape by default, for a named one), <code>fit</code>, <code>quarter_turns</code>. One undo step.</li>
 <li>A table whose kind does not fit the drawing's plot style mode is a warning in words.</li>
 <li>Answer: <code>drawing</code>, <code>sheet</code>, <code>settings</code> (<code>style_table</code>, <code>plot_styles</code>, <code>lineweights</code>, <code>scale_lineweights</code>, <code>paper</code> with <code>name</code>, <code>width</code> and <code>height</code> or null, <code>fit</code>, <code>quarter_turns</code>, <code>page_setup</code>: the page setup it was taken from), <code>warnings</code>.</li></ul>
-<h2 id="drafting_plot_style_table"><code>drafting_plot_style_table</code></h2>
+<h3 id="drafting_plot_style_table"><code>drafting_plot_style_table</code></h3>
 <pre><code class="language-json">{&quot;cmd&quot;: &quot;drafting_plot_style_table&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;path&quot;: &quot;/plot styles/pens.ctb&quot;}</code></pre>
 <ul>
 <li><code>path</code>: a <code>.ctb</code> or <code>.stb</code> file, compressed as written by other programs or as plain text, loaded into the drawing (a table of its file name is replaced); refused in words for a file that cannot be read as one. <code>remove</code>: a table of the drawing's own taken out, by file name. One undo step. Answer: <code>drawing</code>, <code>loaded</code> (<code>name</code>, <code>kind</code>: <code>color</code> or <code>named</code>, <code>description</code>, <code>styles</code>, <code>builtin</code>), <code>removed</code>, <code>tables</code> (as <code>drafting_plot_setup</code>).</li></ul>
-<h2 id="drafting_plot_setup"><code>drafting_plot_setup</code></h2>
+<h3 id="drafting_plot_setup"><code>drafting_plot_setup</code></h3>
 <pre><code class="language-json">{&quot;query&quot;: &quot;drafting_plot_setup&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;sheet&quot;: 0}</code></pre>
 <ul>
 <li><code>sheet</code> (from 0): that sheet, else every sheet. Answer: <code>drawing</code>, <code>sheets</code> (each <code>sheet</code>, <code>settings</code> as <code>drafting_page_setup</code> answers them, <code>page</code>: the paper's <code>width</code> and <code>height</code> and the <code>scale</code> the sheet is plotted at), <code>page_setups</code> (the file's: <code>name</code>, <code>source</code>: <code>named</code> or <code>layout</code>, <code>device</code>, <code>paper</code>, <code>margins</code>, <code>style_table</code>, <code>plot_styles</code>, <code>lineweights</code>, <code>scale_lineweights</code>, <code>fit</code>, <code>quarter_turns</code>), <code>tables</code> (the drawing's own, then MitCad's), and <code>color_dependent</code> (the drawing's plot style mode).</li></ul>
-<h2 id="drafting_edit_dim_style"><code>drafting_edit_dim_style</code></h2>
+<h2 id="a-dimension-styles-own-variables">A dimension style's own variables</h2>
+<h3 id="drafting_edit_dim_style"><code>drafting_edit_dim_style</code></h3>
 <pre><code class="language-json">{&quot;cmd&quot;: &quot;drafting_edit_dim_style&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;style&quot;: &quot;Standard&quot;,
  &quot;set&quot;: {&quot;DIMTXT&quot;: 3.5, &quot;DIMTOL&quot;: 1, &quot;DIMTP&quot;: 0.1, &quot;DIMTM&quot;: 0.05}}</code></pre>
 <ul>
 <li><code>style</code> by name (without case) or handle; left out, the current one. <code>set</code>: at least one variable by its DXF name (any case) with its value, a number, or a text (DIMPOST's, DIMDSEP's character; a number typed as a text is read as one); all checked before anything changes.</li>
 <li>One undo step, <code>Edit dimension style Standard of Drawing1</code>. Answer: <code>drawing</code>, <code>style</code> (its handle), <code>name</code>, <code>variables</code> (as <code>drafting_dim_styles</code> gives them), <code>redrawn</code> (how many dimensions lost their file's block).</li></ul>
-<h2 id="drafting_dim_styles"><code>drafting_dim_styles</code></h2>
+<h3 id="drafting_dim_styles"><code>drafting_dim_styles</code></h3>
 <pre><code class="language-json">{&quot;query&quot;: &quot;drafting_dim_styles&quot;, &quot;drawing&quot;: &quot;D1&quot;}</code></pre>
 <ul>
 <li><code>styles</code> (<code>Standard</code> first, then by name): <code>handle</code>, <code>name</code>, <code>variables</code>: every variable above by its DXF name with the value the style's dimensions are drawn with (its default where the style has none of its own): a number, DIMPOST's text, DIMDSEP's character.</li>
 <li><code>current</code>: the current style's name. A drawing without drafting shows a new one's <code>Standard</code>.</li></ul>
-<h2 id="drafting_add_constraint"><code>drafting_add_constraint</code></h2>
+<h2 id="drafting-constraints">Drafting constraints</h2>
+<h3 id="drafting_add_constraint"><code>drafting_add_constraint</code></h3>
 <pre><code class="language-json">{&quot;cmd&quot;: &quot;drafting_add_constraint&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;kind&quot;: &quot;aligned&quot;,
  &quot;refs&quot;: [{&quot;entity&quot;: &quot;2A&quot;, &quot;part&quot;: &quot;start&quot;}, {&quot;entity&quot;: &quot;2B&quot;, &quot;part&quot;: &quot;end&quot;}],
  &quot;expression&quot;: &quot;width/2&quot;}</code></pre>
@@ -349,24 +365,25 @@
 <li><code>sheet</code> (from 0): its paper space; else the model space. <code>expression</code>, <code>name</code>, <code>form</code>, <code>style</code> (an annotational one's dimension style, by name or handle), <code>text_at</code>: a dimensional one's.</li>
 <li>The <code>expression</code> follows the design's parameters, and the tables it looks values up in itself (<code>INDEX(Sizes.Value; 1)</code>): an edit of a cell or an import of the table's CSV gives the constraint its new value and solves its group again, in the edit's undo step.</li>
 <li>One undo step, <code>Add Aligned constraint to Drawing1</code>. Answer: <code>drawing</code>, <code>constraint</code> (<code>handle</code>, <code>kind</code>, <code>refs</code>, <code>dimensional</code> with <code>name</code>, <code>expression</code>, <code>value</code>: drawing unit or radians, <code>form</code>), <code>groups</code> (as <code>drafting_constraints</code>).</li></ul>
-<h2 id="drafting_edit_constraint"><code>drafting_edit_constraint</code></h2>
+<h3 id="drafting_edit_constraint"><code>drafting_edit_constraint</code></h3>
 <pre><code class="language-json">{&quot;cmd&quot;: &quot;drafting_edit_constraint&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;constraint&quot;: &quot;d1&quot;,
  &quot;expression&quot;: &quot;40&quot;}</code></pre>
 <ul>
 <li><code>constraint</code> by handle or name. <code>expression</code> (its group solved again; refused when the geometry cannot reach it), <code>name</code> (the expressions that use it follow), <code>form</code>, <code>style</code>, <code>text_at</code>: at least one.</li></ul>
-<h2 id="drafting_delete_constraints"><code>drafting_delete_constraints</code></h2>
+<h3 id="drafting_delete_constraints"><code>drafting_delete_constraints</code></h3>
 <pre><code class="language-json">{&quot;cmd&quot;: &quot;drafting_delete_constraints&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;entities&quot;: [&quot;2A&quot;]}</code></pre>
 <ul>
 <li><code>constraints</code> by handle or name, and every constraint on the <code>entities</code>; the entities stay. Answer: <code>removed</code> (how many).</li></ul>
-<h2 id="drafting_convert_dimensions"><code>drafting_convert_dimensions</code></h2>
+<h3 id="drafting_convert_dimensions"><code>drafting_convert_dimensions</code></h3>
 <pre><code class="language-json">{&quot;cmd&quot;: &quot;drafting_convert_dimensions&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;dimensions&quot;: [&quot;3C&quot;]}</code></pre>
 <ul>
 <li>Each associative dimension tied to what it measures (aligned, a horizontal or vertical linear, radius, diameter, a two-line angular) becomes an annotational dimensional constraint of its value, style and text place; the dimension goes. Answer: <code>constraints</code>.</li></ul>
-<h2 id="drafting_constraints"><code>drafting_constraints</code></h2>
+<h3 id="drafting_constraints"><code>drafting_constraints</code></h3>
 <pre><code class="language-json">{&quot;query&quot;: &quot;drafting_constraints&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;entities&quot;: [&quot;2A&quot;]}</code></pre>
 <ul>
 <li>The constraints of the space (<code>sheet</code>), or of the groups of the <code>entities</code> given, and <code>groups</code>: <code>entities</code>, <code>constraints</code>, <code>dof</code>, <code>fully_constrained</code> (entities), <code>redundant</code> and <code>conflicting</code> (constraints), <code>solved</code>.</li></ul>
-<h2 id="drafting_from_sketch"><code>drafting_from_sketch</code></h2>
+<h2 id="sketch-interop">Sketch interop</h2>
+<h3 id="drafting_from_sketch"><code>drafting_from_sketch</code></h3>
 <p>A sketch's curves, points and texts into a drawing's space.</p>
 <pre><code class="language-json">{&quot;cmd&quot;: &quot;drafting_from_sketch&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;sketch&quot;: &quot;F1&quot;}</code></pre>
 <pre><code class="language-json">{&quot;cmd&quot;: &quot;drafting_from_sketch&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;sheet&quot;: 0, &quot;sketch&quot;: &quot;F1&quot;,
@@ -377,7 +394,7 @@
 <li><code>items</code> (optional): its points, curves and texts as <code>sketch_fragment</code> takes them, the base point the first one's first point. Left out: every curve, point and text but the axes and the origin, the base point the sketch's origin.</li>
 <li><code>at</code> (optional): where the base point goes; at the base point itself when left out, so a whole sketch keeps its coordinates.</li>
 <li>One undo step, <code>Copy Sketch1 into the model space of Drawing1</code>. Answer: <code>drawing</code>, <code>handles</code> (the new entities in draw order) and <code>left_out</code> (curves no entity holds, as a spline whose knots do not fit).</li></ul>
-<h2 id="drafting_to_sketch"><code>drafting_to_sketch</code></h2>
+<h3 id="drafting_to_sketch"><code>drafting_to_sketch</code></h3>
 <p>A drafting clip into a 2D sketch.</p>
 <pre><code class="language-json">{&quot;cmd&quot;: &quot;drafting_to_sketch&quot;, &quot;sketch&quot;: &quot;F1&quot;, &quot;clip&quot;: {&quot;version&quot;: 1, &quot;base&quot;: [0, 0],
  &quot;entities&quot;: [{&quot;type&quot;: &quot;LINE&quot;, &quot;start&quot;: [0, 0], &quot;end&quot;: [10, 0]}]}, &quot;at&quot;: [20, 5]}</code></pre>
@@ -386,26 +403,28 @@
 <li><code>at</code> (optional): where its base point goes, in millimeters of the sketch; at the base point itself when left out.</li>
 <li>Refused in words when nothing of the clip is left for a sketch.</li>
 <li>One undo step, <code>Paste into Sketch1</code>. Answer: the sketch edit's report (<code>entities</code>, <code>texts</code>, <code>status</code>, …) with <code>made</code> (its new curves, points and texts, to select), <code>curves</code>, <code>points</code>, <code>text_count</code>, of them <code>construction</code> (curves), <code>center_lines</code> and <code>construction_points</code>, <code>left_out</code>, <code>skipped</code> (what the import skipped, each with its entity's place) and, when it skipped any, a warning that counts them in words (<code>warnings</code>, with <code>warning_messages</code> as a sketch command's).</li></ul>
-<h2 id="drafting_clip_outline"><code>drafting_clip_outline</code></h2>
+<h3 id="drafting_clip_outline"><code>drafting_clip_outline</code></h3>
 <p>What a sketch takes of a clip, in millimeters, for the sketch's Paste preview.</p>
 <pre><code class="language-json">{&quot;query&quot;: &quot;drafting_clip_outline&quot;, &quot;clip&quot;: {&quot;version&quot;: 1, &quot;base&quot;: [0, 0],
  &quot;entities&quot;: [{&quot;type&quot;: &quot;CIRCLE&quot;, &quot;center&quot;: [5, 5], &quot;radius&quot;: 2.5}]}}</code></pre>
 <p>Answer: <code>base</code>, <code>outline</code> (polylines: curves sampled, a text as its box) and <code>points</code> of what comes as profile geometry, <code>construction</code> and <code>construction_points</code> the same of what comes as construction geometry and center lines, <code>entities</code> (how many the sketch would get) and <code>left_out</code>.</p>
-<h2 id="drafting_detach_xref"><code>drafting_detach_xref</code></h2>
+<h2 id="dynamic-blocks-and-external-references">Dynamic blocks and external references</h2>
+<h3 id="drafting_detach_xref"><code>drafting_detach_xref</code></h3>
 <pre><code class="language-json">{&quot;cmd&quot;: &quot;drafting_detach_xref&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;xref&quot;: &quot;site&quot;}</code></pre>
 <p>Takes the reference out: its block, every reference of it in the spaces and the blocks, and the entries it brought that nothing else uses. Answer: <code>drawing</code>, <code>xref</code>, <code>references</code> (how many went).</p>
-<h2 id="drafting_dynamic_blocks"><code>drafting_dynamic_blocks</code></h2>
+<h3 id="drafting_dynamic_blocks"><code>drafting_dynamic_blocks</code></h3>
 <pre><code class="language-json">{&quot;query&quot;: &quot;drafting_dynamic_blocks&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;references&quot;: [&quot;2A0&quot;]}</code></pre>
 <ul>
-<li><code>blocks</code>: each dynamic block (its block record's extension dictionary has <code>ACAD_ENHANCEDBLOCK</code>, an <code>ACAD_EVALUATION_GRAPH</code>): <code>block</code>, <code>name</code> (its <code>AcDbDynamicBlockTrueName</code>, else the block's), <code>guid</code>, <code>graph</code>, <code>read</code> (false: the nodes known by class only, for a DXF file or a drawing before R2010, whose layout no sample shows), <code>nodes</code> (the graph's, in its order: <code>handle</code>, <code>class</code>, <code>kind</code> <code>parameter</code>, <code>action</code>, <code>grip</code> or <code>other</code> by the class's ending, <code>name</code> (the first string), <code>strings</code>, the block's <code>entities</code> and the graph's other <code>nodes</code> it names), <code>visibility</code> (its visibility parameter: <code>node</code>, <code>name</code>, <code>label</code>, <code>description</code>, the <code>entities</code> it governs and its <code>states</code>, each with its <code>name</code>, <code>entities</code> and <code>nodes</code>), <code>parameters</code> and <code>actions</code> (those decoded: &quot;2D drafting: dynamic block values&quot;), <code>kept</code> (the classes whose own data stays as stored, with counts).</li>
+<li><code>blocks</code>: each dynamic block (its block record's extension dictionary has <code>ACAD_ENHANCEDBLOCK</code>, an <code>ACAD_EVALUATION_GRAPH</code>): <code>block</code>, <code>name</code> (its <code>AcDbDynamicBlockTrueName</code>, else the block's), <code>guid</code>, <code>graph</code>, <code>read</code> (false: the nodes known by class only, for a DXF file or a drawing before R2010, whose layout no sample shows), <code>nodes</code> (the graph's, in its order: <code>handle</code>, <code>class</code>, <code>kind</code> <code>parameter</code>, <code>action</code>, <code>grip</code> or <code>other</code> by the class's ending, <code>name</code> (the first string), <code>strings</code>, the block's <code>entities</code> and the graph's other <code>nodes</code> it names), <code>visibility</code> (its visibility parameter: <code>node</code>, <code>name</code>, <code>label</code>, <code>description</code>, the <code>entities</code> it governs and its <code>states</code>, each with its <code>name</code>, <code>entities</code> and <code>nodes</code>), <code>parameters</code> and <code>actions</code> (those decoded: &quot;Dynamic block values&quot;), <code>kept</code> (the classes whose own data stays as stored, with counts).</li>
 <li><code>references</code> (in the model space, or <code>sheet</code>'s paper space): for each handle given that is a dynamic block's reference, <code>reference</code>, <code>block</code> (the dynamic block), <code>name</code>, <code>representation</code> (the anonymous <code>*U</code> block it shows it as, tagged <code>AcDbBlockRepBTag</code>), <code>visibility_state</code> (from its <code>AcDbBlockRepresentation</code> records) and <code>values</code>.</li></ul>
 <p>The query looks at the drawing's objects, never at every entity.</p>
-<h2 id="drafting_set_visibility_state"><code>drafting_set_visibility_state</code></h2>
+<h3 id="drafting_set_visibility_state"><code>drafting_set_visibility_state</code></h3>
 <pre><code class="language-json">{&quot;cmd&quot;: &quot;drafting_set_visibility_state&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;reference&quot;: &quot;2A0&quot;,
  &quot;state&quot;: &quot;Open&quot;}</code></pre>
 <p>Sets the visibility state a dynamic block's reference (in the model space, or <code>sheet</code>'s paper space) shows, one undo step: the reference then shows a new anonymous block (<code>*U…</code>, tagged <code>AcDbBlockRepBTag</code>) of the dynamic block's entities that the visibility parameter does not govern or the state shows. The state's name is written into the reference's <code>ACAD_ENHANCEDBLOCKDATA</code> record that named its former state; a reference without one gets MitCad's extended data <code>MITCAD_VISIBILITY_STATE</code> (1000, the name). Its other dynamic values (a stretched length, a flip) are kept, built again with the new state. Answer: <code>drawing</code>, <code>reference</code>, <code>state</code>, <code>representation</code>, <code>record</code> (the drawing's own record written), <code>reset</code> (a value MitCad cannot build gave way to the block's own). Refused in words for another entity, a block without visibility states MitCad reads, and a name the block has no state of.</p>
 <p>The external reference commands read files only when the input carries <code>base</code>, the design's folder (empty: none, absolute paths only); <code>drafting_command_line</code> with <code>base</code> is file IO, which the app gives and MCP refuses.</p>
-<h2 id="drafting_purge"><code>drafting_purge</code></h2>
+<h2 id="purge-audit-and-overkill">Purge, audit and overkill</h2>
+<h3 id="drafting_purge"><code>drafting_purge</code></h3>
 <pre><code class="language-json">{&quot;cmd&quot;: &quot;drafting_purge&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;kinds&quot;: [&quot;layers&quot;, &quot;blocks&quot;], &quot;names&quot;: [&quot;Old*&quot;]}</code></pre>
 <ul>
 <li>Removes what nothing in the drawing uses, round after round until nothing more goes: a block only an unused block held goes, then the layers, line types and styles its entities used.</li>
@@ -414,11 +433,11 @@
 <li>An entry is used when an entity of a space or a block names it, when an entry that stays names it (a layer's line type, a style's text style or arrow block), when it is current, when data kept as the file has it points at it (objects and entities not read, other programs' extended data, header and dictionary variables) or when a sheet's model space view freezes the layer. A dimension style's child (<code>ISO-25$2</code>) goes and stays with its parent.</li>
 <li>Never purged: layer 0 and <code>Defpoints</code>, <code>Continuous</code>, <code>ByLayer</code> and <code>ByBlock</code>, the styles named <code>Standard</code>, the model and paper space blocks, external references, the block being edited.</li>
 <li>Constraints on the entities erased go with them. Answer: <code>drawing</code>, <code>count</code>, <code>removed</code> (by kind, each entry's <code>handle</code> and <code>name</code>; an entity's name is empty). Undo label <code>Purge Drawing1</code>.</li></ul>
-<h2 id="drafting_purgeable"><code>drafting_purgeable</code></h2>
+<h3 id="drafting_purgeable"><code>drafting_purgeable</code></h3>
 <pre><code class="language-json">{&quot;query&quot;: &quot;drafting_purgeable&quot;, &quot;drawing&quot;: &quot;D1&quot;}</code></pre>
 <ul>
 <li>What <code>drafting_purge</code> of every kind (zero-length geometry and empty texts too) would remove, the drawing left as it is: <code>drawing</code>, <code>count</code>, <code>removed</code> as above.</li></ul>
-<h2 id="drafting_audit"><code>drafting_audit</code></h2>
+<h3 id="drafting_audit"><code>drafting_audit</code></h3>
 <pre><code class="language-json">{&quot;cmd&quot;: &quot;drafting_audit&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;fix&quot;: false}</code></pre>
 <ul>
 <li>Finds what is wrong in the drawing and, with <code>fix</code> (true when left out), fixes it; <code>fix: false</code> changes nothing. What it finds, by its id in <code>found</code>, and how it fixes it:<ul>
@@ -433,7 +452,7 @@
 <li><code>missing_entity</code>: references to entities that do not exist (a group's members, a hatch's boundary objects, a leader's annotation); dropped; <code>lost_constraint</code>: constraints on them, deleted.</li></ul>
 </li>
 <li>Answer: <code>drawing</code>, <code>count</code>, <code>fixed</code>, <code>found</code> (per defect: <code>count</code>, <code>name</code> in words, as the command line's report shows it, <code>handles</code> of what has it, at most 100, <code>left</code> unfixed), <code>message</code> (<code>Audit found 2 defects and fixed them.</code>). Undo label <code>Audit Drawing1</code>.</li></ul>
-<h2 id="drafting_overkill"><code>drafting_overkill</code></h2>
+<h3 id="drafting_overkill"><code>drafting_overkill</code></h3>
 <pre><code class="language-json">{&quot;cmd&quot;: &quot;drafting_overkill&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;sheet&quot;: 0, &quot;handles&quot;: [&quot;2A&quot;, &quot;2B&quot;],
  &quot;tolerance&quot;: 0.01, &quot;ignore&quot;: [&quot;layer&quot;], &quot;end_to_end&quot;: true}</code></pre>
 <ul>
@@ -444,13 +463,14 @@
 <li>An entity bound to others (a hatch's boundary, a dimension's measured entity, an entity under a constraint) is never erased or changed: of two duplicates it stays.</li>
 <li>Answer: <code>drawing</code>, <code>duplicates</code>, <code>combined</code> (erased), <code>changed</code> (grown), <code>message</code>. Undo label <code>Overkill in the model space of Drawing1</code>.</li></ul>
 <p>On the command line: <strong>Purge</strong> asks <code>Unused entries to purge</code> (All, Layers, Line Types, Text Styles, Dimension Styles, Blocks, Multiline Styles, Multileader Styles, Table Styles, Groups, Zero-Length Geometry, Empty Texts; All by Enter, the named kinds), then for table entries <code>Names to purge (* for all)</code>, several separated by commas; the report: <code>Purged</code> and a row per kind. <strong>Audit</strong> asks <code>Fix the defects found?</code> (No by Enter: the check alone); the report: <code>Defects found</code> and a row per defect found, <code>1 found</code>, <code>1 fixed</code>. <strong>Overkill</strong> asks <code>Select entities to remove duplicates from</code>, then <code>Press Enter to remove the duplicates, or change a setting</code> (Tolerance, Ignore, Overlaps, End to End; Ignore lists the properties ignored and switches the one picked); the report: <code>Entities erased</code>, <code>Duplicates</code>, <code>Overlaps combined</code>. Purge keeps the layers the sheets' model space views freeze.</p>
-<h2 id="drafting_set_dynamic_value"><code>drafting_set_dynamic_value</code></h2>
+<h2 id="dynamic-block-values">Dynamic block values</h2>
+<h3 id="drafting_set_dynamic_value"><code>drafting_set_dynamic_value</code></h3>
 <pre><code class="language-json">{&quot;cmd&quot;: &quot;drafting_set_dynamic_value&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;reference&quot;: &quot;2A0&quot;,
  &quot;parameter&quot;: &quot;Door Size&quot;, &quot;value&quot;: 36}</code></pre>
 <p>Sets a dynamic block reference's (in the model space, or <code>sheet</code>'s paper space) value of a parameter, by its name or label in any case: <code>value</code> a number for a linear parameter, <code>[horizontal, vertical]</code> for an XY parameter, a flip's state by its name (or 0, 1), a visibility state by its name, a lookup row by its cell of the lookup parameter's column (the table's other columns then set their parameters). One undo step (<code>Set Width to 36</code>): the reference shows a new anonymous block (<code>*U…</code>, tagged <code>AcDbBlockRepBTag</code>) of the entities its visibility state shows, with the actions of every parameter whose value is not the block's own applied in the graph's order (move, stretch, flip, uniform scale), the nodes they depend on moving with them, and a base point parameter taking the block back to its base. The value goes into the reference's record of the parameter, else MitCad's extended data <code>MITCAD_DYNAMIC_VALUES</code> (per parameter 1071 its id, then 1040 a distance, two 1040, or 1000 a text); the reference's other values and its visibility state are kept.</p>
 <p>Refused in words, nothing changed: another entity, a parameter the block has not, a value outside the parameter's list (its block's own value is always taken) or not more than zero, a constraint parameter whose block's constraint group MitCad does not read or solve (<code>The block's constraints drive “W”: MitCad does not set it.</code>; one it solves is set, below), a row or state the parameter has not, and a parameter with an action MitCad does not apply (a block with an action not decoded). Answer: <code>drawing</code>, <code>reference</code>, <code>parameter</code> (its name), <code>value</code> (as set), <code>representation</code>, <code>record</code> (the drawing's own records took it), <code>reset</code> (a value MitCad cannot build gave way to the block's own).</p>
 <p><strong>On the command line</strong> (<code>drafting_command_line</code>): <strong>Dynamic Value</strong> (<code>dynamic_value</code>) asks <code>Select a dynamic block reference</code>, then <code>Parameter</code> (the reference's settable parameters by their labels, the first offered), then the value: a distance's listed values as options (the one it holds offered), or a distance typed or measured; an XY parameter's horizontal, then its vertical distance; a flip's states, the visibility states or the lookup rows as options.</p>
-<h2 id="2d-drafting-the-command-lines-history-undo-and-redo-typed-line-type-match-properties-units-and-variables">2D drafting: the command line's history, Undo and Redo typed, Line Type, Match Properties, Units and variables</h2>
+<h2 id="command-line-history-undo-and-variables">Command line history, Undo and variables</h2>
 <p>No new JSON command: these are the command line's own, run through <code>drafting_command_line</code> (&quot;The command line as a JSON command&quot;).</p>
 <p><strong>The command history.</strong> Each <code>drafting_command_line</code> response gives <code>history</code>: the lines the input added, the prompt it answered as the line showed it, with its options in <code>[…]</code> and its default in <code>&lt;…&gt;</code>, then the answer (<code>Command: c</code>, <code>Center point [3P/2P/Ttr]: 20,20</code>, <code>Radius: 5</code>; a point as <code>x,y</code> in the drawing's formats, an option by its name, Enter empty, Esc <code>*Cancel*</code>, Back <code>*Back*</code>, a selection as <code>2 selected</code>), then the line's refusal or note and a report's rows (<code>name: value</code>). The query <code>drafting_commands</code> gives the session's <code>history</code> too: its last 1 000 lines, oldest first. The history is the design's command line's, kept for the session, not saved.</p>
 <p><strong>U, Undo and Redo typed</strong> with no command running ask the caller's undo stack and change nothing themselves: the response's <code>undo_request</code> is <code>{&quot;action&quot;: &quot;undo&quot;, &quot;steps&quot;: n}</code> (run <code>undo</code> n times) or <code>{&quot;action&quot;: &quot;redo&quot;}</code> (run <code>redo</code> once); the app runs its Undo and Redo, an MCP or CLI client the commands. Before each input the command line is told the design's undo depth and whether Redo has a step.</p>
@@ -464,15 +484,16 @@
 <p><strong>Units</strong> (<code>units</code>, <code>UN</code>; transparent): <em>Length format</em> (<em>Scientific</em>, <em>Decimal</em>, <em>Engineering</em>, <em>Architectural</em>, <em>Fractional</em>), <em>Length precision (decimal places)</em> (0 to 8), <em>Angle format</em> (<em>Decimal Degrees</em>, <em>Deg/Min/Sec</em>, <em>Grads</em>, <em>Radians</em>, <em>Surveyor's Units</em>), <em>Angle precision (decimal places)</em>, <em>Direction of angle 0</em> (an angle counter-clockwise from the x axis), <em>Angles measured</em> (<em>Counterclockwise</em>, <em>Clockwise</em>) and <em>Insertion unit</em> (a unit's name as <code>drafting_units</code> takes it; the drawing's measurement follows it), each with the drawing's own as its default and applied at once, as <code>drafting_units</code> sets them.</p>
 <p><strong>Variable</strong> (<code>setvar</code>, <code>SET</code>; transparent), or a variable's name typed alone where no command has that name: <em>Variable name</em> (option <em>?</em>), then <em>New value for LTSCALE</em> with the value as the default, checked as the variable's own command checks it (a refusal says what the variable takes and the step stays); Enter keeps it. The variables MitCad uses: <code>ANGBASE</code>, <code>ANGDIR</code>, <code>AUNITS</code>, <code>AUPREC</code>, <code>CANNOSCALE</code>, <code>CECOLOR</code>, <code>CELTSCALE</code>, <code>CELTYPE</code>, <code>CELWEIGHT</code>, <code>CETRANSPARENCY</code> (see the section of its own), <code>CHAMFERA</code>, <code>CHAMFERB</code>, <code>CLAYER</code>, <code>CPLOTSTYLE</code>, <code>DIMSTYLE</code>, <code>FILLETRAD</code>, <code>INSUNITS</code>, <code>LTSCALE</code>, <code>LUNITS</code>, <code>LUPREC</code>, <code>LWDISPLAY</code>, <code>MEASUREMENT</code>, <code>MIRRTEXT</code>, <code>MSLTSCALE</code>, <code>OFFSETDIST</code>, <code>PDMODE</code>, <code>PDSIZE</code>, <code>PSLTSCALE</code>, <code>SPLINESEGS</code>, <code>SPLINETYPE</code> (see the section of its own), <code>TEXTSIZE</code>, <code>TEXTSTYLE</code> (named without <code>$</code>, in any case). A variable a file brought that MitCad keeps but does not use is shown read only (its value and <code>shown only</code>); a name that is none of them is refused in words. <em>?</em> lists them, with their values, by comma-separated wildcards (<em>Variables to list</em> &lt;*&gt;), as a report.</p>
 <p>Each of these commands that changed the drawing is one undo step named after it (<code>Variable in the model space of Drawing1</code>, <code>Match Properties in …</code>, <code>Units in …</code>, <code>Line Type in …</code>).</p>
-<h2 id="drafting_delete_layers"><code>drafting_delete_layers</code></h2>
+<h2 id="layer-delete-merge-and-states">Layer delete, merge and states</h2>
+<h3 id="drafting_delete_layers"><code>drafting_delete_layers</code></h3>
 <pre><code class="language-json">{&quot;cmd&quot;: &quot;drafting_delete_layers&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;layers&quot;: [&quot;Old&quot;],
  &quot;entities&quot;: &quot;move&quot;, &quot;to&quot;: &quot;Walls&quot;}</code></pre>
 <p>Deletes <code>layers</code>. Layers without entities go at once; layers with entities (in any space or block) only with <code>entities</code>: <code>move</code> (to the layer <code>to</code>, layer <code>0</code> when left out) or <code>erase</code> (erased with them), else refused in words with their number (<code>The layer has 2 entities: move them to another layer or erase them with it.</code>). Refused too, nothing changed: layer <code>0</code>, <code>Defpoints</code>, the current layer, a layer an external reference brings (<code>site|Walls</code>), <code>to</code> among the layers deleted. The model space viewports' frozen layers, Unisolate, Layer Previous and the saved layer states forget a deleted layer. Answer: <code>drawing</code>, <code>layers</code> (the names deleted), <code>entities</code> (how many moved or erased), <code>message</code> (in words: <code>Deleted layer “Old” and moved 2 entities to layer “Walls”.</code>). Undo label <code>Delete layer Old of Drawing1</code>.</p>
-<h2 id="drafting_merge_layers"><code>drafting_merge_layers</code></h2>
+<h3 id="drafting_merge_layers"><code>drafting_merge_layers</code></h3>
 <pre><code class="language-json">{&quot;cmd&quot;: &quot;drafting_merge_layers&quot;, &quot;drawing&quot;: &quot;D1&quot;,
  &quot;layers&quot;: [&quot;Walls-old&quot;, &quot;Walls-new&quot;], &quot;into&quot;: &quot;Walls&quot;}</code></pre>
 <p>Moves the entities of <code>layers</code> (in every space and block) to the layer <code>into</code> and deletes <code>layers</code>, as a delete above forgets them; a merged current layer makes <code>into</code> current (refused when <code>into</code> is frozen). Refused: layer <code>0</code>, <code>Defpoints</code>, a reference's layer, <code>into</code> among <code>layers</code>. Answer: <code>drawing</code>, <code>layers</code>, <code>into</code>, <code>entities</code>, <code>current</code> (<code>into</code> became current), <code>message</code>. Undo label <code>Merge layers into Walls of Drawing1</code>.</p>
-<h2 id="drafting_layer_state"><code>drafting_layer_state</code></h2>
+<h3 id="drafting_layer_state"><code>drafting_layer_state</code></h3>
 <pre><code class="language-json">{&quot;cmd&quot;: &quot;drafting_layer_state&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;operation&quot;: &quot;restore&quot;,
  &quot;name&quot;: &quot;Plan&quot;, &quot;properties&quot;: [&quot;on&quot;, &quot;frozen&quot;, &quot;color&quot;], &quot;view&quot;: 1}</code></pre>
 <p>A drawing's saved layer states, by <code>operation</code>:</p>
@@ -482,31 +503,33 @@
 <li><code>rename</code> (<code>new_name</code>), <code>describe</code> (<code>description</code>), <code>delete</code>.</li>
 <li><code>import</code>: the states of another drawing file (<code>path</code>, <code>.dxf</code> or <code>.dwg</code>, relative to <code>base</code>, the design's folder), <code>names</code> of them or all: each layer matched by name (those this drawing lacks left out), its line type by name; a state of a name the drawing has replaces it. Answer: <code>states</code>, <code>replaced</code>, <code>layers_left_out</code>, <code>message</code>. File IO: the app gives it, an external client (MCP) cannot.</li></ul>
 <p>The states are kept in DXF's own form, as a file has them: the LAYER table's extension dictionary holds <code>ACAD_LAYERSTATES</code>, a dictionary of one <code>XRECORD</code> per state (the properties' mask in 91: 1 on, 2 frozen, 4 locked, 8 plot, 16 VP Freeze, 32 color, 64 line type, 128 line weight, 256 plot style, 1024 transparency; the description in 301, the current layer in 302, then per layer its handle in 330, flags in 90, color index in 62 and a true color in 92, line weight in 370, line type in 331, plot style in 1 or 390, transparency in 440). A file's own states are read so and written back as they were; a state saved or changed in MitCad is written in the same form. The same holds for a <code>.dwg</code> file: the LAYER table's control object keeps its extension dictionary when the DWG writer writes it and the DWG reader reads it, so a <code>.dwg</code> file's own states are the opened drawing's (<code>drafting_import_dwg</code>) and import from it, and a drawing's states are saved in the <code>.dwg</code> it is written to. Undo labels <code>Save layer state Plan of Drawing1</code>, <code>Restore layer state …</code>, <code>Rename …</code>, <code>Describe …</code>, <code>Delete …</code>, <code>Import layer states into Drawing1</code>.</p>
-<h2 id="drafting_all_layers"><code>drafting_all_layers</code></h2>
+<h3 id="drafting_all_layers"><code>drafting_all_layers</code></h3>
 <pre><code class="language-json">{&quot;cmd&quot;: &quot;drafting_all_layers&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;operation&quot;: &quot;thaw&quot;}</code></pre>
 <p>Thaws (<code>thaw</code>), turns on (<code>on</code>) or unlocks (<code>unlock</code>) every layer: one change <code>drafting_layer_previous</code> gives back (none when every layer is so already). Answer: <code>drawing</code>, <code>layers</code> (the handles changed). Undo labels <code>Thaw all layers of Drawing1</code>, <code>Turn all layers on of Drawing1</code>, <code>Unlock all layers of Drawing1</code>.</p>
 <p><strong>Thaw All Layers</strong> (<code>laythw</code>) and <strong>Turn All Layers On</strong> (<code>layon</code>) run as they start. Of the selected entities' layers: <strong>Layer Off</strong> (<code>layoff</code>), <strong>Layer Freeze</strong> (<code>layfrz</code>; in a model space viewport frozen in that viewport only), <strong>Layer Lock</strong> (<code>laylck</code>), <strong>Layer Unlock</strong> (<code>layulk</code>, an entity of a locked layer picked), <strong>Layer Delete</strong> (<code>laydel</code>, erasing their entities after Yes), <strong>Layer Merge</strong> (<code>laymrg</code>, into the layer of an entity picked, after Yes) and <strong>Change to Current Layer</strong> (<code>laycur</code>). Each change of the layers' states is one change Layer Previous gives back. A state saved through the command line in a model space viewport keeps that viewport's frozen layers, and one restored there gives them back to it; the response's <code>viewport_layers</code> (<code>freeze</code>, <code>thaw</code>) says what a command froze and thawed in its viewport.</p>
-<h2 id="drafting_boundary"><code>drafting_boundary</code></h2>
+<h2 id="drafting-regions">Drafting regions</h2>
+<h3 id="drafting_boundary"><code>drafting_boundary</code></h3>
 <pre><code class="language-json">{&quot;cmd&quot;: &quot;drafting_boundary&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;points&quot;: [[50, 30]],
  &quot;object_type&quot;: &quot;region&quot;}</code></pre>
 <p>For each point (in the model space, or <code>sheet</code>'s paper space) the smallest area closed by lines, arcs, circles, polylines, ellipses, splines and regions that holds it, as Hatch finds it, and with <code>islands</code> (true by default) the islands bordering it: each loop becomes a closed polyline (<code>object_type</code> <code>polyline</code>, the default: arcs as bulges, a whole circle as two, elliptical and spline pieces as arcs no farther than 0.01 mm) or a region of its own (<code>region</code>), counter-clockwise, on the current layer with the current properties. One undo step (<code>Boundary in Drawing1</code>). Refused, nothing changed: no point, a point outside every closed area (Hatch's words). Answer: <code>drawing</code>, <code>handles</code>.</p>
-<h2 id="drafting_region"><code>drafting_region</code></h2>
+<h3 id="drafting_region"><code>drafting_region</code></h3>
 <pre><code class="language-json">{&quot;cmd&quot;: &quot;drafting_region&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;handles&quot;: [&quot;2A&quot;, &quot;2B&quot;]}</code></pre>
 <p>Each closed polyline (or one whose ends meet), circle, full ellipse and closed spline among <code>handles</code>, and each chain of lines, arcs, open polylines, elliptical arcs and open splines meeting end to end that closes, becomes a region on the current layer; the objects used are erased. One undo step (<code>Region in Drawing1</code>). Refused when nothing closes (<code>The selected objects form no closed loop.</code>). Answer: <code>drawing</code>, <code>handles</code> (the regions), <code>erased</code>, <code>not_closed</code> (the objects that form no closed loop).</p>
-<h2 id="drafting_region_boolean"><code>drafting_region_boolean</code></h2>
+<h3 id="drafting_region_boolean"><code>drafting_region_boolean</code></h3>
 <pre><code class="language-json">{&quot;cmd&quot;: &quot;drafting_region_boolean&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;operation&quot;: &quot;subtract&quot;,
  &quot;handles&quot;: [&quot;2A&quot;], &quot;subtract&quot;: [&quot;2B&quot;]}</code></pre>
 <p><code>union</code> (two regions or more in <code>handles</code>), <code>intersect</code> (likewise) or <code>subtract</code> (<code>handles</code> the regions to subtract from, <code>subtract</code> those to take away). The regions' curves are cut where they meet into a graph of pieces (the hatch boundary's, pieces lying on each other made one); each half piece is told whether the result lies on its left (a region's own edge by its direction, any other piece by whether its middle lies in the region), and the half pieces with the result on their left only make the result's loops, pieces of one curve joined again. Regions touching or overlapping along edges combine so. The result goes into the first region of <code>handles</code> (its handle, properties and place in the draw order); the others are erased. One undo step (<code>Subtract in Drawing1</code>). Refused in words, nothing changed: another entity (<code>Only regions can be combined.</code>), a region whose body was not read, an empty result (<code>The regions have no area in common: nothing is left.</code>, <code>Nothing is left: the regions taken away cover the regions to subtract from.</code>). Answer: <code>drawing</code>, <code>handle</code>, <code>area</code>.</p>
 <p><strong>On the command line</strong> (<code>drafting_command_line</code>): <strong>Boundary</strong> (<code>boundary</code>, <code>BO</code>) asks <code>Pick an internal point</code> with the options <code>Object type</code> (<code>Polyline</code>, <code>Region</code>) and <code>Islands</code> (<code>Island detection</code>: <code>Detect</code>, <code>Ignore</code>), a point each run's objects, Enter ends, the note <code>Boundary made 2 regions.</code>; <strong>Region</strong> (<code>region</code>, <code>REG</code>) asks <code>Select objects</code>, the note <code>2 regions made. 1 object forms no closed loop.</code>; <strong>Union</strong> (<code>union</code>, <code>UNI</code>) and <strong>Intersect</strong> (<code>intersect</code>, <code>IN</code>) ask <code>Select regions</code>; <strong>Subtract</strong> (<code>subtract</code>, <code>SU</code>) asks <code>Select regions to subtract from</code>, then <code>Select regions to subtract</code>. Explode takes regions; Area's Object asks <code>Select a circle, an ellipse, a polyline, a spline, a hatch or a region</code>.</p>
-<h2 id="drafting_clip_image"><code>drafting_clip_image</code></h2>
+<h2 id="images-and-pdf-underlays">Images and PDF underlays</h2>
+<h3 id="drafting_clip_image"><code>drafting_clip_image</code></h3>
 <pre><code class="language-json">{&quot;cmd&quot;: &quot;drafting_clip_image&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;handle&quot;: &quot;2A&quot;, &quot;op&quot;: &quot;new&quot;, &quot;points&quot;: [[10, 60], [35, 85]]}</code></pre>
 <ul>
 <li><code>op</code>: <code>new</code> with <code>points</code> (two opposite corners of a rectangle, or a polygon of three points or more, in the space; <code>inverted</code> keeps what is outside it), <code>on</code>, <code>off</code> (the boundary kept, not applied), <code>delete</code>, <code>invert</code>. An image or a PDF underlay; <code>sheet</code> as above.</li></ul>
-<h2 id="drafting_adjust_image"><code>drafting_adjust_image</code></h2>
+<h3 id="drafting_adjust_image"><code>drafting_adjust_image</code></h3>
 <pre><code class="language-json">{&quot;cmd&quot;: &quot;drafting_adjust_image&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;handles&quot;: [&quot;2A&quot;], &quot;brightness&quot;: 60, &quot;contrast&quot;: 50, &quot;fade&quot;: 30, &quot;transparent&quot;: true}</code></pre>
 <ul>
 <li>An image's <code>brightness</code>, <code>contrast</code> and <code>fade</code> are 0 to 100 (50, 50 and 0 as attached); <code>transparent</code> leaves its background pixels out (<code>TRANSPARENCY</code>). An underlay's <code>contrast</code> is 20 to 100, its <code>fade</code> 0 to 80, <code>monochrome</code> draws it in its pen's color. What is left out is kept; other entities among <code>handles</code> are left as they are. Result: <code>adjusted</code> (how many).</li></ul>
-<h2 id="drafting_underlay_layer-drafting_detach_image-drafting_image_settings"><code>drafting_underlay_layer</code>, <code>drafting_detach_image</code>, <code>drafting_image_settings</code></h2>
+<h3 id="drafting_underlay_layer-drafting_detach_image-drafting_image_settings"><code>drafting_underlay_layer</code>, <code>drafting_detach_image</code>, <code>drafting_image_settings</code></h3>
 <pre><code class="language-json">{&quot;cmd&quot;: &quot;drafting_underlay_layer&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;handle&quot;: &quot;2B&quot;, &quot;layer&quot;: &quot;Notes&quot;, &quot;on&quot;: false}
 {&quot;cmd&quot;: &quot;drafting_detach_image&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;image&quot;: &quot;site&quot;}
 {&quot;cmd&quot;: &quot;drafting_image_settings&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;image_frame&quot;: 2, &quot;underlay_snaps&quot;: true}</code></pre>
@@ -514,7 +537,8 @@
 <li><code>drafting_underlay_layer</code> turns a layer of an underlay's page off or on for that underlay (<code>ULAYERS</code>; kept in the underlay's <code>MITCAD</code> extended data, 1000 <code>ULAYERS</code> then the layers changed).</li>
 <li><code>drafting_detach_image</code> takes an image file or PDF page out, by its name or its definition's handle, with every image or underlay of it.</li>
 <li><code>drafting_image_settings</code>: <code>image_frame</code> (<code>IMAGEFRAME</code>: 0 no frames, 1 shown and plotted, 2 shown and not plotted), <code>underlay_snaps</code> (<code>PDFOSNAP</code>: the object snaps find the underlays' end points, mid points, centers and nearest points).</li></ul>
-<h2 id="drafting_edit_spline"><code>drafting_edit_spline</code></h2>
+<h2 id="edit-spline">Edit Spline</h2>
+<h3 id="drafting_edit_spline"><code>drafting_edit_spline</code></h3>
 <pre><code class="language-json">{&quot;cmd&quot;: &quot;drafting_edit_spline&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;spline&quot;: &quot;2A&quot;,
  &quot;edit&quot;: &quot;move_fit&quot;, &quot;index&quot;: 1, &quot;at&quot;: [10, 12]}</code></pre>
 <p>Makes one change of the spline <code>spline</code> (in the model space, or <code>sheet</code>'s paper space), one undo step named by it (<code>Edit Spline: Move fit point</code>). <code>edit</code> and its fields:</p>
@@ -542,7 +566,8 @@
 <p>The fit data edits (<code>add_fit</code>, <code>delete_fit</code>, <code>kink</code>, <code>move_fit</code>, <code>purge_fit</code>, <code>tangents</code>, <code>tolerance</code>) need fit points; <code>to_fit</code> a spline without them. Refused in words, nothing changed: no such spline or point, too few points left, a tolerance below 0, a weight not above 0, an order not above the spline's, objects that do not meet its ends, a direction of no length. Answer: <code>drawing</code>, <code>handle</code>, <code>type</code> (<code>SPLINE</code>, or <code>LWPOLYLINE</code> after <code>to_polyline</code>), <code>joined</code> (the handles <code>join</code> erased), <code>edit</code>.</p>
 <p><strong>DXF.</strong> A spline is written with its fit points, <code>fit_tolerance</code> (44, when above 0) and tangents (12 and 13) besides its control data, and read back the same; its kinks are read from its knots.</p>
 <p><strong>On the command line</strong> (<code>drafting_command_line</code>): <strong>Edit Spline</strong> (<code>splinedit</code>, alias <code>SPE</code>) asks <code>Select a spline</code> (a spline selected before it is taken), then <code>Spline option</code> with Close or Open, Join, Fit data (a spline with fit points), Edit vertex, Method (Fit or CV: the spline given fit points at its knots or its fit data purged, its shape kept), Convert to polyline (<code>Precision (0 to 99)</code>, 10 by Enter; the command ends), Reverse, Undo (the command's last edit taken back) and Exit (Enter). Fit data's options: Add, Close or Open, Delete, Kink, Move, Purge, Tangents, Tolerance, Exit; Edit vertex's: Add, Delete, Elevate order, Move, Weight, Exit. The whole command is one undo step (<code>Edit Spline in the model space of Drawing1</code>).</p>
-<h2 id="drafting_edit_polyline"><code>drafting_edit_polyline</code></h2>
+<h2 id="edit-polyline">Edit Polyline</h2>
+<h3 id="drafting_edit_polyline"><code>drafting_edit_polyline</code></h3>
 <pre><code class="language-json">{&quot;cmd&quot;: &quot;drafting_edit_polyline&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;handles&quot;: [&quot;2A&quot;],
  &quot;operation&quot;: &quot;insert_vertex&quot;, &quot;vertex&quot;: 1, &quot;at&quot;: [50, 20]}</code></pre>
 <p>Edits the polylines of <code>handles</code> in the model space (or <code>sheet</code>'s paper space) as one undo step (<code>Edit Polyline (Insert) in the model space of Drawing1</code>). A line or an arc among them becomes a polyline first (an arc's bulge from its sweep) unless <code>convert</code> is false, which refuses them. <code>operation</code>:</p>
@@ -553,46 +578,49 @@
 <p>Refused in words, nothing changed: an object that is no polyline, line or arc, a vertex or segment the polyline has not, a value the operation needs left out (<code>The operation needs a vertex.</code>), a negative width, a vertex edit of several polylines, an arc's point on the segment's line. Answer: <code>drawing</code>, <code>polylines</code> (those edited, a break's pieces with them), <code>converted</code>, <code>erased</code>, <code>added</code>.</p>
 <p><strong>On the command line</strong> (<code>drafting_command_line</code>): <strong>Edit Polyline</strong> (<code>pedit</code>, <code>PE</code>) asks <code>Select a polyline</code> (option Multiple); a line or an arc picked asks <code>The object is not a polyline. Turn it into one?</code> (Yes, the default, or No). Then <code>Enter an option</code>, each edit at once, until Enter: Close or Open, Join (one polyline: <code>Objects to join</code>; Multiple: <code>Fuzz distance</code> &lt;0&gt; or Jointype, <code>Join type</code> Extend, Add or Both), Width (<code>New width for all segments</code>), Edit vertex, Fit, Spline (the drawing's <code>$SPLINETYPE</code> and <code>$SPLINESEGS</code>), Decurve, Ltype gen (<code>Line type pattern over the vertices</code> ON or OFF), Reverse and Undo (the last edit of this run back). Edit vertex marks the current vertex in the drawing area (the prompt's <code>mark</code>, painted in the hover color) and asks <code>Enter a vertex editing option</code> &lt;Next&gt;: Next, Previous, Break and Straighten (the vertex they go to marked, Next, Previous, Go or eXit), Insert (<code>Location of the new vertex</code>), Move (<code>New location of the marked vertex</code>), Regen, Tangent (<code>Direction of the vertex tangent</code>), Width (<code>Starting width for the next segment</code>, <code>Ending width for the next segment</code>) and eXit. The whole command is one undo step.</p>
 <p><strong>Grips</strong>: a polyline's grips are its vertices (a fitted one's frame) and the middle of each segment (not of a fitted one's). Dragging a vertex grip moves the vertex; a straight segment's middle moves the segment, an arc's middle makes the arc run through the point. With a grip of a polyline hot, Grip Edit's prompt offers besides its modes Add Vertex (<code>Point of the new vertex</code>) and Remove Vertex on a vertex grip, Add Vertex and Convert to Arc (<code>Point the arc runs through</code>) or Convert to Line on a middle grip.</p>
-<h2 id="drafting_mtext_format"><code>drafting_mtext_format</code></h2>
+<h2 id="rich-multiline-texts">Rich multiline texts</h2>
+<h3 id="drafting_mtext_format"><code>drafting_mtext_format</code></h3>
 <pre><code class="language-json">{&quot;query&quot;: &quot;drafting_mtext_format&quot;, &quot;text&quot;: &quot;{\\pxi-3,l3,t3;1.^IOne\n2.^ITwo}\n\\S1#2;&quot;}</code></pre>
 <p>A multiline text's codes (as a command asks them: a line break a new paragraph) as the editor's paragraphs: <code>{&quot;paragraphs&quot;: [...]}</code>, each with <code>spans</code> and, where set, <code>align</code> (<code>left</code>, <code>center</code>, <code>right</code>), <code>first</code>, <code>left</code>, <code>right</code>, <code>before</code>, <code>after</code> (in heights of the text), <code>tabs</code> (<code>at</code>, <code>kind</code>: <code>left</code>, <code>center</code>, <code>right</code>, <code>decimal</code>), <code>spacing</code> (<code>style</code>, <code>factor</code>) and <code>column_break</code>. A span has <code>text</code> (a tab as a tab, a backslash and braces as their codes, a stack as its parts and separator) and, where set, <code>font</code>, <code>bold</code>, <code>italic</code>, <code>height</code> (over the text's), <code>absolute_height</code>, <code>width_factor</code>, <code>oblique</code> (radians), <code>tracking</code>, <code>color</code> with <code>rgb</code> (<code>#rrggbb</code>, for showing), <code>underline</code>, <code>overline</code>, <code>strike</code>, <code>valign</code> and <code>stack</code> (<code>top</code>, <code>bottom</code>, <code>kind</code>: <code>bar</code>, <code>diagonal</code>, <code>tolerance</code>). It reads no drawing.</p>
-<h2 id="drafting_mtext_codes"><code>drafting_mtext_codes</code></h2>
+<h3 id="drafting_mtext_codes"><code>drafting_mtext_codes</code></h3>
 <pre><code class="language-json">{&quot;query&quot;: &quot;drafting_mtext_codes&quot;, &quot;paragraphs&quot;: [
   {&quot;spans&quot;: [{&quot;text&quot;: &quot;Plain &quot;}, {&quot;text&quot;: &quot;bold&quot;, &quot;bold&quot;: true, &quot;font&quot;: &quot;Arial&quot;}],
    &quot;align&quot;: &quot;center&quot;}]}</code></pre>
 <p>Such paragraphs as codes again: <code>{&quot;text&quot;: &quot;{\\pxqc;Plain {\\fArial|b1|i0;bold}}&quot;}</code>: each paragraph after <code>\P</code> (<code>\N</code> when it starts a column), its properties in braces of its own, each span's format in braces of its own; a span's text as typed (codes typed stay codes), a tab as <code>^I</code>.</p>
-<h2 id="drafting_plot_style_mode"><code>drafting_plot_style_mode</code></h2>
+<h2 id="plot-style-tables-and-named-plot-styles">Plot style tables and named plot styles</h2>
+<h3 id="drafting_plot_style_mode"><code>drafting_plot_style_mode</code></h3>
 <pre><code class="language-json">{&quot;cmd&quot;: &quot;drafting_plot_style_mode&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;mode&quot;: &quot;named&quot;, &quot;table&quot;: &quot;monochrome.ctb&quot;}</code></pre>
 <ul>
 <li><code>mode</code> <code>named</code>: through the color-dependent table <code>table</code> (required), whose colors become named styles in a named table of its name's stem (<code>monochrome.stb</code>) that the drawing gets; each layer and each entity of a color of its own (a true color by its nearest index) takes the style of its color, and the sheets plotting with a color-dependent table take the named one.</li>
 <li><code>mode</code> <code>color</code>: every layer's and entity's named style dropped (by layer again), the current plot style by layer, and the sheets plotting with a named table take <code>table</code> (a <code>.ctb</code>; none when left out).</li>
 <li>Refused, in words, for a drawing in the mode already. One undo step. Answer: <code>drawing</code>, <code>color_dependent</code>, <code>table</code> (the named table made), <code>layers</code>, <code>entities</code>, <code>sheets</code> (how many changed), <code>tables</code>.</li></ul>
-<h2 id="drafting_current_plot_style"><code>drafting_current_plot_style</code></h2>
+<h3 id="drafting_current_plot_style"><code>drafting_current_plot_style</code></h3>
 <pre><code class="language-json">{&quot;cmd&quot;: &quot;drafting_current_plot_style&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;style&quot;: &quot;Thick&quot;}</code></pre>
 <ul>
 <li><code>style</code>: <code>ByLayer</code>, <code>ByBlock</code> or a named style (added to the drawing's names when it lacks it), the style new entities take. Refused in a color-dependent drawing. One undo step. Answer: <code>drawing</code>, <code>style</code>.</li></ul>
-<h2 id="drafting_clip_xref"><code>drafting_clip_xref</code></h2>
+<h2 id="references-clipped-opened-and-edited">References clipped, opened and edited</h2>
+<h3 id="drafting_clip_xref"><code>drafting_clip_xref</code></h3>
 <pre><code class="language-json">{&quot;cmd&quot;: &quot;drafting_clip_xref&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;reference&quot;: &quot;2A0&quot;, &quot;boundary&quot;: [[0, 0], [40, 30]]}
 {&quot;cmd&quot;: &quot;drafting_clip_xref&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;reference&quot;: &quot;2A0&quot;, &quot;boundary&quot;: [[0, 0], [50, 0], [25, 30]], &quot;invert&quot;: true}
 {&quot;cmd&quot;: &quot;drafting_clip_xref&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;reference&quot;: &quot;2A0&quot;, &quot;on&quot;: false}
 {&quot;cmd&quot;: &quot;drafting_clip_xref&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;reference&quot;: &quot;2A0&quot;, &quot;delete&quot;: true}</code></pre>
 <p><code>reference</code>: a block reference or an external reference by its handle, in the model space or a sheet's paper space (<code>sheet</code>). <code>boundary</code>, in the space's coordinates: two points are a rectangle's corners, three or more a polygon; it replaces an old boundary; <code>invert</code> keeps what lies outside it. Without a boundary: <code>on</code> turns clipping on or off, <code>invert</code> inverts the reference's own boundary, <code>delete</code> takes it out, <code>generate_polyline</code> draws it as a closed polyline on the current layer (its handle is <code>polyline</code>). Refused in words: a boundary enclosing nothing or whose sides cross (<code>The clip boundary's sides cross each other.</code>), a reference without a boundary for <code>on</code>, <code>invert</code> and <code>generate_polyline</code> (<code>The reference has no clip boundary.</code>), an entity that is no block reference. One undo step. Result: <code>drawing</code>, <code>reference</code>, <code>clip</code> (<code>boundary</code> in the block's coordinates, <code>inverted</code>, <code>on</code>, the kept <code>front</code> and <code>back</code>; null without one), <code>polyline</code>.</p>
-<h2 id="drafting_set_clip_frame"><code>drafting_set_clip_frame</code></h2>
+<h3 id="drafting_set_clip_frame"><code>drafting_set_clip_frame</code></h3>
 <pre><code class="language-json">{&quot;cmd&quot;: &quot;drafting_set_clip_frame&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;frame&quot;: &quot;plotted&quot;}</code></pre>
 <p>The drawing's clip frame (<code>hidden</code>, <code>plotted</code> or <code>shown</code>), one undo step. The command line's Clip Frame (<code>XCLIPFRAME</code>) sets it by its number.</p>
 <p><strong>Open Reference.</strong> The command line's Open Reference (<code>XOPEN</code>, and External References › Open by name) answers <code>open</code>: the absolute path of the reference's file (a nested reference's own file, picked as Edit Reference picks one), which the app opens in a tab of its own as File › Open opens a <code>.dxf</code> or <code>.dwg</code> file (a tab opened from it already comes forward). Refused in words when the file is not found (<code>The drawing file of site, plans/site.dxf, is not found.</code>) or is no drawing file.</p>
-<h2 id="drafting_edit_xref"><code>drafting_edit_xref</code></h2>
+<h3 id="drafting_edit_xref"><code>drafting_edit_xref</code></h3>
 <pre><code class="language-json">{&quot;cmd&quot;: &quot;drafting_edit_xref&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;reference&quot;: &quot;2A0&quot;, &quot;base&quot;: &quot;C:/projects/house&quot;}
 {&quot;cmd&quot;: &quot;drafting_edit_xref&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;reference&quot;: &quot;2A0&quot;, &quot;nested&quot;: [&quot;2B4&quot;], &quot;base&quot;: &quot;C:/projects/house&quot;}</code></pre>
 <p>Opens the external reference <code>reference</code> (or the last of <code>nested</code> under it) for editing in place, one undo step. With <code>base</code> (file IO) its file is checked first as above and the file's handles are paired with the working set; without it (as MCP opens it) nothing is read and the file is checked when it is saved. <code>unsaved</code>: drawing files open in the app with changes not saved. Result: <code>drawing</code>, <code>editing</code> (<code>block</code>, <code>name</code>, <code>path</code>, <code>reference</code>, <code>working</code>). <code>drafting_xrefs</code> and <code>drafting_blocks</code> (<code>editing.xref</code>, the path) give a running reference edit.</p>
-<h2 id="drafting_close_xref_edit"><code>drafting_close_xref_edit</code></h2>
+<h3 id="drafting_close_xref_edit"><code>drafting_close_xref_edit</code></h3>
 <pre><code class="language-json">{&quot;cmd&quot;: &quot;drafting_close_xref_edit&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;base&quot;: &quot;C:/projects/house&quot;}
 {&quot;cmd&quot;: &quot;drafting_close_xref_edit&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;save&quot;: false}
 {&quot;cmd&quot;: &quot;drafting_close_xref_edit&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;base&quot;: &quot;C:/projects/house&quot;, &quot;leave_out_bodies&quot;: true}</code></pre>
 <p>Closes the reference edited in place, one undo step: <code>save</code> (the default; file IO, <code>base</code> needed) writes it back as above, <code>false</code> discards it. Refused in words when no reference is edited, or when the file cannot be written (the edit stays open). Result: <code>drawing</code>, <code>saved</code> (null when discarded; else <code>name</code>, <code>file</code>, <code>backup</code>, <code>changed</code>, <code>added</code>, <code>erased</code>, <code>reloaded</code>, and <code>bodies_left_out</code> when any were). The 3D bodies of a <code>.dwg</code> go back into it unchanged; when one cannot, Save is refused, nothing is written and the message names them, unless <code>leave_out_bodies</code> (default false) says to save without them.</p>
 <p><code>drafting_xrefs</code> adds, for each external reference, <code>writable</code> (its file and folder) and <code>references</code> (each reference of it in the spaces: <code>handle</code>, <code>paper</code> (a paper space's key, null for the model space), <code>clip</code>), and for the drawing <code>clip_frame</code> and <code>editing</code> (as above, null when no reference is edited). The command line's <code>drafting_command_line</code> takes <code>unsaved</code> too, for Edit Reference.</p>
 <p><strong>MCP and the CLI.</strong> MCP may clip, set the clip frame and open and discard an edit (without <code>base</code>); Save, an edit opened with <code>base</code> and <code>drafting_xref_file</code> read or write files, which MCP refuses by their class (<code>command_class_with</code>). The app does them, and so does <code>mitcad-cli run --open design.mitcad --save …</code> with a command script whose lines give <code>base</code>.</p>
-<h2 id="2d-drafting-named-views">2D drafting: named views</h2>
+<h2 id="drafting-named-views">Drafting named views</h2>
 <h3 id="drafting_named_view"><code>drafting_named_view</code></h3>
 <ul>
 <li><code>drafting_named_view</code> <code>{drawing, name, sheet?, center?, height?, width?, window?, twist?, category?, description?, layer_state?, rename?, delete?}</code>, one undo step: with <code>center</code> and <code>height</code> (<code>width</code> the height when left out) or <code>window</code> (two opposite corners) it saves that window under the name, of the model space, or with <code>sheet</code> (from 0) of that sheet's paper space; a view of that name (any case) is saved again, keeping its handle, its details, its UCS and the groups it was read with (its twist too unless <code>twist</code> is given). Without a window it changes the view of that name: <code>rename</code>, <code>category</code>, <code>description</code>, <code>layer_state</code>; <code>delete</code> removes it. Answers the view as the query does (<code>deleted</code> with its name for a deletion). Refused in words: a name DXF's tables do not take (empty, over 255 letters, one of <code>&lt; &gt; / \ &quot; : ; ? * | , =</code> or backquote), a name another view has, the name of a 3D view the file keeps, both a window and a middle, a window of no size, a detail over 255 letters or of more than one line, a view that is not there.</li></ul>
@@ -604,6 +632,6 @@
 <p><strong>DXF and DWG.</strong> A <code>VIEW</code> record is read as a named view when it looks straight down the z axis (11 to 31), is not a perspective view (71's bit 1) and its UCS, where it has one (72, 110 to 132), lies in the drawing's plane: its middle (10, 20) is in display coordinates from its target (12, 22), turned by its twist (50); 70's bit 1 marks a paper space view, whose numbers are in the drawing's unit. Another view (a 3D one) is kept as the file has it. The record's other groups are kept and written back in its order; which sheet a paper space view is of (by its layout's name), its category, description and layer state are MitCad's extended data <code>MITCAD_VIEW</code> (<code>SHEET</code>, <code>CATEGORY</code>, <code>DESCRIPTION</code>, <code>LAYER_STATE</code>); a paper space view without it is the active layout's. The views are written in every DXF version the writer writes, the groups R2007 brought left out of an older version. The active view is read from the first <code>*ACTIVE</code> viewport (12, 22 from 17, 27 turned by 51; 40 its height, 41 its aspect) and written over it. A <code>.dwg</code> file's views come through the same reader: <code>mitcad-dwg</code> decodes the view records (from R2000 with their UCS, from R2007 their lighting, background, visual style and sun) into these groups; a record whose data it does not know is left out as before. Writing the view table into a <code>.dwg</code> is the DWG writer's.</p>
 <p>Saved form: <code>tables.views</code> (each <code>handle</code>, <code>name</code>, <code>paper</code> for a paper space view, <code>window</code> with <code>center</code>, <code>height</code>, <code>width</code>, <code>twist</code>, <code>ucs</code>, <code>layer_state</code>, <code>category</code>, <code>description</code>, <code>groups</code> as read) and <code>tables.active_view</code>, both left out while empty: an older drawing loads as it was.</p>
 </main>
-<footer>Generated from the sources of MitCad 0.98.0.</footer>
+<footer>Generated from the sources of MitCad 0.99.0.</footer>
 </body>
 </html>

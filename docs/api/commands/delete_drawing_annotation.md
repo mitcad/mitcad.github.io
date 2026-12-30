@@ -39,7 +39,7 @@ A command of [Drawing annotations' commands and queries › `delete_drawing_anno
 
 ## Also described in
 
-- [Lines, arcs, texts, centre patterns and edge extensions › Lines, arcs and texts outside the model](../topics/lines-arcs-texts-centre-patterns-and-edge-extensions.md#lines-arcs-and-texts-outside-the-model)
+- [Lines, arcs, texts and centre patterns › Lines, arcs and texts outside the model](../topics/lines-arcs-texts-and-centre-patterns.md#lines-arcs-and-texts-outside-the-model)
 - [Annotations on drawing views](../topics/annotations-on-drawing-views.md)
 - [Annotations on drawing views › Leaders and symbols](../topics/annotations-on-drawing-views.md#leaders-and-symbols)
 - [Annotations on drawing views › Lines, arcs, texts, rectangles and hatches](../topics/annotations-on-drawing-views.md#lines-arcs-texts-rectangles-and-hatches)

@@ -1,6 +1,6 @@
 # `set_body_grain`
 
-Sets the way a body's wood grain runs: a direction in the body's own coordinates (the coordinates of the component its shape is modeled in), kept as a unit vector; without along it is cleared and the grain runs along each face's longest side again (or along a Build panel's own Grain). Textures laid along the grain (the woods, plywoods and panels) follow it in the views, the renders and the exports: faces within 60 degrees of it take it, the faces across it show end grain. Nothing is recomputed; one undo step unless nothing changes.
+Sets the way a body's wood grain runs: a direction in the body's own coordinates (the coordinates of the component its shape is modeled in), kept as a unit vector; without along it is cleared and the grain runs along each face's longest side again (or along a Build panel's own Grain). Textures laid along the grain (the woods, plywoods and panels) follow it in the views, the renders and the exports: faces within 60 degrees of it take it, the faces across it show end grain. A move or an align that turns the body turns it too. Nothing is recomputed; one undo step unless nothing changes.
 
 A command of [A body's grain direction](../topics/a-bodys-grain-direction.md). Run as `{"cmd": "set_body_grain", …}`.
 
@@ -51,5 +51,6 @@ The application: the Appearance tool's **Grain** and **Grain Direction** rows (a
 
 ## Also described in
 
+- [Component libraries › Materials of inserted components](../topics/component-libraries.md#materials-of-inserted-components)
 - [BUILD: profile assemblies › Classes](../topics/build-profile-assemblies.md#classes)
 - [A body's grain direction](../topics/a-bodys-grain-direction.md)

@@ -47,7 +47,7 @@ operation (its id).
 
 ## Also described in
 
-- [Turn Threading from the thread table and the picked face](../topics/turn-threading-from-the-thread-table-and-the-picked-face.md)
+- [Turn Threading from the thread table](../topics/turn-threading-from-the-thread-table.md)
 - [CAM: setups, operations and machines › CAM setup and operation queries](../topics/cam-setups-operations-and-machines.md#cam-setup-and-operation-queries)
 - [CAM: an operation's fields](../topics/cam-an-operations-fields.md)
 - [CAM: Contour › Ramp down the contour](../topics/cam-contour.md#ramp-down-the-contour)
@@ -62,7 +62,7 @@ operation (its id).
 - [CAM: Trace](../topics/cam-trace.md)
 - [CAM: V-Carve](../topics/cam-v-carve.md)
 - [CAM: V-Carve Clearance](../topics/cam-v-carve-clearance.md)
-- [CAM: V-Carve's whole sketches, typed text and letters](../topics/cam-v-carves-whole-sketches-typed-text-and-letters.md)
+- [CAM: V-Carve's sketches and text](../topics/cam-v-carves-sketches-and-text.md)
 - [Waterline Finishing's Ramp](../topics/waterline-finishings-ramp.md)
 - [CAM: Horizontal Finishing](../topics/cam-horizontal-finishing.md)
 - [CAM: Helical Bore](../topics/cam-helical-bore.md)

@@ -2,7 +2,7 @@
 
 Makes the boundary of the area around each point, one undo step: the smallest area closed by lines, arcs, circles, polylines, ellipses and splines (regions too) that holds the point, as Hatch finds it, and with islands the islands bordering it, each loop a closed polyline (arcs as bulges, elliptical and spline pieces as arcs within 0.01 mm) or a region of its own, on the current layer with the current properties. A point outside every closed area is refused.
 
-A command of [2D drafting › `drafting_boundary`](../topics/2d-drafting.md#drafting_boundary). Run as `{"cmd": "drafting_boundary", …}`.
+A command of [2D drafting › Drafting regions › `drafting_boundary`](../topics/2d-drafting.md#drafting_boundary). Run as `{"cmd": "drafting_boundary", …}`.
 
 ## Fields
 

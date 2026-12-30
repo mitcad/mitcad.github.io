@@ -67,13 +67,13 @@ Classes: the model's.
 
 ## Also described in
 
-- [Parameters and properties in drawings' texts › Parameters in drawings' texts](../topics/parameters-and-properties-in-drawings-texts.md#parameters-in-drawings-texts)
+- [Parameters and properties in drawings › Parameters in drawings' texts](../topics/parameters-and-properties-in-drawings.md#parameters-in-drawings-texts)
 - [Drawing templates and revisions](../topics/drawing-templates-and-revisions.md)
-- [Drawing templates and revisions › Templates without a frame or a title block](../topics/drawing-templates-and-revisions.md#templates-without-a-frame-or-a-title-block)
+- [Drawing templates and revisions › Templates without frame or title block](../topics/drawing-templates-and-revisions.md#templates-without-frame-or-title-block)
 - [Drawing templates and revisions › The title block edited on the sheet](../topics/drawing-templates-and-revisions.md#the-title-block-edited-on-the-sheet)
 - [Drawing templates and revisions › Tests of templates and revisions](../topics/drawing-templates-and-revisions.md#tests-of-templates-and-revisions)
 - [Views › Hidden views](../topics/views.md#hidden-views)
-- [Title block lines' Width, Pattern and Pattern Scale](../topics/title-block-lines-width-pattern-and-pattern-scale.md)
+- [Title block lines' Width and Pattern](../topics/title-block-lines-width-and-pattern.md)
 - [A sheet's zones](../topics/a-sheets-zones.md)
 - [Drawing annotations' commands and queries › `drawing`](../topics/drawing-annotations-commands-and-queries.md#drawing)
 - [Sheets and title blocks › `edit_drawing_title_block`](../topics/sheets-and-title-blocks.md#edit_drawing_title_block)

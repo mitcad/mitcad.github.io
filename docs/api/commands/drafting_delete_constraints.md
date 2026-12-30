@@ -2,7 +2,7 @@
 
 Deletes constraints of a drawing's 2D drafting, one undo step: those named, and every constraint on the entities given; the entities stay.
 
-A command of [2D drafting › `drafting_delete_constraints`](../topics/2d-drafting.md#drafting_delete_constraints). Run as `{"cmd": "drafting_delete_constraints", …}`.
+A command of [2D drafting › Drafting constraints › `drafting_delete_constraints`](../topics/2d-drafting.md#drafting_delete_constraints). Run as `{"cmd": "drafting_delete_constraints", …}`.
 
 ## Fields
 

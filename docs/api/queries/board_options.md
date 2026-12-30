@@ -31,4 +31,5 @@ The fields as the reference lists them; a blank Required means it does not say.
 
 ## Also described in
 
-- [Circuit boards › Board stand-ins and parts left out of the BOM](../topics/circuit-boards.md#board-stand-ins-and-parts-left-out-of-the-bom)
+- [Replace Component](../topics/replace-component.md)
+- [Circuit boards › Board stand-ins and the BOM](../topics/circuit-boards.md#board-stand-ins-and-the-bom)

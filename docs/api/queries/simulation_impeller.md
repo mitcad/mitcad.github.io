@@ -2,7 +2,7 @@
 
 Gives the impeller MitCad reads off a pump study's bodies, before any solve: its blade count, axis and direction of rotation, whether it has a shroud, the blades' diameter, width, angle and thickness at both ends, the suction opening and the wear ring's diameter, with what to check in words.
 
-A query of [Simulation studies: pump performance](../topics/simulation-studies-pump-performance.md). Asked as `{"query": "simulation_impeller", …}`.
+A query of [Simulation: pump performance](../topics/simulation-pump-performance.md). Asked as `{"query": "simulation_impeller", …}`.
 
 ## Fields
 

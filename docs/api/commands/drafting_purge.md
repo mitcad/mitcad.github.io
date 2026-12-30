@@ -2,7 +2,7 @@
 
 Removes what nothing in a drawing uses, round after round (a block only an unused block held, then its layers and styles), as one undo step: layers, line types, text, dimension, multiline, multileader and table styles, blocks, empty groups; zero-length geometry and empty texts of the spaces only when asked. Never layer 0, Defpoints, Continuous, the Standard styles, current entries, external references, layers sheets' model space views freeze.
 
-A command of [2D drafting › `drafting_purge`](../topics/2d-drafting.md#drafting_purge). Run as `{"cmd": "drafting_purge", …}`.
+A command of [2D drafting › Purge, audit and overkill › `drafting_purge`](../topics/2d-drafting.md#drafting_purge). Run as `{"cmd": "drafting_purge", …}`.
 
 ## Fields
 
@@ -57,4 +57,4 @@ drawing, count, removed (by kind, each entry's handle and name).
 
 ## Also described in
 
-- [2D drafting › `drafting_purgeable`](../topics/2d-drafting.md#drafting_purgeable)
+- [2D drafting › Purge, audit and overkill › `drafting_purgeable`](../topics/2d-drafting.md#drafting_purgeable)

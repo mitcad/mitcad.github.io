@@ -89,5 +89,5 @@ A command of [2D drafting: the model space on a sheet › `drafting_edit_viewpor
 
 - [Views at the sheet's scale](../topics/views-at-the-sheets-scale.md)
 - [Leaders and offsets between a sheet's views › `drafting_viewport_snap` query](../topics/leaders-and-offsets-between-a-sheets-views.md#drafting_viewport_snap-query)
-- [2D drafting › `drafting_view`](../topics/2d-drafting.md#drafting_view)
+- [2D drafting › The drafting view › `drafting_view`](../topics/2d-drafting.md#drafting_view)
 - [2D drafting: details of a model space view](../topics/2d-drafting-details-of-a-model-space-view.md)

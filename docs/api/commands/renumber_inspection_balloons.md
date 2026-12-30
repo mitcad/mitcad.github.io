@@ -2,7 +2,7 @@
 
 Renumber Inspection Balloons: the drawing's inspection items numbered from 1 without gaps in the order of their numbers; a balloon whose dimension or annotation was deleted is taken away first, with its row and its fiducials. One undo step, none when nothing changes.
 
-A command of [Inspection balloons, fiducials and inspection tables](../topics/inspection-balloons-fiducials-and-inspection-tables.md). Run as `{"cmd": "renumber_inspection_balloons", …}`.
+A command of [Inspection balloons and tables](../topics/inspection-balloons-and-tables.md). Run as `{"cmd": "renumber_inspection_balloons", …}`.
 
 ## Fields
 
@@ -38,4 +38,4 @@ drawing, renumbered (how many), removed (their ids).
 
 ## Also described in
 
-- [Inspection balloons, fiducials and inspection tables](../topics/inspection-balloons-fiducials-and-inspection-tables.md)
+- [Inspection balloons and tables](../topics/inspection-balloons-and-tables.md)

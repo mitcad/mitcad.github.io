@@ -40,6 +40,7 @@ component, unmounted (the components), removed {features, components}. Refused i
 
 ## Also described in
 
+- [Components and occurrences › Component commands and queries › Occurrences and placements in commands](../topics/components-and-occurrences.md#occurrences-and-placements-in-commands)
 - [Mount Component › A mount dissolved or removed](../topics/mount-component.md#a-mount-dissolved-or-removed)
 - [Mount Component: a shaft into a hole](../topics/mount-component-a-shaft-into-a-hole.md)
 - [The mounts of one operation](../topics/the-mounts-of-one-operation.md)

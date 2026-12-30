@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Metric and inch components – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.99.0</span></header>
+<main>
+<h1 id="metric-and-inch-components">Metric and inch components</h1>
+<p><code>library_show</code>, <code>library_search</code> and <code>library_build_candidates</code> give each component its <code>unit_system</code>: <code>&quot;metric&quot;</code>, <code>&quot;inch&quot;</code>, <code>&quot;both&quot;</code>, or null when it is not known. The <code>refused</code> ones of <code>library_build_candidates</code> have it too. The pickers' Units filter hides a component that is wholly of the other system, and no other.</p>
+<pre><code class="language-json">{&quot;id&quot;: &quot;inch-hex-nut&quot;, &quot;standard&quot;: &quot;ASME B18.2.2&quot;, &quot;unit_system&quot;: &quot;inch&quot;, &quot;…&quot;: &quot;…&quot;}</code></pre>
+<p>It is the manifest's <code>unit_system</code> of the component, else what its clear signs say, and <code>&quot;both&quot;</code> for a component with a <code>piping</code> block (docs/libraries.md, &quot;Metric and inch components&quot;). <code>library_check</code> refuses another value: the manifest cannot be read. <code>library_add</code> keeps the field of the component it replaces.</p>
+<p>The cards of <code>library_components</code> and the component of <code>link_target</code> have the field as well. MitCad Cloud's cards do not give it: the card's <code>standard</code>, <code>tags</code>, <code>category</code> and <code>group</code> are read for the same signs. A card that has a <code>unit_system</code> keeps it. The <code>components</code> of <code>community_groups</code> count all of them, metric and inch; <code>components_shown</code> those of a choice (<a href="../topics/standards-by-region.html">Standards by region</a>).</p>
+</main>
+<footer>Generated from the sources of MitCad 0.99.0.</footer>
+</body>
+</html>

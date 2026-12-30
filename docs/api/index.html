@@ -7,10 +7,10 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header><a href="index.html">MitCad API reference</a> <span class="version">0.98.0</span></header>
+<header><a href="index.html">MitCad API reference</a> <span class="version">0.99.0</span></header>
 <main>
 <h1 id="mitcad-api-reference">MitCad API reference</h1>
-<p>The model API of MitCad 0.98.0: the commands and queries that scripts, <code>mitcad-cli</code> and MCP clients send as JSON, and the feature types they define. Start with the <a href="overview.html">overview</a>.</p>
+<p>The model API of MitCad 0.99.0: the commands and queries that scripts, <code>mitcad-cli</code> and MCP clients send as JSON, and the feature types they define. Start with the <a href="overview.html">overview</a>.</p>
 <p><input id="search" type="search" placeholder="Search commands, queries, feature types and topics" aria-label="Search"></p>
 <ul id="results"></ul>
 <div id="lists">
@@ -87,7 +87,7 @@
 <ul>
 <li><a href="commands/set_face_appearance.html"><code>set_face_appearance</code></a>: Sets the appearance of faces of a body.</li>
 <li><a href="commands/clear_face_appearances.html"><code>clear_face_appearances</code></a>: Takes every face appearance of a body away.</li></ul>
-<h3 id="visibility-and-display--display-size-of-construction-planes-and-axes">Visibility and display › Display size of construction planes and axes</h3>
+<h3 id="visibility-and-display--display-size-of-planes-and-axes">Visibility and display › Display size of planes and axes</h3>
 <ul>
 <li><a href="commands/set_datum_display_size.html"><code>set_datum_display_size</code></a>: How large a construction plane (its square's side) or axis (its line) is drawn; only the drawing changes.</li></ul>
 <h3 id="feature-definitions--construction_plane-construction_axis-construction_point--display-size-and-keep-screen-size">Feature definitions › construction_plane, construction_axis, construction_point › Display size and Keep Screen Size</h3>
@@ -120,7 +120,7 @@
 <h3 id="commands--remove_flat_pattern">Commands › remove_flat_pattern</h3>
 <ul>
 <li><a href="commands/remove_flat_pattern.html"><code>remove_flat_pattern</code></a>: Removes a body's Flat Pattern.</li></ul>
-<h3 id="moving-features-and-occurrences-between-components--moving-an-occurrence-to-another-parent">Moving features and occurrences between components › Moving an occurrence to another parent</h3>
+<h3 id="moving-items-between-components--moving-an-occurrence-to-another-parent">Moving items between components › Moving an occurrence to another parent</h3>
 <ul>
 <li><a href="commands/reparent_occurrence.html"><code>reparent_occurrence</code></a>: Moves an occurrence (and others of the same parent) under another parent, staying where it is in space.</li></ul>
 <h3 id="joints--joint-commands-and-queries">Joints › Joint commands and queries</h3>
@@ -149,7 +149,7 @@
 <h3 id="configurations-options-rows-and-rules--configurations-and-tables">Configurations: options, rows and rules › Configurations and tables</h3>
 <ul>
 <li><a href="commands/generate_configuration_rows.html"><code>generate_configuration_rows</code></a>: One configuration row per key of a table's column, setting an option to it.</li></ul>
-<h3 id="moving-features-and-occurrences-between-components--moving-features-into-components">Moving features and occurrences between components › Moving features into components</h3>
+<h3 id="moving-items-between-components--moving-features-into-components">Moving items between components › Moving features into components</h3>
 <ul>
 <li><a href="commands/move_to_component.html"><code>move_to_component</code></a>: Move Features into a Component: bodies (with the features that make them) or features go into one new component, or each group into its own.</li>
 <li><a href="commands/move_history_into_component.html"><code>move_history_into_component</code></a>: Moves a base feature's history into the component its bodies are in.</li>
@@ -238,7 +238,7 @@
 <li><a href="commands/build_place.html"><code>build_place</code></a>: Places a part: a profile on a side or an end of another, a mate on a frame, or the first part on a plane, point or face.</li>
 <li><a href="commands/build_connect.html"><code>build_connect</code></a>: Connects the members of a junction with a connector or fastener, or cuts joinery.</li>
 <li><a href="commands/build_panel.html"><code>build_panel</code></a>: Places a panel on a face or a slot frame of the frame's profiles.</li>
-<li><a href="commands/build_edit.html"><code>build_edit</code></a>: Edits a placed part.</li>
+<li><a href="commands/build_edit.html"><code>build_edit</code></a>: Edits a placed part, or changes several to another part at once (part with components).</li>
 <li><a href="commands/build_remove.html"><code>build_remove</code></a>: Removes a placed part and what it adds.</li>
 <li><a href="commands/build_upgrade.html"><code>build_upgrade</code></a>: Places again by the current rule the slot connectors and fasteners the first placing rule placed, and sets right the fasteners held by a mount frame the wrong way round.</li></ul>
 <h3 id="build-choosing-and-swapping-fasteners">BUILD: choosing and swapping fasteners</h3>
@@ -258,7 +258,7 @@
 <h3 id="motion-links--motion-link-commands-and-queries">Motion links › Motion link commands and queries</h3>
 <ul>
 <li><a href="commands/add_motion_link.html"><code>add_motion_link</code></a>: Adds a motion link: one joint's motion follows another's.</li></ul>
-<h3 id="moving-features-and-occurrences-between-components--body-transfers-body_transfer">Moving features and occurrences between components › Body transfers: body_transfer</h3>
+<h3 id="moving-items-between-components--body-transfers-body_transfer">Moving items between components › Body transfers: body_transfer</h3>
 <ul>
 <li><a href="commands/transfer_bodies.html"><code>transfer_bodies</code></a>: Body Transfer: moves bodies into an existing component on the timeline.</li></ul>
 <h3 id="gears--gear">Gears › gear</h3>
@@ -363,13 +363,13 @@
 <h3 id="sketch-commands--scaling-a-sketch">Sketch commands › Scaling a sketch</h3>
 <ul>
 <li><a href="commands/sketch.scale.html"><code>sketch.scale</code></a>: Scales the whole sketch, or selected points, curves and texts (Sketch Scale), once by a factor about a point.</li></ul>
-<h3 id="annotations-look-text-height-auto-colour-and-placement--set_annotation_text_height">Annotations' look: text height, Auto colour and placement › <code>set_annotation_text_height</code></h3>
+<h3 id="annotations-height-colour-and-placement--set_annotation_text_height">Annotations' height, colour and placement › <code>set_annotation_text_height</code></h3>
 <ul>
 <li><a href="commands/set_annotation_text_height.html"><code>set_annotation_text_height</code></a>: Sets the height of the annotations' texts in the design.</li></ul>
 <h3 id="configurations-options-rows-and-rules--filling-a-closed-table">Configurations: options, rows and rules › Filling a closed table</h3>
 <ul>
 <li><a href="commands/import_configuration_rows_csv.html"><code>import_configuration_rows_csv</code></a>: Imports the configuration table's rows from CSV text.</li></ul>
-<h3 id="a-filaments-variants-per-printer-and-nozzle">A filament's variants per printer and nozzle</h3>
+<h3 id="a-filaments-variants">A filament's variants</h3>
 <ul>
 <li><a href="commands/merge_materials.html"><code>merge_materials</code></a>: Merges one filament's separate materials into one with variants: the first takes the others.</li></ul>
 <h3 id="visibility-and-display--transparent-bodies-and-occurrences">Visibility and display › Transparent bodies and occurrences</h3>
@@ -383,7 +383,7 @@
 <li><a href="commands/delete_center_of_mass.html"><code>delete_center_of_mass</code></a>: Deletes the Center of Mass marker.</li></ul>
 <h3 id="properties--design-properties">Properties › Design properties</h3>
 <ul>
-<li><a href="commands/set_design_summary.html"><code>set_design_summary</code></a>: Sets the design's summary; a field left out keeps its value, an empty text removes it.</li></ul>
+<li><a href="commands/set_design_summary.html"><code>set_design_summary</code></a>: Sets the design's summary and Component name; a field left out keeps its value, an empty text removes it.</li></ul>
 <h3 id="comments">Comments</h3>
 <ul>
 <li><a href="commands/add_comment.html"><code>add_comment</code></a>: Pins a comment to the model.</li>
@@ -466,7 +466,7 @@
 <li><a href="commands/sketch3d.extend.html"><code>sketch3d.extend</code></a>: Extends an open curve at its end nearest to at: a line along its line, an arc along its circle, a spline straight along its end's tangent; to the next curve of the sketch, or to a plane or face,…</li>
 <li><a href="commands/sketch3d.break.html"><code>sketch3d.break</code></a>: Splits a curve into pieces that all stay: at the crossings and points on either side of at, or at one place.</li>
 <li><a href="commands/sketch3d.offset.html"><code>sketch3d.offset</code></a>: Copies a chain that lies in one plane aside in that plane, as plain curves; a chain in no one plane is refused.</li></ul>
-<h3 id="3d-sketch-commands--turning-a-planar-sketch-into-a-3d-sketch">3D sketch commands › Turning a planar sketch into a 3D sketch</h3>
+<h3 id="3d-sketch-commands--planar-sketch-to-3d-sketch">3D sketch commands › Planar sketch to 3D sketch</h3>
 <ul>
 <li><a href="commands/sketch3d.convert.html"><code>sketch3d.convert</code></a>: Turns a planar sketch into a 3D sketch in place.</li></ul>
 <h3 id="3d-sketch-commands--turning-a-3d-sketch-back-into-2d">3D sketch commands › Turning a 3D sketch back into 2D</h3>
@@ -545,7 +545,7 @@
 <h3 id="form-one-edit-that-turns-and-moves">Form: one edit that turns and moves</h3>
 <ul>
 <li><a href="commands/form.transform.html"><code>form.transform</code></a>: Turns cage vertices, edges and faces about x, then y, then z through a point, then moves them, as one edit (Edit Form's Transform).</li></ul>
-<h3 id="form-an-edge-or-loop-slid-over-the-faces-beside-it">Form: an edge or loop slid over the faces beside it</h3>
+<h3 id="form-an-edge-or-loop-slid">Form: an edge or loop slid</h3>
 <ul>
 <li><a href="commands/form.slide.html"><code>form.slide</code></a>: Slides a cage edge, or a chain or loop of edges that meet, over the faces beside it: each vertex goes that part of the way along its own edge leading away on the chosen side, so a loop on a curved…</li></ul>
 <h3 id="flexible-subassemblies--making-an-occurrence-flexible">Flexible subassemblies › Making an occurrence flexible</h3>
@@ -588,7 +588,13 @@
 <li><a href="commands/set_occurrence_folder.html"><code>set_occurrence_folder</code></a>: Lists an occurrence in a folder of its parent component's occurrences in the browser (organization only; a folder is a name the occurrences in it share, gone when none has it), or in no folder.</li>
 <li><a href="commands/rename_occurrence_folder.html"><code>rename_occurrence_folder</code></a>: Renames a folder of a component's occurrences in the browser: every occurrence in it takes the new name.</li>
 <li><a href="commands/rename_body_folder.html"><code>rename_body_folder</code></a>: Renames a folder of a component's Bodies folder in the browser: every body of the component in it takes the new name.</li></ul>
-<h3 id="folders-and-order-of-occurrences--the-order-of-occurrences-among-their-siblings">Folders and order of occurrences › The order of occurrences among their siblings</h3>
+<h3 id="folders-of-sketches-and-construction">Folders of sketches and construction</h3>
+<ul>
+<li><a href="commands/set_sketch_folder.html"><code>set_sketch_folder</code></a>: Lists a sketch or 3D sketch in a folder of its component's Sketches folder in the browser (organization only; a folder is a name the sketches in it share, gone when none has it), or in the Sketches folder itself.</li>
+<li><a href="commands/rename_sketch_folder.html"><code>rename_sketch_folder</code></a>: Renames a folder of a component's Sketches folder in the browser: every sketch in it takes the new name.</li>
+<li><a href="commands/set_construction_folder.html"><code>set_construction_folder</code></a>: Lists construction geometry (a plane, axis, point, coordinate system or curve feature) in a folder of its component's Construction folder in the browser (organization only), or in the Construction folder itself.</li>
+<li><a href="commands/rename_construction_folder.html"><code>rename_construction_folder</code></a>: Renames a folder of a component's Construction folder in the browser: everything in it takes the new name.</li></ul>
+<h3 id="folders-and-order-of-occurrences--the-order-of-sibling-occurrences">Folders and order of occurrences › The order of sibling occurrences</h3>
 <ul>
 <li><a href="commands/reorder_occurrence.html"><code>reorder_occurrence</code></a>: Moves an occurrence (with <code>with</code>, several of the same parent, in that order) to a place among the occurrences of its parent: the order the browser and the queries list them in, kept in the design.</li></ul>
 <h3 id="selection-sets">Selection sets</h3>
@@ -622,7 +628,8 @@
 <h3 id="piping">Piping</h3>
 <ul>
 <li><a href="commands/build_piping.html"><code>build_piping</code></a>: Places a piping component of the libraries on this computer (pipe, elbow, tee, reducer, flange and so on), joined by one of its ends to the picked end of a placed one, a round end, a hole, a flat…</li>
-<li><a href="commands/build_piping_edit.html"><code>build_piping_edit</code></a>: Changes a placed piping component: its choices (another size, shape or component), angle, depth and length; it stays joined to what it is on and to what is joined to it.</li></ul>
+<li><a href="commands/build_piping_edit.html"><code>build_piping_edit</code></a>: Changes a placed piping component: its choices (another size, shape or component), angle, depth and length; it stays joined to what it is on and to what is joined to it.</li>
+<li><a href="commands/build_piping_remove.html"><code>build_piping_remove</code></a>: Removes a placed piping component with what was placed with it: its joint, its bound length, the welds with the component before it and the bolts, washers and nuts in its holes.</li></ul>
 <h3 id="exploded-views--explode-view-commands-and-queries">Exploded views › Explode view commands and queries</h3>
 <ul>
 <li><a href="commands/add_explode_view.html"><code>add_explode_view</code></a>: Adds an explode view of an assembly component: steps that move occurrences apart along directions and/or turn them about axes, each after the earlier ones, with trail lines back to where they were.</li>
@@ -659,6 +666,9 @@
 <ul>
 <li><a href="commands/add_gear_drive.html"><code>add_gear_drive</code></a>: Adds a gear drive in one undo step: a component of its own holding each moving member (gears, a planetary set's carrier) as a component on a revolute joint (a rack on a slider, the fixed member on a…</li>
 <li><a href="commands/edit_gear_drive.html"><code>edit_gear_drive</code></a>: Makes a gear drive again from a changed definition, in one undo step; its component and occurrence stay.</li></ul>
+<h3 id="replace-component">Replace Component</h3>
+<ul>
+<li><a href="commands/replace_component.html"><code>replace_component</code></a>: Replaces a component with a library's component or with another component of the design, in all its occurrences or the one picked: the occurrences keep their ids, places and joints, and what named…</li></ul>
 <h3 id="simulation-studies">Simulation studies</h3>
 <ul>
 <li><a href="commands/add_simulation_study.html"><code>add_simulation_study</code></a>: Adds a simulation study of bodies of the design: their supports, loads, load cases, material overrides and mesh and solver settings, kept with the design.</li>
@@ -693,7 +703,7 @@
 <h3 id="section-hatching-per-body">Section hatching per body</h3>
 <ul>
 <li><a href="commands/edit_drawing_hatch.html"><code>edit_drawing_hatch</code></a>: A section's hatching of a body or an occurrence on the sheet of a view: its angle, its spacing, or not sectioned (drawn whole, unhatched); the same in every view of the sheet.</li></ul>
-<h3 id="simulation-studies-contacts-between-bodies">Simulation studies: contacts between bodies</h3>
+<h3 id="simulation-contacts-between-bodies">Simulation: contacts between bodies</h3>
 <ul>
 <li><a href="commands/find_simulation_contacts.html"><code>find_simulation_contacts</code></a>: Finds a simulation study's bonded contacts again: the faces of different bodies within the contact tolerance of each other, one row per pair of bodies that touch; rows added by hand are kept.</li></ul>
 <h3 id="commands--set_bend_order">Commands › set_bend_order</h3>
@@ -731,10 +741,10 @@
 <ul>
 <li><a href="commands/sketch.freeze_projection.html"><code>sketch.freeze_projection</code></a>: Freeze Projection: the linked projections and assembly projections that list any of the entities no longer follow their sources; all their entities stay where they are, reference geometry with the Fix constraint.</li>
 <li><a href="commands/update_assembly_projections.html"><code>update_assembly_projections</code></a>: Moves the entities of the design's assembly projections linked to an assembly to the curves its document gave (the assembly_projection_sources query of that assembly, its requests from this design's…</li></ul>
-<h3 id="datums-and-patterns-of-components-in-an-assembly--release-a-copy-from-its-pattern">Datums and patterns of components in an assembly › Release a copy from its pattern</h3>
+<h3 id="assembly-datums-and-patterns--release-a-copy-from-its-pattern">Assembly datums and patterns › Release a copy from its pattern</h3>
 <ul>
 <li><a href="commands/release_pattern_copy.html"><code>release_pattern_copy</code></a>: Releases one copy made by a Rectangular, Circular or Path Pattern, a Mirror or a Pattern at Points of components: it becomes an ordinary occurrence at its current placement, which can be moved,…</li></ul>
-<h3 id="datums-and-patterns-of-components-in-an-assembly--freeze-a-datum-in-place">Datums and patterns of components in an assembly › Freeze a datum in place</h3>
+<h3 id="assembly-datums-and-patterns--freeze-a-datum-in-place">Assembly datums and patterns › Freeze a datum in place</h3>
 <ul>
 <li><a href="commands/freeze_datum.html"><code>freeze_datum</code></a>: Freeze in Place: a construction plane, axis or point that references other components' geometry is fixed where it is now and keeps no reference to them, so it stays when they are deleted.</li></ul>
 <h3 id="copying-and-pasting-drawing-items">Copying and pasting drawing items</h3>
@@ -766,7 +776,7 @@
 <li><a href="commands/delete_assembly_position.html"><code>delete_assembly_position</code></a>: Deletes a Position.</li>
 <li><a href="commands/show_assembly_position.html"><code>show_assembly_position</code></a>: Show Position: drives the design's joints to a Position's values and sets its parameters, as one undo step.</li>
 <li><a href="commands/set_projection_position.html"><code>set_projection_position</code></a>: Changes the Position a linked projection of another component's body sees its source in; position left out or null: the design as it is.</li></ul>
-<h3 id="simulation-studies-bolts-found-on-the-design">Simulation studies: bolts found on the design</h3>
+<h3 id="simulation-bolts-found-on-the-design">Simulation: bolts found on the design</h3>
 <ul>
 <li><a href="commands/find_simulation_bolts.html"><code>find_simulation_bolts</code></a>: Finds a simulation study's bolts: each study body that is an inserted library fastener with a nominal diameter and length (M5x20) or has a modeled external thread, and whose shank passes through…</li></ul>
 <h3 id="shop-drawings">Shop drawings</h3>
@@ -778,7 +788,7 @@
 <h3 id="printable-circle-sketchprintable_circle">Printable Circle: sketch.printable_circle</h3>
 <ul>
 <li><a href="commands/sketch.printable_circle.html"><code>sketch.printable_circle</code></a>: Printable Circle: the profile of a hole printed lying down, a circle with a pointed cap.</li></ul>
-<h3 id="projections--projection-link-of-projected-geometry-and-what-a-projection-reused">Projections › Projection Link of projected geometry, and what a projection reused</h3>
+<h3 id="projections--projection-link-and-reused-geometry">Projections › Projection Link and reused geometry</h3>
 <ul>
 <li><a href="commands/sketch.set_projection_link.html"><code>sketch.set_projection_link</code></a>: Projection Link: the Project results that list any of the entities follow their sources again (linked true) or keep their geometry where it is, fixed reference geometry, with their sources remembered…</li></ul>
 <h3 id="commands--clone_body">Commands › clone_body</h3>
@@ -809,10 +819,10 @@
 <h3 id="topology-studies">Topology studies</h3>
 <ul>
 <li><a href="commands/make_simulation_topology_body.html"><code>make_simulation_topology_body</code></a>: Makes a topology optimization's shape a solid body of the design: its current results' densities as a surface at the threshold, smoothed, added as a mesh body and converted to a solid (Convert Mesh,…</li></ul>
-<h3 id="simulation-studies-an-optimized-infill">Simulation studies: an optimized infill</h3>
+<h3 id="simulation-an-optimized-infill">Simulation: an optimized infill</h3>
 <ul>
 <li><a href="commands/use_simulation_infill.html"><code>use_simulation_infill</code></a>: Uses a print strength study's optimized infill in the design: its own print values and the wall loops chosen go into its body's print settings, and the zones become the body's Infill Zones feature…</li></ul>
-<h3 id="simulation-studies-cooling">Simulation studies: cooling</h3>
+<h3 id="simulation-cooling">Simulation: cooling</h3>
 <ul>
 <li><a href="commands/use_simulation_cooling.html"><code>use_simulation_cooling</code></a>: Gives a thermal study the heat transfer coefficients a solved cooling study found: one convection for each face that gives heat to the air, on the bodies both studies have.</li></ul>
 <h3 id="projections--project-sketch-again">Projections › Project Sketch Again</h3>
@@ -821,127 +831,130 @@
 <h3 id="mount-component-a-shaft-into-a-hole">Mount Component: a shaft into a hole</h3>
 <ul>
 <li><a href="commands/build_mount_shaft.html"><code>build_mount_shaft</code></a>: Mounts a component as a shaft into a hole of any body of the design: its round face (or its shaft mount frame) goes coaxially into the hole's round wall or rim, its tip into the hole from the side…</li></ul>
+<h3 id="components-and-occurrences--component-commands-and-queries--occurrences-and-placements-in-commands">Components and occurrences › Component commands and queries › Occurrences and placements in commands</h3>
+<ul>
+<li><a href="commands/delete_set.html"><code>delete_set</code></a>: Deletes components, bodies, features and Build operations together in one undo step, or nothing when one of them cannot be deleted here.</li></ul>
 <h3 id="parameter-commands-and-queries--move-to-user-parameters">Parameter commands and queries › Move to User Parameters</h3>
 <ul>
 <li><a href="commands/move_to_user_parameters.html"><code>move_to_user_parameters</code></a>: Moves model parameters (a feature's value, a sketch dimension's) to the user parameters in one undo step that recomputes nothing: each keeps its name, expression and value, and the value that used it uses it by name.</li></ul>
-<h3 id="2d-drafting--drafting_add">2D drafting › <code>drafting_add</code></h3>
+<h3 id="2d-drafting--model-space-and-paper-spaces--drafting_add">2D drafting › Model space and paper spaces › <code>drafting_add</code></h3>
 <ul>
 <li><a href="commands/drafting_add.html"><code>drafting_add</code></a>: Adds 2D drafting entities to a drawing's model space, or with sheet to that sheet's paper space, in one undo step.</li></ul>
-<h3 id="2d-drafting--drafting_modify">2D drafting › <code>drafting_modify</code></h3>
+<h3 id="2d-drafting--model-space-and-paper-spaces--drafting_modify">2D drafting › Model space and paper spaces › <code>drafting_modify</code></h3>
 <ul>
 <li><a href="commands/drafting_modify.html"><code>drafting_modify</code></a>: Replaces entities of a drawing's model space, or with sheet of that sheet's paper space, in one undo step: each whole, named by its handle, its layer kept when left out.</li></ul>
-<h3 id="2d-drafting--drafting_erase">2D drafting › <code>drafting_erase</code></h3>
+<h3 id="2d-drafting--model-space-and-paper-spaces--drafting_erase">2D drafting › Model space and paper spaces › <code>drafting_erase</code></h3>
 <ul>
 <li><a href="commands/drafting_erase.html"><code>drafting_erase</code></a>: Erases entities of a drawing's model space, or with sheet of that sheet's paper space, by their handles, in one undo step.</li></ul>
-<h3 id="2d-drafting--drafting_units">2D drafting › <code>drafting_units</code></h3>
+<h3 id="2d-drafting--drawing-units-and-header-variables--drafting_units">2D drafting › Drawing units and header variables › <code>drafting_units</code></h3>
 <ul>
 <li><a href="commands/drafting_units.html"><code>drafting_units</code></a>: Sets a drawing's 2D drafting unit and formats in one undo step: the unit its model space's lengths are in, which the drafting commands and queries take and give (a sheet's paper space stays in…</li></ul>
-<h3 id="2d-drafting-sketch-modes-dimension-on-the-model-tab">2D drafting: Sketch Mode's Dimension on the Model tab</h3>
+<h3 id="2d-drafting-dimension-on-the-model-tab">2D drafting: Dimension on the Model tab</h3>
 <ul>
 <li><a href="commands/drafting_command_line.html"><code>drafting_command_line</code></a>: Gives the design's drafting command line one input, as a person types it in a drawing: input text starts a command by its id, name or alias (line, l) or answers the running command's prompt (a point…</li></ul>
-<h3 id="2d-drafting--drafting_aliases">2D drafting › <code>drafting_aliases</code></h3>
+<h3 id="2d-drafting--the-command-line-as-a-json-command--drafting_aliases">2D drafting › The command line as a JSON command › <code>drafting_aliases</code></h3>
 <ul>
 <li><a href="commands/drafting_aliases.html"><code>drafting_aliases</code></a>: Reads a drafting alias file into the design's command line: a line <code>alias, command</code> each over the classic aliases; # starts a comment.</li></ul>
-<h3 id="2d-drafting--drafting_hatch_patterns">2D drafting › <code>drafting_hatch_patterns</code></h3>
+<h3 id="2d-drafting--the-users-hatch-pattern-file--drafting_hatch_patterns">2D drafting › The user's hatch pattern file › <code>drafting_hatch_patterns</code></h3>
 <ul>
 <li><a href="commands/drafting_hatch_patterns.html"><code>drafting_hatch_patterns</code></a>: Reads the user's hatch pattern file, a .pat definition file (*NAME, description; then angle, x, y, dx, dy[, dashes] lines in millimeters; ; starts a comment): its patterns are found before MitCad's…</li></ul>
-<h3 id="2d-drafting--drafting_snap_settings">2D drafting › <code>drafting_snap_settings</code></h3>
+<h3 id="2d-drafting--snaps-and-tracking--drafting_snap_settings">2D drafting › Snaps and tracking › <code>drafting_snap_settings</code></h3>
 <ul>
 <li><a href="commands/drafting_snap_settings.html"><code>drafting_snap_settings</code></a>: Sets a drawing's snaps in one undo step: whether the running object snaps are on and which run, object snap tracking, polar tracking and its increment angle, ortho, and snapping to the grid with its spacing.</li></ul>
-<h3 id="2d-drafting--drafting_add_layer">2D drafting › <code>drafting_add_layer</code></h3>
+<h3 id="2d-drafting--layers-line-types-and-the-properties-palette--drafting_add_layer">2D drafting › Layers, line types and the Properties palette › <code>drafting_add_layer</code></h3>
 <ul>
 <li><a href="commands/drafting_add_layer.html"><code>drafting_add_layer</code></a>: Adds a layer to a drawing's 2D drafting, white, continuous, the default line weight, on, thawed, unlocked, plotted, in one undo step.</li></ul>
-<h3 id="2d-drafting--drafting_edit_layer">2D drafting › <code>drafting_edit_layer</code></h3>
+<h3 id="2d-drafting--layers-line-types-and-the-properties-palette--drafting_edit_layer">2D drafting › Layers, line types and the Properties palette › <code>drafting_edit_layer</code></h3>
 <ul>
 <li><a href="commands/drafting_edit_layer.html"><code>drafting_edit_layer</code></a>: Changes a layer of a drawing's 2D drafting in one undo step: the fields given, checked all first.</li></ul>
-<h3 id="2d-drafting--drafting_current_layer">2D drafting › <code>drafting_current_layer</code></h3>
+<h3 id="2d-drafting--layers-line-types-and-the-properties-palette--drafting_current_layer">2D drafting › Layers, line types and the Properties palette › <code>drafting_current_layer</code></h3>
 <ul>
 <li><a href="commands/drafting_current_layer.html"><code>drafting_current_layer</code></a>: Makes a layer of a drawing's 2D drafting current, the layer new entities are drawn on, in one undo step: a layer by name or handle, or the layer of an entity (of sheet's paper space, else the model space).</li></ul>
-<h3 id="2d-drafting--drafting_isolate_layers">2D drafting › <code>drafting_isolate_layers</code></h3>
+<h3 id="2d-drafting--layers-line-types-and-the-properties-palette--drafting_isolate_layers">2D drafting › Layers, line types and the Properties palette › <code>drafting_isolate_layers</code></h3>
 <ul>
 <li><a href="commands/drafting_isolate_layers.html"><code>drafting_isolate_layers</code></a>: Isolates layers of a drawing's 2D drafting in one undo step: the layers given and those of the entities given on and thawed, every other layer off; the current layer becomes the first of them unless it is one.</li></ul>
-<h3 id="2d-drafting--drafting_unisolate_layers">2D drafting › <code>drafting_unisolate_layers</code></h3>
+<h3 id="2d-drafting--layers-line-types-and-the-properties-palette--drafting_unisolate_layers">2D drafting › Layers, line types and the Properties palette › <code>drafting_unisolate_layers</code></h3>
 <ul>
 <li><a href="commands/drafting_unisolate_layers.html"><code>drafting_unisolate_layers</code></a>: Gives a drawing's layers back the states they had before drafting_isolate_layers, in one undo step; refused when no layers are isolated.</li></ul>
-<h3 id="2d-drafting--drafting_layer_previous">2D drafting › <code>drafting_layer_previous</code></h3>
+<h3 id="2d-drafting--layers-line-types-and-the-properties-palette--drafting_layer_previous">2D drafting › Layers, line types and the Properties palette › <code>drafting_layer_previous</code></h3>
 <ul>
 <li><a href="commands/drafting_layer_previous.html"><code>drafting_layer_previous</code></a>: Layer Previous: gives a drawing's layers back the states (on, frozen, locked, plot, color, line type, line weight) and the current layer they had before the last change of their states in this…</li></ul>
-<h3 id="2d-drafting--drafting_match_layer">2D drafting › <code>drafting_match_layer</code></h3>
+<h3 id="2d-drafting--layers-line-types-and-the-properties-palette--drafting_match_layer">2D drafting › Layers, line types and the Properties palette › <code>drafting_match_layer</code></h3>
 <ul>
 <li><a href="commands/drafting_match_layer.html"><code>drafting_match_layer</code></a>: Layer Match: moves entities of a drawing's model space, or with sheet of that sheet's paper space, onto a layer given by name or handle, or onto another entity's layer, in one undo step.</li></ul>
-<h3 id="2d-drafting--drafting_load_linetype">2D drafting › <code>drafting_load_linetype</code></h3>
+<h3 id="2d-drafting--layers-line-types-and-the-properties-palette--drafting_load_linetype">2D drafting › Layers, line types and the Properties palette › <code>drafting_load_linetype</code></h3>
 <ul>
 <li><a href="commands/drafting_load_linetype.html"><code>drafting_load_linetype</code></a>: Loads line types from the drawing's line type library (the ISO set for a metric drawing, the imperial one for inches and feet) by name, in one undo step; one the drawing has already stays.</li></ul>
-<h3 id="2d-drafting--drafting_line_display">2D drafting › <code>drafting_line_display</code></h3>
+<h3 id="2d-drafting--layers-line-types-and-the-properties-palette--drafting_line_display">2D drafting › Layers, line types and the Properties palette › <code>drafting_line_display</code></h3>
 <ul>
 <li><a href="commands/drafting_line_display.html"><code>drafting_line_display</code></a>: Sets a drawing's line type scales and whether line weights are shown, in one undo step.</li></ul>
-<h3 id="2d-drafting--drafting_viewport_layers">2D drafting › <code>drafting_viewport_layers</code></h3>
+<h3 id="2d-drafting--layers-line-types-and-the-properties-palette--drafting_viewport_layers">2D drafting › Layers, line types and the Properties palette › <code>drafting_viewport_layers</code></h3>
 <ul>
 <li><a href="commands/drafting_viewport_layers.html"><code>drafting_viewport_layers</code></a>: Freezes or thaws layers in one model space viewport only, in one undo step: its view's frozen_layers.</li></ul>
-<h3 id="2d-drafting--drafting_set_properties">2D drafting › <code>drafting_set_properties</code></h3>
+<h3 id="2d-drafting--layers-line-types-and-the-properties-palette--drafting_set_properties">2D drafting › Layers, line types and the Properties palette › <code>drafting_set_properties</code></h3>
 <ul>
 <li><a href="commands/drafting_set_properties.html"><code>drafting_set_properties</code></a>: Sets properties of entities of a drawing's model space, or with sheet of that sheet's paper space (the Properties palette), in one undo step: their layer, color, line type, line weight, line type…</li></ul>
-<h3 id="2d-drafting--drafting_match_properties">2D drafting › <code>drafting_match_properties</code></h3>
+<h3 id="2d-drafting--layers-line-types-and-the-properties-palette--drafting_match_properties">2D drafting › Layers, line types and the Properties palette › <code>drafting_match_properties</code></h3>
 <ul>
 <li><a href="commands/drafting_match_properties.html"><code>drafting_match_properties</code></a>: Match Properties: copies a source entity's properties onto entities of the same space, in one undo step: the general ones (layer, color, linetype, lineweight, linetype_scale, transparency,…</li></ul>
-<h3 id="2d-drafting-the-quick-select-and-image-adjust-dialogs">2D drafting: the Quick Select and Image Adjust dialogs</h3>
+<h3 id="2d-drafting-quick-select-and-image-adjust">2D drafting: Quick Select and Image Adjust</h3>
 <ul>
 <li><a href="commands/drafting_select.html"><code>drafting_select</code></a>: Changes the selection of a drawing's model space or a sheet's paper space, which a drafting command started takes: a click (the entity nearest to at within tolerance; cycle goes through overlapping…</li></ul>
-<h3 id="2d-drafting--drafting_add_text_style">2D drafting › <code>drafting_add_text_style</code></h3>
+<h3 id="2d-drafting--texts-multileaders-tables-and-text-styles--drafting_add_text_style">2D drafting › Texts, multileaders, tables and text styles › <code>drafting_add_text_style</code></h3>
 <ul>
 <li><a href="commands/drafting_add_text_style.html"><code>drafting_add_text_style</code></a>: Adds a text style to a drawing's 2D drafting as Standard is: the sheets' font, each text's own height, width factor 1, upright, in one undo step.</li></ul>
-<h3 id="2d-drafting--drafting_edit_text_style">2D drafting › <code>drafting_edit_text_style</code></h3>
+<h3 id="2d-drafting--texts-multileaders-tables-and-text-styles--drafting_edit_text_style">2D drafting › Texts, multileaders, tables and text styles › <code>drafting_edit_text_style</code></h3>
 <ul>
 <li><a href="commands/drafting_edit_text_style.html"><code>drafting_edit_text_style</code></a>: Changes a text style of a drawing's 2D drafting in one undo step: the fields given, checked all first.</li></ul>
-<h3 id="2d-drafting--drafting_define_block">2D drafting › <code>drafting_define_block</code></h3>
+<h3 id="2d-drafting--blocks--drafting_define_block">2D drafting › Blocks › <code>drafting_define_block</code></h3>
 <ul>
 <li><a href="commands/drafting_define_block.html"><code>drafting_define_block</code></a>: Defines a 2D drafting block of entities of a drawing's model space or a sheet's paper space, in their draw order, with the base point its references are placed by; its attribute definitions (ATTDEF…</li></ul>
 <h3 id="2d-drafting-a-block-from-a-list-or-a-file">2D drafting: a block from a list or a file</h3>
 <ul>
 <li><a href="commands/drafting_insert_block.html"><code>drafting_insert_block</code></a>: Inserts a reference of a 2D drafting block on top of a drawing's model space or a sheet's paper space: its insertion point, scale, rotation and a rectangular array of copies, and its attributes'…</li></ul>
-<h3 id="2d-drafting--drafting_set_attributes">2D drafting › <code>drafting_set_attributes</code></h3>
+<h3 id="2d-drafting--blocks--drafting_set_attributes">2D drafting › Blocks › <code>drafting_set_attributes</code></h3>
 <ul>
 <li><a href="commands/drafting_set_attributes.html"><code>drafting_set_attributes</code></a>: Sets attribute values of a 2D drafting block reference by tag.</li></ul>
-<h3 id="2d-drafting--drafting_explode">2D drafting › <code>drafting_explode</code></h3>
+<h3 id="2d-drafting--blocks--drafting_explode">2D drafting › Blocks › <code>drafting_explode</code></h3>
 <ul>
 <li><a href="commands/drafting_explode.html"><code>drafting_explode</code></a>: Explodes 2D drafting block references into their blocks' entities, placed where the references show them, every copy of an array, keeping the look: an entity on layer 0 goes onto the reference's…</li></ul>
-<h3 id="2d-drafting--drafting_edit_block">2D drafting › <code>drafting_edit_block</code></h3>
+<h3 id="2d-drafting--blocks--drafting_edit_block">2D drafting › Blocks › <code>drafting_edit_block</code></h3>
 <ul>
 <li><a href="commands/drafting_edit_block.html"><code>drafting_edit_block</code></a>: Opens a 2D drafting block for editing in place: its entities are copied into the space where a reference shows them (reference), or at the block's own coordinates (block), to edit with every drafting…</li></ul>
-<h3 id="2d-drafting--drafting_close_block">2D drafting › <code>drafting_close_block</code></h3>
+<h3 id="2d-drafting--blocks--drafting_close_block">2D drafting › Blocks › <code>drafting_close_block</code></h3>
 <ul>
 <li><a href="commands/drafting_close_block.html"><code>drafting_close_block</code></a>: Closes the 2D drafting block edited in place: saved, its working entities and those drawn since it opened become the block's entities and every reference follows; or discarded.</li></ul>
-<h3 id="2d-drafting--drafting_paste">2D drafting › <code>drafting_paste</code></h3>
+<h3 id="2d-drafting--the-command-lines-clipboard--drafting_paste">2D drafting › The command line's clipboard › <code>drafting_paste</code></h3>
 <ul>
 <li><a href="commands/drafting_paste.html"><code>drafting_paste</code></a>: Pastes a drafting clip (from the drafting_copy query, or the clipboard a drafting_command_line copy gave) into a drawing's model space, or with sheet into that sheet's paper space, as one undo step:…</li></ul>
-<h3 id="2d-drafting--drafting_annotation_scale">2D drafting › <code>drafting_annotation_scale</code></h3>
+<h3 id="2d-drafting--annotation-scaling--drafting_annotation_scale">2D drafting › Annotation scaling › <code>drafting_annotation_scale</code></h3>
 <ul>
 <li><a href="commands/drafting_annotation_scale.html"><code>drafting_annotation_scale</code></a>: Sets a drawing's current annotation scale ($CANNOSCALE) in one undo step: a scale of its scale list, by name or ratio.</li></ul>
-<h3 id="2d-drafting--drafting_scale_list">2D drafting › <code>drafting_scale_list</code></h3>
+<h3 id="2d-drafting--annotation-scaling--drafting_scale_list">2D drafting › Annotation scaling › <code>drafting_scale_list</code></h3>
 <ul>
 <li><a href="commands/drafting_scale_list.html"><code>drafting_scale_list</code></a>: Edits a drawing's scale list in one undo step: the standard list of its measurement back first (reset), then scales added (typed 1:25 or 3/8&quot; = 1'-0&quot;) and taken out by name.</li></ul>
-<h3 id="2d-drafting--drafting_object_scales">2D drafting › <code>drafting_object_scales</code></h3>
+<h3 id="2d-drafting--annotation-scaling--drafting_object_scales">2D drafting › Annotation scaling › <code>drafting_object_scales</code></h3>
 <ul>
 <li><a href="commands/drafting_object_scales.html"><code>drafting_object_scales</code></a>: Edits the annotation scales of entities of a drawing's space in one undo step: makes them annotative at the current scale or not, adds scales of the list, takes scales (each keeps one), and puts…</li></ul>
-<h3 id="2d-drafting--drafting_page_setup">2D drafting › <code>drafting_page_setup</code></h3>
+<h3 id="2d-drafting--plotting--drafting_page_setup">2D drafting › Plotting › <code>drafting_page_setup</code></h3>
 <ul>
 <li><a href="commands/drafting_page_setup.html"><code>drafting_page_setup</code></a>: Sets how a sheet of a drawing plots in Export Drawing's PDF and SVG and in printing, in one undo step: the defaults back first (reset), then a page setup of the drawing's file (from), then the fields given.</li></ul>
-<h3 id="2d-drafting--drafting_plot_style_table">2D drafting › <code>drafting_plot_style_table</code></h3>
+<h3 id="2d-drafting--plotting--drafting_plot_style_table">2D drafting › Plotting › <code>drafting_plot_style_table</code></h3>
 <ul>
 <li><a href="commands/drafting_plot_style_table.html"><code>drafting_plot_style_table</code></a>: Makes, edits or takes out a plot style table of a drawing, in one undo step: remove, then create, then edit of table (the one made when left out; MitCad's own monochrome.ctb or grayscale.ctb edited…</li></ul>
-<h3 id="2d-drafting--drafting_edit_dim_style">2D drafting › <code>drafting_edit_dim_style</code></h3>
+<h3 id="2d-drafting--a-dimension-styles-own-variables--drafting_edit_dim_style">2D drafting › A dimension style's own variables › <code>drafting_edit_dim_style</code></h3>
 <ul>
 <li><a href="commands/drafting_edit_dim_style.html"><code>drafting_edit_dim_style</code></a>: Sets dimension variables of a drawing's 2D drafting dimension style in one undo step, by their DXF names: DIMTXT, DIMASZ, DIMEXO, DIMEXE, DIMGAP, DIMSCALE, DIMDEC, DIMZIN, DIMTOL with DIMTP and…</li></ul>
-<h3 id="2d-drafting--drafting_add_constraint">2D drafting › <code>drafting_add_constraint</code></h3>
+<h3 id="2d-drafting--drafting-constraints--drafting_add_constraint">2D drafting › Drafting constraints › <code>drafting_add_constraint</code></h3>
 <ul>
 <li><a href="commands/drafting_add_constraint.html"><code>drafting_add_constraint</code></a>: Adds a constraint to entities of a drawing's 2D drafting and solves its group, one undo step.</li></ul>
-<h3 id="2d-drafting--drafting_edit_constraint">2D drafting › <code>drafting_edit_constraint</code></h3>
+<h3 id="2d-drafting--drafting-constraints--drafting_edit_constraint">2D drafting › Drafting constraints › <code>drafting_edit_constraint</code></h3>
 <ul>
 <li><a href="commands/drafting_edit_constraint.html"><code>drafting_edit_constraint</code></a>: Changes a dimensional constraint of a drawing's 2D drafting, one undo step: its expression (its group solved again with the new value, refused when the geometry cannot reach it), its name (the…</li></ul>
-<h3 id="2d-drafting--drafting_delete_constraints">2D drafting › <code>drafting_delete_constraints</code></h3>
+<h3 id="2d-drafting--drafting-constraints--drafting_delete_constraints">2D drafting › Drafting constraints › <code>drafting_delete_constraints</code></h3>
 <ul>
 <li><a href="commands/drafting_delete_constraints.html"><code>drafting_delete_constraints</code></a>: Deletes constraints of a drawing's 2D drafting, one undo step: those named, and every constraint on the entities given; the entities stay.</li></ul>
-<h3 id="2d-drafting--drafting_convert_dimensions">2D drafting › <code>drafting_convert_dimensions</code></h3>
+<h3 id="2d-drafting--drafting-constraints--drafting_convert_dimensions">2D drafting › Drafting constraints › <code>drafting_convert_dimensions</code></h3>
 <ul>
 <li><a href="commands/drafting_convert_dimensions.html"><code>drafting_convert_dimensions</code></a>: Converts associative dimensions of a drawing's 2D drafting into annotational dimensional constraints of their values, styles and text places, one undo step; the dimensions go.</li></ul>
 <h3 id="3d-sketch-commands--mirrors-and-patterns-in-a-3d-sketch">3D sketch commands › Mirrors and patterns in a 3D sketch</h3>
@@ -966,96 +979,96 @@
 <ul>
 <li><a href="commands/save_drawing_table_format.html"><code>save_drawing_table_format</code></a>: Save Format to Template: a Bill of Materials', a Hole Table's or a Bend Table's format (every setting but its place, its dock when docked, its letters' height) kept for its kind in its sheet's copy…</li>
 <li><a href="commands/apply_drawing_table_format.html"><code>apply_drawing_table_format</code></a>: Apply Template Format: a table placed before takes its sheet template's format for its kind, every setting and its letters' height, its rows from its own view; it stays where it is unless the format is docked.</li></ul>
-<h3 id="inspection-balloons-fiducials-and-inspection-tables">Inspection balloons, fiducials and inspection tables</h3>
+<h3 id="inspection-balloons-and-tables">Inspection balloons and tables</h3>
 <ul>
 <li><a href="commands/add_inspection_balloons.html"><code>add_inspection_balloons</code></a>: Inspection Balloon: numbers dimensions and other annotations on any of the drawing's sheets for an inspection report, each with its item number in a hexagon on a short leader; the numbers run on over…</li>
 <li><a href="commands/renumber_inspection_balloons.html"><code>renumber_inspection_balloons</code></a>: Renumber Inspection Balloons: the drawing's inspection items numbered from 1 without gaps in the order of their numbers; a balloon whose dimension or annotation was deleted is taken away first, with…</li>
 <li><a href="commands/add_fiducial.html"><code>add_fiducial</code></a>: Fiducial: an inspection item's number in a triangle, placed freely on a sheet or on a view it then moves with; the inspection table's Fiducial column gives its sheet and zone, the one the sheet's…</li>
 <li><a href="commands/add_inspection_table.html"><code>add_inspection_table</code></a>: Inspection Table: one row per inspection balloon of the drawing, on whatever sheet: its item, name, dimension, tolerance, fiducials, and blank cells to fill in by hand (fields of the exported PDF's…</li></ul>
-<h3 id="2d-drafting--drafting_from_sketch">2D drafting › <code>drafting_from_sketch</code></h3>
+<h3 id="2d-drafting--sketch-interop--drafting_from_sketch">2D drafting › Sketch interop › <code>drafting_from_sketch</code></h3>
 <ul>
 <li><a href="commands/drafting_from_sketch.html"><code>drafting_from_sketch</code></a>: Copies a 2D sketch's curves into a drawing's model space, or with sheet into that sheet's paper space, as one undo step: lines, circles, arcs, ellipses and splines as the drafting entities of their…</li></ul>
-<h3 id="2d-drafting--drafting_to_sketch">2D drafting › <code>drafting_to_sketch</code></h3>
+<h3 id="2d-drafting--sketch-interop--drafting_to_sketch">2D drafting › Sketch interop › <code>drafting_to_sketch</code></h3>
 <ul>
 <li><a href="commands/drafting_to_sketch.html"><code>drafting_to_sketch</code></a>: Pastes a drafting clip (from the drafting_copy query, the clipboard a drafting_command_line copy gave, or a sketch_fragment's clip) into a 2D sketch through the sketch's own DXF import, as one undo…</li></ul>
-<h3 id="2d-drafting--drafting_detach_xref">2D drafting › <code>drafting_detach_xref</code></h3>
+<h3 id="2d-drafting--dynamic-blocks-and-external-references--drafting_detach_xref">2D drafting › Dynamic blocks and external references › <code>drafting_detach_xref</code></h3>
 <ul>
 <li><a href="commands/drafting_detach_xref.html"><code>drafting_detach_xref</code></a>: Detaches an external reference of a drawing's 2D drafting, one undo step: its block, every reference of it in the spaces and the blocks, and the layers, styles and blocks its drawing brought that nothing else uses go.</li></ul>
-<h3 id="2d-drafting--drafting_set_visibility_state">2D drafting › <code>drafting_set_visibility_state</code></h3>
+<h3 id="2d-drafting--dynamic-blocks-and-external-references--drafting_set_visibility_state">2D drafting › Dynamic blocks and external references › <code>drafting_set_visibility_state</code></h3>
 <ul>
 <li><a href="commands/drafting_set_visibility_state.html"><code>drafting_set_visibility_state</code></a>: Sets the visibility state a dynamic block's reference shows, one undo step: the reference then shows a new anonymous block of the dynamic block's entities that the state shows; the state's name is…</li></ul>
-<h3 id="2d-drafting--drafting_purge">2D drafting › <code>drafting_purge</code></h3>
+<h3 id="2d-drafting--purge-audit-and-overkill--drafting_purge">2D drafting › Purge, audit and overkill › <code>drafting_purge</code></h3>
 <ul>
 <li><a href="commands/drafting_purge.html"><code>drafting_purge</code></a>: Removes what nothing in a drawing uses, round after round (a block only an unused block held, then its layers and styles), as one undo step: layers, line types, text, dimension, multiline,…</li></ul>
-<h3 id="2d-drafting--drafting_audit">2D drafting › <code>drafting_audit</code></h3>
+<h3 id="2d-drafting--purge-audit-and-overkill--drafting_audit">2D drafting › Purge, audit and overkill › <code>drafting_audit</code></h3>
 <ul>
 <li><a href="commands/drafting_audit.html"><code>drafting_audit</code></a>: Finds what is wrong in a drawing (entities on missing layers or with missing line types, styles or blocks, invalid geometry, blocks holding themselves, references to missing entities, constraints on…</li></ul>
-<h3 id="2d-drafting--drafting_overkill">2D drafting › <code>drafting_overkill</code></h3>
+<h3 id="2d-drafting--purge-audit-and-overkill--drafting_overkill">2D drafting › Purge, audit and overkill › <code>drafting_overkill</code></h3>
 <ul>
 <li><a href="commands/drafting_overkill.html"><code>drafting_overkill</code></a>: Removes duplicates among entities of a drawing's model space, or with sheet a sheet's paper space, as one undo step: entities agreeing within tolerance and in their properties (those ignored aside),…</li></ul>
-<h3 id="2d-drafting--drafting_set_dynamic_value">2D drafting › <code>drafting_set_dynamic_value</code></h3>
+<h3 id="2d-drafting--dynamic-block-values--drafting_set_dynamic_value">2D drafting › Dynamic block values › <code>drafting_set_dynamic_value</code></h3>
 <ul>
 <li><a href="commands/drafting_set_dynamic_value.html"><code>drafting_set_dynamic_value</code></a>: Sets a dynamic block reference's value of a parameter of its block, one undo step, keeping its other values: a distance, an XY parameter's two, a flip's state, the visibility state or a lookup row.</li></ul>
-<h3 id="2d-drafting--drafting_delete_layers">2D drafting › <code>drafting_delete_layers</code></h3>
+<h3 id="2d-drafting--layer-delete-merge-and-states--drafting_delete_layers">2D drafting › Layer delete, merge and states › <code>drafting_delete_layers</code></h3>
 <ul>
 <li><a href="commands/drafting_delete_layers.html"><code>drafting_delete_layers</code></a>: Deletes layers of a drawing's 2D drafting in one undo step.</li></ul>
-<h3 id="2d-drafting--drafting_merge_layers">2D drafting › <code>drafting_merge_layers</code></h3>
+<h3 id="2d-drafting--layer-delete-merge-and-states--drafting_merge_layers">2D drafting › Layer delete, merge and states › <code>drafting_merge_layers</code></h3>
 <ul>
 <li><a href="commands/drafting_merge_layers.html"><code>drafting_merge_layers</code></a>: Merges layers of a drawing's 2D drafting into another in one undo step: their entities of every space and block move to into and the layers are deleted; a merged current layer makes into current.</li></ul>
-<h3 id="2d-drafting--drafting_layer_state">2D drafting › <code>drafting_layer_state</code></h3>
+<h3 id="2d-drafting--layer-delete-merge-and-states--drafting_layer_state">2D drafting › Layer delete, merge and states › <code>drafting_layer_state</code></h3>
 <ul>
 <li><a href="commands/drafting_layer_state.html"><code>drafting_layer_state</code></a>: Saved layer states of a drawing's 2D drafting, one undo step each, kept in DXF's own form (the layer table's ACAD_LAYERSTATES dictionary). save: every layer's on, frozen, locked, plot, color, line…</li></ul>
-<h3 id="2d-drafting--drafting_all_layers">2D drafting › <code>drafting_all_layers</code></h3>
+<h3 id="2d-drafting--layer-delete-merge-and-states--drafting_all_layers">2D drafting › Layer delete, merge and states › <code>drafting_all_layers</code></h3>
 <ul>
 <li><a href="commands/drafting_all_layers.html"><code>drafting_all_layers</code></a>: Thaws, turns on or unlocks every layer of a drawing's 2D drafting (Thaw All Layers, Turn All Layers On, Unlock All Layers) in one undo step, one change drafting_layer_previous gives back.</li></ul>
-<h3 id="2d-drafting--drafting_boundary">2D drafting › <code>drafting_boundary</code></h3>
+<h3 id="2d-drafting--drafting-regions--drafting_boundary">2D drafting › Drafting regions › <code>drafting_boundary</code></h3>
 <ul>
 <li><a href="commands/drafting_boundary.html"><code>drafting_boundary</code></a>: Makes the boundary of the area around each point, one undo step: the smallest area closed by lines, arcs, circles, polylines, ellipses and splines (regions too) that holds the point, as Hatch finds…</li></ul>
-<h3 id="2d-drafting--drafting_region">2D drafting › <code>drafting_region</code></h3>
+<h3 id="2d-drafting--drafting-regions--drafting_region">2D drafting › Drafting regions › <code>drafting_region</code></h3>
 <ul>
 <li><a href="commands/drafting_region.html"><code>drafting_region</code></a>: Makes regions of closed objects, one undo step: each closed polyline, circle, full ellipse and closed spline, and each chain of lines, arcs, open polylines, elliptical arcs and open splines meeting…</li></ul>
-<h3 id="2d-drafting--drafting_region_boolean">2D drafting › <code>drafting_region_boolean</code></h3>
+<h3 id="2d-drafting--drafting-regions--drafting_region_boolean">2D drafting › Drafting regions › <code>drafting_region_boolean</code></h3>
 <ul>
 <li><a href="commands/drafting_region_boolean.html"><code>drafting_region_boolean</code></a>: Unites, subtracts or intersects regions, one undo step, also regions that touch or overlap along edges: the result goes into the first region of handles (its handle and properties), the others are…</li></ul>
-<h3 id="2d-drafting--drafting_clip_image">2D drafting › <code>drafting_clip_image</code></h3>
+<h3 id="2d-drafting--images-and-pdf-underlays--drafting_clip_image">2D drafting › Images and PDF underlays › <code>drafting_clip_image</code></h3>
 <ul>
 <li><a href="commands/drafting_clip_image.html"><code>drafting_clip_image</code></a>: Clips an image or a PDF underlay of a drawing's 2D drafting, one undo step: op new gives a new boundary (points: two opposite corners of a rectangle, or a polygon of three points or more, in the…</li></ul>
-<h3 id="2d-drafting--drafting_adjust_image">2D drafting › <code>drafting_adjust_image</code></h3>
+<h3 id="2d-drafting--images-and-pdf-underlays--drafting_adjust_image">2D drafting › Images and PDF underlays › <code>drafting_adjust_image</code></h3>
 <ul>
 <li><a href="commands/drafting_adjust_image.html"><code>drafting_adjust_image</code></a>: Adjusts images and PDF underlays of a drawing's 2D drafting, one undo step; what is left out is kept.</li></ul>
-<h3 id="2d-drafting--drafting_underlay_layer-drafting_detach_image-drafting_image_settings">2D drafting › <code>drafting_underlay_layer</code>, <code>drafting_detach_image</code>, <code>drafting_image_settings</code></h3>
+<h3 id="2d-drafting--images-and-pdf-underlays--drafting_underlay_layer-drafting_detach_image-drafting_image_settings">2D drafting › Images and PDF underlays › <code>drafting_underlay_layer</code>, <code>drafting_detach_image</code>, <code>drafting_image_settings</code></h3>
 <ul>
 <li><a href="commands/drafting_underlay_layer.html"><code>drafting_underlay_layer</code></a>: Turns a layer of a PDF underlay's page on or off, one undo step; the page's layers: drafting_images.</li>
 <li><a href="commands/drafting_detach_image.html"><code>drafting_detach_image</code></a>: Detaches an image file or a PDF page from a drawing's 2D drafting, one undo step: its definition and every image or underlay of it in the spaces and blocks go.</li>
 <li><a href="commands/drafting_image_settings.html"><code>drafting_image_settings</code></a>: Sets a drawing's image settings, one undo step: image_frame (IMAGEFRAME) 0 draws no frames, 1 frames shown and plotted, 2 shown and not plotted; underlay_snaps (PDFOSNAP) lets the object snaps find…</li></ul>
-<h3 id="2d-drafting--drafting_edit_spline">2D drafting › <code>drafting_edit_spline</code></h3>
+<h3 id="2d-drafting--edit-spline--drafting_edit_spline">2D drafting › Edit Spline › <code>drafting_edit_spline</code></h3>
 <ul>
 <li><a href="commands/drafting_edit_spline.html"><code>drafting_edit_spline</code></a>: Makes one change of a 2D drafting spline (Edit Spline), one undo step.</li></ul>
-<h3 id="2d-drafting--drafting_edit_polyline">2D drafting › <code>drafting_edit_polyline</code></h3>
+<h3 id="2d-drafting--edit-polyline--drafting_edit_polyline">2D drafting › Edit Polyline › <code>drafting_edit_polyline</code></h3>
 <ul>
 <li><a href="commands/drafting_edit_polyline.html"><code>drafting_edit_polyline</code></a>: Edits 2D drafting polylines as the command line's Edit Polyline does, one undo step: close, open, join (objects joined end to end, gaps up to fuzz closed by join_type), width (every segment's), fit…</li></ul>
-<h3 id="2d-drafting--drafting_plot_style_mode">2D drafting › <code>drafting_plot_style_mode</code></h3>
+<h3 id="2d-drafting--plot-style-tables-and-named-plot-styles--drafting_plot_style_mode">2D drafting › Plot style tables and named plot styles › <code>drafting_plot_style_mode</code></h3>
 <ul>
 <li><a href="commands/drafting_plot_style_mode.html"><code>drafting_plot_style_mode</code></a>: Converts a drawing's plot styles, in one undo step.</li></ul>
-<h3 id="2d-drafting--drafting_current_plot_style">2D drafting › <code>drafting_current_plot_style</code></h3>
+<h3 id="2d-drafting--plot-style-tables-and-named-plot-styles--drafting_current_plot_style">2D drafting › Plot style tables and named plot styles › <code>drafting_current_plot_style</code></h3>
 <ul>
 <li><a href="commands/drafting_current_plot_style.html"><code>drafting_current_plot_style</code></a>: Sets the plot style new objects of a drawing of named plot styles take (CPLOTSTYLE), in one undo step: ByLayer, ByBlock or a named style (added to the drawing's names when it lacks it).</li></ul>
-<h3 id="2d-drafting--drafting_clip_xref">2D drafting › <code>drafting_clip_xref</code></h3>
+<h3 id="2d-drafting--references-clipped-opened-and-edited--drafting_clip_xref">2D drafting › References clipped, opened and edited › <code>drafting_clip_xref</code></h3>
 <ul>
 <li><a href="commands/drafting_clip_xref.html"><code>drafting_clip_xref</code></a>: Clips a block reference or an external reference of a drawing's 2D drafting, one undo step: a new boundary (two points: a rectangle's corners; three or more: a polygon whose sides do not cross) in…</li></ul>
-<h3 id="2d-drafting--drafting_set_clip_frame">2D drafting › <code>drafting_set_clip_frame</code></h3>
+<h3 id="2d-drafting--references-clipped-opened-and-edited--drafting_set_clip_frame">2D drafting › References clipped, opened and edited › <code>drafting_set_clip_frame</code></h3>
 <ul>
 <li><a href="commands/drafting_set_clip_frame.html"><code>drafting_set_clip_frame</code></a>: Sets a drawing's clip frame, one undo step: whether the boundaries of clipped references are drawn, on the reference's layer: hidden (not shown), plotted (shown and plotted) or shown (shown, not…</li></ul>
-<h3 id="2d-drafting--drafting_edit_xref">2D drafting › <code>drafting_edit_xref</code></h3>
+<h3 id="2d-drafting--references-clipped-opened-and-edited--drafting_edit_xref">2D drafting › References clipped, opened and edited › <code>drafting_edit_xref</code></h3>
 <ul>
 <li><a href="commands/drafting_edit_xref.html"><code>drafting_edit_xref</code></a>: Opens an external reference of a drawing's 2D drafting for editing in place, one undo step: the reference is hidden and its entities copied into the space where it shows them as the working set;…</li></ul>
-<h3 id="2d-drafting--drafting_close_xref_edit">2D drafting › <code>drafting_close_xref_edit</code></h3>
+<h3 id="2d-drafting--references-clipped-opened-and-edited--drafting_close_xref_edit">2D drafting › References clipped, opened and edited › <code>drafting_close_xref_edit</code></h3>
 <ul>
 <li><a href="commands/drafting_close_xref_edit.html"><code>drafting_close_xref_edit</code></a>: Closes the external reference edited in place in a drawing's 2D drafting, one undo step. save false discards the changes and writes nothing.</li></ul>
-<h3 id="2d-drafting--2d-drafting-named-views--drafting_named_view">2D drafting › 2D drafting: named views › <code>drafting_named_view</code></h3>
+<h3 id="2d-drafting--drafting-named-views--drafting_named_view">2D drafting › Drafting named views › <code>drafting_named_view</code></h3>
 <ul>
 <li><a href="commands/drafting_named_view.html"><code>drafting_named_view</code></a>: Saves, edits or deletes a named view of a drawing's 2D drafting, one undo step: a window of the model space (or with sheet of that sheet's paper space, millimeters) saved under a name by its center…</li></ul>
-<h3 id="2d-drafting-what-new-entities-take-the-drawing-panels-defaults--drafting_set_variables">2D drafting: what new entities take, the drawing panel's defaults › <code>drafting_set_variables</code></h3>
+<h3 id="2d-drafting-defaults-of-new-entities--drafting_set_variables">2D drafting: defaults of new entities › <code>drafting_set_variables</code></h3>
 <ul>
 <li><a href="commands/drafting_set_variables.html"><code>drafting_set_variables</code></a>: Sets variables of a drawing's 2D drafting by name, each value typed and checked as the command line's Variable (setvar) takes it, in one undo step; one refused sets none.</li></ul>
 <h3 id="2d-drafting-the-model-space-on-a-sheet--drafting_add_viewport">2D drafting: the model space on a sheet › <code>drafting_add_viewport</code></h3>
@@ -1112,18 +1125,21 @@
 <ul>
 <li><a href="commands/override_mass_properties.html"><code>override_mass_properties</code></a>: Overrides the mass properties of a body, a placed component's definition or one occurrence with measured values: the mass, and optionally the center of mass and the moments of inertia, independent of…</li>
 <li><a href="commands/restore_mass_properties.html"><code>restore_mass_properties</code></a>: Takes the mass override of a body, a component's definition or an occurrence away (Restore Automatic): the calculated values from the current geometry and materials, or an override above it, count…</li></ul>
-<h3 id="cam-v-carves-whole-sketches-typed-text-and-letters">CAM: V-Carve's whole sketches, typed text and letters</h3>
+<h3 id="cam-v-carves-sketches-and-text">CAM: V-Carve's sketches and text</h3>
 <ul>
 <li><a href="commands/cam_operation_text_to_sketch.html"><code>cam_operation_text_to_sketch</code></a>: Edit as Sketch of a V-Carve's typed text: makes the operation's typed text a sketch of its own in the design's root, on the work plane at the text's height (a text along an edge or curve along a…</li></ul>
-<h3 id="hidden-lines-and-center-marks-in-drawing-views">Hidden lines and center marks in drawing views</h3>
+<h3 id="hidden-lines-and-center-marks">Hidden lines and center marks</h3>
 <ul>
 <li><a href="commands/show_drawing_lines.html"><code>show_drawing_lines</code></a>: Show All Lines: every line a view's choices leave out (edit_drawing_line's shown false) drawn again, one undo step; nothing to show changes nothing.</li>
 <li><a href="commands/hide_drawing_center_mark.html"><code>hide_drawing_center_mark</code></a>: Hides one automatic center mark or centerline of a view, kept by the model's name of its circle's edge or its round face so it stays hidden when the model changes and while Center Marks is off.</li>
 <li><a href="commands/show_drawing_center_marks.html"><code>show_drawing_center_marks</code></a>: Show All Center Marks: the automatic center marks and centerlines of a view hidden one by one drawn again, one undo step; none hidden changes nothing.</li></ul>
+<h3 id="wing-parts">Wing parts</h3>
+<ul>
+<li><a href="commands/nest_wing_production.html"><code>nest_wing_production</code></a>: Nests the flat parts of a Wing Structure on sheets, one nest for each material, thickness and grain, named by them; the grain runs along the sheet's width.</li></ul>
 <h3 id="moving-and-copying-3d-sketch-geometry">Moving and copying 3D sketch geometry</h3>
 <ul>
 <li><a href="commands/sketch3d.move.html"><code>sketch3d.move</code></a>: Moves, turns or copies points and curves once, rigidly; the relations are kept.</li></ul>
-<h3 id="simulation-studies-parameters-kept-results-and-ranges">Simulation studies: parameters, kept results and ranges</h3>
+<h3 id="simulation-parameters-and-kept-results">Simulation: parameters and kept results</h3>
 <ul>
 <li><a href="commands/set_simulation_parameters.html"><code>set_simulation_parameters</code></a>: Sets the design's parameters a flow study lists, in place of those it has.</li>
 <li><a href="commands/change_simulation_parameters.html"><code>change_simulation_parameters</code></a>: Changes parameters a flow study lists: the ordinary parameter edit, so the design itself changes and the study's results are out of date.</li>
@@ -1132,7 +1148,7 @@
 <li><a href="commands/delete_simulation_result.html"><code>delete_simulation_result</code></a>: Deletes a kept result of a flow study.</li>
 <li><a href="commands/use_simulation_values.html"><code>use_simulation_values</code></a>: Puts the parameters' values of a kept result, or of a step of the study's last range, back into the design.</li>
 <li><a href="commands/solve_simulation_range.html"><code>solve_simulation_range</code></a>: Solves a flow study over a range of one or two of the parameters it lists, on a copy of the design: the design, its undo history and the study's present result stay as they are.</li></ul>
-<h3 id="simulation-studies-load-cases-forces-by-geometry-reactions-and-the-mesh-before-the-solve">Simulation studies: load cases, forces by geometry, reactions and the mesh before the solve</h3>
+<h3 id="simulation-load-cases-forces-and-reactions">Simulation: load cases, forces and reactions</h3>
 <ul>
 <li><a href="commands/mesh_simulation_study.html"><code>mesh_simulation_study</code></a>: Meshes a simulation study's bodies without solving it, so that the mesh can be looked at first (simulation_mesh); solve_simulation_study then uses this mesh as long as the bodies, their places and…</li></ul>
 <h3 id="the-symbol-library">The Symbol Library</h3>
@@ -1174,6 +1190,24 @@
 <h3 id="assembly-instructions">Assembly instructions</h3>
 <ul>
 <li><a href="commands/add_assembly_instructions.html"><code>add_assembly_instructions</code></a>: Makes a drawing of assembly instructions of an explode view in one undo step: a cover (the design assembled and its name), parts pages (each different component once with picture, name, Bill of…</li></ul>
+<h3 id="propeller-a-hub-and-equal-blades--station-commands">Propeller: a hub and equal blades › Station commands</h3>
+<ul>
+<li><a href="commands/add_propeller_station.html"><code>add_propeller_station</code></a>: Puts a station into a Propeller's blade, in its place from the hub outward, as one undo step; the other stations keep their ids and parameters.</li>
+<li><a href="commands/edit_propeller_station.html"><code>edit_propeller_station</code></a>: Changes fields of one station of a Propeller's blade as one undo step. changes takes the station's fields: name, radius or radius_ratio (one takes the other's place), section (its own fields that…</li>
+<li><a href="commands/remove_propeller_stations.html"><code>remove_propeller_stations</code></a>: Takes stations out of a Propeller's blade as one undo step; two or more must stay, the last one an airfoil.</li></ul>
+<h3 id="solids-that-are-plates-detect_sheet_parts-and-convert_sheet_parts">Solids that are plates: detect_sheet_parts and convert_sheet_parts</h3>
+<ul>
+<li><a href="commands/convert_sheet_parts.html"><code>convert_sheet_parts</code></a>: Convert Solids to Sheet Parts: a Convert to Sheet Metal step for each given solid that is a plate, in its own component, with that component's Sheet Rules of the same thickness or new ones that…</li></ul>
+<h3 id="saw-plans-plan_saw_cuts-saw_plan-and-search_saw_savings">Saw plans: plan_saw_cuts, saw_plan and search_saw_savings</h3>
+<ul>
+<li><a href="commands/plan_saw_cuts.html"><code>plan_saw_cuts</code></a>: A saw plan: rectangular sheet parts cut from sheets with straight cuts from edge to edge, for a table or panel saw, on the fewest sheets; then the largest useful piece is left over in one, with the…</li>
+<li><a href="commands/search_saw_savings.html"><code>search_saw_savings</code></a>: Tries a length parameter's values and tells how many sheets the saw plan takes at each; the design and its undo history are as before afterwards.</li></ul>
+<h3 id="frame-plates">Frame plates</h3>
+<ul>
+<li><a href="commands/build_frame_plate.html"><code>build_frame_plate</code></a>: Puts plates on the members of a steel frame (profiles and tubes cut to length), each a component of its own in its member's material that follows its members: a base plate on a free end, end plates…</li></ul>
+<h3 id="all-welds-of-a-frame">All welds of a frame</h3>
+<ul>
+<li><a href="commands/build_weld_frame.html"><code>build_weld_frame</code></a>: Welds a frame at once: a Weld feature where two of its members, base, end and splice plates, gussets and end caps meet, a fillet in a corner and a groove where both end flush, in one folded timeline group.</li></ul>
 <h3 id="print-profiles--import-from-a-slicer">Print profiles › Import from a slicer</h3>
 <ul>
 <li><a href="commands/import_print_profile.html"><code>import_print_profile</code></a>: <code>import_print_profile</code> reads a slicer's settings, never its geometry:</li>
@@ -1273,14 +1307,14 @@
 <h3 id="component-libraries--library-parts">Component libraries › Library parts</h3>
 <ul>
 <li><a href="queries/library_parts.html"><code>library_parts</code></a>: Lists the components inserted from component libraries with their library records, versions and occurrences.</li>
-<li><a href="queries/installed_libraries.html"><code>installed_libraries</code></a>: Lists the component libraries on this computer, each at its newest version, with their components and whether each is configurable (its options, published parameters and rows): what insert_component's library can name.</li></ul>
+<li><a href="queries/installed_libraries.html"><code>installed_libraries</code></a>: Lists the component libraries on this computer, each at its newest version, with its component counts by category; with a search, a library or a category the components in pages, with options and…</li></ul>
 <h3 id="component-libraries--the-parts-list">Component libraries › The parts list</h3>
 <ul>
 <li><a href="queries/parts_list.html"><code>parts_list</code></a>: Lists the components with their designations, quantities and library details: the rows of the Parts List.</li></ul>
 <h3 id="assembly-constraints--constraint-set-commands-and-queries-1">Assembly constraints › Constraint set commands and queries</h3>
 <ul>
 <li><a href="queries/constraint_row.html"><code>constraint_row</code></a>: Tells what kinds of geometry two references are, which assembly constraint types fit them, the likeliest first, and their current offset, angle and twist.</li></ul>
-<h3 id="moving-features-and-occurrences-between-components--moving-features-into-components-1">Moving features and occurrences between components › Moving features into components</h3>
+<h3 id="moving-items-between-components--moving-features-into-components-1">Moving items between components › Moving features into components</h3>
 <ul>
 <li><a href="queries/move_to_component.html"><code>move_to_component</code></a>: Tells what moving features into a component would do (the component, the bodies it would get and whether the design becomes a hybrid assembly), without changing anything.</li>
 <li><a href="queries/feature_references.html"><code>feature_references</code></a>: Lists the features a feature definition refers to and the components they are in.</li></ul>
@@ -1310,7 +1344,7 @@
 <li><a href="queries/policy.html"><code>policy</code></a>: Gives a component's design policy, its settings and preset, and for each setting the items that break it; it can report as if another policy were set.</li>
 <li><a href="queries/policies.html"><code>policies</code></a>: Lists the design policy of every component and how many items break each.</li>
 <li><a href="queries/sketch_supports.html"><code>sketch_supports</code></a>: Tells which components' faces and planes a component's next sketch may not be attached to under the design policies, and why.</li></ul>
-<h3 id="moving-features-and-occurrences-between-components--moving-an-occurrence-to-another-parent-1">Moving features and occurrences between components › Moving an occurrence to another parent</h3>
+<h3 id="moving-items-between-components--moving-an-occurrence-to-another-parent-1">Moving items between components › Moving an occurrence to another parent</h3>
 <ul>
 <li><a href="queries/reparent_occurrence.html"><code>reparent_occurrence</code></a>: Tells what moving an occurrence to another parent would do (the occurrences that move with it and the joints and groups that hold them), without changing anything.</li></ul>
 <h3 id="visibility-and-display--selectable-bodies-sketches-and-occurrences-1">Visibility and display › Selectable bodies, sketches and occurrences</h3>
@@ -1323,7 +1357,7 @@
 <ul>
 <li><a href="queries/build_preview.html"><code>build_preview</code></a>: Tells what placing a BUILD part, a panel or a connection would make (its frame, length and ends), without changing anything.</li>
 <li><a href="queries/build_parts.html"><code>build_parts</code></a>: Lists the BUILD components with their roles, sources, designations, suppliers, lengths and ends.</li>
-<li><a href="queries/build_junctions.html"><code>build_junctions</code></a>: Lists where BUILD parts meet: each junction's kind and the ends that meet there.</li>
+<li><a href="queries/build_junctions.html"><code>build_junctions</code></a>: Lists where BUILD parts meet: each junction's kind, the ends that meet there and what connects them.</li>
 <li><a href="queries/build_cut_list.html"><code>build_cut_list</code></a>: Gives the cut list of the BUILD parts: identical pieces grouped with their lengths, ends and quantities, with the saw's kerf taken into account.</li>
 <li><a href="queries/build_end_meets.html"><code>build_end_meets</code></a>: Lists the ends of the BUILD profiles cut to length and what each end meets.</li>
 <li><a href="queries/build_host.html"><code>build_host</code></a>: Gives the BUILD host: the component new BUILD parts go into.</li></ul>
@@ -1339,7 +1373,7 @@
 <h3 id="motion-links--motion-link-commands-and-queries-1">Motion links › Motion link commands and queries</h3>
 <ul>
 <li><a href="queries/motion_link_offset.html"><code>motion_link_offset</code></a>: Gives the offset a motion link between two joints would take as built.</li></ul>
-<h3 id="moving-features-and-occurrences-between-components--body-transfers-body_transfer-1">Moving features and occurrences between components › Body transfers: body_transfer</h3>
+<h3 id="moving-items-between-components--body-transfers-body_transfer-1">Moving items between components › Body transfers: body_transfer</h3>
 <ul>
 <li><a href="queries/transfer_bodies.html"><code>transfer_bodies</code></a>: Tells where bodies can be transferred to: every placed component by its occurrence path, and why a component cannot take them.</li></ul>
 <h3 id="gears--gear-1">Gears › gear</h3>
@@ -1438,10 +1472,10 @@
 <ul>
 <li><a href="queries/cut_sheet.html"><code>cut_sheet</code></a>: Gives a cut sheet: the parts laid out on it with their counts and outlines, and its warnings.</li>
 <li><a href="queries/cut_sheet_cutting.html"><code>cut_sheet_cutting</code></a>: Gives the cutting paths of a cut sheet for a plasma torch: each part's loops moved by half the kerf, in the order they are cut.</li></ul>
-<h3 id="annotations-look-text-height-auto-colour-and-placement--annotation_text_height">Annotations' look: text height, Auto colour and placement › <code>annotation_text_height</code></h3>
+<h3 id="annotations-height-colour-and-placement--annotation_text_height">Annotations' height, colour and placement › <code>annotation_text_height</code></h3>
 <ul>
 <li><a href="queries/annotation_text_height.html"><code>annotation_text_height</code></a>: Gives the text height of annotations: the one set, the one in use and the automatic one, with the series of heights to choose from.</li></ul>
-<h3 id="clearance-holes-and-recesses-by-screw-size">Clearance holes and recesses by screw size</h3>
+<h3 id="clearance-holes-by-screw-size">Clearance holes by screw size</h3>
 <ul>
 <li><a href="queries/hole_sizes.html"><code>hole_sizes</code></a>: Lists the clearance holes and recesses for screw sizes, or for one size or thread.</li></ul>
 <h3 id="feature-inputs">Feature inputs</h3>
@@ -1462,7 +1496,7 @@
 <li><a href="queries/center_of_mass.html"><code>center_of_mass</code></a>: Gives the center of mass, mass and volume of the design's bodies, and how many of them have no material.</li></ul>
 <h3 id="properties--design-properties-1">Properties › Design properties</h3>
 <ul>
-<li><a href="queries/design_properties.html"><code>design_properties</code></a>: Gives the design's summary properties, such as its title, author and keywords, and its statistics, such as when it was created and last saved and how long it has been open and worked on.</li></ul>
+<li><a href="queries/design_properties.html"><code>design_properties</code></a>: Gives the design's component name, its summary properties, such as its title, author and keywords, and its statistics, such as when it was created and last saved and how long it has been open and worked on.</li></ul>
 <h3 id="comments-1">Comments</h3>
 <ul>
 <li><a href="queries/comments.html"><code>comments</code></a>: Lists the comments, or those with a status or on a target, with their targets and places.</li>
@@ -1494,7 +1528,7 @@
 <h3 id="design-review">Design review</h3>
 <ul>
 <li><a href="queries/design_review.html"><code>design_review</code></a>: Reviews the design against modeling and printing rules and lists the findings with their levels, messages and advice.</li></ul>
-<h3 id="narrow-gaps-between-bodies-printed-in-place">Narrow gaps between bodies printed in place</h3>
+<h3 id="narrow-print-in-place-gaps">Narrow print-in-place gaps</h3>
 <ul>
 <li><a href="queries/print_min_gap.html"><code>print_min_gap</code></a>: Finds the pairs of bodies printed in place that are closer than a gap and could fuse, with their closest points.</li></ul>
 <h3 id="filament-changes-at-print-heights-1">Filament changes at print heights</h3>
@@ -1614,8 +1648,9 @@
 <ul>
 <li><a href="queries/build_piping_choices.html"><code>build_piping_choices</code></a>: Tells which piping components of the libraries fit the choices and the picked end, with sizes, depth and angle steps.</li>
 <li><a href="queries/build_piping_ends.html"><code>build_piping_ends</code></a>: Lists the pipe ends of the design, each with its place, joint, size and whether something is joined to it.</li>
-<li><a href="queries/build_piping_part.html"><code>build_piping_part</code></a>: Gives a placed piping component's choices, angle, depth and length, as an edit starts from them.</li></ul>
-<h3 id="a-sketchs-region-as-a-profiles-section--a-connectors-fasteners-keep-clear-of-each-other">A sketch's region as a profile's section › A connector's fasteners keep clear of each other</h3>
+<li><a href="queries/build_piping_part.html"><code>build_piping_part</code></a>: Gives a placed piping component's choices, angle, depth and length, as an edit starts from them.</li>
+<li><a href="queries/build_piping_cells.html"><code>build_piping_cells</code></a>: Lists the placed piping components with the features each one's timeline cell holds: its joint, bound length, welds, fasteners and its component's own.</li></ul>
+<h3 id="a-sketchs-region-as-a-profiles-section--connector-fasteners-kept-clear">A sketch's region as a profile's section › Connector fasteners kept clear</h3>
 <ul>
 <li><a href="queries/build_clashes.html"><code>build_clashes</code></a>: Lists the nuts, screws and washers of the slot connectors that touch each other, their connector or other fasteners, with how far they overlap in mm.</li></ul>
 <h3 id="exploded-views--explode-view-commands-and-queries-1">Exploded views › Explode view commands and queries</h3>
@@ -1625,7 +1660,7 @@
 <h3 id="point-clouds--align-a-point-cloud-1">Point clouds › Align a point cloud</h3>
 <ul>
 <li><a href="queries/point_cloud_alignment.html"><code>point_cloud_alignment</code></a>: Tells where aligning a point cloud would move it, without moving it.</li></ul>
-<h3 id="cam-tool-shapes-holders-machine-tables-and-fixtures">CAM: tool shapes, holders, machine tables and fixtures</h3>
+<h3 id="cam-tool-shapes-holders-and-fixtures">CAM: tool shapes, holders and fixtures</h3>
 <ul>
 <li><a href="queries/cam_tool_shape.html"><code>cam_tool_shape</code></a>: Gives a CAM tool as it would be kept, with the outlines of a turning tool's insert and holder, or a milling tool's outline and its holder of the holder library.</li>
 <li><a href="queries/cam_lathe_code.html"><code>cam_lathe_code</code></a>: Reads the holder's or insert's code of a grooving, parting or threading tool (MGEHR 2020-3, 16ER AG60): width, size, hand, inside or outside, thread angle.</li>
@@ -1680,7 +1715,7 @@
 <h3 id="circuit-boards">Circuit boards</h3>
 <ul>
 <li><a href="queries/board_options.html"><code>board_options</code></a>: Gives the options a circuit board linked from its board file is read with: which holes are drilled, whether its copper and silkscreen are bodies, whether stand-ins come in for footprints without a…</li></ul>
-<h3 id="turn-threading-from-the-thread-table-and-the-picked-face">Turn Threading from the thread table and the picked face</h3>
+<h3 id="turn-threading-from-the-thread-table">Turn Threading from the thread table</h3>
 <ul>
 <li><a href="queries/cam_thread_standard.html"><code>cam_thread_standard</code></a>: Gives a standard thread's numbers for lathe threading, outside or in a bore: its form, pitch, diameters at both ends and the depth the toolpath takes, without changing the design.</li>
 <li><a href="queries/cam_turn_face.html"><code>cam_turn_face</code></a>: Gives where a face picked for lathe threading lies in a lathe setup's work coordinates: its start and end along the axis and its diameter, without changing the design.</li></ul>
@@ -1708,7 +1743,7 @@
 <h3 id="parameter-commands-and-queries--where-used-of-a-parameter">Parameter commands and queries › Where Used of a parameter</h3>
 <ul>
 <li><a href="queries/parameter_uses.html"><code>parameter_uses</code></a>: Lists every use of a parameter in the design: the dimensions and feature fields that refer to it directly or through other parameters' formulas, those formulas and its other stored uses, or the…</li></ul>
-<h3 id="simulation-studies-show-mesh-markers-and-the-report">Simulation studies: Show Mesh, markers and the report</h3>
+<h3 id="simulation-show-mesh-and-the-report">Simulation: Show Mesh and the report</h3>
 <ul>
 <li><a href="queries/simulation_mesh.html"><code>simulation_mesh</code></a>: Gives the outside of a solved study's mesh colored by the quality of its elements, with the element edges and the worst elements, for showing the mesh on the bodies.</li>
 <li><a href="queries/simulation_report.html"><code>simulation_report</code></a>: Gives a simulation study's report as an HTML page: its bodies, materials, supports, loads, contacts and mesh, and its results with reactions, probes and the convergence history.</li></ul>
@@ -1740,7 +1775,7 @@
 <h3 id="geometry-of-other-components--assembly-projections-and-freeze-projection-1">Geometry of other components › Assembly projections and Freeze Projection</h3>
 <ul>
 <li><a href="queries/assembly_projection_sources.html"><code>assembly_projection_sources</code></a>: Gives, in an assembly, the current curves of the sources that a design's assembly projections were made from, in the design's coordinates, or why each cannot be given; update_assembly_projections takes them.</li></ul>
-<h3 id="queries--the-features-that-insert-move-or-join-picks">Queries › The features that insert, move or join picks</h3>
+<h3 id="queries--features-that-insert-move-or-join">Queries › Features that insert, move or join</h3>
 <ul>
 <li><a href="queries/placement_features.html"><code>placement_features</code></a>: Lists, in timeline order, the features that insert, move or join the given occurrences and bodies: what made, links or patterns an occurrence, Move/Copy and Capture Position of it or of the body,…</li></ul>
 <h3 id="import-and-export--saving-an-assembly-as-a-single-body">Import and export › Saving an assembly as a single body</h3>
@@ -1769,22 +1804,22 @@
 <li><a href="queries/body_timeline.html"><code>body_timeline</code></a>: Lists the timeline steps of one body's history in order: the step that made it, the later steps that may change it, the step that moved it into a component, and what those steps use, across…</li></ul>
 <h3 id="queries--copy_bodies">Queries › copy_bodies</h3>
 <ul>
-<li><a href="queries/copy_bodies.html"><code>copy_bodies</code></a>: Copies bodies and the visible bodies of occurrences as they are placed now, each with its shape data, name, material and appearances, for the paste_bodies command of this design or another.</li></ul>
+<li><a href="queries/copy_bodies.html"><code>copy_bodies</code></a>: Copies bodies and the visible bodies of occurrences as they are placed now, each with its shape data, name, material, appearances, the filament materials of its painted faces, grain direction and…</li></ul>
 <h3 id="mount-component-1">Mount Component</h3>
 <ul>
-<li><a href="queries/build_mount_preview.html"><code>build_mount_preview</code></a>: Previews mounting a component on a BUILD profile's side: where it goes, each hole the profile gets with its size, depth and screw length, and the warnings, without changing the design.</li>
+<li><a href="queries/build_mount_preview.html"><code>build_mount_preview</code></a>: Previews mounting a component on a BUILD profile's side or a flat face of a solid body: where it goes and how far from which edges, the holes there it fits, each hole made with its size, depth and…</li>
 <li><a href="queries/build_mount_holes.html"><code>build_mount_holes</code></a>: Lists the holes of a component's mount face with their centers and diameters (with like, those of a picked hole's size) and tells whether the component has its mount setup.</li>
-<li><a href="queries/build_mounts.html"><code>build_mounts</code></a>: Lists the mounted components with how each is mounted, which operation made it with others and whether its holes are out of date because a later step moved it.</li></ul>
-<h3 id="simulation-studies-what-is-drawn-over-the-results">Simulation studies: what is drawn over the results</h3>
+<li><a href="queries/build_mounts.html"><code>build_mounts</code></a>: Lists the mounted components with how each is mounted (on a profile's side or a flat face, where its holes are made), which operation made it with others and whether its holes are out of date because…</li></ul>
+<h3 id="simulation-what-is-drawn-over-results">Simulation: what is drawn over results</h3>
 <ul>
 <li><a href="queries/simulation_glyphs.html"><code>simulation_glyphs</code></a>: Gives where a simulation study's supports, loads and contacts are drawn on its bodies: their faces' triangles, edges and vertices, the supports' symbols with the surface's outward normal, and the…</li></ul>
-<h3 id="simulation-studies-results-on-the-reference-meshes-and-meshing-time">Simulation studies: results on the reference meshes and meshing time</h3>
+<h3 id="simulation-reference-meshes-and-meshing-time">Simulation: reference meshes and meshing time</h3>
 <ul>
 <li><a href="queries/simulation_mesh_body.html"><code>simulation_mesh_body</code></a>: Meshes one body with the analysis mesher and gives the mesh's checks: nodes and elements, its volume against the body's, how far boundary nodes lie from their faces, faces lost, and the elements'…</li></ul>
 <h3 id="mount-component-a-shaft-into-a-hole-1">Mount Component: a shaft into a hole</h3>
 <ul>
 <li><a href="queries/build_mount_shaft_preview.html"><code>build_mount_shaft_preview</code></a>: Previews mounting a component as a shaft into a hole: where it goes, the shaft's and the hole's diameters, the depth and the fit warnings, without changing the design.</li></ul>
-<h3 id="design-policy--a-projects-design-policy-and-own-presets">Design policy › A project's design policy and own presets</h3>
+<h3 id="design-policy--a-projects-policy-and-presets">Design policy › A project's policy and presets</h3>
 <ul>
 <li><a href="queries/project_policy.html"><code>project_policy</code></a>: Gives the design policy of the project the design is in, soft or enforced with its allowed presets, and whether the design's Root matches it.</li></ul>
 <h3 id="shaded-drawing-views--the-nearest-face-in-front">Shaded drawing views › The nearest face in front</h3>
@@ -1796,70 +1831,70 @@
 <h3 id="movement-levels-of-components">Movement levels of components</h3>
 <ul>
 <li><a href="queries/movement_level.html"><code>movement_level</code></a>: Gives the window's movement level (play, joints or full), the root's design-policy movement and the highest level that policy allows.</li></ul>
-<h3 id="2d-drafting--drafting_pick">2D drafting › <code>drafting_pick</code></h3>
+<h3 id="2d-drafting--model-space-and-paper-spaces--drafting_pick">2D drafting › Model space and paper spaces › <code>drafting_pick</code></h3>
 <ul>
 <li><a href="queries/drafting_pick.html"><code>drafting_pick</code></a>: Gives the 2D drafting entity of a drawing's model space, or of a sheet's paper space, nearest to a point within a tolerance, with its distance: only one of given types if asked, a dimension found on…</li></ul>
-<h3 id="2d-drafting--drafting_query">2D drafting › <code>drafting_query</code></h3>
+<h3 id="2d-drafting--model-space-and-paper-spaces--drafting_query">2D drafting › Model space and paper spaces › <code>drafting_query</code></h3>
 <ul>
 <li><a href="queries/drafting_query.html"><code>drafting_query</code></a>: Lists the 2D drafting entities of a drawing's model space, or of a sheet's paper space, inside a window, or with crossing also those it crosses, as the design file keeps them: only those of given…</li></ul>
-<h3 id="2d-drafting--drafting_commands">2D drafting › <code>drafting_commands</code></h3>
+<h3 id="2d-drafting--the-command-line-as-a-json-command--drafting_commands">2D drafting › The command line as a JSON command › <code>drafting_commands</code></h3>
 <ul>
 <li><a href="queries/drafting_commands.html"><code>drafting_commands</code></a>: Lists the drafting command line's commands with their ids, names and aliases, the running one and the last one started, which Enter repeats, and the session's command history (its last 1000 lines of prompts and answers).</li></ul>
-<h3 id="2d-drafting--drafting_snap">2D drafting › <code>drafting_snap</code></h3>
+<h3 id="2d-drafting--snaps-and-tracking--drafting_snap">2D drafting › Snaps and tracking › <code>drafting_snap</code></h3>
 <ul>
 <li><a href="queries/drafting_snap.html"><code>drafting_snap</code></a>: Gives where a click at a point lands in a drawing's model space or a sheet's paper space: the object snap (endpoint, intersection, …) or the guide (polar, ortho, tracking, grid) that holds it, with…</li></ul>
-<h3 id="2d-drafting--drafting_layers">2D drafting › <code>drafting_layers</code></h3>
+<h3 id="2d-drafting--layers-line-types-and-the-properties-palette--drafting_layers">2D drafting › Layers, line types and the Properties palette › <code>drafting_layers</code></h3>
 <ul>
 <li><a href="queries/drafting_layers.html"><code>drafting_layers</code></a>: Lists a drawing's 2D drafting layers with their colors, line types, line weights, transparency, states and entity counts, the current layer, the saved layer states, the loaded and loadable line…</li></ul>
-<h3 id="2d-drafting--drafting_properties">2D drafting › <code>drafting_properties</code></h3>
+<h3 id="2d-drafting--layers-line-types-and-the-properties-palette--drafting_properties">2D drafting › Layers, line types and the Properties palette › <code>drafting_properties</code></h3>
 <ul>
 <li><a href="queries/drafting_properties.html"><code>drafting_properties</code></a>: Gives the properties 2D drafting entities share (layer, color, line type, line weight, line type scale, transparency; null where they differ) and, for one entity, its own geometry values as the…</li></ul>
-<h3 id="2d-drafting--drafting_view">2D drafting › <code>drafting_view</code></h3>
+<h3 id="2d-drafting--the-drafting-view--drafting_view">2D drafting › The drafting view › <code>drafting_view</code></h3>
 <ul>
 <li><a href="queries/drafting_view.html"><code>drafting_view</code></a>: Gives what a window of a drawing's model space, a sheet's paper space or a model space viewport shows at a pixel size, tessellated, as tiles by chunk token, leaving out the tiles of the chunks the…</li></ul>
-<h3 id="2d-drafting--drafting_selection">2D drafting › <code>drafting_selection</code></h3>
+<h3 id="2d-drafting--selection-and-grips--drafting_selection">2D drafting › Selection and grips › <code>drafting_selection</code></h3>
 <ul>
 <li><a href="queries/drafting_selection.html"><code>drafting_selection</code></a>: Gives the selection of a drawing's model space or a sheet's paper space (count, handles, previous, whether a running command asks for it), the selected entities' grips (up to 100 entities) and, for a…</li></ul>
-<h3 id="2d-drafting--drafting_text_styles">2D drafting › <code>drafting_text_styles</code></h3>
+<h3 id="2d-drafting--texts-multileaders-tables-and-text-styles--drafting_text_styles">2D drafting › Texts, multileaders, tables and text styles › <code>drafting_text_styles</code></h3>
 <ul>
 <li><a href="queries/drafting_text_styles.html"><code>drafting_text_styles</code></a>: Lists a drawing's 2D drafting text styles with their fonts and font kinds, fixed heights, width factors, oblique angles and mirroring, and the current style new texts are written in.</li></ul>
-<h3 id="2d-drafting--drafting_blocks">2D drafting › <code>drafting_blocks</code></h3>
+<h3 id="2d-drafting--blocks--drafting_blocks">2D drafting › Blocks › <code>drafting_blocks</code></h3>
 <ul>
 <li><a href="queries/drafting_blocks.html"><code>drafting_blocks</code></a>: Lists a drawing's 2D drafting blocks: each one's name, handle, base point, description, entity count, attribute definitions (tag, prompt, default, invisible, constant) and the blocks it holds…</li></ul>
-<h3 id="2d-drafting--drafting_copy">2D drafting › <code>drafting_copy</code></h3>
+<h3 id="2d-drafting--the-command-lines-clipboard--drafting_copy">2D drafting › The command line's clipboard › <code>drafting_copy</code></h3>
 <ul>
 <li><a href="queries/drafting_copy.html"><code>drafting_copy</code></a>: Copies 2D drafting entities of a drawing's model space, or of a sheet's paper space, with a base point and the layers, styles and blocks they need, as a clip that drafting_paste pastes into any drawing of any design.</li></ul>
-<h3 id="2d-drafting--drafting_scales">2D drafting › <code>drafting_scales</code></h3>
+<h3 id="2d-drafting--annotation-scaling--drafting_scales">2D drafting › Annotation scaling › <code>drafting_scales</code></h3>
 <ul>
 <li><a href="queries/drafting_scales.html"><code>drafting_scales</code></a>: Lists a drawing's annotation scales (name, paper and drawing units, factor) and its current annotation scale, from which annotative text, dimensions, leaders, hatches and block references take the…</li></ul>
-<h3 id="2d-drafting--drafting_fonts">2D drafting › <code>drafting_fonts</code></h3>
+<h3 id="2d-drafting--shape-fonts-and-their-substitution--drafting_fonts">2D drafting › Shape fonts and their substitution › <code>drafting_fonts</code></h3>
 <ul>
 <li><a href="queries/drafting_fonts.html"><code>drafting_fonts</code></a>: Lists the shape fonts a drawing's text styles and line types name, where each comes from (found, the user's font map, an alternative, the default font, or missing) and every substitution among them with its count.</li></ul>
-<h3 id="2d-drafting--drafting_plot_setup">2D drafting › <code>drafting_plot_setup</code></h3>
+<h3 id="2d-drafting--plotting--drafting_plot_setup">2D drafting › Plotting › <code>drafting_plot_setup</code></h3>
 <ul>
 <li><a href="queries/drafting_plot_setup.html"><code>drafting_plot_setup</code></a>: Gives each sheet's plot settings (plot style table, plot styles, line weights, paper, fit, quarter turns, display) with its paper, the file's page setups, the plot style tables, whether plot styles…</li></ul>
-<h3 id="2d-drafting--drafting_dim_styles">2D drafting › <code>drafting_dim_styles</code></h3>
+<h3 id="2d-drafting--a-dimension-styles-own-variables--drafting_dim_styles">2D drafting › A dimension style's own variables › <code>drafting_dim_styles</code></h3>
 <ul>
 <li><a href="queries/drafting_dim_styles.html"><code>drafting_dim_styles</code></a>: Lists a drawing's 2D drafting dimension styles, each with the dimension variables its dimensions are drawn with by their DXF names (DIMTXT, DIMDEC, DIMTOL, DIMTP, DIMTM, DIMLIM, DIMTDEC and the…</li></ul>
-<h3 id="2d-drafting--drafting_constraints">2D drafting › <code>drafting_constraints</code></h3>
+<h3 id="2d-drafting--drafting-constraints--drafting_constraints">2D drafting › Drafting constraints › <code>drafting_constraints</code></h3>
 <ul>
 <li><a href="queries/drafting_constraints.html"><code>drafting_constraints</code></a>: Lists the constraints of a drawing's 2D drafting space (or of the groups of the entities given) with the parts they hold and dimensional ones' names, expressions and values, and how each group…</li></ul>
-<h3 id="2d-drafting--drafting_clip_outline">2D drafting › <code>drafting_clip_outline</code></h3>
+<h3 id="2d-drafting--sketch-interop--drafting_clip_outline">2D drafting › Sketch interop › <code>drafting_clip_outline</code></h3>
 <ul>
 <li><a href="queries/drafting_clip_outline.html"><code>drafting_clip_outline</code></a>: Gives what a 2D sketch takes of a drafting clip, in millimeters: its base point, its curves and texts as polylines and its lone points, those it takes as construction geometry apart, for a Paste…</li></ul>
-<h3 id="2d-drafting--drafting_dynamic_blocks">2D drafting › <code>drafting_dynamic_blocks</code></h3>
+<h3 id="2d-drafting--dynamic-blocks-and-external-references--drafting_dynamic_blocks">2D drafting › Dynamic blocks and external references › <code>drafting_dynamic_blocks</code></h3>
 <ul>
 <li><a href="queries/drafting_dynamic_blocks.html"><code>drafting_dynamic_blocks</code></a>: Lists a drawing's 2D drafting dynamic blocks: their nodes, the parameters (kind, name, label, value list) and actions MitCad decodes, the visibility states with the entities each shows, and for the…</li></ul>
-<h3 id="2d-drafting--drafting_purgeable">2D drafting › <code>drafting_purgeable</code></h3>
+<h3 id="2d-drafting--purge-audit-and-overkill--drafting_purgeable">2D drafting › Purge, audit and overkill › <code>drafting_purgeable</code></h3>
 <ul>
 <li><a href="queries/drafting_purgeable.html"><code>drafting_purgeable</code></a>: Lists what a purge of every kind would remove from a drawing, round after round, the drawing left as it is: unused layers, line types, styles and blocks, empty groups, zero-length geometry and empty…</li></ul>
-<h3 id="2d-drafting--drafting_mtext_format">2D drafting › <code>drafting_mtext_format</code></h3>
+<h3 id="2d-drafting--rich-multiline-texts--drafting_mtext_format">2D drafting › Rich multiline texts › <code>drafting_mtext_format</code></h3>
 <ul>
 <li><a href="queries/drafting_mtext_format.html"><code>drafting_mtext_format</code></a>: Turns a multiline text's codes, as a command takes them, into paragraphs with their properties and spans with their formats, as the in-place editor shows them; reads no drawing.</li></ul>
-<h3 id="2d-drafting--drafting_mtext_codes">2D drafting › <code>drafting_mtext_codes</code></h3>
+<h3 id="2d-drafting--rich-multiline-texts--drafting_mtext_codes">2D drafting › Rich multiline texts › <code>drafting_mtext_codes</code></h3>
 <ul>
 <li><a href="queries/drafting_mtext_codes.html"><code>drafting_mtext_codes</code></a>: Turns paragraphs as drafting_mtext_format gives them back into the codes of a multiline text, as a command takes them; reads no drawing.</li></ul>
-<h3 id="2d-drafting--2d-drafting-named-views--drafting_named_views">2D drafting › 2D drafting: named views › <code>drafting_named_views</code></h3>
+<h3 id="2d-drafting--drafting-named-views--drafting_named_views">2D drafting › Drafting named views › <code>drafting_named_views</code></h3>
 <ul>
 <li><a href="queries/drafting_named_views.html"><code>drafting_named_views</code></a>: Lists a drawing's 2D drafting named views: each one's name, space (the model space or a sheet's paper space), middle, height, width and window, twist, saved UCS, category, description and layer…</li></ul>
 <h3 id="2d-drafting-live-previews-of-the-running-command--drafting_preview">2D drafting: live previews of the running command › <code>drafting_preview</code></h3>
@@ -1918,13 +1953,13 @@
 <ul>
 <li><a href="queries/mass_overrides.html"><code>mass_overrides</code></a>: Lists the design's mass property overrides: each body, component or occurrence with its measured mass and, where given, its center of mass and moments of inertia in its own coordinates.</li>
 <li><a href="queries/check_mass_properties.html"><code>check_mass_properties</code></a>: Tells what override_mass_properties would refuse of a mass, a center of mass and moments of inertia, each value by itself, in words.</li></ul>
-<h3 id="hidden-lines-and-center-marks-in-drawing-views-1">Hidden lines and center marks in drawing views</h3>
+<h3 id="hidden-lines-and-center-marks-1">Hidden lines and center marks</h3>
 <ul>
 <li><a href="queries/drawing_center_mark.html"><code>drawing_center_mark</code></a>: Tells which automatic center mark or centerline of a drawing view lies at a point on the sheet, named as the view keeps it hidden.</li></ul>
-<h3 id="asking-before-moving-components-off-assembly-constraints">Asking before moving components off assembly constraints</h3>
+<h3 id="asking-before-moves-off-constraints">Asking before moves off constraints</h3>
 <ul>
 <li><a href="queries/constraint_question.html"><code>constraint_question</code></a>: Gives whether the window asks before keeping a change that moves components off assembly constraints that hold now, and the constraint rows the last refused change would have moved off.</li></ul>
-<h3 id="2d-drafting-the-quick-select-and-image-adjust-dialogs--drafting_quick_select_choices-query">2D drafting: the Quick Select and Image Adjust dialogs › <code>drafting_quick_select_choices</code> query</h3>
+<h3 id="2d-drafting-quick-select-and-image-adjust--drafting_quick_select_choices-query">2D drafting: Quick Select and Image Adjust › <code>drafting_quick_select_choices</code> query</h3>
 <ul>
 <li><a href="queries/drafting_quick_select_choices.html"><code>drafting_quick_select_choices</code></a>: Gives what Quick Select offers in a drawing's model space or a sheet's paper space for the choices made so far: how many entities are selected, the object types there, the chosen type's properties,…</li></ul>
 <h3 id="surface-type-analysis">Surface type analysis</h3>
@@ -1939,43 +1974,43 @@
 <h3 id="shaft-grooves--shaft_groove_sizes">Shaft grooves › shaft_groove_sizes</h3>
 <ul>
 <li><a href="queries/shaft_groove_sizes.html"><code>shaft_groove_sizes</code></a>: Lists the retaining ring grooves and keyways the standards have for a shaft's or a bore's face, or for a diameter: each standard's sizes with their width, bottom diameter or depth, margin, key…</li></ul>
-<h3 id="simulation-studies-print-strength">Simulation studies: print strength</h3>
+<h3 id="simulation-print-strength">Simulation: print strength</h3>
 <ul>
 <li><a href="queries/simulation_print.html"><code>simulation_print</code></a>: Gives a print strength study's print values, each with where it comes from (the study, the body's print settings or print orientation), the shear strength along the layers, its materials, what is…</li></ul>
-<h3 id="simulation-studies-propeller-performance">Simulation studies: propeller performance</h3>
+<h3 id="simulation-propeller-performance">Simulation: propeller performance</h3>
 <ul>
 <li><a href="queries/simulation_blade.html"><code>simulation_blade</code></a>: Gives the blades MitCad finds on a propeller study's bodies, before any solve: their count, the diameter, where the blades begin, the axis and the direction of rotation, and by radius the chord, the…</li></ul>
-<h3 id="simulation-studies-airflow">Simulation studies: airflow</h3>
+<h3 id="simulation-airflow">Simulation: airflow</h3>
 <ul>
 <li><a href="queries/simulation_airflow_estimate.html"><code>simulation_airflow_estimate</code></a>: Tells what solving an external flow study (kind airflow) will take before it is solved: its cells and their size, the memory, the time and the device, the Reynolds and Mach numbers, and whether the…</li>
 <li><a href="queries/simulation_flow_lines.html"><code>simulation_flow_lines</code></a>: Gives streamlines of a solved external flow or cooling study for drawing: the paths the fluid takes past the bodies, with its speed and the time at each point, spread over the bodies or around a point.</li>
 <li><a href="queries/simulation_vortices.html"><code>simulation_vortices</code></a>: Gives the vortices of a solved external flow study as surfaces for drawing, colored by the flow's speed, at a strength.</li></ul>
-<h3 id="simulation-studies-cooling-1">Simulation studies: cooling</h3>
+<h3 id="simulation-cooling-1">Simulation: cooling</h3>
 <ul>
 <li><a href="queries/simulation_cooling_estimate.html"><code>simulation_cooling_estimate</code></a>: Tells what solving a cooling study will take before it is solved: its cells and their size, the memory, the time and the device, about how warm the bodies get, and in words what the cells are too large to show.</li></ul>
-<h3 id="simulation-studies-pump-performance">Simulation studies: pump performance</h3>
+<h3 id="simulation-pump-performance">Simulation: pump performance</h3>
 <ul>
 <li><a href="queries/simulation_impeller.html"><code>simulation_impeller</code></a>: Gives the impeller MitCad reads off a pump study's bodies, before any solve: its blade count, axis and direction of rotation, whether it has a shroud, the blades' diameter, width, angle and thickness…</li></ul>
-<h3 id="simulation-studies-aerodynamics-of-an-aircraft">Simulation studies: aerodynamics of an aircraft</h3>
+<h3 id="simulation-aerodynamics-of-an-aircraft">Simulation: aerodynamics of an aircraft</h3>
 <ul>
 <li><a href="queries/simulation_surfaces.html"><code>simulation_surfaces</code></a>: Gives the aircraft MitCad finds on an aircraft study's bodies, before any solve: its axes, each wing, tailplane and fin with its measures, sections and twist, the control surfaces with their ends and…</li></ul>
-<h3 id="simulation-studies-test-flight">Simulation studies: test flight</h3>
+<h3 id="simulation-test-flight">Simulation: test flight</h3>
 <ul>
 <li><a href="queries/simulation_flight.html"><code>simulation_flight</code></a>: Flies the aircraft of an aircraft study by control inputs over time (elevator, ailerons, rudder, throttle) and gives its states (place, attitude, speed, height, angle of attack), the stalls and the…</li>
 <li><a href="queries/simulation_flight_modes.html"><code>simulation_flight_modes</code></a>: Gives the steady flight of an aircraft study's aircraft (speed, angle of attack, elevator, glide angle, how far the neutral point is behind the center of gravity) and its own motions about it: each…</li></ul>
-<h3 id="simulation-studies-an-aircrafts-air-forces-in-any-flight">Simulation studies: an aircraft's air forces in any flight</h3>
+<h3 id="simulation-air-forces-in-any-flight">Simulation: air forces in any flight</h3>
 <ul>
 <li><a href="queries/simulation_air_forces.html"><code>simulation_air_forces</code></a>: Gives a solved aircraft study's aircraft at any speed, angle of attack, sideslip and deflection of its control surfaces, without a new solve: the forces, moments and coefficients, the lift along the…</li></ul>
-<h3 id="simulation-studies-parameters-kept-results-and-ranges-1">Simulation studies: parameters, kept results and ranges</h3>
+<h3 id="simulation-parameters-and-kept-results-1">Simulation: parameters and kept results</h3>
 <ul>
-<li><a href="queries/simulation_parameters.html"><code>simulation_parameters</code></a>: Gives the design's parameters a propeller, pump, external flow or aircraft study lists, with their values now, their limits, and why one cannot be changed.</li>
+<li><a href="queries/simulation_parameters.html"><code>simulation_parameters</code></a>: Gives the design's parameters a study lists, such as a propeller, pump, external flow or aircraft study, with their values now, their limits, and why one cannot be changed.</li>
 <li><a href="queries/simulation_comparison.html"><code>simulation_comparison</code></a>: Compares a flow study's kept results and its present one side by side: the parameters, the settings (those that differ are marked), every number by name with its unit and every curve, one value per result.</li>
 <li><a href="queries/simulation_range.html"><code>simulation_range</code></a>: Gives a flow study's last range of a parameter: each finished step's values, numbers and curves or its failure in words, how far it came, and the best step by a number you name (highest or lowest).</li>
 <li><a href="queries/simulation_range_estimate.html"><code>simulation_range_estimate</code></a>: Tells before a parameter's range is solved how many steps it has and about how many seconds they take together, and refuses a range that cannot be solved in words.</li></ul>
-<h3 id="simulation-studies-load-cases-forces-by-geometry-reactions-and-the-mesh-before-the-solve-1">Simulation studies: load cases, forces by geometry, reactions and the mesh before the solve</h3>
+<h3 id="simulation-load-cases-forces-and-reactions-1">Simulation: load cases, forces and reactions</h3>
 <ul>
 <li><a href="queries/simulation_mesh_estimate.html"><code>simulation_mesh_estimate</code></a>: Tells before a study is meshed about how many elements its mesh sizes, or the sizes you ask about, give each body, how much memory the solve needs and whether that fits; for a drop test also how long the solve takes.</li></ul>
-<h3 id="simulation-studies-fatigue">Simulation studies: fatigue</h3>
+<h3 id="simulation-fatigue">Simulation: fatigue</h3>
 <ul>
 <li><a href="queries/simulation_fatigue_curve.html"><code>simulation_fatigue_curve</code></a>: Gives the S-N curves a fatigue study counts with, before any solve: for each body the smooth specimen's curve (the material's own, or estimated from a steel's tensile strength), the part's own curve…</li></ul>
 <h3 id="the-symbol-library--symbols-query">The Symbol Library › <code>symbols</code> query</h3>
@@ -2002,7 +2037,7 @@
 <h3 id="rubber-in-nonlinear-studies">Rubber in nonlinear studies</h3>
 <ul>
 <li><a href="queries/rubber_fit.html"><code>rubber_fit</code></a>: Gives a rubber's constants for a nonlinear study, of a material or of values to try: fitted to a tensile test's curve, with the law drawn over the measured points, the stretches it holds for and how…</li></ul>
-<h3 id="simulation-studies-bodies-taken-off-a-study">Simulation studies: bodies taken off a study</h3>
+<h3 id="simulation-bodies-taken-off-a-study">Simulation: bodies taken off a study</h3>
 <ul>
 <li><a href="queries/simulation_bodies_off.html"><code>simulation_bodies_off</code></a>: Tells before a simulation study is given other bodies which of its settings would go with the bodies taken off it: their study materials, mesh sizes, plastic and drop laws, beams and shells,…</li></ul>
 <h3 id="drawing-sketches-on-a-model-space-view--drafting_viewport_curve-query">Drawing sketches on a model space view › <code>drafting_viewport_curve</code> query</h3>
@@ -2023,10 +2058,16 @@
 <h3 id="wing-a-solid-panel-from-two-airfoils--a-wing-of-several-sections-1">Wing: a solid panel from two airfoils › A wing of several sections</h3>
 <ul>
 <li><a href="queries/wing_sections.html"><code>wing_sections</code></a>: Gives a wing's definition with a section added, inserted, split, removed, copied, renamed or moved, or its airfoil copied or reset, every untouched value kept as it was given.</li>
-<li><a href="queries/wing_info.html"><code>wing_info</code></a>: Gives a wing's numbers from its feature or a definition not made yet: the half span with and without the wingtip, the wingspan and area, each station's place, chord, incidence, twist and airfoil,…</li></ul>
-<h3 id="wing-structure-ribs-and-spars-made-to-a-wing--what-does-not-fit">Wing Structure: ribs and spars made to a wing › What does not fit</h3>
+<li><a href="queries/wing_info.html"><code>wing_info</code></a>: Gives a wing's numbers from its feature or a definition not made yet: the half span with and without the wingtip, the wingspan and the area, each station's place, chord, incidence and airfoil, each…</li></ul>
+<h3 id="wing-structure-ribs-and-spars--what-does-not-fit">Wing Structure: ribs and spars › What does not fit</h3>
 <ul>
-<li><a href="queries/wing_structure_info.html"><code>wing_structure_info</code></a>: Gives a wing structure's ribs and spars, of its feature or of a definition not made yet: each rib's key, place, thickness, material, outline and openings, each spar's sizes and axis, what does not…</li></ul>
+<li><a href="queries/wing_structure_info.html"><code>wing_structure_info</code></a>: Gives a wing structure's parts, of its feature or of a definition not made yet: each rib's place, outline and openings, each spar's axis, its edge stock, skins, joints and control surfaces, what does…</li></ul>
+<h3 id="wing-parts-1">Wing parts</h3>
+<ul>
+<li><a href="queries/wing_production.html"><code>wing_production</code></a>: Gives the parts a wing structure has now for making them: each body's mark, side, material, stock with its sizes, end angles and grain, its mass, and whether it is cut from its outline or exported as…</li></ul>
+<h3 id="linked-wings">Linked wings</h3>
+<ul>
+<li><a href="queries/wing_structure_comparison.html"><code>wing_structure_comparison</code></a>: Compares two wing structures, such as one of balsa and one of plywood in the same wing: whether they are made to the same outer shape, each one's parts, ribs, length of spars, volume, mass, center of…</li></ul>
 <h3 id="interference-over-a-motion">Interference over a motion</h3>
 <ul>
 <li><a href="queries/motion_pose.html"><code>motion_pose</code></a>: Gives where a joint driven to a value, or a motion study at a step, puts the occurrences it moves, with links, constraints and flexible occurrences following; the design stays as it is.</li></ul>
@@ -2048,9 +2089,32 @@
 <h3 id="what-deleting-several-features-takes">What deleting several features takes</h3>
 <ul>
 <li><a href="queries/delete_plan.html"><code>delete_plan</code></a>: Tells what deleting several features takes before anything changes: those that can go, the features and CAM users that go or lose their picks with them, and those that stay because they, or a feature…</li></ul>
+<h3 id="deleting-build-operations">Deleting Build operations</h3>
+<ul>
+<li><a href="queries/delete_set_plan.html"><code>delete_set_plan</code></a>: Tells what deleting a set of components, bodies, features and Build operations takes before anything changes: what goes, what goes along with it (screws, holes, caps, features that use it), which…</li>
+<li><a href="queries/build_operations.html"><code>build_operations</code></a>: Lists what the Build tools made, each as one operation with its id, kind, name, parts and features: connections, mounts, end treatments, end caps, wood joints, welds, frames, spacing sets, caseworks,…</li></ul>
 <h3 id="profiles-out-of-the-sketch-plane">Profiles out of the sketch plane</h3>
 <ul>
 <li><a href="queries/spatial_profiles.html"><code>spatial_profiles</code></a>: Lists the closed flat loops that a 3D sketch's curves make in planes other than its sketch plane, each with its plane, its area and the profile of curves that Extrude, Revolve, Sweep and Loft take it by.</li></ul>
+<h3 id="propeller-a-hub-and-equal-blades--the-blade-in-numbers">Propeller: a hub and equal blades › The blade in numbers</h3>
+<ul>
+<li><a href="queries/propeller_blade.html"><code>propeller_blade</code></a>: Gives what a Propeller is, or the previewed one: its blades, their spacing, rotation and direction, hub, bore and diameter, where the tip starts, the widest section, each station's radius, chord,…</li></ul>
+<h3 id="solids-that-are-plates-detect_sheet_parts-and-convert_sheet_parts-1">Solids that are plates: detect_sheet_parts and convert_sheet_parts</h3>
+<ul>
+<li><a href="queries/detect_sheet_parts.html"><code>detect_sheet_parts</code></a>: Lists every solid of the design with whether it is a plate that convert_sheet_parts can make a sheet part: plate, uncertain, not_plate with the reason in words, or sheet_part already; with its size,…</li></ul>
+<h3 id="saw-plans-plan_saw_cuts-saw_plan-and-search_saw_savings-1">Saw plans: plan_saw_cuts, saw_plan and search_saw_savings</h3>
+<ul>
+<li><a href="queries/saw_plan.html"><code>saw_plan</code></a>: Reads a saw plan: its sheets, kerf and parts as asked, each different sheet with its parts, cuts in words and what is left over, how many sheets it takes and the least there can be, what made it out…</li>
+<li><a href="queries/saw_plan_parts.html"><code>saw_plan_parts</code></a>: Lists the visible sheet parts a new saw plan would start with, each with its size, thickness, material and quantity, whether it is a rectangle and whether it would be left out, and the settings a new plan has.</li></ul>
+<h3 id="frame-plates-1">Frame plates</h3>
+<ul>
+<li><a href="queries/build_frame_plates.html"><code>build_frame_plates</code></a>: Lists the base plates, end plates, splice plates and gussets of the frames with their fields; with input it also previews new ones without changing the design.</li></ul>
+<h3 id="all-welds-of-a-frame-1">All welds of a frame</h3>
+<ul>
+<li><a href="queries/build_frame_welds.html"><code>build_frame_welds</code></a>: Tells which welds a frame would get at once, which joints are welded or bolted already and which cannot be welded and why.</li></ul>
+<h3 id="copes">Copes</h3>
+<ul>
+<li><a href="queries/cope_template.html"><code>cope_template</code></a>: Unrolls the outside of a coped tube end flat: the outline of a template to wrap round the tube, in mm.</li></ul>
 <h2 id="feature-types">Feature types</h2>
 <ul>
 <li><a href="features/align.html"><code>align</code></a>: An align moves bodies rigidly so that a point, an axis or a plane of theirs lands on another; it keeps the geometry, so the alignment follows edits.</li>
@@ -2081,6 +2145,7 @@
 <li><a href="features/construction_plane.html"><code>construction_plane</code></a>: An axis where two planes meet, here the origin planes XY and XZ (the X axis):</li>
 <li><a href="features/construction_point.html"><code>construction_point</code></a>: An axis where two planes meet, here the origin planes XY and XZ (the X axis):</li>
 <li><a href="features/coordinate_system.html"><code>coordinate_system</code></a>: <code>coordinate_system</code> is construction geometry: a frame with its origin at a point and its axes along edges, axes or faces, for sketches, joints, Align and exports.</li>
+<li><a href="features/cope.html"><code>cope</code></a>: A coped end is cut to the outer surface of the member it meets, so that a tube sits on another tube.</li>
 <li><a href="features/curve_on_face.html"><code>curve_on_face</code></a>: <code>curve_on_face</code> makes a free curve through fit points on one face, or on several faces of one body that meet at edges, as one curve:</li>
 <li><a href="features/curve_through_points.html"><code>curve_through_points</code></a>: <code>curve_through_points</code> makes a curve feature through points taken in order, without a sketch: rails for surfaces, routes for pipes and cables.</li>
 <li><a href="features/cylinder.html"><code>cylinder</code></a>: Solid primitives: a box, a cylinder, a cone or frustum, a sphere and a torus, placed on a plane or by <code>at</code>, made as a new body or joined to, cut from or intersected with bodies.</li>
@@ -2105,6 +2170,7 @@
 <li><a href="features/flatten.html"><code>flatten</code></a>: Faces of a body laid flat as one net, for paper templates and models: a new surface body whose faces lie in one plane, one flat face <code>&lt;feature&gt;:flat(&lt;face&gt;)</code> for each source face, at its own size and…</li>
 <li><a href="features/flex.html"><code>flex</code></a>: The feature makes one new body in its component, and nothing else: it joins and cuts no body.</li>
 <li><a href="features/form.html"><code>form</code></a>: A Form is a body whose surface is the Catmull-Clark limit surface of an editable control cage, made an exact B-rep: a solid when the cage is closed, a surface body when it is open.</li>
+<li><a href="features/frame_plate.html"><code>frame_plate</code></a>: Base plates, end plates, splice plates and gussets of a steel frame (the app's Frame Plate).</li>
 <li><a href="features/gear.html"><code>gear</code></a>: Values are parameters: numbers in mm (radians for angles; <code>teeth</code> unitless) or names and expressions.</li>
 <li><a href="features/groove.html"><code>groove</code></a>: A band along a planar rim face: along its largest opening (an inner loop with no material over the face just inside it: the open end of a shelled body), or along its outer edge with <code>outside</code>.</li>
 <li><a href="features/helix_curve.html"><code>helix_curve</code></a>: <code>helix_curve</code> makes a helical 3D curve about an axis, a helical path for a later Sweep or Pipe:</li>
@@ -2118,6 +2184,7 @@
 <li><a href="features/keep_pieces.html"><code>keep_pieces</code></a>: Keeps some of the pieces a body already holds apart, without a splitting tool (<code>KeepPieces&lt;n&gt;</code>): an imported STEP component whose unnamed reference sheet came in with its solid as one body, a body of several solids.</li>
 <li><a href="features/kerf_cuts.html"><code>kerf_cuts</code></a>: A row of parallel kerfs cut into the side of a flat board that ends up inside a bend, so that the board bends to a radius when they close.</li>
 <li><a href="features/knurl.html"><code>knurl</code></a>: A knurled band of DIN 82 / ISO 13444 on cylindrical faces, modelled into the geometry (Solid › Modify › Knurl, app/COMMANDS.md &quot;Knurl&quot;).</li>
+<li><a href="features/linear_dimension.html"><code>linear_dimension</code></a>: <code>linear_dimension</code> sets the distance between two parallel flat faces of one body, <code>radial_dimension</code> the radius of a bore or a boss: a size of the finished body changed without the sketch it came…</li>
 <li><a href="features/lip.html"><code>lip</code></a>: A band along a planar rim face: along its largest opening (an inner loop with no material over the face just inside it: the open end of a shelled body), or along its outer edge with <code>outside</code>.</li>
 <li><a href="features/living_hinge.html"><code>living_hinge</code></a>: Rows of staggered slits cut through a flat plate inside the closed profiles of a sketch, so that the plate bends there.</li>
 <li><a href="features/loft.html"><code>loft</code></a>: A loft runs through two or more sections in order, smooth or ruled, open or closed, along a centre line or through rails, with end conditions at its first and last section and the operations of an extrusion.</li>
@@ -2151,11 +2218,14 @@
 <li><a href="features/pipe.html"><code>pipe</code></a>: A section swept along a <a href="topics/references-to-geometry.html#paths">path</a> (a 3D sketch's curves in the typed path form: <a href="topics/feature-definitions.html#3d-sketch-curves-as-paths">Pipe and Sweep along 3D sketch curves</a>).</li>
 <li><a href="features/placeholder.html"><code>placeholder</code></a>: An item skipped because it was suppressed or failed in the file (the <code>.f3d</code> import's <code>suppressed in the file</code>, <code>the file keeps no result for it ...</code>, <code>failed in the file: ...</code>; FreeCAD's <code>suppressed</code>…</li>
 <li><a href="features/plastic_rule.html"><code>plastic_rule</code></a>: A molded part's design values; it changes no body.</li>
+<li><a href="features/plate_cut.html"><code>plate_cut</code></a>: Base plates, end plates, splice plates and gussets of a steel frame (the app's Frame Plate).</li>
 <li><a href="features/pocket_insert.html"><code>pocket_insert</code></a>: <code>add_feature</code>, <code>edit_feature</code> and their previews take a <code>pocket_insert</code> definition.</li>
 <li><a href="features/press_pull.html"><code>press_pull</code></a>: Press Pull on a face has three ways to continue: <strong>Offset</strong> (<code>offset_face</code>: the face moves along its normal, its neighbours follow on their own surfaces), <strong>Straight</strong> and <strong>Along the walls</strong>, the…</li>
 <li><a href="features/print_regions.html"><code>print_regions</code></a>: A <code>print_regions</code> feature paints areas of a solid or mesh body for multicolour 3D printing, or splits the body into closed pieces printed on their own.</li>
 <li><a href="features/printable_bearing.html"><code>printable_bearing</code></a>: It is a bearing to print, not a bought one (bought bearings are library parts).</li>
+<li><a href="features/propeller.html"><code>propeller</code></a>: A propeller of solid blades from one definition: a hub, an optional shaft bore, and equally spaced blades through sections at stations along the radius.</li>
 <li><a href="features/pulley.html"><code>pulley</code></a>: Values are parameters: numbers in mm (radians for angles; <code>teeth</code> and <code>set_screws.count</code> unitless) or names and expressions, as for gears.</li>
+<li><a href="features/radial_dimension.html"><code>radial_dimension</code></a>: <code>linear_dimension</code> sets the distance between two parallel flat faces of one body, <code>radial_dimension</code> the radius of a bore or a boss: a size of the finished body changed without the sketch it came…</li>
 <li><a href="features/rebuild_surface.html"><code>rebuild_surface</code></a>: B-spline faces of a surface body fitted again within a tolerance, with fewer control points or with a chosen degree and spans.</li>
 <li><a href="features/rectangular_pattern.html"><code>rectangular_pattern</code></a>: A grid of copies along one to three directions, with the fields of <a href="topics/feature-definitions.html#patterns">Patterns</a>:</li>
 <li><a href="features/reference_edges.html"><code>reference_edges</code></a>: Bodies, faces and edges of the design, also of bodies of other components, reused as geometry of the feature's component and linked to their sources.</li>
@@ -2236,7 +2306,7 @@
 <li><a href="topics/feature-definitions.html">Feature definitions</a></li>
 <li><a href="topics/feature-inputs.html">Feature inputs</a></li>
 <li><a href="topics/commands.html">Commands</a></li>
-<li><a href="topics/adding-a-feature-in-the-middle-of-the-timeline.html">Adding a feature in the middle of the timeline</a></li>
+<li><a href="topics/adding-a-feature-mid-timeline.html">Adding a feature mid-timeline</a></li>
 <li><a href="topics/features-that-follow-an-operation-change.html">Features that follow an operation change</a></li>
 <li><a href="topics/copied-features-keep-their-names.html">Copied features keep their names</a></li>
 <li><a href="topics/names-by-formulas.html">Names by formulas</a></li>
@@ -2247,15 +2317,15 @@
 <li><a href="topics/long-live-queries-as-model-jobs.html">Long live queries as model jobs</a></li>
 <li><a href="topics/preview.html">Preview</a></li>
 <li><a href="topics/scripts.html">Scripts</a></li>
-<li><a href="topics/references-between-the-entries-of-a-command-array.html">References between the entries of a command array</a></li>
+<li><a href="topics/references-within-a-command-array.html">References within a command array</a></li>
 <li><a href="topics/point-coordinates-as-expressions.html">Point coordinates as expressions</a></li>
-<li><a href="topics/point-coordinates-as-expressions-in-3d-sketches.html">Point coordinates as expressions in 3D sketches</a></li>
+<li><a href="topics/3d-sketch-coordinates-as-expressions.html">3D sketch coordinates as expressions</a></li>
 <li><a href="topics/errors-message-places-and-detail.html">Errors: message, places and detail</a></li>
 <li><a href="topics/errors.html">Errors</a></li>
 <li><a href="topics/notices.html">Notices</a></li>
 <li><a href="topics/modeling-hints-in-mcp-command-results.html">Modeling hints in MCP command results</a></li>
 <li><a href="topics/design-policy.html">Design policy</a></li>
-<li><a href="topics/saved-explicit-cut-scopes-read-what-they-name.html">Saved explicit cut scopes read what they name</a></li>
+<li><a href="topics/saved-explicit-cut-scopes.html">Saved explicit cut scopes</a></li>
 <li><a href="topics/caches.html">Caches</a></li>
 <li><a href="topics/dependencies-of-a-design-object.html">Dependencies of a design object</a></li>
 <li><a href="topics/drawing-only-designs.html">Drawing Only designs</a></li>
@@ -2265,10 +2335,10 @@
 <li><a href="topics/what-deleting-several-features-takes.html">What deleting several features takes</a></li>
 <li><a href="topics/the-thread-of-a-body-scaled-after-it.html">The thread of a body scaled after it</a></li>
 <li><a href="topics/save-targets-with-a-shared-source.html">Save targets with a shared source</a></li>
-<li><a href="topics/a-design-opened-with-its-links-as-saved-and-each-steps-answer-of-a-script.html">A design opened with its links as saved, and each step's answer of a script</a></li>
+<li><a href="topics/links-as-saved-script-step-answers.html">Links as saved, script step answers</a></li>
 <li><a href="topics/files-and-version-history.html">Files and version history</a></li>
 <li><a href="topics/mitcad-cloud-links-to-a-librarys-component.html">MitCad Cloud: links to a library's component</a></li>
-<li><a href="topics/mitcad-cloud-an-interrupted-move-with-all-saved-history.html">MitCad Cloud: an interrupted move with all saved history</a></li>
+<li><a href="topics/mitcad-cloud-an-interrupted-move.html">MitCad Cloud: an interrupted move</a></li>
 <li><a href="topics/export-on-save-in-the-design-file.html">Export on Save in the design file</a></li>
 <li><a href="topics/parameters.html">Parameters</a></li>
 <li><a href="topics/parameter-commands-and-queries.html">Parameter commands and queries</a></li>
@@ -2276,9 +2346,10 @@
 <li><a href="topics/configurations-options-rows-and-rules.html">Configurations: options, rows and rules</a></li>
 <li><a href="topics/options-of-inserted-components.html">Options of inserted components</a></li>
 <li><a href="topics/properties.html">Properties</a></li>
-<li><a href="topics/parameters-and-properties-in-drawings-texts.html">Parameters and properties in drawings' texts</a></li>
-<li><a href="topics/physical-properties-in-metric-or-imperial-units.html">Physical Properties in metric or imperial units</a></li>
+<li><a href="topics/parameters-and-properties-in-drawings.html">Parameters and properties in drawings</a></li>
+<li><a href="topics/physical-properties-units.html">Physical Properties' units</a></li>
 <li><a href="topics/ratios-in-percent.html">Ratios in percent</a></li>
+<li><a href="topics/several-values-with-one-rebuild.html">Several values with one rebuild</a></li>
 <li><a href="topics/sketch-wide-behaviour.html">Sketch-wide behaviour</a></li>
 <li><a href="topics/sketch-commands.html">Sketch commands</a></li>
 <li><a href="topics/sketch-queries.html">Sketch queries</a></li>
@@ -2290,17 +2361,19 @@
 <li><a href="topics/open-ends-of-profile-curves.html">Open ends of profile curves</a></li>
 <li><a href="topics/a-sketchs-curves-listed-alone.html">A sketch's curves, listed alone</a></li>
 <li><a href="topics/sketch-repair-for-imported-outlines.html">Sketch repair for imported outlines</a></li>
-<li><a href="topics/tangent-arcs-from-a-point-where-curves-meet.html">Tangent arcs from a point where curves meet</a></li>
+<li><a href="topics/tangent-arcs-from-a-shared-point.html">Tangent arcs from a shared point</a></li>
 <li><a href="topics/a-sketchs-plane-read-alone.html">A sketch's plane, read alone</a></li>
-<li><a href="topics/tangent-arcs-from-partway-along-a-curve.html">Tangent arcs from partway along a curve</a></li>
+<li><a href="topics/tangent-arcs-from-inside-a-curve.html">Tangent arcs from inside a curve</a></li>
 <li><a href="topics/where-a-sketch-edit-shows-the-components.html">Where a sketch edit shows the components</a></li>
 <li><a href="topics/airfoils-in-a-sketch.html">Airfoils in a sketch</a></li>
+<li><a href="topics/ends-touching-a-curve-unattached.html">Ends touching a curve unattached</a></li>
 <li><a href="topics/profiles.html">Profiles</a></li>
 <li><a href="topics/projections.html">Projections</a></li>
 <li><a href="topics/geometry-of-other-components.html">Geometry of other components</a></li>
 <li><a href="topics/body-geometry-in-a-sketchs-plane.html">Body geometry in a sketch's plane</a></li>
 <li><a href="topics/geometry-a-later-feature-moves.html">Geometry a later feature moves</a></li>
-<li><a href="topics/adding-constraints-and-dimensions-to-a-sketch.html">Adding constraints and dimensions to a sketch</a></li>
+<li><a href="topics/projected-edges-stored-as-splines.html">Projected edges stored as splines</a></li>
+<li><a href="topics/adding-constraints-and-dimensions.html">Adding constraints and dimensions</a></li>
 <li><a href="topics/kinds-of-sketch-constraints.html">Kinds of sketch constraints</a></li>
 <li><a href="topics/kinds-of-sketch-dimensions.html">Kinds of sketch dimensions</a></li>
 <li><a href="topics/equal-spacing-in-sketches.html">Equal spacing in sketches</a></li>
@@ -2311,7 +2384,7 @@
 <li><a href="topics/3d-sketch-commands.html">3D sketch commands</a></li>
 <li><a href="topics/moving-and-copying-3d-sketch-geometry.html">Moving and copying 3D sketch geometry</a></li>
 <li><a href="topics/curves-in-several-runs.html">Curves in several runs</a></li>
-<li><a href="topics/trim-extend-break-and-offset-in-a-3d-sketch.html">Trim, Extend, Break and Offset in a 3D sketch</a></li>
+<li><a href="topics/editing-curves-in-a-3d-sketch.html">Editing curves in a 3D sketch</a></li>
 <li><a href="topics/profiles-out-of-the-sketch-plane.html">Profiles out of the sketch plane</a></li>
 <li><a href="topics/construction-sets.html">Construction sets</a></li>
 <li><a href="topics/selection-sets.html">Selection sets</a></li>
@@ -2334,70 +2407,78 @@
 <li><a href="topics/continuity-analysis.html">Continuity analysis</a></li>
 <li><a href="topics/check-geometry.html">Check geometry</a></li>
 <li><a href="topics/cancelling-long-analyses.html">Cancelling long analyses</a></li>
-<li><a href="topics/another-components-origin-planes-and-axes-in-a-construction-plane.html">Another component's origin planes and axes in a construction plane</a></li>
+<li><a href="topics/planes-from-another-components-origin.html">Planes from another component's origin</a></li>
 <li><a href="topics/mass-property-overrides.html">Mass property overrides</a></li>
 <li><a href="topics/surface-type-analysis.html">Surface type analysis</a></li>
-<li><a href="topics/threaded-joints-in-the-interference-check.html">Threaded joints in the interference check</a></li>
+<li><a href="topics/interference-of-threaded-joints.html">Interference of threaded joints</a></li>
 <li><a href="topics/interference-over-a-motion.html">Interference over a motion</a></li>
 <li><a href="topics/tolerance-stack.html">Tolerance stack</a></li>
 <li><a href="topics/manufacturing-check.html">Manufacturing check</a></li>
 <li><a href="topics/accepted-overlaps.html">Accepted overlaps</a></li>
 <li><a href="topics/bodies.html">Bodies</a></li>
 <li><a href="topics/splits.html">Splits</a></li>
-<li><a href="topics/points-of-a-move-on-edges-and-faces-and-the-middle-of-what-moves.html">Points of a move on edges and faces, and the middle of what moves</a></li>
+<li><a href="topics/a-moves-points-and-its-middle.html">A move's points and its middle</a></li>
 <li><a href="topics/tool-bodies-a-join-leaves-apart.html">Tool bodies a join leaves apart</a></li>
 <li><a href="topics/fillet-welds-round-curved-faces.html">Fillet welds round curved faces</a></li>
 <li><a href="topics/the-tube-primitive-tube.html">The tube primitive: tube</a></li>
-<li><a href="topics/faces-that-keep-their-tools-appearances.html">Faces that keep their tools' appearances</a></li>
+<li><a href="topics/faces-keeping-tool-appearances.html">Faces keeping tool appearances</a></li>
 <li><a href="topics/copies-placed-by-their-parameter-steps.html">Copies placed by their parameter steps</a></li>
-<li><a href="topics/the-symmetry-test-of-mirrored-components.html">The symmetry test of mirrored components</a></li>
-<li><a href="topics/edges-a-circular-patterns-copies-leave-as-they-are.html">Edges a circular pattern's copies leave as they are</a></li>
-<li><a href="topics/groove-welds-along-a-seam-and-across-a-gap.html">Groove welds along a seam and across a gap</a></li>
+<li><a href="topics/symmetry-test-of-mirrored-components.html">Symmetry test of mirrored components</a></li>
+<li><a href="topics/edges-circular-copies-leave-alone.html">Edges circular copies leave alone</a></li>
+<li><a href="topics/groove-welds-along-seams-and-gaps.html">Groove welds along seams and gaps</a></li>
 <li><a href="topics/wing-a-solid-panel-from-two-airfoils.html">Wing: a solid panel from two airfoils</a></li>
-<li><a href="topics/fillet-welds-that-leave-a-flat-place-out.html">Fillet welds that leave a flat place out</a></li>
-<li><a href="topics/wing-structure-ribs-and-spars-made-to-a-wing.html">Wing Structure: ribs and spars made to a wing</a></li>
-<li><a href="topics/to-object-in-designs-saved-before-mitcad-097.html">To Object in designs saved before MitCad 0.97</a></li>
+<li><a href="topics/fillet-welds-leaving-a-flat-out.html">Fillet welds leaving a flat out</a></li>
+<li><a href="topics/wing-structure-ribs-and-spars.html">Wing Structure: ribs and spars</a></li>
+<li><a href="topics/to-object-in-older-designs.html">To Object in older designs</a></li>
+<li><a href="topics/directions-of-a-moved-body.html">Directions of a moved body</a></li>
+<li><a href="topics/new-bodies-and-new-components.html">New Bodies and New Components</a></li>
+<li><a href="topics/wing-edges-skins-joints.html">Wing edges, skins, joints</a></li>
+<li><a href="topics/wing-parts.html">Wing parts</a></li>
+<li><a href="topics/propeller-a-hub-and-equal-blades.html">Propeller: a hub and equal blades</a></li>
 <li><a href="topics/surface-modelling.html">Surface modelling</a></li>
 <li><a href="topics/silhouettes-of-free-form-faces.html">Silhouettes of free-form faces</a></li>
 <li><a href="topics/the-face-merge-across-a-closed-surface.html">The face merge across a closed surface</a></li>
 <li><a href="topics/thicken-hides-its-surfaces.html">Thicken hides its surfaces</a></li>
 <li><a href="topics/form-one-edit-that-turns-and-moves.html">Form: one edit that turns and moves</a></li>
 <li><a href="topics/thickens-trace.html">Thicken's trace</a></li>
-<li><a href="topics/a-path-that-meets-itself-across-its-pieces.html">A path that meets itself across its pieces</a></li>
-<li><a href="topics/boundary-surface-through-chains-of-tangent-curves.html">Boundary Surface through chains of tangent curves</a></li>
-<li><a href="topics/keep-opening-a-loft-between-two-faces-openings.html">Keep Opening: a loft between two faces' openings</a></li>
-<li><a href="topics/exact-sides-along-a-paths-lines-and-arcs.html">Exact sides along a path's lines and arcs</a></li>
-<li><a href="topics/loft-matching-points-tangency-at-inner-sections-and-connection-lines.html">Loft matching points, tangency at inner sections and connection lines</a></li>
-<li><a href="topics/surface-sweep-exact-sides-along-a-paths-lines-and-arcs.html">Surface Sweep: exact sides along a path's lines and arcs</a></li>
-<li><a href="topics/surface-sweeps-of-curves-with-a-sweeps-options.html">Surface sweeps of curves with a sweep's options</a></li>
+<li><a href="topics/a-path-that-meets-itself.html">A path that meets itself</a></li>
+<li><a href="topics/boundary-surface-through-curve-chains.html">Boundary Surface through curve chains</a></li>
+<li><a href="topics/keep-opening-a-loft-of-openings.html">Keep Opening: a loft of openings</a></li>
+<li><a href="topics/exact-sides-along-lines-and-arcs.html">Exact sides along lines and arcs</a></li>
+<li><a href="topics/loft-matching-points-and-connection-lines.html">Loft matching points and connection lines</a></li>
+<li><a href="topics/surface-sweep-exact-sides.html">Surface Sweep: exact sides</a></li>
+<li><a href="topics/surface-sweeps-with-sweep-options.html">Surface sweeps with sweep options</a></li>
 <li><a href="topics/loft-sections-matched-at-their-corners.html">Loft sections matched at their corners</a></li>
-<li><a href="topics/form-an-edge-or-loop-slid-over-the-faces-beside-it.html">Form: an edge or loop slid over the faces beside it</a></li>
-<li><a href="topics/radius-dimensions-of-a-fillet-seen-from-the-side.html">Radius dimensions of a fillet seen from the side</a></li>
-<li><a href="topics/draft-refusals-past-features-at-the-drafted-faces-edge.html">Draft refusals past features at the drafted faces' edge</a></li>
-<li><a href="topics/a-concave-roundings-fill-run-on-past-its-end.html">A concave rounding's fill run on past its end</a></li>
-<li><a href="topics/narrow-faces-by-the-roundings-reach-at-each-place.html">Narrow faces by the rounding's reach at each place</a></li>
-<li><a href="topics/a-smaller-rounding-ridden-over-a-larger-one-to-a-fold.html">A smaller rounding ridden over a larger one to a fold</a></li>
-<li><a href="topics/a-rounding-larger-than-a-face-beside-its-edge.html">A rounding larger than a face beside its edge</a></li>
-<li><a href="topics/roundings-wider-than-a-narrow-face-the-middle-line-the-corner-rule-and-the-clean-result-check.html">Roundings wider than a narrow face: the middle line, the corner rule and the clean-result check</a></li>
-<li><a href="topics/a-narrow-strips-pointed-section-swept-round-a-rounded-corner.html">A narrow strip's pointed section swept round a rounded corner</a></li>
+<li><a href="topics/form-an-edge-or-loop-slid.html">Form: an edge or loop slid</a></li>
+<li><a href="topics/closed-paths-in-older-designs.html">Closed paths in older designs</a></li>
+<li><a href="topics/fillet-radius-seen-from-the-side.html">Fillet radius seen from the side</a></li>
+<li><a href="topics/draft-refusals-at-features-on-the-edge.html">Draft refusals at features on the edge</a></li>
+<li><a href="topics/a-concave-rounding-run-on-past-its-end.html">A concave rounding run on past its end</a></li>
+<li><a href="topics/narrow-faces-by-the-roundings-reach.html">Narrow faces by the rounding's reach</a></li>
+<li><a href="topics/a-small-rounding-over-a-larger-one.html">A small rounding over a larger one</a></li>
+<li><a href="topics/a-rounding-larger-than-its-face.html">A rounding larger than its face</a></li>
+<li><a href="topics/roundings-wider-than-a-narrow-face.html">Roundings wider than a narrow face</a></li>
+<li><a href="topics/a-pointed-section-swept-round-a-corner.html">A pointed section swept round a corner</a></li>
 <li><a href="topics/where-a-walk-along-the-edges-stopped.html">Where a walk along the edges stopped</a></li>
-<li><a href="topics/a-narrow-strips-rims-running-on-into-earlier-roundings.html">A narrow strip's rims running on into earlier roundings</a></li>
-<li><a href="topics/a-rounding-of-an-edge-that-ends-in-an-earlier-rounding.html">A rounding of an edge that ends in an earlier rounding</a></li>
-<li><a href="topics/roundings-and-bevels-over-holes-beside-a-concave-edge.html">Roundings and bevels over holes beside a concave edge</a></li>
-<li><a href="topics/a-rounding-beside-an-earlier-rounding-it-takes-away.html">A rounding beside an earlier rounding it takes away</a></li>
-<li><a href="topics/edges-a-fillet-rounds-only-where-the-body-has-them.html">Edges a fillet rounds only where the body has them</a></li>
-<li><a href="topics/a-rounding-past-an-end-where-a-round-face-runs-into-a-plane.html">A rounding past an end where a round face runs into a plane</a></li>
-<li><a href="topics/a-rounding-that-stops-where-its-faces-run-on-nearly-tangent.html">A rounding that stops where its faces run on nearly tangent</a></li>
-<li><a href="topics/a-rounding-on-a-narrow-side-goes-on-over-a-step-at-its-end.html">A rounding on a narrow side goes on over a step at its end</a></li>
-<li><a href="topics/shell-where-an-edge-turns-back-and-nothing-can-follow-it.html">Shell where an edge turns back and nothing can follow it</a></li>
-<li><a href="topics/offset-face-lowering-a-face-between-walls.html">Offset Face lowering a face between walls</a></li>
-<li><a href="topics/offset-face-past-the-edge-of-a-narrowing-face-beside-it.html">Offset Face past the edge of a narrowing face beside it</a></li>
-<li><a href="topics/replace-face-onto-a-face-of-its-own-body.html">Replace Face onto a face of its own body</a></li>
+<li><a href="topics/strip-rims-running-into-earlier-roundings.html">Strip rims running into earlier roundings</a></li>
+<li><a href="topics/a-rounding-ending-in-an-earlier-rounding.html">A rounding ending in an earlier rounding</a></li>
+<li><a href="topics/dressups-over-holes-by-a-concave-edge.html">Dressups over holes by a concave edge</a></li>
+<li><a href="topics/a-rounding-taking-an-earlier-one-away.html">A rounding taking an earlier one away</a></li>
+<li><a href="topics/fillet-edges-only-where-the-body-has-them.html">Fillet edges only where the body has them</a></li>
+<li><a href="topics/a-rounding-past-a-round-face-into-a-plane.html">A rounding past a round face into a plane</a></li>
+<li><a href="topics/a-rounding-stopping-at-nearly-tangent-faces.html">A rounding stopping at nearly tangent faces</a></li>
+<li><a href="topics/a-rounding-going-on-over-a-step.html">A rounding going on over a step</a></li>
+<li><a href="topics/a-chamfer-stopping-at-nearly-tangent-faces.html">A chamfer stopping at nearly tangent faces</a></li>
+<li><a href="topics/shell-where-an-edge-turns-back.html">Shell where an edge turns back</a></li>
+<li><a href="topics/offset-face-down-between-walls.html">Offset Face down between walls</a></li>
+<li><a href="topics/offset-face-beside-a-narrowing-face.html">Offset Face beside a narrowing face</a></li>
+<li><a href="topics/replace-face-onto-its-own-body.html">Replace Face onto its own body</a></li>
 <li><a href="topics/draft-move-parting-line.html">Draft: Move Parting Line</a></li>
-<li><a href="topics/shell-refused-at-a-corner-is-not-tried-again-with-a-seam-moved.html">Shell refused at a corner is not tried again with a seam moved</a></li>
-<li><a href="topics/move-face-and-offset-face-past-a-smooth-edge-of-a-face-around-them.html">Move Face and Offset Face past a smooth edge of a face around them</a></li>
-<li><a href="topics/shell-where-a-face-narrows-away-before-the-wall-ends.html">Shell where a face narrows away before the wall ends</a></li>
-<li><a href="topics/clearance-holes-and-recesses-by-screw-size.html">Clearance holes and recesses by screw size</a></li>
+<li><a href="topics/shell-refused-at-a-corner.html">Shell refused at a corner</a></li>
+<li><a href="topics/moved-and-offset-faces-at-smooth-edges.html">Moved and offset faces at smooth edges</a></li>
+<li><a href="topics/shell-where-a-face-narrows-away.html">Shell where a face narrows away</a></li>
+<li><a href="topics/linear-and-radial-dimension-of-a-bodys-faces.html">Linear and radial dimension of a body's faces</a></li>
+<li><a href="topics/clearance-holes-by-screw-size.html">Clearance holes by screw size</a></li>
 <li><a href="topics/plastic-part-features.html">Plastic part features</a></li>
 <li><a href="topics/gears.html">Gears</a></li>
 <li><a href="topics/pulleys.html">Pulleys</a></li>
@@ -2405,36 +2486,39 @@
 <li><a href="topics/placement-by-picked-geometry.html">Placement by picked geometry</a></li>
 <li><a href="topics/gear-drive.html">Gear Drive</a></li>
 <li><a href="topics/shaft-splines.html">Shaft splines</a></li>
-<li><a href="topics/turn-threading-from-the-thread-table-and-the-picked-face.html">Turn Threading from the thread table and the picked face</a></li>
-<li><a href="topics/mounting-holes-of-hardware-fused-into-a-sheet.html">Mounting holes of hardware fused into a sheet</a></li>
-<li><a href="topics/a-modelled-thread-whose-face-does-not-fit-its-size.html">A modelled thread whose face does not fit its size</a></li>
+<li><a href="topics/turn-threading-from-the-thread-table.html">Turn Threading from the thread table</a></li>
+<li><a href="topics/holes-of-hardware-fused-into-a-sheet.html">Holes of hardware fused into a sheet</a></li>
+<li><a href="topics/a-modelled-thread-that-does-not-fit-its-face.html">A modelled thread that does not fit its face</a></li>
 <li><a href="topics/holes-that-end-on-their-object.html">Holes that end on their object</a></li>
-<li><a href="topics/cosmetic-taper-pipe-threads-measured-on-their-cone.html">Cosmetic taper pipe threads measured on their cone</a></li>
+<li><a href="topics/taper-pipe-threads-measured-on-their-cone.html">Taper pipe threads measured on their cone</a></li>
 <li><a href="topics/cosmetic-threads-on-a-sheet-shown-flat.html">Cosmetic threads on a sheet shown flat</a></li>
-<li><a href="topics/tapped-holes-in-a-sheet-laid-flat-by-unfold.html">Tapped holes in a sheet laid flat by Unfold</a></li>
-<li><a href="topics/copies-of-a-cosmetic-taper-pipe-thread-over-the-whole-face.html">Copies of a cosmetic taper pipe thread over the whole face</a></li>
+<li><a href="topics/tapped-holes-in-an-unfolded-sheet.html">Tapped holes in an unfolded sheet</a></li>
+<li><a href="topics/copies-of-a-cosmetic-taper-pipe-thread.html">Copies of a cosmetic taper pipe thread</a></li>
 <li><a href="topics/recognize-threads.html">Recognize Threads</a></li>
-<li><a href="topics/holes-of-a-sketch-started-on-a-face-or-plane.html">Holes of a sketch started on a face or plane</a></li>
+<li><a href="topics/sketch-holes-started-on-a-face.html">Sketch holes started on a face</a></li>
 <li><a href="topics/shaft-grooves.html">Shaft grooves</a></li>
 <li><a href="topics/parallel-internal-pipe-threads-rp.html">Parallel internal pipe threads Rp</a></li>
-<li><a href="topics/finer-iso-metric-pitches-of-iso-261-clause-54.html">Finer ISO metric pitches of ISO 261 clause 5.4</a></li>
+<li><a href="topics/finer-metric-pitches-of-iso-261.html">Finer metric pitches of ISO 261</a></li>
 <li><a href="topics/holes-to-the-next-space.html">Holes to the next space</a></li>
 <li><a href="topics/taper-threads-on-copies-of-another-size.html">Taper threads on copies of another size</a></li>
 <li><a href="topics/thread-features-on-copies-of-another-size.html">Thread features on copies of another size</a></li>
 <li><a href="topics/a-thread-patterned-alone.html">A thread patterned alone</a></li>
 <li><a href="topics/a-custom-threads-own-profile-diameters.html">A custom thread's own profile diameters</a></li>
+<li><a href="topics/third-choice-and-lock-nut-threads.html">Third choice and lock nut threads</a></li>
 <li><a href="topics/sheet-metal-bodies.html">Sheet-metal bodies</a></li>
 <li><a href="topics/sheet-walls-of-cuts-by-other-features.html">Sheet Walls of cuts by other features</a></li>
 <li><a href="topics/flat-pattern.html">Flat Pattern</a></li>
 <li><a href="topics/sheet-process-profiles.html">Sheet process profiles</a></li>
 <li><a href="topics/insert-sheet-parts.html">Insert Sheet Parts</a></li>
 <li><a href="topics/limits-for-the-manufacturing-check.html">Limits for the Manufacturing Check</a></li>
+<li><a href="topics/solids-that-are-plates-detect_sheet_parts-and-convert_sheet_parts.html">Solids that are plates: detect_sheet_parts and convert_sheet_parts</a></li>
+<li><a href="topics/saw-plans-plan_saw_cuts-saw_plan-and-search_saw_savings.html">Saw plans: plan_saw_cuts, saw_plan and search_saw_savings</a></li>
 <li><a href="topics/components-and-occurrences.html">Components and occurrences</a></li>
 <li><a href="topics/inserting-designs-as-components.html">Inserting designs as components</a></li>
 <li><a href="topics/folders-and-order-of-occurrences.html">Folders and order of occurrences</a></li>
 <li><a href="topics/assembly-cuts.html">Assembly cuts</a></li>
-<li><a href="topics/moving-features-and-occurrences-between-components.html">Moving features and occurrences between components</a></li>
-<li><a href="topics/datums-and-patterns-of-components-in-an-assembly.html">Datums and patterns of components in an assembly</a></li>
+<li><a href="topics/moving-items-between-components.html">Moving items between components</a></li>
+<li><a href="topics/assembly-datums-and-patterns.html">Assembly datums and patterns</a></li>
 <li><a href="topics/find-repeated-parts.html">Find Repeated Parts</a></li>
 <li><a href="topics/pocket-insert.html">Pocket Insert</a></li>
 <li><a href="topics/joints.html">Joints</a></li>
@@ -2451,32 +2535,33 @@
 <li><a href="topics/gravity.html">Gravity</a></li>
 <li><a href="topics/hanging-cables.html">Hanging cables</a></li>
 <li><a href="topics/movement-levels-of-components.html">Movement levels of components</a></li>
-<li><a href="topics/joints-and-motion-links-named-after-their-type.html">Joints and motion links named after their type</a></li>
-<li><a href="topics/moving-components-from-the-middle-of-a-rigid-group.html">Moving components from the middle of a rigid group</a></li>
+<li><a href="topics/joints-named-after-their-type.html">Joints named after their type</a></li>
+<li><a href="topics/moves-from-inside-a-rigid-group.html">Moves from inside a rigid group</a></li>
 <li><a href="topics/offsets-measured-from-faces.html">Offsets measured from faces</a></li>
 <li><a href="topics/an-occurrences-origin-drawn-by-its-eye.html">An occurrence's origin drawn by its eye</a></li>
 <li><a href="topics/ground-first-component.html">Ground first component</a></li>
 <li><a href="topics/the-first-inserted-occurrence-grounded.html">The first inserted occurrence grounded</a></li>
-<li><a href="topics/asking-before-moving-components-off-assembly-constraints.html">Asking before moving components off assembly constraints</a></li>
-<li><a href="topics/pairs-whose-overlap-could-not-be-computed.html">Pairs whose overlap could not be computed</a></li>
-<li><a href="topics/links-between-components-in-copies-and-moves.html">Links between components in copies and moves</a></li>
+<li><a href="topics/asking-before-moves-off-constraints.html">Asking before moves off constraints</a></li>
+<li><a href="topics/pairs-without-a-computed-overlap.html">Pairs without a computed overlap</a></li>
+<li><a href="topics/component-links-in-copies-and-moves.html">Component links in copies and moves</a></li>
 <li><a href="topics/gap-joints-of-threaded-ends.html">Gap: joints of threaded ends</a></li>
 <li><a href="topics/when-components-were-made-and-copied.html">When components were made and copied</a></li>
 <li><a href="topics/gap-a-threaded-end-in-an-ordinary-body.html">Gap: a threaded end in an ordinary body</a></li>
-<li><a href="topics/joints-and-motion-studies-checked-for-collisions.html">Joints and motion studies checked for collisions</a></li>
+<li><a href="topics/joints-and-motion-collision-checks.html">Joints and motion collision checks</a></li>
 <li><a href="topics/the-history-of-drag-poses.html">The history of drag poses</a></li>
 <li><a href="topics/linked-designs.html">Linked designs</a></li>
-<li><a href="topics/faces-of-a-linked-design-followed-when-it-is-read-again.html">Faces of a linked design followed when it is read again</a></li>
+<li><a href="topics/linked-faces-followed-on-a-reread.html">Linked faces followed on a reread</a></li>
 <li><a href="topics/update-links-preview-and-re-attach.html">Update Link's preview and Re-attach</a></li>
 <li><a href="topics/names-and-ids-of-a-linked-designs-bodies.html">Names and ids of a linked design's bodies</a></li>
-<li><a href="topics/sketches-and-construction-geometry-of-linked-designs.html">Sketches and construction geometry of linked designs</a></li>
-<li><a href="topics/lines-of-linked-designs-read-again-in-an-edit.html">Lines of linked designs read again in an edit</a></li>
-<li><a href="topics/a-whole-design-linked-with-its-components.html">A whole design linked with its components</a></li>
+<li><a href="topics/linked-sketches-and-construction.html">Linked sketches and construction</a></li>
+<li><a href="topics/linked-lines-read-again-in-an-edit.html">Linked lines read again in an edit</a></li>
+<li><a href="topics/a-design-linked-with-its-components.html">A design linked with its components</a></li>
 <li><a href="topics/motion-study-keys-for-a-flexible-occurrence.html">Motion study keys for a flexible occurrence</a></li>
-<li><a href="topics/geometry-links-between-components-in-the-timeline.html">Geometry links between components in the timeline</a></li>
-<li><a href="topics/the-items-of-linked-documents-in-the-import-report.html">The items of linked documents in the import report</a></li>
+<li><a href="topics/geometry-links-in-the-timeline.html">Geometry links in the timeline</a></li>
+<li><a href="topics/linked-items-in-the-import-report.html">Linked items in the import report</a></li>
 <li><a href="topics/saving-a-component-as-a-design.html">Saving a component as a design</a></li>
 <li><a href="topics/convert-to-features.html">Convert to Features</a></li>
+<li><a href="topics/replace-component.html">Replace Component</a></li>
 <li><a href="topics/component-libraries.html">Component libraries</a></li>
 <li><a href="topics/a-drafts-picture-in-browse-components.html">A draft's picture in Browse Components</a></li>
 <li><a href="topics/library-textures.html">Library textures</a></li>
@@ -2484,22 +2569,27 @@
 <li><a href="topics/mount-frames.html">Mount frames</a></li>
 <li><a href="topics/mount-component.html">Mount Component</a></li>
 <li><a href="topics/mount-component-a-shaft-into-a-hole.html">Mount Component: a shaft into a hole</a></li>
-<li><a href="topics/paths-along-curves-of-another-component.html">Paths along curves of another component</a></li>
-<li><a href="topics/the-linked-parameter-beside-a-driven-dimension.html">The linked parameter beside a driven dimension</a></li>
+<li><a href="topics/paths-on-another-component.html">Paths on another component</a></li>
+<li><a href="topics/linked-parameter-of-a-driven-dimension.html">Linked parameter of a driven dimension</a></li>
 <li><a href="topics/the-index-of-a-library.html">The index of a library</a></li>
 <li><a href="topics/linked-designs-and-the-result-store.html">Linked designs and the result store</a></li>
 <li><a href="topics/order-lists.html">Order lists</a></li>
-<li><a href="topics/libraries-for-pro-and-enterprise-subscribers.html">Libraries for Pro and Enterprise subscribers</a></li>
+<li><a href="topics/libraries-for-subscribers.html">Libraries for subscribers</a></li>
 <li><a href="topics/placing-on-a-hole-frame.html">Placing on a hole frame</a></li>
-<li><a href="topics/the-user-parameters-of-a-linked-skeleton.html">The user parameters of a linked skeleton</a></li>
+<li><a href="topics/a-linked-skeletons-parameters.html">A linked skeleton's parameters</a></li>
 <li><a href="topics/threaded-ends.html">Threaded ends</a></li>
 <li><a href="topics/modeled-threads-of-a-library-component.html">Modeled Threads of a library component</a></li>
 <li><a href="topics/how-mount-frames-are-paired.html">How mount frames are paired</a></li>
 <li><a href="topics/the-mounts-of-one-operation.html">The mounts of one operation</a></li>
+<li><a href="topics/picks-on-a-linked-body-whose-id-changed.html">Picks on a linked body whose id changed</a></li>
 <li><a href="topics/libraries-for-a-newer-mitcad.html">Libraries for a newer MitCad</a></li>
 <li><a href="topics/the-frame-that-fits.html">The frame that fits</a></li>
 <li><a href="topics/flow-data-of-components.html">Flow data of components</a></li>
 <li><a href="topics/pipe-ends.html">Pipe ends</a></li>
+<li><a href="topics/mount-component-on-a-flat-face.html">Mount Component on a flat face</a></li>
+<li><a href="topics/metric-and-inch-components.html">Metric and inch components</a></li>
+<li><a href="topics/standards-by-region.html">Standards by region</a></li>
+<li><a href="topics/frames-in-flexible-occurrences.html">Frames in flexible occurrences</a></li>
 <li><a href="topics/drawings-in-the-design.html">Drawings in the design</a></li>
 <li><a href="topics/drawing-settings.html">Drawing settings</a></li>
 <li><a href="topics/sheets.html">Sheets</a></li>
@@ -2517,19 +2607,19 @@
 <li><a href="topics/lines-of-a-view.html">Lines of a view</a></li>
 <li><a href="topics/line-styles-in-drawing-views.html">Line styles in drawing views</a></li>
 <li><a href="topics/shaded-drawing-views.html">Shaded drawing views</a></li>
-<li><a href="topics/welds-and-cosmetic-beads-on-drawing-views.html">Welds and cosmetic beads on drawing views</a></li>
+<li><a href="topics/welds-on-drawing-views.html">Welds on drawing views</a></li>
 <li><a href="topics/exporting-drawings.html">Exporting drawings</a></li>
 <li><a href="topics/the-models-items-in-drawing-views.html">The model's items in drawing views</a></li>
-<li><a href="topics/lines-arcs-texts-centre-patterns-and-edge-extensions.html">Lines, arcs, texts, centre patterns and edge extensions</a></li>
+<li><a href="topics/lines-arcs-texts-and-centre-patterns.html">Lines, arcs, texts and centre patterns</a></li>
 <li><a href="topics/picks-on-drawing-views.html">Picks on drawing views</a></li>
 <li><a href="topics/snap-to-grid.html">Snap to Grid</a></li>
 <li><a href="topics/inserted-drawings-of-many-segments.html">Inserted drawings of many segments</a></li>
 <li><a href="topics/tangent-lines-of-a-flat-pattern-view.html">Tangent lines of a Flat Pattern view</a></li>
 <li><a href="topics/previews-of-views-being-placed.html">Previews of views being placed</a></li>
-<li><a href="topics/title-block-lines-width-pattern-and-pattern-scale.html">Title block lines' Width, Pattern and Pattern Scale</a></li>
-<li><a href="topics/hidden-lines-and-center-marks-in-drawing-views.html">Hidden lines and center marks in drawing views</a></li>
+<li><a href="topics/title-block-lines-width-and-pattern.html">Title block lines' Width and Pattern</a></li>
+<li><a href="topics/hidden-lines-and-center-marks.html">Hidden lines and center marks</a></li>
 <li><a href="topics/model-space-view-numbers.html">Model space view numbers</a></li>
-<li><a href="topics/a-point-that-slides-along-a-line-to-the-grid.html">A point that slides along a line to the grid</a></li>
+<li><a href="topics/a-point-sliding-along-a-line.html">A point sliding along a line</a></li>
 <li><a href="topics/bodies-and-components-hidden-in-a-view.html">Bodies and components hidden in a view</a></li>
 <li><a href="topics/a-sheet-after-undo-or-redo.html">A sheet after Undo or Redo</a></li>
 <li><a href="topics/a-sheets-zones.html">A sheet's zones</a></li>
@@ -2544,7 +2634,7 @@
 <li><a href="topics/assembly-instructions.html">Assembly instructions</a></li>
 <li><a href="topics/annotations.html">Annotations</a></li>
 <li><a href="topics/hole-callouts-and-the-reference-look.html">Hole callouts and the reference look</a></li>
-<li><a href="topics/annotations-look-text-height-auto-colour-and-placement.html">Annotations' look: text height, Auto colour and placement</a></li>
+<li><a href="topics/annotations-height-colour-and-placement.html">Annotations' height, colour and placement</a></li>
 <li><a href="topics/annotations-on-drawing-views.html">Annotations on drawing views</a></li>
 <li><a href="topics/edge-break-symbols-on-drawing-views.html">Edge break symbols on drawing views</a></li>
 <li><a href="topics/weld-symbols-on-drawing-views.html">Weld symbols on drawing views</a></li>
@@ -2555,36 +2645,39 @@
 <li><a href="topics/bills-of-materials.html">Bills of Materials</a></li>
 <li><a href="topics/exporting-drawings-with-model_export.html">Exporting drawings with <code>model_export</code></a></li>
 <li><a href="topics/drawn-rectangles-edited-as-one.html">Drawn rectangles edited as one</a></li>
-<li><a href="topics/edges-that-are-no-circles-seen-on-a-circle-a-bend-cut-across.html">Edges that are no circles seen on a circle: a bend cut across</a></li>
-<li><a href="topics/a-tables-header-row-at-the-bottom-and-its-headers-style.html">A table's header row at the bottom and its headers' style</a></li>
+<li><a href="topics/bend-edges-seen-on-a-circle.html">Bend edges seen on a circle</a></li>
+<li><a href="topics/a-tables-header-place-and-style.html">A table's header place and style</a></li>
 <li><a href="topics/a-drawing-table-without-a-title.html">A drawing table without a title</a></li>
-<li><a href="topics/linear-dimensions-parallel-or-perpendicular-to-an-edge.html">Linear dimensions parallel or perpendicular to an edge</a></li>
+<li><a href="topics/linear-dimensions-aligned-to-an-edge.html">Linear dimensions aligned to an edge</a></li>
 <li><a href="topics/text-styles-and-custom-tables-on-drawings.html">Text styles and custom tables on drawings</a></li>
-<li><a href="topics/a-dimensions-end-hidden-and-a-radiuss-half.html">A dimension's end hidden, and a radius's half</a></li>
-<li><a href="topics/a-long-table-split-into-blocks-side-by-side.html">A long table split into blocks side by side</a></li>
-<li><a href="topics/tables-docked-to-the-frame-and-the-title-block.html">Tables docked to the frame and the title block</a></li>
+<li><a href="topics/a-dimensions-hidden-end.html">A dimension's hidden end</a></li>
+<li><a href="topics/a-long-table-split-into-blocks.html">A long table split into blocks</a></li>
+<li><a href="topics/docked-tables.html">Docked tables</a></li>
 <li><a href="topics/annotations-of-what-is-drawn-on-the-sheet.html">Annotations of what is drawn on the sheet</a></li>
 <li><a href="topics/table-formats-kept-in-the-sheet-template.html">Table formats kept in the sheet template</a></li>
-<li><a href="topics/notes-and-balloons-on-what-is-drawn-on-the-sheet-and-drags-that-snap.html">Notes and balloons on what is drawn on the sheet, and drags that snap</a></li>
+<li><a href="topics/notes-on-sheet-geometry-snapping-drags.html">Notes on sheet geometry, snapping drags</a></li>
 <li><a href="topics/notes-on-sketch-geometry.html">Notes on sketch geometry</a></li>
-<li><a href="topics/snap-to-grid-for-a-new-views-place-and-a-viewing-arrow.html">Snap to Grid for a new view's place and a viewing arrow</a></li>
+<li><a href="topics/snap-to-grid-for-views-and-arrows.html">Snap to Grid for views and arrows</a></li>
 <li><a href="topics/drawing-sketches.html">Drawing sketches</a></li>
 <li><a href="topics/leaders-and-offsets-between-a-sheets-views.html">Leaders and offsets between a sheet's views</a></li>
 <li><a href="topics/the-revision-tables-place.html">The revision table's place</a></li>
 <li><a href="topics/drawing-sketches-on-a-model-space-view.html">Drawing sketches on a model space view</a></li>
 <li><a href="topics/a-leaders-point-on-edited-geometry.html">A leader's point on edited geometry</a></li>
 <li><a href="topics/a-lengths-line-dragged.html">A length's line dragged</a></li>
-<li><a href="topics/inspection-balloons-fiducials-and-inspection-tables.html">Inspection balloons, fiducials and inspection tables</a></li>
+<li><a href="topics/inspection-balloons-and-tables.html">Inspection balloons and tables</a></li>
 <li><a href="topics/picks-on-the-legs-of-an-angled-section.html">Picks on the legs of an angled section</a></li>
-<li><a href="topics/dimension-text-kept-in-the-middle-on-the-grid.html">Dimension text kept in the middle on the grid</a></li>
+<li><a href="topics/centered-dimension-text-on-the-grid.html">Centered dimension text on the grid</a></li>
+<li><a href="topics/an-outline-around-a-dimensions-value.html">An outline around a dimension's value</a></li>
+<li><a href="topics/near-and-far-sides-of-two-rounds.html">Near and far sides of two rounds</a></li>
 <li><a href="topics/import-and-export.html">Import and export</a></li>
 <li><a href="topics/mesh-tools-for-reverse-engineering.html">Mesh tools for reverse engineering</a></li>
 <li><a href="topics/point-clouds.html">Point clouds</a></li>
-<li><a href="topics/a-parts-import-of-its-stored-bodies-stage-by-stage-each-offset-checked-once.html">A part's import of its stored bodies stage by stage; each offset checked once</a></li>
+<li><a href="topics/a-parts-import-stage-by-stage.html">A part's import stage by stage</a></li>
 <li><a href="topics/xt-import.html">XT import</a></li>
-<li><a href="topics/a-quote-package-for-a-manufacturing-service.html">A quote package for a manufacturing service</a></li>
+<li><a href="topics/a-quote-package-for-a-service.html">A quote package for a service</a></li>
 <li><a href="topics/an-import-that-runs-out-of-memory.html">An import that runs out of memory</a></li>
 <li><a href="topics/par-psm-and-asm-import.html">.par, .psm and .asm import</a></li>
+<li><a href="topics/preserve-parametric-history.html">Preserve parametric history</a></li>
 <li><a href="topics/annotations-in-step-ap242-files.html">Annotations in STEP AP242 files</a></li>
 <li><a href="topics/export-on-save.html">Export on Save</a></li>
 <li><a href="topics/cam-setups-operations-and-machines.html">CAM: setups, operations and machines</a></li>
@@ -2612,10 +2705,10 @@
 <li><a href="topics/cam-live-tools-on-a-lathes-c-axis.html">CAM: live tools on a lathe's C axis</a></li>
 <li><a href="topics/cam-the-y-axis-and-the-b-head-on-a-lathe.html">CAM: the Y axis and the B head on a lathe</a></li>
 <li><a href="topics/cam-the-sub-spindle.html">CAM: the sub-spindle</a></li>
-<li><a href="topics/cam-the-turrets-body-and-the-zones-in-the-lathe-check.html">CAM: the turret's body and the zones in the lathe check</a></li>
+<li><a href="topics/cam-turret-and-zones-in-the-lathe-check.html">CAM: turret and zones in the lathe check</a></li>
 <li><a href="topics/cam-lathe-posts.html">CAM: lathe posts</a></li>
 <li><a href="topics/cam-manual-g-code.html">CAM: manual G-code</a></li>
-<li><a href="topics/cam-tool-shapes-holders-machine-tables-and-fixtures.html">CAM: tool shapes, holders, machine tables and fixtures</a></li>
+<li><a href="topics/cam-tool-shapes-holders-and-fixtures.html">CAM: tool shapes, holders and fixtures</a></li>
 <li><a href="topics/router-edge-router_edge.html">Router Edge: <code>router_edge</code></a></li>
 <li><a href="topics/router-edge-milling.html">Router Edge milling</a></li>
 <li><a href="topics/kerf-cuts-kerf_cuts.html">Kerf Cuts: <code>kerf_cuts</code></a></li>
@@ -2625,11 +2718,11 @@
 <li><a href="topics/nest-parts.html">Nest Parts</a></li>
 <li><a href="topics/circuit-boards.html">Circuit boards</a></li>
 <li><a href="topics/a-cam-setups-stock-material.html">A CAM setup's stock material</a></li>
-<li><a href="topics/a-holed-profiles-taper-and-its-resolved-taper-side-by-side.html">A holed profile's taper and its resolved taper side by side</a></li>
+<li><a href="topics/a-holed-profiles-resolved-taper.html">A holed profile's resolved taper</a></li>
 <li><a href="topics/cam-trace.html">CAM: Trace</a></li>
 <li><a href="topics/cam-v-carve.html">CAM: V-Carve</a></li>
 <li><a href="topics/cam-v-carve-clearance.html">CAM: V-Carve Clearance</a></li>
-<li><a href="topics/cam-v-carves-whole-sketches-typed-text-and-letters.html">CAM: V-Carve's whole sketches, typed text and letters</a></li>
+<li><a href="topics/cam-v-carves-sketches-and-text.html">CAM: V-Carve's sketches and text</a></li>
 <li><a href="topics/waterline-finishings-ramp.html">Waterline Finishing's Ramp</a></li>
 <li><a href="topics/cam-horizontal-finishing.html">CAM: Horizontal Finishing</a></li>
 <li><a href="topics/cam-helical-bore.html">CAM: Helical Bore</a></li>
@@ -2655,18 +2748,18 @@
 <li><a href="topics/print-bed-faces.html">Print bed faces</a></li>
 <li><a href="topics/print-bed-face-chosen.html">Print bed face chosen</a></li>
 <li><a href="topics/centered-dropped-and-oriented-on-the-bed.html">Centered, dropped and oriented on the bed</a></li>
-<li><a href="topics/a-filaments-variants-per-printer-and-nozzle.html">A filament's variants per printer and nozzle</a></li>
+<li><a href="topics/a-filaments-variants.html">A filament's variants</a></li>
 <li><a href="topics/a-filaments-colour-is-its-appearance.html">A filament's colour is its appearance</a></li>
 <li><a href="topics/print-plates.html">Print plates</a></li>
 <li><a href="topics/spacing-beyond-the-brims.html">Spacing beyond the brims</a></li>
-<li><a href="topics/narrow-gaps-between-bodies-printed-in-place.html">Narrow gaps between bodies printed in place</a></li>
+<li><a href="topics/narrow-print-in-place-gaps.html">Narrow print-in-place gaps</a></li>
 <li><a href="topics/filament-changes-at-print-heights.html">Filament changes at print heights</a></li>
 <li><a href="topics/print-jobs-geometry-only-or-a-print-project.html">Print jobs: geometry only or a print project</a></li>
 <li><a href="topics/print-service-check.html">Print service check</a></li>
 <li><a href="topics/a-bodys-print-orientation.html">A body's print orientation</a></li>
 <li><a href="topics/printed-fit-parameters.html">Printed fit parameters</a></li>
 <li><a href="topics/bodies-that-differ-from-their-component.html">Bodies that differ from their component</a></li>
-<li><a href="topics/a-print-projects-bed-surface-and-nozzle-variants.html">A print project's bed surface and nozzle variants</a></li>
+<li><a href="topics/bed-surface-and-nozzle-variants.html">Bed surface and nozzle variants</a></li>
 <li><a href="topics/infill-zones-infill_zones.html">Infill Zones: infill_zones</a></li>
 <li><a href="topics/bodies-sent-as-one-part.html">Bodies sent as one part</a></li>
 <li><a href="topics/a-print-projects-nozzle-type.html">A print project's nozzle type</a></li>
@@ -2674,6 +2767,7 @@
 <li><a href="topics/translucent-filament-colours.html">Translucent filament colours</a></li>
 <li><a href="topics/nozzle-assignments-of-print-plates.html">Nozzle assignments of print plates</a></li>
 <li><a href="topics/a-user-presets-system-preset.html">A user preset's system preset</a></li>
+<li><a href="topics/100--infill-and-its-patterns.html">100 % infill and its patterns</a></li>
 <li><a href="topics/build-profile-assemblies.html">BUILD: profile assemblies</a></li>
 <li><a href="topics/build-timber-construction.html">BUILD: timber construction</a></li>
 <li><a href="topics/build-timber-frames.html">BUILD: timber frames</a></li>
@@ -2687,13 +2781,22 @@
 <li><a href="topics/wood-joints-between-placed-members.html">Wood joints between placed members</a></li>
 <li><a href="topics/panelize.html">Panelize</a></li>
 <li><a href="topics/cell-grid.html">Cell Grid</a></li>
-<li><a href="topics/cuts-that-keep-a-solid-inside-the-tool-and-thin-walls-along-it.html">Cuts that keep a solid inside the tool, and thin walls along it</a></li>
-<li><a href="topics/a-slots-floor-rounded-past-a-wall-low-over-a-stretch.html">A slot's floor rounded past a wall low over a stretch</a></li>
+<li><a href="topics/cuts-that-keep-the-solid-in-the-tool.html">Cuts that keep the solid in the tool</a></li>
+<li><a href="topics/a-slots-floor-and-a-low-wall.html">A slot's floor and a low wall</a></li>
 <li><a href="topics/a-frame-along-sketch-lines.html">A frame along sketch lines</a></li>
 <li><a href="topics/a-sketchs-region-as-a-profiles-section.html">A sketch's region as a profile's section</a></li>
 <li><a href="topics/text-options-of-a-placed-part.html">Text options of a placed part</a></li>
 <li><a href="topics/living-hinge.html">Living Hinge</a></li>
 <li><a href="topics/piping.html">Piping</a></li>
+<li><a href="topics/connections.html">Connections</a></li>
+<li><a href="topics/another-part-for-placed-profiles.html">Another part for placed profiles</a></li>
+<li><a href="topics/the-source-of-a-build-part.html">The source of a Build part</a></li>
+<li><a href="topics/what-a-placing-answers-of-the-part.html">What a placing answers of the part</a></li>
+<li><a href="topics/joining-profiles-placed-earlier.html">Joining profiles placed earlier</a></li>
+<li><a href="topics/deleting-build-operations.html">Deleting Build operations</a></li>
+<li><a href="topics/frame-plates.html">Frame plates</a></li>
+<li><a href="topics/copes.html">Copes</a></li>
+<li><a href="topics/all-welds-of-a-frame.html">All welds of a frame</a></li>
 <li><a href="topics/visibility-and-display.html">Visibility and display</a></li>
 <li><a href="topics/acknowledged-warnings.html">Acknowledged warnings</a></li>
 <li><a href="topics/named-views.html">Named views</a></li>
@@ -2711,86 +2814,88 @@
 <li><a href="topics/a-conversation-saved-with-a-design.html">A conversation saved with a design</a></li>
 <li><a href="topics/new-designs-from-an-agent-document_new.html">New designs from an agent: document_new</a></li>
 <li><a href="topics/line-art-of-the-design-model_renders-svg.html">Line art of the design: model_render's SVG</a></li>
-<li><a href="topics/a-saved-conversation-kept-outside-the-project.html">A saved conversation kept outside the project</a></li>
-<li><a href="topics/a-saved-conversation-kept-outside-the-project-mitcad-cloud-and-a-restore.html">A saved conversation kept outside the project: MitCad Cloud and a restore</a></li>
+<li><a href="topics/conversations-kept-outside-the-project.html">Conversations kept outside the project</a></li>
+<li><a href="topics/kept-conversations-in-mitcad-cloud.html">Kept conversations in MitCad Cloud</a></li>
 <li><a href="topics/display-states.html">Display States</a></li>
 <li><a href="topics/appearances-that-follow-a-features-faces.html">Appearances that follow a feature's faces</a></li>
 <li><a href="topics/project-and-design-instructions.html">Project and Design Instructions</a></li>
 <li><a href="topics/the-material-new-designs-start-with.html">The material new designs start with</a></li>
 <li><a href="topics/what-a-material-cuts-like.html">What a material cuts like</a></li>
-<li><a href="topics/topology-studies-directions-milling-the-safety-factor-and-occurrences.html">Topology studies: directions, milling, the safety factor and occurrences</a></li>
-<li><a href="topics/simulation-studies-the-solving-device.html">Simulation studies: the solving device</a></li>
-<li><a href="topics/simulation-studies-copies-contours-iso-surfaces-views-side-by-side-and-coordinate-systems.html">Simulation studies: copies, contours, iso-surfaces, views side by side and coordinate systems</a></li>
-<li><a href="topics/simulation-studies-the-reports-chosen-views-and-a-re-solve.html">Simulation studies: the report's chosen views and a re-solve</a></li>
-<li><a href="topics/simulation-studies-results-on-the-reference-meshes-and-meshing-time.html">Simulation studies: results on the reference meshes and meshing time</a></li>
+<li><a href="topics/folders-of-sketches-and-construction.html">Folders of sketches and construction</a></li>
+<li><a href="topics/topology-studies-directions-milling-and-safety.html">Topology studies: directions, milling and safety</a></li>
+<li><a href="topics/simulation-the-solving-device.html">Simulation: the solving device</a></li>
+<li><a href="topics/simulation-copies-contours-and-views-side-by-side.html">Simulation: copies, contours and views side by side</a></li>
+<li><a href="topics/simulation-report-views-and-a-re-solve.html">Simulation: report views and a re-solve</a></li>
+<li><a href="topics/simulation-reference-meshes-and-meshing-time.html">Simulation: reference meshes and meshing time</a></li>
 <li><a href="topics/modal-and-buckling-studies.html">Modal and buckling studies</a></li>
-<li><a href="topics/simulation-studies-contacts-between-bodies.html">Simulation studies: contacts between bodies</a></li>
-<li><a href="topics/simulation-studies-mesh-convergence-and-the-mortar-tie.html">Simulation studies: mesh convergence and the mortar tie</a></li>
-<li><a href="topics/simulation-studies-heat-through-contacts-thermal-inch-units.html">Simulation studies: heat through contacts, thermal inch units</a></li>
+<li><a href="topics/simulation-contacts-between-bodies.html">Simulation: contacts between bodies</a></li>
+<li><a href="topics/simulation-mesh-convergence-mortar-tie.html">Simulation: mesh convergence, mortar tie</a></li>
+<li><a href="topics/simulation-heat-through-contacts.html">Simulation: heat through contacts</a></li>
 <li><a href="topics/nonlinear-simulation-studies.html">Nonlinear simulation studies</a></li>
-<li><a href="topics/simulation-studies-contacts-that-open-and-slide-bolt-preload.html">Simulation studies: contacts that open and slide, bolt preload</a></li>
-<li><a href="topics/simulation-studies-bolts-found-on-the-design.html">Simulation studies: bolts found on the design</a></li>
-<li><a href="topics/simulation-studies-plasticity-from-the-material-tensile-strength-plastic-bodies.html">Simulation studies: plasticity from the material, tensile strength, plastic bodies</a></li>
-<li><a href="topics/simulation-studies-show-mesh-markers-and-the-report.html">Simulation studies: Show Mesh, markers and the report</a></li>
+<li><a href="topics/simulation-sliding-contacts-bolt-preload.html">Simulation: sliding contacts, bolt preload</a></li>
+<li><a href="topics/simulation-bolts-found-on-the-design.html">Simulation: bolts found on the design</a></li>
+<li><a href="topics/simulation-plasticity-and-tensile-strength.html">Simulation: plasticity and tensile strength</a></li>
+<li><a href="topics/simulation-show-mesh-and-the-report.html">Simulation: Show Mesh and the report</a></li>
 <li><a href="topics/topology-studies.html">Topology studies</a></li>
-<li><a href="topics/simulation-studies-beams-shells-and-mixed-models.html">Simulation studies: beams, shells and mixed models</a></li>
-<li><a href="topics/simulation-studies-the-gpu.html">Simulation studies: the GPU</a></li>
-<li><a href="topics/simulation-studies-bodies-where-their-occurrences-place-them.html">Simulation studies: bodies where their occurrences place them</a></li>
-<li><a href="topics/simulation-studies-a-component-placed-more-than-once.html">Simulation studies: a component placed more than once</a></li>
-<li><a href="topics/simulation-studies-glyphs-probes-sections-whole-body-mesh-sizes-and-the-meshers-reference.html">Simulation studies: glyphs, probes, sections, whole-body mesh sizes and the mesher's reference</a></li>
-<li><a href="topics/simulation-studies-build-joints-sheet-metal-shells-and-member-diagrams.html">Simulation studies: BUILD joints, sheet metal shells and member diagrams</a></li>
+<li><a href="topics/simulation-beams-shells-and-mixed-models.html">Simulation: beams, shells and mixed models</a></li>
+<li><a href="topics/simulation-the-gpu.html">Simulation: the GPU</a></li>
+<li><a href="topics/simulation-bodies-in-their-occurrences.html">Simulation: bodies in their occurrences</a></li>
+<li><a href="topics/simulation-a-component-placed-repeatedly.html">Simulation: a component placed repeatedly</a></li>
+<li><a href="topics/simulation-glyphs-probes-sections-and-mesh-sizes.html">Simulation: glyphs, probes, sections and mesh sizes</a></li>
+<li><a href="topics/simulation-build-joints-shells-and-members.html">Simulation: BUILD joints, shells and members</a></li>
 <li><a href="topics/simulation-studies.html">Simulation studies</a></li>
 <li><a href="topics/thermal-simulation-studies.html">Thermal simulation studies</a></li>
-<li><a href="topics/simulation-studies-the-analysis-meshers-diagnosis.html">Simulation studies: the analysis mesher's diagnosis</a></li>
-<li><a href="topics/simulation-studies-results-read-from-the-results-folder.html">Simulation studies: results read from the results folder</a></li>
-<li><a href="topics/simulation-studies-the-material-each-study-uses-for-a-body.html">Simulation studies: the material each study uses for a body</a></li>
-<li><a href="topics/simulation-studies-the-meshers-notes-of-a-bodys-mesh.html">Simulation studies: the mesher's notes of a body's mesh</a></li>
-<li><a href="topics/simulation-studies-a-convection-or-a-radiation-on-whole-bodies.html">Simulation studies: a convection or a radiation on whole bodies</a></li>
-<li><a href="topics/simulation-studies-print-strength.html">Simulation studies: print strength</a></li>
-<li><a href="topics/simulation-studies-an-optimized-infill.html">Simulation studies: an optimized infill</a></li>
-<li><a href="topics/simulation-studies-propeller-performance.html">Simulation studies: propeller performance</a></li>
-<li><a href="topics/simulation-studies-airflow.html">Simulation studies: airflow</a></li>
-<li><a href="topics/simulation-studies-pump-performance.html">Simulation studies: pump performance</a></li>
-<li><a href="topics/simulation-studies-aerodynamics-of-an-aircraft.html">Simulation studies: aerodynamics of an aircraft</a></li>
-<li><a href="topics/simulation-studies-test-flight.html">Simulation studies: test flight</a></li>
-<li><a href="topics/simulation-studies-an-aircrafts-air-forces-in-any-flight.html">Simulation studies: an aircraft's air forces in any flight</a></li>
-<li><a href="topics/simulation-studies-parameters-kept-results-and-ranges.html">Simulation studies: parameters, kept results and ranges</a></li>
-<li><a href="topics/simulation-studies-load-cases-forces-by-geometry-reactions-and-the-mesh-before-the-solve.html">Simulation studies: load cases, forces by geometry, reactions and the mesh before the solve</a></li>
-<li><a href="topics/simulation-studies-elastic-supports-point-masses-liquids-and-areas.html">Simulation studies: elastic supports, point masses, liquids and areas</a></li>
+<li><a href="topics/simulation-the-meshers-diagnosis.html">Simulation: the mesher's diagnosis</a></li>
+<li><a href="topics/simulation-results-read-from-a-folder.html">Simulation: results read from a folder</a></li>
+<li><a href="topics/simulation-each-studys-material-of-a-body.html">Simulation: each study's material of a body</a></li>
+<li><a href="topics/simulation-the-meshers-notes-of-a-mesh.html">Simulation: the mesher's notes of a mesh</a></li>
+<li><a href="topics/simulation-heat-loads-on-whole-bodies.html">Simulation: heat loads on whole bodies</a></li>
+<li><a href="topics/simulation-print-strength.html">Simulation: print strength</a></li>
+<li><a href="topics/simulation-an-optimized-infill.html">Simulation: an optimized infill</a></li>
+<li><a href="topics/simulation-propeller-performance.html">Simulation: propeller performance</a></li>
+<li><a href="topics/simulation-airflow.html">Simulation: airflow</a></li>
+<li><a href="topics/simulation-pump-performance.html">Simulation: pump performance</a></li>
+<li><a href="topics/simulation-aerodynamics-of-an-aircraft.html">Simulation: aerodynamics of an aircraft</a></li>
+<li><a href="topics/simulation-test-flight.html">Simulation: test flight</a></li>
+<li><a href="topics/simulation-air-forces-in-any-flight.html">Simulation: air forces in any flight</a></li>
+<li><a href="topics/simulation-parameters-and-kept-results.html">Simulation: parameters and kept results</a></li>
+<li><a href="topics/simulation-load-cases-forces-and-reactions.html">Simulation: load cases, forces and reactions</a></li>
+<li><a href="topics/simulation-supports-point-masses-and-liquids.html">Simulation: supports, point masses and liquids</a></li>
 <li><a href="topics/thermal-studies-over-time.html">Thermal studies over time</a></li>
-<li><a href="topics/simulation-studies-fatigue.html">Simulation studies: fatigue</a></li>
-<li><a href="topics/simulation-studies-experimental.html">Simulation studies: experimental</a></li>
-<li><a href="topics/simulation-studies-wood.html">Simulation studies: wood</a></li>
-<li><a href="topics/simulation-studies-strengths-warnings-and-values-inside-the-bodies.html">Simulation studies: strengths, warnings and values inside the bodies</a></li>
-<li><a href="topics/simulation-studies-axes-that-follow-the-design.html">Simulation studies: axes that follow the design</a></li>
+<li><a href="topics/simulation-fatigue.html">Simulation: fatigue</a></li>
+<li><a href="topics/simulation-experimental.html">Simulation: experimental</a></li>
+<li><a href="topics/simulation-wood.html">Simulation: wood</a></li>
+<li><a href="topics/simulation-strengths-and-warnings.html">Simulation: strengths and warnings</a></li>
+<li><a href="topics/simulation-axes-that-follow-the-design.html">Simulation: axes that follow the design</a></li>
 <li><a href="topics/simulation-studies-in-copies-and-moves.html">Simulation studies in copies and moves</a></li>
-<li><a href="topics/simulation-studies-vibration.html">Simulation studies: vibration</a></li>
+<li><a href="topics/simulation-vibration.html">Simulation: vibration</a></li>
 <li><a href="topics/the-progress-of-a-nonlinear-solve.html">The progress of a nonlinear solve</a></li>
 <li><a href="topics/rubber-in-nonlinear-studies.html">Rubber in nonlinear studies</a></li>
-<li><a href="topics/simulation-studies-drop.html">Simulation studies: drop</a></li>
-<li><a href="topics/simulation-studies-what-is-drawn-over-the-results.html">Simulation studies: what is drawn over the results</a></li>
-<li><a href="topics/simulation-studies-materials-that-nearly-keep-their-volume.html">Simulation studies: materials that nearly keep their volume</a></li>
-<li><a href="topics/simulation-studies-what-the-numbers-leave-out.html">Simulation studies: what the numbers leave out</a></li>
-<li><a href="topics/simulation-studies-cooling.html">Simulation studies: cooling</a></li>
-<li><a href="topics/simulation-studies-the-load-steps-kept-so-far.html">Simulation studies: the load steps kept so far</a></li>
-<li><a href="topics/simulation-studies-bodies-taken-off-a-study.html">Simulation studies: bodies taken off a study</a></li>
-<li><a href="topics/simulation-studies-the-lightest-shape-and-the-lightest-print.html">Simulation studies: the lightest shape and the lightest print</a></li>
-<li><a href="topics/simulation-studies-whose-results-they-are.html">Simulation studies: whose results they are</a></li>
+<li><a href="topics/simulation-drop.html">Simulation: drop</a></li>
+<li><a href="topics/simulation-what-is-drawn-over-results.html">Simulation: what is drawn over results</a></li>
+<li><a href="topics/simulation-nearly-incompressible-materials.html">Simulation: nearly incompressible materials</a></li>
+<li><a href="topics/simulation-what-the-numbers-leave-out.html">Simulation: what the numbers leave out</a></li>
+<li><a href="topics/simulation-cooling.html">Simulation: cooling</a></li>
+<li><a href="topics/simulation-the-load-steps-kept-so-far.html">Simulation: the load steps kept so far</a></li>
+<li><a href="topics/simulation-bodies-taken-off-a-study.html">Simulation: bodies taken off a study</a></li>
+<li><a href="topics/simulation-the-lightest-shape-and-print.html">Simulation: the lightest shape and print</a></li>
+<li><a href="topics/simulation-whose-results-they-are.html">Simulation: whose results they are</a></li>
+<li><a href="topics/linked-wings.html">Linked wings</a></li>
 <li><a href="topics/2d-drafting.html">2D drafting</a></li>
 <li><a href="topics/2d-drafting-a-long-multiline-text-panned.html">2D drafting: a long multiline text panned</a></li>
 <li><a href="topics/2d-drafting-a-dimensions-pick-area.html">2D drafting: a dimension's pick area</a></li>
 <li><a href="topics/2d-drafting-live-previews-of-the-running-command.html">2D drafting: live previews of the running command</a></li>
-<li><a href="topics/2d-drafting-what-new-entities-take-the-drawing-panels-defaults.html">2D drafting: what new entities take, the drawing panel's defaults</a></li>
+<li><a href="topics/2d-drafting-defaults-of-new-entities.html">2D drafting: defaults of new entities</a></li>
 <li><a href="topics/2d-drafting-a-dimension-by-clicking-the-line.html">2D drafting: a dimension by clicking the line</a></li>
 <li><a href="topics/2d-drafting-the-model-space-on-a-sheet.html">2D drafting: the model space on a sheet</a></li>
 <li><a href="topics/2d-drafting-a-block-from-a-list-or-a-file.html">2D drafting: a block from a list or a file</a></li>
-<li><a href="topics/2d-drafting-sketch-modes-dimension-on-the-model-tab.html">2D drafting: Sketch Mode's Dimension on the Model tab</a></li>
-<li><a href="topics/2d-drafting-the-quick-select-and-image-adjust-dialogs.html">2D drafting: the Quick Select and Image Adjust dialogs</a></li>
+<li><a href="topics/2d-drafting-dimension-on-the-model-tab.html">2D drafting: Dimension on the Model tab</a></li>
+<li><a href="topics/2d-drafting-quick-select-and-image-adjust.html">2D drafting: Quick Select and Image Adjust</a></li>
 <li><a href="topics/the-symbol-library.html">The Symbol Library</a></li>
 <li><a href="topics/2d-drafting-details-of-a-model-space-view.html">2D drafting: details of a model space view</a></li></ul>
 </div>
 </main>
-<footer>Generated from the sources of MitCad 0.98.0.</footer>
+<footer>Generated from the sources of MitCad 0.99.0.</footer>
 <script src="search-index.js"></script>
 <script src="search.js"></script>
 </body>

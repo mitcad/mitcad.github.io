@@ -30,13 +30,13 @@ A command of [Sketch commands › Texts in exported files](../topics/sketch-comm
 
 ## Result
 
-Notes: keeps the occurrence a sketch of a component placed several times was made at, display state saved with the design; an undo step `Place Sketch4` that recomputes nothing (none when nothing changes); refused for a sketch that is not there, a feature that is no sketch, or a path that is not one or does not lead to the sketch's component; answer `{}` (see [Where a sketch of a component placed several times was made](../topics/sketch-commands.md#where-a-sketch-of-a-component-placed-several-times-was-made))
+Notes: keeps the occurrence a sketch of a component placed several times was made at, display state saved with the design; an undo step `Place Sketch4` that recomputes nothing (none when nothing changes); refused for a sketch that is not there, a feature that is no sketch, or a path that is not one or does not lead to the sketch's component; answer `{}` (see [Where a repeated sketch was made](../topics/sketch-commands.md#where-a-repeated-sketch-was-made))
 
 ## Refusals and errors
 
-- keeps the occurrence a sketch of a component placed several times was made at, display state saved with the design; an undo step `Place Sketch4` that recomputes nothing (none when nothing changes); refused for a sketch that is not there, a feature that is no sketch, or a path that is not one or does not lead to the sketch's component; answer `{}` (see [Where a sketch of a component placed several times was made](../topics/sketch-commands.md#where-a-sketch-of-a-component-placed-several-times-was-made))
+- keeps the occurrence a sketch of a component placed several times was made at, display state saved with the design; an undo step `Place Sketch4` that recomputes nothing (none when nothing changes); refused for a sketch that is not there, a feature that is no sketch, or a path that is not one or does not lead to the sketch's component; answer `{}` (see [Where a repeated sketch was made](../topics/sketch-commands.md#where-a-repeated-sketch-was-made))
 
 ## Also described in
 
-- [Sketch commands › Where a sketch of a component placed several times was made](../topics/sketch-commands.md#where-a-sketch-of-a-component-placed-several-times-was-made)
-- [Links between components in copies and moves](../topics/links-between-components-in-copies-and-moves.md)
+- [Sketch commands › Where a repeated sketch was made](../topics/sketch-commands.md#where-a-repeated-sketch-was-made)
+- [Component links in copies and moves](../topics/component-links-in-copies-and-moves.md)

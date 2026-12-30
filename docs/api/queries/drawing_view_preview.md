@@ -55,4 +55,4 @@ The answer: `drawing`, `sheet`, `view` (the id it would get), `type`, `place` (i
 
 ## Also described in
 
-- [Snap to Grid for a new view's place and a viewing arrow](../topics/snap-to-grid-for-a-new-views-place-and-a-viewing-arrow.md)
+- [Snap to Grid for views and arrows](../topics/snap-to-grid-for-views-and-arrows.md)

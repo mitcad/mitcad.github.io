@@ -2,7 +2,7 @@
 
 Converts associative dimensions of a drawing's 2D drafting into annotational dimensional constraints of their values, styles and text places, one undo step; the dimensions go. Refused for one not tied to what it measures.
 
-A command of [2D drafting › `drafting_convert_dimensions`](../topics/2d-drafting.md#drafting_convert_dimensions). Run as `{"cmd": "drafting_convert_dimensions", …}`.
+A command of [2D drafting › Drafting constraints › `drafting_convert_dimensions`](../topics/2d-drafting.md#drafting_convert_dimensions). Run as `{"cmd": "drafting_convert_dimensions", …}`.
 
 ## Fields
 
@@ -42,4 +42,4 @@ drawing, constraints.
 
 ## Also described in
 
-- [2D drafting: a long multiline text panned › 2D drafting: Radius, Diameter and Arc Length on a polyline's arc segment](../topics/2d-drafting-a-long-multiline-text-panned.md#2d-drafting-radius-diameter-and-arc-length-on-a-polylines-arc-segment)
+- [2D drafting: a long multiline text panned › 2D drafting: dimensions on a polyline's arc](../topics/2d-drafting-a-long-multiline-text-panned.md#2d-drafting-dimensions-on-a-polylines-arc)

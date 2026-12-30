@@ -90,3 +90,5 @@ A surface helix takes what a solid one takes besides: a height as a ratio (`"rev
 ```
 
 A narrowing that would take the curves to the axis fails, as a solid helix's does; a curve that starts on the axis has no room to narrow.
+
+A surface helix of many turns follows the motion to its end, as a solid one does ([Sweeps, pipes and helices of many turns](../topics/form-an-edge-or-loop-slid.md#sweeps-pipes-and-helices-of-many-turns)).

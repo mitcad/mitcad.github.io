@@ -2,7 +2,7 @@
 
 Hides one automatic center mark or centerline of a view, kept by the model's name of its circle's edge or its round face so it stays hidden when the model changes and while Center Marks is off. One undo step. Refused where the view's Center Marks is off or none lies at at.
 
-A command of [Hidden lines and center marks in drawing views](../topics/hidden-lines-and-center-marks-in-drawing-views.md). Run as `{"cmd": "hide_drawing_center_mark", …}`.
+A command of [Hidden lines and center marks](../topics/hidden-lines-and-center-marks.md). Run as `{"cmd": "hide_drawing_center_mark", …}`.
 
 ## Fields
 
@@ -57,4 +57,4 @@ Refused: `hide_drawing_center_mark` on a view whose Center Marks is off, where n
 
 ## Also described in
 
-- [Hidden lines and center marks in drawing views](../topics/hidden-lines-and-center-marks-in-drawing-views.md)
+- [Hidden lines and center marks](../topics/hidden-lines-and-center-marks.md)

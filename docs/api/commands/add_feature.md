@@ -48,11 +48,11 @@ A command of [Commands › Timeline and parameters](../topics/commands.md#timeli
 
 uid, name, parameters created.
 
-`uid`, `name`, `parameters` (created); with `fit_faces` `fitted` and `fit_left`; for a new-component operation placed beside a component that takes no components `placed_in`, `instead_of`, `placement_warning` ([Design policy](../topics/design-policy.md)); one undo step, the display size in it
+`uid`, `name`, `parameters` (created); with `fit_faces` `fitted` and `fit_left`; for New Bodies and New Components `areas` ([what each area made](../topics/new-bodies-and-new-components.md)); for a new-component operation placed beside a component that takes no components `placed_in`, `instead_of`, `placement_warning` ([Design policy](../topics/design-policy.md)); one undo step, the display size in it
 
 ## Refusals and errors
 
-- `def`, `name` (optional), `component` (optional: a component's uid or name; the active component when left out), `after` or `index` (optional: where in the timeline, see [Adding a feature in the middle of the timeline](../topics/adding-a-feature-in-the-middle-of-the-timeline.md)); `fit_faces` and `shared` (a thread, at the marker: its faces fitted to it in the same undo step, [Fitting the face to the thread](../topics/feature-definitions.md#fitting-the-face-to-the-thread)); `uid` (optional: the feature's uid instead of the next one, refused when a feature has it; counting goes on after the larger of the two, Scripts from the timeline); `pieces` (optional, with `uid`: what the feature remembers of the pieces of its splits, as the design file's `split_pieces`); `display_size` (optional, mm: a `construction_plane`'s or `construction_axis`'s drawn size, greater than 0 and at most 1 000 000; left out or null: none; refused on another feature type before anything is added, [A construction plane's or axis's display size with its feature](../topics/feature-definitions.md#display-size-and-keep-screen-size))
+- `def`, `name` (optional), `component` (optional: a component's uid or name; the active component when left out), `after` or `index` (optional: where in the timeline, see [Adding a feature mid-timeline](../topics/adding-a-feature-mid-timeline.md)); `fit_faces` and `shared` (a thread, at the marker: its faces fitted to it in the same undo step, [Fitting the face to the thread](../topics/feature-definitions.md#fitting-the-face-to-the-thread)); `uid` (optional: the feature's uid instead of the next one, refused when a feature has it; counting goes on after the larger of the two, Scripts from the timeline); `pieces` (optional, with `uid`: what the feature remembers of the pieces of its splits, as the design file's `split_pieces`); `display_size` (optional, mm: a `construction_plane`'s or `construction_axis`'s drawn size, greater than 0 and at most 1 000 000; left out or null: none; refused on another feature type before anything is added, [A construction plane's or axis's display size with its feature](../topics/feature-definitions.md#display-size-and-keep-screen-size))
 
 ## In the reference
 
@@ -65,11 +65,11 @@ uid, name, parameters created.
 - [Commands](../topics/commands.md)
 - [Commands › Timeline and parameters](../topics/commands.md#timeline-and-parameters)
 - [Commands › Timeline and parameters › Feature names are not unique](../topics/commands.md#feature-names-are-not-unique)
-- [Adding a feature in the middle of the timeline](../topics/adding-a-feature-in-the-middle-of-the-timeline.md)
+- [Adding a feature mid-timeline](../topics/adding-a-feature-mid-timeline.md)
 - [Preview](../topics/preview.md)
 - [Preview › Several features in one preview](../topics/preview.md#several-features-in-one-preview)
 - [Scripts › A preview's answer from mitcad-cli run](../topics/scripts.md#a-previews-answer-from-mitcad-cli-run)
-- [References between the entries of a command array](../topics/references-between-the-entries-of-a-command-array.md)
+- [References within a command array](../topics/references-within-a-command-array.md)
 - [Design policy](../topics/design-policy.md)
 - [The material a preview removes](../topics/the-material-a-preview-removes.md)
 - [The name a feature takes by default](../topics/the-name-a-feature-takes-by-default.md)

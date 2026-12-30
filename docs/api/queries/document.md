@@ -18,7 +18,7 @@ No fields.
 
 ## Result
 
-`features`, `marker`, `bodies` (count), `undo`, `redo` (labels or null), `redo_revision` (the revision of the state Redo brings back, which no other state had, or null), `undo_depth`, `pose_undo` and `pose_redo` (a drag's pose that comes first, only while there is one: [The history of drag poses](../topics/the-history-of-drag-poses.md)), `units` {`length`, `angle`, `length_display` ([Fractional inch display and input](../topics/values.md#fractional-inch-display-and-input)), `sketch_length_decimals` (the places of sketch lengths in the design's unit), `sketch_length_decimals_by_unit` (the places of every length unit by its symbol, 4 for one without a choice), `sketch_length_trim`, `sketch_angle_decimals`, `sketch_angle_trim` (`set_units`)}, `warnings` (what loading the file changed, such as renamed parameters), `revision`, `modified` (not the state last marked saved), `display` {`origin`, `isolated`}, `export_on_save` (the formats a save writes too, only while any is ticked: [Export on Save](../topics/export-on-save.md)); with components `components`, `occurrences` (counts), `active_component`
+`features`, `marker`, `bodies` (count), `undo`, `redo` (labels or null), `redo_revision` (the revision of the state Redo brings back, which no other state had, or null), `undo_depth`, `pose_undo` and `pose_redo` (a drag's pose that comes first, only while there is one: [The history of drag poses](../topics/the-history-of-drag-poses.md)), `units` {`length`, `angle`, `length_display` ([Fractional inch display and input](../topics/values.md#fractional-inch-display-and-input)), `sketch_length_decimals` (the places of sketch lengths in the design's unit), `sketch_length_decimals_by_unit` (the places of every length unit by its symbol, 4 for one without a choice), `sketch_length_trim`, `sketch_angle_decimals`, `sketch_angle_trim` (`set_units`)}, `warnings` (what loading the file changed, such as renamed parameters), `revision`, `modified` (not the state last marked saved), `names_replaced` (true, only while the design is modified by nothing but its opening: [`mark_saved`](../topics/commands.md#undo-revisions-and-the-saved-state)), `display` {`origin`, `isolated`}, `export_on_save` (the formats a save writes too, only while any is ticked: [Export on Save](../topics/export-on-save.md)); with components `components`, `occurrences` (counts), `active_component`
 
 ## Also described in
 
@@ -33,7 +33,7 @@ No fields.
 - [Show Dimensions of a sketch](../topics/show-dimensions-of-a-sketch.md)
 - [Center of Mass](../topics/center-of-mass.md)
 - [Components and occurrences › Selectable of a whole occurrence](../topics/components-and-occurrences.md#selectable-of-a-whole-occurrence)
-- [Moving features and occurrences between components › Moving features into components](../topics/moving-features-and-occurrences-between-components.md#moving-features-into-components)
+- [Moving items between components › Moving features into components](../topics/moving-items-between-components.md#moving-features-into-components)
 - [Joints › Joints drawn in the view](../topics/joints.md#joints-drawn-in-the-view)
 - [An occurrence's origin drawn by its eye](../topics/an-occurrences-origin-drawn-by-its-eye.md)
 - [The history of drag poses](../topics/the-history-of-drag-poses.md)

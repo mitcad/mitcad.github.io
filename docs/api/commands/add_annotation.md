@@ -78,6 +78,6 @@ name, kind; with preview the annotation it would add, nothing stored.
 
 - [Annotations › Datums and feature control frames](../topics/annotations.md#datums-and-feature-control-frames)
 - [Hole callouts and the reference look](../topics/hole-callouts-and-the-reference-look.md)
-- [Annotations' look: text height, Auto colour and placement](../topics/annotations-look-text-height-auto-colour-and-placement.md)
+- [Annotations' height, colour and placement](../topics/annotations-height-colour-and-placement.md)
 - [Notes on sketch geometry](../topics/notes-on-sketch-geometry.md)
 - [Material and process notes](../topics/material-and-process-notes.md)

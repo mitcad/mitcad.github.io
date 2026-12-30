@@ -2,7 +2,7 @@
 
 Pastes a drafting clip (from the drafting_copy query, or the clipboard a drafting_command_line copy gave) into a drawing's model space, or with sheet into that sheet's paper space, as one undo step: its base point at at, scaled by the two spaces' units, layers, styles and blocks merged by name (the drawing's own win), every entity with a new handle.
 
-A command of [2D drafting › `drafting_paste`](../topics/2d-drafting.md#drafting_paste). Run as `{"cmd": "drafting_paste", …}`.
+A command of [2D drafting › The command line's clipboard › `drafting_paste`](../topics/2d-drafting.md#drafting_paste). Run as `{"cmd": "drafting_paste", …}`.
 
 ## Fields
 
@@ -52,4 +52,4 @@ drawing, handles (the pasted entities, in draw order).
 
 ## Also described in
 
-- [2D drafting › `drafting_from_sketch`](../topics/2d-drafting.md#drafting_from_sketch)
+- [2D drafting › Sketch interop › `drafting_from_sketch`](../topics/2d-drafting.md#drafting_from_sketch)

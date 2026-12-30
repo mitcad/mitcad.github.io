@@ -58,7 +58,7 @@ undo step `Edit Material Acme PETG` unless nothing changes; a built-in one is re
 - [Sheet process profiles](../topics/sheet-process-profiles.md)
 - [Print profiles › The Print property sets](../topics/print-profiles.md#the-print-property-sets)
 - [Print profiles › Import from a slicer](../topics/print-profiles.md#import-from-a-slicer)
-- [A filament's variants per printer and nozzle](../topics/a-filaments-variants-per-printer-and-nozzle.md)
+- [A filament's variants](../topics/a-filaments-variants.md)
 - [A filament's colour is its appearance](../topics/a-filaments-colour-is-its-appearance.md)
 - [Materials › A body's appearance and its material](../topics/materials.md#a-bodys-appearance-and-its-material)
 - [Material properties](../topics/material-properties.md)

@@ -2,7 +2,7 @@
 
 Lists the features a feature definition refers to and the components they are in.
 
-A query of [Moving features and occurrences between components › Moving features into components](../topics/moving-features-and-occurrences-between-components.md#moving-features-into-components). Asked as `{"query": "feature_references", …}`.
+A query of [Moving items between components › Moving features into components](../topics/moving-items-between-components.md#moving-features-into-components). Asked as `{"query": "feature_references", …}`.
 
 ## Fields
 
@@ -44,4 +44,4 @@ The fields as the reference lists them; a blank Required means it does not say.
 
 ## Also described in
 
-- [Moving features and occurrences between components › Moving features into components](../topics/moving-features-and-occurrences-between-components.md#moving-features-into-components)
+- [Moving items between components › Moving features into components](../topics/moving-items-between-components.md#moving-features-into-components)

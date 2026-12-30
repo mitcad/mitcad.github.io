@@ -73,4 +73,4 @@ Notes: Convert to Curve: one open path or simple closed loop of lines, arcs, ell
 ## Also described in
 
 - [Sketch commands › Convert to Curve](../topics/sketch-commands.md#convert-to-curve)
-- [Sketch commands › Linked Convert to Curve and Edit Convert to Curve](../topics/sketch-commands.md#linked-convert-to-curve-and-edit-convert-to-curve)
+- [Sketch commands › Linked and edited Convert to Curve](../topics/sketch-commands.md#linked-and-edited-convert-to-curve)

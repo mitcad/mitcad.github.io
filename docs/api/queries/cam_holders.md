@@ -2,7 +2,7 @@
 
 Lists the tool holders of the holder library (spindle tapers BT30, BT40, BT50, TTS with ER, DC16 and drill chuck noses) with their revolved outlines, or gives the holder a name such as BT40-ER32-70 makes; also the holders of the user's own saved from bodies.
 
-A query of [CAM: tool shapes, holders, machine tables and fixtures](../topics/cam-tool-shapes-holders-machine-tables-and-fixtures.md). Asked as `{"query": "cam_holders", …}`.
+A query of [CAM: tool shapes, holders and fixtures](../topics/cam-tool-shapes-holders-and-fixtures.md). Asked as `{"query": "cam_holders", …}`.
 
 ## Fields
 

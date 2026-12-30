@@ -2,7 +2,7 @@
 
 Gives each sheet's plot settings (plot style table, plot styles, line weights, paper, fit, quarter turns, display) with its paper, the file's page setups, the plot style tables, whether plot styles are color-dependent, the named styles and the current one; with table, that table's styles.
 
-A query of [2D drafting › `drafting_plot_setup`](../topics/2d-drafting.md#drafting_plot_setup). Asked as `{"query": "drafting_plot_setup", …}`.
+A query of [2D drafting › Plotting › `drafting_plot_setup`](../topics/2d-drafting.md#drafting_plot_setup). Asked as `{"query": "drafting_plot_setup", …}`.
 
 ## Fields
 
@@ -28,4 +28,4 @@ The reference's text below describes its fields.
 
 ## Also described in
 
-- [2D drafting › `drafting_plot_style_table`](../topics/2d-drafting.md#drafting_plot_style_table)
+- [2D drafting › Plotting › `drafting_plot_style_table`](../topics/2d-drafting.md#drafting_plot_style_table)

@@ -2,7 +2,7 @@
 
 Gives what a 2D sketch takes of a drafting clip, in millimeters: its base point, its curves and texts as polylines and its lone points, those it takes as construction geometry apart, for a Paste preview, with how many entities that is and how many a sketch has no place for.
 
-A query of [2D drafting › `drafting_clip_outline`](../topics/2d-drafting.md#drafting_clip_outline). Asked as `{"query": "drafting_clip_outline", …}`.
+A query of [2D drafting › Sketch interop › `drafting_clip_outline`](../topics/2d-drafting.md#drafting_clip_outline). Asked as `{"query": "drafting_clip_outline", …}`.
 
 ## Fields
 

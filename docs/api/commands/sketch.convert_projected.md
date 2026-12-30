@@ -45,7 +45,7 @@ Notes: Convert to Unlinked Sketch Geometry: the projected ones become ordinary f
 - [Sketch commands › Trim, Extend and Break › Break and Split at Point](../topics/sketch-commands.md#break-and-split-at-point)
 - [Sketch commands › Sketch offsets › Offset's Constrain to Source and Geometry Type](../topics/sketch-commands.md#offsets-constrain-to-source-and-geometry-type)
 - [Sketch commands › Sketch offsets › Deleting a derived offset's whole result](../topics/sketch-commands.md#deleting-a-derived-offsets-whole-result)
-- [Sketch commands › Linked Convert to Curve and Edit Convert to Curve](../topics/sketch-commands.md#linked-convert-to-curve-and-edit-convert-to-curve)
+- [Sketch commands › Linked and edited Convert to Curve](../topics/sketch-commands.md#linked-and-edited-convert-to-curve)
 - [Sketch commands › Convert to Unlinked Sketch Geometry](../topics/sketch-commands.md#convert-to-unlinked-sketch-geometry)
 - [Sketch commands › Sketch blocks](../topics/sketch-commands.md#sketch-blocks)
 - [Airfoils in a sketch](../topics/airfoils-in-a-sketch.md)

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A long table split into blocks – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.99.0</span></header>
+<main>
+<h1 id="a-long-table-split-into-blocks">A long table split into blocks</h1>
+<p>A hole table's, a parts list's and a bend table's settings (<code>table</code> of <code>add_drawing_annotation</code> and <code>edit_drawing_annotation</code>, beside <code>header_row</code> and <code>header_style</code>) take how a long table is split into <strong>blocks</strong> drawn side by side, kept in the annotation's <code>table</code>, saved with the drawing and given back in the <code>drawing</code> query's entry (<code>table</code>):</p>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;edit_drawing_annotation&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;annotation&quot;: 7,
+ &quot;table&quot;: {&quot;split_rows&quot;: 50, &quot;repeat_header&quot;: true, &quot;split_side&quot;: &quot;left&quot;,
+           &quot;split_gap&quot;: 0}}</code></pre>
+<ul>
+<li><strong><code>split_rows</code></strong>: after this many body rows the table continues in a new block; a whole number, 1 or more. Left out (or set to <code>null</code>): not split, one block. A table whose body rows fit in one block is drawn as one that is not split.</li>
+<li><strong><code>repeat_header</code></strong>: whether every block has the header row: <code>true</code> by default (left out when saved); <code>false</code>: only the first block has it.</li>
+<li><strong><code>split_side</code></strong>: <code>left</code> (the default, left out when saved: a table docked at the sheet's right side) or <code>right</code>: the side each next block goes, from the block before it.</li>
+<li><strong><code>split_gap</code></strong>: the gap between the blocks, mm on the paper, from 0 to 1500; 0 by default (left out when saved; <code>null</code> sets it back): the blocks share their border line.</li>
+<li><strong>Drawn.</strong> The grid is worked out once over all the rows, so every block has the same column widths (a column's Auto width fits its widest cell in any block) and each row keeps its height. The body rows are cut into blocks of <code>split_rows</code>, the last one holding what is left; each block is a grid of its own with its header row when <code>repeat_header</code> is on (the first block always). The first block stays at <code>place</code>; each next one goes beside the one before it to <code>split_side</code>, <code>split_gap</code> apart. With <code>header_row</code> <code>top</code> every block hangs from the first block's top; with <code>bottom</code> every block stands on its bottom line, its rows growing upward. The title is drawn once, over the first block. The item numbers, the sort, the balloons and the Build tab's bill of materials do not change: blocks only lay out the same rows. The sheet, File › Export Drawing's PDF, SVG and DXF draw the same group.</li>
+<li><strong>Entry.</strong> The <code>drawing</code> query's <code>grid</code> stays the first block's (<code>x</code>, <code>top</code>, <code>bottom</code>); a table drawn in more than one block also gives <code>grid.blocks</code>, each block's <code>x</code>, <code>top</code> and <code>bottom</code>, the first block's first, so that the sheet can drag a column's border in any block (the width is the column's in every block). An edit of <code>header_row</code> keeps the first block's lower left corner.</li>
+<li><strong>Checked.</strong> <code>split_rows</code> of 0 and a gap that is negative, over 1500 mm or not a number are refused in words. Without the keys the table is drawn exactly as before, and a design saved without them reads and writes the same.</li></ul>
+<p>The application: app/COMMANDS.md.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.99.0.</footer>
+</body>
+</html>

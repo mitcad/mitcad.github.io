@@ -2,7 +2,7 @@
 
 Inspection Balloon: numbers dimensions and other annotations on any of the drawing's sheets for an inspection report, each with its item number in a hexagon on a short leader; the numbers run on over the whole drawing in the order given. An annotation that has one keeps it. One undo step.
 
-A command of [Inspection balloons, fiducials and inspection tables](../topics/inspection-balloons-fiducials-and-inspection-tables.md). Run as `{"cmd": "add_inspection_balloons", …}`.
+A command of [Inspection balloons and tables](../topics/inspection-balloons-and-tables.md). Run as `{"cmd": "add_inspection_balloons", …}`.
 
 ## Fields
 
@@ -48,4 +48,4 @@ drawing, balloons (annotation, item, of, sheet).
 
 ## Also described in
 
-- [Inspection balloons, fiducials and inspection tables](../topics/inspection-balloons-fiducials-and-inspection-tables.md)
+- [Inspection balloons and tables](../topics/inspection-balloons-and-tables.md)

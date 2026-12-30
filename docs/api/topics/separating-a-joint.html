@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.98.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.99.0</span></header>
 <main>
 <h1 id="separating-a-joint">Separating a joint</h1>
 <p>Where the ends of two or more curves are one point (a <code>coincident</code> between two curve ends merged them, a curve was drawn from another's end, <code>sketch.extend</code>, <code>sketch.trim</code> or <code>sketch.break</code> joined them), the curves share that point, and nothing but undo would part them. <code>sketch.separate_point</code> parts them again:</p>
@@ -24,6 +24,6 @@
 <li><strong>Split at Point.</strong> <code>sketch.break</code> with <code>mode</code> <code>point</code> at an end of the curve does the same where curves are joined there: <code>made</code> is the curve and <code>separated</code> the answer above. At a free end it is refused: &quot;the curve already ends there and nothing is joined there&quot;.</li>
 <li><strong>The joints.</strong> The <code>sketch</code> query lists <code>joints</code>: each point where the ends of two or more curves meet that <code>sketch.separate_point</code> separates, <code>{point, curves}</code> with the curves in the sketch's order (not the points of projected geometry, offsets, patterns or blocks, and not the axes' origin alone). Sketch mode draws the Coincident symbol at each; its selection item is <code>joint:&lt;point&gt;</code>, and Delete (the key or the context menu) sends <code>sketch.separate_point</code>. Separate ends that a <code>coincident</code> holds show that constraint's own symbol, whose Delete removes it.</li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.98.0.</footer>
+<footer>Generated from the sources of MitCad 0.99.0.</footer>
 </body>
 </html>

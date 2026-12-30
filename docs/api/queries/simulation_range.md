@@ -2,7 +2,7 @@
 
 Gives a flow study's last range of a parameter: each finished step's values, numbers and curves or its failure in words, how far it came, and the best step by a number you name (highest or lowest).
 
-A query of [Simulation studies: parameters, kept results and ranges](../topics/simulation-studies-parameters-kept-results-and-ranges.md). Asked as `{"query": "simulation_range", …}`.
+A query of [Simulation: parameters and kept results](../topics/simulation-parameters-and-kept-results.md). Asked as `{"query": "simulation_range", …}`.
 
 ## Fields
 
@@ -42,5 +42,5 @@ The fields as the reference lists them; a blank Required means it does not say.
 
 ## Also described in
 
-- [Simulation studies: parameters, kept results and ranges](../topics/simulation-studies-parameters-kept-results-and-ranges.md)
-- [Simulation studies: experimental](../topics/simulation-studies-experimental.md)
+- [Simulation: parameters and kept results](../topics/simulation-parameters-and-kept-results.md)
+- [Simulation: experimental](../topics/simulation-experimental.md)

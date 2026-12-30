@@ -54,7 +54,7 @@ The fields as the reference lists them; a blank Required means it does not say.
 - [3D sketch commands › Relations and dimensions of 3D sketches › 3D relations and dimensions](../topics/3d-sketch-commands.md#3d-relations-and-dimensions)
 - [3D sketch commands › Linked references of 3D sketches](../topics/3d-sketch-commands.md#linked-references-of-3d-sketches)
 - [3D sketch commands › Mirrors and patterns in a 3D sketch](../topics/3d-sketch-commands.md#mirrors-and-patterns-in-a-3d-sketch)
-- [3D sketch commands › Turning a planar sketch into a 3D sketch](../topics/3d-sketch-commands.md#turning-a-planar-sketch-into-a-3d-sketch)
+- [3D sketch commands › Planar sketch to 3D sketch](../topics/3d-sketch-commands.md#planar-sketch-to-3d-sketch)
 - [3D sketch commands › Turning a 3D sketch back into 2D](../topics/3d-sketch-commands.md#turning-a-3d-sketch-back-into-2d)
 - [Queries › sketch3d](../topics/queries.md#sketch3d)
 - [Curvature comb](../topics/curvature-comb.md)

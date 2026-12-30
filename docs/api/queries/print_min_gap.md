@@ -2,7 +2,7 @@
 
 Finds the pairs of bodies printed in place that are closer than a gap and could fuse, with their closest points.
 
-A query of [Narrow gaps between bodies printed in place](../topics/narrow-gaps-between-bodies-printed-in-place.md). Asked as `{"query": "print_min_gap", …}`.
+A query of [Narrow print-in-place gaps](../topics/narrow-print-in-place-gaps.md). Asked as `{"query": "print_min_gap", …}`.
 
 ## Fields
 
@@ -65,5 +65,5 @@ The second is a wheel lying on a plate with its peg in the plate's hole, 0.1 mm 
 
 - [Long live queries as model jobs](../topics/long-live-queries-as-model-jobs.md)
 - [Manufacturing check](../topics/manufacturing-check.md)
-- [Narrow gaps between bodies printed in place](../topics/narrow-gaps-between-bodies-printed-in-place.md)
+- [Narrow print-in-place gaps](../topics/narrow-print-in-place-gaps.md)
 - [Design review](../topics/design-review.md)

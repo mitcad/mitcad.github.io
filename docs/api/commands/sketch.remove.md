@@ -45,6 +45,6 @@ Notes: a point takes the curves that use it, a curve its points no other curve u
 - [Sketch commands › A projection's own point stays](../topics/sketch-commands.md#a-projections-own-point-stays)
 - [Sketch commands › Sketch blocks](../topics/sketch-commands.md#sketch-blocks)
 - [Projections › Deleting a projected point a curve uses](../topics/projections.md#deleting-a-projected-point-a-curve-uses)
-- [Projections › Projection Link of projected geometry, and what a projection reused](../topics/projections.md#projection-link-of-projected-geometry-and-what-a-projection-reused)
-- [Kinds of sketch constraints › A line's or an arc's midpoint as a constraint's point](../topics/kinds-of-sketch-constraints.md#a-lines-or-an-arcs-midpoint-as-a-constraints-point)
+- [Projections › Projection Link and reused geometry](../topics/projections.md#projection-link-and-reused-geometry)
+- [Kinds of sketch constraints › Midpoints as constraint points](../topics/kinds-of-sketch-constraints.md#midpoints-as-constraint-points)
 - [Equal spacing in sketches](../topics/equal-spacing-in-sketches.md)

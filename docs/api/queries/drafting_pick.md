@@ -2,7 +2,7 @@
 
 Gives the 2D drafting entity of a drawing's model space, or of a sheet's paper space, nearest to a point within a tolerance, with its distance: only one of given types if asked, a dimension found on its own lines and text.
 
-A query of [2D drafting › `drafting_pick`](../topics/2d-drafting.md#drafting_pick). Asked as `{"query": "drafting_pick", …}`.
+A query of [2D drafting › Model space and paper spaces › `drafting_pick`](../topics/2d-drafting.md#drafting_pick). Asked as `{"query": "drafting_pick", …}`.
 
 ## Fields
 
@@ -35,6 +35,6 @@ The reference's text below describes its fields.
 
 ## Also described in
 
-- [2D drafting › `drafting_snap`](../topics/2d-drafting.md#drafting_snap)
+- [2D drafting › Snaps and tracking › `drafting_snap`](../topics/2d-drafting.md#drafting_snap)
 - [2D drafting: a dimension's pick area](../topics/2d-drafting-a-dimensions-pick-area.md)
 - [2D drafting: live previews of the running command › `drafting_preview`](../topics/2d-drafting-live-previews-of-the-running-command.md#drafting_preview)

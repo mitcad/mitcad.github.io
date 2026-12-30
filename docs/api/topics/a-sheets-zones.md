@@ -11,7 +11,7 @@ The sheet's size decides the fields:
 
 The letters I and O are left out, and AA, AB, … follow Z. A sheet in portrait has the same fields the other way round. A field ends at the frame; one that lies wholly in a wide margin is none. A place where two fields meet is in the one below or on the right.
 
-The Fiducial column of an [inspection table](../topics/inspection-balloons-fiducials-and-inspection-tables.md) names these fields too, also on a sheet without `zones`: there they are counted over the whole sheet, whatever its margins.
+The Fiducial column of an [inspection table](../topics/inspection-balloons-and-tables.md) names these fields too, also on a sheet without `zones`: there they are counted over the whole sheet, whatever its margins.
 
 A sheet draws them as the group `zones`, after `frame`: thin ticks from the frame outward 5 mm long where two fields meet, and each field's letter or number 3.5 mm high in its middle, along all four edges (A4: the top and the right only, as ISO 5457 has it). In a margin narrower than 5 mm they are as much smaller; margins under 2 mm are refused with `zones`. Exports (PDF, SVG, DXF, DWG) and prints have them as drawn. They change neither the views' area nor anything else on the sheet. The zones stand along the frame: with `show_frame` false there are none, and `edit_drawing_title_block` then keeps none.
 

@@ -2,7 +2,7 @@
 
 Gives the vortices of a solved external flow study as surfaces for drawing, colored by the flow's speed, at a strength.
 
-A query of [Simulation studies: airflow](../topics/simulation-studies-airflow.md). Asked as `{"query": "simulation_vortices", …}`.
+A query of [Simulation: airflow](../topics/simulation-airflow.md). Asked as `{"query": "simulation_vortices", …}`.
 
 ## Fields
 

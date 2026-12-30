@@ -2,7 +2,7 @@
 
 B-spline faces of a surface body fitted again within a tolerance, with fewer control points or with a chosen degree and spans.
 
-A feature definition of type `rebuild_surface` is the `def` of [add_feature](../commands/add_feature.md) and [edit_feature](../commands/edit_feature.md), and what the `feature` query gives; its section: [Surface Sweep: exact sides along a path's lines and arcs › rebuild_surface](../topics/surface-sweep-exact-sides-along-a-paths-lines-and-arcs.md#rebuild_surface).
+A feature definition of type `rebuild_surface` is the `def` of [add_feature](../commands/add_feature.md) and [edit_feature](../commands/edit_feature.md), and what the `feature` query gives; its section: [Surface Sweep: exact sides › rebuild_surface](../topics/surface-sweep-exact-sides.md#rebuild_surface).
 
 ## Fields
 

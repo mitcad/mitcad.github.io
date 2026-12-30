@@ -30,7 +30,7 @@ The fields as the reference lists them; a blank Required means it does not say.
 
 ## In the reference
 
-**Re-attach.** A face gone with a proposal ([Faces of a linked design followed when it is read again](../topics/faces-of-a-linked-design-followed-when-it-is-read-again.md)) is put into what used it only when asked:
+**Re-attach.** A face gone with a proposal ([Linked faces followed on a reread](../topics/linked-faces-followed-on-a-reread.md)) is put into what used it only when asked:
 
 ```json
 {"query": "reattach_proposal", "pick": {"occurrence": "Brace:1", "geometry": "F3:replaced(F3:import(4))"}}

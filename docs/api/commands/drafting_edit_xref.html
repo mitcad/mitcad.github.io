@@ -7,11 +7,11 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.98.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.99.0</span></header>
 <main>
 <h1 id="drafting_edit_xref"><code>drafting_edit_xref</code></h1>
 <p>Opens an external reference of a drawing's 2D drafting for editing in place, one undo step: the reference is hidden and its entities copied into the space where it shows them as the working set; every other entity of the drawing is locked (drawn faded, snapped to, but not selected, changed or erased) until drafting_close_xref_edit. A nested reference is reached through nested. Saving it back writes the reference's file, which MCP refuses; MCP may discard the edit.</p>
-<p>A command of <a href="../topics/2d-drafting.html#drafting_edit_xref">2D drafting › <code>drafting_edit_xref</code></a>. Run as <code>{&quot;cmd&quot;: &quot;drafting_edit_xref&quot;, …}</code>.</p>
+<p>A command of <a href="../topics/2d-drafting.html#drafting_edit_xref">2D drafting › References clipped, opened and edited › <code>drafting_edit_xref</code></a>. Run as <code>{&quot;cmd&quot;: &quot;drafting_edit_xref&quot;, …}</code>.</p>
 <h2 id="fields">Fields</h2>
 <div class="table"><table>
 <thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
@@ -39,6 +39,6 @@
 {&quot;cmd&quot;: &quot;drafting_edit_xref&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;reference&quot;: &quot;2A0&quot;, &quot;nested&quot;: [&quot;2B4&quot;], &quot;base&quot;: &quot;C:/projects/house&quot;}</code></pre>
 <p>Opens the external reference <code>reference</code> (or the last of <code>nested</code> under it) for editing in place, one undo step. With <code>base</code> (file IO) its file is checked first as above and the file's handles are paired with the working set; without it (as MCP opens it) nothing is read and the file is checked when it is saved. <code>unsaved</code>: drawing files open in the app with changes not saved. Result: <code>drawing</code>, <code>editing</code> (<code>block</code>, <code>name</code>, <code>path</code>, <code>reference</code>, <code>working</code>). <code>drafting_xrefs</code> and <code>drafting_blocks</code> (<code>editing.xref</code>, the path) give a running reference edit.</p>
 </main>
-<footer>Generated from the sources of MitCad 0.98.0.</footer>
+<footer>Generated from the sources of MitCad 0.99.0.</footer>
 </body>
 </html>

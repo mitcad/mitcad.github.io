@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preserve parametric history – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.99.0</span></header>
+<main>
+<h1 id="preserve-parametric-history">Preserve parametric history</h1>
+<p>The imports of designs with a history take the option <code>&quot;preserve_history&quot;: true</code> (<code>mitcad-cli … --preserve-history</code>; File › Open and Import ask, <em>Import Design</em>). Left out or false is <em>Preserve geometry</em>, each import as its section says.</p>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;import_f3d&quot;, &quot;path&quot;: &quot;part.f3d&quot;, &quot;preserve_history&quot;: true}</code></pre>
+<p>A feature that does not build here, or not to the file's result, stays at its place in its component with its definition, its parameters and their expressions, and so do the features after it. No body stored in the file takes the place of a result: not for an item, not when an item is tried again, not after a stop, a time limit or a geometry kernel that did not return, and not at the end. The stored bodies are only compared with, and tell what a feature's picks are. Those a file has without a history (its base features, pasted or derived bodies of a design that is not at hand, plain shapes) come in as always.</p>
+<div class="table"><table>
+<thead><tr><th>Outcome of an item</th><th>What is in the timeline</th></tr></thead>
+<tbody>
+<tr><td><code>parametric</code> with the note <em>kept with its definition …</em></td><td>the feature, built; its result is not the file's, or was not compared because an item before it is not the file's</td></tr>
+<tr><td><code>failed</code> (<code>kept</code> in a <code>.solidcraft</code> report)</td><td>the feature with its error, <code>row_status</code> <code>error</code>; <code>counts</code> has them</td></tr>
+<tr><td><code>skipped</code></td><td>a suppressed <code>placeholder</code> with the item's name and the reason: no definition could be read, or the item was not tried</td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>A pick that is not in the design</strong> is written as the face or edge it will be once the failed feature builds, where that can be told (the face a rounding or bevel makes, or a face the feature made on the stored bodies). Else it is a name that no geometry has: the feature fails, says that the input is missing, and takes no face or edge near it. <code>edit_feature</code> gives it another.</li>
+<li><strong>Repair</strong> with <code>edit_feature</code> or <code>set_parameter</code>: the features that depend on the repaired one are evaluated with it. The import is one undo step as always.</li>
+<li><strong>The report</strong> has <code>history_preserved</code> true.</li>
+<li><strong>Not with</strong> <code>no_fallback</code> (one leaves the failing items out, the other keeps them): refused. <code>bodies_only</code> and <code>no_history</code> import no history, and it has no effect with them; the command line refuses the pair.</li></ul>
+<div class="table"><table>
+<thead><tr><th>Import</th><th></th></tr></thead>
+<tbody>
+<tr><td><code>import_f3d</code></td><td>passed on to the documents the design refers to</td></tr>
+<tr><td><code>import_ipt</code></td><td>as <code>import_f3d</code></td></tr>
+<tr><td><code>import_iam</code></td><td>implies <code>history</code>; a part whose replay fails as a whole stays an empty component, its file <code>failed</code> with the reason</td></tr>
+<tr><td><code>import_sldprt</code></td><td>a part: the history is kept whatever it gives, a feature that is not translated a placeholder; without a feature tree that can be read, and for an assembly's parts, the stored bodies come in and a warning says so</td></tr>
+<tr><td><code>import_fcstd</code></td><td>an object whose definition fails or differs keeps the reading closest to the stored shape</td></tr>
+<tr><td><code>import_solidcraft</code></td><td>the file stores no bodies: a feature that fails stays active in place of a suppressed placeholder</td></tr>
+</tbody></table></div>
+</main>
+<footer>Generated from the sources of MitCad 0.99.0.</footer>
+</body>
+</html>

@@ -134,6 +134,7 @@ The example's tip: chord 180 mm, quarter chord at x = 800 · tan 12° = 170.05 m
 | `profile` |  | `previous` (left out: that of the station before), `root`, or an airfoil of its own |
 | `trailing_edge` |  | as the wing's, for this station; left out: the wing's |
 | `chord_distribution` |  | how the panel's chord goes from its inner end to its outer end: `{"type": "linear"}` (left out) or `{"type": "elliptical"}`, [below](../topics/wing-a-solid-panel-from-two-airfoils.md#chord-distribution-of-a-panel) |
+| `transition` |  | how the panel goes over into the next one outwards: `break` (left out, an edge), `tangent` or `smooth`, [below](../topics/wing-a-solid-panel-from-two-airfoils.md#transitions) |
 
 The slots of `p1` are those of a single panel (`span`, `tip_chord`, `sweep_angle`, `dihedral_angle`, `twist_angle`, `tip_profile.thickness_ratio`), so its parameters stay when the wing gets more sections. Every other value's slot is `sections[p2].chord`, `sections[p2].profile.thickness_ratio`, `sections[p1].incidence_angle`, `sections[p2].chord_distribution.start_ratio` and so on.
 
@@ -183,9 +184,24 @@ The answer has `section`, the one to go on with (the new one of `add`, `insert`,
 - `stations`, the root's first: `id` (`root` or the section's), `name`, `at` (its distance from the root's plane), `point` (its quarter chord before the incidence), `chord`, `incidence_angle`, `twist_angle` (against the station before; null at the root), `profile` (the airfoil's designation or its file's name; null when it has none) and `outline`;
 - `panels`: `id`, `name`, `start` and `end` (distances from the root's plane), `chord_distribution` (`linear` or `elliptical`), `outline` (a closed line round the panel: its inner section, trailing edge, outer section and leading edge) and `station` (the closed outline of its outer section);
 - `mirrored_panels` with both halves: the same of the mirrored one;
-- `tip_alignment` with an aligned wingtip: `chord_ratio` (the point of the chord), `line` (that point's line through the last panel and on to the tip's end, without the tip's own `offset`, `height` and `sweep_angle`) and `end_point` (where the tip has that point with them); of a wing with both halves the first one's.
+- `tip_alignment` with an aligned wingtip: `chord_ratio` (the point of the chord), `line` (that point's line through the last panel and on to the tip's end, without the tip's own `offset`, `height` and `sweep_angle`) and `end_point` (where the tip has that point with them); of a wing with both halves the first one's;
+- `developed_half_span` and `developed_wingspan`: the same along the wing as seen from the front, its dihedral and a winglet's length with it;
+- `transition` of each of the `panels`: `break`, `tangent` or `smooth`;
+- `winglet`, and `mirrored_winglet` with both halves: `developed_length`, `junction_length` (the bend's), `projected_span` and `projected_height` (the tip's quarter chord from the last station, negative below it) and `stations`: where it starts, where its bend ends and its tip, each with `along`, `point`, `x_axis`, `y_axis`, `normal`, `chord`, `incidence_angle` and `outline`.
+
+A guided wingtip whose curves are not found, or make no tip, has an `error`.
 
 The points are in the component's coordinates, the wing's plane taken at the timeline's marker. When the plane cannot be found, `error` says so beside the numbers and the points are null.
+
+A formula uses the span, the area, the aspect ratio and the mean aerodynamic chord through a [Measured Parameter](../topics/feature-definitions.md#a-wings-values) with `wing`: read-only, and for features after it only.
+
+#### Transitions
+
+```json
+{"id": "p1", "span": "400 mm", "chord": "260 mm", "transition": "tangent"}
+```
+
+With `tangent` the next panel starts in this one's direction, which itself stays as it is; with `smooth` both bend, to one direction and one curvature. The stations keep their places, chords, incidences and profiles. On the last section it does nothing. A panel beside a transition has a linear chord distribution, and `insert` and `split` of a panel that bends are refused: set its transitions to `break` first.
 
 ### Chord distribution of a panel
 
@@ -222,6 +238,8 @@ The end chords, the stations' places and the line at `sweep_reference_ratio` sta
 | `elliptical` | the section shrinks along an ellipse to a point | `extension` (left out: 25 % of the chord), `termination_ratio` (the point's place on the chord; left out: 50 %) or `alignment`, `offset` (moves it aft), `height` (moves it up) |
 | `raked` | a swept panel to a smaller end | `extension` (left out: 25 % of the chord), `sweep_angle` (left out: 45°, with an `alignment` 0), `alignment`, `chord_ratio` (the end's chord over the station's; left out: 50 %), `height`, `rotation_angle` (the end's incidence less the station's), `leading_edge_radius`, `trailing_edge_radius` (the end's corners seen from above) |
 | `pointed` | straight lines to a point | `extension` (left out: 50 % of the chord), `termination_ratio` or `alignment`, `offset`, `height`, as `elliptical` |
+| `guided` | between two curves | `leading_guide`, `trailing_guide` (required: paths as a sweep's), `profile` |
+| `winglet` | bent up or down | `height` (along it, with the bend; left out: the last chord), `cant_angle` (0 outwards, 90° up, negative down; left out: 90°), `sweep_angle` (left out: 30°), `toe_angle` (left out: 0), `chord` (left out: half the last one), `profile`, `twist_angle` (left out: 0), `junction_radius` (left out: 15 % of the last chord) |
 
 `separate_body` (not of `flat`) makes the tip a body of its own. The slots are `wingtip.extension`, `wingtip.sweep_angle` and so on.
 
@@ -242,6 +260,15 @@ The end chords, the stations' places and the line at `sweep_reference_ratio` sta
 ```
 
 It takes the place of `termination_ratio`: both together are refused. `offset` and `height` move the end from the line. A raked tip's `sweep_angle` is then measured from the line, positive aft, and is 0 when left out. The last station stays as it is, and the tip follows every change of the panel. The custom ratio's slot is `wingtip.alignment.chord_ratio`.
+
+```json
+{"type": "guided", "leading_guide": {"sketch": "F1", "curves": ["c1"]},
+ "trailing_guide": {"sketch": "F2", "curves": ["c1"]}}
+{"type": "winglet", "height": "90 mm", "cant_angle": "Cant = 80 deg", "chord": "60 mm",
+ "junction_radius": "20 mm", "separate_body": true}
+```
+
+`profile`, the airfoil at the end of a `guided` tip or a `winglet`, is `previous` (left out), `root`, an airfoil or a closed sketch profile `{"sketch": "F3", "region": "r{c1}"}` in a plane parallel to the root. The guides start at the last station's leading edge and at the end of its chord, and end equally far out or in one point. Curves that make no wingtip fail the feature with the reason; numbers that make none are refused. Neither type takes an `alignment`.
 
 ### Both halves and separate bodies
 

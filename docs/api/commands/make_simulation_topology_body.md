@@ -38,4 +38,4 @@ mesh_feature, feature, body, body_name, triangles, volume, dropped.
 ## Also described in
 
 - [Topology studies](../topics/topology-studies.md)
-- [Simulation studies: the lightest shape and the lightest print](../topics/simulation-studies-the-lightest-shape-and-the-lightest-print.md)
+- [Simulation: the lightest shape and print](../topics/simulation-the-lightest-shape-and-print.md)

@@ -44,6 +44,6 @@ Notes: the sketch moved to another plane or face and placed there, its 2D coordi
 - [Sketch commands › An upright sketch frame](../topics/sketch-commands.md#an-upright-sketch-frame)
 - [Sketch commands › A sketch's origin on its plane](../topics/sketch-commands.md#a-sketchs-origin-on-its-plane)
 - [Sketch commands › Redefine Sketch Plane](../topics/sketch-commands.md#redefine-sketch-plane)
-- [Sketch commands › Sketches on cylindrical and conical faces](../topics/sketch-commands.md#sketches-on-cylindrical-and-conical-faces)
+- [Sketch commands › Sketches on round faces](../topics/sketch-commands.md#sketches-on-round-faces)
 - [Sketch commands › Paste a sketch as a new sketch](../topics/sketch-commands.md#paste-a-sketch-as-a-new-sketch)
 - [Projections › The face's outline in a sketch on a face](../topics/projections.md#the-faces-outline-in-a-sketch-on-a-face)

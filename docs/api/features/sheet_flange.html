@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.98.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.99.0</span></header>
 <main>
 <h1 id="sheet_flange"><code>sheet_flange</code></h1>
 <p>Flange: a bend and a wall on a straight free edge (a boundary) of a flat panel of a sheet body.</p>
@@ -74,7 +74,7 @@
 <tr><td><code>body</code>, <code>boundary</code></td><td>The sheet body and the straight free edge the flange is on.</td></tr>
 <tr><td><code>angle</code></td><td>The signed bend angle, nonzero, less than a full turn either way.</td></tr>
 <tr><td><code>length</code></td><td><code>{&quot;mode&quot;, &quot;value&quot;}</code>: <code>tangent</code>, <code>inner</code>, <code>outer</code>, <code>outer_tangent</code>; <code>to</code> for a picked end.</td></tr>
-<tr><td><code>position</code></td><td><code>bend_line</code> (the default), <code>inside</code>, <code>outside</code>, <code>side_tangent</code>, <code>edge</code>.</td></tr>
+<tr><td><code>position</code></td><td><code>bend_line</code> (the default), <code>inside</code>, <code>outside</code>, <code>side_tangent</code>, <code>edge</code>. A Fold's <code>bend_end</code> is refused.</td></tr>
 <tr><td><code>radius</code></td><td>The inside radius in place of the rules'.</td></tr>
 <tr><td><code>offsets</code>, <code>width</code></td><td><code>{&quot;start&quot;, &quot;end&quot;}</code>, or <code>{&quot;type&quot;: &quot;middle&quot;, &quot;before&quot;, &quot;after&quot;, &quot;root&quot;?}</code> / <code>{&quot;type&quot;: &quot;between&quot;, …}</code>.</td></tr>
 <tr><td><code>relief</code></td><td>The bend relief in place of the rules' <code>bend_relief</code>.</td></tr>
@@ -241,6 +241,6 @@
  &quot;angle&quot;:1.5707963267948966,&quot;length&quot;:{&quot;mode&quot;:&quot;tangent&quot;,&quot;value&quot;:15},&quot;position&quot;:&quot;edge&quot;}</code></pre>
 <p>The chart is laid in the facet's plane and the flange made as on a planar panel; its setback and reliefs must stay on that facet (cut through the thickness at right angles to it), so on a facet that narrows away from the edge use <code>position: edge</code> or offsets. The bends and walls are built on a strip of the facet along the edge, and what the body does not hold of them (with the wedge where the transition's wall along the profile slants off the square of the edge) is joined to it; the Flat Pattern (the lofted flange the fixed panel) lays each flange flat beside its facet, its <code>bends</code> entries with their allowance. Refused in words: an edge that is curved or not on one flat facet, a flange on several edges or a run of edges, a half open corner, a flange on the lofted flange's flanges, a setback or relief that reaches past the folds beside the edge, a bend or wall that runs into the transition, a fixed panel other than the lofted flange in the Flat Pattern. Such a flange lists no <code>flange_sizes</code>.</p>
 </main>
-<footer>Generated from the sources of MitCad 0.98.0.</footer>
+<footer>Generated from the sources of MitCad 0.99.0.</footer>
 </body>
 </html>

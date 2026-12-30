@@ -44,7 +44,7 @@ setup (its id).
 
 - [CAM: setups, operations and machines › Values, ids and messages](../topics/cam-setups-operations-and-machines.md#values-ids-and-messages)
 - [CAM: setups, operations and machines › CAM setup and operation queries](../topics/cam-setups-operations-and-machines.md#cam-setup-and-operation-queries)
-- [CAM: posts, machines and tool libraries › CAM: the next tool selected ahead of its change](../topics/cam-posts-machines-and-tool-libraries.md#cam-the-next-tool-selected-ahead-of-its-change)
+- [CAM: posts, machines and tool libraries › CAM: the next tool selected ahead](../topics/cam-posts-machines-and-tool-libraries.md#cam-the-next-tool-selected-ahead)
 - [CAM: points profiles for turning](../topics/cam-points-profiles-for-turning.md)
 - [CAM: points profiles for turning › A lathe setup without bodies](../topics/cam-points-profiles-for-turning.md#a-lathe-setup-without-bodies)
 - [CAM: manual G-code › Manual G-code in a lathe setup](../topics/cam-manual-g-code.md#manual-g-code-in-a-lathe-setup)

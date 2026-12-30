@@ -45,4 +45,4 @@ name, steps (the count).
 ## Also described in
 
 - [Exploded views › Explode view commands and queries](../topics/exploded-views.md#explode-view-commands-and-queries)
-- [Exploded views › Exploded views in the design file and the application](../topics/exploded-views.md#exploded-views-in-the-design-file-and-the-application)
+- [Exploded views › Exploded views in the file and the app](../topics/exploded-views.md#exploded-views-in-the-file-and-the-app)

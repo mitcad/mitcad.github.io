@@ -2,7 +2,7 @@
 
 Fiducial: an inspection item's number in a triangle, placed freely on a sheet or on a view it then moves with; the inspection table's Fiducial column gives its sheet and zone, the one the sheet's frame marks there (ISO 5457 on A sizes and custom sizes, ASME Y14.1 on ANSI sizes; without zones by the same rule). One undo step.
 
-A command of [Inspection balloons, fiducials and inspection tables](../topics/inspection-balloons-fiducials-and-inspection-tables.md). Run as `{"cmd": "add_fiducial", …}`.
+A command of [Inspection balloons and tables](../topics/inspection-balloons-and-tables.md). Run as `{"cmd": "add_fiducial", …}`.
 
 ## Fields
 
@@ -50,4 +50,4 @@ drawing, annotation.
 
 ## Also described in
 
-- [Inspection balloons, fiducials and inspection tables](../topics/inspection-balloons-fiducials-and-inspection-tables.md)
+- [Inspection balloons and tables](../topics/inspection-balloons-and-tables.md)

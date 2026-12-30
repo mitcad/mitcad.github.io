@@ -43,4 +43,5 @@ undo step `Edit Printer Bench printer` (`Edit Process ...`) unless nothing chang
 ## Also described in
 
 - [Print profiles › Import from a slicer](../topics/print-profiles.md#import-from-a-slicer)
-- [A print project's bed surface and nozzle variants](../topics/a-print-projects-bed-surface-and-nozzle-variants.md)
+- [Bed surface and nozzle variants](../topics/bed-surface-and-nozzle-variants.md)
+- [100 % infill and its patterns](../topics/100--infill-and-its-patterns.md)

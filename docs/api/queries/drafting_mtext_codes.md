@@ -2,7 +2,7 @@
 
 Turns paragraphs as drafting_mtext_format gives them back into the codes of a multiline text, as a command takes them; reads no drawing.
 
-A query of [2D drafting › `drafting_mtext_codes`](../topics/2d-drafting.md#drafting_mtext_codes). Asked as `{"query": "drafting_mtext_codes", …}`.
+A query of [2D drafting › Rich multiline texts › `drafting_mtext_codes`](../topics/2d-drafting.md#drafting_mtext_codes). Asked as `{"query": "drafting_mtext_codes", …}`.
 
 ## Fields
 

@@ -8,7 +8,7 @@ A query of [Purge volumes](../topics/purge-volumes.md). Asked as `{"query": "pur
 
 | Field | Type | Unit | Default | Required | Description |
 |---|---|---|---|---|---|
-| `bodies` |  |  |  |  | (uids of the bodies printed, in order; the design's but a [reference wing](../topics/wing-structure-ribs-and-spars-made-to-a-wing.md) when left out) |
+| `bodies` |  |  |  |  | (uids of the bodies printed, in order; the design's but a [reference wing](../topics/wing-structure-ribs-and-spars.md) when left out) |
 
 The fields as the reference lists them; a blank Required means it does not say.
 

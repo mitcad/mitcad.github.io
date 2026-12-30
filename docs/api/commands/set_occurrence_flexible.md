@@ -39,5 +39,5 @@ Driving and dragging inside it: `drive_joint` and `drag_occurrence` with `occurr
 - [Components and occurrences](../topics/components-and-occurrences.md)
 - [Joints › Joints in library designs](../topics/joints.md#joints-in-library-designs)
 - [Flexible subassemblies › Making an occurrence flexible](../topics/flexible-subassemblies.md#making-an-occurrence-flexible)
-- [A whole design linked with its components](../topics/a-whole-design-linked-with-its-components.md)
-- [A whole design linked with its components › A new linked subassembly starts Flexible](../topics/a-whole-design-linked-with-its-components.md#a-new-linked-subassembly-starts-flexible)
+- [A design linked with its components](../topics/a-design-linked-with-its-components.md)
+- [A design linked with its components › A new linked subassembly starts Flexible](../topics/a-design-linked-with-its-components.md#a-new-linked-subassembly-starts-flexible)

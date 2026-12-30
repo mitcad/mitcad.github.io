@@ -2,7 +2,7 @@
 
 Sets a drawing's snaps in one undo step: whether the running object snaps are on and which run, object snap tracking, polar tracking and its increment angle, ortho, and snapping to the grid with its spacing. They hold in the drawing's model space and its sheets' paper spaces, for clicks in the view and the drafting_snap query. Fields left out keep theirs.
 
-A command of [2D drafting › `drafting_snap_settings`](../topics/2d-drafting.md#drafting_snap_settings). Run as `{"cmd": "drafting_snap_settings", …}`.
+A command of [2D drafting › Snaps and tracking › `drafting_snap_settings`](../topics/2d-drafting.md#drafting_snap_settings). Run as `{"cmd": "drafting_snap_settings", …}`.
 
 ## Fields
 

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>replace_component – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.99.0</span></header>
+<main>
+<h1 id="replace_component"><code>replace_component</code></h1>
+<p>Replaces a component with a library's component or with another component of the design, in all its occurrences or the one picked: the occurrences keep their ids, places and joints, and what named the old component's geometry goes to the replacement's. A placed Build profile replaced with a library's profile cut to length is changed as build_edit with part changes it, and stays a Build part; with anything else it is no Build part and leaves the cut list (the answer's build_part and warnings). One undo step.</p>
+<p>A command of <a href="../topics/replace-component.html">Replace Component</a>. Run as <code>{&quot;cmd&quot;: &quot;replace_component&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>all</code></td><td>boolean</td><td></td><td><code>true</code></td><td>no</td><td>Every occurrence of the component; false: the one picked</td></tr>
+<tr><td><code>base</code></td><td>string</td><td></td><td></td><td>no</td><td>The folder of a relative path (refused through MCP)</td></tr>
+<tr><td><code>component</code></td><td>string</td><td></td><td></td><td>no</td><td>Instead of occurrence: the component to replace (uid or name), its first occurrence</td></tr>
+<tr><td><code>library</code></td><td>object</td><td></td><td></td><td>no</td><td>The replacement from a library: the library's id, its version and the component's id (as installed_libraries lists them), and a configuration row</td></tr>
+<tr><td><code>link</code></td><td>boolean</td><td></td><td><code>true</code></td><td>no</td><td>With library: linked (read only), or false: a copy of its design with its history</td></tr>
+<tr><td><code>modeled_threads</code></td><td>boolean</td><td></td><td><code>false</code></td><td>no</td><td>With library: its threads modeled in its bodies, as insert_component's</td></tr>
+<tr><td><code>mount_setup</code></td><td>string or object</td><td></td><td></td><td>no</td><td>A mounted component's replacement without a mount setup: &quot;later&quot; leaves the mount to be set up, or the setup's picks {&quot;face&quot;, &quot;holes&quot;, &quot;name&quot;} as build_mount_setup's</td></tr>
+<tr><td><code>name</code></td><td>string</td><td></td><td></td><td>no</td><td>The inserted replacement's name; left out: its own</td></tr>
+<tr><td><code>occurrence</code></td><td>string</td><td></td><td></td><td>no</td><td>The occurrence: its uid (O3), name (Bracket:1) or path from the root (O1/O4)</td></tr>
+<tr><td><code>parameters</code></td><td>object</td><td></td><td></td><td>no</td><td>With library: its options by name, as insert_component's</td></tr>
+<tr><td><code>path</code></td><td>string</td><td></td><td></td><td>no</td><td>A design file instead of library (refused through MCP)</td></tr>
+<tr><td><code>structure</code></td><td>one of <code>components</code>, <code>base</code></td><td></td><td></td><td>no</td><td>How a STEP file's assembly comes in (refused through MCP, as path)</td></tr>
+<tr><td><code>with</code></td><td>string</td><td></td><td></td><td>no</td><td>The replacement: another component of the design (uid or name)</td></tr>
+</tbody></table></div>
+<ul>
+<li>occurrence or component, one of them; library or with, one of them.</li>
+<li>MCP runs it only with library, a component of a library installed in MitCad (read from this computer, never fetched), or with another component of the design; path and base read a design file and are refused, and a library that is not installed is refused: install it in MitCad first.</li></ul>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;replace_component&quot;,
+  &quot;component&quot;: &quot;C2&quot;,
+  &quot;library&quot;: {
+    &quot;component&quot;: &quot;p20x20&quot;,
+    &quot;id&quot;: &quot;example-profiles&quot;
+  }
+}</code></pre>
+<pre><code class="language-json">{
+  &quot;all&quot;: false,
+  &quot;cmd&quot;: &quot;replace_component&quot;,
+  &quot;occurrence&quot;: &quot;O3&quot;,
+  &quot;with&quot;: &quot;C5&quot;
+}</code></pre>
+<h2 id="result">Result</h2>
+<p>component, name, replaced, removed, occurrences, references (what was re-pointed, and to what), unmatched, warnings. model_reference {&quot;section&quot;: &quot;Replace Component&quot;}.</p>
+<p><code>component</code> (the replacement), <code>name</code> (its name now), <code>replaced</code> (the old component), <code>removed</code> (true: it went, no occurrence of it was left), <code>occurrences</code> (those that place the replacement now), <code>references</code> (each origin or pick that named the old component's geometry, in timeline order: <code>feature</code>, <code>feature_name</code>, <code>slot</code> (a joint's <code>a</code>, <code>b</code>, <code>origin</code>, <code>from</code>, <code>to</code>, <code>row 2 (insert): a</code>, <code>origin 1</code>; a joint origin's direction <code>a: direction</code>; another feature's field, <code>projections 1</code>, <code>plane</code>, <code>bodies 2</code>), <code>matched</code> (<code>name</code>, <code>geometry</code>, <code>order</code>: a mount frame <a href="../topics/how-mount-frames-are-paired.html">paired by order</a>, to be checked, or null: unmatched) and <code>message</code>, in words), <code>unmatched</code> (how many found no match), <code>inserted_name</code> (the replacement took the old component's name: the name it was inserted with, which <code>name</code> gives it; null otherwise, and when that name is only the old one numbered, <code>Bracket (1)</code>), <code>mount_setup_needed</code> (with <code>mount_setup: &quot;later&quot;</code>), <code>warnings</code>; with <code>modeled_threads</code> <code>cosmetic_threads</code> and <code>cosmetic_threads_message</code></p>
+<h2 id="in-the-reference">In the reference</h2>
+<p><code>replace_component</code> swaps a component for another design file, a STEP, IGES or circuit board file, a library part or another component of the design, in all its occurrences (<code>all</code>, the default) or in the one picked (This one), and keeps what held it wherever the replacement has the geometry. One undo step, <code>Replace Bracket with Bracket_v2</code> (the old component's name, then the replacement's as inserted).</p>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;replace_component&quot;, &quot;occurrence&quot;: &quot;O3&quot;, &quot;path&quot;: &quot;parts/Bracket_v2.mitcad&quot;,
+ &quot;base&quot;: &quot;/project/designs&quot;}
+{&quot;cmd&quot;: &quot;replace_component&quot;, &quot;occurrence&quot;: &quot;O3&quot;, &quot;path&quot;: &quot;parts/HD-45.step&quot;}
+{&quot;cmd&quot;: &quot;replace_component&quot;, &quot;occurrence&quot;: &quot;O3&quot;, &quot;path&quot;: &quot;boards/switchover.kicad_pcb&quot;}</code></pre>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/options-of-inserted-components.html#which-components-have-options">Options of inserted components › Which components have options</a></li>
+<li><a href="../topics/geometry-of-other-components.html#profile-links-through-copies-moves-saves-and-replacements">Geometry of other components › Sketch profiles of another component › Profile links through copies, moves, saves and replacements</a></li>
+<li><a href="../topics/inserting-designs-as-components.html#components-inside-a-replaced-board-or-design">Inserting designs as components › Components inside a replaced board or design</a></li>
+<li><a href="../topics/joints.html#joint-references-through-copies">Joints › Joint references through copies</a></li>
+<li><a href="../topics/a-design-linked-with-its-components.html#a-new-linked-subassembly-starts-flexible">A design linked with its components › A new linked subassembly starts Flexible</a></li>
+<li><a href="../topics/replace-component.html">Replace Component</a></li>
+<li><a href="../topics/component-libraries.html#materials-of-inserted-components">Component libraries › Materials of inserted components</a></li>
+<li><a href="../topics/mount-frames.html#origins-of-inserted-components">Mount frames › Origins of inserted components</a></li>
+<li><a href="../topics/mount-component.html#replacing-build-and-mounted-parts">Mount Component › Replacing Build and mounted parts</a></li>
+<li><a href="../topics/a-linked-skeletons-parameters.html">A linked skeleton's parameters</a></li>
+<li><a href="../topics/modeled-threads-of-a-library-component.html">Modeled Threads of a library component</a></li>
+<li><a href="../topics/picks-on-drawing-views.html#references-to-a-replaced-component">Picks on drawing views › References to a replaced component</a></li>
+<li><a href="../topics/build-profile-assemblies.html#the-standard-a-part-is-named-by">BUILD: profile assemblies › A part's automatic name › The standard a part is named by</a></li>
+<li><a href="../topics/another-part-for-placed-profiles.html">Another part for placed profiles</a></li>
+<li><a href="../topics/display-states.html">Display States</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.99.0.</footer>
+</body>
+</html>

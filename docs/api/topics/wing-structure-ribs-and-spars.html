@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wing Structure: ribs and spars – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.99.0</span></header>
+<main>
+<h1 id="wing-structure-ribs-and-spars">Wing Structure: ribs and spars</h1>
+<p><code>wing_structure</code> makes the ribs and the spars of an earlier <code>wing</code> of the same component, to its shape. It reads the wing's definition, not its body: a wing that is hidden, or cut by a later feature, gives the same ribs, and every change of the wing changes them. Ribs are flat profiles with their openings in them, or follow the wing across their thickness.</p>
+<pre><code class="language-json">{&quot;type&quot;: &quot;wing_structure&quot;, &quot;source&quot;: &quot;F1&quot;,
+ &quot;skin&quot;: {&quot;upper_allowance&quot;: &quot;1.5 mm&quot;, &quot;lower_allowance&quot;: &quot;1.5 mm&quot;},
+ &quot;ribs&quot;: [{&quot;id&quot;: &quot;r1&quot;, &quot;distribution&quot;: {&quot;type&quot;: &quot;max_spacing&quot;, &quot;spacing&quot;: &quot;100 mm&quot;},
+           &quot;thickness&quot;: &quot;RibThickness = 2 mm&quot;, &quot;material&quot;: &quot;wood_balsa&quot;}],
+ &quot;overrides&quot;: [{&quot;rib&quot;: &quot;r1:root&quot;, &quot;thickness&quot;: &quot;3 mm&quot;, &quot;material&quot;: &quot;plywood_birch&quot;}],
+ &quot;spars&quot;: [{&quot;id&quot;: &quot;s1&quot;, &quot;name&quot;: &quot;Main Spar&quot;,
+            &quot;section&quot;: {&quot;type&quot;: &quot;tube&quot;, &quot;diameter&quot;: &quot;12 mm&quot;, &quot;wall&quot;: &quot;1 mm&quot;},
+            &quot;start&quot;: {&quot;panel&quot;: &quot;p1&quot;, &quot;at_ratio&quot;: &quot;0 %&quot;, &quot;chord_ratio&quot;: &quot;30 %&quot;},
+            &quot;end&quot;: {&quot;panel&quot;: &quot;p1&quot;, &quot;at_ratio&quot;: &quot;100 %&quot;, &quot;chord_ratio&quot;: &quot;30 %&quot;},
+            &quot;clearance&quot;: &quot;0.15 mm&quot;, &quot;material&quot;: &quot;carbon_fiber&quot;}]}</code></pre>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>source</code></td><td>the wing. A wing without <code>sections</code> has the one panel <code>p1</code></td></tr>
+<tr><td><code>panels</code></td><td>the ids of the wing's sections it reaches over; left out: all</td></tr>
+<tr><td><code>sides</code></td><td>of a wing with both halves: <code>both</code> (left out), <code>first</code> or <code>mirrored</code></td></tr>
+<tr><td><code>source_use</code></td><td><code>reference</code> (left out): the wing is only the shape, and its bodies are left out of mass, parts lists and every output that names no bodies. <code>physical</code>: they count as any body</td></tr>
+<tr><td><code>skin</code></td><td><code>upper_allowance</code>, <code>lower_allowance</code>: room for a skin, square to the wing's surfaces; left out: none</td></tr>
+<tr><td><code>ribs</code></td><td><a href="../topics/wing-structure-ribs-and-spars.html#rib-groups">rib groups</a></td></tr>
+<tr><td><code>overrides</code></td><td><a href="../topics/wing-structure-ribs-and-spars.html#overrides-of-single-ribs">single ribs' own values</a></td></tr>
+<tr><td><code>spars</code></td><td><a href="../topics/wing-structure-ribs-and-spars.html#spars-and-their-openings">spars</a></td></tr>
+<tr><td><code>minimum_material</code></td><td>what an opening leaves to the rib's edge or to another opening at least before that is a warning; left out: 2 mm</td></tr>
+<tr><td><code>output</code></td><td><code>bodies</code> (left out), <code>components</code> (a component for each body) or <code>joined</code> (what touches is one solid)</td></tr>
+<tr><td><code>edges</code>, <code>skins</code>, <code>lightening</code>, <code>joints</code>, <code>controls</code></td><td><a href="../topics/wing-edges-skins-joints.html">edge stock, skins, lightening openings, joints and control surfaces</a>; left out: none</td></tr>
+</tbody></table></div>
+<p>A structure has at least one rib group, spar, edge member, skin, joint or control surface. A group also has <code>grain</code>, how the fibers of its sheet run (<code>chord</code>, left out, <code>span</code> or <code>diagonal</code>). Every length, angle and share is a value (a number, an expression or a parameter); a <code>_ratio</code> also takes a percentage. The slots are named by the ids, never by the place in a list: <code>ribs[r1].thickness</code>, <code>ribs[r1].distribution.spacing</code>, <code>overrides[r1:root].thickness</code>, <code>overrides[r1:p1.3/6/root-p1].thickness</code> (with the rib's <code>of</code> and <code>between</code>), <code>spars[s1].section.diameter</code>, <code>spars[s1].start.chord_ratio</code>, <code>skin.upper_allowance</code>.</p>
+<h2 id="rib-groups">Rib groups</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>id</code></td><td><code>r1</code> to <code>r999</code>, each once</td></tr>
+<tr><td><code>name</code></td><td>the ribs are named after it: Rib 1, Rib 2 and so on, from the root; left out: Rib</td></tr>
+<tr><td><code>panels</code></td><td>the sections' ids; left out: all of the structure's</td></tr>
+<tr><td><code>distribution</code></td><td>how a stretch (a panel, or with <code>boundary_ribs</code> false all neighboring panels together) is divided, below</td></tr>
+<tr><td><code>root_rib</code>, <code>tip_rib</code>, <code>boundary_ribs</code></td><td>whether the ends and the panels' shared stations have a rib; left out: true</td></tr>
+<tr><td><code>doubled</code></td><td>the ends with two ribs: <code>root</code>, <code>tip</code> or a section's id for the station outside it; <code>double_gap</code> is left between them</td></tr>
+<tr><td><code>start_offset</code>, <code>end_offset</code></td><td>how far from its ends the ribs start and end</td></tr>
+<tr><td><code>exclude</code></td><td>ribs left out, by their keys without the group: <code>&quot;p1.3&quot;</code>; stored with their <a href="../topics/wing-structure-ribs-and-spars.html#overrides-of-single-ribs">places</a>, <code>{&quot;rib&quot;: &quot;p1.3&quot;, &quot;of&quot;: 6, …}</code></td></tr>
+<tr><td><code>extra</code></td><td>more ribs: <code>id</code> (<code>x1</code> to <code>x389</code>), <code>panel</code> and <code>distance</code> from its inner end, or <code>ratio</code> of its span</td></tr>
+<tr><td><code>thickness</code></td><td>of the ribs. A rib is centered on its place; those of the root and the tip lie inside the wing. With both halves the root's is one, centered on the root's plane, unless doubled</td></tr>
+<tr><td><code>material</code></td><td>a material's id</td></tr>
+<tr><td><code>orientation</code></td><td><code>{&quot;type&quot;: &quot;root&quot;}</code> (left out: parallel to the root), <code>span</code> (square to the quarter chord line), <code>spar</code> with <code>spar</code> (square to that spar, which is straight, or straight in every panel) or <code>angle</code> with <code>angle</code> (turned from the root's plane; positive: the trailing edge outwards)</td></tr>
+<tr><td><code>chord_start_ratio</code>, <code>chord_end_ratio</code></td><td>half ribs: from where to where on the chord</td></tr>
+<tr><td><code>leading_edge_setback</code>, <code>trailing_edge_setback</code></td><td>how much shorter the ribs are at those edges</td></tr>
+<tr><td><code>clearance</code>, <code>upper_allowance</code>, <code>lower_allowance</code></td><td>room all round, and the group's own room for a skin in place of the structure's</td></tr>
+<tr><td><code>mode</code></td><td><code>flat</code> (left out): the outline in the rib's middle plane, extruded; two plane faces. <code>conforming</code>: the wing's inside itself between the rib's faces</td></tr>
+</tbody></table></div>
+<div class="table"><table>
+<thead><tr><th><code>distribution.type</code></th><th>Ribs in a stretch</th></tr></thead>
+<tbody>
+<tr><td><code>count</code> with <code>count</code></td><td>that many, evenly, the stretch's two ends among them</td></tr>
+<tr><td><code>spacing</code> with <code>spacing</code></td><td>from the start at that distance, and one at the end</td></tr>
+<tr><td><code>max_spacing</code> with <code>spacing</code></td><td>evenly, no farther apart than that</td></tr>
+<tr><td><code>positions</code> with <code>positions</code></td><td>only there: each an <code>id</code> (<code>x1</code>) and a <code>distance</code> from the start of the group's first panel, or a <code>ratio</code> of all its panels' spans</td></tr>
+</tbody></table></div>
+<p>Ribs at one place are one rib: of a group the one at a panel's end before one inside, and that before an extra one; of two groups the earlier one's, unless they have different parts of the chord. A rib nearer to an end of the structure's panels than half its thickness moves in as far.</p>
+<p>A rib's <strong>key</strong> says where it comes from: <code>r1:root</code>, <code>r1:tip</code>, <code>r1:p1</code> (at the station outside the panel <code>p1</code>), <code>r1:p1.3</code> (the third inside the stretch that starts with <code>p1</code>), <code>r1:x1</code> (an extra one), with <code>+</code> behind the outer one of a doubled pair and <code>:m</code> on the mirrored half.</p>
+<h2 id="overrides-of-single-ribs">Overrides of single ribs</h2>
+<p>An override has the <code>rib</code>'s key and any of a group's <code>thickness</code>, <code>material</code>, <code>orientation</code>, <code>chord_start_ratio</code>, <code>chord_end_ratio</code>, setbacks, <code>clearance</code>, allowances and <code>mode</code>, and <code>cutouts</code>: <code>spar</code>, and its <code>type</code> or <code>clearance</code> in this rib. A key without <code>:m</code> is for both halves.</p>
+<p>The key alone means the rib as the structure is now. The feature is stored with where that rib is in its stretch: <code>of</code> (the stretch's intervals), <code>between</code> (its two ends, <code>root</code> or a section's id) and <code>share</code> (the rib's share of the way between them). With another number of ribs later the override goes to the rib at the same share between the same ends, 3 of 6 to 4 of 8. When there is none, or the stretch has other ends (a panel was split, <code>boundary_ribs</code> changed), it is not given to a neighbor: the feature warns (<code>unresolved_override</code>), and the query lists the ribs to choose from. A rib in <code>exclude</code> is stored and found in the same way.</p>
+<p>Send the three back as they are when you edit something else. To give an override to another rib, change <code>rib</code> and leave the three out. Only some of them is an error, but <code>of</code> alone is taken while it is the number there is now. Two overrides for one rib are refused, told by the ribs they mean now, not by their keys.</p>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;edit_feature&quot;, &quot;uid&quot;: &quot;F2&quot;, &quot;def&quot;: {&quot;type&quot;: &quot;wing_structure&quot;, &quot;source&quot;: &quot;F1&quot;,
+ &quot;ribs&quot;: [{&quot;id&quot;: &quot;r1&quot;, &quot;distribution&quot;: {&quot;type&quot;: &quot;count&quot;, &quot;count&quot;: 7}, &quot;thickness&quot;: 2}],
+ &quot;overrides&quot;: [{&quot;rib&quot;: &quot;r1:p1.3&quot;, &quot;thickness&quot;: 4,
+                &quot;cutouts&quot;: [{&quot;spar&quot;: &quot;s1&quot;, &quot;type&quot;: &quot;slot_above&quot;}]}],
+ &quot;spars&quot;: [{&quot;id&quot;: &quot;s1&quot;, &quot;section&quot;: {&quot;type&quot;: &quot;rod&quot;, &quot;diameter&quot;: 6},
+            &quot;start&quot;: {&quot;panel&quot;: &quot;p1&quot;, &quot;at_ratio&quot;: 0, &quot;chord_ratio&quot;: 0.3},
+            &quot;end&quot;: {&quot;panel&quot;: &quot;p1&quot;, &quot;at_ratio&quot;: 1, &quot;chord_ratio&quot;: 0.3}}]}}</code></pre>
+<h2 id="spars-and-their-openings">Spars and their openings</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>id</code>, <code>name</code></td><td><code>s1</code> to <code>s499</code>, each once; the name is its body's, left out: Spar</td></tr>
+<tr><td><code>section</code></td><td><code>rod</code> (<code>diameter</code>), <code>tube</code> (<code>diameter</code>, <code>wall</code>), <code>rectangle</code> (<code>width</code> along the chord, <code>height</code>), <code>square_tube</code> (<code>width</code>, <code>wall</code>), <code>rectangular_tube</code> (<code>width</code>, <code>height</code>, <code>wall</code>), <code>upper_cap</code> and <code>lower_cap</code> (<code>width</code>, <code>thickness</code>, against the inside of the wing's surface) or <code>web</code> (<code>thickness</code>, <code>lower_margin</code>, <code>upper_margin</code>)</td></tr>
+<tr><td><code>start</code>, <code>end</code></td><td><code>panel</code>, with <code>at_ratio</code> or <code>at_distance</code> from its inner end, and <code>chord_ratio</code> or <code>chord_distance</code> from the leading edge</td></tr>
+<tr><td><code>vertical</code></td><td><code>reference</code> (<code>middle</code>, left out: halfway between the surfaces; <code>chord</code>, <code>camber</code>, <code>upper</code> or <code>lower</code>) and <code>offset</code>, upwards</td></tr>
+<tr><td><code>rotation_angle</code></td><td>the section's, about the axis</td></tr>
+<tr><td><code>path</code></td><td><code>{&quot;type&quot;: &quot;straight&quot;}</code> (left out), <code>per_panel</code> (a straight body in every panel), <code>follow</code> (one bent at the sections; <code>follow_sweep</code>, <code>follow_dihedral</code> and <code>follow_twist</code> false let go of one) or <code>custom</code> with <code>curves</code>, a sweep's path</td></tr>
+<tr><td><code>clearance</code></td><td>the opening's, on every side; the spar keeps its size. Left out: 0</td></tr>
+<tr><td><code>cutout</code></td><td><code>{&quot;type&quot;: &quot;hole&quot;}</code> (left out), <code>slot_above</code>, <code>slot_below</code>, <code>recess_upper</code>, <code>recess_lower</code> or <code>none</code></td></tr>
+<tr><td><code>material</code></td><td>a material's id</td></tr>
+</tbody></table></div>
+<p>A straight spar stays straight: when it leaves the wing, that is a warning. A flat rib's opening clears the spar through the whole thickness, also of one that goes through askew. Caps and webs lie against the wing's inside: they take no <code>offset</code>, no <code>rotation_angle</code> and no <code>custom</code> path. On a panel whose chord goes along an ellipse only <code>follow</code> keeps them against it all the way: the straight ones lie against it at their ends.</p>
+<h2 id="bodies-components-and-materials">Bodies, components and materials</h2>
+<ul>
+<li><strong>Bodies</strong> have numbers made of what they are, so that names, materials and later features stay with their rib when others come and go. <code>ribs[].body</code> and <code>spars[].members[].body</code> of <code>wing_structure_info</code> give them: <code>F2.b1000000</code> is the root rib of <code>r1</code>, <code>F2.b1001003</code> its rib <code>p1.3</code>, <code>F2.b1000</code> the spar <code>s1</code>. A joined structure is <code>F2.b0</code>.</li>
+<li><strong>Names</strong> follow the definition until you rename a body: Rib 4, Main Spar, Main Spar Panel 2, Rib 4 (mirrored). They are in the body folders Wing Structure1 Ribs and Wing Structure1 Spars.</li>
+<li><strong>Materials</strong>: the body's own (<code>set_body_material</code>), else the override's, else the group's or the spar's, else what any body has. A design that links this one gives its ribs and spars the same. The built-in ones have typical densities (<a href="../topics/materials.html#built-in-materials">Built-in materials</a>).</li>
+<li><strong><code>components</code></strong>: each body is a component's, kept in step with the structure in the same undo step. An edit that would remove a component with features, components or drawings of its own is refused.</li>
+<li><strong>The reference wing</strong> is left out of <code>properties</code> without <code>bodies</code>, of parts lists, exports and prints that name no bodies; such an answer has <code>left_out</code>, each with <code>body</code>, <code>name</code>, <code>reason</code>, <code>&quot;reference&quot;: true</code> and <code>reference_of</code>, the structure's name when it is in this design. An export of the visible bodies, or of an occurrence, lists a wing that is among those alone. <code>save_as_single_body</code> and a pack's component files list it too, and a URDF package in <code>skipped</code>. In <code>bodies</code> and <code>instances</code> it has <code>reference</code> and <code>reference_of</code>. Packs, title blocks, purge volumes, the build volume, analyses and CAM setups that name no bodies, contact sets and a cable's obstacles leave it out as well. A component picked as a whole stands for its other bodies, and for the wing when it places nothing else. Named, it is measured and written; a body item puts it on a print plate, where it is printed and analysed. A design that links this one takes it as a reference too. A copy of it (pasted, Move/Copy with Copy, a Mirror or a pattern of bodies) is a reference when the same command copies a body of its structure too, and a body as any other alone.</li></ul>
+<h3 id="a-structure-in-studies-and-formulas">A structure in studies and formulas</h3>
+<p>An aircraft study takes its wing's shape from a Wing or a Wing Structure by <code>surfaces[].wing</code> (<a href="../topics/linked-wings.html">an aircraft linked to its wing</a>): the outer shape also of open ribs, the structure's ailerons and flaps, and the mass of its parts, each once. <code>wing_structure_comparison</code> tells whether two structures have the same outer shape and how their ribs, spars, volume, mass, center of gravity and inertia differ.</p>
+<p>The number of ribs, the length of the spars, the volume, the mass and the center of gravity are values of a <a href="../topics/feature-definitions.html#a-wings-values">Measured Parameter</a> for later features' formulas. The wing and the structure themselves cannot use them.</p>
+<h2 id="what-does-not-fit">What does not fit</h2>
+<p>What does not fit is a warning of the feature with its places, and the bodies are there to be looked at:</p>
+<div class="table"><table>
+<thead><tr><th>Kind</th><th></th></tr></thead>
+<tbody>
+<tr><td><code>envelope</code></td><td>a spar leaves the wing's inside</td></tr>
+<tr><td><code>surface_exit</code></td><td>an opening breaks through the rib's outline although it is a <code>hole</code>, or on a closed side of a slot or a recess</td></tr>
+<tr><td><code>little_material</code></td><td>less than <code>minimum_material</code> is left beside an opening, where a slot or a recess is not open</td></tr>
+<tr><td><code>overlapping_openings</code></td><td>two openings run into each other</td></tr>
+<tr><td><code>spar_interference</code></td><td>two spars run through each other; one in the bore of the other does not</td></tr>
+<tr><td><code>disconnected</code></td><td>an opening parts a rib</td></tr>
+<tr><td><code>past_end</code></td><td>a leaning rib goes past the wing's end</td></tr>
+<tr><td><code>panel_transition</code></td><td>a <code>per_panel</code> spar passes a panel that the structure leaves out, or two of its pieces are turned against each other where two panels meet</td></tr>
+<tr><td><code>unresolved_override</code></td><td>the rib of an override or one that was left out, or the spar of an override's opening, is gone, or two overrides are for one rib</td></tr>
+</tbody></table></div>
+<p>Values that make no part are refused in words, and the design stays as it was: a wall that does not fit its tube, a rib with nothing left between the skins, a spar's end outside its panel, a rib thicker than its panel and those beside it in the structure are long together. A parameter or an edit of the wing that makes a structure impossible stands, and the structure fails until one of them is changed. These are checks of geometric fit. They do not say that a wing is strong enough; say so when you hand a design over.</p>
+<div class="table"><table>
+<thead><tr><th>Query</th><th>Fields</th><th>Answer</th></tr></thead>
+<tbody>
+<tr><td><code>wing_structure_info</code></td><td><code>uid</code>, a Wing Structure, or <code>def</code>, a definition not made yet; with both, <code>uid</code> is the feature that <code>def</code> edits</td><td><code>counts</code>, <code>sides</code>, <code>ribs</code>, <code>spars</code>, <code>findings</code>, <code>unresolved</code> and <code>note</code>, below; for values that make no structure only <code>error</code>, a sentence, with <code>error_detail</code> and <code>places</code> where there are some, and <code>spars</code> (ids), <code>ribs</code> (the ids of rib groups) and <code>rib</code> (a rib's key) where it is about one of those. Nothing changes in the design</td></tr>
+</tbody></table></div>
+<pre><code class="language-json">{&quot;query&quot;: &quot;wing_structure_info&quot;, &quot;uid&quot;: &quot;F2&quot;}</code></pre>
+<ul>
+<li><code>ribs</code>: <code>key</code>, <code>name</code>, <code>body</code> (its number), <code>uid</code> (its body, of a computed feature), <code>group</code>, <code>mirrored</code>, <code>panel</code> (not at the root and the tip), <code>of</code>, <code>between</code> and <code>share</code> (its place in its stretch), <code>at</code> (from the root's plane), <code>thickness</code>, <code>material</code>, <code>mode</code>, <code>plane</code> (<code>origin</code>, <code>x_axis</code>, <code>y_axis</code>, <code>normal</code>), <code>edge_excess</code> (how far a flat rib stands out of the wing's inside at most, on a tapered wing), <code>outline</code> (a closed line) and <code>openings</code> (<code>spar</code>, <code>type</code>, <code>outline</code>);</li>
+<li><code>spars</code>: <code>id</code>, <code>name</code>, <code>material</code>, <code>section</code> (the nominal sizes), <code>cutout</code>, <code>clearance</code>, <code>opening</code> (the sizes with the clearance on both sides) and <code>members</code>, its bodies: <code>key</code>, <code>name</code>, <code>body</code>, <code>uid</code>, <code>mirrored</code>, <code>panel</code> and <code>axis</code> (a line);</li>
+<li><code>findings</code>: <code>kind</code>, <code>message</code>, <code>rib</code> (its key), <code>spars</code> (ids), <code>places</code> and <code>amount</code>, mm, where there is one;</li>
+<li><code>unresolved</code>: <code>rib</code> as the override names it, <code>of</code>, and <code>choices</code>, the keys of the ribs it can be given to; with <code>&quot;excluded&quot;: true</code> it is a rib of a group's <code>exclude</code>.</li></ul>
+<p>Lengths are in mm, points in the component's coordinates.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.99.0.</footer>
+</body>
+</html>

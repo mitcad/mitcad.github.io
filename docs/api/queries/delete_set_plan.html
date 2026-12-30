@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>delete_set_plan – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.99.0</span></header>
+<main>
+<h1 id="delete_set_plan"><code>delete_set_plan</code></h1>
+<p>Tells what deleting a set of components, bodies, features and Build operations takes before anything changes: what goes, what goes along with it (screws, holes, caps, features that use it), which parts stay changed, and what cannot be deleted here and why.</p>
+<p>A query of <a href="../topics/deleting-build-operations.html">Deleting Build operations</a>. Asked as <code>{&quot;query&quot;: &quot;delete_set_plan&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<p>The reference's text below describes its fields.</p>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;components&quot;: [
+    &quot;O4&quot;
+  ],
+  &quot;operations&quot;: [
+    &quot;mount:C7&quot;
+  ],
+  &quot;query&quot;: &quot;delete_set_plan&quot;
+}</code></pre>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li>It refuses a set in which something stays (<code>keep</code>), and then nothing is deleted: leave those out.</li></ul>
+<h2 id="in-the-reference">In the reference</h2>
+<p>What a Build tool made in one go is one <strong>operation</strong>: it can be named, found at a place, and taken away again with the parts it worked on left as they were before it. <code>build_operations</code> lists them, <code>delete_set_plan</code> tells what deleting a set of components, bodies, features and operations takes before anything changes, and <code>delete_set</code> deletes the set in one undo step.</p>
+<pre><code class="language-json">{&quot;query&quot;: &quot;build_operations&quot;}
+→ {&quot;count&quot;: 1, &quot;operations&quot;: [
+    {&quot;id&quot;: &quot;connection:C2:a|C1:slot_x+_1&quot;, &quot;kind&quot;: &quot;connection&quot;, &quot;name&quot;: &quot;Standard&quot;,
+     &quot;parts&quot;: [{&quot;component&quot;: &quot;C3&quot;, &quot;name&quot;: &quot;Plate&quot;, &quot;occurrences&quot;: [&quot;O3&quot;]}],
+     &quot;features&quot;: [{&quot;uid&quot;: &quot;F21&quot;, &quot;name&quot;: &quot;Hole1&quot;, &quot;component&quot;: &quot;C2&quot;, &quot;occurrences&quot;: [&quot;O2&quot;]}],
+     &quot;on&quot;: [{&quot;component&quot;: &quot;C2&quot;, &quot;name&quot;: &quot;Bar&quot;, &quot;occurrences&quot;: [&quot;O2&quot;]},
+            {&quot;component&quot;: &quot;C1&quot;, &quot;name&quot;: &quot;Post&quot;, &quot;occurrences&quot;: [&quot;O1&quot;]}]}]}</code></pre>
+<ul>
+<li><code>id</code>: for the commands; the same while what the operation is made of stays.</li>
+<li><code>kind</code>:</li></ul>
+<div class="table"><table>
+<thead><tr><th><code>kind</code></th><th>What it is</th><th>What deleting it leaves</th></tr></thead>
+<tbody>
+<tr><td><code>connection</code></td><td>the connector, screws, nuts, holes and end machining of a junction, also without a connector part</td><td>the profiles; a hole that another connection needs</td></tr>
+<tr><td><code>fasteners</code></td><td>the screws and nuts put on a connector</td><td>the connector</td></tr>
+<tr><td><code>mount</code></td><td>a mount's joint, points, holes and hardware; <code>mounts:…</code> is every mount of one Mount Component, and each of them has <code>within</code></td><td>the component, where it is</td></tr>
+<tr><td><code>wood_joint</code></td><td>a wood joint, a mortise and tenon or a dogbone feature; the housing, notch or half lap of a junction; a panel's edge in a dado, rabbet or groove</td><td>the parts, a panel as large as before</td></tr>
+<tr><td><code>weld</code></td><td>a weld feature</td><td>the parts</td></tr>
+<tr><td><code>end_cap</code></td><td>an end cap or the cover of a connector</td><td>the member</td></tr>
+<tr><td><code>frame_plate</code></td><td>a base, end or splice plate or a gusset, with the second one of its place, its bolts and its holes</td><td>the members, as long as before</td></tr>
+<tr><td><code>ends</code></td><td>a cut end, or the two ends of a corner (<code>detail</code>: <code>mitre</code>, <code>butt</code>, <code>near_side</code>, <code>far_side</code>, <code>cope</code>, <code>cut</code>)</td><td>the members with square ends</td></tr>
+<tr><td><code>end_holes</code></td><td>the holes of a part's own ends</td><td>the part</td></tr>
+<tr><td><code>spacing_set</code>, <code>line_frame</code>, <code>timber_frame</code></td><td>every member with its fasteners and caps</td><td>what they were placed on</td></tr>
+<tr><td><code>casework</code></td><td>the panels, joints and hardware of a cabinet, box or drawer and its parameters that nothing else uses</td><td></td></tr>
+<tr><td><code>gear_drive</code></td><td>the drive's component with its members</td><td></td></tr>
+<tr><td><code>piping_line</code></td><td>the piping components joined end by end, with their bolts</td><td></td></tr>
+</tbody></table></div>
+<ul>
+<li><code>parts</code>: the components it made, <code>features</code> the features with the component each is in and the <code>occurrences</code> its faces stand in, <code>on</code> what it worked on, <code>occurrences</code> its own occurrences when its components may be placed elsewhere too. The faces of a feature stand in every occurrence of its component (<code>&quot;&quot;</code> for the design itself); those of a mount's holes made in the assembly (<code>holes_in</code> <code>occurrence</code>) only in the occurrence they are drilled in. The features in <code>along</code> below have them too.</li>
+<li><code>ends</code>: the ends it treats (<code>{&quot;component&quot;, &quot;end&quot;, &quot;part&quot;}</code>), whose faces <code>feature_faces</code> of the derived part <code>part</code> names <code>&lt;part&gt;:end_a</code> and <code>&lt;part&gt;:end_b</code>; <code>cuts</code>: the cuts of a wood joint that has no feature of its own (<code>{&quot;component&quot;, &quot;cut&quot;, &quot;part&quot;}</code>), their faces <code>&lt;part&gt;:joint_&lt;cut&gt;(…)</code>.</li>
+<li><code>joints</code>: of each mount that made no hole and brought no hardware, its joint (<code>{&quot;uid&quot;, &quot;mounted&quot;, &quot;component&quot;, &quot;name&quot;, &quot;occurrences&quot;}</code>): <code>mounted</code> is the mounted component, the others the component the joint is in. Such a mount has no faces to show it by, so the application draws its joint's axes.</li>
+<li>With <code>occurrence</code> (a path, a uid or a name), <code>feature</code>, <code>point</code> (in the component's coordinates) or <code>end</code> (<code>a</code>, <code>b</code>): the operations there, the most particular first (what made the thing, an end's treatment, what a picked component belongs to) and a whole of several members last. Empty for a plain profile.</li></ul>
+<pre><code class="language-json">{&quot;query&quot;: &quot;delete_set_plan&quot;, &quot;components&quot;: [&quot;O1&quot;], &quot;bodies&quot;: [&quot;F4.b0&quot;],
+ &quot;features&quot;: [&quot;F9&quot;], &quot;operations&quot;: [&quot;mount:C7&quot;]}
+→ {&quot;delete&quot;: [{&quot;operation&quot;: &quot;mount:C7&quot;, &quot;kind&quot;: &quot;operation&quot;, &quot;name&quot;: &quot;Bracket&quot;}, …],
+   &quot;along&quot;: [{&quot;component&quot;: &quot;C8&quot;, &quot;name&quot;: &quot;Screw&quot;, &quot;occurrences&quot;: [&quot;O9&quot;],
+              &quot;why&quot;: &quot;fastener&quot;, &quot;with&quot;: 0}],
+   &quot;stays&quot;: [{&quot;component&quot;: &quot;C7&quot;, &quot;name&quot;: &quot;Bracket&quot;, &quot;occurrences&quot;: [&quot;O7&quot;], &quot;why&quot;: &quot;unmounted&quot;}],
+   &quot;keep&quot;: [], &quot;components&quot;: [&quot;C8&quot;], &quot;features&quot;: [&quot;F31&quot;, &quot;F32&quot;]}</code></pre>
+<ul>
+<li><code>components</code>: occurrences. One goes as <code>delete_occurrence</code> takes it, a Build part as <code>build_remove</code> takes it, a mounted component with its mount, the own component of a frame along sketch lines with the frame. One inside another of them is left to it.</li>
+<li><code>bodies</code>: each component's go by one Remove Body feature.</li>
+<li><code>features</code>: with those that use them, as <code>delete_feature</code> with <code>dependents</code> takes them: what a joint that goes along placed stays where it is, with what is joined to it, and a joint of the list itself lets its parts go back. The derived part of a Build part stands for the part, those of all members of a frame along sketch lines for the frame.</li>
+<li><code>operations</code>: ids of <code>build_operations</code>. Also <code>spacing:&lt;component&gt;</code> with the first mount of a Count set or of a pattern's or a mirror's mounts, whose copies name it as their <code>set</code> in <code>build_parts</code>: the copies go, as <code>build_remove</code> with <code>set</code> takes them (Delete Spacing Set in the context menu). <code>build_operations</code> lists those mounts as one mount, not as a set.</li>
+<li><code>delete</code>: what goes, in the order it is deleted; <code>kind</code> is <code>component</code>, <code>member</code> (a Build part), <code>body</code>, <code>feature</code> or <code>operation</code>, and a frame along sketch lines has <code>profiles</code>, how many. <code>with</code> is the place in this list of another that takes it along: it is not deleted a second time.</li>
+<li><code>along</code>: what goes with them, each once: a component (<code>why</code>: <code>fastener</code>, <code>cap</code>, <code>part</code>) or a feature (<code>hole</code>, <code>joint</code>, <code>dependent</code>) with the component it is in, and <code>with</code>, the one in <code>delete</code> that takes it. What is inside a component that goes, and the features that place it, are not listed.</li>
+<li><code>stays</code>: the parts that stay and change: <code>freed</code> (no longer placed on <code>of</code>), <code>length</code> (its length no longer follows <code>of</code>), <code>squared</code> (its end <code>end</code> is square), <code>unmounted</code>, <code>hole</code> (another connection needs <code>feature</code>).</li>
+<li><code>keep</code>: what of the set cannot be deleted here, with <code>reason</code> and its fields as in <a href="../topics/what-deleting-several-features-takes.html"><code>delete_plan</code></a>, or <code>reason</code> <code>pattern</code>: the copy of a pattern of components, which <code>blocked_by</code> makes.</li>
+<li><code>components</code>, <code>features</code>: everything gone after it, and <code>cam</code>, the nests, setups and operations that use one of the features.</li>
+<li><code>notices</code>: the parts that stay where they are and the ends left square, as information, and the joints that could not be left square, in words.</li></ul>
+<p><code>delete_set</code> takes the same fields and answers with the same. It refuses a set in which something stays (<code>keep</code>), and then nothing is deleted: leave those out. The application's Delete tool, its Delete key and the Delete commands of its context menus send what the plan lets go.</p>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/what-deleting-several-features-takes.html">What deleting several features takes</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.99.0.</footer>
+</body>
+</html>

@@ -2,7 +2,7 @@
 
 Deletes layers of a drawing's 2D drafting in one undo step. Layers without entities go at once; layers with entities (in any space or block) only with entities: move (to the layer to, layer 0 when left out) or erase, else refused saying how many entities they have. Layer 0, Defpoints, the current layer and a layer an external reference brings are refused. Saved layer states, viewports, Unisolate and Layer Previous forget a deleted layer.
 
-A command of [2D drafting › `drafting_delete_layers`](../topics/2d-drafting.md#drafting_delete_layers). Run as `{"cmd": "drafting_delete_layers", …}`.
+A command of [2D drafting › Layer delete, merge and states › `drafting_delete_layers`](../topics/2d-drafting.md#drafting_delete_layers). Run as `{"cmd": "drafting_delete_layers", …}`.
 
 ## Fields
 

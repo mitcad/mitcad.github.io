@@ -7,10 +7,10 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.98.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.99.0</span></header>
 <main>
 <h1 id="table-formats-kept-in-the-sheet-template">Table formats kept in the sheet template</h1>
-<p>A sheet template keeps, besides its frame, title block and revision table, the format a new table of each kind starts with on its sheets: <code>table_formats</code>, keyed <code>parts_list</code> (a Bill of Materials), <code>hole_table</code>, <code>bend_table</code> and <code>inspection_table</code> (<a href="../topics/inspection-balloons-fiducials-and-inspection-tables.html">Inspection balloons, fiducials and inspection tables</a>). A format is a table's settings (<code>table</code> of the <code>drawing</code> query's annotation) without <code>place</code>, with <code>height</code> (its letters', paper mm; the drawing's when left out): the columns and their order, <code>sort</code>, <code>descending</code>, <code>title</code>, <code>column_formats</code>, <code>row_height</code>, <code>header_row</code>, <code>header_style</code>, <code>split_rows</code>, <code>repeat_header</code>, <code>split_side</code>, <code>split_gap</code>, a bill of materials' <code>levels</code> and <code>group_identical</code>, a hole table's <code>tags</code> and <code>origin</code>, and its <code>dock</code> when the table was docked (a free table's place is not kept). Left out of a template while it has none, so older template files read and write as before; a format with a <code>place</code>, an unknown field or settings its kind refuses makes the template invalid (<code>its hole_table format: …</code>). A Custom Table holds cells, not a format, and has none.</p>
+<p>A sheet template keeps, besides its frame, title block and revision table, the format a new table of each kind starts with on its sheets: <code>table_formats</code>, keyed <code>parts_list</code> (a Bill of Materials), <code>hole_table</code>, <code>bend_table</code> and <code>inspection_table</code> (<a href="../topics/inspection-balloons-and-tables.html">Inspection balloons and tables</a>). A format is a table's settings (<code>table</code> of the <code>drawing</code> query's annotation) without <code>place</code>, with <code>height</code> (its letters', paper mm; the drawing's when left out): the columns and their order, <code>sort</code>, <code>descending</code>, <code>title</code>, <code>column_formats</code>, <code>row_height</code>, <code>header_row</code>, <code>header_style</code>, <code>split_rows</code>, <code>repeat_header</code>, <code>split_side</code>, <code>split_gap</code>, a bill of materials' <code>levels</code> and <code>group_identical</code>, a hole table's <code>tags</code> and <code>origin</code>, and its <code>dock</code> when the table was docked (a free table's place is not kept). Left out of a template while it has none, so older template files read and write as before; a format with a <code>place</code>, an unknown field or settings its kind refuses makes the template invalid (<code>its hole_table format: …</code>). A Custom Table holds cells, not a format, and has none.</p>
 <pre><code class="language-json">{&quot;table_formats&quot;: {&quot;parts_list&quot;: {
   &quot;columns&quot;: [&quot;description&quot;, &quot;item&quot;, &quot;quantity&quot;, &quot;name&quot;],
   &quot;column_formats&quot;: {&quot;quantity&quot;: {&quot;align&quot;: &quot;center&quot;, &quot;header&quot;: &quot;QTD&quot;},
@@ -31,6 +31,6 @@
 <li><strong>Unchanged.</strong> Tables already on a sheet keep their settings when its template's formats change or another template is chosen, until <code>apply_drawing_table_format</code>. The built-in ISO, ANSI and Blank templates keep no formats.</li></ul>
 <p>The application: app/COMMANDS.md.</p>
 </main>
-<footer>Generated from the sources of MitCad 0.98.0.</footer>
+<footer>Generated from the sources of MitCad 0.99.0.</footer>
 </body>
 </html>

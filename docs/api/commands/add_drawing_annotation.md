@@ -23,6 +23,7 @@ A command of [Drawing annotations' commands and queries › `add_drawing_annotat
 | `frame` | object |  |  | no | A feature control frame (model_reference {"section": "Annotations on drawing views"}) |
 | `height` | number | mm |  | no | Its letters' height, mm |
 | `hide_end` | one of `first`, `second` | mm |  | no | One end hidden, its arrow and extension line: a linear's, a diameter's or a radius's seen from the side, by the picks' order (a radius: the center's end first; a diameter seen end on: the end away from its value first); the line runs from the other arrow to the value and 2 mm past it. Both shown when left out |
+| `inspection_outline` | boolean |  | `false` | no | A rounded outline around a dimension's value, its tolerance and its own texts, whatever the inspection balloons |
 | `letter` | string |  |  | no | A datum label's letter |
 | `on_grid` | boolean |  |  | no | While the drawing's Snap to Grid is on, a linear dimension's line through its view's grid point nearest at and its text, left in the middle, on the grid's line across the dimension line nearest the middle between its extension lines; with Center Dimension Text on too, its text in the middle and the middle of its line on the grid; as placed when left out |
 | `pattern` | one of `continuous`, `dashed`, `chain`, `phantom` |  |  | no | A line's or an arc's pattern (over pen) |
@@ -100,13 +101,13 @@ the annotation's id (ids for a series).
 
 ## Also described in
 
-- [Parameters and properties in drawings' texts › Parameters in drawings' texts](../topics/parameters-and-properties-in-drawings-texts.md#parameters-in-drawings-texts)
+- [Parameters and properties in drawings › Parameters in drawings' texts](../topics/parameters-and-properties-in-drawings.md#parameters-in-drawings-texts)
 - [Drawing settings](../topics/drawing-settings.md)
 - [Local sections › Boundaries](../topics/local-sections.md#boundaries)
 - [Line styles in drawing views](../topics/line-styles-in-drawing-views.md)
-- [Lines, arcs, texts, centre patterns and edge extensions](../topics/lines-arcs-texts-centre-patterns-and-edge-extensions.md)
-- [Lines, arcs, texts, centre patterns and edge extensions › Lines, arcs and texts outside the model](../topics/lines-arcs-texts-centre-patterns-and-edge-extensions.md#lines-arcs-and-texts-outside-the-model)
-- [Lines, arcs, texts, centre patterns and edge extensions › A drawn line's width and pattern](../topics/lines-arcs-texts-centre-patterns-and-edge-extensions.md#a-drawn-lines-width-and-pattern)
+- [Lines, arcs, texts and centre patterns](../topics/lines-arcs-texts-and-centre-patterns.md)
+- [Lines, arcs, texts and centre patterns › Lines, arcs and texts outside the model](../topics/lines-arcs-texts-and-centre-patterns.md#lines-arcs-and-texts-outside-the-model)
+- [Lines, arcs, texts and centre patterns › A drawn line's width and pattern](../topics/lines-arcs-texts-and-centre-patterns.md#a-drawn-lines-width-and-pattern)
 - [Picks on drawing views](../topics/picks-on-drawing-views.md)
 - [Picks on drawing views › Edges and faces stored as splines](../topics/picks-on-drawing-views.md#edges-and-faces-stored-as-splines)
 - [Snap to Grid › What `drawing_snap` snaps](../topics/snap-to-grid.md#what-drawing_snap-snaps)

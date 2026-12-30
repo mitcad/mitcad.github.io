@@ -35,7 +35,7 @@ made.
 
 ## Also described in
 
-- [Kinds of sketch constraints › Constraints and dimensions on control polygon segments](../topics/kinds-of-sketch-constraints.md#constraints-and-dimensions-on-control-polygon-segments)
+- [Kinds of sketch constraints › Constraints on control polygon segments](../topics/kinds-of-sketch-constraints.md#constraints-on-control-polygon-segments)
 - [Feature definitions › spatial_sketch › Curves, relations and dimensions of a 3D sketch](../topics/feature-definitions.md#curves-relations-and-dimensions-of-a-3d-sketch)
 - [3D sketch commands › Drawing in a 3D sketch › The application's drawing tools](../topics/3d-sketch-commands.md#the-applications-drawing-tools)
 - [3D sketch commands › Editing 3D sketches › Editing in the application](../topics/3d-sketch-commands.md#editing-in-the-application)

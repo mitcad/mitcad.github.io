@@ -2,7 +2,7 @@
 
 Tells what solving a cooling study will take before it is solved: its cells and their size, the memory, the time and the device, about how warm the bodies get, and in words what the cells are too large to show.
 
-A query of [Simulation studies: cooling](../topics/simulation-studies-cooling.md). Asked as `{"query": "simulation_cooling_estimate", …}`.
+A query of [Simulation: cooling](../topics/simulation-cooling.md). Asked as `{"query": "simulation_cooling_estimate", …}`.
 
 ## Fields
 

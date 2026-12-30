@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulation: parameters and kept results – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.99.0</span></header>
+<main>
+<h1 id="simulation-parameters-and-kept-results">Simulation: parameters and kept results</h1>
+<p>A flow study (propeller, pump, external flow or aerodynamics) lists the design's parameters its user chose, changes them, keeps its results under names to compare, and solves a range of one or two of them. The same commands serve each of these kinds; a study of any other kind is refused.</p>
+<div class="table"><table>
+<thead><tr><th>Command</th><th>Fields</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>set_simulation_parameters</code></td><td><code>name</code>, <code>parameters</code> (names, at most 20, in place of those listed)</td><td><code>parameters</code></td></tr>
+<tr><td><code>change_simulation_parameters</code></td><td><code>name</code>, <code>values</code> (<code>{&quot;Pitch&quot;: &quot;160 mm&quot;}</code>: a number in mm, radians or without a unit, or a text with units)</td><td><code>changed</code></td></tr>
+<tr><td><code>keep_simulation_result</code></td><td><code>name</code>, <code>result</code> (its name; the next free <code>Result 1</code> when left out)</td><td><code>result</code></td></tr>
+<tr><td><code>rename_simulation_result</code></td><td><code>name</code>, <code>result</code>, <code>new_name</code></td><td><code>result</code></td></tr>
+<tr><td><code>delete_simulation_result</code></td><td><code>name</code>, <code>result</code></td><td></td></tr>
+<tr><td><code>use_simulation_values</code></td><td><code>name</code>, and either <code>result</code> or <code>step</code> (of the last range, from 1)</td><td><code>changed</code></td></tr>
+<tr><td><code>solve_simulation_range</code></td><td><code>name</code>, <code>parameters</code> (one or two of <code>{parameter, first, last, steps}</code>), <code>cache</code>, <code>gpu</code> (true)</td><td>as <code>simulation_range</code></td></tr>
+</tbody></table></div>
+<div class="table"><table>
+<thead><tr><th>Query</th><th>Fields</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>simulation_parameters</code></td><td><code>study</code></td><td><code>parameters</code>: <code>name</code>, <code>value</code>, <code>text</code>, <code>min</code>, <code>max</code>, <code>problem</code></td></tr>
+<tr><td><code>simulation_comparison</code></td><td><code>study</code></td><td><code>present</code>, <code>rows</code> and the columns below</td></tr>
+<tr><td><code>simulation_range_estimate</code></td><td><code>study</code>, <code>parameters</code>, <code>gpu</code></td><td><code>steps</code>, <code>seconds</code>, <code>note</code></td></tr>
+<tr><td><code>simulation_range</code></td><td><code>study</code>, <code>best_by</code>, <code>goal</code> (<code>highest</code>, <code>lowest</code>)</td><td><code>solved</code>, <code>current</code>, <code>ended</code>, <code>steps</code>, <code>range</code>, <code>rows</code>, <code>best</code> and the columns below</td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>A parameter's change</strong> is the ordinary parameter edit: the design itself changes, all values in one undo step, and the study's results are out of date. <code>changed</code> names every parameter whose value changed, those that follow among them. Refused in words: an unknown parameter, a text, a measured one, and one an expression drives (<code>Twist is driven by the expression “Pitch / 2”: change Pitch instead</code>). A listed parameter the design has lost stays listed, with its <code>problem</code>; a rename is followed.</li>
+<li><strong>Keep Result</strong> stores what is compared, not a mesh or a flow field: the numbers, the curves, the warnings, the values of the study's parameters and its settings. It is saved with the design (at most 50 for each study), and a design without any is written as before. Refused without a result in this session, while the study is being solved, and when the result is out of date. Each of keeping, renaming and deleting is one undo step. A copy of a study lists its parameters and keeps nothing; another type of study drops the kept results.</li>
+<li><strong>Use These Values</strong> puts the parameters' values of a kept result, or of a step of the range, back into the design in one undo step. It is refused whole where the design has one of them no more, an expression drives it now, or its limits do not take the value.</li>
+<li><strong>A range</strong> is solved on a copy of the design: the design, its undo history and the study's present result stay as they are. Each parameter takes 2 to 50 evenly spaced values, at most 200 steps in all, the first parameter the slower one. The steps are solved one at a time, for an airflow too. A step whose design fails, or that cannot be solved, is a row with its <code>failure</code>. A cancelled range keeps its finished steps (<code>ended</code>: <code>running</code>, <code>done</code>, <code>cancelled</code>). The session keeps the last range of each study; it is not saved. With <code>cache</code> each step's results are read from the folder when it has them, and written to it. A step with the design an airflow study is already solved for in this session takes that result and is not solved again.</li>
+<li><strong>The estimate</strong> comes before the start: <code>steps</code>, and <code>seconds</code> for all of them, from the study's last solve in this session (an airflow's from its cells). <code>seconds</code> is null, with a <code>note</code>, before there is anything to go by.</li>
+<li><strong>The columns</strong> of a comparison and of a range have one value for each row, null where a row has none: <code>parameters</code> (<code>name</code>, <code>values</code> in mm, radians or plain, <code>texts</code>, <code>differs</code>), <code>settings</code> (<code>name</code>, <code>unit</code>, <code>values</code>, <code>differs</code>), <code>settings_differ</code>, <code>numbers</code> (<code>name</code>, <code>unit</code>, <code>values</code>) and <code>curves</code> (<code>name</code>, <code>unit</code>, <code>over</code>, <code>over_unit</code>, <code>lines</code> of <code>{x, y}</code>).</li>
+<li><strong>The rows</strong> of a comparison are the kept results in the order they were kept (<code>name</code>, <code>kept</code>, <code>warnings</code>) and, while it is current, the present result last, without a name. <code>present</code> is <code>none</code>, <code>running</code>, <code>out_of_date</code> or <code>current</code>. A range's rows have <code>step</code>, <code>values</code>, <code>texts</code>, <code>failure</code>, <code>warnings</code> and <code>seconds</code>.</li>
+<li><strong><code>best_by</code></strong> names a number (<code>efficiency</code>); <code>best</code> is then the <code>step</code> with its highest or lowest <code>value</code>. An unknown name is refused with the names there are.</li></ul>
+<p>The numbers by kind, in this order:</p>
+<div class="table"><table>
+<thead><tr><th>Kind</th><th>Numbers</th><th>Curves</th></tr></thead>
+<tbody>
+<tr><td>propeller</td><td><code>thrust</code> (N), <code>torque</code> (N·m), <code>power</code> (W), <code>efficiency</code>, <code>figure_of_merit</code>, <code>ct</code>, <code>cp</code>, <code>advance_ratio</code>, <code>tip_mach</code>, <code>reynolds</code>, <code>stalled</code>, <code>end_speed</code> (m/s), <code>diameter</code> (mm)</td><td>over <code>flight_speed</code> (m/s)</td></tr>
+<tr><td>pump</td><td><code>flow</code> (m³/h), <code>flow_low</code>, <code>flow_high</code>, <code>head</code> (m), <code>pressure_rise</code> (bar), <code>shaft_power</code> (W), <code>efficiency</code> (%), <code>torque</code> (N·m), <code>npsh_low</code>, <code>npsh_high</code> (m), <code>specific_speed</code>, <code>throat_area</code> (mm²), <code>outlet_diameter</code> (mm)</td><td>over <code>flow</code> (m³/h)</td></tr>
+<tr><td>airflow</td><td><code>drag</code>, <code>lift</code>, <code>side</code>, <code>largest_across</code> (N), <code>drag_coefficient</code>, <code>lift_coefficient</code>, <code>side_coefficient</code>, <code>frontal_area</code> (mm²), <code>shedding_frequency</code> (Hz), <code>reynolds</code>, <code>cell_size</code> (mm)</td><td>the forces over <code>time</code> (s)</td></tr>
+<tr><td>aerodynamics</td><td><code>stall_speed</code> (m/s), <code>stall_angle</code> (°), <code>highest_lift</code>, <code>best_lift_to_drag</code>, <code>best_glide_speed</code>, <code>speed</code> (m/s), <code>lift_to_drag</code>, <code>drag</code> (N), <code>sink_rate</code> (m/s), <code>angle_of_attack</code>, <code>elevator</code> (°), <code>stability_margin</code>, <code>ahead_of_neutral_point</code> (mm), <code>neutral_point_spread</code> (mm, only when <code>neutral_spread</code> is there), <code>mass</code> (kg), <code>area</code> (mm²), <code>span</code> (mm)</td><td>over <code>angle_of_attack</code> (°) and over <code>speed</code> (m/s)</td></tr>
+</tbody></table></div>
+<p>A number a result does not have is left out: a propeller standing still has no efficiency.</p>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;set_simulation_parameters&quot;, &quot;name&quot;: &quot;Propeller1&quot;, &quot;parameters&quot;: [&quot;Pitch&quot;]}
+{&quot;cmd&quot;: &quot;solve_simulation_range&quot;, &quot;name&quot;: &quot;Propeller1&quot;,
+ &quot;parameters&quot;: [{&quot;parameter&quot;: &quot;Pitch&quot;, &quot;first&quot;: &quot;120 mm&quot;, &quot;last&quot;: &quot;180 mm&quot;, &quot;steps&quot;: 5}]}
+{&quot;query&quot;: &quot;simulation_range&quot;, &quot;study&quot;: &quot;Propeller1&quot;, &quot;best_by&quot;: &quot;efficiency&quot;}
+{&quot;cmd&quot;: &quot;use_simulation_values&quot;, &quot;name&quot;: &quot;Propeller1&quot;, &quot;step&quot;: 4}</code></pre>
+<p><code>mitcad-cli simulate &lt;design&gt; &lt;study&gt; --range &quot;Pitch=120 mm:180 mm:5&quot;</code> solves a range of a saved design whose study lists the parameter.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.99.0.</footer>
+</body>
+</html>

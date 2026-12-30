@@ -2,7 +2,7 @@
 
 Edits a drawing's scale list in one undo step: the standard list of its measurement back first (reset), then scales added (typed 1:25 or 3/8" = 1'-0") and taken out by name. The current annotation scale is not taken out; objects keep their representations.
 
-A command of [2D drafting › `drafting_scale_list`](../topics/2d-drafting.md#drafting_scale_list). Run as `{"cmd": "drafting_scale_list", …}`.
+A command of [2D drafting › Annotation scaling › `drafting_scale_list`](../topics/2d-drafting.md#drafting_scale_list). Run as `{"cmd": "drafting_scale_list", …}`.
 
 ## Fields
 

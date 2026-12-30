@@ -2,13 +2,13 @@
 
 Keeps a flow study's present result under a name with the design: its numbers and curves, the values of the study's parameters and its settings, no mesh and no flow field. Refused without a result, while it is being solved and when it is out of date. One undo step.
 
-A command of [Simulation studies: parameters, kept results and ranges](../topics/simulation-studies-parameters-kept-results-and-ranges.md). Run as `{"cmd": "keep_simulation_result", …}`.
+A command of [Simulation: parameters and kept results](../topics/simulation-parameters-and-kept-results.md). Run as `{"cmd": "keep_simulation_result", …}`.
 
 ## Fields
 
 | Field | Type | Unit | Default | Required | Description |
 |---|---|---|---|---|---|
-| `name` | string |  |  | yes | The propeller, pump, external flow (kind airflow) or aircraft (kind aerodynamics) study |
+| `name` | string |  |  | yes | The study, such as a propeller, pump, external flow (kind airflow) or aircraft (kind aerodynamics) study |
 | `result` | string |  |  | no | The result's name; the next free Result 1 when left out |
 
 ## Example
@@ -30,3 +30,7 @@ result (the name).
 ## Refusals and errors
 
 - Refused without a result, while it is being solved and when it is out of date.
+
+## Also described in
+
+- [Linked wings](../topics/linked-wings.md)

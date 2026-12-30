@@ -2,7 +2,7 @@
 
 Gives a drawing's layers back the states they had before drafting_isolate_layers, in one undo step; refused when no layers are isolated.
 
-A command of [2D drafting › `drafting_unisolate_layers`](../topics/2d-drafting.md#drafting_unisolate_layers). Run as `{"cmd": "drafting_unisolate_layers", …}`.
+A command of [2D drafting › Layers, line types and the Properties palette › `drafting_unisolate_layers`](../topics/2d-drafting.md#drafting_unisolate_layers). Run as `{"cmd": "drafting_unisolate_layers", …}`.
 
 ## Fields
 

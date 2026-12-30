@@ -52,7 +52,7 @@ the library's appearances in the application's order, then the document's, each:
 - [Import and export › IFC import](../topics/import-and-export.md#ifc-import)
 - [Import and export › .rvt import › The .rvt import's result](../topics/import-and-export.md#the-rvt-imports-result)
 - [Import and export › .solidcraft import](../topics/import-and-export.md#solidcraft-import)
-- [A part's import of its stored bodies stage by stage; each offset checked once](../topics/a-parts-import-of-its-stored-bodies-stage-by-stage-each-offset-checked-once.md)
+- [A part's import stage by stage](../topics/a-parts-import-stage-by-stage.md)
 - [A filament's colour is its appearance](../topics/a-filaments-colour-is-its-appearance.md)
 - [Appearances](../topics/appearances.md)
 - [Appearances › Textures](../topics/appearances.md#textures)

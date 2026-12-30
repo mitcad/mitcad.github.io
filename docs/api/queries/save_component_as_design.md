@@ -28,8 +28,10 @@ The fields as the reference lists them; a blank Required means it does not say.
 ## Also described in
 
 - [Properties › Values that refer to other values](../topics/properties.md#values-that-refer-to-other-values)
-- [Parameters and properties in drawings' texts › Parameters in drawings' texts](../topics/parameters-and-properties-in-drawings-texts.md#parameters-in-drawings-texts)
+- [Parameters and properties in drawings › Parameters in drawings' texts](../topics/parameters-and-properties-in-drawings.md#parameters-in-drawings-texts)
 - [Geometry of other components › Sketch profiles of another component › Profile links through copies, moves, saves and replacements](../topics/geometry-of-other-components.md#profile-links-through-copies-moves-saves-and-replacements)
-- [Links between components in copies and moves](../topics/links-between-components-in-copies-and-moves.md)
+- [Directions of a moved body](../topics/directions-of-a-moved-body.md)
+- [Component links in copies and moves](../topics/component-links-in-copies-and-moves.md)
 - [Saving a component as a design](../topics/saving-a-component-as-a-design.md)
+- [Component libraries › Materials of inserted components](../topics/component-libraries.md#materials-of-inserted-components)
 - [Simulation studies in copies and moves](../topics/simulation-studies-in-copies-and-moves.md)

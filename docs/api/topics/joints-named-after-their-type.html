@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Joints named after their type – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.99.0</span></header>
+<main>
+<h1 id="joints-named-after-their-type">Joints named after their type</h1>
+<p>A new Joint is named <code>Joint&lt;n&gt;</code> and a new Motion Link <code>MotionLink&lt;n&gt;</code> unless the command asks for a name by type. <code>add_feature</code>, <code>add_joint</code> and <code>add_motion_link</code> take <strong><code>name_by_kind</code></strong> (default false): without a <code>name</code>, a Joint is named after its kind and a Motion Link after its coupling, with a number:</p>
+<div class="table"><table>
+<thead><tr><th>Feature</th><th>Type</th><th>Word</th></tr></thead>
+<tbody>
+<tr><td>Joint</td><td><code>rigid</code>, <code>revolute</code>, <code>slider</code>, <code>cylindrical</code>, <code>pin_slot</code>, <code>planar</code>, <code>ball</code></td><td><code>Rigid</code>, <code>Revolute</code>, <code>Slider</code>, <code>Cylindrical</code>, <code>PinSlot</code>, <code>Planar</code>, <code>Ball</code></td></tr>
+<tr><td>Motion Link</td><td><code>gear</code>, <code>rack_pinion</code>, <code>screw</code>, <code>ratio</code>, <code>cam</code></td><td><code>Gears</code>, <code>RackPinion</code>, <code>Screw</code>, <code>Ratio</code>, <code>Cam</code></td></tr>
+</tbody></table></div>
+<p>The number is counted per word as default names are per type: one more than the features of that word, the next when a feature has that name (<code>Revolute1</code>, <code>Revolute2</code>, then <code>Rigid1</code> for a rigid joint). Gear couplings are <code>Gears</code>, since <code>Gear&lt;n&gt;</code> is the Gear feature's default name. A <code>name</code> given wins; on other features <code>name_by_kind</code> does nothing.</p>
+<p><code>edit_feature</code> takes <strong><code>follow_kind</code></strong> (default false): when the edit changes a Joint's kind or a Motion Link's coupling and its name is automatic (<code>Joint&lt;n&gt;</code>, <code>MotionLink&lt;n&gt;</code>, or the old type's word and a number), it is renamed after the new type in the edit's undo step (the step is <code>Edit Rigid1</code>). The word is replaced and the number kept when that name is free (<code>Revolute1</code> → <code>Rigid1</code>, <code>Joint3</code> → <code>Rigid3</code>); else the new word's next name (<code>Rigid2</code> while <code>Rigid1</code> exists). A name the user gave (<code>Hinge</code>, or a word that is not the old type's) stays; an edit that keeps the type renames nothing. The preview's <code>add_feature</code> and <code>edit_feature</code> take both fields and leave the names as they are.</p>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;add_joint&quot;, &quot;kind&quot;: &quot;revolute&quot;, &quot;a&quot;: {&quot;occurrence&quot;: &quot;Arm:1&quot;, &quot;geometry&quot;: &quot;z&quot;},
+ &quot;b&quot;: {&quot;geometry&quot;: &quot;z&quot;}, &quot;name_by_kind&quot;: true}
+→ {&quot;uid&quot;: &quot;F12&quot;, &quot;name&quot;: &quot;Revolute1&quot;, …}
+{&quot;cmd&quot;: &quot;edit_feature&quot;, &quot;uid&quot;: &quot;F12&quot;, &quot;def&quot;: {&quot;type&quot;: &quot;joint&quot;, &quot;kind&quot;: &quot;rigid&quot;, …},
+ &quot;follow_kind&quot;: true}</code></pre>
+<p>Without the fields every name is as before: the CLI, scripts and saved designs keep <code>Joint&lt;n&gt;</code> and <code>MotionLink&lt;n&gt;</code>. The application sends them from Preferences › Assembly (app/COMMANDS.md, &quot;Joints named after their type&quot;). A joint BUILD placed a part with keeps BUILD's name <code>&lt;part&gt; on &lt;target&gt;</code>: a new BUILD joint named <code>Joint&lt;n&gt;</code> or by its kind takes it, and a kind edit with <code>follow_kind</code> does not rename it.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.99.0.</footer>
+</body>
+</html>

@@ -2,7 +2,7 @@
 
 Changes a layer of a drawing's 2D drafting in one undo step: the fields given, checked all first. Layer 0 keeps its name; the current layer is not frozen and a frozen layer is not made current. A change of its state (not of its name or description) can be taken back with drafting_layer_previous.
 
-A command of [2D drafting › `drafting_edit_layer`](../topics/2d-drafting.md#drafting_edit_layer). Run as `{"cmd": "drafting_edit_layer", …}`.
+A command of [2D drafting › Layers, line types and the Properties palette › `drafting_edit_layer`](../topics/2d-drafting.md#drafting_edit_layer). Run as `{"cmd": "drafting_edit_layer", …}`.
 
 ## Fields
 

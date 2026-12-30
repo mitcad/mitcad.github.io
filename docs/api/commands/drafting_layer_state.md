@@ -2,7 +2,7 @@
 
 Saved layer states of a drawing's 2D drafting, one undo step each, kept in DXF's own form (the layer table's ACAD_LAYERSTATES dictionary). save: every layer's on, frozen, locked, plot, color, line type, line weight, transparency and plot style, the current layer, and with view that viewport's frozen layers as VP Freeze, under a new name with a description. restore: the properties the state was saved with, or those of properties, on each of its layers the drawing has, its current layer when there, with turn_off_others the layers not in it turned off, with view its VP Freeze given to that viewport (one change drafting_layer_previous gives back). rename (new_name), describe (description), delete. import (path, base, names) reads another drawing file and is refused through MCP. Names are matched without case. drafting_layers lists the states.
 
-A command of [2D drafting › `drafting_layer_state`](../topics/2d-drafting.md#drafting_layer_state). Run as `{"cmd": "drafting_layer_state", …}`.
+A command of [2D drafting › Layer delete, merge and states › `drafting_layer_state`](../topics/2d-drafting.md#drafting_layer_state). Run as `{"cmd": "drafting_layer_state", …}`.
 
 ## Fields
 

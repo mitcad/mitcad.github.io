@@ -14,7 +14,7 @@ A command of [Print profiles › Import from a slicer](../topics/print-profiles.
 | `into` |  |  |  | no | (`design` the default, `user`, `project`) |
 | `project` |  |  |  |  |  |
 | `printers` |  |  |  |  | (`[{"printer", "nozzle"}]`, a nozzle null or left out for any: only the presets and variants of those printers and nozzles come in, a preset for any printer always; all when left out) |
-| `merge_separate` |  |  |  |  | (merge the target's [materials kept apart](../topics/a-filaments-variants-per-printer-and-nozzle.md) first, in the same undo step) |
+| `merge_separate` |  |  |  |  | (merge the target's [materials kept apart](../topics/a-filaments-variants.md) first, in the same undo step) |
 
 The fields as the reference lists them; a blank Required means it does not say.
 
@@ -67,4 +67,4 @@ A 3MF project's settings into the design, and a filament preset of an installed 
 ## Also described in
 
 - [Print profiles › Import from a slicer](../topics/print-profiles.md#import-from-a-slicer)
-- [A filament's variants per printer and nozzle](../topics/a-filaments-variants-per-printer-and-nozzle.md)
+- [A filament's variants](../topics/a-filaments-variants.md)

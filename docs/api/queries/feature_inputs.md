@@ -29,6 +29,6 @@ The fields as the reference lists them; a blank Required means it does not say.
 
 - [Queries](../topics/queries.md)
 - [Feature definitions › weld](../topics/feature-definitions.md#weld)
-- [Welds and cosmetic beads on drawing views](../topics/welds-and-cosmetic-beads-on-drawing-views.md)
+- [Welds on drawing views](../topics/welds-on-drawing-views.md)
 - [Support Regions: support_regions](../topics/support-regions-support_regions.md)
 - [Infill Zones: infill_zones](../topics/infill-zones-infill_zones.md)

@@ -19,7 +19,7 @@ An occurrence can be listed in a folder of its parent component's occurrences in
 - Several occurrences or bodies go into a folder by an array of these commands, one undo step (the application names it `Move 3 Components to Frame`; Dissolve Folder on a folder's row is such an array with no `folder`, `Dissolve Folder Frame`).
 - The application's browser lists a component's folders among its occurrences, before the occurrences in no folder, in the order of their first occurrences, each with its occurrences under it in the model's order; a folder's eye shows whether an occurrence in it is shown and shows or hides them all (their light bulbs, one undo step: `Hide Frame`; occurrences that follow Show When stay as they are).
 
-## The order of occurrences among their siblings
+## The order of sibling occurrences
 
 A parent component's occurrences are kept in an order: the order the browser and the queries (`components`, `instances`) list them in, kept in the design file by the order of `occurrences` (a file opens in the order it lists them). A new occurrence comes last.
 

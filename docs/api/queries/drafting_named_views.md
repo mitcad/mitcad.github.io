@@ -2,7 +2,7 @@
 
 Lists a drawing's 2D drafting named views: each one's name, space (the model space or a sheet's paper space), middle, height, width and window, twist, saved UCS, category, description and layer state, and the model space's active view, the window the Model tab opens on.
 
-A query of [2D drafting › 2D drafting: named views › `drafting_named_views`](../topics/2d-drafting.md#drafting_named_views). Asked as `{"query": "drafting_named_views", …}`.
+A query of [2D drafting › Drafting named views › `drafting_named_views`](../topics/2d-drafting.md#drafting_named_views). Asked as `{"query": "drafting_named_views", …}`.
 
 ## Fields
 

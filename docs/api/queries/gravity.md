@@ -24,7 +24,7 @@ No fields.
 
 - [Gravity › The direction of gravity](../topics/gravity.md#the-direction-of-gravity)
 - [Gravity › Gravity commands and query](../topics/gravity.md#gravity-commands-and-query)
-- [Simulation studies: results on the reference meshes and meshing time](../topics/simulation-studies-results-on-the-reference-meshes-and-meshing-time.md)
+- [Simulation: reference meshes and meshing time](../topics/simulation-reference-meshes-and-meshing-time.md)
 - [Simulation studies](../topics/simulation-studies.md)
-- [Simulation studies: elastic supports, point masses, liquids and areas](../topics/simulation-studies-elastic-supports-point-masses-liquids-and-areas.md)
-- [Simulation studies: drop](../topics/simulation-studies-drop.md)
+- [Simulation: supports, point masses and liquids](../topics/simulation-supports-point-masses-and-liquids.md)
+- [Simulation: drop](../topics/simulation-drop.md)

@@ -2,7 +2,7 @@
 
 Show All Lines: every line a view's choices leave out (edit_drawing_line's shown false) drawn again, one undo step; nothing to show changes nothing.
 
-A command of [Hidden lines and center marks in drawing views](../topics/hidden-lines-and-center-marks-in-drawing-views.md). Run as `{"cmd": "show_drawing_lines", …}`.
+A command of [Hidden lines and center marks](../topics/hidden-lines-and-center-marks.md). Run as `{"cmd": "show_drawing_lines", …}`.
 
 ## Fields
 
@@ -33,5 +33,5 @@ drawing, view, shown (how many choices).
 
 ## Also described in
 
-- [Hidden lines and center marks in drawing views](../topics/hidden-lines-and-center-marks-in-drawing-views.md)
+- [Hidden lines and center marks](../topics/hidden-lines-and-center-marks.md)
 - [Hide one edge of a view](../topics/hide-one-edge-of-a-view.md)

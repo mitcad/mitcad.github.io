@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Near and far sides of two rounds – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.99.0</span></header>
+<main>
+<h1 id="near-and-far-sides-of-two-rounds">Near and far sides of two rounds</h1>
+<p>A linear dimension measures between two circles, arcs or round faces to the near or the far side of each, chosen apart: from the top of one arc to the top of another, a wall between concentric circles, the overall height of two holes. A pick of a round picked whole keeps its side in <code>tangent</code>:</p>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;add_drawing_annotation&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;view&quot;: 1, &quot;type&quot;: &quot;linear&quot;,
+ &quot;picks&quot;: [{&quot;body&quot;: &quot;F2.b0&quot;, &quot;edge&quot;: &quot;E{F2:side(c5)|F2:end}&quot;,
+            &quot;tangent&quot;: {&quot;side&quot;: &quot;near&quot;, &quot;toward&quot;: [0, 1, 0]}},
+           {&quot;body&quot;: &quot;F2.b0&quot;, &quot;edge&quot;: &quot;E{F2:side(c6)|F2:end}&quot;,
+            &quot;tangent&quot;: {&quot;side&quot;: &quot;far&quot;, &quot;toward&quot;: [0, 1, 0]}}],
+ &quot;along&quot;: &quot;vertical&quot;, &quot;at&quot;: [260, 160]}</code></pre>
+<ul>
+<li><code>side</code> is <code>near</code> or <code>far</code>, <code>toward</code> the way from the centre to where the round was clicked, in the body's coordinates.</li>
+<li><strong>The contact points are not stored.</strong> They follow from both rounds and the dimension's direction together, in the preview (<code>drawing_snap</code>'s <code>ends</code>), the placed dimension, after an edit of <code>along</code> or <code>reference</code>, after <code>picks</code> re-attached and when the part or the view changes. The value is their distance along the direction, and the extension lines start at them.</li>
+<li><strong>Near and far</strong> along the direction: near is the side toward the other pick's centre or point, far the side away from it. Where neither lies before the other (concentric circles; two holes in a row measured across the row), near is the side clicked and far the one opposite: concentric circles of radius 10 and 6 clicked on one side give 4 with near and near, 16 with near and far. An arc that does not reach its point gives its end nearest it.</li>
+<li><strong>The other pick</strong> may be a round's side, its centre, an extreme point of it (<code>extreme</code>: that point, whatever the direction) or the round whole (its centre). Against a straight edge, a corner or another point the side is stored as the tangent point it always was (<code>extreme</code>, <a href="../topics/picks-on-drawing-views.html#tangent-near-and-tangent-far">Tangent Near and Tangent Far</a>).</li>
+<li><strong>The direction</strong> is <code>horizontal</code>, <code>vertical</code>, <code>aligned</code> (along the line between the centres), <code>parallel_to_edge</code> or <code>perpendicular_to_edge</code>. Left out, from the placing click as for two points; between concentric rounds vertical when placed beside them and horizontal above or below. <code>aligned</code> between concentric rounds is refused: <code>the centers lie on one point: choose Horizontal, Vertical or an edge for the direction</code>. An aligned dimension re-attached to concentric rounds takes the direction the first was clicked in.</li>
+<li><strong><code>drawing_pick</code></strong> with <code>tangent</code> <code>near</code> or <code>far</code> answers such a pick when neither <code>from_edge</code> nor <code>from</code> is given, or when <code>other</code> (the pick made already, or for <code>pick</code> the one after it) is a round: <code>seen</code> the round, <code>tangent</code> the side, <code>at</code> the point clicked, <code>items</code> the round without its centre.</li>
+<li>Refused in words: a side of what is not round or not picked whole, a side in another annotation or series than a linear dimension between two picks, and a side alone.</li></ul>
+<p>Files: a pick's <code>tangent</code>, left out where there is none. Designs saved before are read and drawn as they were.</p>
+<p>The application: drawing-tangent-sides.md.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.99.0.</footer>
+</body>
+</html>

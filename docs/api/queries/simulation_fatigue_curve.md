@@ -2,7 +2,7 @@
 
 Gives the S-N curves a fatigue study counts with, before any solve: for each body the smooth specimen's curve (the material's own, or estimated from a steel's tensile strength), the part's own curve with what each factor does to it, or why it has none; and the static study's load cases.
 
-A query of [Simulation studies: fatigue](../topics/simulation-studies-fatigue.md). Asked as `{"query": "simulation_fatigue_curve", …}`.
+A query of [Simulation: fatigue](../topics/simulation-fatigue.md). Asked as `{"query": "simulation_fatigue_curve", …}`.
 
 ## Fields
 
@@ -41,7 +41,7 @@ A study of `kind` `fatigue` tells how many times the loads of a static study may
 | Field of `fatigue` | What it holds |
 |---|---|
 | `study` | the static study, or a vibration study whose stress swings; renaming it is followed |
-| `frequency` | of a vibration study only: the frequency its stress is taken at, Hz; left out, that of its largest stress ([vibration](../topics/simulation-studies-vibration.md)) |
+| `frequency` | of a vibration study only: the frequency its stress is taken at, Hz; left out, that of its largest stress ([vibration](../topics/simulation-vibration.md)) |
 | `events` | the load cycles, at most 50; the damage of all of them adds up (Miner's rule), counted as if they took turns |
 | `criterion` | `signed_von_mises` (the default): the von Mises stress; as a mean stress it counts whole where the mean of the normal stresses pulls and in a pure twist, less with pressure beside the twist, and not at all where nothing pulls; `largest_principal`: the highest and the lowest principal stress, each with its own mean stress, of which the more harmful counts |
 | `mean_stress` | `goodman` (the default), `gerber`, `soderberg` or `none`; a mean compression is never counted as a help |

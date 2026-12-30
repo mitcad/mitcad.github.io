@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.98.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.99.0</span></header>
 <main>
 <h1 id="derive"><code>derive</code></h1>
 <p>Copies of bodies of other components as new bodies of the feature's component (<code>Derive&lt;n&gt;</code>).</p>
@@ -42,11 +42,11 @@
 <ul>
 <li><code>bodies</code>: the bodies to copy, each once. The copies are the bodies <code>&lt;derive&gt;.b&lt;j&gt;</code> in the order listed, their faces named <code>&lt;derive&gt;:inst1(&lt;name&gt;)</code>.</li>
 <li><code>links</code>: one occurrence link per body of another component, as a combine's <code>tool_links</code> (<a href="../topics/geometry-of-other-components.html">Geometry of other components</a>); a body without one is the derive's own component's.</li>
-<li><code>from_component</code>: the component every body is copied from, in its own coordinates: no placement moves the copies, so they lie in the derive's component as they lie in theirs (a Mirror of components' mirrored component copies its source's bodies so, <a href="../topics/splits.html#mirrored-components-of-asymmetric-components">Mirrored components of asymmetric components</a>); not with <code>links</code> (<code>bodies copied in their component's own coordinates take no links</code>).</li>
+<li><code>from_component</code>: the component every body is copied from, in its own coordinates: no placement moves the copies, so they lie in the derive's component as they lie in theirs (a Mirror of components' mirrored component copies its source's bodies so, <a href="../topics/splits.html#mirrored-asymmetric-components">Mirrored asymmetric components</a>); not with <code>links</code> (<code>bodies copied in their component's own coordinates take no links</code>).</li>
 <li>Refused: an empty list (<code>no bodies selected</code>), a body listed twice (<code>body F12.b0 is listed more than once</code>) and a link for a body that is not listed (<code>body F12.b0 is linked but not derived</code>).</li>
 <li>Paste New and moves of occurrences carry the links like a combine's: Paste New of a component that holds the source's occurrence links the copy to its own copy of it.</li></ul>
 <p>The <code>.f3d</code> import brings a design's derived bodies in so: each body's document is imported from its own file like the other documents the design refers to (in import-export.md: the components of other documents in an <code>.f3d</code> design), placed as a hidden occurrence of a component filled with its copy, where the derive puts the body (the source design's placement of the body's occurrence seen from the deriving design's placement there), and the derive copies the body from it; <code>report.designs[0].components</code> then lists the documents among <code>references</code> as for occurrences. A derive made in a version of its source design that is not at hand (the design it was drawn in found only at another version) and whose derive of the bodies at hand is not the file's state comes in as a base feature of the bodies the file stores for it, with the note that says so.</p>
 </main>
-<footer>Generated from the sources of MitCad 0.98.0.</footer>
+<footer>Generated from the sources of MitCad 0.99.0.</footer>
 </body>
 </html>

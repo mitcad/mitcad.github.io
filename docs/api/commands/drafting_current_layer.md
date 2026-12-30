@@ -2,7 +2,7 @@
 
 Makes a layer of a drawing's 2D drafting current, the layer new entities are drawn on, in one undo step: a layer by name or handle, or the layer of an entity (of sheet's paper space, else the model space). A frozen layer is refused.
 
-A command of [2D drafting › `drafting_current_layer`](../topics/2d-drafting.md#drafting_current_layer). Run as `{"cmd": "drafting_current_layer", …}`.
+A command of [2D drafting › Layers, line types and the Properties palette › `drafting_current_layer`](../topics/2d-drafting.md#drafting_current_layer). Run as `{"cmd": "drafting_current_layer", …}`.
 
 ## Fields
 

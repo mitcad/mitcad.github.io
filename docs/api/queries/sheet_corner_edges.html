@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.98.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.99.0</span></header>
 <main>
 <h1 id="sheet_corner_edges"><code>sheet_corner_edges</code></h1>
 <p>Gives the thickness edge that each stored corner of a sheet-metal corner round or chamfer lies on in the body at the timeline marker.</p>
@@ -44,13 +44,13 @@
 <pre><code class="language-json">{&quot;query&quot;: &quot;sheet_corner_edges&quot;,&quot;body&quot;:&quot;F3.b0&quot;,&quot;corners&quot;:[{&quot;panel&quot;:{&quot;feature&quot;:&quot;F6&quot;,&quot;slot&quot;:0},
  &quot;incoming&quot;:{&quot;type&quot;:&quot;generated&quot;,&quot;feature&quot;:&quot;F6&quot;,&quot;slot&quot;:53},
  &quot;outgoing&quot;:{&quot;type&quot;:&quot;sketch&quot;,&quot;sketch&quot;:&quot;F5&quot;,&quot;segment&quot;:&quot;c2[c1,c3]&quot;}}]}</code></pre>
-<p>The thickness edge each corner of a <code>sheet_corner_round</code> or <a href="../topics/feature-definitions.html#sheet_corner_chamfer"><code>sheet_corner_chamfer</code></a> (the form <a href="../topics/queries.html#sheet_reference"><code>sheet_reference</code></a> answers, pieces included) lies on in the body at the marker, in the corners' order: <code>{&quot;body&quot;: &quot;F3.b0&quot;, &quot;edges&quot;: [&quot;E{F6:sheet_bend_side0(F6:sheet_curve(40))|F6:sheet_side0(F5:sheet_curve(c2[c1,c3]))}&quot;]}</code>. It is the body's edge between a wall along one of the corner's curves and another wall, of the same panel for a corner between two walls, or the side of a bend for a corner beside a bend (whose tangent line to the bend has no wall), that <code>sheet_reference</code> names as that corner (the edge's middle choosing among pieces). A corner the body has no edge for is <code>null</code>: one the feature's own round or bevel took away (asked after it), or curves that do not meet. Where the kernel lists no edge between two walls of the body, a corner between two walls is the edge named after the walls of its curves. A body that is no sheet at the marker fails, as for <code>sheet_reference</code>. The command UI asks it when it edits a Corner Round or Corner Chamfer, once the timeline is rolled back to the feature, so the view highlights the corners where the feature finds them (app/COMMANDS.md). It is an MCP read-only query.</p>
+<p>The thickness edge each corner of a <code>sheet_corner_round</code> or <a href="../topics/feature-definitions.html#sheet_corner_chamfer"><code>sheet_corner_chamfer</code></a> (the form <a href="../topics/queries.html#sheet_reference"><code>sheet_reference</code></a> answers, pieces included) lies on in the body at the marker, in the corners' order: <code>{&quot;body&quot;: &quot;F3.b0&quot;, &quot;edges&quot;: [&quot;E{F6:sheet_bend_side0(F6:sheet_curve(40))|F6:sheet_side0(F5:sheet_curve(c2[c1,c3]))}&quot;]}</code>. It is the body's edge between a wall along one of the corner's curves and another wall, of the same panel for a corner between two walls, or the side of a bend for a corner beside a bend (whose tangent line to the bend has no wall), that <code>sheet_reference</code> names as that corner (the edge's middle choosing among pieces). A wall that an Extrude, a Hole, a Combine or another ordinary feature left in the sheet carries that feature's name (<code>F5:side(c1)</code>) until a sheet feature builds the body again: a corner at such a wall is the edge that runs through the thickness there, named as the body names it (<code>E{F5:side(c1)|F5:side(c4)}</code>), the edge <code>sheet_reference</code> answers with that corner. A corner the body has no edge for is <code>null</code>: one the feature's own round or bevel took away (asked after it), or curves that do not meet. Where the kernel lists no edge between two walls of the body, a corner between two walls is the edge named after the walls of its curves. A body that is no sheet at the marker fails, as for <code>sheet_reference</code>. The command UI asks it when it edits a Corner Round or Corner Chamfer, once the timeline is rolled back to the feature, so the view highlights the corners where the feature finds them (app/COMMANDS.md). It is an MCP read-only query.</p>
 <h2 id="also-described-in">Also described in</h2>
 <ul>
 <li><a href="../topics/feature-definitions.html#sheet_corner_round">Feature definitions › sheet_corner_round</a></li>
 <li><a href="../topics/sheet-metal-bodies.html#the-sheet-metal-command-ui">Sheet-metal bodies › The sheet-metal command UI</a></li>
 <li><a href="../topics/feature-definitions.html#sheet_corner_chamfer">Feature definitions › sheet_corner_chamfer</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.98.0.</footer>
+<footer>Generated from the sources of MitCad 0.99.0.</footer>
 </body>
 </html>

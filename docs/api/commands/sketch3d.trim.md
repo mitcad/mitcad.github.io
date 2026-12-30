@@ -33,8 +33,8 @@ A command of [3D sketch commands › Editing 3D sketches](../topics/3d-sketch-co
 
 trimmed [{pieces, ends}] per pick.
 
-removes each piece up to the nearest cuts on either side, one undo step `Trim in 3DSketch1`: [Trim, Extend, Break and Offset in a 3D sketch](../topics/trim-extend-break-and-offset-in-a-3d-sketch.md)
+removes each piece up to the nearest cuts on either side, one undo step `Trim in 3DSketch1`: [Editing curves in a 3D sketch](../topics/editing-curves-in-a-3d-sketch.md)
 
 ## Also described in
 
-- [Trim, Extend, Break and Offset in a 3D sketch](../topics/trim-extend-break-and-offset-in-a-3d-sketch.md)
+- [Editing curves in a 3D sketch](../topics/editing-curves-in-a-3d-sketch.md)

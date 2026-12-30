@@ -2,7 +2,7 @@
 
 Edits 2D drafting polylines as the command line's Edit Polyline does, one undo step: close, open, join (objects joined end to end, gaps up to fuzz closed by join_type), width (every segment's), fit (two tangent arcs to each frame segment), spline (a quadratic or cubic B-spline of the frame, segments points to a frame segment; the drawing keeps both as $SPLINETYPE and $SPLINESEGS), decurve (the frame back), reverse, ltype_gen; and of one polyline its vertices (from 0; a fitted polyline's frame vertices): insert_vertex (after vertex), move_vertex, remove_vertex, straighten (vertex to to_vertex), break (the segments between vertex and to_vertex taken away), tangent (angle, radians), vertex_width (the segment after vertex), add_vertex (after vertex or in segment, at), convert_segment (an arc through at, a line without at). Lines and arcs given become polylines first unless convert is false. Refused in words, nothing changed.
 
-A command of [2D drafting › `drafting_edit_polyline`](../topics/2d-drafting.md#drafting_edit_polyline). Run as `{"cmd": "drafting_edit_polyline", …}`.
+A command of [2D drafting › Edit Polyline › `drafting_edit_polyline`](../topics/2d-drafting.md#drafting_edit_polyline). Run as `{"cmd": "drafting_edit_polyline", …}`.
 
 ## Fields
 

@@ -2,7 +2,7 @@
 
 Edits the annotation scales of entities of a drawing's space in one undo step: makes them annotative at the current scale or not, adds scales of the list, takes scales (each keeps one), and puts moved representations back at the default one's place, in that order. Entities not annotative are passed over.
 
-A command of [2D drafting › `drafting_object_scales`](../topics/2d-drafting.md#drafting_object_scales). Run as `{"cmd": "drafting_object_scales", …}`.
+A command of [2D drafting › Annotation scaling › `drafting_object_scales`](../topics/2d-drafting.md#drafting_object_scales). Run as `{"cmd": "drafting_object_scales", …}`.
 
 ## Fields
 

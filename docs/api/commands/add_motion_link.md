@@ -49,4 +49,4 @@ uid, name, parameters, state, solved.
 - [Commands › Timeline and parameters › Feature names are not unique](../topics/commands.md#feature-names-are-not-unique)
 - [Gears › gear](../topics/gears.md#gear)
 - [Motion links › Motion link commands and queries](../topics/motion-links.md#motion-link-commands-and-queries)
-- [Joints and motion links named after their type](../topics/joints-and-motion-links-named-after-their-type.md)
+- [Joints named after their type](../topics/joints-named-after-their-type.md)

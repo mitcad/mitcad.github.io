@@ -2,7 +2,7 @@
 
 Slides a cage edge, or a chain or loop of edges that meet, over the faces beside it: each vertex goes that part of the way along its own edge leading away on the chosen side, so a loop on a curved cage follows the cage (Edit Form's Slide Edge). Faces, ids and creases stay. Refused when the edges branch or do not meet, or when a vertex has no edge or more than one leading away on that side.
 
-A command of [Form: an edge or loop slid over the faces beside it](../topics/form-an-edge-or-loop-slid-over-the-faces-beside-it.md). Run as `{"cmd": "form.slide", …}`.
+A command of [Form: an edge or loop slid](../topics/form-an-edge-or-loop-slid.md). Run as `{"cmd": "form.slide", …}`.
 
 ## Fields
 
@@ -56,4 +56,4 @@ Refused in words, with nothing changed:
 
 ## Also described in
 
-- [Form: an edge or loop slid over the faces beside it](../topics/form-an-edge-or-loop-slid-over-the-faces-beside-it.md)
+- [Form: an edge or loop slid](../topics/form-an-edge-or-loop-slid.md)

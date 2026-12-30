@@ -49,10 +49,10 @@ A command of [Line styles in drawing views](../topics/line-styles-in-drawing-vie
  "edge": "E{F2:end(r{…})|F2:side(c1[c4,c2])}", "width": "thick", "pattern": "phantom"}
 ```
 
-**The long dash double dotted pattern.** Every pattern choice takes `phantom` (ISO 128 type 05, the phantom line: 12, 1.5, 0.5, 1.5, 0.5, 1.5 mm), the lines and arcs drawn by hand too (`add_drawing_annotation`, `edit_drawing_annotation`; [Lines, arcs, texts, centre patterns and edge extensions](../topics/lines-arcs-texts-centre-patterns-and-edge-extensions.md)), written as `width` and `pattern` in files. Pens of the `drawing` query: `phantom`, `phantom_thick`, `phantom_extra_thick`.
+**The long dash double dotted pattern.** Every pattern choice takes `phantom` (ISO 128 type 05, the phantom line: 12, 1.5, 0.5, 1.5, 0.5, 1.5 mm), the lines and arcs drawn by hand too (`add_drawing_annotation`, `edit_drawing_annotation`; [Lines, arcs, texts and centre patterns](../topics/lines-arcs-texts-and-centre-patterns.md)), written as `width` and `pattern` in files. Pens of the `drawing` query: `phantom`, `phantom_thick`, `phantom_extra_thick`.
 
 ## Also described in
 
 - [Line styles in drawing views](../topics/line-styles-in-drawing-views.md)
-- [Hidden lines and center marks in drawing views](../topics/hidden-lines-and-center-marks-in-drawing-views.md)
+- [Hidden lines and center marks](../topics/hidden-lines-and-center-marks.md)
 - [Hide one edge of a view](../topics/hide-one-edge-of-a-view.md)

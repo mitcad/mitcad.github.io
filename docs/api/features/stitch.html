@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.98.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.99.0</span></header>
 <main>
 <h1 id="stitch"><code>stitch</code></h1>
 <p>The bodies' faces sewn together where their edges meet within <code>tolerance</code> (mm; 0 for the kernel's own precision, 1e-6 mm).</p>
@@ -16,7 +16,7 @@
 <div class="table"><table>
 <thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
 <tbody>
-<tr><td><code>keep_appearances</code></td><td>boolean</td><td></td><td><code>false</code></td><td>no</td><td>(default false, left out when false; the panel's Keep Appearances): the faces of the bodies sewn into the first keep their looks (Faces that keep their tools'…</td></tr>
+<tr><td><code>keep_appearances</code></td><td>boolean</td><td></td><td><code>false</code></td><td>no</td><td>(default false, left out when false; the panel's Keep Appearances): the faces of the bodies sewn into the first keep their looks (<a href="../topics/faces-keeping-tool-appearances.html">Faces keeping tool appearances</a>).</td></tr>
 </tbody></table></div>
 <p>Lengths are in mm and angles in radians; every length, angle, count and factor is a value (a number or an expression). A blank Required means the reference does not say; <code>type</code> is always required.</p>
 <h2 id="example">Example</h2>
@@ -39,10 +39,10 @@
 <li>The first body keeps its uid and becomes the sewn body: a solid where the faces close up (a closed shell), else a surface body; the others are consumed. The faces keep their names. Faces that meet nothing stay as they are, in the same body.</li>
 <li>Only open edges (a surface body's) are sewn. Several bodies none of which is sewn to another, one of them closed (a solid, or a surface without open edges), fail with <code>the bodies share no open edges to sew; to join solids use Combine</code>, and the bodies stay as they were: solids that touch or overlap, or a solid and a surface body that meet nowhere, are refused, not given as one body of a solid and pieces it does not touch. Solids are joined by <code>combine</code> with <code>&quot;operation&quot;: &quot;join&quot;</code>.</li>
 <li>One body alone is no refusal, and neither are surface bodies alone whose edges meet nowhere (farther apart than the tolerance): they become one surface body of their pieces, which a design may sew to other faces with a later stitch.</li>
-<li><code>keep_appearances</code> (default false, left out when false; the panel's Keep Appearances): the faces of the bodies sewn into the first keep their looks (<a href="../topics/faces-that-keep-their-tools-appearances.html">Faces that keep their tools' appearances</a>).</li>
+<li><code>keep_appearances</code> (default false, left out when false; the panel's Keep Appearances): the faces of the bodies sewn into the first keep their looks (<a href="../topics/faces-keeping-tool-appearances.html">Faces keeping tool appearances</a>).</li>
 <li>Refused when added: no bodies (<code>no bodies to stitch selected</code>), a body twice (<code>body … is listed more than once</code>), a negative tolerance (<code>the stitch tolerance must not be negative, got …</code>).</li>
 <li>The <code>.solidcraft</code> import maps SolidCraft's stitches onto it.</li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.98.0.</footer>
+<footer>Generated from the sources of MitCad 0.99.0.</footer>
 </body>
 </html>

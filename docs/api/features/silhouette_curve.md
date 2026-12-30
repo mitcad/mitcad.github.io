@@ -2,7 +2,7 @@
 
 `silhouette_curve` makes the curves on faces where they turn away from a direction (their normal is square to it), or, with an angle, where their draft along it is that angle (an isocline).
 
-A feature definition of type `silhouette_curve` is the `def` of [add_feature](../commands/add_feature.md) and [edit_feature](../commands/edit_feature.md), and what the `feature` query gives; its section: [Trim, Extend, Break and Offset in a 3D sketch › silhouette_curve](../topics/trim-extend-break-and-offset-in-a-3d-sketch.md#silhouette_curve).
+A feature definition of type `silhouette_curve` is the `def` of [add_feature](../commands/add_feature.md) and [edit_feature](../commands/edit_feature.md), and what the `feature` query gives; its section: [Editing curves in a 3D sketch › silhouette_curve](../topics/editing-curves-in-a-3d-sketch.md#silhouette_curve).
 
 ## Fields
 

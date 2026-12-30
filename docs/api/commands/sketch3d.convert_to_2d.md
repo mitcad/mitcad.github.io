@@ -39,7 +39,7 @@ the same feature as a planar sketch with its ids kept: `uid`, `name`, `type` (`s
 
 - [Kinds of sketch constraints › Symmetry about a center point](../topics/kinds-of-sketch-constraints.md#symmetry-about-a-center-point)
 - [Feature definitions › spatial_sketch › Curves of a 3D sketch that grow walls and surfaces](../topics/feature-definitions.md#curves-of-a-3d-sketch-that-grow-walls-and-surfaces)
-- [3D sketch commands › Turning a planar sketch into a 3D sketch](../topics/3d-sketch-commands.md#turning-a-planar-sketch-into-a-3d-sketch)
-- [3D sketch commands › Turning a planar sketch into a 3D sketch › Dimensions from a midpoint in a conversion](../topics/3d-sketch-commands.md#dimensions-from-a-midpoint-in-a-conversion)
+- [3D sketch commands › Planar sketch to 3D sketch](../topics/3d-sketch-commands.md#planar-sketch-to-3d-sketch)
+- [3D sketch commands › Planar sketch to 3D sketch › Dimensions from a midpoint in a conversion](../topics/3d-sketch-commands.md#dimensions-from-a-midpoint-in-a-conversion)
 - [3D sketch commands › Turning a 3D sketch back into 2D](../topics/3d-sketch-commands.md#turning-a-3d-sketch-back-into-2d)
 - [Queries › sketch3d](../topics/queries.md#sketch3d)

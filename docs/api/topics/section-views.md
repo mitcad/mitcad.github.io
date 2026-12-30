@@ -55,7 +55,7 @@ So each leg's cut faces are drawn within the leg's stretch of the line, hatched,
 
 **Pens.** A revolved cross-section is drawn in continuous narrow lines (ISO 128-44: it lies over its parent's lines): the wide pen its outlines would take is the narrow one (set for a revolved view by `line_pens`); a pen the view's own line choices give an edge or a body ([Line styles in drawing views](../topics/line-styles-in-drawing-views.md)) still applies. A removed cross-section keeps the wide pen.
 
-## A fillet's cut in a section through its axis
+## A fillet cut through its axis
 
 A section whose plane runs through a torus face's axis (a fillet round a turned part, between a bore and a shoulder; within 0.001 mm of the axis, the planar cut lines' tolerance) cuts the face along a circle of its tube's radius on each side of the axis; a section cuts a sphere face along a circle (the sphere's radius through its centre, smaller off it). Where the cut faces' outlines run along such a circle, its pieces are picks of the section view (`drawing_pick`, a dimension's clicks), as a planar face's cut line pieces are:
 

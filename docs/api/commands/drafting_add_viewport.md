@@ -99,7 +99,7 @@ drawing, sheet, view, handle (the frame's VIEWPORT), window, scale, place, frame
 
 - [Views at the sheet's scale](../topics/views-at-the-sheets-scale.md)
 - [Leaders and offsets between a sheet's views › `drafting_viewport_snap` query](../topics/leaders-and-offsets-between-a-sheets-views.md#drafting_viewport_snap-query)
-- [2D drafting › `drafting_view`](../topics/2d-drafting.md#drafting_view)
+- [2D drafting › The drafting view › `drafting_view`](../topics/2d-drafting.md#drafting_view)
 - [2D drafting: the model space on a sheet › `drafting_edit_viewport`](../topics/2d-drafting-the-model-space-on-a-sheet.md#drafting_edit_viewport)
 - [2D drafting: the model space on a sheet › `drafting_viewport_fit` query](../topics/2d-drafting-the-model-space-on-a-sheet.md#drafting_viewport_fit-query)
-- [2D drafting: Sketch Mode's Dimension on the Model tab](../topics/2d-drafting-sketch-modes-dimension-on-the-model-tab.md)
+- [2D drafting: Dimension on the Model tab](../topics/2d-drafting-dimension-on-the-model-tab.md)

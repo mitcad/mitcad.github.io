@@ -2,7 +2,7 @@
 
 Sets how a sheet of a drawing plots in Export Drawing's PDF and SVG and in printing, in one undo step: the defaults back first (reset), then a page setup of the drawing's file (from), then the fields given.
 
-A command of [2D drafting › `drafting_page_setup`](../topics/2d-drafting.md#drafting_page_setup). Run as `{"cmd": "drafting_page_setup", …}`.
+A command of [2D drafting › Plotting › `drafting_page_setup`](../topics/2d-drafting.md#drafting_page_setup). Run as `{"cmd": "drafting_page_setup", …}`.
 
 ## Fields
 
@@ -66,4 +66,4 @@ drawing, sheet, settings (style_table, plot_styles, lineweights, scale_lineweigh
 
 ## Also described in
 
-- [2D drafting › `drafting_plot_setup`](../topics/2d-drafting.md#drafting_plot_setup)
+- [2D drafting › Plotting › `drafting_plot_setup`](../topics/2d-drafting.md#drafting_plot_setup)

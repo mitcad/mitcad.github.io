@@ -42,5 +42,5 @@ label (null when there was none).
 - [Sketch commands › Paste a sketch as a new sketch](../topics/sketch-commands.md#paste-a-sketch-as-a-new-sketch)
 - [Assembly poses and positions › Assembly Pose](../topics/assembly-poses-and-positions.md#assembly-pose)
 - [The history of drag poses](../topics/the-history-of-drag-poses.md)
-- [Simulation studies: whose results they are](../topics/simulation-studies-whose-results-they-are.md)
-- [2D drafting › 2D drafting: the command line's history, Undo and Redo typed, Line Type, Match Properties, Units and variables](../topics/2d-drafting.md#2d-drafting-the-command-lines-history-undo-and-redo-typed-line-type-match-properties-units-and-variables)
+- [Simulation: whose results they are](../topics/simulation-whose-results-they-are.md)
+- [2D drafting › Command line history, Undo and variables](../topics/2d-drafting.md#command-line-history-undo-and-variables)

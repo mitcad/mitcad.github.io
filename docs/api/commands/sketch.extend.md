@@ -46,4 +46,4 @@ Notes: extends the end nearest `at` (a line or an arc) to the next curve; an arc
 - [Sketch commands › Sketch offsets › Deleting a derived offset's whole result](../topics/sketch-commands.md#deleting-a-derived-offsets-whole-result)
 - [Separating a joint](../topics/separating-a-joint.md)
 - [Sketch Fillet on a mirrored arc](../topics/sketch-fillet-on-a-mirrored-arc.md)
-- [Trim, Extend, Break and Offset in a 3D sketch](../topics/trim-extend-break-and-offset-in-a-3d-sketch.md)
+- [Editing curves in a 3D sketch](../topics/editing-curves-in-a-3d-sketch.md)

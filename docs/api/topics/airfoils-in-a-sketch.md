@@ -61,7 +61,7 @@ The definition, the formulas, the tolerance and the ranges are in airfoils.md.
 
 ## An airfoil from a file
 
-The section of a Selig or Lednicer coordinate file as an airfoil's profile, in a sketch and at a [wing's](../topics/wing-a-solid-panel-from-two-airfoils.md) root and tip. A command gives the file's text, never a path; the design keeps the fitted section, so a recompute and a reopened design need no file.
+The section of a Selig or Lednicer coordinate file as an airfoil's profile, in a sketch, at a [wing's](../topics/wing-a-solid-panel-from-two-airfoils.md) root and tip and at a [propeller's](../topics/propeller-a-hub-and-equal-blades.md) stations. A command gives the file's text, never a path; the design keeps the fitted section, so a recompute and a reopened design need no file.
 
 ```json
 {"cmd": "sketch.airfoil", "sketch": "F1", "chord": "Chord = 300 mm",

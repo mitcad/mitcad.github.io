@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2D drafting: Quick Select and Image Adjust – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.99.0</span></header>
+<main>
+<h1 id="2d-drafting-quick-select-and-image-adjust">2D drafting: Quick Select and Image Adjust</h1>
+<p>The Drawing workspace offers Quick Select and Image Adjust as dialogs too (app/COMMANDS.md &quot;2D drafting: Quick Select and Image Adjust&quot;); they run the same commands as the command line's <code>qselect</code>, <code>imageadjust</code> and <code>pdfadjust</code>:</p>
+<ul>
+<li><strong>Quick Select</strong> asks <code>drafting_quick_select_choices</code> (below) for what each choice offers and selects with <code>drafting_select</code> <code>how</code> <code>filter</code>. Its <em>Append to current selection</em> is the filter's <strong><code>append</code></strong>: <code>true</code> adds what <code>apply</code> <code>include</code> or <code>exclude</code> finds to the selection instead of replacing it (<code>apply</code> <code>append</code> stays <code>include</code> with it).</li></ul>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;drafting_select&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;how&quot;: &quot;filter&quot;,
+ &quot;filter&quot;: {&quot;type&quot;: &quot;CIRCLE&quot;, &quot;property&quot;: &quot;layer&quot;, &quot;operator&quot;: &quot;equals&quot;,
+            &quot;value&quot;: &quot;Holes&quot;, &quot;apply&quot;: &quot;exclude&quot;, &quot;append&quot;: true}}</code></pre>
+<ul>
+<li><strong>Image Adjust</strong> changes the selected images or PDF underlays with <code>drafting_adjust_image</code> while its values change (the view shows them at once), then merges those steps into one with <code>merge_undo</code>; Cancel takes them back with <code>undo</code> (<code>keep_redo</code> false).</li>
+<li><strong>On the command line</strong> (<code>drafting_command_line</code>) a dash before a command's name (<code>-qselect</code>, <code>-imageadjust</code>) runs its steps, as typed without it: the app opens the dialog for the name typed alone and runs the steps for the name with the dash.</li></ul>
+<h2 id="drafting_quick_select_choices-query"><code>drafting_quick_select_choices</code> query</h2>
+<pre><code class="language-json">{&quot;query&quot;: &quot;drafting_quick_select_choices&quot;, &quot;drawing&quot;: &quot;D1&quot;,
+ &quot;scope&quot;: &quot;space&quot;, &quot;type&quot;: &quot;CIRCLE&quot;, &quot;property&quot;: &quot;layer&quot;}</code></pre>
+<ul>
+<li><code>drawing</code>, <code>sheet</code> (its paper space; left out, the model space) as <code>drafting_select</code>; <code>scope</code> (<code>space</code>, the default, or <code>selection</code>), <code>type</code> (a DXF type; left out or <code>multiple</code>, every type) and <code>property</code> (left out, or one the type has not: the type's first) as Quick Select's <code>filter</code> has them.</li>
+<li>Answer: <code>drawing</code>; <code>selected</code> (how many entities are selected in the space: <em>Current Selection</em> is offered when there are some); <code>scope</code>; <code>types</code> (the object types of the space or the selection, each <code>type</code> and <code>name</code> as the Properties palette names it); <code>type</code> (the type chosen, null for every type); <code>properties</code> (<code>id</code>, <code>label</code>: the common ones, the type's name or style, its own values); <code>property</code> (the one chosen); <code>operators</code> (<code>id</code>, <code>label</code>: those that compare it); <code>values</code> (the texts the value can be chosen from, each as Quick Select reads it: the drawing's layers; <code>ByLayer</code>, <code>ByBlock</code> and the line types; the line weights <code>ByLayer</code>, <code>ByBlock</code>, <code>Default</code> and the standard weights in millimeters; the colors <code>ByLayer</code>, <code>ByBlock</code>, the standard colors by name and the other colors the entities of the type there have; a transparency's <code>ByLayer</code> and <code>ByBlock</code>; a block reference's blocks, a hatch's patterns, an image's files; the type's styles; empty where the value is typed: numbers, texts, points, more than 1 000 values).</li>
+<li>It changes nothing and makes no undo step.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.99.0.</footer>
+</body>
+</html>

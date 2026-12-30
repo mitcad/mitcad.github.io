@@ -31,4 +31,4 @@ Notes: fixes them where they are, or frees them
 
 ## Also described in
 
-- [Kinds of sketch constraints › A line's or an arc's midpoint as a constraint's point](../topics/kinds-of-sketch-constraints.md#a-lines-or-an-arcs-midpoint-as-a-constraints-point)
+- [Kinds of sketch constraints › Midpoints as constraint points](../topics/kinds-of-sketch-constraints.md#midpoints-as-constraint-points)

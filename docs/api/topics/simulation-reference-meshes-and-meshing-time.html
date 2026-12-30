@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulation: reference meshes and meshing time – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.99.0</span></header>
+<main>
+<h1 id="simulation-reference-meshes-and-meshing-time">Simulation: reference meshes and meshing time</h1>
+<p>The tools of the solver's and the mesher's checks:</p>
+<ul>
+<li><strong>The finite element results on the reference meshes</strong> (criterion 2): <code>simulation_mesh_body</code> takes <code>reference_mesh</code> (the path of a stored reference mesh, <code>&lt;name&gt;.mesh.json</code>: <code>nodes</code> in mm and <code>tets</code>, each four corners and optionally six mid-edge nodes, 0-based) and answers <code>reference_results</code>: the agreed study solved on that mesh with MitCad's solver, its elements split into eight once or twice first (into at most <code>split_elements</code>, 250 000 when not given) so that its own error stays out of the values, beside <code>body</code> alone, as the body itself is not meshed then (<code>study</code>: the held side's <code>axis</code>, <code>side</code>, <code>at</code>, <code>bed</code> in N/mm³ and the <code>gravity</code>; <code>max_size</code>, <code>bounds</code>, <code>nodes</code> and <code>elements</code> of the mesh as it came, <code>splits</code>, <code>moved</code>: the share the last split changed the largest displacement by, <code>max_displacement</code> in mm and <code>points</code>, each <code>at</code>, <code>displacement</code> in mm and <code>von_mises</code> in MPa), for the tool to store as <code>&lt;name&gt;.results.json</code>. Given <code>reference_results</code> (those stored results) instead, it solves the same study on its own mesh of the body and answers <code>reference_results</code> with <code>failures</code> (each value off by more than its tolerance, in words; none: within them), <code>max_displacement</code> and <code>points</code> as solved here. The agreed study names no faces: a steel body held on an elastic bed where it lies flat on its bounding box's lowest side along X, Y or Z, under gravity along the next axis, its displacements measured from the held side's own motion; the points lie inside the body, an element size from its surface and away from the held side. Held to: the displacements within 1 % of the reference's largest, the von Mises stresses within 3 % of the reference's at the point (a tenth of the points' largest at least). Refused in words: a mesh file that cannot be read, no <code>max_size</code> with <code>reference_mesh</code>, a tet that is flat or names no node, a body lying flat on no side of its box, a mesh with too many elements to split, one whose largest displacement the splits do not settle within the 1 %, stored results without the study's <code>bed</code>. A body whose box is more than an element size from the reference's is a failure (&quot;not the same body or not in the same place&quot;).</li></ul>
+<div class="table"><table>
+<thead><tr><th>Query</th><th>Fields</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>simulation_mesh_body</code></td><td>also <code>reference_mesh</code> (a file path; with it <code>split_elements</code>, a number) or <code>reference_results</code> (the stored results)</td><td>also <code>seconds</code>; <code>reference_results</code></td></tr>
+</tbody></table></div>
+</main>
+<footer>Generated from the sources of MitCad 0.99.0.</footer>
+</body>
+</html>

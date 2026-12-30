@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.98.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.99.0</span></header>
 <main>
 <h1 id="edit_wing_sections"><code>edit_wing_sections</code></h1>
 <p>Edits the sections of a Wing, each a panel and the station at its outer end, keeping the formulas, parameters and names of what the edit does not touch. A wing with one panel in span and tip_chord becomes one with sections, its panel p1. add: a section outside the last; insert: one before <code>section</code>, at half its span; split: the panel in two at at_ratio, the shape kept (each part has its part of an elliptical chord distribution), <code>section</code> the outer part; remove; duplicate: a copy after it with values of its own; rename: name and station_name; move: to the place <code>to</code>; copy_profile: an own airfoil with the values of the station <code>from</code>; reset_profile: the airfoil of the previous station or the root again. An edit the wing cannot have is refused and changes nothing. One undo step.</p>
@@ -38,6 +38,7 @@
 <ul>
 <li>A split is refused while something outside the wing uses that parameter.</li>
 <li>An edit that the wing cannot have (the last section removed, a split at 0 %, a field the edit does not take) is refused in words, and the design stays as it was.</li>
+<li>A panel beside a transition has a linear chord distribution, and <code>insert</code> and <code>split</code> of a panel that bends are refused: set its transitions to <code>break</code> first.</li>
 <li>An edit the wing cannot have is refused and changes nothing.</li></ul>
 <h2 id="in-the-reference">In the reference</h2>
 <p><code>sections</code> lists the panels from the root outwards. Each section is a panel and the station at the panel's outer end; its inner end is the section before it, or the root. Neighbors share their station, so no gap is left between panels of different dihedral, and a plane or a hole that refers to one panel's face stays there while the others change.</p>
@@ -72,6 +73,7 @@
 <tr><td><code>profile</code></td><td></td><td><code>previous</code> (left out: that of the station before), <code>root</code>, or an airfoil of its own</td></tr>
 <tr><td><code>trailing_edge</code></td><td></td><td>as the wing's, for this station; left out: the wing's</td></tr>
 <tr><td><code>chord_distribution</code></td><td></td><td>how the panel's chord goes from its inner end to its outer end: <code>{&quot;type&quot;: &quot;linear&quot;}</code> (left out) or <code>{&quot;type&quot;: &quot;elliptical&quot;}</code>, <a href="../topics/wing-a-solid-panel-from-two-airfoils.html#chord-distribution-of-a-panel">below</a></td></tr>
+<tr><td><code>transition</code></td><td></td><td>how the panel goes over into the next one outwards: <code>break</code> (left out, an edge), <code>tangent</code> or <code>smooth</code>, <a href="../topics/wing-a-solid-panel-from-two-airfoils.html#transitions">below</a></td></tr>
 </tbody></table></div>
 <p>The slots of <code>p1</code> are those of a single panel (<code>span</code>, <code>tip_chord</code>, <code>sweep_angle</code>, <code>dihedral_angle</code>, <code>twist_angle</code>, <code>tip_profile.thickness_ratio</code>), so its parameters stay when the wing gets more sections. Every other value's slot is <code>sections[p2].chord</code>, <code>sections[p2].profile.thickness_ratio</code>, <code>sections[p1].incidence_angle</code>, <code>sections[p2].chord_distribution.start_ratio</code> and so on.</p>
 <p>Along each panel the chord (unless its distribution is elliptical), the incidence and the twist axis change evenly and the shape goes from one section to the next, as the table of <a href="../topics/wing-a-solid-panel-from-two-airfoils.html#the-wings-axes-and-signs">the axes and signs</a> says of a single panel.</p>
@@ -112,9 +114,17 @@
 <li><code>stations</code>, the root's first: <code>id</code> (<code>root</code> or the section's), <code>name</code>, <code>at</code> (its distance from the root's plane), <code>point</code> (its quarter chord before the incidence), <code>chord</code>, <code>incidence_angle</code>, <code>twist_angle</code> (against the station before; null at the root), <code>profile</code> (the airfoil's designation or its file's name; null when it has none) and <code>outline</code>;</li>
 <li><code>panels</code>: <code>id</code>, <code>name</code>, <code>start</code> and <code>end</code> (distances from the root's plane), <code>chord_distribution</code> (<code>linear</code> or <code>elliptical</code>), <code>outline</code> (a closed line round the panel: its inner section, trailing edge, outer section and leading edge) and <code>station</code> (the closed outline of its outer section);</li>
 <li><code>mirrored_panels</code> with both halves: the same of the mirrored one;</li>
-<li><code>tip_alignment</code> with an aligned wingtip: <code>chord_ratio</code> (the point of the chord), <code>line</code> (that point's line through the last panel and on to the tip's end, without the tip's own <code>offset</code>, <code>height</code> and <code>sweep_angle</code>) and <code>end_point</code> (where the tip has that point with them); of a wing with both halves the first one's.</li></ul>
+<li><code>tip_alignment</code> with an aligned wingtip: <code>chord_ratio</code> (the point of the chord), <code>line</code> (that point's line through the last panel and on to the tip's end, without the tip's own <code>offset</code>, <code>height</code> and <code>sweep_angle</code>) and <code>end_point</code> (where the tip has that point with them); of a wing with both halves the first one's;</li>
+<li><code>developed_half_span</code> and <code>developed_wingspan</code>: the same along the wing as seen from the front, its dihedral and a winglet's length with it;</li>
+<li><code>transition</code> of each of the <code>panels</code>: <code>break</code>, <code>tangent</code> or <code>smooth</code>;</li>
+<li><code>winglet</code>, and <code>mirrored_winglet</code> with both halves: <code>developed_length</code>, <code>junction_length</code> (the bend's), <code>projected_span</code> and <code>projected_height</code> (the tip's quarter chord from the last station, negative below it) and <code>stations</code>: where it starts, where its bend ends and its tip, each with <code>along</code>, <code>point</code>, <code>x_axis</code>, <code>y_axis</code>, <code>normal</code>, <code>chord</code>, <code>incidence_angle</code> and <code>outline</code>.</li></ul>
+<p>A guided wingtip whose curves are not found, or make no tip, has an <code>error</code>.</p>
 <p>The points are in the component's coordinates, the wing's plane taken at the timeline's marker. When the plane cannot be found, <code>error</code> says so beside the numbers and the points are null.</p>
+<p>A formula uses the span, the area, the aspect ratio and the mean aerodynamic chord through a <a href="../topics/feature-definitions.html#a-wings-values">Measured Parameter</a> with <code>wing</code>: read-only, and for features after it only.</p>
+<h4 id="transitions">Transitions</h4>
+<pre><code class="language-json">{&quot;id&quot;: &quot;p1&quot;, &quot;span&quot;: &quot;400 mm&quot;, &quot;chord&quot;: &quot;260 mm&quot;, &quot;transition&quot;: &quot;tangent&quot;}</code></pre>
+<p>With <code>tangent</code> the next panel starts in this one's direction, which itself stays as it is; with <code>smooth</code> both bend, to one direction and one curvature. The stations keep their places, chords, incidences and profiles. On the last section it does nothing. A panel beside a transition has a linear chord distribution, and <code>insert</code> and <code>split</code> of a panel that bends are refused: set its transitions to <code>break</code> first.</p>
 </main>
-<footer>Generated from the sources of MitCad 0.98.0.</footer>
+<footer>Generated from the sources of MitCad 0.99.0.</footer>
 </body>
 </html>

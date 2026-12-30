@@ -29,8 +29,8 @@ A command of [Sketch commands › Texts in exported files](../topics/sketch-comm
 
 ## Result
 
-Notes: where the value is shown; undo step `Move Dimension in Sketch1`. A placed value moves with its geometry in drags and moves (see [Placed dimension values follow translated geometry](../topics/kinds-of-sketch-dimensions.md#placed-dimension-values-follow-translated-geometry))
+Notes: where the value is shown; undo step `Move Dimension in Sketch1`. A placed value moves with its geometry in drags and moves (see [Placed values follow translated geometry](../topics/kinds-of-sketch-dimensions.md#placed-values-follow-translated-geometry))
 
 ## Also described in
 
-- [Kinds of sketch dimensions › Placed dimension values follow translated geometry](../topics/kinds-of-sketch-dimensions.md#placed-dimension-values-follow-translated-geometry)
+- [Kinds of sketch dimensions › Placed values follow translated geometry](../topics/kinds-of-sketch-dimensions.md#placed-values-follow-translated-geometry)

@@ -2,7 +2,7 @@
 
 Gives the selection of a drawing's model space or a sheet's paper space (count, handles, previous, whether a running command asks for it), the selected entities' grips (up to 100 entities) and, for a window and pixel size, their highlight as the view draws them.
 
-A query of [2D drafting › `drafting_selection`](../topics/2d-drafting.md#drafting_selection). Asked as `{"query": "drafting_selection", …}`.
+A query of [2D drafting › Selection and grips › `drafting_selection`](../topics/2d-drafting.md#drafting_selection). Asked as `{"query": "drafting_selection", …}`.
 
 ## Fields
 
@@ -40,5 +40,5 @@ The reference's text below describes its fields.
 
 ## Also described in
 
-- [2D drafting › `drafting_pick`](../topics/2d-drafting.md#drafting_pick)
+- [2D drafting › Model space and paper spaces › `drafting_pick`](../topics/2d-drafting.md#drafting_pick)
 - [2D drafting: live previews of the running command › `drafting_preview`](../topics/2d-drafting-live-previews-of-the-running-command.md#drafting_preview)

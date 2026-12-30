@@ -29,4 +29,4 @@ their elevation groups (coincident points, a plane-bound curve's points) leave t
 
 ## Also described in
 
-- [3D sketch commands › Turning a planar sketch into a 3D sketch](../topics/3d-sketch-commands.md#turning-a-planar-sketch-into-a-3d-sketch)
+- [3D sketch commands › Planar sketch to 3D sketch](../topics/3d-sketch-commands.md#planar-sketch-to-3d-sketch)

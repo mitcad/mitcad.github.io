@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.98.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.99.0</span></header>
 <main>
 <h1 id="the-revision-tables-place">The revision table's place</h1>
 <p>A template's <code>revision_table</code> has a <code>place</code>:</p>
@@ -18,11 +18,11 @@
 <pre><code class="language-json">{&quot;cmd&quot;: &quot;edit_drawing_title_block&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;title_block&quot;: {&quot;width&quot;: 406.4, &quot;height&quot;: 266.7},
  &quot;revision_table&quot;: {&quot;rows&quot;: 4, &quot;place&quot;: &quot;frame_top_right&quot;}}</code></pre>
 <p><strong>What fits</strong>. The block fits in the frame without the table's room. The table's whole box (all its rows and its header, 5 mm each) fits in the frame and overlaps nothing the title block draws: its outline, its lines, its fields' cells, its images and the projection symbol (more than 0.05 mm into it). What is drawn counts, not the block's whole box, so that a block as high as the frame with its cells along the bottom takes a table in the corner, while a block whose top edge or a cell would run through the table is refused.</p>
-<p><strong>The free area.</strong> Views placed without <code>at</code>, a new view's scale and the hole table of an export keep clear of the table's whole box from the start: they go in the band across the frame between the title block and the table's bottom; with a block that reaches up beside or behind the table, in the highest band its lines and cells leave under it. A drawing table docked to the frame's top there, its upper right corner for example, sits flush under the revision table (<a href="../topics/tables-docked-to-the-frame-and-the-title-block.html">Tables docked to the frame and the title block</a>).</p>
+<p><strong>The free area.</strong> Views placed without <code>at</code>, a new view's scale and the hole table of an export keep clear of the table's whole box from the start: they go in the band across the frame between the title block and the table's bottom; with a block that reaches up beside or behind the table, in the highest band its lines and cells leave under it. A drawing table docked to the frame's top there, its upper right corner for example, sits flush under the revision table (<a href="../topics/docked-tables.html">Docked tables</a>).</p>
 <p><strong>Refusals.</strong> Their lengths are rounded to 0.1 mm, and a sentence says what would fit: the highest title block with the table as it is and, when at least one row fits, the most rows with the block as it is. For example <em>template company: its title block and revision table (406.4 × 291.7 mm) do not fit in its frame (406.4 × 266.7 mm) on a 431.8 × 279.4 mm sheet. Make the title block at most 241.7 mm high.</em>, or <em>template company: its revision table (406.4 × 25 mm) in the frame's upper right corner overlaps its title block (406.4 × 250 mm). Make the title block at most 241.7 mm high, or show at most 2 revision rows.</em> A block wider than the frame gets no such sentence, as neither helps it. Each size is written with × and nonbreaking spaces (U+00A0), which keep it and its unit on one line.</p>
 <p>Import Template… finds a table above the block only.</p>
 <p>The application: app/COMMANDS.md.</p>
 </main>
-<footer>Generated from the sources of MitCad 0.98.0.</footer>
+<footer>Generated from the sources of MitCad 0.99.0.</footer>
 </body>
 </html>

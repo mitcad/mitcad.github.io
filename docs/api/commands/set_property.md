@@ -54,9 +54,9 @@ A command of [Properties](../topics/properties.md). Run as `{"cmd": "set_propert
 
 ## Result
 
-owner, set, key, type, value (as stored), edited.
+owner, set, key, type, value (as stored), edited; warnings when bodies then print 100 % infill in a pattern that does not work at it.
 
-`owner`, `set`, `key`, `type`, `value` (as stored), `edited`, `decimals` when the property has them; a value that refers to other values ([Values that refer to other values](../topics/properties.md#values-that-refer-to-other-values)) also `text` (filled in) and, where it names something that is not there, `missing` and `warning`. One undo step `Set <key>` (`Decimals of <key>` for decimals alone), nothing recomputed
+`owner`, `set`, `key`, `type`, `value` (as stored), `edited`, `decimals` when the property has them; a value that refers to other values ([Values that refer to other values](../topics/properties.md#values-that-refer-to-other-values)) also `text` (filled in) and, where it names something that is not there, `missing` and `warning`; `warnings` where bodies then print 100 % infill in a pattern that does not work at it ([100 % infill](../topics/100--infill-and-its-patterns.md)). One undo step `Set <key>` (`Decimals of <key>` for decimals alone), nothing recomputed
 
 ## Refusals and errors
 
@@ -79,3 +79,4 @@ owner, set, key, type, value (as stored), edited.
 - [Order lists](../topics/order-lists.md)
 - [Bills of Materials](../topics/bills-of-materials.md)
 - [Print profiles › The Print property sets](../topics/print-profiles.md#the-print-property-sets)
+- [100 % infill and its patterns](../topics/100--infill-and-its-patterns.md)

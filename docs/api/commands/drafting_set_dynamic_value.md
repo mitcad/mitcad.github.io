@@ -2,7 +2,7 @@
 
 Sets a dynamic block reference's value of a parameter of its block, one undo step, keeping its other values: a distance, an XY parameter's two, a flip's state, the visibility state or a lookup row. The reference then shows a new anonymous block with the parameters' actions applied; the value goes into the reference's own record, or MitCad's extended data when it has none. A value outside the parameter's list, a parameter the block's constraints drive and one whose actions MitCad does not apply are refused. The parameters and values: drafting_dynamic_blocks.
 
-A command of [2D drafting › `drafting_set_dynamic_value`](../topics/2d-drafting.md#drafting_set_dynamic_value). Run as `{"cmd": "drafting_set_dynamic_value", …}`.
+A command of [2D drafting › Dynamic block values › `drafting_set_dynamic_value`](../topics/2d-drafting.md#drafting_set_dynamic_value). Run as `{"cmd": "drafting_set_dynamic_value", …}`.
 
 ## Fields
 
@@ -60,4 +60,4 @@ Refused in words, nothing changed: another entity, a parameter the block has not
 
 ## Also described in
 
-- [2D drafting: a long multiline text panned › 2D drafting: a dynamic block's parameters held but not read](../topics/2d-drafting-a-long-multiline-text-panned.md#2d-drafting-a-dynamic-blocks-parameters-held-but-not-read)
+- [2D drafting: a long multiline text panned › 2D drafting: a dynamic block's unread parameters](../topics/2d-drafting-a-long-multiline-text-panned.md#2d-drafting-a-dynamic-blocks-unread-parameters)

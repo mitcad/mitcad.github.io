@@ -2,7 +2,7 @@
 
 Makes, edits or takes out a plot style table of a drawing, in one undo step: remove, then create, then edit of table (the one made when left out; MitCad's own monochrome.ctb or grayscale.ctb edited as the drawing's copy). A color-dependent table has a style for each of the 255 colors, none added, renamed or deleted; a named one has Normal first. What is wrong is refused in words and nothing changes.
 
-A command of [2D drafting › `drafting_plot_style_table`](../topics/2d-drafting.md#drafting_plot_style_table). Run as `{"cmd": "drafting_plot_style_table", …}`.
+A command of [2D drafting › Plotting › `drafting_plot_style_table`](../topics/2d-drafting.md#drafting_plot_style_table). Run as `{"cmd": "drafting_plot_style_table", …}`.
 
 ## Fields
 

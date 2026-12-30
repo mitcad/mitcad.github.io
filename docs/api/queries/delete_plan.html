@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.98.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.99.0</span></header>
 <main>
 <h1 id="delete_plan"><code>delete_plan</code></h1>
 <p>Tells what deleting several features takes before anything changes: those that can go, the features and CAM users that go or lose their picks with them, and those that stay because they, or a feature that uses them, belong to a linked design.</p>
@@ -41,8 +41,11 @@
 <li><code>delete</code>: those that can go, and <code>dependents</code>: the features not listed in <code>uids</code> that go with them, each once. What only a kept feature would take along is not among them.</li>
 <li><code>keep</code>: those that stay. <code>blocked_by</code> is the feature that holds it: itself, or the first in the timeline of the features that would have to go with it. <code>component</code> is the component of <code>blocked_by</code>, and <code>reason</code> why its features cannot change here: <code>linked</code> (from the file <code>link</code>), <code>part_of_linked</code> (a component of the linked design <code>owner</code>, <code>owner_name</code>, from the file <code>link</code>) or <code>in_place</code> (the assembly around the design edited in place).</li>
 <li><code>cam</code>: the nests, setups and operations that pick what goes, as the <code>dependents</code> query lists them; left out when there is none.</li></ul>
-<p>Every list is in timeline order. <code>delete_feature</code> follows the same rule for the feature it is given and refuses one that is protected. The application's Delete asks this query and deletes what <code>delete</code> and <code>dependents</code> list, the last in the timeline first, as one undo step.</p>
+<p>Every list is in timeline order. <code>delete_feature</code> follows the same rule for the feature it is given and refuses one that is protected. For features together with components, bodies and Build operations, <code>delete_set_plan</code> tells the same and <code>delete_set</code> deletes them in one undo step; the application's Delete uses those (<a href="../topics/deleting-build-operations.html">Deleting Build operations</a>).</p>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/deleting-build-operations.html">Deleting Build operations</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.98.0.</footer>
+<footer>Generated from the sources of MitCad 0.99.0.</footer>
 </body>
 </html>

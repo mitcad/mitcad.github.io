@@ -2,7 +2,7 @@
 
 Lists the constraints of a drawing's 2D drafting space (or of the groups of the entities given) with the parts they hold and dimensional ones' names, expressions and values, and how each group stands: degrees of freedom, fully constrained entities, redundant and conflicting constraints.
 
-A query of [2D drafting › `drafting_constraints`](../topics/2d-drafting.md#drafting_constraints). Asked as `{"query": "drafting_constraints", …}`.
+A query of [2D drafting › Drafting constraints › `drafting_constraints`](../topics/2d-drafting.md#drafting_constraints). Asked as `{"query": "drafting_constraints", …}`.
 
 ## Fields
 
@@ -30,5 +30,5 @@ The reference's text below describes its fields.
 
 ## Also described in
 
-- [2D drafting › `drafting_add_constraint`](../topics/2d-drafting.md#drafting_add_constraint)
-- [2D drafting: Sketch Mode's Dimension on the Model tab](../topics/2d-drafting-sketch-modes-dimension-on-the-model-tab.md)
+- [2D drafting › Drafting constraints › `drafting_add_constraint`](../topics/2d-drafting.md#drafting_add_constraint)
+- [2D drafting: Dimension on the Model tab](../topics/2d-drafting-dimension-on-the-model-tab.md)

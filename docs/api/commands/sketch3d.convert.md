@@ -2,7 +2,7 @@
 
 Turns a planar sketch into a 3D sketch in place.
 
-A command of [3D sketch commands › Turning a planar sketch into a 3D sketch](../topics/3d-sketch-commands.md#turning-a-planar-sketch-into-a-3d-sketch). Run as `{"cmd": "sketch3d.convert", …}`.
+A command of [3D sketch commands › Planar sketch to 3D sketch](../topics/3d-sketch-commands.md#planar-sketch-to-3d-sketch). Run as `{"cmd": "sketch3d.convert", …}`.
 
 ## Fields
 
@@ -42,5 +42,5 @@ The app's Sketch Palette has a `3D Sketch` box for the open sketch, and the Brow
 - [Kinds of sketch constraints › Symmetry about a center point](../topics/kinds-of-sketch-constraints.md#symmetry-about-a-center-point)
 - [Feature definitions › spatial_sketch › Curves of a 3D sketch that grow walls and surfaces](../topics/feature-definitions.md#curves-of-a-3d-sketch-that-grow-walls-and-surfaces)
 - [Feature definitions › equation_curve › An equation curve through a Move or a projection, and a Pipe's near pass](../topics/feature-definitions.md#an-equation-curve-through-a-move-or-a-projection-and-a-pipes-near-pass)
-- [3D sketch commands › Turning a planar sketch into a 3D sketch](../topics/3d-sketch-commands.md#turning-a-planar-sketch-into-a-3d-sketch)
-- [3D sketch commands › Turning a planar sketch into a 3D sketch › Dimensions from a midpoint in a conversion](../topics/3d-sketch-commands.md#dimensions-from-a-midpoint-in-a-conversion)
+- [3D sketch commands › Planar sketch to 3D sketch](../topics/3d-sketch-commands.md#planar-sketch-to-3d-sketch)
+- [3D sketch commands › Planar sketch to 3D sketch › Dimensions from a midpoint in a conversion](../topics/3d-sketch-commands.md#dimensions-from-a-midpoint-in-a-conversion)

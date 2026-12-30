@@ -2,7 +2,7 @@
 
 Gives a solved aircraft study's aircraft at any speed, angle of attack, sideslip and deflection of its control surfaces, without a new solve: the forces, moments and coefficients, the lift along the span and how close each part is to its stall, and the range in which the method holds.
 
-A query of [Simulation studies: an aircraft's air forces in any flight](../topics/simulation-studies-an-aircrafts-air-forces-in-any-flight.md). Asked as `{"query": "simulation_air_forces", …}`.
+A query of [Simulation: air forces in any flight](../topics/simulation-air-forces-in-any-flight.md). Asked as `{"query": "simulation_air_forces", …}`.
 
 ## Fields
 
@@ -29,7 +29,7 @@ The reference's text below describes its fields.
 
 ## In the reference
 
-`simulation_air_forces` gives the aircraft of a solved aerodynamics study ("Simulation studies: aerodynamics of an aircraft") at any speed, angle of attack, sideslip and deflection of its control surfaces, for numbers and a picture that follow a slider. It needs no new solve: the study's matrix is kept in the session, and only the strips are brought to their sections' lift again, a million multiplications near the solved flight and at most about six million farther off. Results that came from the results folder work their matrix out once, with the first query.
+`simulation_air_forces` gives the aircraft of a solved aerodynamics study ("Simulation: aerodynamics of an aircraft") at any speed, angle of attack, sideslip and deflection of its control surfaces, for numbers and a picture that follow a slider. It needs no new solve: the study's matrix is kept in the session, and only the strips are brought to their sections' lift again, a million multiplications near the solved flight and at most about six million farther off. Results that came from the results folder work their matrix out once, with the first query.
 
 ```json
 {"query": "simulation_air_forces", "study": "Aircraft1", "speed": 10, "angle": 4,
@@ -53,5 +53,5 @@ The reference's text below describes its fields.
 
 ## Also described in
 
-- [Simulation studies: aerodynamics of an aircraft](../topics/simulation-studies-aerodynamics-of-an-aircraft.md)
-- [Simulation studies: experimental](../topics/simulation-studies-experimental.md)
+- [Simulation: aerodynamics of an aircraft](../topics/simulation-aerodynamics-of-an-aircraft.md)
+- [Simulation: experimental](../topics/simulation-experimental.md)

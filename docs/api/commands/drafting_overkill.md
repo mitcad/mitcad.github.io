@@ -2,7 +2,7 @@
 
 Removes duplicates among entities of a drawing's model space, or with sheet a sheet's paper space, as one undo step: entities agreeing within tolerance and in their properties (those ignored aside), the first in draw order staying; collinear lines and arcs of one circle within another erased, overlapping ones combined (overlaps), meeting ones too (end_to_end). Bound entities stay.
 
-A command of [2D drafting › `drafting_overkill`](../topics/2d-drafting.md#drafting_overkill). Run as `{"cmd": "drafting_overkill", …}`.
+A command of [2D drafting › Purge, audit and overkill › `drafting_overkill`](../topics/2d-drafting.md#drafting_overkill). Run as `{"cmd": "drafting_overkill", …}`.
 
 ## Fields
 

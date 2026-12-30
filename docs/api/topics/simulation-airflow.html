@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulation: airflow – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.99.0</span></header>
+<main>
+<h1 id="simulation-airflow">Simulation: airflow</h1>
+<p>The kind <code>airflow</code> is <strong>External Flow</strong> in the app; the kind, its queries and fields say <code>airflow</code> and <code>air</code> for every fluid. It puts the study's bodies in a steady flow of air, water or another fluid and gives the drag, the lift, the side force and the flow around them. It needs no material, support, load or mesh; <code>mitcad-flow</code> solves the fluid in cells (its README). Without a name it is <code>ExternalFlow1</code>, <code>ExternalFlow2</code>, …; a design's <code>Airflow1</code> keeps its name.</p>
+<p><code>add_simulation_study</code> and <code>edit_simulation_study</code> take <code>airflow</code>, the incoming flow; the whole object replaces the study's, and a value left out takes its default:</p>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Meaning</th><th>Default</th></tr></thead>
+<tbody>
+<tr><td><code>direction</code></td><td>where the flow goes to, in the design; any length</td><td><code>[1, 0, 0]</code></td></tr>
+<tr><td><code>speed</code></td><td>m/s; at most 0.3 times the speed of sound</td><td>10</td></tr>
+<tr><td><code>fluid</code></td><td><code>&quot;air&quot;</code>, <code>&quot;water&quot;</code> or <code>{&quot;density&quot;, &quot;viscosity&quot;}</code> (kg/m³, Pa·s)</td><td><code>&quot;air&quot;</code></td></tr>
+<tr><td><code>temperature</code></td><td>°C, at <code>height</code>; it does not follow the height (the standard atmosphere has −4.5 °C at 3000 m)</td><td>15</td></tr>
+<tr><td><code>height</code></td><td>above the sea, m; thins the air</td><td>0</td></tr>
+<tr><td><code>ground</code></td><td>the gap from the bodies down to a ground that moves with the flow, mm</td><td>none</td></tr>
+<tr><td><code>detail</code></td><td><code>quick</code>, <code>normal</code>, <code>fine</code>: 40, 64 or 100 cells across the bodies' middle dimension</td><td><code>normal</code></td></tr>
+<tr><td><code>cell_size</code></td><td>the cells at the bodies, mm, in place of <code>detail</code></td><td>none</td></tr>
+</tbody></table></div>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;add_simulation_study&quot;, &quot;kind&quot;: &quot;airflow&quot;, &quot;bodies&quot;: [&quot;Body1&quot;],
+ &quot;airflow&quot;: {&quot;direction&quot;: [1, 0, 0], &quot;speed&quot;: 15, &quot;ground&quot;: 40}}</code></pre>
+<p>An incoming flow on another kind of study is refused, and changing the kind drops it. A fluid given by its numbers takes the speed of sound of air (under 50 kg/m³) or of water.</p>
+<p><strong>What it will take.</strong> <code>simulation_airflow_estimate</code> <code>{study, gpu, airflow}</code> lays the cells out without solving, with <code>airflow</code> for that flow in place of the study's (the study stays as it is): <code>cells</code>, <code>cell_size</code> (mm), <code>cells_across</code>, <code>memory</code> (bytes), <code>reynolds</code>, <code>mach</code>, <code>frontal_area</code> (mm²), <code>reference_length</code> (mm, the bodies' middle dimension), <code>device</code>, <code>seconds</code> (the longest solve, from the last one on the same kind of device since MitCad was started; null before one), <code>checked</code>, <code>warning</code> and <code>limits</code> (what every such study leaves out, in words). It refuses in words what the solver cannot take: a body that does not enclose a volume, cells too large or too small, a gap to the ground under two cells.</p>
+<p><strong>Solving.</strong> <code>solve_simulation_study</code> as for the other kinds, without <code>load_case</code>. <code>gpu</code> false keeps it on the CPU. The first 30 body lengths of the flow's travel are dropped, then the force is averaged over windows of 10; the solve ends when two windows agree within 1 %, at the latest after 60 lengths, or 90 when the wake swings too slowly to tell how often or still grows. Stopping it keeps what there is once the flow has travelled 5 lengths; the study is then solved again on the next Solve. While a prepared solve runs, the queries below answer with the flow so far (<code>ended</code> <code>running</code>), and its progress has <code>airflow</code>: <code>travel</code> (body lengths), <code>seconds_left</code> (at most) and <code>drag</code>. <code>vtk</code> names a <code>.vtm</code> file; every box of cells (<code>.vti</code>) and the bodies' surface (<code>.vtp</code>) are written beside it and listed in <code>vtk_files</code>. The results folder keeps <code>&lt;key&gt;.airflow</code> files, which <code>simulation_cache</code> and <code>clear_simulation_cache</code> count and remove with the others.</p>
+<p><strong>Results.</strong> <code>simulation_results</code> has <code>analysis</code> <code>airflow</code> and <code>airflow</code>:</p>
+<ul>
+<li><code>drag</code>, <code>lift</code>, <code>side</code> (N; along the flow, up and to its side), <code>force</code> (N) and <code>moment</code> (N·mm, about <code>moment_at</code>) in the design's axes, <code>axes</code> (the flow's, the side's and up), all means over time;</li>
+<li><code>largest_across</code> (N): the largest force across the flow at a moment of the same time. A wake that sheds vortices swings it about a mean that can be zero;</li>
+<li><code>drag_coefficient</code>, <code>lift_coefficient</code>, <code>side_coefficient</code> on <code>frontal_area</code>, <code>reynolds</code> on <code>reference_length</code>, <code>mach</code>, <code>speed</code>, <code>density</code>, <code>viscosity</code>;</li>
+<li><code>checked</code>: whether the drag lies where the solver is held to published values, within about 10 % (a Reynolds number from 20 to 100 and at most the square of <code>cells_across</code>) and the cells resolve every body (at least 8 across each, and no more than a twentieth of its surface on walls under 5); else <code>warning</code>: &quot;Not checked at this speed and size. The real drag can be very different.&quot;, or that the named body is only a few cells thick;</li>
+<li><code>spread</code> (the difference between the drag of the windows that agree, or of the last two, over the mean), <code>settled</code>, <code>ended</code> (<code>settled</code>, <code>longest</code>, <code>stopped</code>, <code>running</code>), <code>travel</code>;</li>
+<li><code>shedding_frequency</code> (Hz) and <code>strouhal</code> when the wake sheds vortices; <code>swings</code> when the force across the flow swings and the solve could not tell how often (then a warning says so);</li>
+<li><code>history</code> (<code>time</code> in s, <code>drag</code>, <code>side</code>, <code>lift</code>), <code>cells</code>, <code>cell_size</code>, <code>device</code>, <code>seconds</code>, and <code>limits</code>, what every such study leaves out, in words.</li></ul>
+<p>Beside <code>airflow</code>, <code>warnings</code> (the <code>warning</code>, when there is one, and that the wake swings too slowly to tell how often) and <code>limits</code> as the other flow studies give them.</p>
+<p>With <code>at</code>, <code>probe</code> has the flow's <code>velocity</code> (m/s), <code>air_speed</code>, <code>pressure</code> (Pa over the still fluid's) and <code>pressure_coefficient</code>, or <code>outside</code> in a body.</p>
+<p><strong>Pictures.</strong> <code>simulation_field</code> takes the quantities <code>pressure</code> (Pa, the default), <code>pressure_coefficient</code> and <code>air_speed</code> (m/s): the bodies' surface, each point valued by the flow one cell off it (<code>unresolved</code> counts the points in gaps the cells do not see, valued by those around them). <code>section</code> adds a plane through the flow after the surface, from the triangle <code>section.from_triangle</code> on. <code>probes</code> lie in the fluid. <code>moment</code> is <code>mean</code> (the default) or <code>last</code>, the solve's last moment.</p>
+<p><code>simulation_flow_lines</code> <code>{study, count, from, moment}</code> gives <code>lines</code>, each with <code>points</code> (three numbers each), <code>speeds</code> (m/s) and <code>times</code> (s, from its first point). They start spread ahead of the bodies, or with <code>from</code> around that point, up and down the flow; <code>count</code> is 60 unless given, at most 2000.</p>
+<p><code>simulation_vortices</code> <code>{study, strength, moment}</code> gives the surfaces around the vortices (<code>points</code>, <code>triangles</code>, <code>values</code>: the flow's speed), where the Q criterion times the reference length squared over the speed squared is at least <code>strength</code> (1 unless given; <code>moment</code> <code>last</code> unless given).</p>
+<pre><code class="language-json">{&quot;query&quot;: &quot;simulation_flow_lines&quot;, &quot;study&quot;: &quot;ExternalFlow1&quot;, &quot;count&quot;: 40}</code></pre>
+<p><strong>Limits</strong>, also in the results and the report: the fluid has one density; the bodies stand still and stiff in a steady flow; the forces are means over time, about which they can swing; the surfaces are smooth and the oncoming flow has no turbulence; walls and gaps thinner than two or three cells are not seen as they are; the drag is compared with published values only for a ball and round bars at Reynolds numbers from 20 to 100; a wing's lift and stall at flying speeds belong to an aircraft study; the flow inside a pipe, a valve or a manifold (there is no inlet or outlet) and a water surface with its waves (a boat's hull) are not solved.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.99.0.</footer>
+</body>
+</html>

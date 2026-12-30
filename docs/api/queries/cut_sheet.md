@@ -35,6 +35,7 @@ Classes: the commands but `export_cut_sheet` and `post_cut_sheet` and the querie
 
 - [Commands › nest_cut_sheet](../topics/commands.md#nest_cut_sheet)
 - [Insert Sheet Parts › sheet_fold: along a curved line](../topics/insert-sheet-parts.md#sheet_fold-along-a-curved-line)
+- [Saw plans: plan_saw_cuts, saw_plan and search_saw_savings](../topics/saw-plans-plan_saw_cuts-saw_plan-and-search_saw_savings.md)
 - [Drawings in the design](../topics/drawings-in-the-design.md)
 - [Exporting drawings with `model_export`](../topics/exporting-drawings-with-model_export.md)
 - [Cut sheets](../topics/cut-sheets.md)

@@ -37,4 +37,5 @@ The fields as the reference lists them; a blank Required means it does not say.
 
 ## Also described in
 
+- [Deleting Build operations](../topics/deleting-build-operations.md)
 - [Appearances that follow a feature's faces](../topics/appearances-that-follow-a-features-faces.md)

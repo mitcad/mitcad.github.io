@@ -2,7 +2,7 @@
 
 Copies a 2D sketch's curves into a drawing's model space, or with sheet into that sheet's paper space, as one undo step: lines, circles, arcs, ellipses and splines as the drafting entities of their shape, lone points as points, texts as their glyph outlines; construction curves and points and center lines on the layer construction, marked with MitCad's extended data MITCAD_SKETCH (construction or centerline), the rest on layer 0; scaled into the drawing's unit; nothing constrained.
 
-A command of [2D drafting › `drafting_from_sketch`](../topics/2d-drafting.md#drafting_from_sketch). Run as `{"cmd": "drafting_from_sketch", …}`.
+A command of [2D drafting › Sketch interop › `drafting_from_sketch`](../topics/2d-drafting.md#drafting_from_sketch). Run as `{"cmd": "drafting_from_sketch", …}`.
 
 ## Fields
 

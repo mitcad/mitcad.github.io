@@ -2,7 +2,7 @@
 
 Projection Link: the Project results that list any of the entities follow their sources again (linked true) or keep their geometry where it is, fixed reference geometry, with their sources remembered (linked false); entity ids stay, so constraints and profiles that use them stay. Turning on needs a remembered source (a projection made linked, or with keep_source); one that is gone or no longer matches its curves is refused in words and nothing changes. Section curves, a sketch's face outline, projections seen in a saved Position and projections linked to an assembly's file are not switched. One undo step.
 
-A command of [Projections › Projection Link of projected geometry, and what a projection reused](../topics/projections.md#projection-link-of-projected-geometry-and-what-a-projection-reused). Run as `{"cmd": "sketch.set_projection_link", …}`.
+A command of [Projections › Projection Link and reused geometry](../topics/projections.md#projection-link-and-reused-geometry). Run as `{"cmd": "sketch.set_projection_link", …}`.
 
 ## Fields
 
@@ -47,4 +47,4 @@ the sketch edit's report with `changed` (the entities of the projections that ch
 
 ## Also described in
 
-- [Projections › Projection Link of projected geometry, and what a projection reused](../topics/projections.md#projection-link-of-projected-geometry-and-what-a-projection-reused)
+- [Projections › Projection Link and reused geometry](../topics/projections.md#projection-link-and-reused-geometry)

@@ -2,7 +2,7 @@
 
 Changes the selection of a drawing's model space or a sheet's paper space, which a drafting command started takes: a click (the entity nearest to at within tolerance; cycle goes through overlapping ones, nearest first), a window (wholly inside) or crossing (touching) by corners through the spatial index, all, previous (what the last command took), clear, or set, add and remove by handles; filter (Quick Select, the entities of a type meeting a condition on one property) and similar (Select Similar: every entity of the type of handles, or of the selection, alike in compare). rule mitcad (the default): a click replaces the selection, ctrl or shift toggles; classic: a click adds, shift removes. While a command asks for a selection there, clicks and windows add. Entities hidden, on a layer off or frozen, or on a locked layer are never selected. No undo step.
 
-A command of [2D drafting: the Quick Select and Image Adjust dialogs](../topics/2d-drafting-the-quick-select-and-image-adjust-dialogs.md). Run as `{"cmd": "drafting_select", …}`.
+A command of [2D drafting: Quick Select and Image Adjust](../topics/2d-drafting-quick-select-and-image-adjust.md). Run as `{"cmd": "drafting_select", …}`.
 
 ## Fields
 
@@ -79,7 +79,7 @@ count, handles (the first 1000), previous, selecting; a click's picked and under
 
 ## In the reference
 
-The Drawing workspace offers Quick Select and Image Adjust as dialogs too (app/COMMANDS.md "2D drafting: the Quick Select and Image Adjust dialogs"); they run the same commands as the command line's `qselect`, `imageadjust` and `pdfadjust`:
+The Drawing workspace offers Quick Select and Image Adjust as dialogs too (app/COMMANDS.md "2D drafting: Quick Select and Image Adjust"); they run the same commands as the command line's `qselect`, `imageadjust` and `pdfadjust`:
 
 - **Quick Select** asks `drafting_quick_select_choices` (below) for what each choice offers and selects with `drafting_select` `how` `filter`. Its *Append to current selection* is the filter's **`append`**: `true` adds what `apply` `include` or `exclude` finds to the selection instead of replacing it (`apply` `append` stays `include` with it).
 
@@ -105,5 +105,5 @@ The Drawing workspace offers Quick Select and Image Adjust as dialogs too (app/C
 
 ## Also described in
 
-- [2D drafting › `drafting_select`](../topics/2d-drafting.md#drafting_select)
-- [2D drafting: what new entities take, the drawing panel's defaults](../topics/2d-drafting-what-new-entities-take-the-drawing-panels-defaults.md)
+- [2D drafting › Selection and grips › `drafting_select`](../topics/2d-drafting.md#drafting_select)
+- [2D drafting: defaults of new entities](../topics/2d-drafting-defaults-of-new-entities.md)

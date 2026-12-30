@@ -2,7 +2,7 @@
 
 Adds 2D drafting entities to a drawing's model space, or with sheet to that sheet's paper space, in one undo step. Each entity is written as the design file keeps it: type (LINE, CIRCLE, ARC, LWPOLYLINE, TEXT, HATCH and the others of the drafting_query result) with its fields, its layer by name or handle (the current layer when left out); its handle is given.
 
-A command of [2D drafting › `drafting_add`](../topics/2d-drafting.md#drafting_add). Run as `{"cmd": "drafting_add", …}`.
+A command of [2D drafting › Model space and paper spaces › `drafting_add`](../topics/2d-drafting.md#drafting_add). Run as `{"cmd": "drafting_add", …}`.
 
 ## Fields
 

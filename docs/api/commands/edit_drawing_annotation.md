@@ -26,7 +26,8 @@ A command of [Drawing annotations' commands and queries › `edit_drawing_annota
 | `height` | number or null | mm |  | no | Its letters' height, mm (null: the drawing's); null sets it back to its default |
 | `hidden` | boolean |  |  | no | An annotation on a view hidden on the sheet (kept, not drawn, exported or printed), or shown again |
 | `hide_end` | one of `first`, `second`, `null` |  |  | no | One end hidden, its arrow and extension line: a linear's, a diameter's or a radius's seen from the side, by the picks' order (the drawing query's end_names names them as the sheet shows them); null: both shown again |
-| `inspection` | object |  |  | no | An inspection balloon's cells typed in the tables by the columns' keys ({name: Shaft bore}; null clears one: name, dimension and tolerance where the annotation writes none, own:<column>); or an inspection table's own_columns (all their names) and sign_off (the final sign-off row) (model_reference {"section": "Inspection balloons, fiducials and inspection tables"}) |
+| `inspection` | object |  |  | no | An inspection balloon's cells typed in the tables by the columns' keys ({name: Shaft bore}; null clears one: name, dimension and tolerance where the annotation writes none, own:<column>); or an inspection table's own_columns (all their names) and sign_off (the final sign-off row) (model_reference {"section": "Inspection balloons and tables"}) |
+| `inspection_outline` | boolean |  |  | no | A rounded outline around a dimension's value, its tolerance and its own texts, whatever the inspection balloons |
 | `letter` | string |  |  | no | A datum label's letter |
 | `line_offset` | number or null | mm |  | no | Its dimension line's offset, mm; null sets it back to its default |
 | `move` | array of number | mm |  | no | Its line or text moved by this (a drag): [x, y] in sheet mm |
@@ -111,16 +112,16 @@ A command of [Drawing annotations' commands and queries › `edit_drawing_annota
 - [Local sections › Linked sketched boundaries](../topics/local-sections.md#linked-sketched-boundaries)
 - [Line styles in drawing views](../topics/line-styles-in-drawing-views.md)
 - [Shaded drawing views › A dragged balloon's preview](../topics/shaded-drawing-views.md#a-dragged-balloons-preview)
-- [Lines, arcs, texts, centre patterns and edge extensions › Lines, arcs and texts outside the model](../topics/lines-arcs-texts-centre-patterns-and-edge-extensions.md#lines-arcs-and-texts-outside-the-model)
-- [Lines, arcs, texts, centre patterns and edge extensions › A drawn line's width and pattern](../topics/lines-arcs-texts-centre-patterns-and-edge-extensions.md#a-drawn-lines-width-and-pattern)
-- [Lines, arcs, texts, centre patterns and edge extensions › Centre marks' and centrelines' ends and pattern](../topics/lines-arcs-texts-centre-patterns-and-edge-extensions.md#centre-marks-and-centrelines-ends-and-pattern)
+- [Lines, arcs, texts and centre patterns › Lines, arcs and texts outside the model](../topics/lines-arcs-texts-and-centre-patterns.md#lines-arcs-and-texts-outside-the-model)
+- [Lines, arcs, texts and centre patterns › A drawn line's width and pattern](../topics/lines-arcs-texts-and-centre-patterns.md#a-drawn-lines-width-and-pattern)
+- [Lines, arcs, texts and centre patterns › Centre marks' and centrelines' ends and pattern](../topics/lines-arcs-texts-and-centre-patterns.md#centre-marks-and-centrelines-ends-and-pattern)
 - [Snap to Grid › What `drawing_snap` snaps](../topics/snap-to-grid.md#what-drawing_snap-snaps)
 - [Annotations on drawing views](../topics/annotations-on-drawing-views.md)
 - [Annotations on drawing views › Dimensions › Angles](../topics/annotations-on-drawing-views.md#angles)
 - [Annotations on drawing views › Dimensions › Arrows inside or outside](../topics/annotations-on-drawing-views.md#arrows-inside-or-outside)
 - [Annotations on drawing views › Leaders and symbols](../topics/annotations-on-drawing-views.md#leaders-and-symbols)
 - [Annotations on drawing views › Hole callouts on drawing views](../topics/annotations-on-drawing-views.md#hole-callouts-on-drawing-views)
-- [Annotations on drawing views › Centre marks, centrelines, centre patterns and edge extensions](../topics/annotations-on-drawing-views.md#centre-marks-centrelines-centre-patterns-and-edge-extensions)
+- [Annotations on drawing views › Centre marks, centrelines and extensions](../topics/annotations-on-drawing-views.md#centre-marks-centrelines-and-extensions)
 - [Annotations on drawing views › Lines, arcs, texts, rectangles and hatches](../topics/annotations-on-drawing-views.md#lines-arcs-texts-rectangles-and-hatches)
 - [Annotations on drawing views › Colours, letters and hidden annotations](../topics/annotations-on-drawing-views.md#colours-letters-and-hidden-annotations)
 - [Edge break symbols on drawing views](../topics/edge-break-symbols-on-drawing-views.md)

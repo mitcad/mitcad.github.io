@@ -7,11 +7,11 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.98.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.99.0</span></header>
 <main>
 <h1 id="drafting_clip_xref"><code>drafting_clip_xref</code></h1>
 <p>Clips a block reference or an external reference of a drawing's 2D drafting, one undo step: a new boundary (two points: a rectangle's corners; three or more: a polygon whose sides do not cross) in the space's coordinates replaces an old one and is kept in the reference's block coordinates, so it moves, turns and scales with the reference; the reference then shows only what lies inside it (outside with invert), curves and fills cut at the boundary. Without a boundary: on turns clipping on or off (the boundary kept), invert inverts the reference's own boundary, delete takes it out, generate_polyline draws it as a closed polyline on the current layer.</p>
-<p>A command of <a href="../topics/2d-drafting.html#drafting_clip_xref">2D drafting › <code>drafting_clip_xref</code></a>. Run as <code>{&quot;cmd&quot;: &quot;drafting_clip_xref&quot;, …}</code>.</p>
+<p>A command of <a href="../topics/2d-drafting.html#drafting_clip_xref">2D drafting › References clipped, opened and edited › <code>drafting_clip_xref</code></a>. Run as <code>{&quot;cmd&quot;: &quot;drafting_clip_xref&quot;, …}</code>.</p>
 <h2 id="fields">Fields</h2>
 <div class="table"><table>
 <thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
@@ -59,6 +59,6 @@
 {&quot;cmd&quot;: &quot;drafting_clip_xref&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;reference&quot;: &quot;2A0&quot;, &quot;delete&quot;: true}</code></pre>
 <p><code>reference</code>: a block reference or an external reference by its handle, in the model space or a sheet's paper space (<code>sheet</code>). <code>boundary</code>, in the space's coordinates: two points are a rectangle's corners, three or more a polygon; it replaces an old boundary; <code>invert</code> keeps what lies outside it. Without a boundary: <code>on</code> turns clipping on or off, <code>invert</code> inverts the reference's own boundary, <code>delete</code> takes it out, <code>generate_polyline</code> draws it as a closed polyline on the current layer (its handle is <code>polyline</code>). Refused in words: a boundary enclosing nothing or whose sides cross (<code>The clip boundary's sides cross each other.</code>), a reference without a boundary for <code>on</code>, <code>invert</code> and <code>generate_polyline</code> (<code>The reference has no clip boundary.</code>), an entity that is no block reference. One undo step. Result: <code>drawing</code>, <code>reference</code>, <code>clip</code> (<code>boundary</code> in the block's coordinates, <code>inverted</code>, <code>on</code>, the kept <code>front</code> and <code>back</code>; null without one), <code>polyline</code>.</p>
 </main>
-<footer>Generated from the sources of MitCad 0.98.0.</footer>
+<footer>Generated from the sources of MitCad 0.99.0.</footer>
 </body>
 </html>

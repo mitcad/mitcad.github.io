@@ -37,7 +37,7 @@ warnings, fixed, changed, followed, left, fitted, choices, label, message.
 
 ## In the reference
 
-A feature whose stored reference is no longer found exactly is computed with what the model found instead and keeps a warning naming both: a region `found as` another region or the sum of several ([Profile references after a sketch change](../topics/profiles.md#profile-references-after-a-sketch-change)), a face, edge or vertex a sketch change renamed ([Faces, edges and vertices a sketch change renamed](../topics/identities-and-names.md#faces-edges-and-vertices-a-sketch-change-renamed)). The definition keeps the old reference, so the warning stays. Auto Fix writes into the definitions what the model found and used, so that the bodies stay as they are and the warnings go:
+A feature whose stored reference is no longer found exactly is computed with what the model found instead and keeps a warning naming both: a region `found as` another region or the sum of several ([Profile references after a sketch change](../topics/profiles.md#profile-references-after-a-sketch-change)), a face, edge or vertex a sketch change renamed ([Names after a sketch change](../topics/identities-and-names.md#names-after-a-sketch-change)). The definition keeps the old reference, so the warning stays. Auto Fix writes into the definitions what the model found and used, so that the bodies stay as they are and the warnings go:
 
 - The `timeline` query gives a feature whose warnings Auto Fix can write `auto_fix`: how many (left out when none); the application offers Auto Fix then. A thread whose fit would change a named parameter other places use also has `auto_fix_choices` (`parameter`, `others`): the application asks which way first.
 

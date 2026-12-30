@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>build_frame_welds – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.99.0</span></header>
+<main>
+<h1 id="build_frame_welds"><code>build_frame_welds</code></h1>
+<p>Tells which welds a frame would get at once, which joints are welded or bolted already and which cannot be welded and why.</p>
+<p>A query of <a href="../topics/all-welds-of-a-frame.html">All welds of a frame</a>. Asked as <code>{&quot;query&quot;: &quot;build_frame_welds&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<p>The reference's text below describes its fields.</p>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;input&quot;: {
+    &quot;frame&quot;: true,
+    &quot;members&quot;: [
+      &quot;C2&quot;
+    ]
+  },
+  &quot;query&quot;: &quot;build_frame_welds&quot;
+}</code></pre>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li>Nothing to weld is refused in words.</li>
+<li>The query <code>build_frame_welds</code> with <code>input</code> (the same fields) tells the same without changing the design, each weld with its <code>lines</code> (points in the design's coordinates), and a refusal as <code>problem</code>.</li></ul>
+<h2 id="in-the-reference">In the reference</h2>
+<p><code>build_weld_frame</code> welds a frame in one step: a Weld feature wherever two of its members, base plates, end plates, splice plates, gussets and end caps meet.</p>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;build_weld_frame&quot;, &quot;members&quot;: [&quot;C2&quot;], &quot;frame&quot;: true}
+{&quot;cmd&quot;: &quot;build_weld_frame&quot;, &quot;members&quot;: [&quot;C2&quot;, &quot;C3&quot;, &quot;C4&quot;], &quot;size&quot;: &quot;3 mm&quot;, &quot;bead&quot;: &quot;cosmetic&quot;,
+ &quot;process&quot;: &quot;135&quot;, &quot;length&quot;: 30, &quot;pitch&quot;: 80}</code></pre>
+<ul>
+<li><code>members</code>: members of the frame, or the component of a frame along sketch lines, which stands for all of them. <code>frame</code>: the whole frame they are in, with every member that touches it or that a plate joins to it. A plate or a cap stands for its member; the members' plates and caps are always with them.</li>
+<li>A corner between two parts takes a <strong>fillet</strong>, an edge where both end flush (also a miter) a <strong>groove</strong>.</li>
+<li><code>size</code>: the welds' size; left out, each joint's from its thinner wall: 0.7 times it, 2 mm at least, to the nearest 0.5 mm.</li>
+<li><code>bead</code> (<code>solid</code>, the default, or <code>cosmetic</code>), <code>process</code>, <code>length</code> and <code>pitch</code> (intermittent welds) are the same for all. Grooves are always cosmetic: a solid one would cut its two components. That is said in <code>warnings</code>.</li>
+<li><strong>Left alone</strong>: a pair of parts that has a Weld already, and the two sides of a bolted joint (an end plate with holes and what it is bolted to, a splice plate with holes and its members).</li>
+<li><strong>Left out</strong>: parts that meet but cannot be welded, each with the reason; the others are made. A cope with a gap over 0.01 mm leaves its parts apart, and is left out with that reason.</li></ul>
+<p>Each weld is an ordinary Weld feature of the Build host's component that follows its parts; together they are one folded timeline group (<code>&lt;frame&gt; Welds</code>, else <code>Welds</code>) and one undo step, <code>Weld Frame</code>.</p>
+<p>The answer: <code>welds</code> (<code>uid</code>, <code>kind</code>, <code>components</code>, <code>size</code>, <code>length</code>), <code>count</code>, <code>group</code>, <code>welded</code> and <code>bolted</code> (how many pairs were left alone), <code>left_out</code> (<code>components</code>, <code>names</code>, <code>reason</code>) and <code>warnings</code>. Nothing to weld is refused in words. The query <code>build_frame_welds</code> with <code>input</code> (the same fields) tells the same without changing the design, each weld with its <code>lines</code> (points in the design's coordinates), and a refusal as <code>problem</code>.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.99.0.</footer>
+</body>
+</html>

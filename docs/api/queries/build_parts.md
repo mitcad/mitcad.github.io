@@ -24,7 +24,7 @@ No fields.
 
 - [Discard History](../topics/discard-history.md)
 - [Mount Component › Hole kinds and hardware](../topics/mount-component.md#hole-kinds-and-hardware)
-- [Mount Component › Replace Component of a Build part or a mounted component](../topics/mount-component.md#replace-component-of-a-build-part-or-a-mounted-component)
+- [Mount Component › Replacing Build and mounted parts](../topics/mount-component.md#replacing-build-and-mounted-parts)
 - [BUILD: profile assemblies › Placement](../topics/build-profile-assemblies.md#placement)
 - [BUILD: profile assemblies › Commands](../topics/build-profile-assemblies.md#commands)
 - [BUILD: profile assemblies › Length to a face](../topics/build-profile-assemblies.md#length-to-a-face)
@@ -32,6 +32,7 @@ No fields.
 - [BUILD: profile assemblies › Profiles in parallel](../topics/build-profile-assemblies.md#profiles-in-parallel)
 - [BUILD: profile assemblies › Drags and travel limits](../topics/build-profile-assemblies.md#drags-and-travel-limits)
 - [BUILD: profile assemblies › Carriages that move together](../topics/build-profile-assemblies.md#carriages-that-move-together)
+- [BUILD: profile assemblies › A part's automatic name › The standard a part is named by](../topics/build-profile-assemblies.md#the-standard-a-part-is-named-by)
 - [BUILD: profile assemblies › A connector's side and slot: Flip and Slot](../topics/build-profile-assemblies.md#a-connectors-side-and-slot-flip-and-slot)
 - [BUILD: profile assemblies › End caps](../topics/build-profile-assemblies.md#end-caps)
 - [BUILD: timber construction › Members along an edge](../topics/build-timber-construction.md#members-along-an-edge)
@@ -41,4 +42,3 @@ No fields.
 - [BUILD: timber frames](../topics/build-timber-frames.md)
 - [Panels in the cut list and wood grain](../topics/panels-in-the-cut-list-and-wood-grain.md)
 - [Panels in the cut list and wood grain › A panel's grain in the view and edge banding](../topics/panels-in-the-cut-list-and-wood-grain.md#a-panels-grain-in-the-view-and-edge-banding)
-- [A frame along sketch lines](../topics/a-frame-along-sketch-lines.md)

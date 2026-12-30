@@ -37,7 +37,7 @@ The joint's side `b` is the frame's joint origin, so the placement follows the h
 | a **pin** or an axle: another `shaft` frame with a `diameter` | the largest size that goes into the hole with at most 0.5 mm to spare (the clearance `build_mount_shaft` allows without a warning). A thread in the hole does not count |
 | a **screw**: a `shaft` frame without a `diameter`, with an outside metric or inch thread on its axis | the size of the thread the screw goes to, diameter and pitch; without one, the largest size that goes through the hole, of one diameter the coarse pitch |
 
-A size chosen at one end leaves the component's other ends as they are, also where one option names the sizes of both (`22 x 3/4`): the row with the same pipe is taken. The ends of a component whose sizes go together, a nipple's, change together.
+A size chosen at one end leaves the component's other ends as they are, also where one option names the sizes of both (`22 x 3/4`): the row with the same pipe is taken. The ends of a component whose sizes go together, a nipple's, change together. So do pipe ends (frames with a `port`) whose `size` names one nominal bore for all of them: an adapter `22 (DN 20)` x `DN 20 (3/4")` on a 1 in thread becomes `28 (DN 25)` x `DN 25 (1")`, when the table has that row with the other options (the material) as they are, and `options` then names the pipe's option too. With a frame in `size_kept` the other ends stay.
 
 Wood screws, nails, rivet nuts, nuts and washers have no size a hole chooses.
 
@@ -95,6 +95,7 @@ The answers of `insert_component` (in `mount`) and `mount_preview` have, when kn
 
 - `appearance`: the body's, as the `appearances` query lists one (without `bodies`, `faces` and `features`), in the row and the values asked for; null for the default look. It is the appearance `insert_component` gives the body.
 - `faces`: the appearances of the faces painted in the part's design, each with the faces' places among the body's faces, from 0.
+- `grain`: the body's own grain direction in the part's design, a unit vector in the part's coordinates (as `frames`); left out without one. The placement turns it.
 - An appearance of the part's own design keeps the id it has there: another library's may have the same id for another look, and the insert then gives it a free one (`finish_brass_2`). Its embedded images are in `images`, by the map (`base_color`, `normal`, ...) as base64, as `appearance_image` cannot give them yet. A library appearance is listed as this design shows it, without `images`.
 
 Without `looks` the answer has no `looks`. Nothing changes in the design.

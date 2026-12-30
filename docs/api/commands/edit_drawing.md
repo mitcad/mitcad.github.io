@@ -78,6 +78,6 @@ On a cut sheet ([Cut sheets](../topics/cut-sheets.md)) the generic commands work
 - [Annotations on drawing views › Dimensions › Linear and ordinate dimensions](../topics/annotations-on-drawing-views.md#linear-and-ordinate-dimensions)
 - [Weld symbols on drawing views](../topics/weld-symbols-on-drawing-views.md)
 - [Drawing settings that annotations follow](../topics/drawing-settings-that-annotations-follow.md)
-- [Dimension text kept in the middle on the grid](../topics/dimension-text-kept-in-the-middle-on-the-grid.md)
+- [Centered dimension text on the grid](../topics/centered-dimension-text-on-the-grid.md)
 - [Cut sheets › Cut sheet parts](../topics/cut-sheets.md#cut-sheet-parts)
-- [2D drafting › `drafting_snap`](../topics/2d-drafting.md#drafting_snap)
+- [2D drafting › Snaps and tracking › `drafting_snap`](../topics/2d-drafting.md#drafting_snap)

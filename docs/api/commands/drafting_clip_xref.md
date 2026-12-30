@@ -2,7 +2,7 @@
 
 Clips a block reference or an external reference of a drawing's 2D drafting, one undo step: a new boundary (two points: a rectangle's corners; three or more: a polygon whose sides do not cross) in the space's coordinates replaces an old one and is kept in the reference's block coordinates, so it moves, turns and scales with the reference; the reference then shows only what lies inside it (outside with invert), curves and fills cut at the boundary. Without a boundary: on turns clipping on or off (the boundary kept), invert inverts the reference's own boundary, delete takes it out, generate_polyline draws it as a closed polyline on the current layer.
 
-A command of [2D drafting › `drafting_clip_xref`](../topics/2d-drafting.md#drafting_clip_xref). Run as `{"cmd": "drafting_clip_xref", …}`.
+A command of [2D drafting › References clipped, opened and edited › `drafting_clip_xref`](../topics/2d-drafting.md#drafting_clip_xref). Run as `{"cmd": "drafting_clip_xref", …}`.
 
 ## Fields
 

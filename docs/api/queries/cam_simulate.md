@@ -52,5 +52,5 @@ The fields as the reference lists them; a blank Required means it does not say.
 - [CAM: the sub-spindle](../topics/cam-the-sub-spindle.md)
 - [CAM: the sub-spindle › Live tools on the sub-spindle](../topics/cam-the-sub-spindle.md#live-tools-on-the-sub-spindle)
 - [CAM: the sub-spindle › The sub-spindle's body and its moving zones](../topics/cam-the-sub-spindle.md#the-sub-spindles-body-and-its-moving-zones)
-- [CAM: the sub-spindle › Operations on the main spindle after the sub-spindle's](../topics/cam-the-sub-spindle.md#operations-on-the-main-spindle-after-the-sub-spindles)
-- [CAM: the turret's body and the zones in the lathe check](../topics/cam-the-turrets-body-and-the-zones-in-the-lathe-check.md)
+- [CAM: the sub-spindle › Main spindle after the sub-spindle](../topics/cam-the-sub-spindle.md#main-spindle-after-the-sub-spindle)
+- [CAM: turret and zones in the lathe check](../topics/cam-turret-and-zones-in-the-lathe-check.md)

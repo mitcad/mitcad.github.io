@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.98.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.99.0</span></header>
 <main>
 <h1 id="mortise_tenon"><code>mortise_tenon</code></h1>
 <p>A <code>mortise_tenon</code> feature grows a tenon out of a planar end face of one body and cuts its mortise into another body where the tenon reaches.</p>
@@ -42,6 +42,6 @@
 <p>Refused when the feature is added: the same body for both, a size not above 0, a negative clearance, a blind tenon without <code>length</code>, rounded corners without <code>tool_diameter</code> or with a tool not narrower than the mortise (<code>the tool diameter (9 mm) must be smaller than the mortise's thickness (8.2 mm)</code>). Refused when it is built, with the reason in the timeline: an end face that is not planar, a tenon larger than the end face (<code>the tenon (70 × 8 mm) is larger than the end face (60 × 20 mm)</code>), one an offset takes past the face's edge (<code>… (shoulders 25, -5, 6, 6 mm)</code>), and a tenon that does not reach the mortise body (<code>the tenon does not reach body F12.b0</code>: the blind mortise cuts nothing of it, or nothing of a through tenon's mortise body lies ahead of the tenon's middle). Of several tenons: a count that is not a whole number from 1 to 100 or a negative start or end offset when the feature is added (<code>the count of tenons must be a whole number from 1 to 100, got 2.5: use floor(…) or round(…) for a whole number</code>, <code>the start offset must not be negative, got -1</code>); when it is built, offsets that leave less than a tenon (<code>the start and end offsets (30 and 25 mm) leave less than a tenon's 10 mm of the end face (60 mm)</code>), tenons that overlap or touch (<code>the 3 tenons overlap: 20 mm along the face each, their middles 15 mm apart</code>) and mortises that would (<code>the mortises of the 3 tenons overlap: 20.1 mm along the face each with the clearance, their middles 20.05 mm apart</code>).</p>
 <p>Uses only the existing <code>Kernel</code> methods (<code>face_plane</code>, <code>curves_of</code>, <code>extrude_feature</code>, <code>boolean</code>, and <code>bounding_box</code> with <code>segment_crossings</code> for a through tenon).</p>
 </main>
-<footer>Generated from the sources of MitCad 0.98.0.</footer>
+<footer>Generated from the sources of MitCad 0.99.0.</footer>
 </body>
 </html>

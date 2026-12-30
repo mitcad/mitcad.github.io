@@ -2,7 +2,7 @@
 
 Sets the visibility state a dynamic block's reference shows, one undo step: the reference then shows a new anonymous block of the dynamic block's entities that the state shows; the state's name is written into the reference's own record, or MitCad's extended data when it has none. Its other dynamic values (distances, flips) are kept. The states: drafting_dynamic_blocks.
 
-A command of [2D drafting › `drafting_set_visibility_state`](../topics/2d-drafting.md#drafting_set_visibility_state). Run as `{"cmd": "drafting_set_visibility_state", …}`.
+A command of [2D drafting › Dynamic blocks and external references › `drafting_set_visibility_state`](../topics/2d-drafting.md#drafting_set_visibility_state). Run as `{"cmd": "drafting_set_visibility_state", …}`.
 
 ## Fields
 

@@ -2,7 +2,7 @@
 
 Sets a drawing's line type scales and whether line weights are shown, in one undo step.
 
-A command of [2D drafting › `drafting_line_display`](../topics/2d-drafting.md#drafting_line_display). Run as `{"cmd": "drafting_line_display", …}`.
+A command of [2D drafting › Layers, line types and the Properties palette › `drafting_line_display`](../topics/2d-drafting.md#drafting_line_display). Run as `{"cmd": "drafting_line_display", …}`.
 
 ## Fields
 

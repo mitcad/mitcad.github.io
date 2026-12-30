@@ -2,7 +2,7 @@
 
 Merges layers of a drawing's 2D drafting into another in one undo step: their entities of every space and block move to into and the layers are deleted; a merged current layer makes into current. Layer 0, Defpoints, a layer an external reference brings and into itself are refused.
 
-A command of [2D drafting › `drafting_merge_layers`](../topics/2d-drafting.md#drafting_merge_layers). Run as `{"cmd": "drafting_merge_layers", …}`.
+A command of [2D drafting › Layer delete, merge and states › `drafting_merge_layers`](../topics/2d-drafting.md#drafting_merge_layers). Run as `{"cmd": "drafting_merge_layers", …}`.
 
 ## Fields
 

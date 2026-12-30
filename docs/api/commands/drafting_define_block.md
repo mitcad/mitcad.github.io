@@ -2,7 +2,7 @@
 
 Defines a 2D drafting block of entities of a drawing's model space or a sheet's paper space, in their draw order, with the base point its references are placed by; its attribute definitions (ATTDEF entities) become the values its references ask for. The entities become a reference of the new block (convert), stay (keep) or are removed (delete). One undo step.
 
-A command of [2D drafting › `drafting_define_block`](../topics/2d-drafting.md#drafting_define_block). Run as `{"cmd": "drafting_define_block", …}`.
+A command of [2D drafting › Blocks › `drafting_define_block`](../topics/2d-drafting.md#drafting_define_block). Run as `{"cmd": "drafting_define_block", …}`.
 
 ## Fields
 

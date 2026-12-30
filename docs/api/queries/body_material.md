@@ -29,11 +29,11 @@ the material's fields and `source`: `body` (with `made_from`, the body whose mat
 ## Also described in
 
 - [Physical Properties › Volume, Area and Mass of a component](../topics/physical-properties.md#volume-area-and-mass-of-a-component)
-- [Bodies › New bodies take their source's material and appearance](../topics/bodies.md#new-bodies-take-their-sources-material-and-appearance)
+- [Bodies › Material and appearance of new bodies](../topics/bodies.md#material-and-appearance-of-new-bodies)
 - [Bodies › Bodies that differ from their component](../topics/bodies.md#bodies-that-differ-from-their-component)
 - [CAM: the stock is a material of the design](../topics/cam-the-stock-is-a-material-of-the-design.md)
 - [Print profiles › Export to a slicer](../topics/print-profiles.md#export-to-a-slicer)
-- [A filament's variants per printer and nozzle](../topics/a-filaments-variants-per-printer-and-nozzle.md)
+- [A filament's variants](../topics/a-filaments-variants.md)
 - [Bodies that differ from their component](../topics/bodies-that-differ-from-their-component.md)
 - [Materials › A body's appearance and its material](../topics/materials.md#a-bodys-appearance-and-its-material)
 - [Materials › Material targets](../topics/materials.md#material-targets)

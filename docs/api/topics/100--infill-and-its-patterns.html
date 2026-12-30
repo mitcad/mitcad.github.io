@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>100 % infill and its patterns – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.99.0</span></header>
+<main>
+<h1 id="100--infill-and-its-patterns">100 % infill and its patterns</h1>
+<p>At 100 % the sparse infill is solid, and a slicer lays it only in a pattern it can also lay a top surface in: <code>rectilinear</code>, <code>alignedrectilinear</code>, <code>concentric</code>, <code>hilbertcurve</code>, <code>archimedeanchords</code> and <code>octagramspiral</code>. With another it asks to change the pattern or refuses the print. The rule holds for every <code>dialect</code> but <code>cura</code>.</p>
+<pre><code class="language-json">&quot;full_infill&quot;: {&quot;density&quot;: &quot;fill_density&quot;,
+                &quot;choices&quot;: [&quot;rectilinear&quot;, &quot;alignedrectilinear&quot;, &quot;concentric&quot;,
+                            &quot;hilbertcurve&quot;, &quot;archimedeanchords&quot;, &quot;octagramspiral&quot;],
+                &quot;stand_in&quot;: &quot;rectilinear&quot;,
+                &quot;dialects&quot;: [&quot;bambu_studio&quot;, &quot;orcaslicer&quot;, &quot;qidi_studio&quot;, &quot;prusaslicer&quot;]}</code></pre>
+<ul>
+<li><strong>Nothing is changed by itself.</strong> <code>set_property</code>, <code>edit_print_profile</code> and the rest set what they are given, and a design that has such a pair keeps it. (The application's fields set <code>stand_in</code> with 100 %, in one undo step.)</li>
+<li><strong><code>set_property</code></strong> of <code>fill_density</code>, <code>fill_pattern</code> or <code>profile</code> in <code>Print Process</code> answers with <code>warnings</code> when bodies that take one of the two from that owner then print 100 % in a pattern that does not work, or in none that is set: one line per case, the bodies' names first. The slicer is the design's: the one its printer is a preset of, else Bambu Studio.</li>
+<li><strong>The 3MF export</strong> with a <code>dialect</code> held to the rule, so also Send to Slicer, gives the same in its <code>warnings</code>, for the bodies it writes.</li>
+<li>An <a href="../topics/infill-zones-infill_zones.html">Infill Zone</a> of 100 % prints in its body's pattern and is warned of the same way.</li></ul>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;set_property&quot;, &quot;owner&quot;: &quot;F1.b0&quot;, &quot;set&quot;: &quot;Print Process&quot;, &quot;key&quot;: &quot;fill_density&quot;, &quot;value&quot;: 100}</code></pre>
+<pre><code class="language-json">{&quot;warnings&quot;: [&quot;Body1: the sparse infill pattern Gyroid does not work at 100 % infill, and the slicer may refuse the print: choose Rectilinear or another pattern that works at 100 %, or set a lower density&quot;]}</code></pre>
+<h2 id="slicer-keys-of-several-processes">Slicer keys of several processes</h2>
+<p>A profile or a level may keep a slicer's own keys, which MitCad has no setting for (<code>slicer</code>, by the slicer's id). A 3MF of <code>export</code> for Bambu Studio, OrcaSlicer, QIDI Studio or PrusaSlicer has them once, in the project's settings, as the first body has them. They are not written on an object or a part: MitCad does not know from where the slicer reads such a key, and a slicer drops one in the wrong place without a message.</p>
+<p>When another body of the file has such a key with another value, or has one that the first body has not, one warning has all those keys, in <code>warnings</code> and <code>warning_keys</code>: <code>acme_seam_style: the bodies' print settings keep different values that MitCad has no setting for, and the project gets one of each for all its bodies: …</code>. Bodies are compared, not filament slots, so two bodies of one material count too. A body without a key that the first has is no reason for a warning: it loses no value of its own. Nor are the printers and processes that a preset is for (<code>compatible_printers</code> and the like). The mapping of the filaments to the extruders (<code>filament_map_mode</code>) that the first body does not have is the others', when they agree. Bodies on separate plates keep their values with <code>&quot;plates&quot;: &quot;file_per_plate&quot;</code>.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.99.0.</footer>
+</body>
+</html>

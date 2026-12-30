@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.98.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.99.0</span></header>
 <main>
 <h1 id="build_connect"><code>build_connect</code></h1>
 <p>Connects the members of a junction with a connector or fastener, or cuts joinery. A slot connector's fasteners go into its holes, moved along elongated ones so that their heads keep clear of each other.</p>
@@ -16,20 +16,24 @@
 <div class="table"><table>
 <thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
 <tbody>
+<tr><td><code>connection</code></td><td>object</td><td></td><td></td><td>no</td><td>A library's connection instead of part: its connector, its screws and its holes in both profiles, for a profile's end on another's slot</td></tr>
 <tr><td><code>count</code></td><td>integer</td><td></td><td></td><td>no</td><td>How many screws or nails (default 2)</td></tr>
+<tr><td><code>disconnect</code></td><td>boolean</td><td></td><td><code>false</code></td><td>no</td><td>Only takes what connects them away, with its holes in both profiles</td></tr>
 <tr><td><code>end</code></td><td>object</td><td></td><td></td><td>no</td><td>A post base's member end</td></tr>
 <tr><td><code>fasteners</code></td><td>boolean</td><td></td><td><code>true</code></td><td>no</td><td>Its fasteners too</td></tr>
 <tr><td><code>flip</code></td><td>boolean</td><td></td><td></td><td>no</td><td>A slot connector: its legs swapped between the two profiles from where the default puts them (its side wall on the other edge); build_preview's leans says which way its body leans</td></tr>
 <tr><td><code>joint</code></td><td>object</td><td></td><td></td><td>no</td><td>Joinery instead of a part</td></tr>
 <tr><td><code>junction</code></td><td>string</td><td></td><td></td><td>no</td><td>A junction (an id from the build_junctions query); a post base names end instead</td></tr>
+<tr><td><code>junctions</code></td><td>array of string</td><td></td><td></td><td>no</td><td>More junctions connected the same way, in one undo step</td></tr>
 <tr><td><code>machining</code></td><td>boolean</td><td></td><td><code>true</code></td><td>no</td><td>The holes it needs</td></tr>
 <tr><td><code>name</code></td><td>string</td><td></td><td></td><td>no</td><td>Its name</td></tr>
-<tr><td><code>part</code></td><td>object</td><td></td><td></td><td>no</td><td>The connector or wood fastener; left out with joint: {&quot;source&quot;: &quot;S&lt;n&gt;&quot;, &quot;config&quot;} reuses a source of the design (a library part is {&quot;library&quot;, &quot;url&quot;, &quot;rev&quot;, &quot;component&quot;, &quot;config&quot;}, which MCP refuses)</td></tr>
+<tr><td><code>part</code></td><td>object</td><td></td><td></td><td>no</td><td>The connector or wood fastener; left out with joint: {&quot;source&quot;: &quot;S&lt;n&gt;&quot;, &quot;config&quot;} reuses a source of the design; {&quot;library&quot;, &quot;component&quot;, &quot;config&quot;} takes a component of a library installed in MitCad</td></tr>
+<tr><td><code>replace</code></td><td>boolean</td><td></td><td><code>false</code></td><td>no</td><td>What connects the profiles there now goes first, with its own holes; without it a connected junction is refused</td></tr>
 <tr><td><code>side</code></td><td>one of <code>x+</code>, <code>x-</code>, <code>y+</code>, <code>y-</code></td><td></td><td></td><td>no</td><td>An angle bracket's side of member a</td></tr>
 <tr><td><code>slot</code></td><td>integer or one of <code>each</code></td><td></td><td></td><td>no</td><td>A slot connector on a side with two or more slots: the slot (counted from 1 by the slot frames' numbers), or each (one connector on each slot, one undo step); left out, the first slot across the side</td></tr>
 </tbody></table></div>
 <ul>
-<li>MCP runs it only with part.source, a source the design has (&quot;S1&quot;: the library_parts query lists them); a part read from a library (part.library, url, rev) is refused. Joinery (joint) reads no library.</li></ul>
+<li>MCP runs it with part.source, a source the design has (&quot;S1&quot;: the library_parts query lists them), or with part.library and part.component, a component of a library installed in MitCad (the installed_libraries query lists them; read from this computer, never fetched); a library that is not installed is refused: install it in MitCad first. Joinery (joint) reads no library; a connection is read from the libraries on this computer.</li></ul>
 <h2 id="example">Example</h2>
 <pre><code class="language-json">{
   &quot;cmd&quot;: &quot;build_connect&quot;,
@@ -45,9 +49,18 @@
   },
   &quot;junction&quot;: &quot;C7:end_b|C6:side&quot;
 }</code></pre>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;build_connect&quot;,
+  &quot;connection&quot;: {
+    &quot;id&quot;: &quot;standard-i5&quot;,
+    &quot;library&quot;: &quot;mitcad-parts&quot;
+  },
+  &quot;junction&quot;: &quot;C5:end_a|C3:slot_x+_1&quot;,
+  &quot;replace&quot;: true
+}</code></pre>
 <h2 id="result">Result</h2>
-<p>component, occurrence, adds, warnings (and cuts with joint; members and count with slot each; clashes with the fasteners that still touch and their overlap in mm). model_reference {&quot;section&quot;: &quot;BUILD: profile assemblies&quot;} (its Commands and Placement).</p>
-<p><code>component</code>, <code>occurrence</code>, <code>adds</code>, <code>warnings</code> (a fastener that cannot be read is left out with a warning); fasteners that still touch each other: <code>clashes</code> (<a href="../topics/a-sketchs-region-as-a-profiles-section.html#a-connectors-fasteners-keep-clear-of-each-other">A connector's fasteners keep clear of each other</a>); with <code>slot</code> <code>each</code> also <code>members</code> and <code>count</code>; with <code>joint</code> <code>component</code> null, <code>features</code> and <code>cuts</code>; undo step <code>Connect &lt;designation&gt;</code> (joinery's <code>Connect &lt;kind&gt;</code>)</p>
+<p>component, occurrence, part, mounts, adds, warnings (and cuts with joint; members and count with slot each; clashes with the fasteners that still touch and their overlap in mm). model_reference {&quot;section&quot;: &quot;BUILD: profile assemblies&quot;} (its Commands and Placement).</p>
+<p><code>component</code>, <code>occurrence</code>, <code>part</code>, <code>mounts</code>, <code>adds</code>, <code>warnings</code> (a fastener that cannot be read is left out with a warning); fasteners that still touch each other: <code>clashes</code> (<a href="../topics/a-sketchs-region-as-a-profiles-section.html#connector-fasteners-kept-clear">Connector fasteners kept clear</a>); with <code>slot</code> <code>each</code> also <code>members</code> and <code>count</code>; with <code>joint</code> <code>component</code> null, <code>features</code> and <code>cuts</code>; undo step <code>Connect &lt;designation&gt;</code> (joinery's <code>Connect &lt;kind&gt;</code>)</p>
 <h2 id="refusals-and-errors">Refusals and errors</h2>
 <ul>
 <li><strong>Refusals.</strong> The command changes nothing when:</li></ul>
@@ -66,9 +79,11 @@
 <li><a href="../topics/build-timber-construction.html#brackets-hangers-and-post-bases">BUILD: timber construction › Brackets, hangers and post bases</a></li>
 <li><a href="../topics/build-timber-construction.html#joinery">BUILD: timber construction › Joinery</a></li>
 <li><a href="../topics/build-choosing-and-swapping-fasteners.html">BUILD: choosing and swapping fasteners</a></li>
-<li><a href="../topics/a-sketchs-region-as-a-profiles-section.html#a-connectors-fasteners-keep-clear-of-each-other">A sketch's region as a profile's section › A connector's fasteners keep clear of each other</a></li>
-<li><a href="../topics/a-sketchs-region-as-a-profiles-section.html#a-connectors-fasteners-taken-off-and-put-in-again">A sketch's region as a profile's section › A connector's fasteners taken off and put in again</a></li></ul>
+<li><a href="../topics/a-sketchs-region-as-a-profiles-section.html#connector-fasteners-kept-clear">A sketch's region as a profile's section › Connector fasteners kept clear</a></li>
+<li><a href="../topics/a-sketchs-region-as-a-profiles-section.html#a-connectors-fasteners-off-and-on">A sketch's region as a profile's section › A connector's fasteners off and on</a></li>
+<li><a href="../topics/connections.html">Connections</a></li>
+<li><a href="../topics/what-a-placing-answers-of-the-part.html">What a placing answers of the part</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.98.0.</footer>
+<footer>Generated from the sources of MitCad 0.99.0.</footer>
 </body>
 </html>

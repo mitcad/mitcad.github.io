@@ -54,7 +54,7 @@ Fold bends a flat panel along a straight sketch line: the line's finite interval
 | `chain` | The further curves of a line of several, ids of the same sketch ([along a curved line](../topics/insert-sheet-parts.md#sheet_fold-along-a-curved-line)). |
 | `stationary_side` | `left` or `right` of the directed line, always given. |
 | `angle` | The signed angle, nonzero and at most 180 degrees. |
-| `position` | Where the bend lies against the line: `inside`, `outside`, `bend_line` (default), as a flange's position ([sheet_flange](../topics/feature-definitions.md#sheet_flange)). |
+| `position` | Where the bend lies against the line: `inside`, `outside`, `bend_line` (default), `edge` (the bend starts at the line), `side_tangent`, as a flange's position ([sheet_flange](../topics/feature-definitions.md#sheet_flange)); `bend_end`: the bend ends at the line and starts its whole allowance before it, so the moving side beyond the line keeps its length. |
 | `radius` | Overrides the rules' inside radius. |
 | `relief` | The bend relief at an end of the line inside material, as a flange takes it (`slit` for Tear included); omitted: the rules' `bend_relief`. |
 | `allowance` | The fold's own allowance in place of the rules': any of the [allowance methods](../topics/sheet-process-profiles.md#allowance-methods), its slots under `allowance.`; a `crease_table` without rows picks the rules' rows in its own `direction` (and `flute`) ([A fold's own allowance](../topics/sheet-process-profiles.md#a-folds-own-allowance)). With `kerf_bend` the fold is a living hinge ([Kerf bends](../topics/sheet-process-profiles.md#kerf-bends-living-hinges)): K 0.5, a least radius from the slit lattice, refused below it. |

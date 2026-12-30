@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulation: vibration – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.99.0</span></header>
+<main>
+<h1 id="simulation-vibration">Simulation: vibration</h1>
+<p>A study of <code>kind</code> <code>vibration</code>, <strong>Vibration</strong> in the app, tells how strongly its bodies shake and how large their stress gets while loads swing, or while the supports shake, over a range of frequencies (a harmonic response); or what a random shaking of the supports does (a random vibration). The bodies, materials (with a density), supports, bonded contacts, point masses and mesh are the study's own, as a modal study's are.</p>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;add_simulation_study&quot;, &quot;kind&quot;: &quot;vibration&quot;, &quot;bodies&quot;: [&quot;Bracket&quot;],
+ &quot;supports&quot;: [{&quot;name&quot;: &quot;Base&quot;, &quot;faces&quot;: [&quot;F1:side3&quot;], &quot;type&quot;: &quot;fixed&quot;}],
+ &quot;vibration&quot;: {
+   &quot;shaking&quot;: {&quot;type&quot;: &quot;supports&quot;, &quot;direction&quot;: [0, 0, 1], &quot;motion&quot;: &quot;acceleration&quot;, &quot;size&quot;: 5},
+   &quot;from&quot;: 10, &quot;to&quot;: 500, &quot;damping&quot;: 0.02, &quot;mode_damping&quot;: [{&quot;mode&quot;: 1, &quot;damping&quot;: 0.01}]}}</code></pre>
+<div class="table"><table>
+<thead><tr><th>Field of <code>vibration</code></th><th>What it holds</th></tr></thead>
+<tbody>
+<tr><td><code>shaking</code></td><td>what shakes the bodies, by its <code>type</code> below; the loads by default</td></tr>
+<tr><td><code>from</code>, <code>to</code></td><td>the range of frequencies, Hz; 10 and 1000 by default. A random shaking has its spectrum's</td></tr>
+<tr><td><code>damping</code></td><td>the share of critical damping of every mode, 0.0001 to 0.5; 0.02 by default</td></tr>
+<tr><td><code>mode_damping</code></td><td>modes with a share of their own, <code>{mode, damping}</code>; mode 1 is the lowest</td></tr>
+</tbody></table></div>
+<div class="table"><table>
+<thead><tr><th><code>type</code> of <code>shaking</code></th><th>What shakes</th><th>Fields</th></tr></thead>
+<tbody>
+<tr><td><code>loads</code></td><td>every force, pressure, moment, remote and bearing load of the study, at the same frequency, between its size and its opposite</td><td><code>phases</code>: <code>{load, phase}</code>, how many degrees that load is ahead</td></tr>
+<tr><td><code>supports</code></td><td>all supports together, with the same amplitude at every frequency</td><td><code>direction</code>, <code>size</code>, and <code>motion</code>: <code>acceleration</code> (g, the default), <code>displacement</code> (mm) or <code>speed</code> (mm/s)</td></tr>
+<tr><td><code>random</code></td><td>all supports together, at random</td><td><code>direction</code>, <code>spectrum</code>: 2 to 200 points <code>[Hz, g²/Hz]</code> with rising frequencies, straight between them on logarithmic scales</td></tr>
+</tbody></table></div>
+<p>Usual shares of critical damping: one piece of metal 0.002 to 0.01, bolted or riveted metal 0.02 to 0.05, printed or molded plastic 0.01 to 0.04. At a natural frequency the result follows it directly: half the damping doubles it.</p>
+<p>In <code>edit_simulation_study</code> the whole object replaces the study's; a renamed load keeps its phase. Another kind refuses it (<code>only a vibration study takes a shaking</code>). <code>simulation_check</code> tells what is missing: supports, a load that swings, and loads that do not swing (gravity, rotation, a liquid, a propeller's load). Its <code>notes</code> name the loads that are not used while the supports shake.</p>
+<p><code>solve_simulation_study</code> and <code>simulation_results</code> give <code>analysis</code> <code>vibration</code> and no <code>cases</code>; <code>vibration</code> holds:</p>
+<ul>
+<li><code>verdict</code> in words (<code>The stress is the largest at 209 Hz, a natural frequency (mode 1): 34 % of the yield strength</code>), <code>safety_factor</code> (the yield strength over the largest stress; null without a yield strength), <code>shaking</code>, <code>from</code>, <code>to</code>, and <code>limits</code>, the method's own, in words;</li>
+<li><code>modes</code>: every mode up to twice the highest frequency, each with its number <code>mode</code>, <code>name</code>, <code>frequency</code>, <code>damping</code>, <code>mass_fraction</code> (the share of the mass that a shaking along X, Y and Z moves) and <code>in_range</code>;</li>
+<li><code>largest_stress</code> (von Mises, MPa), <code>largest_displacement</code> (mm) and <code>largest_acceleration</code> (g), each with its <code>value</code>, <code>at</code>, <code>body</code>, <code>frequency</code> and <code>mode</code> (null away from a natural frequency);</li>
+<li><code>peaks</code>: where the largest stress of the bodies has a peak over the frequencies, with the <code>mode</code> and <code>name</code> of the mode that moves them the most there, <code>stress</code>, <code>displacement</code> and <code>acceleration</code>;</li>
+<li><code>curve</code>: the lists <code>frequency</code>, <code>stress</code>, <code>displacement</code> and <code>acceleration</code>, the largest of the bodies at each frequency. The points gather around the natural frequencies by themselves;</li>
+<li><code>bodies</code>: each one's <code>name</code>, largest <code>stress</code> with its place <code>at</code> and <code>frequency</code>, <code>yield_strength</code> and <code>safety_factor</code>;</li>
+<li>of a random shaking, in the place of the last four, <code>rms</code> and <code>three_sigma</code> (three times it, which is passed for 0.3 % of the time): <code>stress</code>, <code>displacement</code> and <code>acceleration</code>, each with its <code>value</code> and <code>at</code>. The bodies' <code>stress</code> and <code>safety_factor</code> are then of three times the RMS.</li></ul>
+<p>Every value is an amplitude: from the middle to the end of the swing. The displacement is against the shaken supports; the acceleration is the place's own, with the supports'. <code>warnings</code> tells when the stress passes the yield strength, and when it still grows where the range ends (with the mode above it).</p>
+<p>With <code>at</code>, <code>probe.vibration</code> has the point's <code>largest_stress</code> with its <code>stress_frequency</code>, its <code>peaks</code> (<code>frequency</code>, <code>mode</code>, <code>name</code>, <code>displacement</code>, <code>acceleration</code>) and its <code>curve</code>: <code>frequency</code>, <code>displacement</code>, <code>acceleration</code>, <code>displacement_xyz</code> and <code>phase_xyz</code> (degrees ahead of a load without a phase, or of the supports). Under a random shaking it has <code>rms</code> and <code>three_sigma</code> (<code>stress</code>, <code>displacement</code>, <code>displacement_xyz</code>, <code>acceleration</code>, <code>acceleration_xyz</code>) and the <code>curve</code> of the <code>displacement_density</code> (mm²/Hz) and <code>acceleration_density</code> (g²/Hz), X, Y and Z together.</p>
+<p><code>simulation_field</code> takes <code>quantity</code>, <code>frequency</code> (Hz; that of the largest stress when left out), <code>phase</code> (degrees; that of the largest movement when left out) and <code>motion</code>:</p>
+<div class="table"><table>
+<thead><tr><th>Shaking</th><th><code>quantity</code></th></tr></thead>
+<tbody>
+<tr><td><code>loads</code>, <code>supports</code></td><td>over the whole range <code>largest_stress</code> (the default), <code>stress_frequency</code>, <code>largest_displacement</code>, <code>largest_acceleration</code>; at <code>frequency</code> <code>stress</code>, <code>displacement</code>, <code>acceleration</code></td></tr>
+<tr><td><code>random</code></td><td><code>rms_stress</code>, <code>three_sigma_stress</code> (the default), <code>rms_displacement</code>, <code>three_sigma_displacement</code>, <code>rms_acceleration</code>, <code>three_sigma_acceleration</code>; the bodies are drawn undeformed</td></tr>
+</tbody></table></div>
+<p><code>von_mises</code> stands for the default. The values are amplitudes and stay as the phase goes on; the bodies are drawn as they are at the phase. With <code>motion</code> true the answer has <code>motion</code>: <code>points</code>, the drawn points undeformed, and <code>re</code> and <code>im</code>, so that the shape at a phase φ is <code>points + scale (re cos φ − im sin φ)</code> and can be played without another query. The answer has <code>frequency</code>, <code>phase</code> and <code>mode</code> beside the usual fields; sections (without <code>motion</code>), iso-surfaces, probes and the outline are as in other studies. A load case and a VTK file are refused.</p>
+<p><code>simulation_studies</code> gives a solved study's <code>vibration_results</code> (<code>verdict</code>, <code>safety_factor</code>, <code>random</code>, <code>current</code>). <code>simulation_report</code> holds what shakes the bodies, the damping, the largest values, the peaks, the modes, the probes and the limits. The results are kept in the results folder like a static study's. Cancel Solve works in every stage.</p>
+<p><strong>In a fatigue study.</strong> <code>fatigue.study</code> may name a vibration study whose loads or supports swing: its stress is then the one load case, <code>Vibration</code>, and the load cycles must be <code>reversed</code>. <code>fatigue.frequency</code> chooses the frequency. Each place counts with its own largest stress of the period. A random shaking is refused.</p>
+<p>What it leaves out: contacts that open and slide, yielding, supports that move unlike each other, beams and shells, and the stress of steady loads.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.99.0.</footer>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Editing curves in a 3D sketch – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.99.0</span></header>
+<main>
+<h1 id="editing-curves-in-a-3d-sketch">Editing curves in a 3D sketch</h1>
+<p><code>sketch3d.trim</code>, <code>sketch3d.extend</code>, <code>sketch3d.break</code> and <code>sketch3d.offset</code> edit the lines, arcs, circles, ellipses, elliptical arcs and splines of a 3D sketch as <code>sketch.trim</code>, <code>sketch.extend</code>, <code>sketch.break</code> and <code>sketch.offset</code> edit a planar one's. Each is one undo step. A refusal says why in words and changes nothing. Coordinates are the sketch's own, in millimetres.</p>
+<pre><code>{&quot;cmd&quot;: &quot;sketch3d.trim&quot;, &quot;sketch&quot;: &quot;F2&quot;, &quot;curve&quot;: &quot;c8&quot;, &quot;at&quot;: [50, 0, 40]}
+→ {&quot;trimmed&quot;: [{&quot;pieces&quot;: [&quot;c8&quot;], &quot;ends&quot;: [&quot;p26&quot;]}], &quot;entities&quot;: [...], &quot;status&quot;: {...}, ...}
+{&quot;cmd&quot;: &quot;sketch3d.trim&quot;, &quot;sketch&quot;: &quot;F2&quot;, &quot;pieces&quot;: [
+   {&quot;curve&quot;: &quot;c8&quot;, &quot;at&quot;: [50, 0, 40]}, {&quot;curve&quot;: &quot;c3&quot;, &quot;at&quot;: [5, 0, 0]}]}
+{&quot;cmd&quot;: &quot;sketch3d.extend&quot;, &quot;sketch&quot;: &quot;F2&quot;, &quot;curve&quot;: &quot;c14&quot;, &quot;at&quot;: [0, 50, 20], &quot;to&quot;: {&quot;construction&quot;: &quot;F1&quot;}}
+→ {&quot;extended&quot;: &quot;c14&quot;, &quot;end&quot;: &quot;p13&quot;, ...}
+{&quot;cmd&quot;: &quot;sketch3d.break&quot;, &quot;sketch&quot;: &quot;F2&quot;, &quot;curve&quot;: &quot;c14&quot;, &quot;at&quot;: [0, 50, 10], &quot;mode&quot;: &quot;point&quot;}
+→ {&quot;pieces&quot;: [&quot;c14&quot;, &quot;c31&quot;], &quot;ends&quot;: [&quot;p30&quot;], ...}
+{&quot;cmd&quot;: &quot;sketch3d.offset&quot;, &quot;sketch&quot;: &quot;F2&quot;, &quot;curves&quot;: [&quot;c20&quot;, &quot;c22&quot;], &quot;distance&quot;: 5, &quot;toward&quot;: [115, -8, 0]}
+→ {&quot;made&quot;: [&quot;c35&quot;, &quot;c37&quot;], &quot;normal&quot;: [0, 0, 1], ...}
+{&quot;cmd&quot;: &quot;sketch3d.trim&quot;, &quot;sketch&quot;: &quot;F2&quot;, &quot;curve&quot;: &quot;c8&quot;, &quot;at&quot;: [50, 0, 40], &quot;preview&quot;: true}
+→ {&quot;paths&quot;: [[[30, 0, 40], [60, 0, 40]]]}</code></pre>
+<div class="table"><table>
+<thead><tr><th>Edit</th><th>Result besides the edit's <code>entities</code>, <code>points</code>, <code>curves</code>, <code>constraints</code>, <code>dimensions</code>, <code>parameters</code>, <code>notes</code> and <code>status</code></th><th>With <code>preview</code></th></tr></thead>
+<tbody>
+<tr><td>Trim</td><td><code>trimmed</code>: for each pick <code>pieces</code> (the curves left, none for a deleted one) and <code>ends</code> (the points at its cuts)</td><td><code>paths</code>: each piece that would go, as points along it</td></tr>
+<tr><td>Extend</td><td><code>extended</code>, <code>end</code> (the point it ends at now; null when an arc closed into its circle), <code>reached</code> (the curve it met)</td><td><code>paths</code>: what would be added</td></tr>
+<tr><td>Break</td><td><code>pieces</code> in order along the curve, the curve itself first, and <code>ends</code></td><td><code>places</code>: where it would split</td></tr>
+<tr><td>Offset</td><td><code>made</code> and <code>normal</code> (the unit normal of the chain's plane)</td><td><code>paths</code> of the copies, and <code>normal</code></td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>What cuts a curve.</strong> The places where another curve of the sketch, a reference curve too, comes within the sketch's tolerance of it in space, and the lone points and other curves' ends that lie on it. Curves that only seem to cross in a view do not cut.</li>
+<li><strong>Trim</strong> removes the piece at the pick, up to the nearest cut on each side. A curve nothing cuts, and a closed one not cut twice, is deleted. The picks of <code>pieces</code> are trimmed one after another in one step.</li>
+<li><strong>The id.</strong> The curve keeps its id on its first piece, so a later feature's path, section or profile that used it keeps working. A trim in its middle and a Break give the other pieces new ids. After a Break the paths and curve lists of later features that name the curve (a Pipe's, a Loft's or Extrude's sections, a Boundary Surface's curves) take every piece in the same step; a chain selection finds them itself.</li>
+<li><strong>Each piece lies exactly on the old curve.</strong> A cut circle becomes an arc, a cut ellipse an elliptical arc, and a cut fit-point spline a spline by control points.</li>
+<li><strong>Relations and dimensions</strong> of a piece that goes go with it, and those of a kept piece stay. A dimension of the whole curve goes, said in <code>notes</code>. An end made at a crossing is held on the curve that crosses there where the sketch still has a freedom for it. The pieces of a Break stay in line, on one circle, or smooth where they meet.</li>
+<li><strong>Extend</strong> runs a line on along its line, an arc along its circle, an elliptical arc along its ellipse and a spline straight along its end's tangent, up to the first curve it meets, or up to <code>to</code>: a construction plane, a face of any shape, another sketch's plane or one of the sketch's own planes. The new end lies on the plane or face it reached (On Plane or On Face) and follows it.</li>
+<li><strong>Break</strong> with <code>crossings</code> splits the curve at the nearest cuts on either side of <code>at</code>; with <code>point</code>, or at a named point that lies on the curve, it splits there. A closed curve is broken between two cuts only.</li>
+<li><strong>Offset</strong> takes a chain of curves joined end to end, or one closed curve, that lies in one plane, and makes the copy in that plane as the planar Offset does. <code>distance</code> is read once: above zero it goes to the right of the chain's direction seen against <code>normal</code>, out of a circle or an ellipse, or with <code>toward</code> to the side of that place. The copy is plain curves, not linked to the source; construction curves give construction curves. A chain in no one plane is refused (<code>the curves do not lie in one plane, so there is no plane to offset them in: use Offset Curve for a curve on a face</code>), and so is a lone straight line parallel to none of the sketch's planes.</li>
+<li><strong>Mirrors and patterns.</strong> A copy or an original that is cut or extended leaves its mirror or pattern, whose copies are plain geometry then, as in a planar sketch; <code>notes</code> says so.</li>
+<li><strong>Refused in words:</strong> reference curves and texts, except as what cuts, and reference curves as Offset's source.</li></ul>
+<h2 id="silhouette_curve">silhouette_curve</h2>
+<p><code>silhouette_curve</code> makes the curves on faces where they turn away from a direction (their normal is square to it), or, with an angle, where their draft along it is that angle (an isocline). It is the natural parting line of a body along its pull direction:</p>
+<pre><code class="language-json">{&quot;type&quot;: &quot;silhouette_curve&quot;, &quot;bodies&quot;: [&quot;F2.b0&quot;], &quot;direction&quot;: &quot;z&quot;}
+{&quot;type&quot;: &quot;silhouette_curve&quot;, &quot;faces&quot;: [{&quot;body&quot;: &quot;F1.b0&quot;, &quot;face&quot;: &quot;F1:side0&quot;}],
+ &quot;direction&quot;: {&quot;body&quot;: &quot;F1.b0&quot;, &quot;face&quot;: &quot;F1:top&quot;}, &quot;flip&quot;: true, &quot;angle&quot;: &quot;3 deg&quot;}</code></pre>
+<ul>
+<li><code>faces</code>: faces of bodies or surface bodies (<code>{&quot;body&quot;, &quot;face&quot;}</code>), and <code>bodies</code>: whole bodies, every face of each. One of the two at least (<code>a silhouette curve needs faces or bodies</code>); a face or a body twice is refused. A mesh body has no surfaces and is refused. They are bodies of the feature's own component.</li>
+<li><code>direction</code>: a reference as a <a href="../topics/feature-definitions.html#draft">draft's</a> <code>pull</code>: an axis, a straight edge or a sketch line, a face or an edge of revolution (its axis), or a plane's normal, a planar face's into its material.</li>
+<li><code>flip</code> (default false, left out when saved): the direction reversed. A silhouette is the same both ways; with an angle it changes the side.</li>
+<li><code>angle</code> (a value, radians as a number; optional, left out: 0): the draft along the direction on the curves: the outward normal makes 90 degrees less this angle with the direction. Positive where the face narrows along the direction, as a positive draft leans it. Between -90 and 90 degrees, neither included.</li>
+<li><strong>No curve.</strong> A planar face has none, nor a cylinder or a cone along the direction: their draft is the same all over. Where no face has any the feature fails in words (<code>the faces nowhere turn away from the direction: they have no silhouette along it; pick another direction or other faces</code>). A sharp edge between a face that leans one way and one that leans the other lies on no such curve and is not made one.</li>
+<li><strong>Pieces.</strong> Each face's curves are joined where they meet at the faces' shared edges (within 0.01 mm; the ends are put together). The runs come in the order of the faces: as picked, then the bodies', each body's faces in their order, a run at its first piece; the pieces are <code>F5:curve1</code>, <code>F5:curve2</code>, ... run after run. Where three pieces or more meet the runs end. A curve along an edge that both its faces give is kept once. Several runs are drawn and taken as <a href="../topics/curves-in-several-runs.html">Curves in several runs</a> says; one run is a <a href="../topics/references-to-geometry.html#paths">path</a>.</li>
+<li>The curves follow the faces when the body changes. They lie on the faces, so Split Face and Trim take them as a tool, and the edges Split Face makes there are a parting line for <a href="../topics/feature-definitions.html#draft-from-a-parting-line">Draft from a parting line</a>.</li></ul>
+<p>What it finds is then made exact: on a torus or another surface of revolution about the direction the circle it is, else its points moved onto the exact place on the surface and joined by a cubic B-spline within 1e-7 mm.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.99.0.</footer>
+</body>
+</html>

@@ -2,7 +2,7 @@
 
 Lists a drawing's annotation scales (name, paper and drawing units, factor) and its current annotation scale, from which annotative text, dimensions, leaders, hatches and block references take the representation a view shows.
 
-A query of [2D drafting › `drafting_scales`](../topics/2d-drafting.md#drafting_scales). Asked as `{"query": "drafting_scales", …}`.
+A query of [2D drafting › Annotation scaling › `drafting_scales`](../topics/2d-drafting.md#drafting_scales). Asked as `{"query": "drafting_scales", …}`.
 
 ## Fields
 
@@ -27,4 +27,4 @@ The reference's text below describes its fields.
 
 ## Also described in
 
-- [2D drafting › `drafting_annotation_scale`](../topics/2d-drafting.md#drafting_annotation_scale)
+- [2D drafting › Annotation scaling › `drafting_annotation_scale`](../topics/2d-drafting.md#drafting_annotation_scale)

@@ -51,7 +51,7 @@ A step in a sheet along one straight sketch line: two bends of the same angle in
 | `offset` | how far the moved part steps, more than 0, measured as `measure` says |
 | `measure` | `outside` (the default), `inside` or `overall`, see below |
 | `angle` | both bends' angle, more than 0 and at most 90 degrees; 90 when left out |
-| `position` | where the first bend lies against the line, as a Fold's (`bend_line`, `inside`, `outside`, `edge`) |
+| `position` | where the first bend lies against the line, as a Fold's (`bend_line`, `inside`, `outside`, `edge`, `bend_end`) |
 | `flip` | true: the step rises towards the sheet's front instead of its back |
 | `radius`, `relief`, `allowance` | of both bends, in place of the rules', as a Fold's |
 | `keep_length` | true (the default): the sheet keeps its length along the fixed face; false: it is folded from the blank as it is |

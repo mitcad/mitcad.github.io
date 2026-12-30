@@ -2,7 +2,7 @@
 
 A `body_transfer` feature moves bodies of another component into its own component, an existing one, at its point of the timeline. Moving features into components moves the features that made the…
 
-A feature definition of type `body_transfer` is the `def` of [add_feature](../commands/add_feature.md) and [edit_feature](../commands/edit_feature.md), and what the `feature` query gives; its section: [Moving features and occurrences between components › Body transfers: body_transfer](../topics/moving-features-and-occurrences-between-components.md#body-transfers-body_transfer).
+A feature definition of type `body_transfer` is the `def` of [add_feature](../commands/add_feature.md) and [edit_feature](../commands/edit_feature.md), and what the `feature` query gives; its section: [Moving items between components › Body transfers: body_transfer](../topics/moving-items-between-components.md#body-transfers-body_transfer).
 
 ## Fields
 
@@ -20,7 +20,7 @@ The section below describes its fields.
 
 ## In the reference
 
-A `body_transfer` feature moves bodies of another component into its own component, an existing one, at its point of the timeline. [Moving features into components](../topics/moving-features-and-occurrences-between-components.md#moving-features-into-components) moves the features that made the bodies, as if they had been made in the destination; Create Components from Bodies makes a new component of each body. A body transfer moves only the bodies, from where it is on the timeline:
+A `body_transfer` feature moves bodies of another component into its own component, an existing one, at its point of the timeline. [Moving features into components](../topics/moving-items-between-components.md#moving-features-into-components) moves the features that made the bodies, as if they had been made in the destination; Create Components from Bodies makes a new component of each body. A body transfer moves only the bodies, from where it is on the timeline:
 
 ```json
 {"type": "body_transfer", "bodies": ["F2.b0"],
@@ -31,7 +31,7 @@ A `body_transfer` feature moves bodies of another component into its own compone
 ```
 
 - **Owner and bodies.** The feature belongs to the destination. `bodies` are all of one other component at that point (the source), each named by its id.
-- **What the bodies keep.** The bodies keep their ids, display names, attributes (appearance, material, visibility) and the topological names of their faces; their geometry is converted once from the source's coordinates into the destination's, so that they stay where they are in the design. After the feature they are the destination's: its later features work on them (in its coordinates), the source's features do not see them (`body F2.b0 (from Extrude1) belongs to Bracket; a feature works on the bodies of its own component`), and a later Move of the destination's occurrence takes them along. A sheet-metal body keeps its sheet state, moved with it.
+- **What the bodies keep.** The bodies keep their ids, display names, attributes (appearance, material, visibility) and the topological names of their faces; their geometry is converted once from the source's coordinates into the destination's, so that they stay where they are in the design, and so are their own grain direction and direction down onto the print bed ([Directions of a moved body](../topics/directions-of-a-moved-body.md)). After the feature they are the destination's: its later features work on them (in its coordinates), the source's features do not see them (`body F2.b0 (from Extrude1) belongs to Bracket; a feature works on the bodies of its own component`), and a later Move of the destination's occurrence takes them along. A sheet-metal body keeps its sheet state, moved with it.
 - **`link`** says where both components are seen, as the links of [Geometry of other components](../topics/geometry-of-other-components.md): the occurrence path to the source (`source`) and to the destination (`target`, the first path to it when it does not lead there); empty paths are the root. The conversion is `placement(target)⁻¹ · placement(source)` at the feature's point, so the bodies stay in place when placements before it change. `transform` (optional; rows of a rotation and a translation) is a fixed conversion used instead, as an import keeps the one its file records.
 - **Failures.** The feature fails (as features do, with the reason) when a body is not the source's at that point, the source is the feature's own component, or the conversion is not rigid.
 - **Other operations.** Moves of features, reparented components and copies follow the link like the other links; Paste New and Make Unique copy or refuse a component that takes bodies in as they do one made from bodies (its bodies, as a base feature, are copied).

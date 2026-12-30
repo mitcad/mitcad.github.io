@@ -22,7 +22,7 @@ A command of [Drawings in the design](../topics/drawings-in-the-design.md). Run 
 | `explode` | string |  |  | no | A base view's explode view by name: its subject at the explode's places with thin phantom trail lines; assembled when left out |
 | `explode_step` | integer |  |  | no | One step of it alone, by its number in assembly instructions (1 is the first thing put in place: the explode view's last step): what is in place before it light, what it adds in its color with trail lines ending in an arrowhead, what comes later left out; every step done when left out |
 | `flip` | boolean |  | `false` | no | A section seen the other way; an auxiliary view looking from the other side of its edge than at says |
-| `frame` | one of `component`, `assembly` |  |  | no | What a base view is oriented in: component (the shown occurrence's own origin and axes, so it keeps its orientation when the occurrence moves or turns; only for an occurrence subject) or assembly (the drawing's component's); the default is component for an occurrence subject and assembly otherwise. Its direction's axes are this frame's |
+| `frame` | one of `component`, `assembly` |  |  | no | What a base view is oriented in: component (the shown occurrence's own origin and axes, so it keeps its orientation when the occurrence moves or turns; only for an occurrence subject or a flat_pattern with its occurrence) or assembly (the drawing's component's); the default is component for those and assembly otherwise. Its direction's axes are this frame's |
 | `hatch` | boolean |  |  | no | A section's cut faces hatched (on when left out) |
 | `inherit_breaks` | boolean |  |  | no | Inherit Break: a projected view beside, above or below its parent takes the parent's breaks across the axis both share (on when left out for such a view; true for another view is refused) |
 | `label` | string |  |  | no | Its label; when left out the default, with its scale where that is not the sheet's (SCALE 1:2, SECTION A-A (1:2)) |
@@ -105,7 +105,7 @@ On a cut sheet ([Cut sheets](../topics/cut-sheets.md)) the generic commands work
 
 ## Also described in
 
-- [Exploded views › Exploded views in drawings, export and Measure](../topics/exploded-views.md#exploded-views-in-drawings-export-and-measure)
+- [Exploded views › Exploded views in drawings and export](../topics/exploded-views.md#exploded-views-in-drawings-and-export)
 - [Drawings in the design](../topics/drawings-in-the-design.md)
 - [Drawing settings](../topics/drawing-settings.md)
 - [Views](../topics/views.md)

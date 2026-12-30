@@ -2,7 +2,7 @@
 
 Makes regions of closed objects, one undo step: each closed polyline, circle, full ellipse and closed spline, and each chain of lines, arcs, open polylines, elliptical arcs and open splines meeting end to end that closes, becomes a region on the current layer; the objects used are erased. Refused when nothing closes.
 
-A command of [2D drafting › `drafting_region`](../topics/2d-drafting.md#drafting_region). Run as `{"cmd": "drafting_region", …}`.
+A command of [2D drafting › Drafting regions › `drafting_region`](../topics/2d-drafting.md#drafting_region). Run as `{"cmd": "drafting_region", …}`.
 
 ## Fields
 

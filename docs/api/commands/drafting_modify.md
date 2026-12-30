@@ -2,7 +2,7 @@
 
 Replaces entities of a drawing's model space, or with sheet of that sheet's paper space, in one undo step: each whole, named by its handle, its layer kept when left out. Refused for a handle the space lacks.
 
-A command of [2D drafting › `drafting_modify`](../topics/2d-drafting.md#drafting_modify). Run as `{"cmd": "drafting_modify", …}`.
+A command of [2D drafting › Model space and paper spaces › `drafting_modify`](../topics/2d-drafting.md#drafting_modify). Run as `{"cmd": "drafting_modify", …}`.
 
 ## Fields
 

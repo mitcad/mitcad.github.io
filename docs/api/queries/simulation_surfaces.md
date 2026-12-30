@@ -2,7 +2,7 @@
 
 Gives the aircraft MitCad finds on an aircraft study's bodies, before any solve: its axes, each wing, tailplane and fin with its measures, sections and twist, the control surfaces with their ends and hinges, the fuselage, and the mass, center of gravity and inertia, with what to check in words.
 
-A query of [Simulation studies: aerodynamics of an aircraft](../topics/simulation-studies-aerodynamics-of-an-aircraft.md). Asked as `{"query": "simulation_surfaces", …}`.
+A query of [Simulation: aerodynamics of an aircraft](../topics/simulation-aerodynamics-of-an-aircraft.md). Asked as `{"query": "simulation_surfaces", …}`.
 
 ## Fields
 
@@ -43,12 +43,13 @@ A body is given by its uid or name, or as `{body, occurrence}`. One that `aerody
 
 | Field | Meaning | When left out |
 |---|---|---|
-| `surfaces` | each `name`, `role` (`wing`, `tailplane`, `fin`) and `bodies`, without its control surfaces | no wing: Check says so |
+| `surfaces` | each `name`, `role` (`wing`, `tailplane`, `fin`) and `bodies`, without its control surfaces, or `wing` | no wing: Check says so |
+| `surfaces[].wing` | the Wing or the Wing Structure it takes its shape from ([an aircraft linked to its wing](../topics/linked-wings.md)); null: none | read off its `bodies` |
 | `surfaces[].mirror` | only one half is modelled, the other is its mirror image (it counts in the mass too) | false |
 | `surfaces[].stations` | values typed over the ones read: `at` from the root (0) to the tip (1), `chord` (mm), `twist` (degrees, nose up) | as read |
 | `surfaces[].section` | a table of the section's `reynolds`, `angle` (degrees), `lift`, `drag` and `moment` coefficients; on a swept wing those of the section across the sweep | from the outlines by `section_source` |
 | `surfaces[].section_source` | what gives the sections' coefficients from the outlines: `model`, a trained model, or `estimate`, formulas fitted to measured airfoils | `model` for a wing, `estimate` for a tailplane and a fin |
-| `controls` | each `name`, `kind` (`elevator`, `aileron`, `rudder`), its `surface`, and its `bodies` (one, or the left and the right one) or `from`, `to` and `hinge` | none |
+| `controls` | each `name`, `kind` (`elevator`, `aileron`, `rudder`, or `flap`: both sides go together, and neither the balance nor a pilot's stick moves it), its `surface`, and its `bodies` (one, or the left and the right one) or `from`, `to` and `hinge` | none, or those of the linked Wing Structure |
 | `controls[].from`, `to`, `hinge` | its ends from the root (0) to the tip (1) and the hinge's place along the chord (0.3 to 0.98; 0: the whole section turns) | read off its bodies: the gap is the hinge |
 | `fuselage` | its bodies | none: a warning says what is missing |
 | `forward`, `up` | directions in the design's coordinates | found: the tail lies behind the wing, the fin stands up, else by the wing's section |
@@ -72,7 +73,7 @@ A body is given by its uid or name, or as `{body, occurrence}`. One that `aerody
                  "stations": [{"at": 0, "leading_edge": [0, 0, 0], "chord": 200, "twist": 2,
                                "thickness": 0.1, "camber": 0.04, "outline": [[1, 0], …],
                                "typed": {"chord": false, "twist": false}}, …],
-                 "notes": []}, …],
+                 "linked": null, "notes": []}, …],
    "controls": [{"name": "Elevator", "kind": "elevator", "surface": "Tailplane",
                  "from": 0, "to": 1, "hinge": 0.7}, …],
    "fuselage": {"length": 900, "volume": 2540000, "fineness": 15},
@@ -102,3 +103,7 @@ Lengths are in mm, areas in mm², angles in degrees; `thickness` and `camber` ar
 **Method.** A vortex lattice over all surfaces, solved once; each strip is then corrected until it carries the lift its own section has at its angle and its Reynolds number, so that the drag of the sections, the stall, the balance and the stability come out of one calculation. The fuselage adds its friction, the suction behind its end where that is cut off, and what it takes from the stability. Each section's lift, drag and moment over every angle come from its own outline or the table given. On a swept wing the outline, cut along the flight, is taken as the air across the sweep meets it: thicker and more bent by 1/cos of the sweep, at most as for 45 degrees. The coefficients come by a trained model for a wing and by an estimate for a tailplane and a fin, whose thin symmetric sections it gives better, unless a surface's `section_source` says otherwise. What the chosen source cannot tell is refused in words, and `notes` say when the trained model does not know an outline. The trained model is NeuralFoil (P. Sharpe, MIT licence): its released numbers, evaluated by MitCad's own code.
 
 Limits, also in `limits`: an estimate for fixed-wing models in air up to the first stall, below 0.3 times the speed of sound, with rigid wings; whole aircraft were not compared with measurements. Against measured airfoils at model sizes the sections' drag was about 10 % off and their highest lift about 0.1 too high, so the real stall speed can be higher than told, by about 5 % with sections of 4 to 6 % camber and 10 to 15 % with little or none: the unsafe side. Against large measured wings the highest lift came out 7 to 23 % too high, the most with sections over 18 % thick (`notes` say so), and the lift-to-drag ratio 5 to 15 % too high. The lift of thin symmetric sections at small angles, as in a tail, is less sure, and the neutral point with it: on a glider of 1.6 m it lies at 80 mm with every section by the trained model, at 112 mm by the estimate and at 99 mm with the usual sources (`neutral_spread`). The estimate puts the drag about 30 % too high and the highest lift about 0.14 too low. Below a Reynolds number of 60,000 (the estimate: 100,000) the drag and the stall are uncertain, below 20,000 there is no result. A wing swept by more than 15 degrees without a tailplane balances at less lift in reality than told, up to about 30 % faster; `warnings` say so. The control surfaces count as sealed at the hinge: with an open gap of 1 % of the chord about 76 % of their effect is left (Sears, NACA, 1941). The fuselage counts as smooth, and as laminar below a Reynolds number of 500,000 unless `rough_surface` is on: wing joints, hatches and a rough skin can make its friction up to 2.5 times as large. Left out: the propeller's stream, the ground, the flow where wing and fuselage meet, flutter.
+
+## Also described in
+
+- [Linked wings](../topics/linked-wings.md)

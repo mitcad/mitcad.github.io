@@ -34,6 +34,7 @@ A command of [Materials](../topics/materials.md). Run as `{"cmd": "set_component
 
 ## Also described in
 
+- [Discard History](../topics/discard-history.md)
 - [Component libraries › Materials of inserted components](../topics/component-libraries.md#materials-of-inserted-components)
 - [A filament's colour is its appearance](../topics/a-filaments-colour-is-its-appearance.md)
 - [Materials › A body's appearance and its material](../topics/materials.md#a-bodys-appearance-and-its-material)

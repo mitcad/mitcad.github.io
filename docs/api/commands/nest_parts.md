@@ -70,6 +70,7 @@ nest, thickness, sheets, used (how much of each sheet the parts cover, 0 to 1), 
 
 ## Also described in
 
+- [Wing parts](../topics/wing-parts.md)
 - [Insert Sheet Parts › Insert Sheet Parts: Keep Layout](../topics/insert-sheet-parts.md#insert-sheet-parts-keep-layout)
 - [Nest Parts](../topics/nest-parts.md)
 - [Nest Parts › A nest's layout](../topics/nest-parts.md#a-nests-layout)

@@ -2,7 +2,7 @@
 
 Adds a constraint to entities of a drawing's 2D drafting and solves its group, one undo step. Geometric: coincident, collinear, concentric, fix, parallel, perpendicular, horizontal, vertical, tangent, symmetric (two parts and a line), equal. Dimensional: aligned, horizontal_distance, vertical_distance, angular, radius, diameter, named d1, ang1, rad1, dia1 with an expression of the design's parameters and the drawing's other dimensional constraints (lengths in the drawing's unit, angles in degrees). Refused when it cannot hold with the constraints there or they hold it already.
 
-A command of [2D drafting › `drafting_add_constraint`](../topics/2d-drafting.md#drafting_add_constraint). Run as `{"cmd": "drafting_add_constraint", …}`.
+A command of [2D drafting › Drafting constraints › `drafting_add_constraint`](../topics/2d-drafting.md#drafting_add_constraint). Run as `{"cmd": "drafting_add_constraint", …}`.
 
 ## Fields
 
@@ -74,4 +74,4 @@ drawing, constraint, groups (dof, fully_constrained, redundant, conflicting, sol
 
 ## Also described in
 
-- [2D drafting: Sketch Mode's Dimension on the Model tab](../topics/2d-drafting-sketch-modes-dimension-on-the-model-tab.md)
+- [2D drafting: Dimension on the Model tab](../topics/2d-drafting-dimension-on-the-model-tab.md)

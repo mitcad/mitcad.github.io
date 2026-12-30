@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notes on sheet geometry, snapping drags – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.99.0</span></header>
+<main>
+<h1 id="notes-on-sheet-geometry-snapping-drags">Notes on sheet geometry, snapping drags</h1>
+<p>A note and a balloon point at what is drawn on a sheet too, as the dimensions, center marks and centerlines of <a href="../topics/annotations-of-what-is-drawn-on-the-sheet.html">Annotations of what is drawn on the sheet</a> do.</p>
+<p><strong><code>add_drawing_annotation</code></strong> without a <code>view</code>, on a <code>sheet</code>, of the type <code>note</code> or <code>balloon</code>, takes one drawn pick or sheet point: a point (a line's or an arc's end, a circle's center) or a line, an arc or a circle whole. Its arrow goes on the point, or on a line's middle; <code>at</code> is where the note's text or the balloon's circle goes.</p>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;add_drawing_annotation&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;sheet&quot;: 0,
+ &quot;type&quot;: &quot;note&quot;, &quot;picks&quot;: [{&quot;item&quot;: 3, &quot;point&quot;: &quot;end&quot;}], &quot;at&quot;: [25, 85],
+ &quot;text&quot;: &quot;CHECK&quot;}</code></pre>
+<ul>
+<li>A note takes its <code>text</code> (needed) and its <code>style</code>; a balloon takes its number as its <code>text</code>. A balloon given none gets the sheet's next number: one more than the highest of the sheet's parts lists' rows and its other balloons on what is drawn. A blank number is refused.</li>
+<li>Refused in words: two picks (&quot;a note's arrow points at one line, circle or point drawn on the sheet&quot;), a letter, a frame, a finish, a weld, a terminator, an edge break or a tolerance (&quot;a note of what is drawn on the sheet has its text, a height and a place only&quot;).</li>
+<li>The undo labels: <code>Add note 10 to D1</code>, <code>Add balloon 11 to D1</code>.</li>
+<li>The sheet's entry in the <code>drawing</code> query lists it with <code>&quot;view&quot;: null</code>, its <code>drawn</code> pick, <code>text</code> and <code>label</code>.</li></ul>
+<p><strong><code>edit_drawing_annotation</code></strong> of one takes <code>text</code> (a balloon's number), a note's <code>style</code>, <code>height</code>, <code>at</code>, <code>move</code>, <code>text_offset</code>, <code>picks</code> (re-attached, its arrow then on its new pick's point nearest its text) and <code>slide</code>: the arrow slides along the drawn line, arc or circle it points at, its text or circle staying (<code>at</code> and <code>tip_along</code> set as a view's leader's). A slide on a point, or past a line's end, changes nothing and answers its <code>warning</code> (<code>the arrow is on a point and cannot slide</code>). Others are refused in words (&quot;… has its text, a height, a place and its arrow's place only&quot;). The undo label of a move or a slide: <code>Move note 10 of D1</code>.</p>
+<p>The note or balloon follows what it points at: a rectangle's corner dragged takes its arrow along, its text keeping its offset from it.</p>
+<p><strong><code>drawing_snap</code> of a drag</strong> (<code>edit_drawing_annotation</code> with <code>move</code>) of an annotation of what is drawn on the sheet snaps as a view's annotation's does (<a href="../topics/drawing-annotations-commands-and-queries.html#drawing_snap"><code>drawing_snap</code></a>), on the sheet at 1:1, the box beyond which a dimension is placed that of the drawn items it picks (a rectangle's side with the whole rectangle):</p>
+<ul>
+<li>a linear, angle, radius or diameter dimension to the spacing of the dimension of its family placed by hand last in the drawing, a view's or one of what is drawn (the higher id), and to multiples of it: <code>{&quot;move&quot;, &quot;snapped&quot;: true, &quot;spacing&quot;, &quot;multiple&quot;, &quot;from&quot;}</code>; while Snap to Grid is on, to the sheet's grid instead (<code>&quot;grid&quot;: step</code>); with its <code>preview</code> (<code>group</code> and <code>box</code>) where it goes;</li>
+<li>a note's leader to multiples of 45 degrees (<code>&quot;angle&quot;</code>), its text on the grid's line across it while Snap to Grid is on;</li>
+<li>a balloon's circle to the sheet's grid while it is on, with its <code>preview</code>;</li>
+<li><code>&quot;free&quot;: true</code>: as dragged.</li></ul>
+<p>A new dimension's placing click (<code>drawing_snap</code> of an <code>add_drawing_annotation</code> without a view) snaps to the same spacing when Snap to Grid is off and the click is not free.</p>
+<p>The application: app/COMMANDS.md.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.99.0.</footer>
+</body>
+</html>

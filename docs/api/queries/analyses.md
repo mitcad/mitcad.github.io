@@ -40,7 +40,7 @@ Each analysis gets `error` in the `analyses` query instead, in words, while what
 - [Thickness analysis](../topics/thickness-analysis.md)
 - [Symmetry Check](../topics/symmetry-check.md)
 - [Curvature comb](../topics/curvature-comb.md)
-- [Interference › Interference checks kept in the document](../topics/interference.md#interference-checks-kept-in-the-document)
+- [Interference › Kept interference checks](../topics/interference.md#kept-interference-checks)
 - [Surface type analysis](../topics/surface-type-analysis.md)
 - [Interference over a motion](../topics/interference-over-a-motion.md)
 - [Commands › reorient_design](../topics/commands.md#reorient_design)

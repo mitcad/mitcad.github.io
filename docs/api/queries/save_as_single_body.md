@@ -27,5 +27,5 @@ The fields as the reference lists them; a blank Required means it does not say.
 
 ## Also described in
 
-- [Wing Structure: ribs and spars made to a wing › Bodies, components and materials](../topics/wing-structure-ribs-and-spars-made-to-a-wing.md#bodies-components-and-materials)
+- [Wing Structure: ribs and spars › Bodies, components and materials](../topics/wing-structure-ribs-and-spars.md#bodies-components-and-materials)
 - [Import and export › Saving an assembly as a single body](../topics/import-and-export.md#saving-an-assembly-as-a-single-body)

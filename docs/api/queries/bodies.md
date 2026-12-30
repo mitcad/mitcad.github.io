@@ -33,7 +33,7 @@ The fields as the reference lists them; a blank Required means it does not say.
 
 - [Bindings: values from expressions](../topics/bindings-values-from-expressions.md)
 - [Names by formulas](../topics/names-by-formulas.md)
-- [Queries › The features that insert, move or join picks](../topics/queries.md#the-features-that-insert-move-or-join-picks)
+- [Queries › Features that insert, move or join](../topics/queries.md#features-that-insert-move-or-join)
 - [Preview](../topics/preview.md)
 - [Preview › Several features in one preview](../topics/preview.md#several-features-in-one-preview)
 - [Scripts › A preview's answer from mitcad-cli run](../topics/scripts.md#a-previews-answer-from-mitcad-cli-run)
@@ -41,7 +41,7 @@ The fields as the reference lists them; a blank Required means it does not say.
 - [Parameter commands and queries › A parameter's range tried on a copy](../topics/parameter-commands-and-queries.md#a-parameters-range-tried-on-a-copy)
 - [Feature definitions › derive](../topics/feature-definitions.md#derive)
 - [Feature definitions › reference_faces, reference_edges › Reference Geometry in exported files](../topics/feature-definitions.md#reference-geometry-in-exported-files)
-- [Trim, Extend, Break and Offset in a 3D sketch › silhouette_curve](../topics/trim-extend-break-and-offset-in-a-3d-sketch.md#silhouette_curve)
+- [Editing curves in a 3D sketch › silhouette_curve](../topics/editing-curves-in-a-3d-sketch.md#silhouette_curve)
 - [Measurement objects](../topics/measurement-objects.md)
 - [Physical Properties](../topics/physical-properties.md)
 - [Physical Properties › Placed bodies, boxes and topology](../topics/physical-properties.md#placed-bodies-boxes-and-topology)

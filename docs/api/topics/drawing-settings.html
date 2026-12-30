@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.98.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.99.0</span></header>
 <main>
 <h1 id="drawing-settings">Drawing settings</h1>
 <p><code>edit_drawing</code> sets the drawing's settings (Drawing settings in the application; <code>add_drawing</code> takes <code>decimals</code>, <code>text_height</code>, <code>standard</code> and <code>dimension_color</code>). They are kept in the drawing's <code>defaults</code> in the file, each left out while unset, so that a drawing without them draws as their defaults say; the <code>drawing</code> query gives each under its name (null while unset, where a default is named). Every change is one undo step (<code>Edit Drawing1</code>).</p>
@@ -17,7 +17,7 @@
 <tr><td><code>decimals</code></td><td>0 to 6; <code>null</code> none</td><td>the decimals of every dimension without its own <code>format.decimals</code> (that one wins; clearing it takes the drawing's again), and of the retrieved sketch dimensions; without either, as many as a value needs, up to three</td></tr>
 <tr><td><code>text_height</code></td><td>paper mm, more than 0 and at most 100; <code>null</code> none</td><td>the letters' height of every annotation without its own <code>height</code> (dimensions, leaders, datum labels, frames, finish symbols, balloons, tables, whose cells and rows grow with them; text notes and texts); without either 3.5 mm</td></tr>
 <tr><td><code>standard</code></td><td><code>iso</code> (the default), <code>asme</code></td><td>the dimensioning standard (<a href="../topics/drawing-settings.html#the-dimensioning-standard">below</a>)</td></tr>
-<tr><td><code>center_pattern</code></td><td><code>continuous</code>, <code>dashed</code>, <code>chain</code>, <code>phantom</code>; <code>null</code></td><td>the pattern of the centre marks and centrelines added by hand whose own is Auto; <code>null</code>: long dash dotted (<a href="../topics/lines-arcs-texts-centre-patterns-and-edge-extensions.html#centre-marks-and-centrelines-ends-and-pattern">Centre marks' and centrelines' ends</a>)</td></tr>
+<tr><td><code>center_pattern</code></td><td><code>continuous</code>, <code>dashed</code>, <code>chain</code>, <code>phantom</code>; <code>null</code></td><td>the pattern of the centre marks and centrelines added by hand whose own is Auto; <code>null</code>: long dash dotted (<a href="../topics/lines-arcs-texts-and-centre-patterns.html#centre-marks-and-centrelines-ends-and-pattern">Centre marks' and centrelines' ends</a>)</td></tr>
 <tr><td><code>center_reach</code></td><td>paper mm, -100 to 100; <code>null</code>: 0</td><td>added to every end of those centre marks and centrelines</td></tr>
 <tr><td><code>letter_gap</code></td><td>paper mm, 0 to 100; <code>null</code>: 1.5</td><td>how far a section's letters stand behind their arrows (<a href="../topics/drawing-settings.html#labels-and-letters-of-views">Labels and letters of views</a>)</td></tr>
 <tr><td><code>sections_along_line</code></td><td>bool</td><td>new section views are made with <code>bounded</code> true when <code>add_drawing_view</code> leaves <code>bounded</code> out (<a href="../topics/section-views.html">Section views</a>)</td></tr>
@@ -68,6 +68,6 @@
 <p>The panel: app/COMMANDS.md.</p>
 <p>The application's sheet panel (nothing selected) has the drawing's <em>Decimals</em> and <em>Text Height</em>; an annotation's panel its <em>Text Height</em> (empty: the drawing's) (app/COMMANDS.md, <em>Drawings</em>).</p>
 </main>
-<footer>Generated from the sources of MitCad 0.98.0.</footer>
+<footer>Generated from the sources of MitCad 0.99.0.</footer>
 </body>
 </html>

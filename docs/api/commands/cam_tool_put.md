@@ -66,6 +66,6 @@ tool (as kept, in mm and degrees).
 - [CAM: a turning tool's insert and holder](../topics/cam-a-turning-tools-insert-and-holder.md)
 - [CAM: a lathe tool's own offset number](../topics/cam-a-lathe-tools-own-offset-number.md)
 - [CAM: live tools on a lathe's C axis](../topics/cam-live-tools-on-a-lathes-c-axis.md)
-- [CAM: tool shapes, holders, machine tables and fixtures](../topics/cam-tool-shapes-holders-machine-tables-and-fixtures.md)
+- [CAM: tool shapes, holders and fixtures](../topics/cam-tool-shapes-holders-and-fixtures.md)
 - [Router Edge: `router_edge` › Router bits](../topics/router-edge-router_edge.md#router-bits)
 - [CAM: the stock is a material of the design](../topics/cam-the-stock-is-a-material-of-the-design.md)

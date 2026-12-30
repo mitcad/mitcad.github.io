@@ -2,13 +2,13 @@
 
 Sets the design's parameters a flow study lists, in place of those it has. Refused: an unknown parameter, a text, a measured one, and one an expression drives (with what drives it). One undo step that recomputes nothing.
 
-A command of [Simulation studies: parameters, kept results and ranges](../topics/simulation-studies-parameters-kept-results-and-ranges.md). Run as `{"cmd": "set_simulation_parameters", …}`.
+A command of [Simulation: parameters and kept results](../topics/simulation-parameters-and-kept-results.md). Run as `{"cmd": "set_simulation_parameters", …}`.
 
 ## Fields
 
 | Field | Type | Unit | Default | Required | Description |
 |---|---|---|---|---|---|
-| `name` | string |  |  | yes | The propeller, pump, external flow (kind airflow) or aircraft (kind aerodynamics) study |
+| `name` | string |  |  | yes | The study, such as a propeller, pump, external flow (kind airflow) or aircraft (kind aerodynamics) study |
 | `parameters` | array of string |  |  | yes | The parameters by name, in the order they are shown; [] for none |
 
 ## Example
@@ -48,4 +48,4 @@ parameters.
 
 ## Also described in
 
-- [Simulation studies: parameters, kept results and ranges](../topics/simulation-studies-parameters-kept-results-and-ranges.md)
+- [Simulation: parameters and kept results](../topics/simulation-parameters-and-kept-results.md)

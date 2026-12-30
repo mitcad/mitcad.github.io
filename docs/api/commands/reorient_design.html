@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.98.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.99.0</span></header>
 <main>
 <h1 id="reorient_design"><code>reorient_design</code></h1>
 <p>Reorient Design: turns the whole design about an origin axis, or so that an origin plane's frame becomes XY's.</p>
@@ -62,6 +62,7 @@
 <li>A 3D sketch turns as a planar sketch does: on an origin plane it goes onto the plane the turn takes that one onto, with the own <code>frame</code> that turns its points (they keep their places in the sketch, <code>at</code>, and turn in the design, <code>position</code>); on another plane its own frame is corrected from the turned design. Its mirrors' and patterns' references (<code>{&quot;reference&quot;: …}</code>) are rewritten as the body features' are (an origin plane or axis becomes the one the turn takes it onto, <code>&quot;x&quot;</code> turned 90 degrees about Z is <code>&quot;y&quot;</code>, or the fixed plane or axis there with its sense; the sketch's own frame axes, <code>{&quot;frame&quot;: …}</code>, turn with it), so each copy stays with its original.</li>
 <li>An imported body (a base feature) gets a Move right after it that turns its bodies about the origin, named by their own ids (a body kept after Find Repeated Parts took copies out keeps its number, <code>F1.b2</code> in the second place). A base feature that joins, cuts or intersects is refused; one without bodies, which only removes the bodies it replaces, gets no Move. A body the kernel's checker finds invalid (an imported shell that is not connected) turns as it is.</li>
 <li>The pieces of split faces (<code>F2:side(c1[c4,c2])#1</code>) and the edges numbered between the same two faces (<code>E{…}#1</code>) are numbered by the kernel in a geometric order, which the turn changes: references to them (also inside other names, <code>F5:fillet(E{…#1…})</code>) are renamed after the turned design's numbers, each piece to the one where the turn takes it (its box; an edge's middle), feature by feature.</li>
+<li>A body's own grain direction and direction down onto the print bed turn with the body, so that they run along the same edges of it (<a href="../topics/directions-of-a-moved-body.html">Directions of a moved body</a>).</li>
 <li>Occurrences' placements turn in both coordinates they join (<code>R · T · R⁻¹</code>; an occurrence of a linked component <code>R · T</code>), so a component placed at the identity stays there; joints, constraints and links between components follow from them.</li>
 <li>Named views, section analyses' planes and the lights placed in the design (not those that follow the camera) turn; what split features remember of their pieces turns with them. Image references' planes turn as section analyses' do, and comments' free points (<code>at</code>, in their components' coordinates) and last known places turn with the design; comments on faces, edges and bodies follow their targets by name. Other topics' entries say how the turn treats their own objects.</li>
 <li>Faces, edges and bodies keep their names; nothing else is renamed.</li></ul>
@@ -73,8 +74,9 @@
 <p>The application previews it on a command checkpoint (<code>begin_command</code>, <code>restore_command</code> for each choice, <code>discard_command</code> on OK) and logs the bodies' boxes afterwards (Reorient Design in the app).</p>
 <h2 id="also-described-in">Also described in</h2>
 <ul>
-<li><a href="../topics/3d-sketch-commands.html#mirrors-and-patterns-in-a-3d-sketch">3D sketch commands › Mirrors and patterns in a 3D sketch</a></li></ul>
+<li><a href="../topics/3d-sketch-commands.html#mirrors-and-patterns-in-a-3d-sketch">3D sketch commands › Mirrors and patterns in a 3D sketch</a></li>
+<li><a href="../topics/directions-of-a-moved-body.html">Directions of a moved body</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.98.0.</footer>
+<footer>Generated from the sources of MitCad 0.99.0.</footer>
 </body>
 </html>

@@ -8,7 +8,7 @@ A query of [Surface type analysis](../topics/surface-type-analysis.md). Asked as
 
 | Field | Type | Unit | Default | Required | Description |
 |---|---|---|---|---|---|
-| `bodies` |  |  |  |  | (all at the marker but a [reference wing](../topics/wing-structure-ribs-and-spars-made-to-a-wing.md) when empty and no `faces`) |
+| `bodies` |  |  |  |  | (all at the marker but a [reference wing](../topics/wing-structure-ribs-and-spars.md) when empty and no `faces`) |
 | `faces` |  |  |  |  |  |
 | `deviation` | value | mm |  |  | (mm; the 3MF export's 0.03 when left out) |
 | `triangles` |  |  |  |  | (true; false: the numbers only) |

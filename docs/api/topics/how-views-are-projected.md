@@ -4,7 +4,7 @@
 
 The projection is kept in the document's projection cache (the 64 used last) by the bodies' shape versions and placements and the view's spec, so asking again projects only what changed. The bodies' edges and faces that picks are found among are kept by a bound of their own (4096 bodies, a body's newer version replacing its older one), so that a sheet of many bodies does not throw them out on every draw. A detail is projected in its own style and cut to its circle, and breaks take their bands out (lines and polylines cut where they cross, arcs split at the circle or, across a break, as polylines, cut faces clipped as polygons), all in Rust on the projected lines. A shaded view's faces are those that face the eye (a mirroring placement turns their triangles over). The sheet is then drawn by the export's code; each view tags the round holes of the bodies it shows, not those inside its breaks, and a kernel failure finding a body's holes is a warning of the sheet.
 
-## The projection cache and `projections` in answers
+## The projection cache in answers
 
 The cache's key is the bodies' shape versions and placements and the view's direction and style, never its place on the sheet: a move projects nothing. A projection made from a triangulation is kept by the view's scale too (its lines follow the scale, [below](../topics/how-views-are-projected.md#the-triangulation-follows-the-views-scale)), so a new scale projects such a view again; an exact one is never projected again for a new scale.
 

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Directions of a moved body – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.99.0</span></header>
+<main>
+<h1 id="directions-of-a-moved-body">Directions of a moved body</h1>
+<p>A body has two directions of its own, numbers in its component's coordinates: its <a href="../topics/a-bodys-grain-direction.html">grain direction</a> and a <a href="../topics/a-bodys-print-orientation.html">print orientation</a> given as a direction down. They follow the body: along the same edges of it, and the same side down, wherever a feature turns it.</p>
+<div class="table"><table>
+<thead><tr><th>What turns the body</th><th>The directions</th></tr></thead>
+<tbody>
+<tr><td><a href="../topics/feature-definitions.html#move"><code>move</code></a> without <code>copy</code></td><td>turn with it</td></tr>
+<tr><td><a href="../topics/feature-definitions.html#align"><code>align</code></a></td><td>turn with it</td></tr>
+<tr><td><a href="../topics/moving-items-between-components.html#body-transfers-body_transfer"><code>body_transfer</code></a></td><td>are converted with it into the other component's coordinates</td></tr>
+<tr><td><a href="../topics/commands.html#what-reorient-design-rewrites"><code>reorient_design</code></a></td><td>turn with it, also those of an imported body</td></tr>
+<tr><td><a href="../topics/feature-definitions.html#scale"><code>scale</code></a>, and what changes a body without moving it</td><td>stay</td></tr>
+<tr><td>a <code>move</code> with <code>copy</code>, a pattern, a mirror</td><td>stay on the body; the copies have none of their own</td></tr>
+<tr><td>a move of its component (<code>move_occurrence</code>, a joint)</td><td>stay, as the body does in its component</td></tr>
+<tr><td><code>move_to_component</code> into an existing component placed otherwise</td><td>are converted with the body into that component's coordinates</td></tr>
+<tr><td><code>discard_history</code> with <code>flatten</code>, <code>save_component_as_design</code> with <code>replace</code>, of a part placed turned</td><td>the new body's are turned as its shape is</td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>Through the timeline.</strong> What counts is what moves the body before the marker, one feature after another. A move that is edited turns them another way; one that is suppressed, deleted or after the marker does not turn them. A feature between two moves (a print-shaped hole, a split for the print bed) sees them as they are on the body there.</li>
+<li><strong>Set after a move.</strong> A direction that is set is as given on the body as it lies at the marker: the moves before it do not turn it again. It is on that edge of the body from then on, also when an earlier move changes.</li>
+<li><strong>Frozen bodies.</strong> Discard History, a component copied or saved as its bodies and a derived component made from its features give the new bodies the directions as they were on the old ones, turned with the shape where the new body is in other coordinates. A copy that Save Component as Design freezes has them as they were on the body it copies, before the component's own later moves, which turn the copy too. A linked design gives its linked bodies its directions down as its own moves turned them.</li>
+<li><strong>What a new body has no name or split for.</strong> A piece or connector part of a <a href="../topics/split-for-the-print-bed-split_for_bed.html">split for the print bed</a> has the direction it took from the body that was split as its own once it is such a new body: the split is gone. A <a href="../topics/print-bed-faces.html">print bed face</a> is kept by its new name; a linked body of a component replaced by a link has it as a direction instead, the face's outward normal, and so has a body on which no face has the name (the face is in pieces since).</li>
+<li><strong>Designs saved before.</strong> A design saved by a MitCad without this shows the directions it showed, whatever moved their bodies. The first edit keeps them as directions that follow the body from there; a print-shaped hole made before a move then points away from the side that is down on the body as it lay there. (A piece of a split for the print bed whose body lies on a print bed face takes its own moves at once.)</li></ul>
+<p>The design file keeps <code>grain</code> and <code>print_down</code> as the body lay before the features that move it, and lists the bodies that such a feature moves at its top level: <code>&quot;directions_before_moves&quot;: {&quot;F2.b0&quot;: [&quot;grain&quot;, &quot;print_down&quot;]}</code>. A direction of such a body that is not listed was saved by a MitCad without this. A MitCad without this opens the design with a warning and shows the directions as they are kept, not turned.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.99.0.</footer>
+</body>
+</html>

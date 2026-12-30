@@ -31,4 +31,4 @@ The fields as the reference lists them; a blank Required means it does not say.
 
 ## Also described in
 
-- [Joints and motion studies checked for collisions](../topics/joints-and-motion-studies-checked-for-collisions.md)
+- [Joints and motion collision checks](../topics/joints-and-motion-collision-checks.md)

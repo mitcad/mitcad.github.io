@@ -17,7 +17,7 @@ The commands place exactly where they are told; the `drawing_snap` query ([Dimen
 
 Several selected items dragged together are moved by one snap, the one of the item the drag starts on: the application asks `drawing_snap` for that view's or annotation's `move` and gives the answer's `move` to every `edit_drawing_view` and `edit_drawing_annotation` of the selection (an annotation whose view moves with the selection keeps its place on its view's grid and is not asked).
 
-While Snap to Grid is off or the query is `free`, every click and drag goes where it is given: a dimension snaps to its spacing ([Dimension spacing](../topics/drawing-annotations-commands-and-queries.md#dimension-spacing)), a leader to 45 degrees, and a view goes where it is asked. A break's gap, a detail's Center X, Center Y and Radius and the drag of its circle never snap to the grid. A section's line does ([A point that slides along a line to the grid](../topics/a-point-that-slides-along-a-line-to-the-grid.md)).
+While Snap to Grid is off or the query is `free`, every click and drag goes where it is given: a dimension snaps to its spacing ([Dimension spacing](../topics/drawing-annotations-commands-and-queries.md#dimension-spacing)), a leader to 45 degrees, and a view goes where it is asked. A break's gap, a detail's Center X, Center Y and Radius and the drag of its circle never snap to the grid. A section's line does ([A point sliding along a line](../topics/a-point-sliding-along-a-line.md)).
 
 ## New views on the grid
 

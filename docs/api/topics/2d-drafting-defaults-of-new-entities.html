@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2D drafting: defaults of new entities – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.99.0</span></header>
+<main>
+<h1 id="2d-drafting-defaults-of-new-entities">2D drafting: defaults of new entities</h1>
+<p>The drawing panel's Model tab shows, with nothing selected, the properties new entities take, each editable. They are the drawing's variables, as the command line's Variable (<code>setvar</code>, above) reads and checks them; four join them:</p>
+<ul>
+<li><strong><code>CECOLOR</code></strong> (<code>$CECOLOR</code>, DXF group 62, a true color also 420): <code>ByLayer</code> (a new drawing's), <code>ByBlock</code>, a color's name (<code>Red</code>, <code>Color 30</code>), 1 to 255, <code>#rrggbb</code> or <code>r,g,b</code>; shown as the Properties section names it.</li>
+<li><strong><code>CELWEIGHT</code></strong> (<code>$CELWEIGHT</code>, group 370): <code>ByLayer</code>, <code>ByBlock</code>, <code>Default</code> or a standard weight in millimeters (<code>0.35 mm</code>), or as the variable keeps it (-1, -2, -3, hundredths of a millimeter).</li>
+<li><strong><code>CETRANSPARENCY</code></strong>: <code>ByLayer</code>, <code>ByBlock</code> or a percent from 0 (opaque) to 90; MitCad's own (a DXF header has no such variable), kept in the design, not written to a DXF file.</li>
+<li><strong><code>CPLOTSTYLE</code></strong>: in a drawing of named plot styles <code>ByLayer</code>, <code>ByBlock</code> or a named plot style (as <code>drafting_current_plot_style</code> sets it); <code>ByColor</code> in one that plots by color, where it is refused.</li></ul>
+<p>A new entity drawn by a command takes the current layer (<code>CLAYER</code>), color, line type (<code>CELTYPE</code>), line type scale (<code>CELTSCALE</code>), line weight, transparency and plot style; a text the current text style (<code>TEXTSTYLE</code>) and height (<code>TEXTSIZE</code>), a dimension the current dimension style (<code>DIMSTYLE</code>).</p>
+<p><code>drafting_layers</code> (above) answers them too: <strong><code>variables</code></strong>, <code>CLAYER</code>, <code>CECOLOR</code>, <code>CELTYPE</code>, <code>CELTSCALE</code>, <code>CELWEIGHT</code>, <code>CETRANSPARENCY</code>, <code>TEXTSTYLE</code>, <code>TEXTSIZE</code>, <code>DIMSTYLE</code> and <code>CPLOTSTYLE</code> by name, each value as the Variable command shows it, <strong><code>new_rgb</code></strong>: the color a new entity is drawn in (<code>#rrggbb</code>; by layer, the current layer's), and <strong><code>new_color</code></strong>: the current color as an entity's <code>color</code> is (256 by layer, 0 by block, an index or <code>&quot;#rrggbb&quot;</code>).</p>
+<p>The panel's Properties header serves the selection with two more parts: <code>drafting_properties</code>' <strong><code>types</code></strong> each have a <strong><code>name</code></strong> too, the type as Quick Select names it (<code>{&quot;type&quot;: &quot;LINE&quot;, &quot;name&quot;: &quot;Line&quot;, &quot;count&quot;: 3}</code>), which its type filter shows; and the command line's <strong>Select</strong> (<code>select</code>, the panel's Select Objects) asks <em>Select entities</em> (clicks, windows, <code>ALL</code>, <code>P</code>, <code>W</code>, <code>C</code>) and makes them the selection on Enter (<code>1 entity selected.</code>, <code>5 entities selected.</code>; Enter with nothing picked is refused and the step stays). With a selection there it takes that one at once (noun-verb), so the panel clears the selection (<code>drafting_select</code> <code>clear</code>) before it starts Select. It makes no undo step.</p>
+<h2 id="drafting_set_variables"><code>drafting_set_variables</code></h2>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;drafting_set_variables&quot;, &quot;drawing&quot;: &quot;D1&quot;,
+ &quot;variables&quot;: {&quot;CECOLOR&quot;: &quot;Red&quot;, &quot;CELWEIGHT&quot;: &quot;0.35 mm&quot;, &quot;CETRANSPARENCY&quot;: &quot;40&quot;}}</code></pre>
+<ul>
+<li><code>variables</code>: each variable by its name without <code>$</code>, in any case, with its value typed as the Variable command takes it (any variable it sets, not only those above); at least one. Each is checked as Variable checks it, in the order of their names; one refused (in Variable's words) sets none.</li>
+<li>One undo step, <code>Set CECOLOR of Drawing1</code> for one variable, <code>Set the variables of Drawing1</code> for more. Answer: <code>drawing</code>, <code>variables</code> (each set, its value now as shown).</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.99.0.</footer>
+</body>
+</html>

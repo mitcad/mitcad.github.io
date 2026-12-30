@@ -34,7 +34,7 @@ The fields as the reference lists them; a blank Required means it does not say.
 
 ## Also described in
 
-- [CAM: an operation's fields › Automatic Bottom of a milling Contour and Drill](../topics/cam-an-operations-fields.md#automatic-bottom-of-a-milling-contour-and-drill)
+- [CAM: an operation's fields › Automatic Bottom in milling](../topics/cam-an-operations-fields.md#automatic-bottom-in-milling)
 - [CAM: 2D Chamfer](../topics/cam-2d-chamfer.md)
 - [CAM: stock simulation › Simulate's readouts](../topics/cam-stock-simulation.md#simulates-readouts)
 - [CAM: posts, machines and tool libraries › CAM: machines and the machine check](../topics/cam-posts-machines-and-tool-libraries.md#cam-machines-and-the-machine-check)
@@ -44,4 +44,4 @@ The fields as the reference lists them; a blank Required means it does not say.
 - [CAM: the Y axis and the B head on a lathe](../topics/cam-the-y-axis-and-the-b-head-on-a-lathe.md)
 - [CAM: the sub-spindle › Handing the part over to the sub-spindle](../topics/cam-the-sub-spindle.md#handing-the-part-over-to-the-sub-spindle)
 - [CAM: the sub-spindle › Live tools on the sub-spindle](../topics/cam-the-sub-spindle.md#live-tools-on-the-sub-spindle)
-- [CAM: the turret's body and the zones in the lathe check](../topics/cam-the-turrets-body-and-the-zones-in-the-lathe-check.md)
+- [CAM: turret and zones in the lathe check](../topics/cam-turret-and-zones-in-the-lathe-check.md)

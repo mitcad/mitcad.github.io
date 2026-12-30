@@ -41,7 +41,7 @@ A command of [Commands › Timeline and parameters](../topics/commands.md#timeli
 
 parameters created.
 
-`parameters` (created); `user_parameters` and `notes` when a value that uses its slot's own parameter kept that parameter as a user parameter ([Values](../topics/values.md)); when the edit makes a new component placed beside a component that takes no components `placed_in`, `instead_of`, `placement_warning` ([Design policy](../topics/design-policy.md)); one undo step, the edit's label (`Resize Plane1` when only the display size changes)
+`parameters` (created); `user_parameters` and `notes` when a value that uses its slot's own parameter kept that parameter as a user parameter ([Values](../topics/values.md)); `areas` as for `add_feature`; when the edit makes a new component placed beside a component that takes no components `placed_in`, `instead_of`, `placement_warning` ([Design policy](../topics/design-policy.md)); one undo step, the edit's label (`Resize Plane1` when only the display size changes)
 
 ## Refusals and errors
 

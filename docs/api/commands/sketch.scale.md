@@ -116,4 +116,4 @@ made (the copies, with copy).
 
 ## Also described in
 
-- [Point coordinates as expressions in 3D sketches](../topics/point-coordinates-as-expressions-in-3d-sketches.md)
+- [3D sketch coordinates as expressions](../topics/3d-sketch-coordinates-as-expressions.md)

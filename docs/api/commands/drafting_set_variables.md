@@ -2,7 +2,7 @@
 
 Sets variables of a drawing's 2D drafting by name, each value typed and checked as the command line's Variable (setvar) takes it, in one undo step; one refused sets none. What new entities take: CLAYER, CECOLOR, CELTYPE, CELTSCALE, CELWEIGHT, CETRANSPARENCY, TEXTSTYLE, TEXTSIZE, DIMSTYLE, CPLOTSTYLE; drafting_layers' variables gives them.
 
-A command of [2D drafting: what new entities take, the drawing panel's defaults › `drafting_set_variables`](../topics/2d-drafting-what-new-entities-take-the-drawing-panels-defaults.md#drafting_set_variables). Run as `{"cmd": "drafting_set_variables", …}`.
+A command of [2D drafting: defaults of new entities › `drafting_set_variables`](../topics/2d-drafting-defaults-of-new-entities.md#drafting_set_variables). Run as `{"cmd": "drafting_set_variables", …}`.
 
 ## Fields
 

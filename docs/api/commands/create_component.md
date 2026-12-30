@@ -47,8 +47,8 @@ component, occurrence, name; placed_in, instead_of and placement_warning when it
 ## Also described in
 
 - [Design policy](../topics/design-policy.md)
-- [Design policy › Design presets of new and closed designs](../topics/design-policy.md#design-presets-of-new-and-closed-designs)
-- [Design policy › A project's design policy and own presets](../topics/design-policy.md#a-projects-design-policy-and-own-presets)
+- [Design policy › Presets of new and closed designs](../topics/design-policy.md#presets-of-new-and-closed-designs)
+- [Design policy › A project's policy and presets](../topics/design-policy.md#a-projects-policy-and-presets)
 - [Gear Drive](../topics/gear-drive.md)
 - [Components and occurrences](../topics/components-and-occurrences.md)
 - [Components and occurrences › Component commands and queries › Occurrences and placements in commands](../topics/components-and-occurrences.md#occurrences-and-placements-in-commands)
@@ -58,4 +58,4 @@ component, occurrence, name; placed_in, instead_of and placement_warning when it
 - [Ground first component](../topics/ground-first-component.md)
 - [The first inserted occurrence grounded](../topics/the-first-inserted-occurrence-grounded.md)
 - [When components were made and copied](../topics/when-components-were-made-and-copied.md)
-- [Visibility and display › New content under hidden parents and in an isolation](../topics/visibility-and-display.md#new-content-under-hidden-parents-and-in-an-isolation)
+- [Visibility and display › New content under hidden parents](../topics/visibility-and-display.md#new-content-under-hidden-parents)

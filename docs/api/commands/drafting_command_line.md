@@ -2,7 +2,7 @@
 
 Gives the design's drafting command line one input, as a person types it in a drawing: input text starts a command by its id, name or alias (line, l) or answers the running command's prompt (a point 10,5 or @20<45, a distance, an option's name, U to take back the last value); point, option, enter, cancel (Esc), back and repeat give the rest. A command typed now starts in the drawing's model space, or with sheet in that sheet's paper space, or with sheet and view in the model space through that model space viewport; a running one goes on in its own. Typed coordinates are read in the place's current UCS (ucs command); * before them gives world coordinates. Each command that changes the drawing is one undo step when it ends.
 
-A command of [2D drafting: Sketch Mode's Dimension on the Model tab](../topics/2d-drafting-sketch-modes-dimension-on-the-model-tab.md). Run as `{"cmd": "drafting_command_line", …}`.
+A command of [2D drafting: Dimension on the Model tab](../topics/2d-drafting-dimension-on-the-model-tab.md). Run as `{"cmd": "drafting_command_line", …}`.
 
 ## Fields
 
@@ -90,18 +90,18 @@ The constraint it adds is a dimensional constraint as Dimensional Constraint's (
 
 ## Also described in
 
-- [2D drafting › `drafting_command_line`](../topics/2d-drafting.md#drafting_command_line)
+- [2D drafting › The command line as a JSON command › `drafting_command_line`](../topics/2d-drafting.md#drafting_command_line)
 - [2D drafting › Texts, multileaders, tables and text styles](../topics/2d-drafting.md#texts-multileaders-tables-and-text-styles)
 - [2D drafting › Measure, inquiry and the clipboard](../topics/2d-drafting.md#measure-inquiry-and-the-clipboard)
-- [2D drafting › `drafting_set_visibility_state`](../topics/2d-drafting.md#drafting_set_visibility_state)
-- [2D drafting › `drafting_set_dynamic_value`](../topics/2d-drafting.md#drafting_set_dynamic_value)
-- [2D drafting › 2D drafting: the command line's history, Undo and Redo typed, Line Type, Match Properties, Units and variables](../topics/2d-drafting.md#2d-drafting-the-command-lines-history-undo-and-redo-typed-line-type-match-properties-units-and-variables)
-- [2D drafting › `drafting_all_layers`](../topics/2d-drafting.md#drafting_all_layers)
-- [2D drafting › `drafting_region_boolean`](../topics/2d-drafting.md#drafting_region_boolean)
-- [2D drafting › `drafting_edit_spline`](../topics/2d-drafting.md#drafting_edit_spline)
-- [2D drafting › `drafting_edit_polyline`](../topics/2d-drafting.md#drafting_edit_polyline)
-- [2D drafting › `drafting_close_xref_edit`](../topics/2d-drafting.md#drafting_close_xref_edit)
-- [2D drafting › 2D drafting: named views › `drafting_named_views`](../topics/2d-drafting.md#drafting_named_views)
+- [2D drafting › Dynamic blocks and external references › `drafting_set_visibility_state`](../topics/2d-drafting.md#drafting_set_visibility_state)
+- [2D drafting › Dynamic block values › `drafting_set_dynamic_value`](../topics/2d-drafting.md#drafting_set_dynamic_value)
+- [2D drafting › Command line history, Undo and variables](../topics/2d-drafting.md#command-line-history-undo-and-variables)
+- [2D drafting › Layer delete, merge and states › `drafting_all_layers`](../topics/2d-drafting.md#drafting_all_layers)
+- [2D drafting › Drafting regions › `drafting_region_boolean`](../topics/2d-drafting.md#drafting_region_boolean)
+- [2D drafting › Edit Spline › `drafting_edit_spline`](../topics/2d-drafting.md#drafting_edit_spline)
+- [2D drafting › Edit Polyline › `drafting_edit_polyline`](../topics/2d-drafting.md#drafting_edit_polyline)
+- [2D drafting › References clipped, opened and edited › `drafting_close_xref_edit`](../topics/2d-drafting.md#drafting_close_xref_edit)
+- [2D drafting › Drafting named views › `drafting_named_views`](../topics/2d-drafting.md#drafting_named_views)
 - [2D drafting: a dimension by clicking the line](../topics/2d-drafting-a-dimension-by-clicking-the-line.md)
 - [2D drafting: a block from a list or a file](../topics/2d-drafting-a-block-from-a-list-or-a-file.md)
-- [2D drafting: the Quick Select and Image Adjust dialogs](../topics/2d-drafting-the-quick-select-and-image-adjust-dialogs.md)
+- [2D drafting: Quick Select and Image Adjust](../topics/2d-drafting-quick-select-and-image-adjust.md)

@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.98.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.99.0</span></header>
 <main>
 <h1 id="airfoils-in-a-sketch">Airfoils in a sketch</h1>
 <p>An airfoil is drawn from its values and kept as one object of the sketch. Its definition, ranges and tolerance are the shared model's (airfoils.md); <code>sketch.import_points</code>, which draws an airfoil file once, is separate.</p>
@@ -62,7 +62,7 @@
 <li><strong>Another family</strong>, by <code>family</code> or by a designation of one, keeps the inputs that both have, numbers and formulas; the others take the values of the family's first profile, and so does a number out of the family's range. A formula with no place in the family is in <code>dropped</code>: read it before sending the answer's <code>profile</code>. The 6-series and the 6A-series keep their thickness form (<code>64</code> and <code>64A</code>). An airfoil file has a place for no formula: with the family <code>file</code> the inputs come back as they are and <code>dropped</code> has all of them, before a file is read.</li></ul>
 <p>The definition, the formulas, the tolerance and the ranges are in airfoils.md.</p>
 <h2 id="an-airfoil-from-a-file">An airfoil from a file</h2>
-<p>The section of a Selig or Lednicer coordinate file as an airfoil's profile, in a sketch and at a <a href="../topics/wing-a-solid-panel-from-two-airfoils.html">wing's</a> root and tip. A command gives the file's text, never a path; the design keeps the fitted section, so a recompute and a reopened design need no file.</p>
+<p>The section of a Selig or Lednicer coordinate file as an airfoil's profile, in a sketch, at a <a href="../topics/wing-a-solid-panel-from-two-airfoils.html">wing's</a> root and tip and at a <a href="../topics/propeller-a-hub-and-equal-blades.html">propeller's</a> stations. A command gives the file's text, never a path; the design keeps the fitted section, so a recompute and a reopened design need no file.</p>
 <pre><code class="language-json">{&quot;cmd&quot;: &quot;sketch.airfoil&quot;, &quot;sketch&quot;: &quot;F1&quot;, &quot;chord&quot;: &quot;Chord = 300 mm&quot;,
  &quot;profile&quot;: {&quot;type&quot;: &quot;file&quot;, &quot;text&quot;: &quot;ROOT SECTION\n1.0000 0.0010\n0.7500 0.0540\n…&quot;}}
 {&quot;cmd&quot;: &quot;sketch.edit_airfoil&quot;, &quot;sketch&quot;: &quot;F1&quot;, &quot;airfoil&quot;: &quot;k1&quot;,
@@ -83,6 +83,6 @@
 <li><strong>At a wing's ends</strong> a file goes with a generated profile or another file. With the <code>standard</code> trailing edge each end keeps its own: a file whose surfaces meet in a point and a NACA profile, which has a finite edge, are refused together; <code>sharp</code> or <code>custom</code> gives both the same. A file whose ends are nearly together is refused as a trailing edge that is too thin; <code>sharp</code> closes it.</li></ul>
 <p>The reading, the fit and its tolerances are in airfoils.md. <code>sketch.import_points</code> draws a file once, as ordinary geometry.</p>
 </main>
-<footer>Generated from the sources of MitCad 0.98.0.</footer>
+<footer>Generated from the sources of MitCad 0.99.0.</footer>
 </body>
 </html>

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>To Object in older designs – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.99.0</span></header>
+<main>
+<h1 id="to-object-in-older-designs">To Object in older designs</h1>
+<p>The two differ where the extrusion is set to go away from the object (after <code>flip</code>) and the offset is longer than the way back: from a sketch at z = -52.4 facing down, up to a face at z = -15 with offset 46, it used to end at z = -61, 8.6 below the sketch, and a new one ends at z = 31, with <code>flip</code> or without.</p>
+<p>A one-sided <code>extrude</code> of a planar body face (<code>profile_face</code>) never turned round then: up to a plane 10 behind the face with <code>offset</code> 15 it ended 5 in front of the face, and a new one ends 25 behind it. With an <code>offset</code> not longer than the way to the object it fails, as it did (<code>the target lies behind the start of the sweep</code>), until <code>flip</code> sends it into the material.</p>
+<p><code>direction_by_offset</code> (optional, <code>true</code> or left out): the extrusion goes the older way. It stays through edits that leave it out, saves, copies and scripts; <code>false</code> in an <code>edit_feature</code> takes it off. With it <code>flip</code> turns an extrusion whose offset is longer than the way back: the one above then ends at z = 31.</p>
+<p>The design file lists these extrusions (<code>directions_by_offset</code>, <code>[&quot;F147&quot;]</code>; an empty list when none is one). A design without the list that was saved last by 0.97, or by a program that writes no statistics (<code>mitcad-cli</code>), can hold extrusions of either time. One in it goes the way a new one does, unless a sketch on its end face was placed where only the older way ends: less than the offset ahead of the start. (Of a body face's extrusion the sketch does not tell it.)</p>
+<pre><code class="language-json">{&quot;type&quot;: &quot;extrude&quot;, &quot;profiles&quot;: [{&quot;sketch&quot;: &quot;F3&quot;, &quot;region&quot;: &quot;r{c2}&quot;}],
+ &quot;extent&quot;: {&quot;type&quot;: &quot;to_object&quot;, &quot;offset&quot;: 46,
+            &quot;object&quot;: {&quot;type&quot;: &quot;face&quot;, &quot;body&quot;: &quot;F2.b0&quot;, &quot;face&quot;: &quot;F2:end(r{c1})&quot;}},
+ &quot;operation&quot;: &quot;join&quot;, &quot;direction_by_offset&quot;: true}</code></pre>
+</main>
+<footer>Generated from the sources of MitCad 0.99.0.</footer>
+</body>
+</html>

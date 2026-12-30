@@ -2,7 +2,7 @@
 
 Gives a standard thread's numbers for lathe threading, outside or in a bore: its form, pitch, diameters at both ends and the depth the toolpath takes, without changing the design.
 
-A query of [Turn Threading from the thread table and the picked face](../topics/turn-threading-from-the-thread-table-and-the-picked-face.md). Asked as `{"query": "cam_thread_standard", …}`.
+A query of [Turn Threading from the thread table](../topics/turn-threading-from-the-thread-table.md). Asked as `{"query": "cam_thread_standard", …}`.
 
 ## Fields
 
@@ -31,5 +31,6 @@ A standard thread's numbers as Threading's panel fills them: `designation`, `for
 
 ## Also described in
 
-- [Finer ISO metric pitches of ISO 261 clause 5.4](../topics/finer-iso-metric-pitches-of-iso-261-clause-54.md)
+- [Finer metric pitches of ISO 261](../topics/finer-metric-pitches-of-iso-261.md)
+- [Third choice and lock nut threads](../topics/third-choice-and-lock-nut-threads.md)
 - [CAM: Thread Milling › A Thread Milling's kind](../topics/cam-thread-milling.md#a-thread-millings-kind)

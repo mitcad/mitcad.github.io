@@ -56,5 +56,5 @@ A 3MF project's settings into the design, and a filament preset of an installed 
 
 - [Print profiles › Import from a slicer](../topics/print-profiles.md#import-from-a-slicer)
 - [Purge volumes](../topics/purge-volumes.md)
-- [A filament's variants per printer and nozzle](../topics/a-filaments-variants-per-printer-and-nozzle.md)
+- [A filament's variants](../topics/a-filaments-variants.md)
 - [Nozzle assignments of print plates](../topics/nozzle-assignments-of-print-plates.md)

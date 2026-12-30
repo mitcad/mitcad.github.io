@@ -24,14 +24,15 @@ A command of [Visibility and display › The eyes of a component's folders](../t
 
 ## Result
 
-undo step `Hide Sketches` / `Show Bodies` / `Hide Construction` / `Hide Annotations` / `Show Origins` / `Hide Origins` / `Show Joints` / `Hide Joints`; a component that is not there is refused, and `annotations` of another component than the root (`only the root has an Annotations folder`)
+undo step `Hide Sketches` / `Show Bodies` / `Hide Construction` / `Hide Annotations` / `Show Origins of Plate` / `Hide Origins of Plate` (the root's without a name) / `Show Joints` / `Hide Joints`; a component that is not there is refused, and `annotations` of another component than the root (`only the root has an Annotations folder`)
 
 ## Refusals and errors
 
-- undo step `Hide Sketches` / `Show Bodies` / `Hide Construction` / `Hide Annotations` / `Show Origins` / `Hide Origins` / `Show Joints` / `Hide Joints`; a component that is not there is refused, and `annotations` of another component than the root (`only the root has an Annotations folder`)
+- undo step `Hide Sketches` / `Show Bodies` / `Hide Construction` / `Hide Annotations` / `Show Origins of Plate` / `Hide Origins of Plate` (the root's without a name) / `Show Joints` / `Hide Joints`; a component that is not there is refused, and `annotations` of another component than the root (`only the root has an Annotations folder`)
 
 ## Also described in
 
+- [Options of inserted components](../topics/options-of-inserted-components.md)
 - [Joints › Joints drawn in the view](../topics/joints.md#joints-drawn-in-the-view)
 - [An occurrence's origin drawn by its eye](../topics/an-occurrences-origin-drawn-by-its-eye.md)
 - [Mount frames › Origins of inserted components](../topics/mount-frames.md#origins-of-inserted-components)

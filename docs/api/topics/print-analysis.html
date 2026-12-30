@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.98.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.99.0</span></header>
 <main>
 <h1 id="print-analysis">Print analysis</h1>
 <p>Where bodies will print badly and what they will take, before they go to a slicer: overhangs, walls thinner than the printer makes, and an estimate of the filament, its mass and its cost. It is an analysis only: no body, feature, timeline or export changes, and the bed face only sets the analysis' print direction (no body moves; 3D Print's files stay as they are).</p>
@@ -25,7 +25,7 @@
 <tr><td><code>bed_face</code></td><td>a planar face of one of the bodies (<a href="../topics/references-to-geometry.html">face reference</a>) lying on the bed: its outward normal is the print direction (down). It follows the model by its topological name, as a section's plane does. <code>null</code> (the default): the design's −Z is down (or the direction of the one analysed body whose <a href="../topics/a-bodys-print-orientation.html">print orientation</a> is a direction) and each body lies on its lowest point</td></tr>
 <tr><td><code>overhang</code></td><td><code>enabled</code>, <code>angle</code> (degrees from the vertical, 0 to 90; 45 by default)</td></tr>
 <tr><td><code>thin_wall</code></td><td><code>enabled</code>, <code>minimum</code> (mm, greater than zero; 0.8 by default, two line widths)</td></tr>
-<tr><td><code>min_gap</code></td><td><code>enabled</code>, <code>gap</code> (mm, greater than zero; <code>null</code>, the default: the design's <code>print_in_place_gap</code>, else 0.3 mm): <a href="../topics/narrow-gaps-between-bodies-printed-in-place.html">Narrow gaps between bodies printed in place</a>; <code>{&quot;enabled&quot;: true, &quot;gap&quot;: null}</code> by default</td></tr>
+<tr><td><code>min_gap</code></td><td><code>enabled</code>, <code>gap</code> (mm, greater than zero; <code>null</code>, the default: the design's <code>print_in_place_gap</code>, else 0.3 mm): <a href="../topics/narrow-print-in-place-gaps.html">Narrow print-in-place gaps</a>; <code>{&quot;enabled&quot;: true, &quot;gap&quot;: null}</code> by default</td></tr>
 <tr><td><code>estimate</code></td><td><code>enabled</code>, <code>material</code> (a material id or name, <a href="../topics/visibility-and-display.html">Visibility and display</a> lists them; <code>null</code>: each body's own material, PLA for a body without one), <code>line_width</code> (mm, 0.4), <code>walls</code> (a whole number, 2), <code>layer_height</code> (mm, 0.2), <code>top_bottom_layers</code> (a whole number, 4), <code>infill</code> (a fraction from 0 to 1, 0.15), <code>filament_diameter</code> (mm, 1.75), <code>price_per_kg</code> (a number in any currency, <code>null</code> for no cost)</td></tr>
 </tbody></table></div>
 <p>Fields left out take these defaults, also inside <code>overhang</code>, <code>thin_wall</code> and <code>estimate</code>; other fields are refused, in commands and in design files. <code>add_analysis</code> and <code>edit_analysis</code> refuse settings out of range, an unknown material, a body that is not there at the marker and a bed face that is not a planar face of one of the analysis' bodies. The <code>analyses</code> query gives each print analysis its file form with <code>down</code> (the unit print direction in design coordinates at the marker) or <code>error</code> (why a body or the bed face is not there; the analysis stays and the application shows it red with the reason). <code>enabled</code> is the application's: the queries below are asked for the parts that are on. The application's panel fills its Bed face with a body's print bed face when exactly one of the analysed bodies has a usable one (<a href="../topics/print-bed-faces.html">Print bed faces</a>); the analysis keeps its own <code>bed_face</code>.</p>
@@ -47,6 +47,6 @@
 <li><strong>Cancellation:</strong> run inside a model job (the job's <code>RecomputeMonitor</code>, Progress and cancellation), <code>print_overhangs</code> and <code>print_thickness</code> check the job between bodies and the rays check it every 256 triangles; a canceled one is rejected with <code>the computation was canceled</code> and keeps nothing. Without a job (<code>mitcad-cli</code>) they run to the end.</li>
 <li><strong>Cache:</strong> the meshes and results are kept in memory (the last 8 meshes and 32 results) by the body, its shape's version, its placement, the mesh tolerance and the settings, so showing an analysis again computes nothing; a body that changes is meshed again.</li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.98.0.</footer>
+<footer>Generated from the sources of MitCad 0.99.0.</footer>
 </body>
 </html>

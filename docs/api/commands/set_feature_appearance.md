@@ -43,4 +43,6 @@ undo step `Set Appearance of Emboss1` / `Set Appearance of 2 Features` / `Clear 
 
 - [Discard History](../topics/discard-history.md)
 - [Convert to Features](../topics/convert-to-features.md)
+- [Component libraries › Materials of inserted components](../topics/component-libraries.md#materials-of-inserted-components)
+- [Appearances › Appearances of faces](../topics/appearances.md#appearances-of-faces)
 - [Appearances that follow a feature's faces](../topics/appearances-that-follow-a-features-faces.md)

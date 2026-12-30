@@ -2,13 +2,13 @@
 
 Solves a flow study over a range of one or two of the parameters it lists, on a copy of the design: the design, its undo history and the study's present result stay as they are. The steps are solved one at a time, the first parameter the slower one; ask simulation_range_estimate first for how many and how long. A step that cannot be made or solved is a row with its failure in words.
 
-A command of [Simulation studies: parameters, kept results and ranges](../topics/simulation-studies-parameters-kept-results-and-ranges.md). Run as `{"cmd": "solve_simulation_range", …}`.
+A command of [Simulation: parameters and kept results](../topics/simulation-parameters-and-kept-results.md). Run as `{"cmd": "solve_simulation_range", …}`.
 
 ## Fields
 
 | Field | Type | Unit | Default | Required | Description |
 |---|---|---|---|---|---|
-| `name` | string |  |  | yes | The propeller, pump, external flow (kind airflow) or aircraft (kind aerodynamics) study |
+| `name` | string |  |  | yes | The study, such as a propeller, pump, external flow (kind airflow) or aircraft (kind aerodynamics) study |
 | `parameters` | array of object |  |  | yes | The range of one or two of the study's parameters, at most 200 steps in all |
 | `cache` | string |  |  | no | A results folder: each step's results are taken from it when it has them and written to it (writes files) |
 | `gpu` | boolean |  | `true` | no | Whether an external flow may be solved on the GPU; false: the CPU only |
@@ -50,6 +50,6 @@ as `simulation_range`
 
 ## Also described in
 
-- [Simulation studies: parameters, kept results and ranges](../topics/simulation-studies-parameters-kept-results-and-ranges.md)
-- [Simulation studies: experimental](../topics/simulation-studies-experimental.md)
-- [Simulation studies: whose results they are](../topics/simulation-studies-whose-results-they-are.md)
+- [Simulation: parameters and kept results](../topics/simulation-parameters-and-kept-results.md)
+- [Simulation: experimental](../topics/simulation-experimental.md)
+- [Simulation: whose results they are](../topics/simulation-whose-results-they-are.md)

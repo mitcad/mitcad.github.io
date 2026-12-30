@@ -2,7 +2,7 @@
 
 Tells what solving an external flow study (kind airflow) will take before it is solved: its cells and their size, the memory, the time and the device, the Reynolds and Mach numbers, and whether the drag will be in the range checked against published measurements.
 
-A query of [Simulation studies: airflow](../topics/simulation-studies-airflow.md). Asked as `{"query": "simulation_airflow_estimate", …}`.
+A query of [Simulation: airflow](../topics/simulation-airflow.md). Asked as `{"query": "simulation_airflow_estimate", …}`.
 
 ## Fields
 

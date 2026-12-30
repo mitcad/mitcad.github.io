@@ -2,13 +2,13 @@
 
 Lists the clearance holes and recesses for screw sizes, or for one size or thread.
 
-A query of [Clearance holes and recesses by screw size](../topics/clearance-holes-and-recesses-by-screw-size.md). Asked as `{"query": "hole_sizes", …}`.
+A query of [Clearance holes by screw size](../topics/clearance-holes-by-screw-size.md). Asked as `{"query": "hole_sizes", …}`.
 
 ## Fields
 
 | Field | Type | Unit | Default | Required | Description |
 |---|---|---|---|---|---|
-| `size` |  |  |  |  | (`M6`, case and spaces ignored; an inch size as written, [Inch sizes](../topics/clearance-holes-and-recesses-by-screw-size.md#inch-sizes); every size of `family` when left out) |
+| `size` |  |  |  |  | (`M6`, case and spaces ignored; an inch size as written, [Inch sizes](../topics/clearance-holes-by-screw-size.md#inch-sizes); every size of `family` when left out) |
 | `family` |  |  |  |  | (`metric` when left out, `inch` or `all`; ignored with `size`) |
 | `major` | value | mm |  |  | (a thread's major diameter, mm) |
 | `thread` |  |  |  | no | (a tapped hole's thread as `thread_sizes` names it: `standard`, `iso_metric` when left out, `size` (`6`) and `designation` (`M6x1`, optional)) |
@@ -38,5 +38,5 @@ The fields as the reference lists them; a blank Required means it does not say.
 - [Feature definitions › hole](../topics/feature-definitions.md#hole)
 - [Feature definitions › hole › Heat-set insert holes and Hole presets](../topics/feature-definitions.md#heat-set-insert-holes-and-hole-presets)
 - [Feature definitions › hole › Rivet nut holes](../topics/feature-definitions.md#rivet-nut-holes)
-- [Clearance holes and recesses by screw size › Inch sizes](../topics/clearance-holes-and-recesses-by-screw-size.md#inch-sizes)
+- [Clearance holes by screw size › Inch sizes](../topics/clearance-holes-by-screw-size.md#inch-sizes)
 - [Component libraries › Rivet nuts](../topics/component-libraries.md#rivet-nuts)
