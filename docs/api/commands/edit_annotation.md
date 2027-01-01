@@ -23,6 +23,7 @@ A command of [Annotations › `edit_annotation`](../topics/annotations.md#edit_a
 | `new_name` | string |  |  | no | Its new name |
 | `on` | string or null |  |  | no | A frame's dimension it stands under; null: a leader again |
 | `plane` | object or null |  |  | no | Its plane; null: chosen from the picks |
+| `shows` | one of `full`, `name`, `number` |  |  | no | How it is shown on the model: in full, by its name or by its number; drawings and STEP files always have it in full |
 | `text` | string |  |  | no | A note's text |
 | `text_offset` | array of number or null | mm |  | no | [along, across], mm; null: the default place |
 | `tolerance` | object or null |  |  | no | Its tolerance; null: none |

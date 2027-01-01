@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.99.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.100.0</span></header>
 <main>
 <h1 id="fillet-edges-only-where-the-body-has-them">Fillet edges only where the body has them</h1>
 <p>A set of a <a href="../topics/feature-definitions.html#fillet"><code>fillet</code></a> takes <code>optional_edges</code>, a list of edge names beside its <code>edges</code> and <code>faces</code>:</p>
@@ -22,6 +22,6 @@
 <li>An edit (<code>edit_feature</code>) that leaves <code>optional_edges</code> out keeps those of the old sets that share an edge with the new one, but for edges the fillet now names itself; the Fillet panel, which has no input for them, edits so. An empty list takes them away.</li></ul>
 <p>The <code>.f3d</code> import writes them: a rounding there may name an edge between two faces that do not meet in the file's state before it (a fin on a nut whose top lies above the end of the nut's cylinder), while they do at the copies a later pattern makes, where the file rounds the edge too. The import finds the two faces on its own body by the faces of the rounding's other edges, else by the curve the input stores for the edge, which lies on both faces, and by the operations the faces' names give; an edge whose faces these do not tell is left out, as before. A copy where the file kept the edge leaves it as it is (<a href="../topics/edges-circular-copies-leave-alone.html">Edges circular copies leave alone</a>).</p>
 </main>
-<footer>Generated from the sources of MitCad 0.99.0.</footer>
+<footer>Generated from the sources of MitCad 0.100.0.</footer>
 </body>
 </html>

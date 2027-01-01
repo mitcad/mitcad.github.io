@@ -71,3 +71,5 @@ The fields as the reference lists them; a blank Required means it does not say.
 - [CAM: Thread Milling › A Thread Milling's worked out values](../topics/cam-thread-milling.md#a-thread-millings-worked-out-values)
 - [CAM: Slope Finishing](../topics/cam-slope-finishing.md)
 - [The threads CAM reads from the design](../topics/the-threads-cam-reads-from-the-design.md)
+- [CAM: Inlay](../topics/cam-inlay.md)
+- [CAM: Texture](../topics/cam-texture.md)

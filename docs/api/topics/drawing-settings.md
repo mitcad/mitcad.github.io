@@ -19,6 +19,7 @@
 | `paper_units` | a length unit; `null` or `""` none | Paper Units ([below](../topics/drawing-settings.md#paper-units)) |
 | `line_widths` | `iso_128` (0.18, 0.35, 0.7 mm; the default), `asme_y14_2` (ASME Y14.2's thin 0.3 and thick 0.6 mm; the standard has no extra-thick width, so MitCad's own 1.2 mm, twice the thick line), `custom` with `thin_width`, `thick_width`, `extra_thick_width` (paper mm, 0.05 to 2, refused in words outside; `null` ISO 128's; kept while another set is chosen) | Line Widths: the widths of every narrow, wide and extra wide line of the drawing; hatching (0.13) and the frame (0.5) keep theirs, and `standard` does not change them. The `drawing` query answers `line_widths`, the three Custom widths and `widths` (the three it draws with). What follows them: *Line Widths* in drawing-annotations.md |
 | `length_display`, `fraction_precision` | `decimal` (the default), `fractional_inches`, `feet_inches`; 2, 4, 8, 16, 32 or 64 (`null` and left out: 64; another refused: `a fraction precision is 1/2, 1/4, 1/8, 1/16, 1/32 or 1/64 inch`) | Length Display and Fraction Precision: how every sheet whose units are `in` or `ft` writes lengths (a metric sheet stays decimal); the `drawing` query answers both (`fraction_precision` always a number). What follows them: *Fractional inches* in drawing-annotations.md |
+| `alternate_units` | `fractional_inches`, `feet_inches`, `mm`, `cm`, `m`, `in`, `ft`; `null`: off (the default) | Alternate Units: the length of every dimension (linear, aligned, ordinate, radius, diameter, those retrieved from sketches too) written a second time in this unit, `25.4 mm / 1 in`, a fraction at the drawing's Fraction Precision; a dimension's own `format.alternate_units` wins, `off` for none. Not for angles, a Replace Value text, Limits or a thread's designation. How it is written: *A dimension's value* in [drawing-annotations.md](../topics/annotations-on-drawing-views.md#a-dimensions-value) |
 | `dimension_color` | `red`, `yellow`, `green`, `cyan`, `blue`, `magenta`, `gray`; `null` none | New Dimension Color: the `color` a dimension (`linear`, `angle`, `radius`, `diameter`, `ordinate`) added without its own is stored with; dimensions there keep theirs, and every other annotation, a hole callout too, stays Auto. `null`: new dimensions are Auto. *New dimensions' colour* in [drawing-annotations.md](../topics/annotations-on-drawing-views.md#colours-letters-and-hidden-annotations) |
 
 ```json
@@ -27,6 +28,7 @@
 {"cmd": "edit_drawing", "drawing": "D1", "paper_units": "in"}
 {"cmd": "edit_drawing", "drawing": "D1", "paper_units": null}
 {"cmd": "edit_drawing", "drawing": "D1", "dimension_color": "blue"}
+{"cmd": "edit_drawing", "drawing": "D1", "alternate_units": "in"}
 ```
 
 A value out of its range or not one of its values is refused in words. `add_drawing_annotation` and `edit_drawing_annotation` take `height` for every annotation (`null`: the drawing's again). File: the drawing's `defaults` (`decimals`, `text_height`, `standard`, …) and an annotation's `height`, each left out when none.

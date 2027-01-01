@@ -64,6 +64,8 @@ The answer: `problems` and `warnings` (their numbers over all components), `comp
 | 3D Printing | `overhang` (warning), `thin_wall`, `narrow_gap`, `build_volume` as [`design_review`](../topics/design-review.md) answers them, `small_hole`, `narrow_slot`, `small_contact` (warning) |
 | Injection Molding | `undercut`, `low_draft` (warning), `thin_wall`, `thick_wall` (warning), `sink_mark` (warning) |
 
+A `thin_wall`'s and a `narrow_slot`'s `measured` is the wall's or slot's own, measured on the exact faces: the same number as `print_thickness` gives ([Print analysis](../topics/print-analysis.md)).
+
 **Limits** and where they come from (`source`: `given`, `sheet_rules`, `plastic_rule`, `printer`, `nozzle`, `parameter`, `tool_libraries`, `machine`, `material` or `default`):
 
 | Method | Key | Without the caller's own |

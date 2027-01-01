@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>simulation_fan – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.100.0</span></header>
+<main>
+<h1 id="simulation_fan"><code>simulation_fan</code></h1>
+<p>Gives the fan MitCad finds on a fan study's bodies, before any solve: whether it is axial or a blower, its blades, diameter, gap, axis and direction of rotation, an axial rotor's chord and angle by radius with its duct, a wheel's blade angles and widths with its spiral, and what to check in words.</p>
+<p>A query of <a href="../topics/simulation-fan-performance.html">Simulation: fan performance</a>. Asked as <code>{&quot;query&quot;: &quot;simulation_fan&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<p>The reference's text below describes its fields.</p>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;fan&quot;: {
+    &quot;gap&quot;: 0.5
+  },
+  &quot;query&quot;: &quot;simulation_fan&quot;,
+  &quot;study&quot;: &quot;Fan1&quot;
+}</code></pre>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li>A study of another kind refuses it.</li>
+<li>An axial rotor needs its duct: a study without the housing's body is refused in words until <code>gap</code> is given, and then a plain duct with a rounded inlet is taken.</li>
+<li>Refused in words: no rotation speed, no fan found (with the reason for each kind), a rotor or a wheel that touches its housing, a housing round a wheel that is no spiral or has no lid, blade tips faster than 0.7 times the speed of sound.</li></ul>
+<h2 id="in-the-reference">In the reference</h2>
+<p>A study of the kind <code>fan</code> gives the pressure a modelled fan makes over its flow at a rotation speed, with its shaft power and efficiency, and the thrust with which a rotor in a duct stands. It takes axial rotors in a duct or a frame, ducted fans and blowers, made by <a href="../topics/fan-axial-ducted-and-blower.html">Fan</a> or in any other way. Add the rotor and its housing: a blower's lid too.</p>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;add_simulation_study&quot;, &quot;kind&quot;: &quot;fan&quot;, &quot;bodies&quot;: [&quot;Rotor&quot;, &quot;Frame&quot;],
+ &quot;fan&quot;: {&quot;rotation_speed&quot;: 2000}}</code></pre>
+<p>MitCad finds which body turns: the smallest one with blades. The rotor has to be one body. Round an axial rotor it reads the duct beside the tips, its gap, a ring at the tips, how round the inlet is, the free area of the outlet and the vanes or struts; round a blower's wheel the spiral, its tongue, its smallest section and its outlet. The spiral tells which way the wheel turns, also when its blades lean forward.</p>
+<p><code>fan</code> is the operating point and what may be set right about the fan found; the whole object replaces the study's in <code>edit_simulation_study</code>. A study of another kind refuses it.</p>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Meaning</th><th>When left out</th></tr></thead>
+<tbody>
+<tr><td><code>rotation_speed</code></td><td>rpm, up to 200,000</td><td>0: not set; Check says so</td></tr>
+<tr><td><code>gap</code></td><td>between the rotor and what it runs in (mm): round an axial rotor's tips, or at the inlet of a blower's wheel</td><td>read off the housing</td></tr>
+<tr><td><code>axis</code></td><td><code>{&quot;origin&quot;, &quot;direction&quot;}</code> the rotor turns about, in the design's coordinates</td><td>found</td></tr>
+<tr><td><code>reverse</code></td><td>it turns the other way than found</td><td>false</td></tr>
+<tr><td><code>height</code>, <code>temperature</code></td><td>the height above the sea (m) and the air's temperature there (°C)</td><td>0 and 15</td></tr>
+</tbody></table></div>
+<p>An axial rotor needs its duct: a study without the housing's body is refused in words until <code>gap</code> is given, and then a plain duct with a rounded inlet is taken. A wheel without a housing blows into free air.</p>
+<p><code>simulation_fan</code> tells the fan found before any solve, as <code>fan</code>; with <code>fan</code> in the query it tells it for those values in place of the study's own: <code>{&quot;query&quot;: &quot;simulation_fan&quot;, &quot;study&quot;: &quot;Fan1&quot;, &quot;fan&quot;: {&quot;gap&quot;: 0.5}}</code>.</p>
+<ul>
+<li><code>fan_type</code> (<code>axial</code> or <code>radial</code>), <code>axis</code>, <code>blades</code> (splitters included), <code>diameter</code> (a ring at the tips included), <code>inner_diameter</code> (where the blades begin), <code>gap</code> (mm), <code>rotation</code> (<code>clockwise</code> or <code>counterclockwise</code>, seen from behind, looking to where the air comes from), <code>air_direction</code> (the way the air enters), <code>entry</code> (the point of the axis where it does, before the rotor and its housing) and <code>notes</code>, what to check, in words;</li>
+<li><code>axial</code>, null for a blower: <code>stations</code> (by <code>radius</code>, mm: the <code>chord</code>, mm, and the blade's <code>angle</code> to the plane of rotation, degrees), <code>ring_width</code>, <code>duct_diameter</code>, <code>outlet_area</code> (mm²), <code>vanes</code> (<code>count</code>, <code>behind</code> the rotor or in front of it) and <code>duct_modelled</code>;</li>
+<li><code>radial</code>, null for an axial fan: <code>inlet</code> and <code>outlet</code> of the blades (<code>diameter</code>, <code>width</code>, <code>thickness</code>, mm, and <code>angle</code>, degrees from the circle about the shaft: over 90 curved forward), <code>shroud</code> (<code>closed</code> or <code>open</code>), <code>splitters_from</code> (the diameter at which every second blade begins) and <code>spiral</code> (<code>tongue_gap</code>, <code>throat_area</code>, <code>outlet_area</code>, <code>width</code>, <code>outlet_direction</code>; null without one).</li></ul>
+<p>Refused in words: no rotation speed, no fan found (with the reason for each kind), a rotor or a wheel that touches its housing, a housing round a wheel that is no spiral or has no lid, blade tips faster than 0.7 times the speed of sound.</p>
+<p><code>simulation_results</code> gives:</p>
+<ul>
+<li><code>curve</code>: 25 rows by rising flow, from a tenth of the largest to the one at which the pressure ends: <code>flow</code> (m³/h), <code>pressure</code> (Pa, static, at the outlet over the air's own), <code>total_pressure</code> (with the energy of the speed through the outlet), <code>shaft_power</code> (W), <code>torque</code> (N·m) and <code>efficiency</code> (%, by the static pressure);</li>
+<li><code>best</code>: the row with the highest efficiency; <code>free_flow</code> and <code>highest_pressure</code>: the curve's ends;</li>
+<li><code>standing</code>, null for a blower: the fan blowing into free air with nothing before it: <code>thrust</code> (N), <code>flow</code>, <code>speed</code> (of the jet, m/s), <code>shaft_power</code>, <code>torque</code> and <code>figure_of_merit</code>;</li>
+<li><code>cooling_curve</code>: rows of flow and pressure as a cooling study's fan takes them (below);</li>
+<li><code>fan</code> as above, <code>rotation_speed</code>, <code>air</code>, <code>tip_mach</code>, <code>units</code>, <code>warnings</code> and <code>limits</code>.</li></ul>
+<p>There is no <code>simulation_field</code>. <code>simulation_studies</code> gives a solved study's <code>fan_results</code> (<code>flow</code>, <code>pressure</code>, <code>shaft_power</code>, <code>efficiency</code>, <code>free_flow</code>, <code>thrust</code>, <code>current</code>). The results folder keeps them in <code>&lt;key&gt;.fan.json</code>.</p>
+<p><strong>In a cooling study</strong> a fan names a fan study in place of its <code>curve</code>:</p>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;edit_simulation_study&quot;, &quot;name&quot;: &quot;Cooling1&quot;, &quot;cooling&quot;: {
+  &quot;heat&quot;: [{&quot;body&quot;: &quot;Chip&quot;, &quot;power&quot;: 5}],
+  &quot;fans&quot;: [{&quot;name&quot;: &quot;Fan&quot;, &quot;face&quot;: &quot;F1:side1&quot;, &quot;study&quot;: &quot;Fan1&quot;}]}}</code></pre>
+<p>The cooling's solve takes the curve the fan study has with the design as it is, and solves the fan study first when it has no current results; a change of the fan puts the cooling out of date. A cooling study's curve must not rise with the flow: below the flow with the fan's highest pressure, where the blades stall, that pressure stands. A fan study deleted or renamed later is told by Check.</p>
+<p>An axial rotor goes by the propeller study's blade elements in a duct that holds the flow, a blower by the pump study's balance of losses with air as the liquid. Left out: noise, grilles and filters, what stands before the inlet, a blower's second inlet, several rotors behind each other and the motor's losses.</p>
+<h3 id="implementation-of-the-fan-study">Implementation of the fan study</h3>
+</main>
+<footer>Generated from the sources of MitCad 0.100.0.</footer>
+</body>
+</html>

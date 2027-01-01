@@ -14,6 +14,7 @@ A command of [Sketch commands › Texts in exported files](../topics/sketch-comm
 | `driven` | boolean |  | `false` | no | Only measures |
 | `scale_sketch` | boolean |  | `false` | no | The first driving dimension scales the sketch to itself |
 | `text` | array of number | mm |  | no | Where its value is shown: [x, y] in mm, sketch coordinates (numbers only) |
+| `tolerance` | object | mm |  | no | A dimension's tolerance, mm for lengths and degrees for angles: {"type": "symmetric", "value"}, {"type": "deviations" or "limits", "upper", "lower"}, or {"type": "fit", "code" (ISO 286, H7, g6), "deviations"} |
 | `value` | number or string | mm or rad |  | no | Its value; left out: what it measures now: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters ("40 mm", "w / 2", "90 deg") |
 
 ## Example
@@ -56,6 +57,7 @@ Notes: adds the dimension, driving (with a parameter of its own) or driven; the 
 - [Kinds of sketch dimensions › Tangent dimensions to the far side](../topics/kinds-of-sketch-dimensions.md#tangent-dimensions-to-the-far-side)
 - [Kinds of sketch dimensions › Tangent distance from a cutting line](../topics/kinds-of-sketch-dimensions.md#tangent-distance-from-a-cutting-line)
 - [Kinds of sketch dimensions › A full circle's cap past the radius](../topics/kinds-of-sketch-dimensions.md#a-full-circles-cap-past-the-radius)
+- [Kinds of sketch dimensions › Tolerances of dimensions](../topics/kinds-of-sketch-dimensions.md#tolerances-of-dimensions)
 - [Kinds of sketch dimensions › Placed values follow translated geometry](../topics/kinds-of-sketch-dimensions.md#placed-values-follow-translated-geometry)
 - [Equal spacing in sketches](../topics/equal-spacing-in-sketches.md)
 - [Drawing sketches › The design sketch's commands on a drawing sketch](../topics/drawing-sketches.md#the-design-sketchs-commands-on-a-drawing-sketch)

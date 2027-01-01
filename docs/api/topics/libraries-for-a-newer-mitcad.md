@@ -18,7 +18,7 @@ A library's version may need a newer MitCad than the running one: its manifest n
 | `library_list`, `library_fetch`, `installed_libraries` | both fields of each library, for the version used here (`rev`) |
 | `library_show` | both, for the version shown: `rev` when given, else the one used here |
 | `library_search` | both on each component; the components of a library without a version that works are listed with `needs_mitcad` |
-| `library_build_candidates` | components come only from versions that work; one that would fit, of a library without such a version, is in `refused` with the `reason` and `needs_mitcad` |
+| `library_build_candidates` | components come only from versions that work; one that would fit, of a library without such a version, is in `refused` (a connection in `refused_connections`) with the `reason` and `needs_mitcad` |
 | `library_configure` | `needs_mitcad` of the version read |
 | every `versions` list, `link_target`'s too | `needs_mitcad` on each version from the newest down to the first that works; the older ones are not looked at and have null |
 | `library_info` | both for the library, `needs_mitcad` on its `versions`, and `offered`: the newest approved version that this MitCad can use and the account may download, "" for none (`approved` stays the newest approved of all) |

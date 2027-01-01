@@ -14,6 +14,7 @@ A feature definition of type `helix_curve` is the `def` of [add_feature](../comm
 | `left_handed`, `flip` |  |  |  | no | (optional): turning left-handed about the way it rises; rising against the axis direction. |
 | `start_angle` |  |  |  | no | (optional, an angle): where it starts round the axis, right-handed about the way it rises, from the model X axis seen along the axis (Y where the axis lies along X). |
 | `growth` |  |  |  | no | (optional, a length): how far it moves out per turn (negative: in), a conical helix; it replaces a cone's own growth. |
+| `start_setback`, `end_setback` |  |  |  | no | (optional): how far the curve is cut back from each of its original ends, as a [coil's](../topics/feature-definitions.md#coil): `{"angle": a}`, `{"arc_length": l}`, `{"fraction": f}` or `{"axial_distance": d}`. |
 
 Lengths are in mm and angles in radians; every length, angle, count and factor is a value (a number or an expression). A blank Required means the reference does not say; `type` is always required.
 
@@ -49,6 +50,7 @@ Lengths are in mm and angles in radians; every length, angle, count and factor i
 - `left_handed`, `flip` (optional): turning left-handed about the way it rises; rising against the axis direction.
 - `start_angle` (optional, an angle): where it starts round the axis, right-handed about the way it rises, from the model X axis seen along the axis (Y where the axis lies along X).
 - `growth` (optional, a length): how far it moves out per turn (negative: in), a conical helix; it replaces a cone's own growth. A curve that would reach the axis before its last turn is refused (`the helix curve narrows to its axis before its last turn`).
-- Refused: a face neither cylindrical nor conical without a `radius`, an axis without a face and without a `radius`.
+- `start_setback`, `end_setback` (optional): how far the curve is cut back from each of its original ends, as a [coil's](../topics/feature-definitions.md#coil): `{"angle": a}`, `{"arc_length": l}`, `{"fraction": f}` or `{"axial_distance": d}`. The part between stays where it is.
+- Refused: a face neither cylindrical nor conical without a `radius`, an axis without a face and without a `radius`; setbacks that leave nothing.
 
 It is a [curve feature](../topics/curve-features.md); a rib or a web refuses it, as it lies in no one plane. A helix of surfaces is the Helix feature's (`helix` with `surface`: [Surface helices](../topics/feature-definitions.md#surface-helices)).

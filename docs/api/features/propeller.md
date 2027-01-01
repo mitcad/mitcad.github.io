@@ -83,6 +83,7 @@ A propeller of solid blades from one definition: a hub, an optional shaft bore, 
 | `plane`, `center`, `at`, `links` |  | where the **middle of the hub** lies, as a [cylinder's](../topics/feature-definitions.md#box-cylinder-cone-sphere-torus) base center. The plane is the plane of rotation, its normal the shaft's axis, which points the way the propeller **pulls** |
 | `start_angle` | angle | the first blade from the plane's x axis, about the normal; left out: 0 |
 | `rotation` |  | `clockwise` (left out) or `counterclockwise`, [seen from behind](../topics/propeller-a-hub-and-equal-blades.md#the-propellers-axes-and-signs) |
+| `used_as` |  | `propeller` (left out) or `wind_turbine`, [turned by the wind](../topics/propeller-a-hub-and-equal-blades.md#a-wind-turbine-from-propeller) |
 | `diameter` | length | the circle the blades sweep, **their tips included** |
 | `count` | whole number | the blades, 1 to 60 |
 | `hub_diameter`, `hub_length` | length | the hub, a cylinder, half its length on either side of the plane |
@@ -93,6 +94,7 @@ A propeller of solid blades from one definition: a hub, an optional shaft bore, 
 | `twist_axis_ratio` | share of the chord | the point of every airfoil on the blade's axis, about which the blade is twisted, 0 the leading edge, 1 the trailing edge; left out: 0.25 |
 | `trailing_edge` |  | of every airfoil: `standard` (left out), `sharp`, or `custom` with `thickness`, the same at every station |
 | `tip` |  | how the blade ends; left out: `flat` |
+| `least_thickness` | length | the blade is nowhere thinner, its trailing edge and its tip included, but in its round nose (for a printed blade); left out: as thin as its sections |
 | `transition` |  | the blade growing towards the hub: `length` from the hub's surface, `growth_ratio` 1 to 3 the size there |
 | `blend_radius` | length | rounds the edges between the hub and the blades of one joined solid; with half the root's height along the shaft it must be less than half the hub's length |
 | `output` |  | `joined` (left out), `separate` or `single_blade` |
@@ -105,10 +107,12 @@ A **station**:
 | `id` |  | `s1`, `s2`, …: what the station's parameters are named after (`stations[s4].chord`). It stays through every edit; a station sent without one gets the next free number |
 | `name` |  | what messages and the panel call it |
 | `radius` or `radius_ratio` | length, or share of the outer radius | from the shaft's axis: one of the two. A share moves with the diameter, a radius stays |
-| `section` |  | `circle` with `diameter`; `ellipse` with `chord` and `thickness`; `airfoil` with `chord` and optionally a `profile` of its own |
+| `section` |  | `circle` with `diameter`; `ellipse` with `chord` and `thickness`; `airfoil` with `chord` and optionally a `profile` of its own; `plate` with `chord`, `thickness` and optionally `camber_ratio` (left out: flat) at `camber_position_ratio` of the chord (left out: 0.5) |
 | `blade_angle` | angle | without a `pitch`, of every station that is not a circle; less than 90° either way |
+| `sweep` | length | how far the section lies behind the blade's straight axis in the plane of rotation, against the way the blade moves; negative: ahead. Left out: 0 |
+| `lean` | length | how far it lies along the shaft, the way the propeller pulls; negative: the other way. Left out: 0 |
 
-Circles come first, at the root, and the last station is an airfoil. The station with the longest chord may be anywhere, with narrower ones outside it. Every number is a value (a number, an expression or a parameter) and becomes a dimension of the feature, the count and the ratios too, which also take a [percentage](../topics/ratios-in-percent.md).
+Circles come first, at the root, and the last station is an airfoil or a plate. The station with the longest chord may be anywhere, with narrower ones outside it. Every number is a value (a number, an expression or a parameter) and becomes a dimension of the feature, the count and the ratios too, which also take a [percentage](../topics/ratios-in-percent.md).
 
 ### The propeller's axes and signs
 
@@ -119,6 +123,10 @@ Drawn in the user guide, Propeller.
 - **The blade angle** lies between the section's chord and the plane of rotation. Positive has the leading edge ahead, on the side it pulls to.
 - **Sections** are flat and square to the blade's axis, which goes from the shaft's axis through the middle of each round section and through each airfoil at `twist_axis_ratio`.
 
+### A wind turbine from Propeller
+
+`"used_as": "wind_turbine"` makes the rotor that the wind turns from the same values. The wind comes from where the plane's normal points to and blows against it, for both rotations; `rotation` is seen from behind, looking into the wind. A positive blade angle, and a `pitch`, turn the leading edge into the wind, as on every wind turbine: about 0 to 5° at the tip and 20 to 30° near the hub. Only the airfoils' and plates' camber is turned over, so that the blades bulge away from the wind; a profile is given as for a propeller, with its camber positive. The faces keep their names, `blade<n>_upper` on the normal's side, so what stands on them stays when the choice changes. A [wind turbine study](../topics/simulation-wind-turbine-performance.md) calculates it.
+
 ### The blade along the radius
 
 | Of the section at the radius `r` | Value |
@@ -127,15 +135,21 @@ Drawn in the user guide, Propeller.
 | its blade angle with a `pitch` P | `atan(P / (2 π r))` |
 | its blade angle without one | the same kind of cubic through the stations' angles |
 | its angle in a round shank | constant up to the last circle, then turning steadily more until the first station that is not round, where it follows the line above |
+| its `sweep` and its `lean` | the same kind of cubic through the stations' values, 0 at a station without; inside the first and outside the last station straight on |
 | its shape | from one station's section to the next one's by `3 t² − 2 t³` over the way `t` between them, on a chord of 1, leading edge to leading edge and trailing edge to trailing edge |
 
 A circle and an ellipse have their upper and lower surfaces meet in the leading edge, as an airfoil does, and end in a small arc, 1 % of the way round, where the airfoils' trailing edge is not sharp. So the blade's surfaces need no matching from the root to the tip, and a shank between two equal circles stays a round cylinder. The round shank, out to the last of the circles and ellipses the stations begin with, has faces of its own, which run smoothly into the airfoils' ones.
+
+**A plate** is as thick all along and between two stations of the same thickness, whatever their chords are; its nose is round and its trailing edge cut off square, so it takes no `sharp` trailing edge beside it. It is at most 40 % of its chord thick, and its `camber_ratio` goes up to 0.5.
+
+**A least thickness** adds a plate of that thickness to every airfoil, along its mean line: half the thickness is `(a⁴ + b⁴)^¼` of the airfoil's `a` and the plate's `b`, so an airfoil twice as thick gets 1.5 % thicker, and one that is thinner becomes the plate. It is refused with a sharp trailing edge, with a tip that ends in a point, with a thinner round station and where the chord is less than 2.5 times as long.
 
 **The tip** is part of the blade within the diameter, not a station:
 
 | `tip` | Shape |
 |---|---|
 | `flat` | square to the blade's axis |
+| `cylindrical` | on the cylinder of the diameter about the shaft's axis: the gap to a round duct is the same along the whole tip |
 | `rounded`, `length` | square with rounded corners, less than half the chord there |
 | `elliptical`, `length` | half an ellipse, to a point |
 | `raked`, `length`, `rake_angle`, `end_chord_ratio` | turning back towards the trailing edge, by the angle at its end (at most 75°), with 5 to 100 % of the chord left |
@@ -146,7 +160,7 @@ A circle and an ellipse have their upper and lower surfaces meet in the leading 
 ### The propeller's bodies and faces
 
 - **Bodies**: the hub, or the one joined solid, is the feature's body 0 (`F1.b0`), and the blade `n` its body `n` (`F1.b2`), in all three outputs. Another blade count keeps the hub and the blades that are still there. Until they are renamed they are `Propeller`, `Hub`, `Blade 1`, ….
-- **Faces**: `<feature>:hub`, `hub_front` (the side it pulls to), `hub_back`, `bore`, and of the blade `n` `blade<n>_upper`, `blade<n>_lower`, `blade<n>_trailing_edge` (none when it is sharp), `blade<n>_tip` (none when it ends in a point) and, of a separate blade, `blade<n>_root`. Those of its round shank are `blade<n>_shank_upper`, `blade<n>_shank_lower` and `blade<n>_shank_trailing_edge`; there are none when the stations begin with an airfoil.
+- **Faces**: `<feature>:hub`, `hub_front` (the side it pulls to), `hub_back`, `bore`, and of the blade `n` `blade<n>_upper`, `blade<n>_lower`, `blade<n>_trailing_edge` (none when it is sharp), `blade<n>_tip` (none when it ends in a point; round when it is `cylindrical`) and, of a separate blade, `blade<n>_root`. Those of its round shank are `blade<n>_shank_upper`, `blade<n>_shank_lower` and `blade<n>_shank_trailing_edge`; there are none when the stations begin with an airfoil.
 - **Accuracy**: the surfaces are within 0.000 005 of the longest chord of the sections above; the airfoils' curves as in a [wing](../topics/wing-a-solid-panel-from-two-airfoils.md#the-wings-faces-and-accuracy).
 - **Checked**: each blade is one closed solid of exactly those faces with the volume of its sections, and the joined propeller one solid, or the feature fails.
 
@@ -165,9 +179,10 @@ With `"preview": true` instead of `uid` it is of the previewed definition, whose
 | Field | Meaning |
 |---|---|
 | `blades`, `rotation`, `diameter`, `hub_diameter`, `hub_length`, `bore_diameter`, `spacing_deg` | as defined (mm), the angle between two blades |
-| `center`, `axis`, `blade_direction`, `motion` | the middle of the hub, the way it pulls, along the first blade, and the way that blade moves |
+| `used_as`, `wind_direction` | only of a wind turbine: that it is one, and where the wind blows to |
+| `center`, `axis`, `blade_direction`, `motion` | the middle of the hub, the way it pulls (of a wind turbine: where the wind comes from), along the first blade, and the way that blade moves |
 | `root`, `tip`, `tip_start_radius` | where the first blade's axis leaves the hub and ends, and where its tip starts |
-| `widest`, `sections` | a section: `radius`, `radius_ratio`, `chord`, `thickness`, `blade_angle_deg`; the longest chord's, and those at `radii` |
+| `widest`, `sections` | a section: `radius`, `radius_ratio`, `chord`, `thickness`, `blade_angle_deg`, and `sweep` and `lean` where they are not 0; the longest chord's, and those at `radii` |
 | `stations` | the same of each station with its `id`, `name`, `center`, `leading_edge`, `trailing_edge` and `outline`, points in the component's coordinates |
 | `uid`, `name`, `status`, `error` | the feature |
 
@@ -184,8 +199,8 @@ Each is one undo step, and the other stations keep their ids, names and paramete
 
 | Command | Fields | Result |
 |---|---|---|
-| `add_propeller_station` | `station` as in the definition; what it leaves out of `section` and `blade_angle` is what the blade has at its radius, or what the station `like` has, as values of its own | `station` (its id), `index`, `parameters` |
-| `edit_propeller_station` | `station` (an id), `changes`: `name`, `radius` or `radius_ratio` (one takes the other's place), `section` (its fields that change, or a whole one of another type), `blade_angle`; null takes a field away | `parameters` |
+| `add_propeller_station` | `station` as in the definition; what it leaves out of `section` (with its `sweep` and `lean`) and `blade_angle` is what the blade has at its radius, or what the station `like` has, as values of its own | `station` (its id), `index`, `parameters` |
+| `edit_propeller_station` | `station` (an id), `changes`: `name`, `radius` or `radius_ratio` (one takes the other's place), `section` (its fields that change, or a whole one of another type), `blade_angle`, `sweep`, `lean`; null takes a field away | `parameters` |
 | `remove_propeller_stations` | `stations`, ids | `parameters` |
 
 ### A propeller in a propeller study

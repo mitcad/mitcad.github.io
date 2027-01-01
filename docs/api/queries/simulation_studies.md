@@ -34,3 +34,5 @@ each study in its file form, with `body_names`; a study this version of MitCad c
 - [Simulation: vibration](../topics/simulation-vibration.md)
 - [Simulation: drop](../topics/simulation-drop.md)
 - [Simulation: whose results they are](../topics/simulation-whose-results-they-are.md)
+- [Simulation: wind turbine performance](../topics/simulation-wind-turbine-performance.md)
+- [Simulation: fan performance](../topics/simulation-fan-performance.md)

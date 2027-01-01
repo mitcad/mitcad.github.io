@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.99.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.100.0</span></header>
 <main>
 <h1 id="drafting_region_boolean"><code>drafting_region_boolean</code></h1>
 <p>Unites, subtracts or intersects regions, one undo step, also regions that touch or overlap along edges: the result goes into the first region of handles (its handle and properties), the others are erased. union and intersect take two regions or more; subtract takes the regions to subtract from in handles and those to take away in subtract. Another entity, a region whose shape MitCad cannot read and an empty result are refused, nothing changed.</p>
@@ -55,6 +55,6 @@
 <p><code>union</code> (two regions or more in <code>handles</code>), <code>intersect</code> (likewise) or <code>subtract</code> (<code>handles</code> the regions to subtract from, <code>subtract</code> those to take away). The regions' curves are cut where they meet into a graph of pieces (the hatch boundary's, pieces lying on each other made one); each half piece is told whether the result lies on its left (a region's own edge by its direction, any other piece by whether its middle lies in the region), and the half pieces with the result on their left only make the result's loops, pieces of one curve joined again. Regions touching or overlapping along edges combine so. The result goes into the first region of <code>handles</code> (its handle, properties and place in the draw order); the others are erased. One undo step (<code>Subtract in Drawing1</code>). Refused in words, nothing changed: another entity (<code>Only regions can be combined.</code>), a region whose body was not read, an empty result (<code>The regions have no area in common: nothing is left.</code>, <code>Nothing is left: the regions taken away cover the regions to subtract from.</code>). Answer: <code>drawing</code>, <code>handle</code>, <code>area</code>.</p>
 <p><strong>On the command line</strong> (<code>drafting_command_line</code>): <strong>Boundary</strong> (<code>boundary</code>, <code>BO</code>) asks <code>Pick an internal point</code> with the options <code>Object type</code> (<code>Polyline</code>, <code>Region</code>) and <code>Islands</code> (<code>Island detection</code>: <code>Detect</code>, <code>Ignore</code>), a point each run's objects, Enter ends, the note <code>Boundary made 2 regions.</code>; <strong>Region</strong> (<code>region</code>, <code>REG</code>) asks <code>Select objects</code>, the note <code>2 regions made. 1 object forms no closed loop.</code>; <strong>Union</strong> (<code>union</code>, <code>UNI</code>) and <strong>Intersect</strong> (<code>intersect</code>, <code>IN</code>) ask <code>Select regions</code>; <strong>Subtract</strong> (<code>subtract</code>, <code>SU</code>) asks <code>Select regions to subtract from</code>, then <code>Select regions to subtract</code>. Explode takes regions; Area's Object asks <code>Select a circle, an ellipse, a polyline, a spline, a hatch or a region</code>.</p>
 </main>
-<footer>Generated from the sources of MitCad 0.99.0.</footer>
+<footer>Generated from the sources of MitCad 0.100.0.</footer>
 </body>
 </html>

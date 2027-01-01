@@ -38,4 +38,5 @@ feature, feature_name, bodies, names, component.
 - [Feature definitions › base](../topics/feature-definitions.md#base)
 - [Commands › paste_bodies](../topics/commands.md#paste_bodies)
 - [Queries › copy_bodies](../topics/queries.md#copy_bodies)
+- [Components copied into another design](../topics/components-copied-into-another-design.md)
 - [Appearances that follow a feature's faces › Filament materials of single faces](../topics/appearances-that-follow-a-features-faces.md#filament-materials-of-single-faces)

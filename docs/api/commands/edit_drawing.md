@@ -9,6 +9,7 @@ A command of [Drawings in the design](../topics/drawings-in-the-design.md). Run 
 | Field | Type | Unit | Default | Required | Description |
 |---|---|---|---|---|---|
 | `drawing` | string |  |  | yes | The drawing: its id (D1) or name |
+| `alternate_units` | one of `fractional_inches`, `feet_inches`, `mm`, `cm`, `m`, `in`, `ft`, `null` | mm |  | no | Alternate Units: the length every linear, aligned, ordinate, radius and diameter dimension of the drawing without its own format.alternate_units writes again after its own (25.4 mm / 1 in); null: off |
 | `center_dimension_text` | boolean |  |  | no | Center Dimension Text: while Snap to Grid is on, a linear dimension placed, dragged or re-attached on the grid keeps its text in the middle between its extension lines, the middle of its line on the grid |
 | `center_pattern` | one of `continuous`, `dashed`, `chain`, `phantom`, `null` |  |  | no | The pattern of its center marks and centerlines added by hand without their own; null: long dash dotted (a small circle's cross continuous) |
 | `center_reach` | number or null | mm |  | no | How much further every end of its center marks and centerlines added by hand reaches, paper mm, -100 to 100, added to each one's own; null: 0; null sets it back to its default |
@@ -76,6 +77,7 @@ On a cut sheet ([Cut sheets](../topics/cut-sheets.md)) the generic commands work
 - [Snap to Grid](../topics/snap-to-grid.md)
 - [Snap to Grid › Labels and letters moved](../topics/snap-to-grid.md#labels-and-letters-moved)
 - [Annotations on drawing views › Dimensions › Linear and ordinate dimensions](../topics/annotations-on-drawing-views.md#linear-and-ordinate-dimensions)
+- [Annotations on drawing views › Dimensions › A dimension's value](../topics/annotations-on-drawing-views.md#a-dimensions-value)
 - [Weld symbols on drawing views](../topics/weld-symbols-on-drawing-views.md)
 - [Drawing settings that annotations follow](../topics/drawing-settings-that-annotations-follow.md)
 - [Centered dimension text on the grid](../topics/centered-dimension-text-on-the-grid.md)

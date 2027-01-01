@@ -2,12 +2,13 @@
 
 A 3-axis operation (the others in [CAM: 3-axis operations](../topics/cam-3-axis-operations.md), whose bodies, boundary and refusals it shares) that finishes shallow and steep surfaces in one go: loops or parallel passes on the shallow ones, passes of constant height round the steep ones.
 
-`{"type": "slope_finish", "areas", "slope", "overlap", "exclude_flats", "slope_from", "slope_to", "cusp", "order", "by_depth", "spiral_steep", "shallow", "spiral_shallow", "angle", "both_ways", "no_engagement_feed", "avoid_clearance"}`:
+`{"type": "slope_finish", "areas", "slope", "overlap", "exclude_flats", "contact_only", "slope_from", "slope_to", "cusp", "order", "by_depth", "spiral_steep", "shallow", "spiral_shallow", "angle", "both_ways", "no_engagement_feed", "avoid_clearance"}`:
 
 - `areas`: `both` (when left out), `steep` or `shallow`: only that kind of surface is cut.
 - `slope`: the angle between shallow and steep (degrees from the horizontal, 5 to 85); 30 when left out. A face at just this angle goes one way as a whole.
-- `overlap` (a length along the surface): how far each kind of pass runs on past the border; three stepovers when left out.
+- `overlap` (a length along the surface): how far the passes run on past the border; three stepovers when left out. The levels do not run on over the top of a wall, but with `areas` `"steep"`.
 - `exclude_flats`: true leaves the level floors to Horizontal Finishing, and a note on the operation says so; left out they are cut too.
+- `contact_only`: true ends the passes at a sharp edge with nothing to cut behind it: the boundary runs along the edge, or the face behind it is left out (`exclude_flats`, `slope_from`, `slope_to`). The edge itself is still finished. Left out the passes roll on over the edge as far as the boundary and the `overlap` let them, as in designs from before.
 - `slope_from`, `slope_to`: only surfaces this steep are cut (degrees from the horizontal); 0 and 90 when left out. Refused unless the first is less than the second.
 - `cusp` (a length): how high the ridges between the passes may be; 0.005 mm when left out. It gives the operation's `stepover` and `depths.step_down` (0.346 and 0.3 mm with a 6 mm ball); each of them set is taken as set. The levels keep to it on walls of 60 degrees and more; from the split angle up to there their ridges are higher, up to three times at 30 degrees.
 - `order`: `top_first` (when left out) cuts the walls and the shallow areas by their highest points, `steep_first` all the walls first, `shallow_first` the shallow areas first.

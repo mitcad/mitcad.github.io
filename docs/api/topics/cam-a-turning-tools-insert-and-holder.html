@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.99.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.100.0</span></header>
 <main>
 <h1 id="cam-a-turning-tools-insert-and-holder">CAM: a turning tool's insert and holder</h1>
 <p>A turning tool or boring bar (<code>cam_tool_put</code>'s <code>shape</code> <code>turning</code> or <code>boring</code>) may keep its insert and holder. The tool takes <code>insert</code>: <code>{insert, holder, tip_angle, approach_angle, hand}</code>, each optional:</p>
@@ -20,6 +20,6 @@
 <p>The tool as kept has <code>insert</code>: <code>{insert, holder}</code> (the codes normalised, left out when there are none), <code>tip_angle</code>, <code>approach_angle</code>, <code>hand</code>, <code>edge_length</code> (mm, for the picture) and <code>typed</code>: what was given over the codes, <code>{tip_angle, approach_angle, hand, nose_radius}</code>, left out when nothing was. <code>typed</code> is what the tool editor fills its fields from, so that a tool opened again and saved shows and keeps the same values, and leaving a typed value out goes back to the code's. The field is written in tools and design files only when there is an insert; tools without one are read and written without it.</p>
 <p>The back angle (180 − approach − tip, degrees) is the steepest wall falling towards the chuck the tool can follow down without its trailing edge cutting the wall behind it (<a href="../topics/cam-turning-into-undercuts.html">CAM: turning into undercuts</a>): CNMG 120408 in a PCLNR 2525 M12 has a back angle of 5° and a nose radius of 0.8 mm; a VBMT 160404 in an SVJBR 52°. <code>cam_tool_shape</code> gives the back angle, the codes as read and the outline (<a href="../topics/cam-tool-shapes-holders-and-fixtures.html">CAM: tool shapes, holders and fixtures</a>). The Machines and Tools window's Add Tool… and Edit Tool… show the codes, the typed angles and hand, the back angle and the picture for these two kinds, asking <code>cam_tool_shape</code> as the fields change (<code>askTool</code>).</p>
 </main>
-<footer>Generated from the sources of MitCad 0.99.0.</footer>
+<footer>Generated from the sources of MitCad 0.100.0.</footer>
 </body>
 </html>

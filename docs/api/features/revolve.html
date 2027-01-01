@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.99.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.100.0</span></header>
 <main>
 <h1 id="revolve"><code>revolve</code></h1>
 <p>A revolution: profiles turned about an axis into a solid (or, with <code>surface</code>, into walls without caps), joined to, cut from or intersected with bodies, or made a new body.</p>
@@ -77,6 +77,6 @@
 <li><code>sheet_walls</code> (optional, only with <code>cut</code>): <code>square</code> or <code>cutter</code>, the walls a cut leaves in a folded sheet's material, as an Extrude cut's (<a href="../topics/feature-definitions.html#an-extrude-cuts-walls-in-sheet-metal">An Extrude cut's walls in sheet metal</a>; across a bend <em>Sheet Walls of Hole and Revolve cuts</em> in sheet-metal.md); another operation with it is refused (<code>only a cut chooses the walls it leaves in sheet metal</code>).</li></ul>
 <p>The profile may touch the axis. Regions that touch are united into one face before the turn, so two parts of one surface that their shared edge would cut in two stay one face. A profile that straddles the axis line (an imported one: an edge on the axis with a part beyond it) is parted at the line and each part turns on its own side, for a turn of less than half a turn, and up to an object: each part turns up to the object (a plane through the axis is reached by the parts on both sides after the same angle) and the parts are fused. A part that reaches the object only after half a turn or more, and a turn of half a turn or more, would make the parts overlap: refused, saying how far the profile reaches past the axis (<code>a profile reaches 5 mm past the revolve axis; it can only turn less than half a turn</code>, up to an object <code>…, and the turn up to the object is half a turn or more</code>). An axis that passes through a profile is refused, and so is an axis square to the sketch plane, about which a profile turns within its own plane and sweeps no volume (<code>the revolve axis is square to the plane of profile &lt;region&gt;</code>). Faces are named as an extrusion's (a face across two regions carries both their segments' names); a full turn has no caps. An edit that gives a revolution a second angle (Two Sides, Symmetric) or takes it away swaps <code>start(</code> and <code>end(</code> of its cap names in what refers to them, as an extrusion's edit between one side and two does (<a href="../topics/feature-definitions.html#extrudes-faces">Extrude's faces</a>). A pattern's copy of a revolution of body edges is the moved tool.</p>
 </main>
-<footer>Generated from the sources of MitCad 0.99.0.</footer>
+<footer>Generated from the sources of MitCad 0.100.0.</footer>
 </body>
 </html>

@@ -64,6 +64,8 @@ What bodies are made of. A material is an object:
 | `wood_balsa` | Wood - Balsa | 0.16 | `wood_birch` |
 | `wood_spruce` | Wood - Spruce | 0.45 | `wood_pine` |
 
+The appearance is the default. The metals whose look is a steel's, `aluminum_anodized`, `brass_polished` or `copper` offer that metal's other looks beside it ([Built-in metal finishes](../topics/appearances.md#built-in-metal-finishes)), so `brass` lists `brass_polished`, `brass_bead_blasted`, `brass_milled`, `brass_turned` and `brass_engine_turned`.
+
 . Each has the `properties` and the `reference` of an entry: `steel` ASTM A36's (`carbonsteel/astm_a36/default`), `stainless_steel` AISI 304's, `cast_iron` gray iron G2500's, `aluminum` 6061-T6's, `titanium` Ti-6Al-4V's (its density too) and the plastics the dataset's printing materials'; `steel_4140`, `stainless_316` and `aluminum_7075` AISI 4140's (annealed), AISI 316's and 7075-T6's; `copper`, `brass`, `glass`, `water`, `resin_standard`, `steel_1040`, `pom`, `carbon_fiber`, `wood_balsa` and `wood_spruce` (typical densities) MitCad's own entries of their ids (values from public sources). A value no source gives is not given (material-files.md, "The built-in materials' values"). The plastics have a `filament_type` (`ABS`, `PLA`, `PA`, `PC`), which makes them FDM plastics. Their ids hold `_`, which no library item's id (a slug of its name) and no design's own (`custom1`) does; a design's own material of one of their names (made from the dataset) opens unchanged and keeps changing under its name, while a new one of such a name is refused as for any built-in one.
 
 ## Material classes

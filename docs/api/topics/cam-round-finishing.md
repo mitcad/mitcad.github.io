@@ -10,7 +10,7 @@ A 3-axis operation (the others in [CAM: 3-axis operations](../topics/cam-3-axis-
 - `stepover_radius` (a length, more than 0; radial): how far from the center the radii are the stepover apart.
 - `slope`: cut only where the surface is at most this steep (degrees from the horizontal); every slope when left out.
 
-The operation's `stepover` is a tenth of the diameter when left out, `direction` is climb or conventional (climb: the material not finished yet on the right of the travel), `depths.bottom` the lowest the tool goes where nothing is under it; `depths.step_down` is not used. Radial passes are all cut the same way, so the tool goes up to the retract height between them. The tool: a flat, ball or bull nose end mill. A center whose point moves marks the toolpath out of date.
+The operation's `stepover` is a tenth of the diameter when left out, `direction` is climb or conventional (climb: the material not finished yet on the right of the travel), `depths.bottom` the lowest the tool goes where nothing is under it; `depths.step_down` is not used. Radial passes are all cut the same way, so the tool goes up to the retract height between them. The tool: a flat, ball or bull nose end mill or a tapered mill with a ball tip (its default stepover a tenth of the tip). A center whose point moves marks the toolpath out of date.
 
 ```json
 {"cmd": "cam_operation_add", "setup": 1, "operation": {"kind": {"type": "round_finish", "pattern": "radial", "center": {"kind": "point", "at": {"sketch": "F3", "point": "p1"}}}, "tool": 3, "stepover": 0.4, "inputs": [{"kind": "face", "body": "F2.b0", "face": "F2:end(r1)"}]}}

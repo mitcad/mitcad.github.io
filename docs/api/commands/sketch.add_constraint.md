@@ -82,6 +82,6 @@ Notes: adds the constraint; the result's `constraints` has its id; undo step `Ad
 - [Adding constraints and dimensions › Inactive constraints and dimensions](../topics/adding-constraints-and-dimensions.md#inactive-constraints-and-dimensions)
 - [Kinds of sketch constraints › Coincident of a point and a round curve](../topics/kinds-of-sketch-constraints.md#coincident-of-a-point-and-a-round-curve)
 - [Kinds of sketch constraints › Tangent of a line and an ellipse](../topics/kinds-of-sketch-constraints.md#tangent-of-a-line-and-an-ellipse)
+- [Kinds of sketch constraints › Tangent at a point inside a spline](../topics/kinds-of-sketch-constraints.md#tangent-at-a-point-inside-a-spline)
 - [Kinds of sketch constraints › Symmetry of circles with fixed radii](../topics/kinds-of-sketch-constraints.md#symmetry-of-circles-with-fixed-radii)
 - [Kinds of sketch constraints › Symmetry about a center point](../topics/kinds-of-sketch-constraints.md#symmetry-about-a-center-point)
-- [Kinds of sketch constraints › Constraints on control polygon segments](../topics/kinds-of-sketch-constraints.md#constraints-on-control-polygon-segments)

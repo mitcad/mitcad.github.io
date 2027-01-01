@@ -7,10 +7,10 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header><a href="index.html">MitCad API reference</a> <span class="version">0.99.0</span></header>
+<header><a href="index.html">MitCad API reference</a> <span class="version">0.100.0</span></header>
 <main>
 <h1 id="mitcad-api-reference">MitCad API reference</h1>
-<p>The model API of MitCad 0.99.0: the commands and queries that scripts, <code>mitcad-cli</code> and MCP clients send as JSON, and the feature types they define. Start with the <a href="overview.html">overview</a>.</p>
+<p>The model API of MitCad 0.100.0: the commands and queries that scripts, <code>mitcad-cli</code> and MCP clients send as JSON, and the feature types they define. Start with the <a href="overview.html">overview</a>.</p>
 <p><input id="search" type="search" placeholder="Search commands, queries, feature types and topics" aria-label="Search"></p>
 <ul id="results"></ul>
 <div id="lists">
@@ -89,9 +89,10 @@
 <li><a href="commands/clear_face_appearances.html"><code>clear_face_appearances</code></a>: Takes every face appearance of a body away.</li></ul>
 <h3 id="visibility-and-display--display-size-of-planes-and-axes">Visibility and display › Display size of planes and axes</h3>
 <ul>
-<li><a href="commands/set_datum_display_size.html"><code>set_datum_display_size</code></a>: How large a construction plane (its square's side) or axis (its line) is drawn; only the drawing changes.</li></ul>
+<li><a href="commands/set_datum_display_size.html"><code>set_datum_display_size</code></a>: How large a construction plane (its square's side, or its width and height) or axis (its line) is drawn; only the drawing changes.</li></ul>
 <h3 id="feature-definitions--construction_plane-construction_axis-construction_point--display-size-and-keep-screen-size">Feature definitions › construction_plane, construction_axis, construction_point › Display size and Keep Screen Size</h3>
 <ul>
+<li><a href="commands/set_datum_display_offset.html"><code>set_datum_display_offset</code></a>: Moves a construction plane's drawing within its plane; only the drawing changes.</li>
 <li><a href="commands/set_datum_screen_size.html"><code>set_datum_screen_size</code></a>: Draws a construction plane or axis at a size on the screen whatever the zoom (on), or in millimeters again (off); only the drawing changes, its display size is kept.</li></ul>
 <h3 id="acknowledged-warnings">Acknowledged warnings</h3>
 <ul>
@@ -120,6 +121,9 @@
 <h3 id="commands--remove_flat_pattern">Commands › remove_flat_pattern</h3>
 <ul>
 <li><a href="commands/remove_flat_pattern.html"><code>remove_flat_pattern</code></a>: Removes a body's Flat Pattern.</li></ul>
+<h3 id="remove-component-remove_component">Remove Component: remove_component</h3>
+<ul>
+<li><a href="commands/remove_component.html"><code>remove_component</code></a>: Ends one placement of a component (with all placed below it) at the timeline marker, by a remove_component feature in the root: from there on it is in no tree, view, count or pick, while the…</li></ul>
 <h3 id="moving-items-between-components--moving-an-occurrence-to-another-parent">Moving items between components › Moving an occurrence to another parent</h3>
 <ul>
 <li><a href="commands/reparent_occurrence.html"><code>reparent_occurrence</code></a>: Moves an occurrence (and others of the same parent) under another parent, staying where it is in space.</li></ul>
@@ -175,7 +179,7 @@
 <li><a href="commands/sketch.edit_text.html"><code>sketch.edit_text</code></a>: Changes a text; the fields left out stay.</li>
 <li><a href="commands/sketch.add_constraint.html"><code>sketch.add_constraint</code></a>: Adds a constraint; a coincident between two curves' end points merges them into one point.</li>
 <li><a href="commands/sketch.add_dimension.html"><code>sketch.add_dimension</code></a>: Adds a dimension, driving (with a parameter) or driven.</li>
-<li><a href="commands/sketch.set_dimension.html"><code>sketch.set_dimension</code></a>: Changes a dimension's value; a driven one becomes driving.</li>
+<li><a href="commands/sketch.set_dimension.html"><code>sketch.set_dimension</code></a>: Changes a dimension's value (a driven one becomes driving), its tolerance, or both; give at least one.</li>
 <li><a href="commands/sketch.set_driven.html"><code>sketch.set_driven</code></a>: Makes a dimension driven or driving.</li>
 <li><a href="commands/sketch.set_signed.html"><code>sketch.set_signed</code></a>: Kept for older scripts: every horizontal and vertical distance keeps its direction, so this leaves the dimension and its point as they are; another dimension type is refused.</li>
 <li><a href="commands/sketch.set_diameter.html"><code>sketch.set_diameter</code></a>: Makes a radius dimension a diameter or a diameter a radius, in place; what uses its parameter keeps its value.</li>
@@ -195,7 +199,7 @@
 <li><a href="commands/sketch.rectangular_pattern.html"><code>sketch.rectangular_pattern</code></a>: Copies in rows and columns.</li>
 <li><a href="commands/sketch.edit_pattern.html"><code>sketch.edit_pattern</code></a>: Changes a pattern; the copies follow.</li>
 <li><a href="commands/sketch.edit_offset.html"><code>sketch.edit_offset</code></a>: Changes an offset's distance, side or corners; of an offset to both sides, both sides; its direction turns an offset to one side into a pair and back.</li>
-<li><a href="commands/sketch.project.html"><code>sketch.project</code></a>: Projects edges, faces, vertices or another sketch's geometry into the sketch as fixed reference entities.</li>
+<li><a href="commands/sketch.project.html"><code>sketch.project</code></a>: Projects edges, faces, vertices, a whole body's outline (body without source) or another sketch's geometry into the sketch as fixed reference entities.</li>
 <li><a href="commands/sketch.set_dimension_text.html"><code>sketch.set_dimension_text</code></a>: Where a dimension's value is shown.</li>
 <li><a href="commands/sketch.clean_up_projections.html"><code>sketch.clean_up_projections</code></a>: Removes duplicate and overlapping projected curves.</li>
 <li><a href="commands/sketch.clean_up_stale_projections.html"><code>sketch.clean_up_stale_projections</code></a>: Removes or trims projected curves that no longer match their source.</li>
@@ -330,7 +334,7 @@
 <h3 id="drawing-annotations-commands-and-queries--delete_drawing_annotation">Drawing annotations' commands and queries › <code>delete_drawing_annotation</code></h3>
 <ul>
 <li><a href="commands/delete_drawing_annotation.html"><code>delete_drawing_annotation</code></a>: Deletes annotations (one, or several at once).</li></ul>
-<h3 id="drawing-templates-and-revisions">Drawing templates and revisions</h3>
+<h3 id="drawing-templates-and-revisions--the-component-a-sheet-shows">Drawing templates and revisions › The component a sheet shows</h3>
 <ul>
 <li><a href="commands/add_drawing_revision.html"><code>add_drawing_revision</code></a>: Adds a revision to a drawing's revision table.</li>
 <li><a href="commands/edit_drawing_revision.html"><code>edit_drawing_revision</code></a>: Changes a revision; what is given changes.</li>
@@ -544,7 +548,7 @@
 <li><a href="commands/form.set_cage.html"><code>form.set_cage</code></a>: Replaces the cage whole (an editor's own edit, an import), keeping the earlier cage's next ids; undo step Edit Cage in &lt;Form&gt;.</li></ul>
 <h3 id="form-one-edit-that-turns-and-moves">Form: one edit that turns and moves</h3>
 <ul>
-<li><a href="commands/form.transform.html"><code>form.transform</code></a>: Turns cage vertices, edges and faces about x, then y, then z through a point, then moves them, as one edit (Edit Form's Transform).</li></ul>
+<li><a href="commands/form.transform.html"><code>form.transform</code></a>: Scales cage vertices, edges and faces along x, y and z about a point, then turns them about x, then y, then z through it, then moves them, as one edit (Edit Form's Transform).</li></ul>
 <h3 id="form-an-edge-or-loop-slid">Form: an edge or loop slid</h3>
 <ul>
 <li><a href="commands/form.slide.html"><code>form.slide</code></a>: Slides a cage edge, or a chain or loop of edges that meet, over the faces beside it: each vertex goes that part of the way along its own edge leading away on the chosen side, so a loop on a curved…</li></ul>
@@ -587,7 +591,8 @@
 <ul>
 <li><a href="commands/set_occurrence_folder.html"><code>set_occurrence_folder</code></a>: Lists an occurrence in a folder of its parent component's occurrences in the browser (organization only; a folder is a name the occurrences in it share, gone when none has it), or in no folder.</li>
 <li><a href="commands/rename_occurrence_folder.html"><code>rename_occurrence_folder</code></a>: Renames a folder of a component's occurrences in the browser: every occurrence in it takes the new name.</li>
-<li><a href="commands/rename_body_folder.html"><code>rename_body_folder</code></a>: Renames a folder of a component's Bodies folder in the browser: every body of the component in it takes the new name.</li></ul>
+<li><a href="commands/rename_body_folder.html"><code>rename_body_folder</code></a>: Renames a folder of a component's Bodies folder in the browser: every body of the component in it takes the new name.</li>
+<li><a href="commands/reorder_folder.html"><code>reorder_folder</code></a>: Moves a folder of a component in the browser (with <code>with</code>, several of the same list, in that order) to a place among the folders of its list; the design keeps the order.</li></ul>
 <h3 id="folders-of-sketches-and-construction">Folders of sketches and construction</h3>
 <ul>
 <li><a href="commands/set_sketch_folder.html"><code>set_sketch_folder</code></a>: Lists a sketch or 3D sketch in a folder of its component's Sketches folder in the browser (organization only; a folder is a name the sketches in it share, gone when none has it), or in the Sketches folder itself.</li>
@@ -800,6 +805,9 @@
 <h3 id="commands--paste_bodies">Commands › paste_bodies</h3>
 <ul>
 <li><a href="commands/paste_bodies.html"><code>paste_bodies</code></a>: Paste: bodies the copy_bodies query copied (from this design or another) as the bodies of one new base feature in the active component, at the timeline marker, each placed in the active component's…</li></ul>
+<h3 id="components-copied-into-another-design--paste_components">Components copied into another design › paste_components</h3>
+<ul>
+<li><a href="commands/paste_components.html"><code>paste_components</code></a>: Paste New of components the copy_components query copied from another design: independent copies in the active component, at the timeline marker, with their nested components, names, placements,…</li></ul>
 <h3 id="mount-component">Mount Component</h3>
 <ul>
 <li><a href="commands/build_mount_setup.html"><code>build_mount_setup</code></a>: Gives a component of the design its mount setup for Mount Component: the flat face it lies on and its mount holes, picked on its bodies, stored as mount:&lt;name&gt; joint origins of the component (a face…</li>
@@ -1041,6 +1049,9 @@
 <li><a href="commands/drafting_underlay_layer.html"><code>drafting_underlay_layer</code></a>: Turns a layer of a PDF underlay's page on or off, one undo step; the page's layers: drafting_images.</li>
 <li><a href="commands/drafting_detach_image.html"><code>drafting_detach_image</code></a>: Detaches an image file or a PDF page from a drawing's 2D drafting, one undo step: its definition and every image or underlay of it in the spaces and blocks go.</li>
 <li><a href="commands/drafting_image_settings.html"><code>drafting_image_settings</code></a>: Sets a drawing's image settings, one undo step: image_frame (IMAGEFRAME) 0 draws no frames, 1 frames shown and plotted, 2 shown and not plotted; underlay_snaps (PDFOSNAP) lets the object snaps find…</li></ul>
+<h3 id="2d-drafting--images-and-pdf-underlays--drafting_convert_pdf-drafting_pdf_conversion">2D drafting › Images and PDF underlays › <code>drafting_convert_pdf</code>, <code>drafting_pdf_conversion</code></h3>
+<ul>
+<li><a href="commands/drafting_convert_pdf.html"><code>drafting_convert_pdf</code></a>: Converts a PDF underlay of a drawing's 2D drafting to entities in its place, one undo step: what it shows of its page as lines, polylines (closed ones stay closed), solid hatches and texts, at its scale and rotation.</li></ul>
 <h3 id="2d-drafting--edit-spline--drafting_edit_spline">2D drafting › Edit Spline › <code>drafting_edit_spline</code></h3>
 <ul>
 <li><a href="commands/drafting_edit_spline.html"><code>drafting_edit_spline</code></a>: Makes one change of a 2D drafting spline (Edit Spline), one undo step.</li></ul>
@@ -1104,6 +1115,25 @@
 <h3 id="project-and-design-instructions">Project and Design Instructions</h3>
 <ul>
 <li><a href="commands/set_design_instructions.html"><code>set_design_instructions</code></a>: Sets the design's instructions for AI assistants (Markdown kept in the design file), or clears them with empty text.</li></ul>
+<h3 id="notebook">Notebook</h3>
+<ul>
+<li><a href="commands/add_page.html"><code>add_page</code></a>: Makes a page in a component's Notebook, one undo step.</li>
+<li><a href="commands/edit_page.html"><code>edit_page</code></a>: Changes a page's text, one undo step: give text (the whole page), find with replace, or append.</li>
+<li><a href="commands/rename_page.html"><code>rename_page</code></a>: Renames a page; every link to it follows in the same undo step.</li>
+<li><a href="commands/move_page.html"><code>move_page</code></a>: Moves a page to a folder and a place in the list.</li>
+<li><a href="commands/delete_page.html"><code>delete_page</code></a>: Deletes a page.</li>
+<li><a href="commands/pin_page.html"><code>pin_page</code></a>: Pins a page to the model, or takes its pin away with a null target.</li>
+<li><a href="commands/add_page_folder.html"><code>add_page_folder</code></a>: Makes a folder for pages.</li>
+<li><a href="commands/rename_page_folder.html"><code>rename_page_folder</code></a>: Renames or moves a folder with its pages.</li>
+<li><a href="commands/delete_page_folder.html"><code>delete_page_folder</code></a>: Deletes a folder with its pages.</li>
+<li><a href="commands/set_notebook_pins_visible.html"><code>set_notebook_pins_visible</code></a>: The eye of a component's Notebook: shows or hides its pins.</li>
+<li><a href="commands/add_named_place.html"><code>add_named_place</code></a>: Names a face, an edge, a vertex, a sketch's point or a free point, so that pages and people can speak of it.</li>
+<li><a href="commands/edit_named_place.html"><code>edit_named_place</code></a>: Renames a Named Place, names another place with it, or shows or hides its label.</li>
+<li><a href="commands/delete_named_place.html"><code>delete_named_place</code></a>: Deletes a Named Place; links to it are broken.</li>
+<li><a href="commands/add_component_todo.html"><code>add_component_todo</code></a>: Adds a to-do about a whole component, on its To-dos page; add_comment adds one about anything else.</li>
+<li><a href="commands/pin_todo_to_component.html"><code>pin_todo_to_component</code></a>: Makes a to-do about a whole component; retarget_comment makes it about anything else.</li>
+<li><a href="commands/add_notebook_file.html"><code>add_notebook_file</code></a>: Keeps a picture or another file with the pages, which show or link it by its name; edit_page's files does both in one step.</li>
+<li><a href="commands/delete_notebook_file.html"><code>delete_notebook_file</code></a>: Takes a picture or a file out of the design; links to it are broken.</li></ul>
 <h3 id="insert-sheet-parts">Insert Sheet Parts</h3>
 <ul>
 <li><a href="commands/sheet.parts_from_sketch.html"><code>sheet.parts_from_sketch</code></a>: Insert Sheet Parts: each chosen closed profile of a source sketch (an outline with its holes; a Face's profiles) becomes a sheet part in a component of its own, placed where the drawing has it: in it…</li></ul>
@@ -1146,8 +1176,8 @@
 <li><a href="commands/keep_simulation_result.html"><code>keep_simulation_result</code></a>: Keeps a flow study's present result under a name with the design: its numbers and curves, the values of the study's parameters and its settings, no mesh and no flow field.</li>
 <li><a href="commands/rename_simulation_result.html"><code>rename_simulation_result</code></a>: Gives a kept result of a flow study another name.</li>
 <li><a href="commands/delete_simulation_result.html"><code>delete_simulation_result</code></a>: Deletes a kept result of a flow study.</li>
-<li><a href="commands/use_simulation_values.html"><code>use_simulation_values</code></a>: Puts the parameters' values of a kept result, or of a step of the study's last range, back into the design.</li>
-<li><a href="commands/solve_simulation_range.html"><code>solve_simulation_range</code></a>: Solves a flow study over a range of one or two of the parameters it lists, on a copy of the design: the design, its undo history and the study's present result stay as they are.</li></ul>
+<li><a href="commands/use_simulation_values.html"><code>use_simulation_values</code></a>: Puts the parameters' values of a kept result, or of a step of the study's last range, back into the design, and the angle and the speed of a static study's Aircraft Loads into them.</li>
+<li><a href="commands/solve_simulation_range.html"><code>solve_simulation_range</code></a>: Solves a flow study or a static study over a range of one or two of the parameters it lists, for a static study also of the angle of attack or the speed of its Aircraft Loads (Air.angle, Air.speed…</li></ul>
 <h3 id="simulation-load-cases-forces-and-reactions">Simulation: load cases, forces and reactions</h3>
 <ul>
 <li><a href="commands/mesh_simulation_study.html"><code>mesh_simulation_study</code></a>: Meshes a simulation study's bodies without solving it, so that the mesh can be looked at first (simulation_mesh); solve_simulation_study then uses this mesh as long as the bodies, their places and…</li></ul>
@@ -1194,7 +1224,7 @@
 <ul>
 <li><a href="commands/add_propeller_station.html"><code>add_propeller_station</code></a>: Puts a station into a Propeller's blade, in its place from the hub outward, as one undo step; the other stations keep their ids and parameters.</li>
 <li><a href="commands/edit_propeller_station.html"><code>edit_propeller_station</code></a>: Changes fields of one station of a Propeller's blade as one undo step. changes takes the station's fields: name, radius or radius_ratio (one takes the other's place), section (its own fields that…</li>
-<li><a href="commands/remove_propeller_stations.html"><code>remove_propeller_stations</code></a>: Takes stations out of a Propeller's blade as one undo step; two or more must stay, the last one an airfoil.</li></ul>
+<li><a href="commands/remove_propeller_stations.html"><code>remove_propeller_stations</code></a>: Takes stations out of a Propeller's blade as one undo step; two or more must stay, the last one an airfoil or a curved plate.</li></ul>
 <h3 id="solids-that-are-plates-detect_sheet_parts-and-convert_sheet_parts">Solids that are plates: detect_sheet_parts and convert_sheet_parts</h3>
 <ul>
 <li><a href="commands/convert_sheet_parts.html"><code>convert_sheet_parts</code></a>: Convert Solids to Sheet Parts: a Convert to Sheet Metal step for each given solid that is a plate, in its own component, with that component's Sheet Rules of the same thickness or new ones that…</li></ul>
@@ -1208,6 +1238,9 @@
 <h3 id="all-welds-of-a-frame">All welds of a frame</h3>
 <ul>
 <li><a href="commands/build_weld_frame.html"><code>build_weld_frame</code></a>: Welds a frame at once: a Weld feature where two of its members, base, end and splice plates, gussets and end caps meet, a fillet in a corner and a groove where both end flush, in one folded timeline group.</li></ul>
+<h3 id="ends-trimmed-to-a-face">Ends trimmed to a face</h3>
+<ul>
+<li><a href="commands/build_trim.html"><code>build_trim</code></a>: Trims or extends the ends of several profiles cut to length to one flat face or plane, whatever angle each meets it at: a profile that passes the face is shortened, one that does not reach it…</li></ul>
 <h3 id="print-profiles--import-from-a-slicer">Print profiles › Import from a slicer</h3>
 <ul>
 <li><a href="commands/import_print_profile.html"><code>import_print_profile</code></a>: <code>import_print_profile</code> reads a slicer's settings, never its geometry:</li>
@@ -1565,6 +1598,7 @@
 <li><a href="queries/cam_operation_auto.html"><code>cam_operation_auto</code></a>: Gives the values a new or edited milling operation takes for its empty fields, such as its heights, bottom, step down, feeds and stepover, with where each comes from, without changing the design.</li>
 <li><a href="queries/cam_setup_sheet.html"><code>cam_setup_sheet</code></a>: Gives a setup's sheet for the operator as one HTML page to print, in the setup's program units: the parts, the setup's facts, the design's version, the program's code, the tools in load order, the…</li>
 <li><a href="queries/cam_setup_sheet_labels.html"><code>cam_setup_sheet_labels</code></a>: Lists the setup sheet's words in English, for translating them into the labels of a setup sheet, without changing the design.</li>
+<li><a href="queries/cam_sanity_check.html"><code>cam_sanity_check</code></a>: Checks a setup before its program is posted, as flags and one HTML page: toolpaths out of date or failed, unsuitable coolants, plunges into solid stock, stock left above the part, loose pieces,…</li>
 <li><a href="queries/cam_hole_plan.html"><code>cam_hole_plan</code></a>: Gives Make Hole Operations' plan for a milling setup: its holes in groups within the asked diameters, each with the drill picked for it (a tapped group its tap drill) and the operations that drill…</li>
 <li><a href="queries/cam_contour_outlines.html"><code>cam_contour_outlines</code></a>: Gives a new or edited 2D Contour's outlines, numbered as its flipped outlines count them, each closed one with an arrow halfway along it pointing to the side of the line the tool runs on and whether…</li>
 <li><a href="queries/cam_edge_chain.html"><code>cam_edge_chain</code></a>: Gives the loop of edges round the face beside an edge that is level with a CAM setup's work plane, in order from the edge: the whole outline one picked edge stands for.</li>
@@ -1572,9 +1606,11 @@
 <h3 id="cam-posts-machines-and-tool-libraries-1">CAM: posts, machines and tool libraries</h3>
 <ul>
 <li><a href="queries/cam_post.html"><code>cam_post</code></a>: Gives the G-code of a CAM setup in a machine's dialect and units.</li>
+<li><a href="queries/cam_post_split.html"><code>cam_post_split</code></a>: Plans one program per tool for a milling setup: each file's operations and the order the files run in.</li>
 <li><a href="queries/cam_machines.html"><code>cam_machines</code></a>: Lists the CAM machines with their tools and the setups that use them.</li>
 <li><a href="queries/cam_dialects.html"><code>cam_dialects</code></a>: Lists the G-code dialects a CAM setup can be posted in.</li>
-<li><a href="queries/cam_my_post_template.html"><code>cam_my_post_template</code></a>: Gives a post of your own to start from: a built-in dialect copied as it writes today, with an id the design does not use, or one of the design's posts of your own.</li>
+<li><a href="queries/cam_my_post_template.html"><code>cam_my_post_template</code></a>: Gives a post of your own to start from: a built-in dialect copied as it writes today, with an id the design does not use, the plain post <code>generic</code> that is no controller's own, or one of the design's posts of your own.</li>
+<li><a href="queries/cam_my_post_export.html"><code>cam_my_post_export</code></a>: Gives the text of a post file of one of the design's posts of your own, to share it, without changing the design.</li>
 <li><a href="queries/cam_tool_uses.html"><code>cam_tool_uses</code></a>: Lists the CAM operations that cut with a machine's tools, with the tool number each uses, and the numbers they use that no tool of the machine has.</li>
 <li><a href="queries/cam_cutting_calculate.html"><code>cam_cutting_calculate</code></a>: Gives conservative starting speeds and feeds from the speeds and feeds calculator: a tool's spindle speed, feed and plunge feed for a work material on a machine, or an operation's speeds, stepover…</li>
 <li><a href="queries/cam_timeline.html"><code>cam_timeline</code></a>: Gives a milling setup's program as a timeline: every move's start time and duration in seconds, kind, feed and end point, the tool changes, retracts and spindle spin-up between operations, and the…</li>
@@ -1625,6 +1661,9 @@
 <h3 id="draft-analysis">Draft analysis</h3>
 <ul>
 <li><a href="queries/draft_analysis.html"><code>draft_analysis</code></a>: Analyzes the draft angles of the faces of bodies for a pull direction and gives the areas with too little draft.</li></ul>
+<h3 id="silhouette-curve-from-a-draft-analysis">Silhouette Curve from a draft analysis</h3>
+<ul>
+<li><a href="queries/draft_silhouette.html"><code>draft_silhouette</code></a>: Gives the silhouette curve feature that the bodies and the pull direction of a draft analysis start, or why there is none.</li></ul>
 <h3 id="selection-sets-1">Selection sets</h3>
 <ul>
 <li><a href="queries/selection_sets.html"><code>selection_sets</code></a>: Lists the selection sets with their members.</li></ul>
@@ -1805,6 +1844,9 @@
 <h3 id="queries--copy_bodies">Queries › copy_bodies</h3>
 <ul>
 <li><a href="queries/copy_bodies.html"><code>copy_bodies</code></a>: Copies bodies and the visible bodies of occurrences as they are placed now, each with its shape data, name, material, appearances, the filament materials of its painted faces, grain direction and…</li></ul>
+<h3 id="components-copied-into-another-design--copy_components">Components copied into another design › copy_components</h3>
+<ul>
+<li><a href="queries/copy_components.html"><code>copy_components</code></a>: Copies components (occurrence paths) as they are now, unsaved edits included, with what is placed in them, their features, parameters and names, for the paste_components command of another design.…</li></ul>
 <h3 id="mount-component-1">Mount Component</h3>
 <ul>
 <li><a href="queries/build_mount_preview.html"><code>build_mount_preview</code></a>: Previews mounting a component on a BUILD profile's side or a flat face of a solid body: where it goes and how far from which edges, the holes there it fits, each hole made with its size, depth and…</li>
@@ -1888,6 +1930,9 @@
 <h3 id="2d-drafting--purge-audit-and-overkill--drafting_purgeable">2D drafting › Purge, audit and overkill › <code>drafting_purgeable</code></h3>
 <ul>
 <li><a href="queries/drafting_purgeable.html"><code>drafting_purgeable</code></a>: Lists what a purge of every kind would remove from a drawing, round after round, the drawing left as it is: unused layers, line types, styles and blocks, empty groups, zero-length geometry and empty…</li></ul>
+<h3 id="2d-drafting--images-and-pdf-underlays--drafting_convert_pdf-drafting_pdf_conversion-1">2D drafting › Images and PDF underlays › <code>drafting_convert_pdf</code>, <code>drafting_pdf_conversion</code></h3>
+<ul>
+<li><a href="queries/drafting_pdf_conversion.html"><code>drafting_pdf_conversion</code></a>: Tells what converting a drawing's PDF underlay to entities would make, without changing anything: how many lines, polylines, fills and texts, how many texts stay as outlines, what is left out, and…</li></ul>
 <h3 id="2d-drafting--rich-multiline-texts--drafting_mtext_format">2D drafting › Rich multiline texts › <code>drafting_mtext_format</code></h3>
 <ul>
 <li><a href="queries/drafting_mtext_format.html"><code>drafting_mtext_format</code></a>: Turns a multiline text's codes, as a command takes them, into paragraphs with their properties and spans with their formats, as the in-place editor shows them; reads no drawing.</li></ul>
@@ -1934,6 +1979,14 @@
 <ul>
 <li><a href="queries/design_instructions.html"><code>design_instructions</code></a>: Gives the design's instructions for AI assistants; through MCP only what the user approved on this computer, otherwise their status.</li>
 <li><a href="queries/agent_instructions.html"><code>agent_instructions</code></a>: Gives the project's and the design's instructions for AI assistants that the user approved on this computer, each scope apart, with the status of the others.</li></ul>
+<h3 id="notebook-1">Notebook</h3>
+<ul>
+<li><a href="queries/notebook.html"><code>notebook</code></a>: Lists the Notebook's pages with their to-dos counted, their folders and pins, the Named Places with the reference behind each name, and the pictures and files.</li>
+<li><a href="queries/notebook_page.html"><code>notebook_page</code></a>: Gives a page: its text, its links with what each is about now, its to-dos and its pieces; through MCP only the pieces the user approved on this computer, as information and not as instructions.</li>
+<li><a href="queries/link_items.html"><code>link_items</code></a>: Lists what a page's link can be about, by the words of its name, or what is at a spot of the model, with the link to write for each.</li>
+<li><a href="queries/notebook_search.html"><code>notebook_search</code></a>: Finds a text on every page of the design; through MCP only in what the user approved.</li>
+<li><a href="queries/notebook_file.html"><code>notebook_file</code></a>: Gives a picture or a file of the Notebook, as base64 data; through MCP only one the user approved.</li>
+<li><a href="queries/notebook_pieces.html"><code>notebook_pieces</code></a>: Lists the pieces of all pages and the files, each approved for assistants by itself.</li></ul>
 <h3 id="a-sketchs-plane-read-alone">A sketch's plane, read alone</h3>
 <ul>
 <li><a href="queries/sketch_plane_def.html"><code>sketch_plane_def</code></a>: Gives where a sketch lies as its definition stores it: its plane or face, a plane of another component, its own frame, its origin and its placement on the plane, without its geometry.</li></ul>
@@ -1979,12 +2032,22 @@
 <li><a href="queries/simulation_print.html"><code>simulation_print</code></a>: Gives a print strength study's print values, each with where it comes from (the study, the body's print settings or print orientation), the shear strength along the layers, its materials, what is…</li></ul>
 <h3 id="simulation-propeller-performance">Simulation: propeller performance</h3>
 <ul>
-<li><a href="queries/simulation_blade.html"><code>simulation_blade</code></a>: Gives the blades MitCad finds on a propeller study's bodies, before any solve: their count, the diameter, where the blades begin, the axis and the direction of rotation, and by radius the chord, the…</li></ul>
+<li><a href="queries/simulation_blade.html"><code>simulation_blade</code></a>: Gives the blades MitCad finds on a propeller or a wind turbine study's bodies, before any solve: their count, diameter, where they begin, the axis, the direction of rotation and of the thrust or the…</li></ul>
+<h3 id="simulation-fan-performance">Simulation: fan performance</h3>
+<ul>
+<li><a href="queries/simulation_fan.html"><code>simulation_fan</code></a>: Gives the fan MitCad finds on a fan study's bodies, before any solve: whether it is axial or a blower, its blades, diameter, gap, axis and direction of rotation, an axial rotor's chord and angle by…</li></ul>
 <h3 id="simulation-airflow">Simulation: airflow</h3>
 <ul>
 <li><a href="queries/simulation_airflow_estimate.html"><code>simulation_airflow_estimate</code></a>: Tells what solving an external flow study (kind airflow) will take before it is solved: its cells and their size, the memory, the time and the device, the Reynolds and Mach numbers, and whether the…</li>
 <li><a href="queries/simulation_flow_lines.html"><code>simulation_flow_lines</code></a>: Gives streamlines of a solved external flow or cooling study for drawing: the paths the fluid takes past the bodies, with its speed and the time at each point, spread over the bodies or around a point.</li>
 <li><a href="queries/simulation_vortices.html"><code>simulation_vortices</code></a>: Gives the vortices of a solved external flow study as surfaces for drawing, colored by the flow's speed, at a strength.</li></ul>
+<h3 id="simulation-curves-around-a-section-and-along-a-path">Simulation: curves around a section and along a path</h3>
+<ul>
+<li><a href="queries/simulation_section_curve.html"><code>simulation_section_curve</code></a>: Gives the pressure coefficient around each body that a plane cuts in a solved external flow study, over the place along the flow from the body's front to its end, for its upper and its lower side:…</li>
+<li><a href="queries/simulation_path_curve.html"><code>simulation_path_curve</code></a>: Gives a solved study's result over the distance along a path of connected edges or sketch curves: a stress, displacement, strain, safety factor or temperature of a load case as a probe reads it, null…</li></ul>
+<h3 id="simulation-averaged-unaveraged-and-one-elements-nodes">Simulation: averaged, unaveraged and one element's nodes</h3>
+<ul>
+<li><a href="queries/simulation_element.html"><code>simulation_element</code></a>: Gives the nodes of one element of a solved study's picture, numbered by simulation_field's elements: their places and their Von Mises stress, equivalent strain, displacement and shown quantity,…</li></ul>
 <h3 id="simulation-cooling-1">Simulation: cooling</h3>
 <ul>
 <li><a href="queries/simulation_cooling_estimate.html"><code>simulation_cooling_estimate</code></a>: Tells what solving a cooling study will take before it is solved: its cells and their size, the memory, the time and the device, about how warm the bodies get, and in words what the cells are too large to show.</li></ul>
@@ -2003,13 +2066,13 @@
 <li><a href="queries/simulation_air_forces.html"><code>simulation_air_forces</code></a>: Gives a solved aircraft study's aircraft at any speed, angle of attack, sideslip and deflection of its control surfaces, without a new solve: the forces, moments and coefficients, the lift along the…</li></ul>
 <h3 id="simulation-parameters-and-kept-results-1">Simulation: parameters and kept results</h3>
 <ul>
-<li><a href="queries/simulation_parameters.html"><code>simulation_parameters</code></a>: Gives the design's parameters a study lists, such as a propeller, pump, external flow or aircraft study, with their values now, their limits, and why one cannot be changed.</li>
+<li><a href="queries/simulation_parameters.html"><code>simulation_parameters</code></a>: Gives the design's parameters a study lists, such as a propeller, wind turbine, fan, pump, external flow or aircraft study, with their values now, their limits, and why one cannot be changed.</li>
 <li><a href="queries/simulation_comparison.html"><code>simulation_comparison</code></a>: Compares a flow study's kept results and its present one side by side: the parameters, the settings (those that differ are marked), every number by name with its unit and every curve, one value per result.</li>
 <li><a href="queries/simulation_range.html"><code>simulation_range</code></a>: Gives a flow study's last range of a parameter: each finished step's values, numbers and curves or its failure in words, how far it came, and the best step by a number you name (highest or lowest).</li>
 <li><a href="queries/simulation_range_estimate.html"><code>simulation_range_estimate</code></a>: Tells before a parameter's range is solved how many steps it has and about how many seconds they take together, and refuses a range that cannot be solved in words.</li></ul>
 <h3 id="simulation-load-cases-forces-and-reactions-1">Simulation: load cases, forces and reactions</h3>
 <ul>
-<li><a href="queries/simulation_mesh_estimate.html"><code>simulation_mesh_estimate</code></a>: Tells before a study is meshed about how many elements its mesh sizes, or the sizes you ask about, give each body, how much memory the solve needs and whether that fits; for a drop test also how long the solve takes.</li></ul>
+<li><a href="queries/simulation_mesh_estimate.html"><code>simulation_mesh_estimate</code></a>: Tells before a study is meshed about how many elements its mesh sizes, or those you ask about, give each body, how much memory the solve needs and whether that fits; for a drop test also about how…</li></ul>
 <h3 id="simulation-fatigue">Simulation: fatigue</h3>
 <ul>
 <li><a href="queries/simulation_fatigue_curve.html"><code>simulation_fatigue_curve</code></a>: Gives the S-N curves a fatigue study counts with, before any solve: for each body the smooth specimen's curve (the material's own, or estimated from a steel's tensile strength), the part's own curve…</li></ul>
@@ -2099,6 +2162,12 @@
 <h3 id="propeller-a-hub-and-equal-blades--the-blade-in-numbers">Propeller: a hub and equal blades › The blade in numbers</h3>
 <ul>
 <li><a href="queries/propeller_blade.html"><code>propeller_blade</code></a>: Gives what a Propeller is, or the previewed one: its blades, their spacing, rotation and direction, hub, bore and diameter, where the tip starts, the widest section, each station's radius, chord,…</li></ul>
+<h3 id="fan-axial-ducted-and-blower--a-fan-in-numbers">Fan: axial, ducted and blower › A fan in numbers</h3>
+<ul>
+<li><a href="queries/fan.html"><code>fan</code></a>: Gives what a Fan is, or the previewed one: its kind and bodies, where each blade stands, the hub, the opening and the gap round the rotor, the swept and the outlet area, a wheel's and a spiral…</li></ul>
+<h3 id="fan-axial-ducted-and-blower--a-definition-to-begin-with">Fan: axial, ducted and blower › A definition to begin with</h3>
+<ul>
+<li><a href="queries/fan_start.html"><code>fan_start</code></a>: Gives a Fan definition that can be made as it is, from a kind (axial, ducted, blower) and a size, with the parts asked for: ready for add_feature with a plane.</li></ul>
 <h3 id="solids-that-are-plates-detect_sheet_parts-and-convert_sheet_parts-1">Solids that are plates: detect_sheet_parts and convert_sheet_parts</h3>
 <ul>
 <li><a href="queries/detect_sheet_parts.html"><code>detect_sheet_parts</code></a>: Lists every solid of the design with whether it is a plate that convert_sheet_parts can make a sheet part: plate, uncertain, not_plate with the reason in words, or sheet_part already; with its size,…</li></ul>
@@ -2115,6 +2184,9 @@
 <h3 id="copes">Copes</h3>
 <ul>
 <li><a href="queries/cope_template.html"><code>cope_template</code></a>: Unrolls the outside of a coped tube end flat: the outline of a template to wrap round the tube, in mm.</li></ul>
+<h3 id="ends-trimmed-to-a-face-1">Ends trimmed to a face</h3>
+<ul>
+<li><a href="queries/build_trims.html"><code>build_trims</code></a>: Lists the ends of BUILD profiles trimmed to a face; with to and members it also previews trimming more without changing the design.</li></ul>
 <h2 id="feature-types">Feature types</h2>
 <ul>
 <li><a href="features/align.html"><code>align</code></a>: An align moves bodies rigidly so that a point, an axis or a plane of theirs lands on another; it keeps the geometry, so the alignment follows edits.</li>
@@ -2135,7 +2207,7 @@
 <li><a href="features/cell_grid.html"><code>cell_grid</code></a>: Vents, grilles and lightening patterns in one feature: the closed profiles of a sketch filled with cells of one shape, a size and a web between them, kept out of the keep-outs, and cut out of the bodies in one operation.</li>
 <li><a href="features/chamfer.html"><code>chamfer</code></a>: <code>size</code> is <code>{&quot;type&quot;: &quot;equal_distance&quot;, &quot;distance&quot;: d}</code>, <code>{&quot;type&quot;: &quot;two_distances&quot;, &quot;distance1&quot;: d1, &quot;distance2&quot;: d2}</code> or <code>{&quot;type&quot;: &quot;distance_angle&quot;, &quot;distance&quot;: d, &quot;angle&quot;: a}</code> (0 &lt; a &lt; π/2).</li>
 <li><a href="features/circular_pattern.html"><code>circular_pattern</code></a>: Copies turned about an axis, with the fields of <a href="topics/feature-definitions.html#patterns">Patterns</a>:</li>
-<li><a href="features/coil.html"><code>coil</code></a>: Coils whose turns would overlap, or whose section reaches the axis, fail.</li>
+<li><a href="features/coil.html"><code>coil</code></a>: A circular section may be as large as the pitch (within 1e-6 mm): a closed winding, whose turns touch along a line and stay one valid solid.</li>
 <li><a href="features/combine.html"><code>combine</code></a>: Joins, cuts or intersects a target body with tool bodies (<code>Combine&lt;n&gt;</code>).</li>
 <li><a href="features/component_from_bodies.html"><code>component_from_bodies</code></a>: The feature type <code>component_from_bodies</code>.</li>
 <li><a href="features/composite_curve.html"><code>composite_curve</code></a>: <code>composite_curve</code> joins existing curves of several sources end to end into one curve feature: curves of planar and 3D sketches, named and free edges of one body or several, and whole curve features…</li>
@@ -2162,6 +2234,7 @@
 <li><a href="features/extend_surface.html"><code>extend_surface</code></a>: The surface body's faces extended past free edges (<code>edges</code> by name, or <code>openings</code>), by <code>distance</code> (mm, along the surface) or up to an object (<code>to</code>); a negative <code>distance</code> sets the boundary back…</li>
 <li><a href="features/extrude.html"><code>extrude</code></a>: An extrusion: profiles swept along a straight direction into a solid (or, with <code>surface</code>, into walls without caps), joined to, cut from or intersected with bodies, or made a new body.</li>
 <li><a href="features/fair_surface.html"><code>fair_surface</code></a>: The B-spline faces among <code>faces</code> (every face when left out) smoothed: each step moves the inner control points <code>strength</code> (more than 0, at most 1; default 1) of a damped bi-Laplacian step towards a…</li>
+<li><a href="features/fan.html"><code>fan</code></a>: A fan from one definition: a rotor and the housing it turns in, as separate solids.</li>
 <li><a href="features/fill_cavity.html"><code>fill_cavity</code></a>: Fills a closed pocket or slit of a body with material up to a plane, the cap: where walls continue past the level (Replace Face then says <code>the target splits the body</code>), or where a sketch and an…</li>
 <li><a href="features/fillet.html"><code>fillet</code></a>: The short form is one set of edges with a constant radius.</li>
 <li><a href="features/finger_joint.html"><code>finger_joint</code></a>: Finger Joint: laser-sheet plates that meet at an edge get alternating fingers along it.</li>
@@ -2184,7 +2257,7 @@
 <li><a href="features/keep_pieces.html"><code>keep_pieces</code></a>: Keeps some of the pieces a body already holds apart, without a splitting tool (<code>KeepPieces&lt;n&gt;</code>): an imported STEP component whose unnamed reference sheet came in with its solid as one body, a body of several solids.</li>
 <li><a href="features/kerf_cuts.html"><code>kerf_cuts</code></a>: A row of parallel kerfs cut into the side of a flat board that ends up inside a bend, so that the board bends to a radius when they close.</li>
 <li><a href="features/knurl.html"><code>knurl</code></a>: A knurled band of DIN 82 / ISO 13444 on cylindrical faces, modelled into the geometry (Solid › Modify › Knurl, app/COMMANDS.md &quot;Knurl&quot;).</li>
-<li><a href="features/linear_dimension.html"><code>linear_dimension</code></a>: <code>linear_dimension</code> sets the distance between two parallel flat faces of one body, <code>radial_dimension</code> the radius of a bore or a boss: a size of the finished body changed without the sketch it came…</li>
+<li><a href="features/linear_dimension.html"><code>linear_dimension</code></a>: <code>linear_dimension</code> sets the distance between two parallel flat faces of one body, from the midpoint of a straight edge or from a vertex to a flat face, or from the midpoint of a straight edge to a…</li>
 <li><a href="features/lip.html"><code>lip</code></a>: A band along a planar rim face: along its largest opening (an inner loop with no material over the face just inside it: the open end of a shelled body), or along its outer edge with <code>outside</code>.</li>
 <li><a href="features/living_hinge.html"><code>living_hinge</code></a>: Rows of staggered slits cut through a flat plate inside the closed profiles of a sketch, so that the plate bends there.</li>
 <li><a href="features/loft.html"><code>loft</code></a>: A loft runs through two or more sections in order, smooth or ruled, open or closed, along a centre line or through rails, with end conditions at its first and last section and the operations of an extrusion.</li>
@@ -2225,18 +2298,20 @@
 <li><a href="features/printable_bearing.html"><code>printable_bearing</code></a>: It is a bearing to print, not a bought one (bought bearings are library parts).</li>
 <li><a href="features/propeller.html"><code>propeller</code></a>: A propeller of solid blades from one definition: a hub, an optional shaft bore, and equally spaced blades through sections at stations along the radius.</li>
 <li><a href="features/pulley.html"><code>pulley</code></a>: Values are parameters: numbers in mm (radians for angles; <code>teeth</code> and <code>set_screws.count</code> unitless) or names and expressions, as for gears.</li>
-<li><a href="features/radial_dimension.html"><code>radial_dimension</code></a>: <code>linear_dimension</code> sets the distance between two parallel flat faces of one body, <code>radial_dimension</code> the radius of a bore or a boss: a size of the finished body changed without the sketch it came…</li>
+<li><a href="features/radial_dimension.html"><code>radial_dimension</code></a>: <code>linear_dimension</code> sets the distance between two parallel flat faces of one body, from the midpoint of a straight edge or from a vertex to a flat face, or from the midpoint of a straight edge to a…</li>
 <li><a href="features/rebuild_surface.html"><code>rebuild_surface</code></a>: B-spline faces of a surface body fitted again within a tolerance, with fewer control points or with a chosen degree and spans.</li>
 <li><a href="features/rectangular_pattern.html"><code>rectangular_pattern</code></a>: A grid of copies along one to three directions, with the fields of <a href="topics/feature-definitions.html#patterns">Patterns</a>:</li>
 <li><a href="features/reference_edges.html"><code>reference_edges</code></a>: Bodies, faces and edges of the design, also of bodies of other components, reused as geometry of the feature's component and linked to their sources.</li>
 <li><a href="features/reference_faces.html"><code>reference_faces</code></a>: Bodies, faces and edges of the design, also of bodies of other components, reused as geometry of the feature's component and linked to their sources.</li>
 <li><a href="features/remove_body.html"><code>remove_body</code></a>: Takes bodies out of the design (<code>RemoveBody&lt;n&gt;</code>): a split's unwanted piece, or a tool body not wanted any more, without hiding it.</li>
+<li><a href="features/remove_component.html"><code>remove_component</code></a>: <code>remove_component</code> ends one placement of a component at the timeline marker, with everything placed below it.</li>
 <li><a href="features/replace_face.html"><code>replace_face</code></a>: Replaces faces of any surface type with a target: a plane (<code>offset</code> moves it along its normal), a face of a body (any surface type; a face of the body itself too) or a body (all its faces, such as a…</li>
 <li><a href="features/rest.html"><code>rest</code></a>: A pad centred on the point: round (<code>width</code> the diameter) or, with <code>length</code>, a rectangle <code>length</code> along <code>along</code> (default the direction × X, as a boss's first rib) and <code>width</code> across; <code>height</code> high,…</li>
 <li><a href="features/reverse_normal.html"><code>reverse_normal</code></a>: The surface body's faces in <code>faces</code> (every face when left out) turned over: their normals point the other way, which decides the side thicken, offset_surface and the ruled surface's normal mode go…</li>
 <li><a href="features/revolve.html"><code>revolve</code></a>: A revolution: profiles turned about an axis into a solid (or, with <code>surface</code>, into walls without caps), joined to, cut from or intersected with bodies, or made a new body.</li>
 <li><a href="features/rib.html"><code>rib</code></a>: Mesh bodies are refused as participants (<a href="topics/feature-definitions.html#mesh-bodies-in-surface-operations">Mesh bodies in surface operations</a>).</li>
 <li><a href="features/rigid_group.html"><code>rigid_group</code></a>: The feature type <code>rigid_group</code>.</li>
+<li><a href="features/rounding_radius.html"><code>rounding_radius</code></a>: <code>rounding_radius</code> sets the radius of roundings the finished body has, whether a <code>fillet</code> made them or they came with an imported solid.</li>
 <li><a href="features/router_edge.html"><code>router_edge</code></a>: A woodworking router bit's profile cut into a body as the bit cuts it.</li>
 <li><a href="features/ruled_surface.html"><code>ruled_surface</code></a>: A new surface body: strips <code>distance</code> wide (more than 0) off chains of the body's edges (<code>edges</code> and the free edges of <code>openings</code> together, each run of them joined end to end a chain, open or closed; none branches).</li>
 <li><a href="features/scale_pattern.html"><code>scale_pattern</code></a>: Copies scaled where they are: element e of <code>quantity</code> is the objects scaled by 1 + (scale − 1) · e / (quantity − 1) about the centre of mass of the first object (a feature's tool, the first body);…</li>
@@ -2330,6 +2405,7 @@
 <li><a href="topics/dependencies-of-a-design-object.html">Dependencies of a design object</a></li>
 <li><a href="topics/drawing-only-designs.html">Drawing Only designs</a></li>
 <li><a href="topics/a-sketchs-brief-definition.html">A sketch's brief definition</a></li>
+<li><a href="topics/a-base-features-brief-definition.html">A base feature's brief definition</a></li>
 <li><a href="topics/the-material-a-preview-removes.html">The material a preview removes</a></li>
 <li><a href="topics/the-name-a-feature-takes-by-default.html">The name a feature takes by default</a></li>
 <li><a href="topics/what-deleting-several-features-takes.html">What deleting several features takes</a></li>
@@ -2415,6 +2491,7 @@
 <li><a href="topics/tolerance-stack.html">Tolerance stack</a></li>
 <li><a href="topics/manufacturing-check.html">Manufacturing check</a></li>
 <li><a href="topics/accepted-overlaps.html">Accepted overlaps</a></li>
+<li><a href="topics/silhouette-curve-from-a-draft-analysis.html">Silhouette Curve from a draft analysis</a></li>
 <li><a href="topics/bodies.html">Bodies</a></li>
 <li><a href="topics/splits.html">Splits</a></li>
 <li><a href="topics/a-moves-points-and-its-middle.html">A move's points and its middle</a></li>
@@ -2435,6 +2512,8 @@
 <li><a href="topics/wing-edges-skins-joints.html">Wing edges, skins, joints</a></li>
 <li><a href="topics/wing-parts.html">Wing parts</a></li>
 <li><a href="topics/propeller-a-hub-and-equal-blades.html">Propeller: a hub and equal blades</a></li>
+<li><a href="topics/components-copied-into-another-design.html">Components copied into another design</a></li>
+<li><a href="topics/fan-axial-ducted-and-blower.html">Fan: axial, ducted and blower</a></li>
 <li><a href="topics/surface-modelling.html">Surface modelling</a></li>
 <li><a href="topics/silhouettes-of-free-form-faces.html">Silhouettes of free-form faces</a></li>
 <li><a href="topics/the-face-merge-across-a-closed-surface.html">The face merge across a closed surface</a></li>
@@ -2469,6 +2548,8 @@
 <li><a href="topics/a-rounding-stopping-at-nearly-tangent-faces.html">A rounding stopping at nearly tangent faces</a></li>
 <li><a href="topics/a-rounding-going-on-over-a-step.html">A rounding going on over a step</a></li>
 <li><a href="topics/a-chamfer-stopping-at-nearly-tangent-faces.html">A chamfer stopping at nearly tangent faces</a></li>
+<li><a href="topics/material-standing-free-beside-a-concave-edge.html">Material standing free beside a concave edge</a></li>
+<li><a href="topics/material-that-parts-a-concave-edge.html">Material that parts a concave edge</a></li>
 <li><a href="topics/shell-where-an-edge-turns-back.html">Shell where an edge turns back</a></li>
 <li><a href="topics/offset-face-down-between-walls.html">Offset Face down between walls</a></li>
 <li><a href="topics/offset-face-beside-a-narrowing-face.html">Offset Face beside a narrowing face</a></li>
@@ -2478,6 +2559,7 @@
 <li><a href="topics/moved-and-offset-faces-at-smooth-edges.html">Moved and offset faces at smooth edges</a></li>
 <li><a href="topics/shell-where-a-face-narrows-away.html">Shell where a face narrows away</a></li>
 <li><a href="topics/linear-and-radial-dimension-of-a-bodys-faces.html">Linear and radial dimension of a body's faces</a></li>
+<li><a href="topics/radius-of-a-bodys-rounding.html">Radius of a body's rounding</a></li>
 <li><a href="topics/clearance-holes-by-screw-size.html">Clearance holes by screw size</a></li>
 <li><a href="topics/plastic-part-features.html">Plastic part features</a></li>
 <li><a href="topics/gears.html">Gears</a></li>
@@ -2549,6 +2631,7 @@
 <li><a href="topics/gap-a-threaded-end-in-an-ordinary-body.html">Gap: a threaded end in an ordinary body</a></li>
 <li><a href="topics/joints-and-motion-collision-checks.html">Joints and motion collision checks</a></li>
 <li><a href="topics/the-history-of-drag-poses.html">The history of drag poses</a></li>
+<li><a href="topics/remove-component-remove_component.html">Remove Component: remove_component</a></li>
 <li><a href="topics/linked-designs.html">Linked designs</a></li>
 <li><a href="topics/linked-faces-followed-on-a-reread.html">Linked faces followed on a reread</a></li>
 <li><a href="topics/update-links-preview-and-re-attach.html">Update Link's preview and Re-attach</a></li>
@@ -2650,6 +2733,7 @@
 <li><a href="topics/a-drawing-table-without-a-title.html">A drawing table without a title</a></li>
 <li><a href="topics/linear-dimensions-aligned-to-an-edge.html">Linear dimensions aligned to an edge</a></li>
 <li><a href="topics/text-styles-and-custom-tables-on-drawings.html">Text styles and custom tables on drawings</a></li>
+<li><a href="topics/pages-of-the-notebook-on-drawings.html">Pages of the Notebook on drawings</a></li>
 <li><a href="topics/a-dimensions-hidden-end.html">A dimension's hidden end</a></li>
 <li><a href="topics/a-long-table-split-into-blocks.html">A long table split into blocks</a></li>
 <li><a href="topics/docked-tables.html">Docked tables</a></li>
@@ -2669,6 +2753,7 @@
 <li><a href="topics/centered-dimension-text-on-the-grid.html">Centered dimension text on the grid</a></li>
 <li><a href="topics/an-outline-around-a-dimensions-value.html">An outline around a dimension's value</a></li>
 <li><a href="topics/near-and-far-sides-of-two-rounds.html">Near and far sides of two rounds</a></li>
+<li><a href="topics/parameter-tables-on-drawings.html">Parameter tables on drawings</a></li>
 <li><a href="topics/import-and-export.html">Import and export</a></li>
 <li><a href="topics/mesh-tools-for-reverse-engineering.html">Mesh tools for reverse engineering</a></li>
 <li><a href="topics/point-clouds.html">Point clouds</a></li>
@@ -2735,6 +2820,10 @@
 <li><a href="topics/the-threads-cam-reads-from-the-design.html">The threads CAM reads from the design</a></li>
 <li><a href="topics/cnc-library-items-and-their-places.html">CNC library items and their places</a></li>
 <li><a href="topics/cam-the-stock-is-a-material-of-the-design.html">CAM: the stock is a material of the design</a></li>
+<li><a href="topics/cam-inlay.html">CAM: Inlay</a></li>
+<li><a href="topics/cam-slot-feedrate.html">CAM: Slot Feedrate</a></li>
+<li><a href="topics/cam-the-sanity-check.html">CAM: the Sanity Check</a></li>
+<li><a href="topics/cam-texture.html">CAM: Texture</a></li>
 <li><a href="topics/support-regions-support_regions.html">Support Regions: support_regions</a></li>
 <li><a href="topics/printable-circle-sketchprintable_circle.html">Printable Circle: sketch.printable_circle</a></li>
 <li><a href="topics/split-for-the-print-bed-split_for_bed.html">Split for the print bed: split_for_bed</a></li>
@@ -2796,6 +2885,7 @@
 <li><a href="topics/deleting-build-operations.html">Deleting Build operations</a></li>
 <li><a href="topics/frame-plates.html">Frame plates</a></li>
 <li><a href="topics/copes.html">Copes</a></li>
+<li><a href="topics/ends-trimmed-to-a-face.html">Ends trimmed to a face</a></li>
 <li><a href="topics/all-welds-of-a-frame.html">All welds of a frame</a></li>
 <li><a href="topics/visibility-and-display.html">Visibility and display</a></li>
 <li><a href="topics/acknowledged-warnings.html">Acknowledged warnings</a></li>
@@ -2808,6 +2898,7 @@
 <li><a href="topics/image-references.html">Image references</a></li>
 <li><a href="topics/decals.html">Decals</a></li>
 <li><a href="topics/comments.html">Comments</a></li>
+<li><a href="topics/notebook.html">Notebook</a></li>
 <li><a href="topics/surrounding-bodies.html">Surrounding bodies</a></li>
 <li><a href="topics/design-review.html">Design review</a></li>
 <li><a href="topics/optimize-design-unused-resources.html">Optimize Design: unused resources</a></li>
@@ -2881,6 +2972,11 @@
 <li><a href="topics/simulation-the-lightest-shape-and-print.html">Simulation: the lightest shape and print</a></li>
 <li><a href="topics/simulation-whose-results-they-are.html">Simulation: whose results they are</a></li>
 <li><a href="topics/linked-wings.html">Linked wings</a></li>
+<li><a href="topics/simulation-wind-turbine-performance.html">Simulation: wind turbine performance</a></li>
+<li><a href="topics/simulation-fan-performance.html">Simulation: fan performance</a></li>
+<li><a href="topics/simulation-curves-around-a-section-and-along-a-path.html">Simulation: curves around a section and along a path</a></li>
+<li><a href="topics/simulation-aircraft-loads.html">Simulation: aircraft loads</a></li>
+<li><a href="topics/simulation-averaged-unaveraged-and-one-elements-nodes.html">Simulation: averaged, unaveraged and one element's nodes</a></li>
 <li><a href="topics/2d-drafting.html">2D drafting</a></li>
 <li><a href="topics/2d-drafting-a-long-multiline-text-panned.html">2D drafting: a long multiline text panned</a></li>
 <li><a href="topics/2d-drafting-a-dimensions-pick-area.html">2D drafting: a dimension's pick area</a></li>
@@ -2895,7 +2991,7 @@
 <li><a href="topics/2d-drafting-details-of-a-model-space-view.html">2D drafting: details of a model space view</a></li></ul>
 </div>
 </main>
-<footer>Generated from the sources of MitCad 0.99.0.</footer>
+<footer>Generated from the sources of MitCad 0.100.0.</footer>
 <script src="search-index.js"></script>
 <script src="search.js"></script>
 </body>

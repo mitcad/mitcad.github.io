@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>edit_page – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.100.0</span></header>
+<main>
+<h1 id="edit_page"><code>edit_page</code></h1>
+<p>Changes a page's text, one undo step: give text (the whole page), find with replace, or append. Prefer find and append: they leave the rest, also what you may not read (withheld in the notebook_page answer), as it is. A new checkbox becomes a to-do; one an agent leaves out moves to the To-dos page; an agent's [x] is to check unless the user allows it. To say what was done on a to-do use address_comment.</p>
+<p>A command of <a href="../topics/notebook.html">Notebook</a>. Run as <code>{&quot;cmd&quot;: &quot;edit_page&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>id</code></td><td>string</td><td></td><td></td><td>yes</td><td>The page (N3), as the notebook query lists it</td></tr>
+<tr><td><code>append</code></td><td>string</td><td></td><td></td><td>no</td><td>Lines written at the page's end</td></tr>
+<tr><td><code>author</code></td><td>string</td><td></td><td></td><td>no</td><td>Set by MCP to the client's name; a value given is replaced</td></tr>
+<tr><td><code>continues</code></td><td>boolean</td><td></td><td><code>false</code></td><td>no</td><td>The application's: more of the stretch of writing that the last undo step is, taken into that step. Leave it out</td></tr>
+<tr><td><code>files</code></td><td>array of object</td><td></td><td></td><td>no</td><td>Pictures and files the text shows or links to, kept with it in one undo step</td></tr>
+<tr><td><code>find</code></td><td>string</td><td></td><td></td><td>no</td><td>Words that are on the page exactly once; goes with replace</td></tr>
+<tr><td><code>links</code></td><td>array of object</td><td></td><td></td><td>no</td><td>What links of the text are about, needed only where a name fits several items: such a link stays unresolved, it is never guessed. A target given for a link that has one already takes its place</td></tr>
+<tr><td><code>may_resolve</code></td><td>boolean</td><td></td><td></td><td>no</td><td>Set by MCP from the user's preference; a value given is replaced</td></tr>
+<tr><td><code>replace</code></td><td>string</td><td></td><td></td><td>no</td><td>What takes their place</td></tr>
+<tr><td><code>text</code></td><td>string</td><td></td><td></td><td>no</td><td>Markdown. - [ ], - [?] and - [x] are to-dos: open, to check, done. A to-do's line ends in ^C&lt;n&gt;, which names it: keep it with the line. [[Rib 3]] links to an item of the design by its name, [[Bracket/Hole 1]] to one of another component, ![[Width]] shows a value or a picture in place</td></tr>
+<tr><td><code>unmarked</code></td><td>boolean</td><td></td><td><code>false</code></td><td>no</td><td>The application's: text is without the to-dos' ^C&lt;n&gt; markers, and each to-do keeps the record it had by its words. Leave it out and keep the markers</td></tr>
+</tbody></table></div>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;append&quot;: &quot;\n## Plan\n- [ ] Thicken [[Rib 3]]&quot;,
+  &quot;cmd&quot;: &quot;edit_page&quot;,
+  &quot;id&quot;: &quot;N1&quot;
+}</code></pre>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;edit_page&quot;,
+  &quot;find&quot;: &quot;3 mm&quot;,
+  &quot;id&quot;: &quot;N1&quot;,
+  &quot;replace&quot;: &quot;4 mm&quot;
+}</code></pre>
+<h2 id="result">Result</h2>
+<p>changed.</p>
+<p><code>changed</code></p>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/notebook.html">Notebook</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.100.0.</footer>
+</body>
+</html>

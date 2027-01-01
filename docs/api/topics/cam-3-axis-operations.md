@@ -26,4 +26,4 @@ Three operation kinds of a setup that machine the bodies' surfaces from their tr
 
 With none of them set an operation cuts as it did before there were any. Without `adaptive` they are kept and not used, but `stock_contours` is refused: "Stock Contours is for pockets and adaptive clearing." A new operation with `fine_steps`, `deep_first` or a setting is named "3D Adaptive Clearing 1".
 
-Refused in words: a drill or V-bit (raster and waterline: "The operation needs a flat, ball or bull nose end mill."), a ball for roughing, a slope outside 0 to 90 degrees, a retract height the bodies reach up to, ramp and helix entries on the finishing kinds, nothing to cut ("The raster finishing has nothing to cut within its boundary.").
+Refused in words: a drill or V-bit (raster and waterline: "The operation needs a flat, ball or bull nose end mill."; a tapered mill with a ball tip is taken, by roughing too), a ball for roughing, a slope outside 0 to 90 degrees, a retract height the bodies reach up to, ramp and helix entries on the finishing kinds, nothing to cut ("The raster finishing has nothing to cut within its boundary.").

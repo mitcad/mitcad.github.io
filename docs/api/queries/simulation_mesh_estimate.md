@@ -1,6 +1,6 @@
 # `simulation_mesh_estimate`
 
-Tells before a study is meshed about how many elements its mesh sizes, or the sizes you ask about, give each body, how much memory the solve needs and whether that fits; for a drop test also how long the solve takes.
+Tells before a study is meshed about how many elements its mesh sizes, or those you ask about, give each body, how much memory the solve needs and whether that fits; for a drop test also about how long it takes, at most when its time is found automatically. simulation_results has what a solve took.
 
 A query of [Simulation: load cases, forces and reactions](../topics/simulation-load-cases-forces-and-reactions.md). Asked as `{"query": "simulation_mesh_estimate", …}`.
 

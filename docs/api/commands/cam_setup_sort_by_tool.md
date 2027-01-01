@@ -33,3 +33,4 @@ changed, tool_changes, tool_changes_before, kept (each operation left apart from
 ## Also described in
 
 - [CAM: toolpath patterns and Sort by Tool › Sort by Tool](../topics/cam-toolpath-patterns-and-sort-by-tool.md#sort-by-tool)
+- [CAM: posts, machines and tool libraries › CAM: Split output by tool](../topics/cam-posts-machines-and-tool-libraries.md#cam-split-output-by-tool)

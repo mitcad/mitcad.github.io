@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rounding_radius – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.100.0</span></header>
+<main>
+<h1 id="rounding_radius"><code>rounding_radius</code></h1>
+<p><code>rounding_radius</code> sets the radius of roundings the finished body has, whether a <code>fillet</code> made them or they came with an imported solid.</p>
+<p>A feature definition of type <code>rounding_radius</code> is the <code>def</code> of <a href="../commands/add_feature.html">add_feature</a> and <a href="../commands/edit_feature.html">edit_feature</a>, and what the <code>feature</code> query gives; its section: <a href="../topics/radius-of-a-bodys-rounding.html">Radius of a body's rounding</a>.</p>
+<h2 id="fields">Fields</h2>
+<p>The section below describes its fields.</p>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;add_feature&quot;,
+  &quot;def&quot;: {
+    &quot;body&quot;: &quot;F1.b0&quot;,
+    &quot;faces&quot;: [
+      &quot;F2:fillet(E{F1:side0|F1:side1})&quot;
+    ],
+    &quot;radius&quot;: &quot;9 mm&quot;,
+    &quot;type&quot;: &quot;rounding_radius&quot;
+  }
+}</code></pre>
+<h2 id="in-the-reference">In the reference</h2>
+<p><code>rounding_radius</code> sets the radius of roundings the finished body has, whether a <code>fillet</code> made them or they came with an imported solid. A rounding touches the faces along its sides, so its axis moves with its radius; those faces stay where they are.</p>
+<pre><code class="language-json">{&quot;type&quot;: &quot;rounding_radius&quot;, &quot;body&quot;: &quot;F1.b0&quot;, &quot;faces&quot;: [&quot;F2:fillet(E{F1:side0|F1:side1})&quot;],
+ &quot;radius&quot;: &quot;9 mm&quot;}</code></pre>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td><code>body</code></td><td>the body whose roundings they are</td></tr>
+<tr><td><code>faces</code></td><td>one or more faces of roundings of it; each stands for its tangent chain, the roundings of the same radius that carry on smoothly from its ends</td></tr>
+<tr><td><code>radius</code></td><td>the radius they get, more than 0 (a value)</td></tr>
+</tbody></table></div>
+<ul>
+<li>A rounding is what the body's geometry says it is: a cylinder, a torus or a blend surface of one radius that runs smoothly into one face along each of its two sides and turns through less than a half turn from one to the other. The wall of a bore or a boss and the round end of a slot are none: a bore's or a boss's radius is <code>radial_dimension</code>'s. Faces of one cylinder or torus side by side (stored so in a file, or cut by <code>split_face</code>) are one wall and are read whole: a piece of a bore's wall is no rounding however little it turns, and a strip of a rounding stands for all its strips, which become one face with all their names.</li>
+<li>The feature stores the radius, not the change. Each recompute reads the rounding on the body before it, takes it away (the faces beside it grow along their surfaces until they meet, as with <a href="../topics/feature-definitions.html#delete_face"><code>delete_face</code></a>) and rounds the edge that leaves at the radius. So the radius holds when an earlier feature changes the body. A body that has the radius already goes on as it is.</li>
+<li>Roundings that roll along the one set (round a top's rim, over a rounded corner) and those that meet it in a corner's patch are taken away with it and made again at the radius they have. Every face keeps its name. An edge between the same two faces that was sharp stays sharp.</li>
+<li>The radius is read back from the result, within 1e-5 mm. A rounding that is a blend surface has no radius of its own: it is measured across the surface, within a thousandth of the radius.</li>
+<li>Refused, with the face as the place and the body left as it was: a face that is no such rounding (<code>the face is not a rounding of one radius between two faces it runs smoothly into: …</code>), one whose neighbors do not meet in an edge without it, a radius the neighbors leave no room for (<code>the neighboring faces leave no room for a rounding of this radius</code>; also one that would take a face away), other roundings met there that cannot be made again with it (<code>the rounding meets other roundings, …</code>), and a radius of 0 or less. A face that is gone is a lost reference, as for the other face features.</li>
+<li>The radius a rounding has is <code>measure</code>'s <code>a.circle.radius</code> where it is a cylinder (<a href="../topics/measure.html#measure-in-the-design">Measure in the design</a>).</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.100.0.</footer>
+</body>
+</html>

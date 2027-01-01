@@ -9,7 +9,7 @@ A command of [Drawing annotations' commands and queries › `add_drawing_annotat
 | Field | Type | Unit | Default | Required | Description |
 |---|---|---|---|---|---|
 | `drawing` | string |  |  | yes | The drawing: its id (D1) or name |
-| `type` | string |  |  | yes | Its type: linear, angle, radius, diameter, ordinate, center_mark, centerline, note, datum, frame, finish, hole_table, parts_list, balloon, center_pattern, edge_extension, hole_callout, weld, bend_table, edge_break, dimension (its picks choose the type), text, line, arc, hatch (a closed area of a view) or custom_table (a table filled by hand on a sheet) |
+| `type` | string |  |  | yes | Its type: linear, angle, radius, diameter, ordinate, center_mark, centerline, note, datum, frame, finish, hole_table, parts_list, balloon, center_pattern, edge_extension, hole_callout, weld, bend_table, edge_break, dimension (its picks choose the type), text, line, arc, hatch (a closed area of a view), custom_table (a table filled by hand on a sheet), parameter_table (a table of the design's parameters on a sheet) or notebook_page (a page of the Notebook on a sheet) |
 | `along` | one of `horizontal`, `vertical`, `aligned`, `parallel_to_edge`, `perpendicular_to_edge` |  |  | no | A linear dimension's direction; parallel_to_edge and perpendicular_to_edge measure the picks' distance projected along or square to the straight edge given as reference (an ordinate takes horizontal or vertical only) |
 | `angle` | one of `45`, `135` | ° |  | no | A hatch's angle, degrees (45 when left out) |
 | `angular_spacing` | boolean |  | `false` | no | On that line, how the holes are spaced: EQSP all the way round, else the angle between neighbors |
@@ -25,7 +25,9 @@ A command of [Drawing annotations' commands and queries › `add_drawing_annotat
 | `hide_end` | one of `first`, `second` | mm |  | no | One end hidden, its arrow and extension line: a linear's, a diameter's or a radius's seen from the side, by the picks' order (a radius: the center's end first; a diameter seen end on: the end away from its value first); the line runs from the other arrow to the value and 2 mm past it. Both shown when left out |
 | `inspection_outline` | boolean |  | `false` | no | A rounded outline around a dimension's value, its tolerance and its own texts, whatever the inspection balloons |
 | `letter` | string |  |  | no | A datum label's letter |
+| `notebook_page` | object | mm |  | no | With type notebook_page (on a sheet, at its frame's upper left corner): page (N1), section (a heading; the whole page when left out) and size (the frame's [width, height], mm; 90 by 60 when left out). The sheet follows the page (model_reference {"section": "Pages of the Notebook on drawings"}) |
 | `on_grid` | boolean |  |  | no | While the drawing's Snap to Grid is on, a linear dimension's line through its view's grid point nearest at and its text, left in the middle, on the grid's line across the dimension line nearest the middle between its extension lines; with Center Dimension Text on too, its text in the middle and the middle of its line on the grid; as placed when left out |
+| `parameter_table` | object |  |  | no | With type parameter_table (on a sheet, at its upper left corner): rows (user, the default; published; all: the model's too; chosen) and parameters (the chosen ones' names; given without rows they are the rows). The table follows the parameters (model_reference {"section": "Parameter tables on drawings"}) |
 | `pattern` | one of `continuous`, `dashed`, `chain`, `phantom` |  |  | no | A line's or an arc's pattern (over pen) |
 | `pen` | one of `thin`, `thick`, `extra_thick`, `hidden`, `chain` |  |  | no | A line's or an arc's pen by its older name |
 | `picked_at` | array of number | mm |  | no | Where on the sheet the first pick was clicked, when picks are given as the model's picks: on a round face seen from the side, a leader's arrow goes to the outline clicked (else the first outline): [x, y] in sheet mm |
@@ -40,7 +42,7 @@ A command of [Drawing annotations' commands and queries › `add_drawing_annotat
 | `sheet` | integer |  |  | no | A text note's, a sheet finish symbol's, a line's or an arc's sheet, from 0 (default 0) |
 | `spacing` | number | mm |  | no | A hatch's spacing, paper mm, 0.5 to 20 (2.5 when left out) |
 | `style` | object |  |  | no | A text's or a note's Bold, Italic and Underline (bold, italic, underline: true; Normal when left out) (model_reference {"section": "Text styles and custom tables on drawings"}) |
-| `table` | object |  |  | no | A hole table's, a parts list's or a bend table's settings (at: its place); split_rows, repeat_header, split_side and split_gap split a long table into blocks side by side (model_reference {"section": "Tables on drawing views"}) |
+| `table` | object |  |  | no | A hole table's, a parts list's, a bend table's or a parameter table's settings (at: its place); split_rows, repeat_header, split_side and split_gap split a long table into blocks side by side (model_reference {"section": "Tables on drawing views"}) |
 | `terminator` | one of `triangle`, `dot` |  |  | no | A datum label's terminator; by its pick when left out |
 | `text` | string |  |  | no | A note's or a text's words |
 | `tolerance` | object |  |  | no | Its tolerance (model_reference {"section": "Annotations on drawing views"}) |

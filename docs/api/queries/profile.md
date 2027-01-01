@@ -51,7 +51,7 @@ The `profiles` of extrude, revolve, sweep and helix select an area of their sket
 - [Wing edges, skins, joints › Edge stock](../topics/wing-edges-skins-joints.md#edge-stock)
 - [Wing edges, skins, joints › Lightening openings](../topics/wing-edges-skins-joints.md#lightening-openings)
 - [Propeller: a hub and equal blades](../topics/propeller-a-hub-and-equal-blades.md)
+- [Fan: axial, ducted and blower](../topics/fan-axial-ducted-and-blower.md)
 - [Feature definitions › loft › Loft sections](../topics/feature-definitions.md#loft-sections)
 - [Feature definitions › loft › Loft end conditions](../topics/feature-definitions.md#loft-end-conditions)
 - [Pulleys › pulley](../topics/pulleys.md#pulley)
-- [Placement by picked geometry › Belt Drive](../topics/placement-by-picked-geometry.md#belt-drive)

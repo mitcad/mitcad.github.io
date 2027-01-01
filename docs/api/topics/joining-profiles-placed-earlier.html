@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.99.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.100.0</span></header>
 <main>
 <h1 id="joining-profiles-placed-earlier">Joining profiles placed earlier</h1>
 <p>So a rail placed first and its uprights placed later meet as if their lines were picked together, each member with its own section, alignment, turn and direction.</p>
@@ -21,6 +21,6 @@
 <li><strong>The answer</strong> adds <code>existing</code>, the earlier members joined, and the notes to <code>warnings</code> and <code>notices</code>. One undo step takes back the new members and the earlier ones' ends. The new members are a frame of their own; the earlier ones stay in theirs, and <code>existing</code> is not kept with the frame: the joints are kept with the ends, as every joint is (<em>Joint conditions</em>), so they follow the sketch and change with <code>build_edit</code>'s <code>joint</code>; the ends left by a removed member become square.</li>
 <li><strong><code>build_preview</code></strong> makes the same plan. Its <code>lines</code> adds <code>existing</code>, each earlier member joined: <code>component</code>, <code>occurrence</code> (its path from the root), <code>name</code>, <code>was</code> and <code>length</code> (now and once joined, mm), <code>changed</code> (whether its length or cuts change; a member a T ends on does not), <code>frame</code> (its end A once joined) and <code>ends</code> (<code>{&quot;a&quot;, &quot;b&quot;}</code>, as the new members'); <code>notes</code> and <code>notices</code>; and <code>left_out</code>. In <code>joints</code>, <code>members</code> and <code>through</code> count the new members first, then <code>existing</code>. Its shape has the changed ones after the new members, as they will be. <code>count</code>, <code>frames</code>, <code>lengths</code> and <code>ends</code> stay the new members' alone.</li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.99.0.</footer>
+<footer>Generated from the sources of MitCad 0.100.0.</footer>
 </body>
 </html>

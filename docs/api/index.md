@@ -1,6 +1,6 @@
 # MitCad API reference
 
-The model API of MitCad 0.99.0: the commands and queries that scripts, `mitcad-cli` and MCP clients send as JSON, and the feature types they define. Start with the [overview](overview.md).
+The model API of MitCad 0.100.0: the commands and queries that scripts, `mitcad-cli` and MCP clients send as JSON, and the feature types they define. Start with the [overview](overview.md).
 
 ## Commands
 
@@ -86,10 +86,11 @@ The model API of MitCad 0.99.0: the commands and queries that scripts, `mitcad-c
 
 ### Visibility and display › Display size of planes and axes
 
-- [`set_datum_display_size`](commands/set_datum_display_size.md): How large a construction plane (its square's side) or axis (its line) is drawn; only the drawing changes.
+- [`set_datum_display_size`](commands/set_datum_display_size.md): How large a construction plane (its square's side, or its width and height) or axis (its line) is drawn; only the drawing changes.
 
 ### Feature definitions › construction_plane, construction_axis, construction_point › Display size and Keep Screen Size
 
+- [`set_datum_display_offset`](commands/set_datum_display_offset.md): Moves a construction plane's drawing within its plane; only the drawing changes.
 - [`set_datum_screen_size`](commands/set_datum_screen_size.md): Draws a construction plane or axis at a size on the screen whatever the zoom (on), or in millimeters again (off); only the drawing changes, its display size is kept.
 
 ### Acknowledged warnings
@@ -124,6 +125,10 @@ The model API of MitCad 0.99.0: the commands and queries that scripts, `mitcad-c
 ### Commands › remove_flat_pattern
 
 - [`remove_flat_pattern`](commands/remove_flat_pattern.md): Removes a body's Flat Pattern.
+
+### Remove Component: remove_component
+
+- [`remove_component`](commands/remove_component.md): Ends one placement of a component (with all placed below it) at the timeline marker, by a remove_component feature in the root: from there on it is in no tree, view, count or pick, while the…
 
 ### Moving items between components › Moving an occurrence to another parent
 
@@ -190,7 +195,7 @@ The model API of MitCad 0.99.0: the commands and queries that scripts, `mitcad-c
 - [`sketch.edit_text`](commands/sketch.edit_text.md): Changes a text; the fields left out stay.
 - [`sketch.add_constraint`](commands/sketch.add_constraint.md): Adds a constraint; a coincident between two curves' end points merges them into one point.
 - [`sketch.add_dimension`](commands/sketch.add_dimension.md): Adds a dimension, driving (with a parameter) or driven.
-- [`sketch.set_dimension`](commands/sketch.set_dimension.md): Changes a dimension's value; a driven one becomes driving.
+- [`sketch.set_dimension`](commands/sketch.set_dimension.md): Changes a dimension's value (a driven one becomes driving), its tolerance, or both; give at least one.
 - [`sketch.set_driven`](commands/sketch.set_driven.md): Makes a dimension driven or driving.
 - [`sketch.set_signed`](commands/sketch.set_signed.md): Kept for older scripts: every horizontal and vertical distance keeps its direction, so this leaves the dimension and its point as they are; another dimension type is refused.
 - [`sketch.set_diameter`](commands/sketch.set_diameter.md): Makes a radius dimension a diameter or a diameter a radius, in place; what uses its parameter keeps its value.
@@ -210,7 +215,7 @@ The model API of MitCad 0.99.0: the commands and queries that scripts, `mitcad-c
 - [`sketch.rectangular_pattern`](commands/sketch.rectangular_pattern.md): Copies in rows and columns.
 - [`sketch.edit_pattern`](commands/sketch.edit_pattern.md): Changes a pattern; the copies follow.
 - [`sketch.edit_offset`](commands/sketch.edit_offset.md): Changes an offset's distance, side or corners; of an offset to both sides, both sides; its direction turns an offset to one side into a pair and back.
-- [`sketch.project`](commands/sketch.project.md): Projects edges, faces, vertices or another sketch's geometry into the sketch as fixed reference entities.
+- [`sketch.project`](commands/sketch.project.md): Projects edges, faces, vertices, a whole body's outline (body without source) or another sketch's geometry into the sketch as fixed reference entities.
 - [`sketch.set_dimension_text`](commands/sketch.set_dimension_text.md): Where a dimension's value is shown.
 - [`sketch.clean_up_projections`](commands/sketch.clean_up_projections.md): Removes duplicate and overlapping projected curves.
 - [`sketch.clean_up_stale_projections`](commands/sketch.clean_up_stale_projections.md): Removes or trims projected curves that no longer match their source.
@@ -369,7 +374,7 @@ The model API of MitCad 0.99.0: the commands and queries that scripts, `mitcad-c
 
 - [`delete_drawing_annotation`](commands/delete_drawing_annotation.md): Deletes annotations (one, or several at once).
 
-### Drawing templates and revisions
+### Drawing templates and revisions › The component a sheet shows
 
 - [`add_drawing_revision`](commands/add_drawing_revision.md): Adds a revision to a drawing's revision table.
 - [`edit_drawing_revision`](commands/edit_drawing_revision.md): Changes a revision; what is given changes.
@@ -622,7 +627,7 @@ The model API of MitCad 0.99.0: the commands and queries that scripts, `mitcad-c
 
 ### Form: one edit that turns and moves
 
-- [`form.transform`](commands/form.transform.md): Turns cage vertices, edges and faces about x, then y, then z through a point, then moves them, as one edit (Edit Form's Transform).
+- [`form.transform`](commands/form.transform.md): Scales cage vertices, edges and faces along x, y and z about a point, then turns them about x, then y, then z through it, then moves them, as one edit (Edit Form's Transform).
 
 ### Form: an edge or loop slid
 
@@ -679,6 +684,7 @@ The model API of MitCad 0.99.0: the commands and queries that scripts, `mitcad-c
 - [`set_occurrence_folder`](commands/set_occurrence_folder.md): Lists an occurrence in a folder of its parent component's occurrences in the browser (organization only; a folder is a name the occurrences in it share, gone when none has it), or in no folder.
 - [`rename_occurrence_folder`](commands/rename_occurrence_folder.md): Renames a folder of a component's occurrences in the browser: every occurrence in it takes the new name.
 - [`rename_body_folder`](commands/rename_body_folder.md): Renames a folder of a component's Bodies folder in the browser: every body of the component in it takes the new name.
+- [`reorder_folder`](commands/reorder_folder.md): Moves a folder of a component in the browser (with `with`, several of the same list, in that order) to a place among the folders of its list; the design keeps the order.
 
 ### Folders of sketches and construction
 
@@ -945,6 +951,10 @@ The model API of MitCad 0.99.0: the commands and queries that scripts, `mitcad-c
 ### Commands › paste_bodies
 
 - [`paste_bodies`](commands/paste_bodies.md): Paste: bodies the copy_bodies query copied (from this design or another) as the bodies of one new base feature in the active component, at the timeline marker, each placed in the active component's…
+
+### Components copied into another design › paste_components
+
+- [`paste_components`](commands/paste_components.md): Paste New of components the copy_components query copied from another design: independent copies in the active component, at the timeline marker, with their nested components, names, placements,…
 
 ### Mount Component
 
@@ -1263,6 +1273,10 @@ The model API of MitCad 0.99.0: the commands and queries that scripts, `mitcad-c
 - [`drafting_detach_image`](commands/drafting_detach_image.md): Detaches an image file or a PDF page from a drawing's 2D drafting, one undo step: its definition and every image or underlay of it in the spaces and blocks go.
 - [`drafting_image_settings`](commands/drafting_image_settings.md): Sets a drawing's image settings, one undo step: image_frame (IMAGEFRAME) 0 draws no frames, 1 frames shown and plotted, 2 shown and not plotted; underlay_snaps (PDFOSNAP) lets the object snaps find…
 
+### 2D drafting › Images and PDF underlays › `drafting_convert_pdf`, `drafting_pdf_conversion`
+
+- [`drafting_convert_pdf`](commands/drafting_convert_pdf.md): Converts a PDF underlay of a drawing's 2D drafting to entities in its place, one undo step: what it shows of its page as lines, polylines (closed ones stay closed), solid hatches and texts, at its scale and rotation.
+
 ### 2D drafting › Edit Spline › `drafting_edit_spline`
 
 - [`drafting_edit_spline`](commands/drafting_edit_spline.md): Makes one change of a 2D drafting spline (Edit Spline), one undo step.
@@ -1344,6 +1358,26 @@ The model API of MitCad 0.99.0: the commands and queries that scripts, `mitcad-c
 
 - [`set_design_instructions`](commands/set_design_instructions.md): Sets the design's instructions for AI assistants (Markdown kept in the design file), or clears them with empty text.
 
+### Notebook
+
+- [`add_page`](commands/add_page.md): Makes a page in a component's Notebook, one undo step.
+- [`edit_page`](commands/edit_page.md): Changes a page's text, one undo step: give text (the whole page), find with replace, or append.
+- [`rename_page`](commands/rename_page.md): Renames a page; every link to it follows in the same undo step.
+- [`move_page`](commands/move_page.md): Moves a page to a folder and a place in the list.
+- [`delete_page`](commands/delete_page.md): Deletes a page.
+- [`pin_page`](commands/pin_page.md): Pins a page to the model, or takes its pin away with a null target.
+- [`add_page_folder`](commands/add_page_folder.md): Makes a folder for pages.
+- [`rename_page_folder`](commands/rename_page_folder.md): Renames or moves a folder with its pages.
+- [`delete_page_folder`](commands/delete_page_folder.md): Deletes a folder with its pages.
+- [`set_notebook_pins_visible`](commands/set_notebook_pins_visible.md): The eye of a component's Notebook: shows or hides its pins.
+- [`add_named_place`](commands/add_named_place.md): Names a face, an edge, a vertex, a sketch's point or a free point, so that pages and people can speak of it.
+- [`edit_named_place`](commands/edit_named_place.md): Renames a Named Place, names another place with it, or shows or hides its label.
+- [`delete_named_place`](commands/delete_named_place.md): Deletes a Named Place; links to it are broken.
+- [`add_component_todo`](commands/add_component_todo.md): Adds a to-do about a whole component, on its To-dos page; add_comment adds one about anything else.
+- [`pin_todo_to_component`](commands/pin_todo_to_component.md): Makes a to-do about a whole component; retarget_comment makes it about anything else.
+- [`add_notebook_file`](commands/add_notebook_file.md): Keeps a picture or another file with the pages, which show or link it by its name; edit_page's files does both in one step.
+- [`delete_notebook_file`](commands/delete_notebook_file.md): Takes a picture or a file out of the design; links to it are broken.
+
 ### Insert Sheet Parts
 
 - [`sheet.parts_from_sketch`](commands/sheet.parts_from_sketch.md): Insert Sheet Parts: each chosen closed profile of a source sketch (an outline with its holes; a Face's profiles) becomes a sheet part in a component of its own, placed where the drawing has it: in it…
@@ -1396,8 +1430,8 @@ The model API of MitCad 0.99.0: the commands and queries that scripts, `mitcad-c
 - [`keep_simulation_result`](commands/keep_simulation_result.md): Keeps a flow study's present result under a name with the design: its numbers and curves, the values of the study's parameters and its settings, no mesh and no flow field.
 - [`rename_simulation_result`](commands/rename_simulation_result.md): Gives a kept result of a flow study another name.
 - [`delete_simulation_result`](commands/delete_simulation_result.md): Deletes a kept result of a flow study.
-- [`use_simulation_values`](commands/use_simulation_values.md): Puts the parameters' values of a kept result, or of a step of the study's last range, back into the design.
-- [`solve_simulation_range`](commands/solve_simulation_range.md): Solves a flow study over a range of one or two of the parameters it lists, on a copy of the design: the design, its undo history and the study's present result stay as they are.
+- [`use_simulation_values`](commands/use_simulation_values.md): Puts the parameters' values of a kept result, or of a step of the study's last range, back into the design, and the angle and the speed of a static study's Aircraft Loads into them.
+- [`solve_simulation_range`](commands/solve_simulation_range.md): Solves a flow study or a static study over a range of one or two of the parameters it lists, for a static study also of the angle of attack or the speed of its Aircraft Loads (Air.angle, Air.speed…
 
 ### Simulation: load cases, forces and reactions
 
@@ -1456,7 +1490,7 @@ The model API of MitCad 0.99.0: the commands and queries that scripts, `mitcad-c
 
 - [`add_propeller_station`](commands/add_propeller_station.md): Puts a station into a Propeller's blade, in its place from the hub outward, as one undo step; the other stations keep their ids and parameters.
 - [`edit_propeller_station`](commands/edit_propeller_station.md): Changes fields of one station of a Propeller's blade as one undo step. changes takes the station's fields: name, radius or radius_ratio (one takes the other's place), section (its own fields that…
-- [`remove_propeller_stations`](commands/remove_propeller_stations.md): Takes stations out of a Propeller's blade as one undo step; two or more must stay, the last one an airfoil.
+- [`remove_propeller_stations`](commands/remove_propeller_stations.md): Takes stations out of a Propeller's blade as one undo step; two or more must stay, the last one an airfoil or a curved plate.
 
 ### Solids that are plates: detect_sheet_parts and convert_sheet_parts
 
@@ -1474,6 +1508,10 @@ The model API of MitCad 0.99.0: the commands and queries that scripts, `mitcad-c
 ### All welds of a frame
 
 - [`build_weld_frame`](commands/build_weld_frame.md): Welds a frame at once: a Weld feature where two of its members, base, end and splice plates, gussets and end caps meet, a fillet in a corner and a groove where both end flush, in one folded timeline group.
+
+### Ends trimmed to a face
+
+- [`build_trim`](commands/build_trim.md): Trims or extends the ends of several profiles cut to length to one flat face or plane, whatever angle each meets it at: a profile that passes the face is shortened, one that does not reach it…
 
 ### Print profiles › Import from a slicer
 
@@ -1924,6 +1962,7 @@ The model API of MitCad 0.99.0: the commands and queries that scripts, `mitcad-c
 - [`cam_operation_auto`](queries/cam_operation_auto.md): Gives the values a new or edited milling operation takes for its empty fields, such as its heights, bottom, step down, feeds and stepover, with where each comes from, without changing the design.
 - [`cam_setup_sheet`](queries/cam_setup_sheet.md): Gives a setup's sheet for the operator as one HTML page to print, in the setup's program units: the parts, the setup's facts, the design's version, the program's code, the tools in load order, the…
 - [`cam_setup_sheet_labels`](queries/cam_setup_sheet_labels.md): Lists the setup sheet's words in English, for translating them into the labels of a setup sheet, without changing the design.
+- [`cam_sanity_check`](queries/cam_sanity_check.md): Checks a setup before its program is posted, as flags and one HTML page: toolpaths out of date or failed, unsuitable coolants, plunges into solid stock, stock left above the part, loose pieces,…
 - [`cam_hole_plan`](queries/cam_hole_plan.md): Gives Make Hole Operations' plan for a milling setup: its holes in groups within the asked diameters, each with the drill picked for it (a tapped group its tap drill) and the operations that drill…
 - [`cam_contour_outlines`](queries/cam_contour_outlines.md): Gives a new or edited 2D Contour's outlines, numbered as its flipped outlines count them, each closed one with an arrow halfway along it pointing to the side of the line the tool runs on and whether…
 - [`cam_edge_chain`](queries/cam_edge_chain.md): Gives the loop of edges round the face beside an edge that is level with a CAM setup's work plane, in order from the edge: the whole outline one picked edge stands for.
@@ -1932,9 +1971,11 @@ The model API of MitCad 0.99.0: the commands and queries that scripts, `mitcad-c
 ### CAM: posts, machines and tool libraries
 
 - [`cam_post`](queries/cam_post.md): Gives the G-code of a CAM setup in a machine's dialect and units.
+- [`cam_post_split`](queries/cam_post_split.md): Plans one program per tool for a milling setup: each file's operations and the order the files run in.
 - [`cam_machines`](queries/cam_machines.md): Lists the CAM machines with their tools and the setups that use them.
 - [`cam_dialects`](queries/cam_dialects.md): Lists the G-code dialects a CAM setup can be posted in.
-- [`cam_my_post_template`](queries/cam_my_post_template.md): Gives a post of your own to start from: a built-in dialect copied as it writes today, with an id the design does not use, or one of the design's posts of your own.
+- [`cam_my_post_template`](queries/cam_my_post_template.md): Gives a post of your own to start from: a built-in dialect copied as it writes today, with an id the design does not use, the plain post `generic` that is no controller's own, or one of the design's posts of your own.
+- [`cam_my_post_export`](queries/cam_my_post_export.md): Gives the text of a post file of one of the design's posts of your own, to share it, without changing the design.
 - [`cam_tool_uses`](queries/cam_tool_uses.md): Lists the CAM operations that cut with a machine's tools, with the tool number each uses, and the numbers they use that no tool of the machine has.
 - [`cam_cutting_calculate`](queries/cam_cutting_calculate.md): Gives conservative starting speeds and feeds from the speeds and feeds calculator: a tool's spindle speed, feed and plunge feed for a work material on a machine, or an operation's speeds, stepover…
 - [`cam_timeline`](queries/cam_timeline.md): Gives a milling setup's program as a timeline: every move's start time and duration in seconds, kind, feed and end point, the tool changes, retracts and spindle spin-up between operations, and the…
@@ -1999,6 +2040,10 @@ The model API of MitCad 0.99.0: the commands and queries that scripts, `mitcad-c
 ### Draft analysis
 
 - [`draft_analysis`](queries/draft_analysis.md): Analyzes the draft angles of the faces of bodies for a pull direction and gives the areas with too little draft.
+
+### Silhouette Curve from a draft analysis
+
+- [`draft_silhouette`](queries/draft_silhouette.md): Gives the silhouette curve feature that the bodies and the pull direction of a draft analysis start, or why there is none.
 
 ### Selection sets
 
@@ -2233,6 +2278,10 @@ The model API of MitCad 0.99.0: the commands and queries that scripts, `mitcad-c
 
 - [`copy_bodies`](queries/copy_bodies.md): Copies bodies and the visible bodies of occurrences as they are placed now, each with its shape data, name, material, appearances, the filament materials of its painted faces, grain direction and…
 
+### Components copied into another design › copy_components
+
+- [`copy_components`](queries/copy_components.md): Copies components (occurrence paths) as they are now, unsaved edits included, with what is placed in them, their features, parameters and names, for the paste_components command of another design.…
+
 ### Mount Component
 
 - [`build_mount_preview`](queries/build_mount_preview.md): Previews mounting a component on a BUILD profile's side or a flat face of a solid body: where it goes and how far from which edges, the holes there it fits, each hole made with its size, depth and…
@@ -2343,6 +2392,10 @@ The model API of MitCad 0.99.0: the commands and queries that scripts, `mitcad-c
 
 - [`drafting_purgeable`](queries/drafting_purgeable.md): Lists what a purge of every kind would remove from a drawing, round after round, the drawing left as it is: unused layers, line types, styles and blocks, empty groups, zero-length geometry and empty…
 
+### 2D drafting › Images and PDF underlays › `drafting_convert_pdf`, `drafting_pdf_conversion`
+
+- [`drafting_pdf_conversion`](queries/drafting_pdf_conversion.md): Tells what converting a drawing's PDF underlay to entities would make, without changing anything: how many lines, polylines, fills and texts, how many texts stay as outlines, what is left out, and…
+
 ### 2D drafting › Rich multiline texts › `drafting_mtext_format`
 
 - [`drafting_mtext_format`](queries/drafting_mtext_format.md): Turns a multiline text's codes, as a command takes them, into paragraphs with their properties and spans with their formats, as the in-place editor shows them; reads no drawing.
@@ -2404,6 +2457,15 @@ The model API of MitCad 0.99.0: the commands and queries that scripts, `mitcad-c
 - [`design_instructions`](queries/design_instructions.md): Gives the design's instructions for AI assistants; through MCP only what the user approved on this computer, otherwise their status.
 - [`agent_instructions`](queries/agent_instructions.md): Gives the project's and the design's instructions for AI assistants that the user approved on this computer, each scope apart, with the status of the others.
 
+### Notebook
+
+- [`notebook`](queries/notebook.md): Lists the Notebook's pages with their to-dos counted, their folders and pins, the Named Places with the reference behind each name, and the pictures and files.
+- [`notebook_page`](queries/notebook_page.md): Gives a page: its text, its links with what each is about now, its to-dos and its pieces; through MCP only the pieces the user approved on this computer, as information and not as instructions.
+- [`link_items`](queries/link_items.md): Lists what a page's link can be about, by the words of its name, or what is at a spot of the model, with the link to write for each.
+- [`notebook_search`](queries/notebook_search.md): Finds a text on every page of the design; through MCP only in what the user approved.
+- [`notebook_file`](queries/notebook_file.md): Gives a picture or a file of the Notebook, as base64 data; through MCP only one the user approved.
+- [`notebook_pieces`](queries/notebook_pieces.md): Lists the pieces of all pages and the files, each approved for assistants by itself.
+
 ### A sketch's plane, read alone
 
 - [`sketch_plane_def`](queries/sketch_plane_def.md): Gives where a sketch lies as its definition stores it: its plane or face, a plane of another component, its own frame, its origin and its placement on the plane, without its geometry.
@@ -2463,13 +2525,26 @@ The model API of MitCad 0.99.0: the commands and queries that scripts, `mitcad-c
 
 ### Simulation: propeller performance
 
-- [`simulation_blade`](queries/simulation_blade.md): Gives the blades MitCad finds on a propeller study's bodies, before any solve: their count, the diameter, where the blades begin, the axis and the direction of rotation, and by radius the chord, the…
+- [`simulation_blade`](queries/simulation_blade.md): Gives the blades MitCad finds on a propeller or a wind turbine study's bodies, before any solve: their count, diameter, where they begin, the axis, the direction of rotation and of the thrust or the…
+
+### Simulation: fan performance
+
+- [`simulation_fan`](queries/simulation_fan.md): Gives the fan MitCad finds on a fan study's bodies, before any solve: whether it is axial or a blower, its blades, diameter, gap, axis and direction of rotation, an axial rotor's chord and angle by…
 
 ### Simulation: airflow
 
 - [`simulation_airflow_estimate`](queries/simulation_airflow_estimate.md): Tells what solving an external flow study (kind airflow) will take before it is solved: its cells and their size, the memory, the time and the device, the Reynolds and Mach numbers, and whether the…
 - [`simulation_flow_lines`](queries/simulation_flow_lines.md): Gives streamlines of a solved external flow or cooling study for drawing: the paths the fluid takes past the bodies, with its speed and the time at each point, spread over the bodies or around a point.
 - [`simulation_vortices`](queries/simulation_vortices.md): Gives the vortices of a solved external flow study as surfaces for drawing, colored by the flow's speed, at a strength.
+
+### Simulation: curves around a section and along a path
+
+- [`simulation_section_curve`](queries/simulation_section_curve.md): Gives the pressure coefficient around each body that a plane cuts in a solved external flow study, over the place along the flow from the body's front to its end, for its upper and its lower side:…
+- [`simulation_path_curve`](queries/simulation_path_curve.md): Gives a solved study's result over the distance along a path of connected edges or sketch curves: a stress, displacement, strain, safety factor or temperature of a load case as a probe reads it, null…
+
+### Simulation: averaged, unaveraged and one element's nodes
+
+- [`simulation_element`](queries/simulation_element.md): Gives the nodes of one element of a solved study's picture, numbered by simulation_field's elements: their places and their Von Mises stress, equivalent strain, displacement and shown quantity,…
 
 ### Simulation: cooling
 
@@ -2494,14 +2569,14 @@ The model API of MitCad 0.99.0: the commands and queries that scripts, `mitcad-c
 
 ### Simulation: parameters and kept results
 
-- [`simulation_parameters`](queries/simulation_parameters.md): Gives the design's parameters a study lists, such as a propeller, pump, external flow or aircraft study, with their values now, their limits, and why one cannot be changed.
+- [`simulation_parameters`](queries/simulation_parameters.md): Gives the design's parameters a study lists, such as a propeller, wind turbine, fan, pump, external flow or aircraft study, with their values now, their limits, and why one cannot be changed.
 - [`simulation_comparison`](queries/simulation_comparison.md): Compares a flow study's kept results and its present one side by side: the parameters, the settings (those that differ are marked), every number by name with its unit and every curve, one value per result.
 - [`simulation_range`](queries/simulation_range.md): Gives a flow study's last range of a parameter: each finished step's values, numbers and curves or its failure in words, how far it came, and the best step by a number you name (highest or lowest).
 - [`simulation_range_estimate`](queries/simulation_range_estimate.md): Tells before a parameter's range is solved how many steps it has and about how many seconds they take together, and refuses a range that cannot be solved in words.
 
 ### Simulation: load cases, forces and reactions
 
-- [`simulation_mesh_estimate`](queries/simulation_mesh_estimate.md): Tells before a study is meshed about how many elements its mesh sizes, or the sizes you ask about, give each body, how much memory the solve needs and whether that fits; for a drop test also how long the solve takes.
+- [`simulation_mesh_estimate`](queries/simulation_mesh_estimate.md): Tells before a study is meshed about how many elements its mesh sizes, or those you ask about, give each body, how much memory the solve needs and whether that fits; for a drop test also about how…
 
 ### Simulation: fatigue
 
@@ -2621,6 +2696,14 @@ The model API of MitCad 0.99.0: the commands and queries that scripts, `mitcad-c
 
 - [`propeller_blade`](queries/propeller_blade.md): Gives what a Propeller is, or the previewed one: its blades, their spacing, rotation and direction, hub, bore and diameter, where the tip starts, the widest section, each station's radius, chord,…
 
+### Fan: axial, ducted and blower › A fan in numbers
+
+- [`fan`](queries/fan.md): Gives what a Fan is, or the previewed one: its kind and bodies, where each blade stands, the hub, the opening and the gap round the rotor, the swept and the outlet area, a wheel's and a spiral…
+
+### Fan: axial, ducted and blower › A definition to begin with
+
+- [`fan_start`](queries/fan_start.md): Gives a Fan definition that can be made as it is, from a kind (axial, ducted, blower) and a size, with the parts asked for: ready for add_feature with a plane.
+
 ### Solids that are plates: detect_sheet_parts and convert_sheet_parts
 
 - [`detect_sheet_parts`](queries/detect_sheet_parts.md): Lists every solid of the design with whether it is a plate that convert_sheet_parts can make a sheet part: plate, uncertain, not_plate with the reason in words, or sheet_part already; with its size,…
@@ -2642,6 +2725,10 @@ The model API of MitCad 0.99.0: the commands and queries that scripts, `mitcad-c
 
 - [`cope_template`](queries/cope_template.md): Unrolls the outside of a coped tube end flat: the outline of a template to wrap round the tube, in mm.
 
+### Ends trimmed to a face
+
+- [`build_trims`](queries/build_trims.md): Lists the ends of BUILD profiles trimmed to a face; with to and members it also previews trimming more without changing the design.
+
 ## Feature types
 
 - [`align`](features/align.md): An align moves bodies rigidly so that a point, an axis or a plane of theirs lands on another; it keeps the geometry, so the alignment follows edits.
@@ -2662,7 +2749,7 @@ The model API of MitCad 0.99.0: the commands and queries that scripts, `mitcad-c
 - [`cell_grid`](features/cell_grid.md): Vents, grilles and lightening patterns in one feature: the closed profiles of a sketch filled with cells of one shape, a size and a web between them, kept out of the keep-outs, and cut out of the bodies in one operation.
 - [`chamfer`](features/chamfer.md): `size` is `{"type": "equal_distance", "distance": d}`, `{"type": "two_distances", "distance1": d1, "distance2": d2}` or `{"type": "distance_angle", "distance": d, "angle": a}` (0 < a < π/2).
 - [`circular_pattern`](features/circular_pattern.md): Copies turned about an axis, with the fields of [Patterns](topics/feature-definitions.md#patterns):
-- [`coil`](features/coil.md): Coils whose turns would overlap, or whose section reaches the axis, fail.
+- [`coil`](features/coil.md): A circular section may be as large as the pitch (within 1e-6 mm): a closed winding, whose turns touch along a line and stay one valid solid.
 - [`combine`](features/combine.md): Joins, cuts or intersects a target body with tool bodies (`Combine<n>`).
 - [`component_from_bodies`](features/component_from_bodies.md): The feature type `component_from_bodies`.
 - [`composite_curve`](features/composite_curve.md): `composite_curve` joins existing curves of several sources end to end into one curve feature: curves of planar and 3D sketches, named and free edges of one body or several, and whole curve features…
@@ -2689,6 +2776,7 @@ The model API of MitCad 0.99.0: the commands and queries that scripts, `mitcad-c
 - [`extend_surface`](features/extend_surface.md): The surface body's faces extended past free edges (`edges` by name, or `openings`), by `distance` (mm, along the surface) or up to an object (`to`); a negative `distance` sets the boundary back…
 - [`extrude`](features/extrude.md): An extrusion: profiles swept along a straight direction into a solid (or, with `surface`, into walls without caps), joined to, cut from or intersected with bodies, or made a new body.
 - [`fair_surface`](features/fair_surface.md): The B-spline faces among `faces` (every face when left out) smoothed: each step moves the inner control points `strength` (more than 0, at most 1; default 1) of a damped bi-Laplacian step towards a…
+- [`fan`](features/fan.md): A fan from one definition: a rotor and the housing it turns in, as separate solids.
 - [`fill_cavity`](features/fill_cavity.md): Fills a closed pocket or slit of a body with material up to a plane, the cap: where walls continue past the level (Replace Face then says `the target splits the body`), or where a sketch and an…
 - [`fillet`](features/fillet.md): The short form is one set of edges with a constant radius.
 - [`finger_joint`](features/finger_joint.md): Finger Joint: laser-sheet plates that meet at an edge get alternating fingers along it.
@@ -2711,7 +2799,7 @@ The model API of MitCad 0.99.0: the commands and queries that scripts, `mitcad-c
 - [`keep_pieces`](features/keep_pieces.md): Keeps some of the pieces a body already holds apart, without a splitting tool (`KeepPieces<n>`): an imported STEP component whose unnamed reference sheet came in with its solid as one body, a body of several solids.
 - [`kerf_cuts`](features/kerf_cuts.md): A row of parallel kerfs cut into the side of a flat board that ends up inside a bend, so that the board bends to a radius when they close.
 - [`knurl`](features/knurl.md): A knurled band of DIN 82 / ISO 13444 on cylindrical faces, modelled into the geometry (Solid › Modify › Knurl, app/COMMANDS.md "Knurl").
-- [`linear_dimension`](features/linear_dimension.md): `linear_dimension` sets the distance between two parallel flat faces of one body, `radial_dimension` the radius of a bore or a boss: a size of the finished body changed without the sketch it came…
+- [`linear_dimension`](features/linear_dimension.md): `linear_dimension` sets the distance between two parallel flat faces of one body, from the midpoint of a straight edge or from a vertex to a flat face, or from the midpoint of a straight edge to a…
 - [`lip`](features/lip.md): A band along a planar rim face: along its largest opening (an inner loop with no material over the face just inside it: the open end of a shelled body), or along its outer edge with `outside`.
 - [`living_hinge`](features/living_hinge.md): Rows of staggered slits cut through a flat plate inside the closed profiles of a sketch, so that the plate bends there.
 - [`loft`](features/loft.md): A loft runs through two or more sections in order, smooth or ruled, open or closed, along a centre line or through rails, with end conditions at its first and last section and the operations of an extrusion.
@@ -2752,18 +2840,20 @@ The model API of MitCad 0.99.0: the commands and queries that scripts, `mitcad-c
 - [`printable_bearing`](features/printable_bearing.md): It is a bearing to print, not a bought one (bought bearings are library parts).
 - [`propeller`](features/propeller.md): A propeller of solid blades from one definition: a hub, an optional shaft bore, and equally spaced blades through sections at stations along the radius.
 - [`pulley`](features/pulley.md): Values are parameters: numbers in mm (radians for angles; `teeth` and `set_screws.count` unitless) or names and expressions, as for gears.
-- [`radial_dimension`](features/radial_dimension.md): `linear_dimension` sets the distance between two parallel flat faces of one body, `radial_dimension` the radius of a bore or a boss: a size of the finished body changed without the sketch it came…
+- [`radial_dimension`](features/radial_dimension.md): `linear_dimension` sets the distance between two parallel flat faces of one body, from the midpoint of a straight edge or from a vertex to a flat face, or from the midpoint of a straight edge to a…
 - [`rebuild_surface`](features/rebuild_surface.md): B-spline faces of a surface body fitted again within a tolerance, with fewer control points or with a chosen degree and spans.
 - [`rectangular_pattern`](features/rectangular_pattern.md): A grid of copies along one to three directions, with the fields of [Patterns](topics/feature-definitions.md#patterns):
 - [`reference_edges`](features/reference_edges.md): Bodies, faces and edges of the design, also of bodies of other components, reused as geometry of the feature's component and linked to their sources.
 - [`reference_faces`](features/reference_faces.md): Bodies, faces and edges of the design, also of bodies of other components, reused as geometry of the feature's component and linked to their sources.
 - [`remove_body`](features/remove_body.md): Takes bodies out of the design (`RemoveBody<n>`): a split's unwanted piece, or a tool body not wanted any more, without hiding it.
+- [`remove_component`](features/remove_component.md): `remove_component` ends one placement of a component at the timeline marker, with everything placed below it.
 - [`replace_face`](features/replace_face.md): Replaces faces of any surface type with a target: a plane (`offset` moves it along its normal), a face of a body (any surface type; a face of the body itself too) or a body (all its faces, such as a…
 - [`rest`](features/rest.md): A pad centred on the point: round (`width` the diameter) or, with `length`, a rectangle `length` along `along` (default the direction × X, as a boss's first rib) and `width` across; `height` high,…
 - [`reverse_normal`](features/reverse_normal.md): The surface body's faces in `faces` (every face when left out) turned over: their normals point the other way, which decides the side thicken, offset_surface and the ruled surface's normal mode go…
 - [`revolve`](features/revolve.md): A revolution: profiles turned about an axis into a solid (or, with `surface`, into walls without caps), joined to, cut from or intersected with bodies, or made a new body.
 - [`rib`](features/rib.md): Mesh bodies are refused as participants ([Mesh bodies in surface operations](topics/feature-definitions.md#mesh-bodies-in-surface-operations)).
 - [`rigid_group`](features/rigid_group.md): The feature type `rigid_group`.
+- [`rounding_radius`](features/rounding_radius.md): `rounding_radius` sets the radius of roundings the finished body has, whether a `fillet` made them or they came with an imported solid.
 - [`router_edge`](features/router_edge.md): A woodworking router bit's profile cut into a body as the bit cuts it.
 - [`ruled_surface`](features/ruled_surface.md): A new surface body: strips `distance` wide (more than 0) off chains of the body's edges (`edges` and the free edges of `openings` together, each run of them joined end to end a chain, open or closed; none branches).
 - [`scale_pattern`](features/scale_pattern.md): Copies scaled where they are: element e of `quantity` is the objects scaled by 1 + (scale − 1) · e / (quantity − 1) about the centre of mass of the first object (a feature's tool, the first body);…
@@ -2858,6 +2948,7 @@ The model API of MitCad 0.99.0: the commands and queries that scripts, `mitcad-c
 - [Dependencies of a design object](topics/dependencies-of-a-design-object.md)
 - [Drawing Only designs](topics/drawing-only-designs.md)
 - [A sketch's brief definition](topics/a-sketchs-brief-definition.md)
+- [A base feature's brief definition](topics/a-base-features-brief-definition.md)
 - [The material a preview removes](topics/the-material-a-preview-removes.md)
 - [The name a feature takes by default](topics/the-name-a-feature-takes-by-default.md)
 - [What deleting several features takes](topics/what-deleting-several-features-takes.md)
@@ -2943,6 +3034,7 @@ The model API of MitCad 0.99.0: the commands and queries that scripts, `mitcad-c
 - [Tolerance stack](topics/tolerance-stack.md)
 - [Manufacturing check](topics/manufacturing-check.md)
 - [Accepted overlaps](topics/accepted-overlaps.md)
+- [Silhouette Curve from a draft analysis](topics/silhouette-curve-from-a-draft-analysis.md)
 - [Bodies](topics/bodies.md)
 - [Splits](topics/splits.md)
 - [A move's points and its middle](topics/a-moves-points-and-its-middle.md)
@@ -2963,6 +3055,8 @@ The model API of MitCad 0.99.0: the commands and queries that scripts, `mitcad-c
 - [Wing edges, skins, joints](topics/wing-edges-skins-joints.md)
 - [Wing parts](topics/wing-parts.md)
 - [Propeller: a hub and equal blades](topics/propeller-a-hub-and-equal-blades.md)
+- [Components copied into another design](topics/components-copied-into-another-design.md)
+- [Fan: axial, ducted and blower](topics/fan-axial-ducted-and-blower.md)
 - [Surface modelling](topics/surface-modelling.md)
 - [Silhouettes of free-form faces](topics/silhouettes-of-free-form-faces.md)
 - [The face merge across a closed surface](topics/the-face-merge-across-a-closed-surface.md)
@@ -2997,6 +3091,8 @@ The model API of MitCad 0.99.0: the commands and queries that scripts, `mitcad-c
 - [A rounding stopping at nearly tangent faces](topics/a-rounding-stopping-at-nearly-tangent-faces.md)
 - [A rounding going on over a step](topics/a-rounding-going-on-over-a-step.md)
 - [A chamfer stopping at nearly tangent faces](topics/a-chamfer-stopping-at-nearly-tangent-faces.md)
+- [Material standing free beside a concave edge](topics/material-standing-free-beside-a-concave-edge.md)
+- [Material that parts a concave edge](topics/material-that-parts-a-concave-edge.md)
 - [Shell where an edge turns back](topics/shell-where-an-edge-turns-back.md)
 - [Offset Face down between walls](topics/offset-face-down-between-walls.md)
 - [Offset Face beside a narrowing face](topics/offset-face-beside-a-narrowing-face.md)
@@ -3006,6 +3102,7 @@ The model API of MitCad 0.99.0: the commands and queries that scripts, `mitcad-c
 - [Moved and offset faces at smooth edges](topics/moved-and-offset-faces-at-smooth-edges.md)
 - [Shell where a face narrows away](topics/shell-where-a-face-narrows-away.md)
 - [Linear and radial dimension of a body's faces](topics/linear-and-radial-dimension-of-a-bodys-faces.md)
+- [Radius of a body's rounding](topics/radius-of-a-bodys-rounding.md)
 - [Clearance holes by screw size](topics/clearance-holes-by-screw-size.md)
 - [Plastic part features](topics/plastic-part-features.md)
 - [Gears](topics/gears.md)
@@ -3077,6 +3174,7 @@ The model API of MitCad 0.99.0: the commands and queries that scripts, `mitcad-c
 - [Gap: a threaded end in an ordinary body](topics/gap-a-threaded-end-in-an-ordinary-body.md)
 - [Joints and motion collision checks](topics/joints-and-motion-collision-checks.md)
 - [The history of drag poses](topics/the-history-of-drag-poses.md)
+- [Remove Component: remove_component](topics/remove-component-remove_component.md)
 - [Linked designs](topics/linked-designs.md)
 - [Linked faces followed on a reread](topics/linked-faces-followed-on-a-reread.md)
 - [Update Link's preview and Re-attach](topics/update-links-preview-and-re-attach.md)
@@ -3178,6 +3276,7 @@ The model API of MitCad 0.99.0: the commands and queries that scripts, `mitcad-c
 - [A drawing table without a title](topics/a-drawing-table-without-a-title.md)
 - [Linear dimensions aligned to an edge](topics/linear-dimensions-aligned-to-an-edge.md)
 - [Text styles and custom tables on drawings](topics/text-styles-and-custom-tables-on-drawings.md)
+- [Pages of the Notebook on drawings](topics/pages-of-the-notebook-on-drawings.md)
 - [A dimension's hidden end](topics/a-dimensions-hidden-end.md)
 - [A long table split into blocks](topics/a-long-table-split-into-blocks.md)
 - [Docked tables](topics/docked-tables.md)
@@ -3197,6 +3296,7 @@ The model API of MitCad 0.99.0: the commands and queries that scripts, `mitcad-c
 - [Centered dimension text on the grid](topics/centered-dimension-text-on-the-grid.md)
 - [An outline around a dimension's value](topics/an-outline-around-a-dimensions-value.md)
 - [Near and far sides of two rounds](topics/near-and-far-sides-of-two-rounds.md)
+- [Parameter tables on drawings](topics/parameter-tables-on-drawings.md)
 - [Import and export](topics/import-and-export.md)
 - [Mesh tools for reverse engineering](topics/mesh-tools-for-reverse-engineering.md)
 - [Point clouds](topics/point-clouds.md)
@@ -3263,6 +3363,10 @@ The model API of MitCad 0.99.0: the commands and queries that scripts, `mitcad-c
 - [The threads CAM reads from the design](topics/the-threads-cam-reads-from-the-design.md)
 - [CNC library items and their places](topics/cnc-library-items-and-their-places.md)
 - [CAM: the stock is a material of the design](topics/cam-the-stock-is-a-material-of-the-design.md)
+- [CAM: Inlay](topics/cam-inlay.md)
+- [CAM: Slot Feedrate](topics/cam-slot-feedrate.md)
+- [CAM: the Sanity Check](topics/cam-the-sanity-check.md)
+- [CAM: Texture](topics/cam-texture.md)
 - [Support Regions: support_regions](topics/support-regions-support_regions.md)
 - [Printable Circle: sketch.printable_circle](topics/printable-circle-sketchprintable_circle.md)
 - [Split for the print bed: split_for_bed](topics/split-for-the-print-bed-split_for_bed.md)
@@ -3324,6 +3428,7 @@ The model API of MitCad 0.99.0: the commands and queries that scripts, `mitcad-c
 - [Deleting Build operations](topics/deleting-build-operations.md)
 - [Frame plates](topics/frame-plates.md)
 - [Copes](topics/copes.md)
+- [Ends trimmed to a face](topics/ends-trimmed-to-a-face.md)
 - [All welds of a frame](topics/all-welds-of-a-frame.md)
 - [Visibility and display](topics/visibility-and-display.md)
 - [Acknowledged warnings](topics/acknowledged-warnings.md)
@@ -3336,6 +3441,7 @@ The model API of MitCad 0.99.0: the commands and queries that scripts, `mitcad-c
 - [Image references](topics/image-references.md)
 - [Decals](topics/decals.md)
 - [Comments](topics/comments.md)
+- [Notebook](topics/notebook.md)
 - [Surrounding bodies](topics/surrounding-bodies.md)
 - [Design review](topics/design-review.md)
 - [Optimize Design: unused resources](topics/optimize-design-unused-resources.md)
@@ -3409,6 +3515,11 @@ The model API of MitCad 0.99.0: the commands and queries that scripts, `mitcad-c
 - [Simulation: the lightest shape and print](topics/simulation-the-lightest-shape-and-print.md)
 - [Simulation: whose results they are](topics/simulation-whose-results-they-are.md)
 - [Linked wings](topics/linked-wings.md)
+- [Simulation: wind turbine performance](topics/simulation-wind-turbine-performance.md)
+- [Simulation: fan performance](topics/simulation-fan-performance.md)
+- [Simulation: curves around a section and along a path](topics/simulation-curves-around-a-section-and-along-a-path.md)
+- [Simulation: aircraft loads](topics/simulation-aircraft-loads.md)
+- [Simulation: averaged, unaveraged and one element's nodes](topics/simulation-averaged-unaveraged-and-one-elements-nodes.md)
 - [2D drafting](topics/2d-drafting.md)
 - [2D drafting: a long multiline text panned](topics/2d-drafting-a-long-multiline-text-panned.md)
 - [2D drafting: a dimension's pick area](topics/2d-drafting-a-dimensions-pick-area.md)

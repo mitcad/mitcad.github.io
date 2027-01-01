@@ -1,6 +1,6 @@
 # `simulation_blade`
 
-Gives the blades MitCad finds on a propeller study's bodies, before any solve: their count, the diameter, where the blades begin, the axis and the direction of rotation, and by radius the chord, the twist, the thickness and the section's outline, with what to check in words.
+Gives the blades MitCad finds on a propeller or a wind turbine study's bodies, before any solve: their count, diameter, where they begin, the axis, the direction of rotation and of the thrust or the wind, and by radius the chord, twist, thickness and section's outline, with what to check in words.
 
 A query of [Simulation: propeller performance](../topics/simulation-propeller-performance.md). Asked as `{"query": "simulation_blade", …}`.
 
@@ -14,6 +14,16 @@ The reference's text below describes its fields.
 {
   "query": "simulation_blade",
   "study": "Propeller1"
+}
+```
+
+```json
+{
+  "query": "simulation_blade",
+  "study": "WindTurbine1",
+  "wind_turbine": {
+    "wind_from_other_side": true
+  }
 }
 ```
 
@@ -58,7 +68,7 @@ A study of the kind `propeller` gives the thrust, the torque and the shaft power
    "notes": []}
 ```
 
-`rotation` is seen from behind, looking the way the propeller pulls. `chord` is in mm, `twist` in degrees to the plane of rotation, `thickness` and `camber` are shares of the chord, `zero_lift` the angle of attack without lift (degrees), `outline` the section with its chord from 0 to 1 and `section` the same points where they lie on the first blade (mm, the design's coordinates). The edge nearer a section's thickest part leads. `notes` say in words what to check: a rear edge over half as thick as the front one among them. What is no propeller is refused in words: no separate blades around the axis (`pick the axis the propeller turns about`), blades that are not alike or not evenly spaced, a ring that closes their tips, a body that is not closed.
+`rotation` is seen from behind, looking the way the propeller pulls. `chord` is in mm, `twist` in degrees to the plane of rotation, `thickness` and `camber` are shares of the chord, `zero_lift` the angle of attack without lift (degrees), `outline` the section with its chord from 0 to 1 and `section` the same points where they lie on the first blade (mm, the design's coordinates). The edge nearer a section's thickest part leads; a bent plate, as thick all along, pulls to the side it is bent to, and its edge on that side leads. A flat plate leads with its round edge where the other one is cut off square. `notes` say in words what to check: a rear edge over half as thick as the front one among them. What is no propeller is refused in words: no separate blades around the axis (`pick the axis the propeller turns about`), blades that are not alike or not evenly spaced, a ring that closes their tips, a body that is not closed.
 
 `solve_simulation_study` calculates it (with `cache` and `report`; it has no mesh to write with `vtk`), `simulation_check` names a rotation speed not set and bodies that are gone, and `simulation_results` gives:
 
@@ -94,3 +104,4 @@ Limits, also in `limits`: an estimate for an open propeller with the wind straig
 ## Also described in
 
 - [Propeller: a hub and equal blades › A propeller in a propeller study](../topics/propeller-a-hub-and-equal-blades.md#a-propeller-in-a-propeller-study)
+- [Simulation: wind turbine performance](../topics/simulation-wind-turbine-performance.md)

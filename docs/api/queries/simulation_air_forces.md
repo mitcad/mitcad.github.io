@@ -55,3 +55,4 @@ The reference's text below describes its fields.
 
 - [Simulation: aerodynamics of an aircraft](../topics/simulation-aerodynamics-of-an-aircraft.md)
 - [Simulation: experimental](../topics/simulation-experimental.md)
+- [Simulation: aircraft loads](../topics/simulation-aircraft-loads.md)

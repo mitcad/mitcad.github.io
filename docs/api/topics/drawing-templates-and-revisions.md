@@ -16,6 +16,7 @@ A template file: `{"format": "mitcad-drawing-template", "id", "name", "size" (th
 | `drawing` | the drawing's name |
 | `number` | the sheet's drawing number, else the component's part number |
 | `part_number`, `description` | the component's properties `Part number`, `Description`; a description without one is `Summary/Comments`, the component's, else the design's |
+| `part_name`, `sheet_part_number` | the name and the property `Part number` of the component the sheet's views show ([The component a sheet shows](../topics/drawing-templates-and-revisions.md#the-component-a-sheet-shows)); a property so named goes first |
 | `material` | the component's property `Material`, else the materials of the bodies it shows, each once: a body without its own takes the nearest default up its path from the component, then the component's and those above it where it is first placed, then the root's |
 | `mass` | the component's property `Mass` (stored or its library's, not the one worked out), else the bodies the component shows, each where it is placed: their volumes (kept by shape version) times their materials' densities, in the design's mass unit |
 | `author` | the sheet's (`title_block.author`), else the property `Author`, else the design's summary's `Summary/Author` |
@@ -26,6 +27,12 @@ A template file: `{"format": "mitcad-drawing-template", "id", "name", "size" (th
 | `revision` | the latest revision's letter, `-` before the first |
 | `param:Name` | the design's parameter `Name` (`120 mm`, `15°`, a text parameter's text), the reference itself when the design has none (Parameters in drawings' texts) |
 | any other | a property of the drawing's component, `Key` or `Set/Key` (empty without one) |
+
+### The component a sheet shows
+
+`{part_name}` and `{sheet_part_number}` follow the sheet, where `{name}` and `{part_number}` are the drawing's component's on every sheet. Each view of the sheet that is not hidden shows a component by the rule of its notes' properties ([Properties in drawings' notes and texts](../topics/parameters-and-properties-in-drawings.md#properties-in-drawings-notes-and-texts), `view_component`): an occurrence's, the one that holds every body of the view or Flat Pattern, the drawing's for the whole; a derived view its base view's. When all show the same component, in whichever occurrences, the two names are its name (the drawing's component's as `{name}`) and its `Part number`, empty without one. They are empty when the views show different components, when one cannot be told (a view that is not drawn; a view of a linked design's drawing) and on a sheet without views. A value of that name of the sheet, the template's own property or the drawing's component's property goes first, as for any other name: designs and templates could have one before the names came. Such a property of a template or a sheet is kept and edited; `edit_drawing_title_block` adds none. Notes and texts show the same values.
+
+Code: `sheet_component` and `title_lookup`, `SHEET_COMPONENT_NAMES`.
 
 **Choosing a template.** `add_drawing`, `add_drawing_sheet` and `edit_drawing_sheet` take `template`: a built-in one's id (`iso`, `ansi`, `blank`), a template's data as `drawing_templates` lists it (a user's or a project's, or one `import_drawing_template` answers, without its `choice`), or `""`/null for the simple title block. `add_drawing` takes the template's `size`, `projection`, `standard` and `dimension_color` unless they are given (not the projection with a `layout`, whose views are placed by the layout's projection); a new sheet takes the last sheet's template, and a template given to a sheet of a drawing there changes none of the drawing's settings.
 

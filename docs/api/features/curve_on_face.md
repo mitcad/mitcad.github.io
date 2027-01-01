@@ -84,6 +84,7 @@ Refusals in words: fewer than two points (`a curve on a face needs at least two 
 - `condition`: `free` (the default: the fit alone), `coincident` (G0: the end at what it meets), `tangent` (G1: also on along the other curve's direction there) or `curvature` (G2: also with its curvature there), as Blend Curve names them.
 - `curve`: what the end meets, a path as an Offset Curve's source (sketch curves, edges of a body, a curve feature's `{"feature": "F3"}`, a 3D sketch's `{"spatial_sketch", "curves"}`), at one of its ends: `end` (`start` or `end`, along the path's own direction), left out the one nearer the curve's own end point (its first point for `start`, its last for `end`).
 - `point`: Coincident only, instead of `curve`: a point reference (a sketch or 3D sketch point, a vertex, a construction point).
+- `run` (optional, with a curve feature as `curve` and with `end`): the run that `end` is an end of, of a curve in several runs apart ([One run of a curve in several, as an end](../topics/curves-in-several-runs.md#one-run-of-a-curve-in-several-as-an-end)).
 - `flip`: Tangent and Curvature, the other way along the direction.
 
 Refused by the definition's check, in words: a free end with a curve, a point, `end` or `flip`; a coincident end with neither or both of `curve` and `point`, or with `flip`; a tangent or curvature end without `curve` or with `point`; `end` without `curve`. The ends' curves and points are the feature's references; they are read in the feature's own component, or in another one by the feature's links.

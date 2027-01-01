@@ -41,4 +41,5 @@ The fields as the reference lists them; a blank Required means it does not say.
 
 - [Long live queries as model jobs](../topics/long-live-queries-as-model-jobs.md)
 - [Thickness analysis](../topics/thickness-analysis.md)
+- [Manufacturing check](../topics/manufacturing-check.md)
 - [Print analysis](../topics/print-analysis.md)

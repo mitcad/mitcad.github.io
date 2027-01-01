@@ -7,39 +7,57 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.99.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.100.0</span></header>
 <main>
 <h1 id="linear_dimension"><code>linear_dimension</code></h1>
-<p><code>linear_dimension</code> sets the distance between two parallel flat faces of one body, <code>radial_dimension</code> the radius of a bore or a boss: a size of the finished body changed without the sketch it came…</p>
+<p><code>linear_dimension</code> sets the distance between two parallel flat faces of one body, from the midpoint of a straight edge or from a vertex to a flat face, or from the midpoint of a straight edge to a…</p>
 <p>A feature definition of type <code>linear_dimension</code> is the <code>def</code> of <a href="../commands/add_feature.html">add_feature</a> and <a href="../commands/edit_feature.html">edit_feature</a>, and what the <code>feature</code> query gives; its section: <a href="../topics/linear-and-radial-dimension-of-a-bodys-faces.html">Linear and radial dimension of a body's faces</a>.</p>
 <h2 id="fields">Fields</h2>
 <p>The section below describes its fields.</p>
 <h2 id="example">Example</h2>
 <pre><code class="language-json">{&quot;type&quot;: &quot;linear_dimension&quot;, &quot;body&quot;: &quot;F2.b0&quot;, &quot;fixed&quot;: &quot;F2:start(r{c1})&quot;,
  &quot;moved&quot;: &quot;F2:end(r{c1})&quot;, &quot;distance&quot;: 24}
+{&quot;type&quot;: &quot;linear_dimension&quot;, &quot;body&quot;: &quot;F1.b0&quot;, &quot;fixed_edge&quot;: &quot;E{F1:side3|F1:top}&quot;,
+ &quot;moved&quot;: &quot;F1:side1&quot;, &quot;distance&quot;: 24}
+{&quot;type&quot;: &quot;linear_dimension&quot;, &quot;body&quot;: &quot;F1.b0&quot;, &quot;fixed_vertex&quot;: &quot;V{F1:side0|F1:side3|F1:top}&quot;,
+ &quot;moved&quot;: &quot;F1:side1&quot;, &quot;distance&quot;: 24}
+{&quot;type&quot;: &quot;linear_dimension&quot;, &quot;body&quot;: &quot;F1.b0&quot;, &quot;fixed_edge&quot;: &quot;E{F1:side0|F1:top}&quot;,
+ &quot;moved_edge&quot;: &quot;E{F1:side2|F1:top}&quot;, &quot;distance&quot;: 24}
 {&quot;type&quot;: &quot;radial_dimension&quot;, &quot;body&quot;: &quot;F2.b0&quot;, &quot;face&quot;: &quot;F4:side(c1)&quot;, &quot;radius&quot;: &quot;6 mm&quot;}</code></pre>
 <h2 id="in-the-reference">In the reference</h2>
-<p><code>linear_dimension</code> sets the distance between two parallel flat faces of one body, <code>radial_dimension</code> the radius of a bore or a boss: a size of the finished body changed without the sketch it came from, also on an imported solid.</p>
+<p><code>linear_dimension</code> sets the distance between two parallel flat faces of one body, from the midpoint of a straight edge or from a vertex to a flat face, or from the midpoint of a straight edge to a second straight edge of the same flat face; <code>radial_dimension</code> the radius of a bore or a boss: a size of the finished body changed without the sketch it came from, also on an imported solid.</p>
 <pre><code class="language-json">{&quot;type&quot;: &quot;linear_dimension&quot;, &quot;body&quot;: &quot;F2.b0&quot;, &quot;fixed&quot;: &quot;F2:start(r{c1})&quot;,
  &quot;moved&quot;: &quot;F2:end(r{c1})&quot;, &quot;distance&quot;: 24}
+{&quot;type&quot;: &quot;linear_dimension&quot;, &quot;body&quot;: &quot;F1.b0&quot;, &quot;fixed_edge&quot;: &quot;E{F1:side3|F1:top}&quot;,
+ &quot;moved&quot;: &quot;F1:side1&quot;, &quot;distance&quot;: 24}
+{&quot;type&quot;: &quot;linear_dimension&quot;, &quot;body&quot;: &quot;F1.b0&quot;, &quot;fixed_vertex&quot;: &quot;V{F1:side0|F1:side3|F1:top}&quot;,
+ &quot;moved&quot;: &quot;F1:side1&quot;, &quot;distance&quot;: 24}
+{&quot;type&quot;: &quot;linear_dimension&quot;, &quot;body&quot;: &quot;F1.b0&quot;, &quot;fixed_edge&quot;: &quot;E{F1:side0|F1:top}&quot;,
+ &quot;moved_edge&quot;: &quot;E{F1:side2|F1:top}&quot;, &quot;distance&quot;: 24}
 {&quot;type&quot;: &quot;radial_dimension&quot;, &quot;body&quot;: &quot;F2.b0&quot;, &quot;face&quot;: &quot;F4:side(c1)&quot;, &quot;radius&quot;: &quot;6 mm&quot;}</code></pre>
 <div class="table"><table>
 <thead><tr><th>Field</th><th>Value</th></tr></thead>
 <tbody>
 <tr><td><code>body</code></td><td>the body whose faces they are</td></tr>
 <tr><td><code>fixed</code>, <code>moved</code></td><td>two parallel flat faces of it, facing the same or opposite ways: <code>fixed</code> stays, <code>moved</code> moves along its normal, on the side of <code>fixed</code> it is on</td></tr>
-<tr><td><code>distance</code></td><td>the distance between the two planes, more than 0 (a value)</td></tr>
+<tr><td><code>fixed_edge</code> or <code>fixed_vertex</code>, with <code>moved</code></td><td>in place of <code>fixed</code>: a straight edge, measured from its midpoint, or a vertex of the body. The point stays; <code>moved</code>, a flat face at any angle to the edge, moves along its normal, on the side of the point it is on</td></tr>
+<tr><td><code>fixed_edge</code>, <code>moved_edge</code></td><td>in place of the two faces: two straight edges of one flat face of it. The midpoint of <code>fixed_edge</code> stays; <code>moved_edge</code> moves, on the side of the midpoint it is on, with the flat face on its other side</td></tr>
+<tr><td><code>distance</code></td><td>the distance between the two planes, from the midpoint or the vertex square to the plane of <code>moved</code>, or from the midpoint square to the line of <code>moved_edge</code> in the flat face both edges bound; more than 0 (a value)</td></tr>
 <tr><td><code>face</code></td><td>a cylindrical face, the wall of a bore or a boss; a wall stored in halves moves whole</td></tr>
 <tr><td><code>radius</code></td><td>its radius about the axis it has, more than 0 (a value)</td></tr>
 </tbody></table></div>
 <ul>
 <li>The feature stores the size, not the change. Each recompute reads the size the body has before it and offsets the face by the difference, so the size holds when an earlier feature changes the body. A body that has the size already goes on as it is.</li>
 <li>The faces around follow along their surfaces, as with <a href="../topics/feature-definitions.html#offset_face"><code>offset_face</code></a>, and the roundings beside the face stay at their radius. A flat face's tangent neighbors do not move with it: a second piece of the same plane stays where it is. Every face keeps its name.</li>
-<li>The size is read back from the result (within 1e-5 mm, a radius also about the same axis); a result without it is refused.</li>
+<li>Between edges the face that moves is the one beside <code>moved_edge</code> that is not the flat face both edges bound. It may lean: the edge moves by the difference in the flat face, the face by as much of it as is along its normal. The edges need not be parallel, nor their midpoints opposite each other.</li>
+<li>The size is read back from the result (within 1e-5 mm, a radius also about the same axis, a distance from a midpoint or a vertex also from the same point); a result without it is refused.</li>
 <li>A bore may outgrow the body's sides: it then opens through them, and the body is what the larger bore leaves. A radius that leaves nothing of the bore's wall is refused.</li>
-<li>Refused, with the face as the place and the body left as it was: a face that is not flat (<code>a selected face is not flat: …</code>), faces that are not parallel or lie in one plane, one face picked twice, a face that is not cylindrical, a size of 0 or less, a size the faces around do not let the face reach, and a round face that runs smoothly into faces along its sides (a rounding, the end of a slot), whose radius cannot change about its axis without moving them: change a rounding in its own feature, a slot in its sketch. A face that is gone is a lost reference, as for the other face features.</li>
+<li>Refused, with the face as the place and the body left as it was: a face that is not flat (<code>a selected face is not flat: …</code>), faces that are not parallel or lie in one plane, one face picked twice, a face that is not cylindrical, a size of 0 or less, a size the faces around do not let the face reach, and a round face that runs smoothly into faces along its sides (a rounding, the end of a slot), whose radius cannot change about its axis without moving them: set a rounding's with <a href="../topics/radius-of-a-bodys-rounding.html"><code>rounding_radius</code></a> or change it in its own feature, a slot in its sketch. A face that is gone is a lost reference, as for the other face features.</li>
+<li>Refused between edges, with the edge or the face as the place: one edge picked twice, an edge that is not straight, two edges that do not belong to one flat face, a midpoint in line with the second edge, a second edge beside a face that is not flat (a rounding), a first edge that ends at the face that moves, whose midpoint would go with it (<code>… so its midpoint does not stay: …</code>), and a distance the faces around do not let the edge reach. An edge that is gone is a lost reference.</li>
+<li>Refused from a midpoint or a vertex to a face: a point in the plane of the face (<code>the point to measure from lies in the plane of the face to move: …</code>), a face that is not flat, an edge that is not straight, an edge that ends at the face that moves or a vertex that goes with it, and a distance the faces around do not let the face reach.</li>
+<li>Every other set of references, such as <code>fixed</code> with <code>moved_edge</code>, or two fixed ones, is refused.</li>
 <li>The size a body has is <code>measure</code>'s <code>between.offset</code> of two faces and <code>a.circle.radius</code> of one (<a href="../topics/measure.html#measure-in-the-design">Measure in the design</a>). The draft of the edited faces along a pull direction is the <code>draft_analysis</code> query.</li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.99.0.</footer>
+<footer>Generated from the sources of MitCad 0.100.0.</footer>
 </body>
 </html>

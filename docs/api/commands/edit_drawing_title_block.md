@@ -68,7 +68,7 @@ Classes: the model's.
 ## Also described in
 
 - [Parameters and properties in drawings › Parameters in drawings' texts](../topics/parameters-and-properties-in-drawings.md#parameters-in-drawings-texts)
-- [Drawing templates and revisions](../topics/drawing-templates-and-revisions.md)
+- [Drawing templates and revisions › The component a sheet shows](../topics/drawing-templates-and-revisions.md#the-component-a-sheet-shows)
 - [Drawing templates and revisions › Templates without frame or title block](../topics/drawing-templates-and-revisions.md#templates-without-frame-or-title-block)
 - [Drawing templates and revisions › The title block edited on the sheet](../topics/drawing-templates-and-revisions.md#the-title-block-edited-on-the-sheet)
 - [Drawing templates and revisions › Tests of templates and revisions](../topics/drawing-templates-and-revisions.md#tests-of-templates-and-revisions)

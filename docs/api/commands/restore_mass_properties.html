@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.99.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.100.0</span></header>
 <main>
 <h1 id="restore_mass_properties"><code>restore_mass_properties</code></h1>
 <p>Takes the mass override of a body, a component's definition or an occurrence away (Restore Automatic): the calculated values from the current geometry and materials, or an override above it, count again; the material assignments are untouched. One undo step, none when it had none.</p>
@@ -28,7 +28,13 @@
 <h2 id="result">Result</h2>
 <p>target (with name), changed.</p>
 <p><code>target</code>, <code>changed</code>; undo step <code>Restore Mass Properties of &lt;name&gt;</code>, none without an override</p>
+<h2 id="in-the-reference">In the reference</h2>
+<ul>
+<li><strong>Linked designs.</strong> The overrides of a linked design count here, at any depth: its own and those that the designs it links give it. They stand for the body, component or occurrence here that the link made for theirs, and the linked component takes those of the one component its design stands for. An override of this design for the same target counts before them, and <code>restore_mass_properties</code> takes only that one away: the linked design's counts again, as it is now. They are never written into <code>mass_overrides</code> of this design. A design linked without its components (a library part, a part with options) has the override of a component inside it for the bodies that came in through that component: <code>target</code> is the linked component with these <code>bodies</code>. Given centers and moments lie where the linked design places them. An override of a component counts only where the whole component came in (<code>parts</code>), and one part of a library design of several parts takes only its bodies'. The link takes them at insert and with each changed file (<a href="../topics/component-libraries.html#materials-of-inserted-components">Materials of inserted components</a>).</li></ul>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/mass-property-overrides.html">Mass property overrides</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.99.0.</footer>
+<footer>Generated from the sources of MitCad 0.100.0.</footer>
 </body>
 </html>

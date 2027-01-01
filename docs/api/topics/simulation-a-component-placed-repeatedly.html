@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.99.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.100.0</span></header>
 <main>
 <h1 id="simulation-a-component-placed-repeatedly">Simulation: a component placed repeatedly</h1>
 <p>A component placed more than once (one screw component in several holes) is studied in each placement listed: a study body is a body with the occurrence path it is in, and the same body with two paths is two study bodies, each meshed, searched for contacts and bolts, loaded and solved where its placement puts it.</p>
@@ -19,6 +19,6 @@
 <li><strong>Faces, edges and vertices.</strong> They have the same names in every placement of a body, so a support, a load or a thermal condition naming them applies in each placement (a total force, moment or remote load is shared among them; a pressure acts on each). A bolt connector on such a body is refused (<code>bolt Bolt1 names faces of body Bracket, which the study has in more than one placement: a connector is one bolt, so model the bolts as bodies there</code>). The <code>simulation_check</code> query says so in its new <code>notes</code>, which do not keep the study from being solved: <code>support Head names faces of body Body1, which the study has in 2 placements: it applies in each of them</code> (a load other than a pressure adds <code>, its total shared among them</code>). It says the same of a name that two of the study's bodies have, as the two pieces of a split body both have the cut face's: <code>load Force1 names faces that the bodies Body1 and Body2 both have, as pieces of one body do: it applies on both of them, its total shared among them</code>. Contacts need no note: a contact ties only the faces that come within its tolerance of each other, so each placement's faces are tied where they touch (<code>find_simulation_contacts</code> finds a row per pair of study bodies, each placement on its own). A local mesh size applies in each placement too.</li></ul>
 <p>The <code>simulation_check</code> query answers <code>notes</code> (an array of texts, empty when nothing applies) beside <code>ready</code> and <code>problems</code>.</p>
 </main>
-<footer>Generated from the sources of MitCad 0.99.0.</footer>
+<footer>Generated from the sources of MitCad 0.100.0.</footer>
 </body>
 </html>

@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.99.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.100.0</span></header>
 <main>
 <h1 id="joint"><code>joint</code></h1>
 <p>The feature type <code>joint</code>.</p>
@@ -43,6 +43,6 @@
 <li><strong>Driven and free.</strong> A free motion is <strong>driven</strong> (held at a value) by its <code>position</code>, else by its <code>rest</code> value; without either it is <strong>free</strong>: it moves as the joints need, stays within its limits, and otherwise stays where it is. Driven values say where a motion is, not whether it can move: degrees of freedom leave them out.</li>
 <li><strong><code>start</code>.</strong> Per free motion of the kind, a number (mm, radians): where the motion is when the joint places its moving side, instead of the value nearest to where that side is. The application's Joint command writes 0 for every free motion of a new joint, so that the moving side goes where its origin meets the other at the offset and angle (a cylindrical joint's offset then moves it), and <code>drag_occurrence</code> writes the values a drag leaves its free motions at. Unused for a driven motion (its <code>position</code> or <code>rest</code>), for a joint that closes a loop (the solver iterates those from where the occurrences are) and when a later joint's solve places the joint again where it holds (it starts at the values it is at there); kept within the motion's limits. A joint without it (designs saved without it, imports, <code>add_joint</code> without it) keeps its free motions nearest to where the moving side is, so that its offset along a free slide only shifts the slide's value.</li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.99.0.</footer>
+<footer>Generated from the sources of MitCad 0.100.0.</footer>
 </body>
 </html>

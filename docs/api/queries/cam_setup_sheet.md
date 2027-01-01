@@ -36,3 +36,4 @@ The fields as the reference lists them; a blank Required means it does not say.
 
 - [CAM: the setup sheet](../topics/cam-the-setup-sheet.md)
 - [The threads CAM reads from the design](../topics/the-threads-cam-reads-from-the-design.md)
+- [CAM: the Sanity Check](../topics/cam-the-sanity-check.md)

@@ -31,7 +31,9 @@ A command of [Drawing annotations' commands and queries › `edit_drawing_annota
 | `letter` | string |  |  | no | A datum label's letter |
 | `line_offset` | number or null | mm |  | no | Its dimension line's offset, mm; null sets it back to its default |
 | `move` | array of number | mm |  | no | Its line or text moved by this (a drag): [x, y] in sheet mm |
+| `notebook_page` | object | mm |  | no | What changes of a page of the Notebook on a sheet: page, section (null: the whole page) and size (the frame's [width, height], mm); its words are changed with edit_page (model_reference {"section": "Pages of the Notebook on drawings"}) |
 | `on_grid` | boolean |  | `false` | no | With move, at or picks: while the drawing's Snap to Grid and Center Dimension Text are on, a linear dimension keeps its text in the middle between its extension lines, the middle of its line on its view's grid; a move clearly beyond an extension line keeps the text there |
+| `parameter_table` | object |  |  | no | Which parameters a parameter table lists: rows (user, published, all or chosen) and parameters (the chosen ones' names, all of them) (model_reference {"section": "Parameter tables on drawings"}) |
 | `pattern` | one of `continuous`, `dashed`, `chain`, `phantom`, `null` |  |  | no | A line's or an arc's pattern; a center mark's or a centerline's own (null: Auto, the drawing's) |
 | `pen` | one of `thin`, `thick`, `extra_thick`, `hidden`, `chain` |  |  | no | A line's or an arc's pen by its older name |
 | `picks` | array of object or array | mm |  | no | What it is attached to: picks of model topology seen in the view ({"body", "occurrence", "edge" or "face", "point": start\|end\|center, "leg": on an angled section the leg it is on, from 1 after the first bend, ...}, as the drawing_pick query answers), or sheet points [x, y] (mm) where the nearest pick of the view is found |
@@ -47,11 +49,13 @@ A command of [Drawing annotations' commands and queries › `edit_drawing_annota
 | `spacing` | number | mm |  | no | A hatch's spacing, paper mm, 0.5 to 20 |
 | `style` | object or null |  |  | no | A text's or a note's Bold, Italic and Underline as a whole (bold, italic, underline: true); null: Normal (model_reference {"section": "Text styles and custom tables on drawings"}) |
 | `supplementary` | boolean |  | `false` | no | An angle measures its supplementary angle (Flip to Supplementary Angle): one of its rays reversed, the one whose sector lies nearer its value; not with reverse_a or reverse_b |
-| `table` | object |  |  | no | A hole table's, a parts list's or a bend table's settings; split_rows, repeat_header, split_side and split_gap split a long table into blocks side by side (model_reference {"section": "Tables on drawing views"}) |
+| `table` | object |  |  | no | A hole table's, a parts list's, a bend table's or a parameter table's settings; split_rows, repeat_header, split_side and split_gap split a long table into blocks side by side (model_reference {"section": "Tables on drawing views"}) |
 | `terminator` | one of `triangle`, `dot`, `null` |  |  | no | A datum label's terminator; null: by its pick |
 | `text` | string |  |  | no | Its words |
+| `text_align` | one of `left`, `center`, `right`, `null` |  |  | no | A note's Alignment: where its lines stand in its text's box; null: Auto, at its leader's end |
 | `text_color` | one of `auto`, `red`, `yellow`, `green`, `cyan`, `blue`, `magenta`, `gray`, `null` |  |  | no | Its texts' color apart from its lines (a table's cells' texts): auto for the sheet's ink or a color; null: Same as Color. Not on a center mark, a centerline or an edge extension, which write no text |
 | `text_offset` | array or null | mm |  | no | Its text's offset [x, y], mm; null sets it back |
+| `text_width` | number or null | mm |  | no | A note's Width, paper mm, 5 to 1500: its lines are broken between words to fit it; null: as wide as its text; null sets it back to its default |
 | `tolerance` | object or null |  |  | no | Its tolerance; null removes it (model_reference {"section": "Annotations on drawing views"}) |
 | `type` | one of `dimension`, `linear`, `angle`, `radius`, `diameter` |  |  | no | With picks, re-attached: a linear, angle, radius or diameter dimension's new type; dimension lets its picks choose it as a new one's (one circle its diameter, one arc its radius, one straight edge its length, two edges not parallel an angle, any other two a linear one); the settings the new type has stay |
 | `view` | integer |  |  | no | With picks, re-attached: the view of its sheet the picks are on; another than its own moves the annotation to it in the same step (its id and settings kept) |

@@ -50,6 +50,7 @@ label (null when there was none).
 - [Ends touching a curve unattached](../topics/ends-touching-a-curve-unattached.md)
 - [Assembly poses and positions › Assembly Pose](../topics/assembly-poses-and-positions.md#assembly-pose)
 - [The history of drag poses](../topics/the-history-of-drag-poses.md)
+- [Remove Component: remove_component](../topics/remove-component-remove_component.md)
 - [Simulation: whose results they are](../topics/simulation-whose-results-they-are.md)
 - [2D drafting › The command line as a JSON command › `drafting_command_line`](../topics/2d-drafting.md#drafting_command_line)
 - [2D drafting › Command line history, Undo and variables](../topics/2d-drafting.md#command-line-history-undo-and-variables)

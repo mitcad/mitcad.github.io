@@ -23,7 +23,7 @@
 | `hidden_lines` | false | hidden edges dashed (not in the section views; the isometric view is laid out without them, [Hidden edges in isometric views](../topics/lines-of-a-view.md#hidden-edges-in-isometric-views)) |
 | `tangent_edges` | false | edges between faces that meet smoothly, thin |
 | `dimensions` | true | the width and height of each orthographic view, and one callout per hole size (`4x Ø6.6 THRU`, `CBORE Ø11 DEPTH 6.8`, a tapped hole by its thread; a thread along part of the wall with its own depth and the drill's size and depth on the line below, `M6x1 10` then `Ø4.92 15`) |
-| `sketch_dimensions` | false | the distances, lengths, radii and diameters of the sketches whose plane faces a view square on, in that view |
+| `sketch_dimensions` | false | the distances, lengths, radii and diameters of the sketches whose plane faces a view square on, in that view; distances from a line and linear diameters only with a tolerance ([which kinds](../topics/kinds-of-sketch-dimensions.md#tolerances-of-dimensions)) |
 | `hole_table` | true | the holes each view shows end on, tagged per view (`A1`, `A2`, … `B1`), with X and Y from the view's lower left corner, size, depth and thread |
 | `units` | the design's length unit | the unit of the values (`mm`, `in`, …), and of a DXF file's coordinates: the sheet in that unit of paper (DXF units); with `drawing` only the DXF file's unit (each sheet's own, else the design's, when left out) |
 | `title` | `Untitled` | the design's name in the title block |

@@ -19,6 +19,7 @@ A sketch or construction geometry can be listed in a folder of its component's S
 - **Refused:** an empty name; a feature of the other kind or of neither (`Plane1 is not a sketch`, `Sketch1 is not construction geometry`); a rename of a folder the component does not have there, or to a name another of its folders of that kind has.
 - The `timeline` and `feature` queries list `"folder"` for a feature in one (left out otherwise), `datums` and `datum` for construction geometry.
 - Several go into a folder by an array of these commands, one undo step.
+- `reorder_folder` changes the order of the folders ([Folders of a component's occurrences](../topics/folders-and-order-of-occurrences.md#folders-of-a-components-occurrences)).
 - An item in a construction set keeps its folder; the browser lists it in the set, and in the folder again once it is out of the set.
 - A feature moved to another component keeps its folder's name there. A copy of a component brings the folders, a copied sketch (Paste) is in none.
 - The design file keeps it on the feature's entry (`"folder": "Wing"`, left out when in none; another value than text is refused, one on another feature type is not read). A build before these folders refuses a design that has one. A design comparison lists it as a `folder` change, and an exported script sets it.

@@ -7,16 +7,16 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.99.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.100.0</span></header>
 <main>
 <h1 id="solve_simulation_range"><code>solve_simulation_range</code></h1>
-<p>Solves a flow study over a range of one or two of the parameters it lists, on a copy of the design: the design, its undo history and the study's present result stay as they are. The steps are solved one at a time, the first parameter the slower one; ask simulation_range_estimate first for how many and how long. A step that cannot be made or solved is a row with its failure in words.</p>
+<p>Solves a flow study or a static study over a range of one or two of the parameters it lists, for a static study also of the angle of attack or the speed of its Aircraft Loads (Air.angle, Air.speed for a load Air), on a copy of the design: the design, its undo history and the study's present result stay as they are. The steps are solved one at a time, the first parameter the slower one; ask simulation_range_estimate first for how many and how long. A step that cannot be made or solved is a row with its failure in words.</p>
 <p>A command of <a href="../topics/simulation-parameters-and-kept-results.html">Simulation: parameters and kept results</a>. Run as <code>{&quot;cmd&quot;: &quot;solve_simulation_range&quot;, …}</code>.</p>
 <h2 id="fields">Fields</h2>
 <div class="table"><table>
 <thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
 <tbody>
-<tr><td><code>name</code></td><td>string</td><td></td><td></td><td>yes</td><td>The study, such as a propeller, pump, external flow (kind airflow) or aircraft (kind aerodynamics) study</td></tr>
+<tr><td><code>name</code></td><td>string</td><td></td><td></td><td>yes</td><td>The study, such as a propeller, wind turbine, fan, pump, external flow (kind airflow) or aircraft (kind aerodynamics) study, or a static study</td></tr>
 <tr><td><code>parameters</code></td><td>array of object</td><td></td><td></td><td>yes</td><td>The range of one or two of the study's parameters, at most 200 steps in all</td></tr>
 <tr><td><code>cache</code></td><td>string</td><td></td><td></td><td>no</td><td>A results folder: each step's results are taken from it when it has them and written to it (writes files)</td></tr>
 <tr><td><code>gpu</code></td><td>boolean</td><td></td><td><code>true</code></td><td>no</td><td>Whether an external flow may be solved on the GPU; false: the CPU only</td></tr>
@@ -30,6 +30,24 @@
       &quot;first&quot;: &quot;120 mm&quot;,
       &quot;last&quot;: &quot;180 mm&quot;,
       &quot;parameter&quot;: &quot;Pitch&quot;,
+      &quot;steps&quot;: 5
+    }
+  ]
+}</code></pre>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;solve_simulation_range&quot;,
+  &quot;name&quot;: &quot;Spar&quot;,
+  &quot;parameters&quot;: [
+    {
+      &quot;first&quot;: &quot;8 mm&quot;,
+      &quot;last&quot;: &quot;12 mm&quot;,
+      &quot;parameter&quot;: &quot;Tube&quot;,
+      &quot;steps&quot;: 3
+    },
+    {
+      &quot;first&quot;: 0,
+      &quot;last&quot;: 10,
+      &quot;parameter&quot;: &quot;Air.angle&quot;,
       &quot;steps&quot;: 5
     }
   ]
@@ -48,8 +66,9 @@
 <ul>
 <li><a href="../topics/simulation-parameters-and-kept-results.html">Simulation: parameters and kept results</a></li>
 <li><a href="../topics/simulation-experimental.html">Simulation: experimental</a></li>
-<li><a href="../topics/simulation-whose-results-they-are.html">Simulation: whose results they are</a></li></ul>
+<li><a href="../topics/simulation-whose-results-they-are.html">Simulation: whose results they are</a></li>
+<li><a href="../topics/simulation-aircraft-loads.html">Simulation: aircraft loads</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.99.0.</footer>
+<footer>Generated from the sources of MitCad 0.100.0.</footer>
 </body>
 </html>

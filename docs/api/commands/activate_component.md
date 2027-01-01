@@ -30,3 +30,4 @@ component; with opening also previous.
 
 - [Components and occurrences › Component commands and queries › Activating and renaming components](../topics/components-and-occurrences.md#activating-and-renaming-components)
 - [Joints › Joints in library designs](../topics/joints.md#joints-in-library-designs)
+- [Remove Component: remove_component](../topics/remove-component-remove_component.md)

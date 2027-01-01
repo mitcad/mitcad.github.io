@@ -2,7 +2,7 @@
 
 Changes a revision; what is given changes.
 
-A command of [Drawing templates and revisions](../topics/drawing-templates-and-revisions.md). Run as `{"cmd": "edit_drawing_revision", …}`.
+A command of [Drawing templates and revisions › The component a sheet shows](../topics/drawing-templates-and-revisions.md#the-component-a-sheet-shows). Run as `{"cmd": "edit_drawing_revision", …}`.
 
 ## Fields
 

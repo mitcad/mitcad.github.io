@@ -32,7 +32,7 @@ the design's drawings and cut sheets, each `drawing`, `name`, `kind` (`drawing` 
 - [Views › Out-of-date views](../topics/views.md#out-of-date-views)
 - [Views › Hidden views](../topics/views.md#hidden-views)
 - [Model space view numbers](../topics/model-space-view-numbers.md)
-- [Views at the sheet's scale](../topics/views-at-the-sheets-scale.md)
+- [Views at the sheet's scale › The sheet's own scale](../topics/views-at-the-sheets-scale.md#the-sheets-own-scale)
 - [Views moved to another sheet](../topics/views-moved-to-another-sheet.md)
 - [Import and export › Export Drawing Pack › What a design offers a pack: pack_items](../topics/import-and-export.md#what-a-design-offers-a-pack-pack_items)
 - [Cut sheets](../topics/cut-sheets.md)

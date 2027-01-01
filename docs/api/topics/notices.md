@@ -6,6 +6,7 @@
 
 - `{"kind": "face" | "edge" | "vertex", "body": "F2.b0", "name": …}`: a face, an edge or a vertex of a body by its topological name (`body` left out where it is not known);
 - `{"kind": "point", "at": [x, y, z]}`: a point (millimetres, in the body's component);
+- `{"kind": "segment", "from": [x, y, z], "to": [x, y, z]}`: a straight line between two points, in the same coordinates;
 - `{"kind": "box", "min": […], "max": […]}`: a small box;
 - `{"kind": "region", "sketch": "F1", "name": "r{…}"}`: a region of a sketch by its key (`sketch` left out where it is not known), which the application paints as the profile.
 

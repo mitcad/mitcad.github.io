@@ -1,6 +1,6 @@
 # Surface sweeps with sweep options
 
-A surface sweep of `curves` or of `profile_curves` takes `guide_rail`, `guide_rail2`, `profile_scaling`, `rail_point`, `guide_surfaces`, `twist_angle`, `taper_angle` and `end_scale` as a solid [Sweep](../topics/feature-definitions.md#sweep) does: the same laws, the same rules of what goes together and the same refusals.
+A surface sweep of `curves` or of `profile_curves` takes `guide_rail`, `guide_rail2`, `profile_scaling`, `rail_point`, `guide_surfaces`, `twist_angle`, `taper_angle` and `end_scale` as a solid [Sweep](../topics/feature-definitions.md#sweep) does: the same laws, the same rules of what goes together and the same refusals. Round a whole closed path it takes a twist that closes, and none of the other variations ([Twists round a closed path](../topics/feature-definitions.md#twists-round-a-closed-path)).
 
 ```json
 {"type": "sweep", "surface": true, "operation": "new_body",
@@ -24,7 +24,7 @@ A perpendicular sweep's profile, or a pipe's section, may end exactly on the axi
 Where a sweep or pipe is not built and its profile reaches the center of a bend of the path (to it or past it), the refusal says so with the numbers, its place the path in that bend:
 
 - a sweep: `the sweep could not be built: the profile reaches 163.06 mm towards the center of a bend of the path with radius 32.61 mm, at a curve of Sketch6`. With a twist, a taper, an end scale, a guide rail or a point as a profile, the copies of the profile along the path are measured as they are turned and sized (above, a profile that grows five times);
-- a pipe along its whole path: `the pipe could not be built: the path bends with radius 3 mm at a curve of Sketch1; the pipe needs at least 5 mm`; along a part of it, as a sweep, with `its section reaches …`.
+- a pipe along its whole path: `the pipe could not be built: the path bends with radius 3 mm at a curve of Sketch1; the pipe needs at least 5 mm; make Section Size smaller than 6 mm`; along a part of it, as a sweep, with `its section reaches …, at a curve of Sketch1; make Section Size smaller`.
 
 The `detail` for agents also has what failed, the curve's place among the curves of the swept path and more digits. A sweep or pipe that the geometry kernel does not build where no such cause is found keeps `the profile could not be swept along the path`; its places are then where the profile meets the path and where the path starts.
 
@@ -47,7 +47,7 @@ A sweep with a twist, a taper, an end scale, guide rails or (with a twist) a poi
 - where a curve of the path comes back to itself, the loft is cut at a copy on the way, each piece lofted through the same copies, and the pieces are joined when they overlap. The material they share counts once, and the sweep notes `the swept profile passes through itself along the path; it was built in pieces joined into one solid`. Pieces that only come near each other are not used: the sweep in one piece stays. Curves of the path that bend differently are lofted apart and joined anyway;
 - at a corner of the path too sharp for the profile (two copies next to each other meet) and where the pieces do not join, the sweep is lofted in one piece too, and is kept or refused.
 
-A sweep that passes through itself in one piece is never given without a word. This holds for every sweep, also those of the sections below:
+A sweep that passes through itself in one piece is never given without a word. This holds for every sweep, also those of the sections below, and for the walls of open curves ([Surface sweeps of curves that fold](../topics/surface-sweeps-with-sweep-options.md#surface-sweeps-of-curves-that-fold)):
 
 - where the kernel's check calls the solid valid and its volume is positive, it is kept, as saved designs hold such bodies, whose fold can be a sliver at an end cap. The feature warns `the sweep passes through itself: the profile reaches 21 mm towards the center of a bend of the path with radius 20 mm, at a curve of Sketch6`, or where no bend's center is reached `the sweep passes through itself along its path and could not be built in pieces there`. The warning's place is the path there;
 - where the solid is not valid, is turned inside out or is not made, the sweep is refused with the same place: in the words of [A profile that reaches the center of a bend](../topics/surface-sweeps-with-sweep-options.md#a-profile-that-reaches-the-center-of-a-bend), or with the second sentence above.
@@ -95,6 +95,13 @@ A profile whose plane is not square to the path keeps its angle to it. In a bend
 
 This holds in the default frame along arcs and along any curve in one plane, and for a profile narrowed to a point; in the other frames the [profile's copies](../topics/surface-sweeps-with-sweep-options.md#sweeps-in-a-frame-of-their-own-that-pass-through-themselves) tell it. A profile that stays short of the foot is swept as before.
 
-### Surface sweeps of closed curves that fold
+### Surface sweeps of curves that fold
 
-A surface sweep of a closed chain of curves with a guide rail, guide surfaces, a twist, a taper or an end scale takes the walls of the solid sweep of the area the chain bounds. Where that solid passes through itself in one piece the feature has the same warning or refusal, with the path's curve named. The walls of an open chain bound no solid and are not looked at.
+A surface sweep of a closed chain of curves with a guide rail, guide surfaces, a twist, a taper or an end scale takes the walls of the solid sweep of the area the chain bounds. Where that solid passes through itself in one piece the feature has the same warning or refusal, with the path's curve named.
+
+The walls of an open chain are looked at too, with a guide rail, a twist, a taper or an end scale, and with none of these options:
+
+- where the curves reach past the center of a bend of the path, the surface is kept and the feature warns in the solid sweep's words (`the sweep passes through itself: the profile reaches 60 mm towards the center of a bend of the path with radius 35.6 mm, at a curve of Sketch2`). Where its walls are not a sound sheet it is refused in the words of [A profile that reaches the center of a bend](../topics/surface-sweeps-with-sweep-options.md#a-profile-that-reaches-the-center-of-a-bend): a straight line swept without a twist along such a bend;
+- where walls swept with one of these options pass through each other away from the bends, as along a path that crosses itself, the feature warns `the sweep passes through itself along its path and could not be built in pieces there`. An open chain bounds no area, so its walls between the copies are compared, not the copies.
+
+Not looked at: an open chain with guide surfaces, a fixed binormal or the parallel orientation, and one swept with no option along a lone helix.

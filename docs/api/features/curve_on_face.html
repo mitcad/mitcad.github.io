@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.99.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.100.0</span></header>
 <main>
 <h1 id="curve_on_face"><code>curve_on_face</code></h1>
 <p><code>curve_on_face</code> makes a free curve through fit points on one face, or on several faces of one body that meet at edges, as one curve:</p>
@@ -76,6 +76,7 @@
 <li><code>condition</code>: <code>free</code> (the default: the fit alone), <code>coincident</code> (G0: the end at what it meets), <code>tangent</code> (G1: also on along the other curve's direction there) or <code>curvature</code> (G2: also with its curvature there), as Blend Curve names them.</li>
 <li><code>curve</code>: what the end meets, a path as an Offset Curve's source (sketch curves, edges of a body, a curve feature's <code>{&quot;feature&quot;: &quot;F3&quot;}</code>, a 3D sketch's <code>{&quot;spatial_sketch&quot;, &quot;curves&quot;}</code>), at one of its ends: <code>end</code> (<code>start</code> or <code>end</code>, along the path's own direction), left out the one nearer the curve's own end point (its first point for <code>start</code>, its last for <code>end</code>).</li>
 <li><code>point</code>: Coincident only, instead of <code>curve</code>: a point reference (a sketch or 3D sketch point, a vertex, a construction point).</li>
+<li><code>run</code> (optional, with a curve feature as <code>curve</code> and with <code>end</code>): the run that <code>end</code> is an end of, of a curve in several runs apart (<a href="../topics/curves-in-several-runs.html#one-run-of-a-curve-in-several-as-an-end">One run of a curve in several, as an end</a>).</li>
 <li><code>flip</code>: Tangent and Curvature, the other way along the direction.</li></ul>
 <p>Refused by the definition's check, in words: a free end with a curve, a point, <code>end</code> or <code>flip</code>; a coincident end with neither or both of <code>curve</code> and <code>point</code>, or with <code>flip</code>; a tangent or curvature end without <code>curve</code> or with <code>point</code>; <code>end</code> without <code>curve</code>. The ends' curves and points are the feature's references; they are read in the feature's own component, or in another one by the feature's links.</p>
 <p>At each recompute what an end meets is read again (the curve follows it), and the end's fit point (still stored, the hint for the nearer end) is replaced by its place: the other curve's end, or the point.</p>
@@ -120,6 +121,6 @@
 <li><strong>Replace Component</strong> of the linked body's component: <code>face</code> and every entry of <code>faces</code> name the replacement's matching faces, by the same link.</li>
 <li><strong>Reorient Design</strong>: the points turn with the faces' body; the faces are unchanged.</li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.99.0.</footer>
+<footer>Generated from the sources of MitCad 0.100.0.</footer>
 </body>
 </html>

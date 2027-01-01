@@ -60,3 +60,4 @@ The fields as the reference lists them; a blank Required means it does not say.
 - [The source of a Build part](../topics/the-source-of-a-build-part.md)
 - [Frame plates](../topics/frame-plates.md)
 - [Copes](../topics/copes.md)
+- [Ends trimmed to a face](../topics/ends-trimmed-to-a-face.md)

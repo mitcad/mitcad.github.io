@@ -22,10 +22,10 @@ A print strength study with an `infill` part looks for the wall loops and the in
 
 In `add_simulation_study` and `edit_simulation_study` `infill` replaces the whole part; `true` takes the defaults (or keeps the settings it has), `false` turns it off. Another kind of study refuses it. Check and Solve refuse in words: more than one body, a gravity load ("an infill optimization takes no gravity, as the part's weight changes with its infill") or a rotation, supports that move, a target outside `floor` to `cap`, and at the solve a part whose shell leaves no interior or is heavier than the budget at every count.
 
-- the compliance summed over the load cases is made least for the target mean density of the interior (§10.3); each interior voxel's density is a variable from `floor` to `cap`, its stiffness the pattern's `c ρⁿ` with no artificial penalty (§4.3, §4.6), the shell solid (§4.4);
-- a linear density filter of radius `member_size / 2`, 1.6 to 8 voxels (§10.3, §10.4), and the optimality criteria update (O. Sigmund, "A 99 line topology optimization code written in Matlab", 2001, with its move limit 0.2 and end at a change of 0.01, which the manual does not give);
-- the density in `levels`: the lowest at the floor, the others the k-means of the stiffnesses weighted by strain energy (§10.3), assigned within the mass budget; pieces smaller than a ball of `member_size` go to the level below (§10.4);
-- each level's blurred indicator's surface, smoothed, nested from the lowest density to the highest (§10.3).
+- the compliance summed over the load cases is made least for the target mean density of the interior; each interior voxel's density is a variable from `floor` to `cap`, its stiffness the pattern's `c ρⁿ` with no artificial penalty, the shell solid;
+- a linear density filter of radius `member_size / 2`, 1.6 to 8 voxels, and the optimality criteria update (O. Sigmund, "A 99 line topology optimization code written in Matlab", 2001, with its move limit 0.2 and end at a change of 0.01);
+- the density in `levels`: the lowest at the floor, the others the k-means of the stiffnesses weighted by strain energy, assigned within the mass budget; pieces smaller than a ball of `member_size` go to the level below;
+- each level's blurred indicator's surface, smoothed, nested from the lowest density to the highest.
 
 **The wall loops** are MitCad's own search around it. The budget is the whole part's mass, shell included. Each count of the range is optimized with the mass its shell leaves; the stiffest is taken. A count whose shell leaves no interior, or weighs more than the budget with the infill at the floor, is left out and says so. There are no wall loops by region.
 
@@ -58,4 +58,4 @@ Each count and the uniform infill of the same mass are then analysed as printed 
 
 `simulation_print` lists the body's Infill Zones that count as `infill_zones` (its `estimate` counts them) and gives `optimised_estimate` as above. A study without an `infill` part and without an infill density of its own analyses the body with its Infill Zones; the density then comes `from` `zones`, their mean.
 
-Limits: linear analysis, so the zones are estimates; one body; no gravity and no rotation; the optimization takes the plastic as isotropic (the manual's §4.1), the safety factors' analysis does not; the zones are as coarse as the voxels, and their meshes are smoothed: a zone a few voxels wide comes out smaller than its `share` (one of four voxels about half), so the slicer prints less of it.
+Limits: linear analysis, so the zones are estimates; one body; no gravity and no rotation; the optimization takes the plastic as isotropic, the safety factors' analysis does not; the zones are as coarse as the voxels, and their meshes are smoothed: a zone a few voxels wide comes out smaller than its `share` (one of four voxels about half), so the slicer prints less of it.

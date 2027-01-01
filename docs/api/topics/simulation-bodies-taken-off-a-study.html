@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.99.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.100.0</span></header>
 <main>
 <h1 id="simulation-bodies-taken-off-a-study">Simulation: bodies taken off a study</h1>
 <p><code>edit_simulation_study</code> with <code>bodies</code> takes the settings of each body the study has no more off it in the same undo step, unless the command gives that part of the study itself. Its answer names them in <code>settings_off</code>, which is left out when none went:</p>
@@ -30,14 +30,15 @@
 <tr><td><code>beam</code>, <code>shell</code></td><td>the body's row in <code>idealisations</code></td></tr>
 <tr><td><code>thermal_condition</code></td><td>the body in the condition's <code>bodies</code>, and the condition when it names nothing else; <code>name</code> is the condition's</td></tr>
 <tr><td><code>kept_body</code></td><td>the body in <code>topology.keep_bodies</code></td></tr>
+<tr><td><code>contact</code></td><td>the contact whose <code>itself</code> it is; <code>name</code> is the contact's</td></tr>
 <tr><td><code>bolt</code></td><td>the bolt whose body it is; <code>name</code> is the bolt's</td></tr>
 <tr><td><code>aircraft_part</code></td><td>the body in a surface, a control surface (<code>name</code>) or the fuselage (no <code>name</code>); a control surface without its ends and its hinge goes with its last body</td></tr>
 <tr><td><code>heat</code></td><td>the body's row in <code>cooling.heat</code>, its power or its held temperature</td></tr>
 <tr><td><code>emissivity</code></td><td>the body's row in <code>cooling.emissivities</code></td></tr>
 </tbody></table></div>
-<p>A body the study has in several placements keeps what names the body alone until the last placement goes; a kept body, a bolt, an aircraft's part or a heat that names a placement goes with that placement, and its row has the <code>occurrence</code>. A heat's placement is the one <code>bodies</code> names: a heat with an <code>occurrence</code> also goes when <code>bodies</code> then gives its body without one. Supports, loads, contacts, sizes on faces, edges and vertices, and a cooling study's fans and vents stay, and <code>simulation_check</code> says what they no longer find.</p>
+<p>A body the study has in several placements keeps what names the body alone until the last placement goes; a kept body, a bolt, an aircraft's part or a heat that names a placement goes with that placement, and its row has the <code>occurrence</code>. A heat's placement is the one <code>bodies</code> names: a heat with an <code>occurrence</code> also goes when <code>bodies</code> then gives its body without one. Supports, loads, contacts on faces, sizes on faces, edges and vertices, and a cooling study's fans and vents stay, and <code>simulation_check</code> says what they no longer find.</p>
 <p>A setting that a command gives for a body the study does not have is refused, with the body's name: <code>Bracket: body Lid has a material but is not in the study</code>.</p>
 </main>
-<footer>Generated from the sources of MitCad 0.99.0.</footer>
+<footer>Generated from the sources of MitCad 0.100.0.</footer>
 </body>
 </html>

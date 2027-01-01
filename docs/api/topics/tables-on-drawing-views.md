@@ -8,6 +8,7 @@ Each is an annotation of its view: it takes the same commands, is kept, saved, u
 | `parts_list` | none | the components the view shows, each once with how many of its occurrences the view shows, and the parts to buy of what it shows (purchased items of designs, a printable bearing's balls: [Purchased items of a design](../topics/purchased-items-of-a-design.md)); numbered |
 | `bend_table` | none | the bends of the Flat Pattern its view shows, a row per bend in the bend order ([Bend Order](../topics/flat-pattern.md#bend-order)) |
 | `balloon` | one: an edge or a face of a component's body | that component's number in a parts list, in a circle on a leader to the pick |
+| `parameter_table` | none, and no view: it is on the sheet | the design's parameters with their values ([Parameter tables on drawings](../topics/parameter-tables-on-drawings.md)) |
 
 `add_drawing_annotation` takes a table's place, `at` (its upper left corner on the sheet, mm; needed), and `table`, its settings:
 

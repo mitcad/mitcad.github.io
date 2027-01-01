@@ -46,7 +46,7 @@ The kind `cooling` gives the temperatures of bodies that give their heat to stil
 | `down` | where things fall to, in the design; warm air rises the other way | `[0, 0, -1]` |
 | `heat` | the bodies that are heated: `{"body", "power"}` (W, made evenly in it) or `{"body", "temperature"}` (°C, held) | none |
 | `emissivities` | `{"body", "emissivity"}`, 0 to 1 | 0.2 for metals, 0.9 for the rest |
-| `fans` | `{"name", "face", "curve", "inward"}`: a flat face the fan blows through, its curve as rows of flow (m³/h) and pressure (Pa) with the flow rising; it blows out of the face unless `inward` | none |
+| `fans` | `{"name", "face", "curve", "inward"}`: a flat face the fan blows through, its curve as rows of flow (m³/h) and pressure (Pa) with the flow rising, or in its place `"study"`, a [fan study](../topics/simulation-fan-performance.md) that gives it; it blows out of the face unless `inward` | none |
 | `vents` | `{"name", "face", "open"}`: a flat face with holes and its open share, above 0 to 1 | none |
 | `detail` | `quick`, `normal`, `fine`: 40, 64 or 100 cells across the bodies' middle dimension | `normal` |
 | `cell_size` | the cells at the bodies, mm, in place of `detail` | none |

@@ -33,6 +33,7 @@ component, occurrence, name.
 - [Properties › Values that refer to other values](../topics/properties.md#values-that-refer-to-other-values)
 - [Parameters and properties in drawings › Parameters in drawings' texts](../topics/parameters-and-properties-in-drawings.md#parameters-in-drawings-texts)
 - [Geometry of other components › Sketch profiles of another component › Profile links through copies, moves, saves and replacements](../topics/geometry-of-other-components.md#profile-links-through-copies-moves-saves-and-replacements)
+- [Mass property overrides](../topics/mass-property-overrides.md)
 - [Components and occurrences](../topics/components-and-occurrences.md)
 - [Components and occurrences › Component commands and queries › Occurrences and placements in commands](../topics/components-and-occurrences.md#occurrences-and-placements-in-commands)
 - [Joints › Joint commands and queries](../topics/joints.md#joint-commands-and-queries)

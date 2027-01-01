@@ -66,7 +66,7 @@ drawing, name, warnings.
 - [Drawing settings](../topics/drawing-settings.md)
 - [Drawing settings › The dimensioning standard](../topics/drawing-settings.md#the-dimensioning-standard)
 - [Sheets › Sheet sizes](../topics/sheets.md#sheet-sizes)
-- [Drawing templates and revisions](../topics/drawing-templates-and-revisions.md)
+- [Drawing templates and revisions › The component a sheet shows](../topics/drawing-templates-and-revisions.md#the-component-a-sheet-shows)
 - [Drawing templates and revisions › Templates without frame or title block](../topics/drawing-templates-and-revisions.md#templates-without-frame-or-title-block)
 - [Drawing templates and revisions › The title block edited on the sheet](../topics/drawing-templates-and-revisions.md#the-title-block-edited-on-the-sheet)
 - [Drawing templates and revisions › Import Template…: a template read from a file](../topics/drawing-templates-and-revisions.md#import-template-a-template-read-from-a-file)

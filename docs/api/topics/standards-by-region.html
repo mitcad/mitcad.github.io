@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.99.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.100.0</span></header>
 <main>
 <h1 id="standards-by-region">Standards by region</h1>
 <p><code>library_show</code>, <code>library_search</code> and <code>library_build_candidates</code> give each component its <code>standards_regions</code> beside <code>unit_system</code>: a list of <code>&quot;international&quot;</code>, <code>&quot;europe&quot;</code>, <code>&quot;north_america&quot;</code>, <code>&quot;japan&quot;</code>, <code>&quot;korea&quot;</code>, <code>&quot;china&quot;</code> and <code>&quot;india&quot;</code>, in this order, or null when the region is not known. The <code>refused</code> ones of <code>library_build_candidates</code> have it too. The pickers' Standards filter hides a component whose regions are all other ones than the one it is on, and never one with <code>&quot;international&quot;</code> or null.</p>
@@ -19,6 +19,6 @@
 <p>The cards of <code>library_components</code> and the component of <code>link_target</code> have <code>standards_regions</code> as well. A card that has the field from MitCad Cloud keeps it, without the regions that this version does not know; an empty list there says not known, null here. For a card without it the card's <code>standard</code> is read.</p>
 <p><strong>Counts under a choice.</strong> <code>community_groups</code> takes <code>units</code> (<code>&quot;metric&quot;</code> or <code>&quot;inch&quot;</code>) and <code>region</code> (one of the regions but <code>&quot;international&quot;</code>), both optional; any other value counts all. They go to MitCad Cloud as the <code>unit_system</code> and <code>standards_region</code> of <code>GET /community-groups</code>. A service that counts so gives each group, beside <code>components</code>, <code>components_shown</code>: how many of those the filters on these choices show, by the rules above and those of <code>unit_system</code>. A service that does not leaves it out, and the pickers then show no number for a group until its components are read.</p>
 </main>
-<footer>Generated from the sources of MitCad 0.99.0.</footer>
+<footer>Generated from the sources of MitCad 0.100.0.</footer>
 </body>
 </html>

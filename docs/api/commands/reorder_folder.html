@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>reorder_folder – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.100.0</span></header>
+<main>
+<h1 id="reorder_folder"><code>reorder_folder</code></h1>
+<p>Moves a folder of a component in the browser (with <code>with</code>, several of the same list, in that order) to a place among the folders of its list; the design keeps the order. The folders stay before the rows in no folder, and nothing in a folder changes its place. One undo step that recomputes nothing. Refused: a folder the list does not have, an index past the end, the folders of components in a component linked from another file.</p>
+<p>A command of <a href="../topics/folders-and-order-of-occurrences.html#folders-of-a-components-occurrences">Folders and order of occurrences › Folders of a component's occurrences</a>. Run as <code>{&quot;cmd&quot;: &quot;reorder_folder&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>component</code></td><td>string</td><td></td><td></td><td>yes</td><td>The component: its uid (C2; C0 the root) or name</td></tr>
+<tr><td><code>folder</code></td><td>string</td><td></td><td></td><td>yes</td><td>The folder's name</td></tr>
+<tr><td><code>index</code></td><td>integer</td><td></td><td></td><td>yes</td><td>Its new place among the list's folders, counted without those moved (0: first)</td></tr>
+<tr><td><code>kind</code></td><td>one of <code>components</code>, <code>bodies</code>, <code>sketches</code>, <code>construction</code></td><td></td><td></td><td>yes</td><td>The list: the components placed in it, or its Bodies, Sketches or Construction folder</td></tr>
+<tr><td><code>with</code></td><td>array of string</td><td></td><td><code>[]</code></td><td>no</td><td>Other folders of the list that go after it, in this order</td></tr>
+</tbody></table></div>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;reorder_folder&quot;,
+  &quot;component&quot;: &quot;C0&quot;,
+  &quot;folder&quot;: &quot;Glass&quot;,
+  &quot;index&quot;: 0,
+  &quot;kind&quot;: &quot;bodies&quot;
+}</code></pre>
+<h2 id="result">Result</h2>
+<p>index, folders (the list's folders in their order).</p>
+<p><code>index</code> (its place after the move), <code>folders</code> (the list's folders in their order); undo step <code>Reorder Frame</code> (several: <code>Reorder 2 Folders</code>), none when the design keeps that order already; nothing recomputed</p>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li>The design then keeps it by component and list (<code>&quot;folder_order&quot;: {&quot;C0&quot;: {&quot;bodies&quot;: [&quot;Glass&quot;, &quot;Frame&quot;]}}</code> in the design file, left out when no list was reordered; a build before it refuses a design that has one), and the <code>components</code> query lists it on the component (<code>&quot;folder_order&quot;: {&quot;bodies&quot;: [&quot;Glass&quot;, &quot;Frame&quot;]}</code>).</li>
+<li>Refused: a folder the list does not have, an index past the end, and <code>components</code> of a component linked from another file.</li>
+<li>Refused: a folder the list does not have, an index past the end, the folders of components in a component linked from another file.</li></ul>
+<h2 id="in-the-reference">In the reference</h2>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;reorder_folder&quot;, &quot;component&quot;: &quot;C0&quot;, &quot;kind&quot;: &quot;bodies&quot;, &quot;folder&quot;: &quot;Glass&quot;, &quot;index&quot;: 0}</code></pre>
+<ul>
+<li><strong>The order of the folders</strong> of a list is that of their first items until <code>reorder_folder</code> gives them one. The design then keeps it by component and list (<code>&quot;folder_order&quot;: {&quot;C0&quot;: {&quot;bodies&quot;: [&quot;Glass&quot;, &quot;Frame&quot;]}}</code> in the design file, left out when no list was reordered; a build before it refuses a design that has one), and the <code>components</code> query lists it on the component (<code>&quot;folder_order&quot;: {&quot;bodies&quot;: [&quot;Glass&quot;, &quot;Frame&quot;]}</code>). Folders it does not name, such as new ones, come after those it names, in the order of their first items. A renamed folder keeps its place; one that loses its last item leaves the order. A copy of the component brings the order. An exported script brings that of the folders it makes (sketches and construction). Refused: a folder the list does not have, an index past the end, and <code>components</code> of a component linked from another file.</li></ul>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/folders-and-order-of-occurrences.html#folders-of-a-components-occurrences">Folders and order of occurrences › Folders of a component's occurrences</a></li>
+<li><a href="../topics/folders-and-order-of-occurrences.html#the-order-of-sibling-occurrences">Folders and order of occurrences › The order of sibling occurrences</a></li>
+<li><a href="../topics/visibility-and-display.html#folders-of-the-bodies-folder">Visibility and display › Folders of the Bodies folder</a></li>
+<li><a href="../topics/folders-of-sketches-and-construction.html">Folders of sketches and construction</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.100.0.</footer>
+</body>
+</html>

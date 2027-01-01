@@ -54,3 +54,4 @@ The application: the Appearance tool's **Grain** and **Grain Direction** rows (a
 - [Component libraries › Materials of inserted components](../topics/component-libraries.md#materials-of-inserted-components)
 - [BUILD: profile assemblies › Classes](../topics/build-profile-assemblies.md#classes)
 - [A body's grain direction](../topics/a-bodys-grain-direction.md)
+- [Appearances › Textures](../topics/appearances.md#textures)

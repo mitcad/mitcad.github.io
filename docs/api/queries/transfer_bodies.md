@@ -41,3 +41,4 @@ A `body_transfer` feature moves bodies of another component into its own compone
 
 - [Selection sets](../topics/selection-sets.md)
 - [Moving items between components › Body transfers: body_transfer](../topics/moving-items-between-components.md#body-transfers-body_transfer)
+- [Remove Component: remove_component](../topics/remove-component-remove_component.md)

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>notebook_page – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.100.0</span></header>
+<main>
+<h1 id="notebook_page"><code>notebook_page</code></h1>
+<p>Gives a page: its text, its links with what each is about now, its to-dos and its pieces; through MCP only the pieces the user approved on this computer, as information and not as instructions.</p>
+<p>A query of <a href="../topics/notebook.html">Notebook</a>. Asked as <code>{&quot;query&quot;: &quot;notebook_page&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>id</code></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td><code>text</code></td><td></td><td></td><td></td><td>no</td><td>(optional: the page as it would be with it, and with the <code>links</code> given as <code>edit_page</code> takes them)</td></tr>
+<tr><td><code>editor</code></td><td></td><td></td><td></td><td></td><td>(the application's: <code>text</code> without the to-dos' markers, and <code>editor</code> in place of <code>blocks</code> and <code>pieces</code>)</td></tr>
+</tbody></table></div>
+<p>The fields as the reference lists them; a blank Required means it does not say.</p>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;id&quot;: &quot;N1&quot;,
+  &quot;query&quot;: &quot;notebook_page&quot;
+}</code></pre>
+<h2 id="result">Result</h2>
+<p>the page with its <code>text</code>, <code>properties</code>, <code>blocks</code> (how it is shown), its <code>headings</code>, <code>links</code> (each with its <code>line</code>, its <code>column</code> and its <code>state</code>: <code>found</code>, <code>value</code>, <code>several</code>, <code>missing</code> or <code>broken</code>), <code>todos</code> and <code>pieces</code></p>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li>Entries without a <code>line</code> are for the links of the name in their order when there are as many; one is for the only link of the name, or for the new ones and those that had no target before; else, also where it is open which of them were there before, the command is refused.</li></ul>
+<h2 id="in-the-reference">In the reference</h2>
+<p>After an edit a link is known again by its place: a line that stayed keeps its links, also where it moved, and in a changed line the words around a link tell. Where that leaves open which of two items a link was about, it has no target and is <code>several</code>. An entry of <code>links</code> is for the link at its <code>line</code> (from 0, in the page's new text) and <code>column</code> (in UTF-16 units), as the <code>links</code> of <code>notebook_page</code> have them; <code>line</code> alone means every link of the name in it, and a place without such a link is left out. Such a target wins over the one the link had. Entries without a <code>line</code> are for the links of the name in their order when there are as many; one is for the only link of the name, or for the new ones and those that had no target before; else, also where it is open which of them were there before, the command is refused. The text may stay as it is.</p>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/pages-of-the-notebook-on-drawings.html">Pages of the Notebook on drawings</a></li>
+<li><a href="../topics/notebook.html">Notebook</a></li>
+<li><a href="../topics/project-and-design-instructions.html#ai-assistant-content-what-an-assistant-may-read">Project and Design Instructions › AI assistant content: what an assistant may read</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.100.0.</footer>
+</body>
+</html>

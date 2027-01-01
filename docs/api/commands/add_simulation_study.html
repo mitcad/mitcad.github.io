@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.99.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.100.0</span></header>
 <main>
 <h1 id="add_simulation_study"><code>add_simulation_study</code></h1>
 <p>Adds a simulation study of bodies of the design: their supports, loads, load cases, material overrides and mesh and solver settings, kept with the design. One undo step that recomputes nothing.</p>
@@ -27,11 +27,12 @@
 <tr><td><code>cooling</code></td><td>object</td><td></td><td></td><td>no</td><td>A cooling study's heat, air, fans and vents; the whole object replaces the study's, each value left out takes its default. The bodies conduct by their materials</td></tr>
 <tr><td><code>drop</code></td><td>object</td><td></td><td></td><td>no</td><td>A drop test's fall on a hard floor or a hard ball's knock, solved in time; the whole object replaces the study's. It needs a height or a speed, and each body's material its density. A falling study takes no supports, and no drop study uses its loads</td></tr>
 <tr><td><code>eigen</code></td><td>object</td><td></td><td></td><td>no</td><td>A modal or buckling study's settings; left out: the defaults</td></tr>
+<tr><td><code>fan</code></td><td>object</td><td></td><td></td><td>no</td><td>A fan study's operating point and what may be set right about the fan found; the whole object replaces the study's. The study needs the rotor and its housing, a blower's lid too</td></tr>
 <tr><td><code>fatigue</code></td><td>object</td><td></td><td></td><td>no</td><td>A fatigue study's static study, how its loads repeat and what makes the part weaker than the material's smooth specimen; the whole object replaces the study's, each value left out takes its default. A fatigue study has no bodies, supports, loads or mesh of its own</td></tr>
 <tr><td><code>flight</code></td><td>object</td><td></td><td></td><td>no</td><td>How an aircraft study's test flight starts; the whole object replaces the study's and changing it keeps the results current</td></tr>
 <tr><td><code>idealisations</code></td><td>array of object</td><td></td><td></td><td>no</td><td>Bodies of a static study modeled as beams (along their long axis, their section the body cut across its middle) or shells (on their mid-surface, of the given thickness) instead of solids; the list given replaces the study's, an empty one makes every body solid again</td></tr>
 <tr><td><code>infill</code></td><td>boolean or object</td><td></td><td></td><td>no</td><td>A print strength study's infill optimization: the wall loops and the infill in zones that make the part stiffest for its loads at the mass its own print has, or the lightest print that carries them (target lightest). Takes a study of one body without gravity. true: the defaults (or the settings it has); false: off; the whole object replaces the study's</td></tr>
-<tr><td><code>kind</code></td><td>one of <code>static</code>, <code>modal</code>, <code>buckling</code>, <code>thermal</code>, <code>thermal_stress</code>, <code>nonlinear</code>, <code>topology</code>, <code>print_strength</code>, <code>propeller</code>, <code>airflow</code>, <code>pump</code>, <code>aerodynamics</code>, <code>fatigue</code>, <code>vibration</code>, <code>drop</code>, <code>cooling</code></td><td></td><td></td><td>no</td><td>The analysis (default static): linear static, modal, buckling, thermal, thermal stress, nonlinear, topology (Topology Optimization in the app), print strength, a propeller's performance, airflow: the flow of air, water or another fluid around the bodies (External Flow in the app), a pump impeller's performance, how a fixed-wing aircraft flies (aerodynamics; Aircraft in the app), the fatigue of a static study's bodies under repeated loads, the vibration of the bodies over a range of frequencies (a harmonic response or a random vibration), a drop (Drop Test in the app): the bodies fall on a floor or are struck by a ball, or the temperatures of bodies cooled by still or moving air</td></tr>
+<tr><td><code>kind</code></td><td>one of <code>static</code>, <code>modal</code>, <code>buckling</code>, <code>thermal</code>, <code>thermal_stress</code>, <code>nonlinear</code>, <code>topology</code>, <code>print_strength</code>, <code>propeller</code>, <code>wind_turbine</code>, <code>fan</code>, <code>airflow</code>, <code>pump</code>, <code>aerodynamics</code>, <code>fatigue</code>, <code>vibration</code>, <code>drop</code>, <code>cooling</code></td><td></td><td></td><td>no</td><td>The analysis (default static): linear static, modal, buckling, thermal, thermal stress, nonlinear, topology (Topology Optimization in the app), print strength, a propeller's performance, what a wind turbine's rotor takes from the wind, a fan's pressure over its flow (axial, ducted or a blower, with its housing), airflow: the flow of air, water or another fluid around the bodies (External Flow in the app), a pump impeller's performance, how a fixed-wing aircraft flies (aerodynamics; Aircraft in the app), the fatigue of a static study's bodies under repeated loads, the vibration of the bodies over a range of frequencies (a harmonic response or a random vibration), a drop (Drop Test in the app): the bodies fall on a floor or are struck by a ball, or the temperatures of bodies cooled by still or moving air</td></tr>
 <tr><td><code>load_cases</code></td><td>array of object</td><td></td><td></td><td>no</td><td>Load cases: loads with factors; none: one case of every load</td></tr>
 <tr><td><code>loads</code></td><td>array of object</td><td></td><td></td><td>no</td><td>The loads</td></tr>
 <tr><td><code>materials</code></td><td>array of object</td><td></td><td></td><td>no</td><td>Material overrides: a body by uid or name and a material id of the design</td></tr>
@@ -49,6 +50,7 @@
 <tr><td><code>thermal</code></td><td>array of object</td><td></td><td></td><td>no</td><td>A thermal study's conditions</td></tr>
 <tr><td><code>topology</code></td><td>object</td><td></td><td></td><td>no</td><td>A topology optimization's settings: minimum compliance for a target share of the design space's volume (or a target mass), or the lightest shape that carries the loads (target), with kept regions, obstacles and manufacturing constraints; the whole object replaces the study's</td></tr>
 <tr><td><code>vibration</code></td><td>object</td><td></td><td></td><td>no</td><td>A vibration study's shaking, frequencies and damping; the whole object replaces the study's, each value left out takes its default. The bodies, materials, supports, bonded contacts, point masses and mesh are the study's own</td></tr>
+<tr><td><code>wind_turbine</code></td><td>object</td><td></td><td></td><td>no</td><td>A wind turbine study's operating point and what may be set right about the rotor found; the whole object replaces the study's</td></tr>
 </tbody></table></div>
 <h2 id="example">Example</h2>
 <pre><code class="language-json">{
@@ -110,6 +112,6 @@
 <li><a href="../topics/simulation-aerodynamics-of-an-aircraft.html">Simulation: aerodynamics of an aircraft</a></li>
 <li><a href="../topics/simulation-test-flight.html">Simulation: test flight</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.99.0.</footer>
+<footer>Generated from the sources of MitCad 0.100.0.</footer>
 </body>
 </html>

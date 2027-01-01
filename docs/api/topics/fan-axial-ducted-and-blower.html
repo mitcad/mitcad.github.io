@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fan: axial, ducted and blower – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.100.0</span></header>
+<main>
+<h1 id="fan-axial-ducted-and-blower">Fan: axial, ducted and blower</h1>
+<p>A fan from one definition: a rotor and the housing it turns in, as separate solids. An <code>axial</code> fan has a square frame with a motor mount on struts, a <code>ducted</code> one a duct with an inlet lip, a stator round the motor and a nozzle, a <code>blower</code> a radial wheel in a spiral housing with a lid. The blades of the first two are <a href="../topics/propeller-a-hub-and-equal-blades.html">a propeller's</a>: the same stations, sections, laws and faces.</p>
+<p>The shortest way to a definition is to ask for one, by <a href="../topics/fan-axial-ducted-and-blower.html#a-definition-to-begin-with"><code>fan_start</code></a>, and to add it with a plane.</p>
+<pre><code class="language-json">{&quot;type&quot;: &quot;fan&quot;, &quot;kind&quot;: &quot;axial&quot;, &quot;plane&quot;: &quot;xy&quot;, &quot;diameter&quot;: &quot;Rotor = 113 mm&quot;, &quot;count&quot;: 7,
+ &quot;hub&quot;: {&quot;type&quot;: &quot;cup&quot;, &quot;inner_diameter&quot;: &quot;41 mm&quot;, &quot;depth&quot;: &quot;18 mm&quot;, &quot;wall&quot;: &quot;2 mm&quot;, &quot;open&quot;: &quot;back&quot;},
+ &quot;bore&quot;: {&quot;diameter&quot;: &quot;4 mm&quot;},
+ &quot;stations&quot;: [
+   {&quot;radius_ratio&quot;: &quot;42 %&quot;, &quot;blade_angle&quot;: &quot;42 deg&quot;,
+    &quot;section&quot;: {&quot;type&quot;: &quot;plate&quot;, &quot;chord&quot;: &quot;19 mm&quot;, &quot;thickness&quot;: &quot;1.5 mm&quot;, &quot;camber_ratio&quot;: &quot;7 %&quot;}},
+   {&quot;radius_ratio&quot;: &quot;100 %&quot;, &quot;blade_angle&quot;: &quot;22 deg&quot;,
+    &quot;section&quot;: {&quot;type&quot;: &quot;plate&quot;, &quot;chord&quot;: &quot;28 mm&quot;, &quot;thickness&quot;: &quot;1.5 mm&quot;, &quot;camber_ratio&quot;: &quot;7 %&quot;}}],
+ &quot;twist_axis_ratio&quot;: &quot;50 %&quot;, &quot;least_thickness&quot;: &quot;1.5 mm&quot;, &quot;tip_gap&quot;: &quot;1 mm&quot;,
+ &quot;frame&quot;: {&quot;size&quot;: &quot;120 mm&quot;, &quot;depth&quot;: &quot;25 mm&quot;, &quot;inset&quot;: &quot;1 mm&quot;, &quot;hole_spacing&quot;: &quot;105 mm&quot;,
+           &quot;hole_diameter&quot;: &quot;4.3 mm&quot;, &quot;corner_radius&quot;: &quot;4.8 mm&quot;, &quot;inlet_radius&quot;: &quot;1.4 mm&quot;},
+ &quot;mount&quot;: {&quot;diameter&quot;: &quot;45 mm&quot;, &quot;thickness&quot;: &quot;2.5 mm&quot;, &quot;struts&quot;: 4, &quot;strut_width&quot;: &quot;3.6 mm&quot;,
+           &quot;strut_angle&quot;: &quot;15 deg&quot;, &quot;side&quot;: &quot;back&quot;},
+ &quot;operation&quot;: &quot;new_body&quot;}
+{&quot;type&quot;: &quot;fan&quot;, &quot;kind&quot;: &quot;ducted&quot;, &quot;plane&quot;: &quot;xy&quot;, &quot;diameter&quot;: &quot;70 mm&quot;, &quot;count&quot;: 6,
+ &quot;hub&quot;: {&quot;type&quot;: &quot;spinner&quot;, &quot;diameter&quot;: &quot;32 mm&quot;, &quot;length&quot;: &quot;21 mm&quot;, &quot;nose_length&quot;: &quot;24 mm&quot;},
+ &quot;bore&quot;: {&quot;diameter&quot;: &quot;4 mm&quot;, &quot;across_flat&quot;: &quot;3.5 mm&quot;},
+ &quot;profile&quot;: {&quot;type&quot;: &quot;naca_four_digit&quot;, &quot;camber_ratio&quot;: &quot;4 %&quot;,
+             &quot;camber_position_ratio&quot;: &quot;40 %&quot;, &quot;thickness_ratio&quot;: &quot;9 %&quot;},
+ &quot;stations&quot;: [
+   {&quot;radius_ratio&quot;: &quot;50 %&quot;, &quot;blade_angle&quot;: &quot;50 deg&quot;, &quot;section&quot;: {&quot;type&quot;: &quot;airfoil&quot;, &quot;chord&quot;: &quot;17 mm&quot;}},
+   {&quot;radius_ratio&quot;: &quot;100 %&quot;, &quot;blade_angle&quot;: &quot;29 deg&quot;, &quot;section&quot;: {&quot;type&quot;: &quot;airfoil&quot;, &quot;chord&quot;: &quot;15 mm&quot;}}],
+ &quot;twist_axis_ratio&quot;: &quot;40 %&quot;, &quot;least_thickness&quot;: &quot;0.7 mm&quot;, &quot;tip_gap&quot;: &quot;0.4 mm&quot;,
+ &quot;duct&quot;: {&quot;wall&quot;: &quot;1.5 mm&quot;, &quot;front&quot;: &quot;17 mm&quot;, &quot;length&quot;: &quot;80 mm&quot;, &quot;lip_radius&quot;: &quot;5 mm&quot;},
+ &quot;nozzle&quot;: {&quot;length&quot;: &quot;17 mm&quot;, &quot;area_ratio&quot;: &quot;90 %&quot;},
+ &quot;stator&quot;: {&quot;count&quot;: 5, &quot;chord&quot;: &quot;20 mm&quot;, &quot;thickness&quot;: &quot;1.4 mm&quot;, &quot;camber_ratio&quot;: &quot;8 %&quot;,
+            &quot;hub_angle&quot;: &quot;22 deg&quot;, &quot;tip_angle&quot;: &quot;14 deg&quot;, &quot;gap&quot;: &quot;4 mm&quot;,
+            &quot;housing_diameter&quot;: &quot;32 mm&quot;, &quot;housing_length&quot;: &quot;35 mm&quot;, &quot;tail_length&quot;: &quot;28 mm&quot;,
+            &quot;motor_diameter&quot;: &quot;28 mm&quot;, &quot;motor_length&quot;: &quot;29 mm&quot;},
+ &quot;operation&quot;: &quot;new_body&quot;}
+{&quot;type&quot;: &quot;fan&quot;, &quot;kind&quot;: &quot;blower&quot;, &quot;plane&quot;: &quot;xy&quot;, &quot;diameter&quot;: &quot;80 mm&quot;, &quot;count&quot;: 9,
+ &quot;hub&quot;: {&quot;type&quot;: &quot;plain&quot;, &quot;diameter&quot;: &quot;22 mm&quot;, &quot;length&quot;: &quot;19 mm&quot;}, &quot;bore&quot;: {&quot;diameter&quot;: &quot;3 mm&quot;},
+ &quot;wheel&quot;: {&quot;inlet_diameter&quot;: &quot;40 mm&quot;, &quot;inlet_width&quot;: &quot;20 mm&quot;, &quot;outlet_width&quot;: &quot;14 mm&quot;,
+           &quot;inlet_angle&quot;: &quot;30 deg&quot;, &quot;outlet_angle&quot;: &quot;45 deg&quot;, &quot;blade_thickness&quot;: &quot;1.2 mm&quot;,
+           &quot;back_plate&quot;: &quot;1.6 mm&quot;, &quot;shroud&quot;: &quot;1.2 mm&quot;},
+ &quot;scroll&quot;: {&quot;tongue_gap&quot;: &quot;5 mm&quot;, &quot;growth&quot;: &quot;34 mm&quot;, &quot;outlet_width&quot;: &quot;28 mm&quot;,
+            &quot;outlet_height&quot;: &quot;32 mm&quot;, &quot;outlet_length&quot;: &quot;48 mm&quot;, &quot;wall&quot;: &quot;2 mm&quot;,
+            &quot;floor_gap&quot;: &quot;1.6 mm&quot;, &quot;inlet_diameter&quot;: &quot;40 mm&quot;, &quot;motor_hole_diameter&quot;: &quot;12 mm&quot;},
+ &quot;ears&quot;: {&quot;count&quot;: 4, &quot;hole_diameter&quot;: &quot;4 mm&quot;},
+ &quot;operation&quot;: &quot;new_body&quot;}</code></pre>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Unit</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>kind</code></td><td></td><td><code>axial</code>, <code>ducted</code> or <code>blower</code>; a part of another kind is refused</td></tr>
+<tr><td><code>plane</code>, <code>center</code>, <code>at</code>, <code>links</code></td><td></td><td>where the <strong>middle of the hub</strong> lies, of a blower the wheel's back, as a <a href="../topics/feature-definitions.html#box-cylinder-cone-sphere-torus">cylinder's</a> base center. The plane's normal is the shaft and points to <strong>where the air comes from</strong>, the front</td></tr>
+<tr><td><code>start_angle</code></td><td>angle</td><td>the first blade from the plane's x axis. The housing keeps to the plane's axes</td></tr>
+<tr><td><code>rotation</code></td><td></td><td><code>clockwise</code> (left out) or <code>counterclockwise</code>, seen from behind as <a href="../topics/propeller-a-hub-and-equal-blades.html#the-propellers-axes-and-signs">a propeller's</a></td></tr>
+<tr><td><code>diameter</code></td><td>length</td><td>the rotor's outermost circle, a tip ring included; of a blower the wheel's</td></tr>
+<tr><td><code>count</code></td><td>whole number</td><td>the blades, 1 to 60</td></tr>
+<tr><td><code>hub</code></td><td></td><td><code>plain</code> with <code>diameter</code>, <code>length</code>; <code>cup</code> round a motor, with <code>inner_diameter</code>, <code>depth</code>, <code>wall</code>, <code>open</code> (<code>front</code> or <code>back</code>); <code>spinner</code> with <code>diameter</code>, <code>length</code>, <code>nose_length</code> and <code>nose</code> (<code>elliptical</code>, left out; <code>parabolic</code>; <code>conical</code>)</td></tr>
+<tr><td><code>bore</code></td><td>length</td><td>the shaft's hole: <code>diameter</code>, and for a D-shaped shaft <code>across_flat</code>, from the flat to the round side</td></tr>
+<tr><td><code>screws</code></td><td></td><td>holes in the hub: <code>count</code> (1 to 24), <code>circle_diameter</code>, <code>diameter</code></td></tr>
+<tr><td><code>spacing_angle</code></td><td>angle</td><td>unevenly spaced blades: how far the one that is moved most stands from its even place; four blades or more. Left out: evenly spaced</td></tr>
+<tr><td><code>profile</code>, <code>stations</code>, <code>pitch</code>, <code>twist_axis_ratio</code>, <code>trailing_edge</code>, <code>least_thickness</code>, <code>blend_radius</code></td><td></td><td>the blades of an axial or a ducted fan, as a propeller's. <code>radius_ratio</code> is a share of half the <code>diameter</code>. <code>profile</code> only where an airfoil station has none of its own</td></tr>
+<tr><td><code>tip</code></td><td></td><td>as a propeller's; left out: <code>cylindrical</code>, along the opening</td></tr>
+<tr><td><code>ring</code></td><td>length</td><td>a ring that joins the tips: <code>width</code> along the shaft, <code>thickness</code> inward from the <code>diameter</code></td></tr>
+<tr><td><code>tip_gap</code></td><td>length</td><td>between the rotor and the opening of its housing. The opening follows <code>diameter</code> and this</td></tr>
+<tr><td><code>frame</code>, <code>mount</code></td><td></td><td><a href="../topics/fan-axial-ducted-and-blower.html#a-fans-housing">an axial fan's housing</a></td></tr>
+<tr><td><code>duct</code>, <code>nozzle</code>, <code>stator</code>, <code>wires</code></td><td></td><td>a ducted fan's</td></tr>
+<tr><td><code>wheel</code>, <code>scroll</code>, <code>ears</code></td><td></td><td>a blower's</td></tr>
+<tr><td><code>leave_out</code></td><td></td><td>bodies that are not made: <code>rotor</code>, <code>housing</code>, <code>lid</code></td></tr>
+<tr><td><code>operation</code></td><td></td><td><code>new_body</code> or <code>new_component</code></td></tr>
+</tbody></table></div>
+<p>Every number is a value and becomes a dimension of the feature, counts and ratios too.</p>
+<h2 id="a-fans-housing">A fan's housing</h2>
+<p>Without <code>frame</code>, <code>duct</code> or <code>scroll</code> the rotor is alone.</p>
+<div class="table"><table>
+<thead><tr><th>Part</th><th>Field</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>frame</code></td><td><code>size</code>, <code>depth</code></td><td>the square's side and its length along the shaft</td></tr>
+<tr><td><code>mount</code></td><td><code>diameter</code>, <code>thickness</code></td><td>the disk the motor sits on, at the front or the back of the frame (<code>side</code>)</td></tr>
+<tr><td><code>duct</code></td><td><code>wall</code>, <code>front</code>, <code>length</code></td><td><code>front</code> is from the hub's middle to the duct's front, <code>length</code> its whole length</td></tr>
+<tr><td><code>nozzle</code></td><td><code>length</code>, <code>area_ratio</code></td><td>the duct's end narrowing or widening to an outlet whose free area is this share of the area the blades sweep</td></tr>
+<tr><td><code>stator</code></td><td><code>count</code>, <code>chord</code>, <code>thickness</code>, <code>camber_ratio</code></td><td>the blades that stand behind the rotor, plates; left out <code>camber_ratio</code>: flat</td></tr>
+<tr><td><code>wires</code></td><td><code>width</code>, <code>length</code></td><td>an opening through the duct and the motor housing, midway between the first two stator blades</td></tr>
+<tr><td><code>wheel</code></td><td><code>inlet_diameter</code></td><td>where the blades begin</td></tr>
+<tr><td><code>scroll</code></td><td><code>tongue_gap</code>, <code>growth</code></td><td>from the wheel to where the spiral begins, and how much farther out it is after one turn, more than <code>wall</code></td></tr>
+<tr><td><code>ears</code></td><td><code>count</code>, <code>hole_diameter</code></td><td>1 to 12 ears round the spiral and its lid, each with a hole</td></tr>
+</tbody></table></div>
+<p>The square frames' usual hole spacings, which <code>fan_start</code> gives: 32 mm for a 40 mm frame, 50 for 60, 71.5 for 80, 82.5 for 92, 105 for 120 and 124.5 for 140.</p>
+<h2 id="a-fans-bodies-and-faces">A fan's bodies and faces</h2>
+<ul>
+<li><strong>Bodies</strong>: the rotor is always the feature's body 0 (<code>F1.b0</code>), the housing (the frame with its struts, the duct with its stator, the spiral with its back) its body 1 and a blower's lid its body 2, also where one of them is left out. Until they are renamed they are <code>Rotor</code>, <code>Housing</code> and <code>Lid</code>.</li>
+<li><strong>Faces of a rotor</strong>: <code>hub</code>, <code>hub_front</code>, <code>hub_back</code>, <code>spinner</code>, <code>cup_inside</code>, <code>cup_floor</code>, <code>bore</code>, <code>bore_flat</code>, <code>screw_hole&lt;n&gt;</code>, the blades' as a propeller's (<code>blade&lt;n&gt;_upper</code>, …; under a ring they have no <code>_tip</code>), and <code>ring_outside</code>, <code>ring_inside</code>, <code>ring_front</code>, <code>ring_back</code>.</li>
+<li><strong>Of a wheel</strong>: <code>wheel_back</code>, <code>wheel_rim</code>, <code>back_plate</code>, <code>shroud</code>, <code>shroud_inside</code>, <code>shroud_rim</code>, <code>shroud_inlet</code>, and of each blade <code>blade&lt;n&gt;_ahead</code> (the side it pushes with), <code>_behind</code>, <code>_inner</code>, <code>_outer</code>, <code>_front</code>, the same of each <code>splitter&lt;n&gt;</code>.</li>
+<li><strong>Of a frame</strong>: <code>frame_front</code>, <code>frame_back</code>, <code>frame_side1</code> to <code>4</code>, <code>frame_corner1</code> to <code>4</code>, <code>frame_hole1</code> to <code>4</code>, <code>duct</code>, <code>inlet</code>, <code>mount</code>, <code>mount_front</code>, <code>mount_back</code>, <code>mount_bore</code>, <code>strut&lt;n&gt;_side1</code>, <code>_side2</code>, <code>_front</code>, <code>_back</code>.</li>
+<li><strong>Of a duct</strong>: <code>duct</code>, <code>lip</code>, <code>lip_outside</code>, <code>lip_edge</code>, <code>duct_front</code>, <code>duct_outside</code>, <code>nozzle</code>, <code>nozzle_outside</code>, <code>duct_back</code>, <code>vane&lt;n&gt;_upper</code>, <code>_lower</code>, <code>_trailing_edge</code>, <code>motor_housing</code>, <code>motor_housing_front</code>, <code>motor_housing_back</code>, <code>tail</code>, <code>motor_room</code>, <code>motor_floor</code>, <code>wires_side1</code>, <code>wires_side2</code>, <code>wires_front</code>, <code>wires_back</code>.</li>
+<li><strong>Of a spiral</strong>: <code>scroll</code>, <code>tongue</code>, <code>outlet_top</code>, <code>outlet_bottom</code>, <code>housing_floor</code>, <code>housing_front</code>, <code>housing_back</code>, <code>housing_outside</code>, <code>housing_outlet_end</code>, <code>inlet_back</code>, <code>motor_hole</code>, <code>ear&lt;n&gt;_round</code>, <code>ear&lt;n&gt;_hole</code>; of its lid <code>lid_inside</code>, <code>lid_outside</code>, <code>lid_inlet</code>, <code>lid_ear&lt;n&gt;_hole</code>.</li></ul>
+<p>Refused in words, and a parameter changed into one of these fails the feature with the same words while the definition stays: a bore or screw holes the hub has no room for, blades that run into each other, a rotor that does not fit its frame or touches the mount, the stator or a spiral's lid, a motor that does not fit its housing, a gap or a wall of 0 or less, a duct that does not reach over the blades, a nozzle that runs into the motor housing, a spiral that closes on itself, an outlet that ends inside it, and a fan all of whose bodies are left out.</p>
+<h2 id="a-fan-in-numbers">A fan in numbers</h2>
+<pre><code class="language-json">{&quot;query&quot;: &quot;fan&quot;, &quot;uid&quot;: &quot;F1&quot;}</code></pre>
+<p>With <code>&quot;preview&quot;: true</code> instead of <code>uid</code> it is of the previewed definition, whose preview report has the same as <code>fan</code>. The blades' sections come from <a href="../topics/propeller-a-hub-and-equal-blades.html#the-blade-in-numbers"><code>propeller_blade</code></a>, and the <a href="../topics/propeller-a-hub-and-equal-blades.html#station-commands">station commands</a> work on an axial and a ducted fan too.</p>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>kind</code>, <code>rotation</code>, <code>parts</code>, <code>diameter</code>, <code>blades</code>, <code>hub_diameter</code>, <code>hub_length</code>, <code>tip_ring</code>, <code>stator_blades</code></td><td>as defined (mm), and the bodies it makes</td></tr>
+<tr><td><code>blade_angles_deg</code>, <code>evenly_spaced</code></td><td>where each blade stands from the first one. Uneven ones are balanced: the blades' center of mass lies on the shaft</td></tr>
+<tr><td><code>opening_diameter</code>, <code>tip_gap</code></td><td>the opening the rotor turns in</td></tr>
+<tr><td><code>swept_area</code>, <code>outlet_area</code></td><td>mm²: between the hub and the diameter, and the free area at the end of a duct or a spiral's outlet</td></tr>
+<tr><td><code>wheel</code>, <code>scroll</code></td><td>a blower's sizes; <code>scroll.start_radius</code> and <code>end_radius</code> are the spiral's inside at the tongue and after its turn, <code>outlet</code> the middle of the outlet's end</td></tr>
+<tr><td><code>center</code>, <code>axis</code>, <code>blade_direction</code>, <code>motion</code>, <code>back</code>, <code>front</code></td><td>the middle of the hub, the way to where the air comes from, along the first blade, the way it moves, and the rotor's ends on the shaft, a spinner's as its whole tip even where the bore cuts it off</td></tr>
+<tr><td><code>flow</code></td><td>the way the air leaves; not there of a wheel without a housing</td></tr>
+<tr><td><code>notes</code></td><td>what is worth knowing and no error: rotor and stator blade counts with a common factor, which makes the tone louder</td></tr>
+<tr><td><code>uid</code>, <code>name</code>, <code>status</code>, <code>error</code></td><td>the feature</td></tr>
+</tbody></table></div>
+<h2 id="a-definition-to-begin-with">A definition to begin with</h2>
+<pre><code class="language-json">{&quot;query&quot;: &quot;fan_start&quot;, &quot;kind&quot;: &quot;axial&quot;, &quot;size&quot;: &quot;120 mm&quot;}
+{&quot;query&quot;: &quot;fan_start&quot;, &quot;kind&quot;: &quot;blower&quot;, &quot;size&quot;: 60, &quot;blades&quot;: &quot;forward&quot;,
+ &quot;with&quot;: [&quot;shroud&quot;], &quot;without&quot;: [&quot;ears&quot;], &quot;keep&quot;: {&quot;count&quot;: 30, &quot;scroll.wall&quot;: &quot;2 mm&quot;}}</code></pre>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>kind</code></td><td><code>axial</code>, <code>ducted</code> or <code>blower</code></td></tr>
+<tr><td><code>size</code></td><td>the side of an axial fan's frame (without <code>housing</code> its rotor's diameter), or the diameter of a ducted fan's rotor or of a wheel, 25 to 2000 mm; left out: 120, 70 and 80 mm</td></tr>
+<tr><td><code>hub</code></td><td><code>plain</code>, <code>cup</code> or <code>spinner</code>; left out: a cup, a spinner and a plain hub by the kind</td></tr>
+<tr><td><code>blades</code></td><td>a wheel's: <code>backward</code> (left out), <code>straight</code> or <code>forward</code></td></tr>
+<tr><td><code>with</code>, <code>without</code></td><td>parts put in and left out: <code>bore</code>, <code>flat</code>, <code>screws</code>, <code>uneven_spacing</code>, <code>least_thickness</code>, <code>blend</code>, <code>ring</code>, <code>housing</code>; of an axial fan <code>holes</code>, <code>corners</code>, <code>inlet</code>, <code>mount</code>, <code>mount_bore</code>; of a ducted one <code>lip</code>, <code>nozzle</code>, <code>stator</code>, <code>tail</code>, <code>motor</code>, <code>wires</code>; of a blower <code>shroud</code>, <code>splitters</code>, <code>motor_hole</code>, <code>ears</code></td></tr>
+<tr><td><code>keep</code></td><td>values that stay, by their slots (<code>count</code>, <code>frame.depth</code>, <code>stations[s1].chord</code>), numbers in mm, radians and fractions or expressions</td></tr>
+</tbody></table></div>
+<p>The answer: <code>definition</code>, ready for <code>add_feature</code> with a <code>plane</code>, <code>full</code>, the same with every part the kind may have, <code>values</code>, the values of that by their slots, <code>options</code>, the parts in the definition, <code>size</code>, <code>hub</code>, and <code>dropped</code>: the kept values that no fan of this size has together with the others, by their slots, each with what is wrong with it. They have the size's values instead. Nothing in the design changes.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.100.0.</footer>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Components copied into another design – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.100.0</span></header>
+<main>
+<h1 id="components-copied-into-another-design">Components copied into another design</h1>
+<p>Paste New of components from another design: the query <code>copy_components</code> takes them with their history, the command <code>paste_components</code> makes independent copies of them. The visible bodies alone: <a href="../topics/queries.html#copy_bodies"><code>copy_bodies</code></a> and <a href="../topics/commands.html#paste_bodies"><code>paste_bodies</code></a>.</p>
+<h2 id="copy_components">copy_components</h2>
+<div class="table"><table>
+<thead><tr><th>Query</th><th>Fields</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>copy_components</code></td><td><code>occurrences</code> (occurrence paths, uids or names; one inside another chosen one comes with that one only)</td><td><code>design</code> (the chosen components as a design file's text), <code>folder</code> (the folder of the design copied from; left out for one never saved), <code>names</code> (the chosen occurrences' names), <code>notes</code> (what the copy does not have, a line each; left out when there is nothing to say)</td></tr>
+</tbody></table></div>
+<pre><code class="language-json">{&quot;query&quot;: &quot;copy_components&quot;, &quot;occurrences&quot;: [&quot;O1&quot;]}</code></pre>
+<ul>
+<li><strong>What it takes.</strong> The components as they are at the timeline marker, edits that are not saved included: with everything placed in them, their features before the marker, the parameters these use, names, properties, materials, appearances and what is drawn or written on them. A component placed more than once stays one component. The design does not change, and nothing in the answer refers back to it.</li>
+<li><strong>Placements.</strong> Each chosen occurrence is where it is in the design now. A joint outside the chosen components does not come along; what it placed stays where it is, as after Delete. A joint inside them comes along; one between two chosen ones is in the assembly around them and does not, which <code>notes</code> says.</li>
+<li><strong>The feature that made a chosen component</strong> (New Component of an Extrude in the root) comes along with the sketches and construction geometry it uses, into the active component.</li>
+<li><strong>What needs something outside.</strong> A component with a feature on geometry outside the chosen components, or that a feature outside changes, comes as its bodies (one <a href="../topics/feature-definitions.html#base">base</a> feature); so does one whose maker uses bodies. Another feature that needs something outside, such as a sketch or a joint, is left out. <code>notes</code> names both.</li>
+<li><strong>Refused</strong> in words: nothing chosen, an occurrence the design does not have, and a component of the assembly shown around a design that is edited in place.</li></ul>
+<h2 id="paste_components">paste_components</h2>
+<div class="table"><table>
+<thead><tr><th>Command</th><th>Fields</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>paste_components</code></td><td><code>copied</code> (the answer of <code>copy_components</code>, unchanged)</td><td><code>components</code> (each <code>component</code>, <code>occurrence</code>, <code>name</code>), <code>component</code> (the active one), <code>link_messages</code> (the copy's <code>notes</code>, and what else was left out); undo step <code>Paste New Slide</code> or <code>Paste New 2 Components</code></td></tr>
+</tbody></table></div>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;paste_components&quot;, &quot;copied&quot;: {&quot;design&quot;: &quot;…&quot;, &quot;names&quot;: [&quot;Slide:1&quot;]}}</code></pre>
+<ul>
+<li><strong>What it makes.</strong> The components in the active component at the timeline marker, placed in its coordinates as they were in the copied design's, and neither grounded nor hidden. They are no links. Names, parameters, materials and appearances come in as with <code>insert_component</code> and <code>link: false</code>: a name in use gets the next free one. One undo step.</li>
+<li><strong>Refused</strong> in words, nothing changed: an active component that cannot change, a policy that does not allow the components there, and a copy that cannot be read. A cancel changes nothing either.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.100.0.</footer>
+</body>
+</html>

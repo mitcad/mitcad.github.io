@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.99.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.100.0</span></header>
 <main>
 <h1 id="section-analysis">Section Analysis</h1>
 <p>A section analysis is <code>{&quot;type&quot;: &quot;section&quot;, &quot;plane&quot;: &lt;plane reference&gt;, &quot;offset&quot;: mm, &quot;flip&quot;: bool}</code> (<code>offset</code> default 0, <code>flip</code> default false): the bodies cut at <code>plane</code> moved by <code>offset</code> along its normal, the side the normal points to cut away; <code>flip</code> reverses the normal. The plane is a <a href="../topics/references-to-geometry.html">plane reference</a> (origin plane, construction plane, planar face, fixed plane) or a pick (<a href="../topics/section-analysis.html#a-section-through-a-pick">A section through a pick</a>); <code>add_analysis</code> and <code>edit_analysis</code> refuse one that is no plane at the marker, and other fields than those below.</p>
@@ -61,6 +61,6 @@
 <p><code>cut</code>, <code>kept</code> and <code>removed</code> count them; with <code>world</code> they count the visible occurrences the query measures, a body once per occurrence. A plane that cuts none of the bodies (<code>cut</code> 0) leaves the view empty (all <code>removed</code>) or shows the bodies uncut (all <code>kept</code>), with a zero <code>area</code> and <code>length</code>; a plane on a face of a body behind it keeps the body (<code>kept</code>) while its section is that face. <code>prepare_query</code> answers the same: the boxes are read when it is prepared. The text answer (<code>mitcad-cli</code>) adds <code>The plane cuts no body: &lt;n&gt; kept whole, &lt;m&gt; removed whole</code> then. Section Analysis' panel shows a warning instead of the zero totals in that case.</p>
 <p>The box of a body with faces whose surfaces have no value beyond them (a shelled body's inner offset faces) is read like any other, so such a body is sectioned like any other.</p>
 </main>
-<footer>Generated from the sources of MitCad 0.99.0.</footer>
+<footer>Generated from the sources of MitCad 0.100.0.</footer>
 </body>
 </html>

@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.99.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.100.0</span></header>
 <main>
 <h1 id="sheet_unfold"><code>sheet_unfold</code></h1>
 <p>Unfold: a timeline feature of a valid native sheet that develops chosen bends in the evaluated body itself, keeping every panel, bend and curve identity, so later features, cuts and a sheet_refold…</p>
@@ -35,6 +35,6 @@
 <p><strong>Laying a curved panel flat</strong> (<code>bends</code> empty). <code>stationary</code> is a curved panel (a cylindrical or conical face converted to sheet metal, <a href="../topics/feature-definitions.html#sheet_convert">sheet_convert</a>). The panel's chart is already its development (<code>u</code> round the axis at the neutral radius, <code>v</code> along it); it keeps its material coordinates, curve identities and lineage, and its embedding becomes the plane the Flat Pattern lays it in (touching the face's front where its outline starts). <a href="../topics/queries.html#sheet_state">sheet_state</a>'s <code>opened_panels</code> lists <code>{&quot;panel&quot;, &quot;by&quot;, &quot;folded&quot;}</code>: the panel, the Unfold and the embedding it had, moved with the body (a Move, a copy). The body is then an ordinary planar sheet: a sketch on its front, an Extrude cut, a Hole, <code>sheet_cut</code>, <code>sheet_perforate</code> and the other features that cut a flat panel re-derive or trim its chart in those coordinates. Refused in words (no ids): an empty <code>bends</code> with a flat fixed face (<code>the fixed face is flat: select the bends to open; Unfold with no bends lays a curved face flat</code>), a panel laid flat already, a curved panel that is not the sheet's one face or has bends, an eccentric cone, a lofted transition, a rolled profile or a sheet laid out by triangulation (the Flat Pattern lays those flat).</p>
 <p>Nested and partial Unfold/Refold operations are ordinary timeline features: suppression, rollback, Undo and reopening give the configuration of the features before the marker. Each Unfold and Refold rebuilds from the current material and never restores an old shape.</p>
 </main>
-<footer>Generated from the sources of MitCad 0.99.0.</footer>
+<footer>Generated from the sources of MitCad 0.100.0.</footer>
 </body>
 </html>

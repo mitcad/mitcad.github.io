@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.99.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.100.0</span></header>
 <main>
 <h1 id="print-appearances">Print appearances</h1>
 <p>A body's print appearance brings the height images of its faces' appearances (<a href="../topics/appearances.html#texture-map-sets">Texture map sets</a>, <code>displacement</code>) into the 3D print as relief. It is an attribute of the body, kept as its print orientation is: saved with the design, undone in one step, no feature of the timeline and nothing recomputed. The relief is made on the exported mesh only, when an export asks for it with <code>print_textures</code>; volumes, drawings and every other export are as without it.</p>
@@ -52,6 +52,6 @@
 <li><strong><code>export</code></strong> with <code>&quot;print_textures&quot;: true</code> (3MF and STL; another format refuses it) writes the relief, with plates, print projects, colors and support regions too. A body without a print appearance, and every export without the field, is written byte for byte as before. A body that <code>merge</code> joins with others is written smooth, with a warning (<a href="../topics/bodies-sent-as-one-part.html">Bodies sent as one part</a>). Warnings name the bodies whose appearance has no height image or a flat one. An image file beside the design is found by <code>design_folder</code>; MCP's <code>model_export</code> refuses a design that needs one, as its other exports of external images do. More than 8 million triangles on a body, and a relief that is open or crosses itself, are refused with the body's name in words; nothing is written then.</li>
 <li><strong>Images</strong> are PNG or JPEG (baseline and progressive), decoded in the core, at most 2^26 pixels.</li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.99.0.</footer>
+<footer>Generated from the sources of MitCad 0.100.0.</footer>
 </body>
 </html>

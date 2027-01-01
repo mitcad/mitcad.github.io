@@ -10,7 +10,7 @@ A command of [Comments](../topics/comments.md). Run as `{"cmd": "resolve_comment
 |---|---|---|---|---|---|
 | `id` | string |  |  | yes | The comment (C3) |
 
-- Refused for an MCP client unless Preferences › AI Assistants › Agents may resolve comments is on; mark a comment done with address_comment instead.
+- Refused for an MCP client unless Preferences › AI Assistants › Agents may mark to-dos done is on; mark a comment done with address_comment instead.
 
 ## Example
 
@@ -23,8 +23,8 @@ A command of [Comments](../topics/comments.md). Run as `{"cmd": "resolve_comment
 
 ## Result
 
-status `resolved` (from open or addressed); undo step `Resolve C1`, none when resolved already. An MCP client's is refused unless *Preferences › AI Assistants › Agents may resolve comments* is on (the MCP layer's check; the model does not know who calls)
+status `resolved` (from open or addressed); undo step `Resolve C1`, none when resolved already. An MCP client's is refused unless *Preferences › AI Assistants › Agents may mark to-dos done* is on (the MCP layer's check; the model does not know who calls)
 
 ## Refusals and errors
 
-- An MCP client's is refused unless *Preferences › AI Assistants › Agents may resolve comments* is on (the MCP layer's check; the model does not know who calls)
+- An MCP client's is refused unless *Preferences › AI Assistants › Agents may mark to-dos done* is on (the MCP layer's check; the model does not know who calls)

@@ -1,6 +1,6 @@
 # `edit_propeller_station`
 
-Changes fields of one station of a Propeller's blade as one undo step. changes takes the station's fields: name, radius or radius_ratio (one takes the other's place), section (its own fields that change, or a whole one of another type) and blade_angle; null takes a field away. The id stays.
+Changes fields of one station of a Propeller's blade as one undo step. changes takes the station's fields: name, radius or radius_ratio (one takes the other's place), section (its own fields that change, or a whole one of another type), blade_angle, sweep and lean; null takes a field away. The id stays.
 
 A command of [Propeller: a hub and equal blades › Station commands](../topics/propeller-a-hub-and-equal-blades.md#station-commands). Run as `{"cmd": "edit_propeller_station", …}`.
 

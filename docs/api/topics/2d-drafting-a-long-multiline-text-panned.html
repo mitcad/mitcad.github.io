@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.99.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.100.0</span></header>
 <main>
 <h1 id="2d-drafting-a-long-multiline-text-panned">2D drafting: a long multiline text panned</h1>
 <p>A multiline text is laid out once per change, not per view: its layout is kept by what it depends on (its text and every field of it, its style's font metrics and look; <code>laid_mtext</code>), shared by the renderer and the text's box (picks, the spatial index). A view that asks again for a text it drew before (a pan past the window it holds, another pixel size, an edit of another entity of the text's chunk, another drawing's view of the same text) takes the kept layout; a text changed in any field is laid out once more. The kept layouts are bounded (about 32 MB, the least recently used half dropped past it).</p>
@@ -26,6 +26,6 @@
 <li>Arc Length: its ends (13, 14) the segment's vertices <code>{&quot;vertex&quot;: i}</code>, counter-clockwise (a segment of a negative bulge from its end vertex), its center (15) <code>{&quot;segment_center&quot;: i}</code>.</li></ul>
 <p>The dimension follows the polyline moved, stretched or edited by its grips: a vertex moved with the bulge kept changes the arc's center and radius, and the dimension measures it again. A tie whose segment is no longer an arc (its bulge made 0) or no longer there is let go. A point snapped to an arc segment's center ties to it too. A radius or diameter on an arc segment converts into a dimensional constraint on that segment (<code>drafting_convert_dimensions</code>: a Radius or Diameter constraint on the polyline's <code>segment</code>).</p>
 </main>
-<footer>Generated from the sources of MitCad 0.99.0.</footer>
+<footer>Generated from the sources of MitCad 0.100.0.</footer>
 </body>
 </html>

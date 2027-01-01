@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.99.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.100.0</span></header>
 <main>
 <h1 id="replace-component">Replace Component</h1>
 <p><code>replace_component</code> swaps a component for another design file, a STEP, IGES or circuit board file, a library part or another component of the design, in all its occurrences (<code>all</code>, the default) or in the one picked (This one), and keeps what held it wherever the replacement has the geometry. One undo step, <code>Replace Bracket with Bracket_v2</code> (the old component's name, then the replacement's as inserted).</p>
@@ -53,6 +53,6 @@
 <li><strong>Refused</strong>, with nothing changed: an occurrence of a linked design (it changes only with that file); a copy a Pattern at Points makes, with This one (<code>Bracket:3 is a copy a Pattern at Points makes; replace its source, or all its occurrences</code>); the component itself, the design's root, or a component of a linked design as the replacement; a replacement that holds the parent it would be placed in, or one inside the component it replaces in all its places; <code>parameters</code> with <code>with</code>, or with a STEP, IGES or board file (<code>options are for a design file or a library part, not for a STEP, IGES or circuit board file</code>); <code>structure</code> with any file but a STEP or IGES one; a pick without a counterpart that has to be marked while the replacement has no bodies, as the mark is on one of them (<code>Bracket_v2 has no bodies of its own for the joints on Bracket to stay on, marked, where it has nothing to match them</code>; the pattern a pattern of components follows needs none); a pick of a sketch or construction geometry without a counterpart in a field that takes none of the marks above (<code>Sweep3 uses a sketch or construction geometry of Bracket that Bracket_v2 has no counterpart for, where it cannot stay marked; edit it to use other geometry first</code>), which no profile, boundary, curve, path, line, plane or point is; and, in all occurrences, while a feature still uses the old component's geometry in a way none of the above re-points (<code>Bracket cannot be replaced in all its places while … use its geometry; edit them to use other geometry first</code>).</li>
 <li><strong>Class:</strong> file IO with <code>path</code> or <code>library</code> (it reads the file or the part, as <code>insert_component</code> does); with <code>with</code>, the model's own, so an external client (the MCP server) can run it. <code>mitcad-cli run</code> runs it like any command.</li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.99.0.</footer>
+<footer>Generated from the sources of MitCad 0.100.0.</footer>
 </body>
 </html>

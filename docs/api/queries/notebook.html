@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>notebook – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.100.0</span></header>
+<main>
+<h1 id="notebook"><code>notebook</code></h1>
+<p>Lists the Notebook's pages with their to-dos counted, their folders and pins, the Named Places with the reference behind each name, and the pictures and files.</p>
+<p>A query of <a href="../topics/notebook.html">Notebook</a>. Asked as <code>{&quot;query&quot;: &quot;notebook&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Type</th><th>Unit</th><th>Default</th><th>Required</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>component</code></td><td></td><td></td><td></td><td>no</td><td>(optional)</td></tr>
+</tbody></table></div>
+<p>The fields as the reference lists them; a blank Required means it does not say.</p>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;query&quot;: &quot;notebook&quot;
+}</code></pre>
+<h2 id="result">Result</h2>
+<p><code>pages</code> (each with <code>id</code>, <code>name</code>, <code>component</code>, <code>folder</code>, its <code>open</code>, <code>to_check</code> and <code>done</code> to-dos and its <code>pin</code>; <code>todos_page</code> for the To-dos page), <code>folders</code>, <code>places</code> (the Named Places, each with the <code>target</code> behind the name), <code>files</code> (<code>id</code>, <code>name</code>, <code>bytes</code>, <code>picture</code>, <code>program</code>), <code>todos</code> (the <code>page</code> and <code>line</code> of each), <code>component_todos</code>, <code>hidden_pins</code></p>
+<h2 id="in-the-reference">In the reference</h2>
+<p><strong>The file.</strong> <code>notebook</code> holds <code>pages</code> (with <code>links</code> and <code>pin</code>), <code>folders</code>, <code>places</code>, <code>files</code>, <code>hidden_pins</code>, <code>component_todos</code>, the <code>annotations</code>' numbers and the next numbers. It is left out while it says no more than the comments do, so a design from before the Notebook is written as it was. The comments keep each to-do's text and state too: a version that does not know pages shows them as comments.</p>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/notebook.html">Notebook</a></li>
+<li><a href="../topics/project-and-design-instructions.html#ai-assistant-content-what-an-assistant-may-read">Project and Design Instructions › AI assistant content: what an assistant may read</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.100.0.</footer>
+</body>
+</html>

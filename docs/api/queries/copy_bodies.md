@@ -43,5 +43,6 @@ The fields as the reference lists them; a blank Required means it does not say.
 
 - [Commands › paste_bodies](../topics/commands.md#paste_bodies)
 - [Queries › copy_bodies](../topics/queries.md#copy_bodies)
+- [Components copied into another design](../topics/components-copied-into-another-design.md)
 - [Component libraries › Materials of inserted components](../topics/component-libraries.md#materials-of-inserted-components)
 - [A body's print orientation](../topics/a-bodys-print-orientation.md)

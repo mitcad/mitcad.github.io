@@ -1,6 +1,6 @@
 # Simulation: parameters and kept results
 
-A flow study (propeller, pump, external flow or aerodynamics) lists the design's parameters its user chose, changes them, keeps its results under names to compare, and solves a range of one or two of them. The same commands serve each of these kinds; a study of any other kind is refused.
+A flow study (propeller, wind turbine, pump, external flow or aerodynamics) lists the design's parameters its user chose, changes them, keeps its results under names to compare, and solves a range of one or two of them. The same commands serve each of these kinds and a static study, whose numbers and whose range over an Aircraft Load's flight are in "Simulation: aircraft loads"; a study of any other kind is refused.
 
 | Command | Fields | Result |
 |---|---|---|
@@ -33,6 +33,7 @@ The numbers by kind, in this order:
 | Kind | Numbers | Curves |
 |---|---|---|
 | propeller | `thrust` (N), `torque` (N·m), `power` (W), `efficiency`, `figure_of_merit`, `ct`, `cp`, `advance_ratio`, `tip_mach`, `reynolds`, `stalled`, `end_speed` (m/s), `diameter` (mm) | over `flight_speed` (m/s) |
+| wind turbine | `power` (W), `torque` (N·m), `thrust` (N), `power_coefficient`, `thrust_coefficient`, `tip_speed_ratio`, `starting_torque` (N·m), `best_rotation_speed` (rpm), `best_power` (W), `best_power_coefficient`, `runaway_speed` (rpm), `stalled`, `tip_mach`, `reynolds`, `diameter` (mm) | `power_coefficient` and `thrust_coefficient` over `tip_speed_ratio`; `power`, `power_at_best_speed` (W) and `best_rotation_speed` (rpm) over `wind_speed` (m/s) |
 | pump | `flow` (m³/h), `flow_low`, `flow_high`, `head` (m), `pressure_rise` (bar), `shaft_power` (W), `efficiency` (%), `torque` (N·m), `npsh_low`, `npsh_high` (m), `specific_speed`, `throat_area` (mm²), `outlet_diameter` (mm) | over `flow` (m³/h) |
 | airflow | `drag`, `lift`, `side`, `largest_across` (N), `drag_coefficient`, `lift_coefficient`, `side_coefficient`, `frontal_area` (mm²), `shedding_frequency` (Hz), `reynolds`, `cell_size` (mm) | the forces over `time` (s) |
 | aerodynamics | `stall_speed` (m/s), `stall_angle` (°), `highest_lift`, `best_lift_to_drag`, `best_glide_speed`, `speed` (m/s), `lift_to_drag`, `drag` (N), `sink_rate` (m/s), `angle_of_attack`, `elevator` (°), `stability_margin`, `ahead_of_neutral_point` (mm), `neutral_point_spread` (mm, only when `neutral_spread` is there), `mass` (kg), `area` (mm²), `span` (mm) | over `angle_of_attack` (°) and over `speed` (m/s) |

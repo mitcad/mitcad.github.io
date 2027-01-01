@@ -65,7 +65,7 @@ Lengths are in mm and angles in radians; every length, angle, count and factor i
   - `face`: the distance to the face;
   - `centre`: to the middle of the profile the face belongs to, half its section further;
   - `through`: to its far side;
-  - `to_face`: to the plane of a face picked anywhere, not only one in the ray's way (*Length to a face* below); `to` may then also be an origin or construction plane;
+  - `to_face`: to the plane of a face picked anywhere, not only one in the ray's way (*Length to a face* below); `to` may then also be an origin or construction plane; with `trim` the part's end is cut parallel to it ([Ends trimmed to a face](../topics/ends-trimmed-to-a-face.md));
   - `to_origin`: to the origin of the frame, straight from the start wherever the frame is, without `direction`: a pipe laid between two ends ([Piping](../topics/piping.md)). (The part is the body of the face, or of the derived part the frame is of; its far side is the farthest corner of its box along the ray.)
 - `add` is added to the result: an overlap or a gap, and may be negative.
 

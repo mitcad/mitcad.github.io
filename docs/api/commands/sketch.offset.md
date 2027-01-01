@@ -72,6 +72,7 @@ Notes: offsets the chain to the right of its direction (a closed curve: a positi
 
 ## Also described in
 
+- [Feature definitions › sketch › Offsets of a sketch](../topics/feature-definitions.md#offsets-of-a-sketch)
 - [Sketch commands › Sketch offsets](../topics/sketch-commands.md#sketch-offsets)
 - [Sketch commands › Sketch offsets › Offset chains](../topics/sketch-commands.md#offset-chains)
 - [Sketch commands › Sketch offsets › Rounded corners of offsets](../topics/sketch-commands.md#rounded-corners-of-offsets)

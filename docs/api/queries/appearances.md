@@ -58,7 +58,7 @@ the library's appearances in the application's order, then the document's, each:
 - [Appearances › Textures](../topics/appearances.md#textures)
 - [Appearances › Texture map sets](../topics/appearances.md#texture-map-sets)
 - [Appearances › Built-in wood and panel textures](../topics/appearances.md#built-in-wood-and-panel-textures)
+- [Appearances › Built-in metal finishes](../topics/appearances.md#built-in-metal-finishes)
 - [Materials](../topics/materials.md)
 - [Materials › A body's appearance and its material](../topics/materials.md#a-bodys-appearance-and-its-material)
 - [Optimize Design: unused resources](../topics/optimize-design-unused-resources.md)
-- [Appearances that follow a feature's faces](../topics/appearances-that-follow-a-features-faces.md)

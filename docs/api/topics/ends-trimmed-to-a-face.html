@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ends trimmed to a face – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.100.0</span></header>
+<main>
+<h1 id="ends-trimmed-to-a-face">Ends trimmed to a face</h1>
+<p><code>build_trim</code> (the app's Trim/Extend) cuts the ends of several profiles to one flat face or plane, whatever angle each meets it at. A profile that passes the face gets shorter, one that ends before it longer, from either side of it; its other end stays where it is.</p>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;build_trim&quot;,
+ &quot;to&quot;: {&quot;occurrence&quot;: &quot;O1&quot;, &quot;geometry&quot;: {&quot;body&quot;: &quot;F2.b0&quot;, &quot;face&quot;: &quot;F2:side(c7)&quot;}},
+ &quot;members&quot;: [{&quot;component&quot;: &quot;C3&quot;}, {&quot;component&quot;: &quot;C4&quot;, &quot;end&quot;: &quot;a&quot;}],
+ &quot;gap&quot;: &quot;2 mm&quot;}</code></pre>
+<ul>
+<li><code>to</code>: a flat face of a component, a profile's end frame, or a plane, named as a length to a face names it (<a href="../topics/build-profile-assemblies.html#length-to-a-face">Length to a face</a>).</li>
+<li><code>members</code>: profiles cut to length, each with its <code>end</code>. Left out, it is the end whose cut changes the length less, of those that can be cut.</li>
+<li><code>gap</code>: the room left between the ends and the face, square to it, zero or more; left out, 0. Beside a component it is what the gap of a <a href="../topics/copes.html">cope</a> is.</li></ul>
+<p>The answer has <code>ends</code> (<code>component</code>, <code>name</code>, <code>end</code>, <code>from_length</code>, <code>length</code>, <code>angle</code> from square, <code>from</code> and <code>point</code>: where the profile's axis ended and ends, <code>outline</code>: the four corners of its section's box on the cut, <code>coped</code>: a cope of the end is taken off), <code>count</code> and, when a connection could not follow, <code>warnings</code>. One undo step, <code>Trim/Extend &lt;name&gt;</code> or <code>Trim/Extend x&lt;n&gt;</code>: when one profile cannot be trimmed, none is.</p>
+<p><strong>The query <code>build_trims</code></strong> gives the design's trimmed ends as <code>trims</code> (<code>component</code>, <code>end</code>, <code>to</code>, <code>gap</code>). With <code>to</code>, <code>members</code> and <code>gap</code> it also says what <code>build_trim</code> would do and changes nothing: <code>ends</code> as above, and <code>problems</code> (<code>component</code>, <code>problem</code> in words; <code>component</code> null when it is about the face or the gap).</p>
+<p><strong>It follows.</strong> The cut is measured at every evaluation, from the face as it is then and from how the profile lies: when the face moves or turns, the profile's line moves, or the profile is turned or moved, the end is on the face again, or its gap off it. The length, the angle and the direction of the cut follow with it, and so do the cut list and the profile's connections.</p>
+<ul>
+<li>A profile along a sketch line or an edge is trimmed at either end. Its <a href="../topics/build-timber-construction.html#edge_frame">edge_frame</a> keeps <code>start_trim</code> (end A) or <code>end_trim</code> (end B). A joint condition of that end is taken off.</li>
+<li>Any other profile is trimmed at the end its joint does not hold, one without a joint at its end B. Its length becomes a <a href="../topics/build-profile-assemblies.html#bound_length">bound_length</a> to the face, with <code>trim</code>.</li>
+<li>What a trim follows comes before it in the timeline: a profile placed before the component with the face moves to after it, with what reads the profile.</li></ul>
+<p><strong>What ends it.</strong> The end then stays as it was cut last, until it is changed:</p>
+<ul>
+<li><code>build_edit</code> with that end's <code>ends</code>, a joint's condition, a shared miter or a cope for it, or for a profile that is not along a line its <code>length</code>;</li>
+<li>deleting the face, or the component it is of.</li></ul>
+<p><code>build_edit</code>'s <code>flip</code> of a profile along a line keeps the trim, at the end that now has the other letter. Deleting the operation (<code>kind</code> <code>ends</code>, <code>detail</code> <code>trim</code>, <a href="../topics/deleting-build-operations.html">Deleting Build operations</a>) leaves a square end.</p>
+<p><strong>Refused, in words:</strong> a face that is not flat; a face the profile runs along, or meets at more than 89 degrees from square; a face at or behind the other end, or one that cuts through that end; a face of the profile itself, or one that follows from it (a cycle); a length the profile is not made in; the end the profile is placed by; an end with an end cap, a plate or another component on it; a profile with others standing on it at its End A, whose places are measured from there; a tilted profile, one of a spacing set, one placed several times, and a timber frame's member.</p>
+<p><strong>The features.</strong> An end's trim is the face and the cut:</p>
+<pre><code class="language-json">{&quot;type&quot;: &quot;edge_frame&quot;, &quot;edge&quot;: {&quot;sketch&quot;: &quot;F3&quot;, &quot;curve&quot;: &quot;c4&quot;},
+ &quot;end_trim&quot;: {&quot;occurrence&quot;: &quot;O1&quot;, &quot;geometry&quot;: {&quot;body&quot;: &quot;F2.b0&quot;, &quot;face&quot;: &quot;F2:side(c7)&quot;},
+              &quot;cut&quot;: {&quot;member&quot;: {&quot;section&quot;: [-20, 20, -20, 20], &quot;mount&quot;: {&quot;linear&quot;: [[1, 0, 0], [0, 1, 0], [0, 0, 1]], &quot;translation&quot;: [0, 0, 0]}},
+                      &quot;gap&quot;: 2, &quot;angle&quot;: 0.6435, &quot;turn_angle&quot;: 0, &quot;low&quot;: -20},
+              &quot;offset&quot;: 35}}</code></pre>
+<ul>
+<li><code>member</code>: the box of the profile's uncut section in its own coordinates (<code>[x min, x max, y min, y max]</code>, mm) and the frame it is placed by.</li>
+<li><code>angle</code> (from square), <code>turn_angle</code> and <code>low</code> are reference parameters the feature measures. The cut leans in the section's direction +y turned by <code>turn_angle</code> about the profile's z; <code>low</code> is where its long point is along that direction. The profile's <code>derived_part</code> names the three in its <code>ends</code> (<code>{&quot;angle&quot;, &quot;turn_angle&quot;, &quot;low&quot;}</code>), in place of a <code>tilt</code>.</li>
+<li><code>offset</code>: where the long point is, measured from the line's end as <code>start</code> and <code>end</code> are. <code>start</code> or <code>end</code> keeps that value when the trim ends.</li>
+<li>A <code>bound_length</code> with <code>mode</code> <code>to_face</code> takes the cut alone as <code>trim</code>; its <code>add</code> is not used then.</li></ul>
+<p><code>build_parts</code> gives a profile with a trimmed end <code>trims</code> (<code>{&quot;a&quot;, &quot;b&quot;}</code>: <code>to</code> and <code>gap</code>, or null). <code>ends</code> there and in <code>build_cut_list</code> have <code>turn_angle</code> (radians, about the profile's z from its +X tilt) for a cut that leans along neither side of the section; <code>tilt</code> is then the nearest of the four. The cut list's <code>length</code> of such a profile is the one to saw: its longest side.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.100.0.</footer>
+</body>
+</html>

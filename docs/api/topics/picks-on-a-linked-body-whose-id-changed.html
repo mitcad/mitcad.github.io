@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.99.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.100.0</span></header>
 <main>
 <h1 id="picks-on-a-linked-body-whose-id-changed">Picks on a linked body whose id changed</h1>
 <p>A linked body keeps its id while it comes from the same body of the linked design (<a href="../topics/names-and-ids-of-a-linked-designs-bodies.html">Names and ids of a linked design's bodies</a>). When the feature that made it there is replaced by another (an Extrude Cut that cut a sheet metal part in two by a Sheet Cut), the body comes from another body, so it gets a new id and the old one stays unused. Whatever used the old id, a joint's or constraint's origin, a sketch's projection, any feature's pick with its <code>links</code>, a drawing's annotation, a comment, follows it to the new body when the linked file is read again (<code>update_link</code>, <code>update_links</code>, <code>link_update_preview</code>, Edit in Place).</p>
@@ -30,6 +30,6 @@
 </tbody></table></div>
 <p>A joint on such geometry has an error that says to pick it again: <code>the edge it uses was not found when the linked design of Board was read again: pick the edge again</code>, or, when its body is not there, <code>the body it uses is no longer in the linked design of Board: another body may have its geometry now, so pick the geometry again</code>. Neither says that the geometry was deleted. The ids are in the error's detail. <code>edit_feature</code> with another <code>geometry</code> in the broken origin repairs the joint; everything else of it and its dependents stay.</p>
 </main>
-<footer>Generated from the sources of MitCad 0.99.0.</footer>
+<footer>Generated from the sources of MitCad 0.100.0.</footer>
 </body>
 </html>

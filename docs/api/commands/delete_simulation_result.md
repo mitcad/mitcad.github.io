@@ -8,7 +8,7 @@ A command of [Simulation: parameters and kept results](../topics/simulation-para
 
 | Field | Type | Unit | Default | Required | Description |
 |---|---|---|---|---|---|
-| `name` | string |  |  | yes | The study, such as a propeller, pump, external flow (kind airflow) or aircraft (kind aerodynamics) study |
+| `name` | string |  |  | yes | The study, such as a propeller, wind turbine, fan, pump, external flow (kind airflow) or aircraft (kind aerodynamics) study, or a static study |
 | `result` | string |  |  | yes | The kept result |
 
 ## Example

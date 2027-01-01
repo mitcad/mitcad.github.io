@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.99.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.100.0</span></header>
 <main>
 <h1 id="mirror"><code>mirror</code></h1>
 <p>A mirror makes the mirror image of bodies, features, faces or components about a plane: a pattern of one copy, element 1, whose faces are named <code>&lt;mirror&gt;:inst1(&lt;face&gt;)</code>.</p>
@@ -95,10 +95,10 @@
 <li>the plane at right angles to the local axis least aligned with the mirror normal (X, then Y, then Z on a tie): a copy that already was the exact mirror image keeps its placement;</li>
 <li>then the X, Y and Z planes, in that order.</li></ol>
 <p>A plane about which the kernel cannot class every face (the Symmetry Check's computation failure) is not taken, and the next plane is tested. The curved sides of an extruded sketch (lettering, splines: linear extrusions of free-form curves) are classed exactly, by the control nets of the extrusions over their faces.</p>
-<p>A component symmetric about any of its own planes thus comes out as its exact mirror image on any mirror plane: lettering extruded 5 mm from XY is symmetric about its Z mid-plane only, and mirrored in XY it moves down, in YZ it turns half a turn about Y, in XZ about X, as a Mirror of its bodies would read. A component symmetric about none of its planes, one without bodies, or one the kernel cannot test about any of them (the test never fails the feature) is reflected in the plane of step 1 and comes out turned, not mirrored, unless the mirror has <code>mirror_images</code>: then a component the kernel tested about at least one of its planes and found symmetric about none gets a mirrored component of its own, its exact mirror image (<a href="../topics/splits.html#mirrored-asymmetric-components">Mirrored asymmetric components</a>).</p>
+<p>A component symmetric about any of its own planes thus comes out as its exact mirror image on any mirror plane: lettering extruded 5 mm from XY is symmetric about its Z mid-plane only, and mirrored in XY it moves down, in YZ it turns half a turn about Y, in XZ about X, as a Mirror of its bodies would read. A component symmetric about none of its planes, one without bodies, or one the kernel cannot test about any of them (the test fails the feature only where it runs out of memory, which says nothing of the contents) is reflected in the plane of step 1 and comes out turned, not mirrored, unless the mirror has <code>mirror_images</code>: then a component the kernel tested about at least one of its planes and found symmetric about none gets a mirrored component of its own, its exact mirror image (<a href="../topics/splits.html#mirrored-asymmetric-components">Mirrored asymmetric components</a>).</p>
 <p><code>about_centre</code> (<code>true</code>, <code>false</code> or left out) chooses that rule: a mirror of components added or edited by a command without it gets <code>true</code>; a mirror read from a design file without it, and one with <code>false</code>, turns its copies about the component's own origin plane at right angles to the mirror plane, which mirrors only the component's origin (joints on the copies keep their places on opening). A mirror of bodies, features or faces keeps no <code>about_centre</code>.</p>
 <p>Rectangular, Circular and Path Pattern and Pattern at Points of components, the <code>.f3d</code> import's component mirrors (which mirror bodies) and a Build mount's mirrored copy of a bracket centred on its origin do not use this rule.</p>
 </main>
-<footer>Generated from the sources of MitCad 0.99.0.</footer>
+<footer>Generated from the sources of MitCad 0.100.0.</footer>
 </body>
 </html>

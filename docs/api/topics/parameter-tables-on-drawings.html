@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parameter tables on drawings – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.100.0</span></header>
+<main>
+<h1 id="parameter-tables-on-drawings">Parameter tables on drawings</h1>
+<p>A table of the design's parameters on a sheet: an annotation of <code>type</code> <code>parameter_table</code>, on no view. Its rows are worked out from the parameters whenever the sheet is drawn, so it follows Edit Parameters. It is kept, saved, undone, moved, copied, pasted and duplicated with its sheet, and the sheet, print, PDF, SVG, DXF and DWG draw it as every table.</p>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;add_drawing_annotation&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;sheet&quot;: 0, &quot;type&quot;: &quot;parameter_table&quot;,
+ &quot;at&quot;: [20, 250], &quot;parameter_table&quot;: {&quot;rows&quot;: &quot;chosen&quot;, &quot;parameters&quot;: [&quot;length&quot;, &quot;material&quot;]},
+ &quot;table&quot;: {&quot;columns&quot;: [&quot;name&quot;, &quot;value&quot;], &quot;title&quot;: &quot;DATA&quot;}}
+{&quot;cmd&quot;: &quot;edit_drawing_annotation&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;annotation&quot;: 1,
+ &quot;parameter_table&quot;: {&quot;rows&quot;: &quot;all&quot;}}</code></pre>
+<ul>
+<li><code>at</code>: its upper left corner on the sheet, mm; needed.</li>
+<li><code>parameter_table</code>: which parameters it lists; what is given changes.<ul>
+<li><code>rows</code>: <code>user</code> (default: the user parameters, a linked design's among them, as Edit Parameters lists them), <code>published</code> (those published in Edit Parameters; <code>favorites</code> is read as its other name), <code>all</code> (the model's own, <code>d1</code>, …, too) or <code>chosen</code>.</li>
+<li><code>parameters</code>: the chosen parameters' names, all of them. A name the design does not have is refused. Given to <code>add_drawing_annotation</code> without <code>rows</code>, they are the rows. Kept while <code>rows</code> is another one.</li></ul>
+</li>
+<li><code>table</code>: the settings every table has (<a href="../topics/tables-on-drawing-views.html">Tables on drawing views</a>, <a href="../topics/tables-on-drawing-views.html#a-tables-columns-and-rows">A table's columns and rows</a>). <code>columns</code>: <code>name</code>, <code>value</code>, <code>expression</code>, <code>unit</code>, <code>comment</code>, any of them in any order; <code>name</code>, <code>value</code>, <code>comment</code> when left out. <code>sort</code>: any of the five, shown or not; <code>name</code> when left out. <code>title</code>: <code>PARAMETERS</code> when left out or <code>null</code>, <code>&quot;&quot;</code> for none. Tags, origin, levels and grouping are refused.</li>
+<li><code>height</code>, <code>color</code> and <code>text_color</code> as another table's.</li></ul>
+<p>A value is written as a text's <code>{param:Name}</code> writes it: with its unit, an angle in °, a text parameter's words, the drawing's Decimal Separator. The expression is as typed. Names, units and comments sort by their words and the numbers in them (<code>d2</code> before <code>d10</code>), whatever their case; values by their size, lengths before angles, other measures, plain numbers and texts. An empty cell is last either way.</p>
+<p><strong>Chosen parameters</strong> are followed by name: a rename renames them in the table too, and a deleted one drops out of it (Undo brings it back). In a table pasted into another design, or a component's drawing copied with it, the names are that design's or the copy's, as in a text.</p>
+<p>The <code>drawing</code> query lists it with <code>view</code> null, <code>parameter_table</code> (<code>rows</code>, <code>parameters</code>), <code>table</code>, <code>columns</code>, <code>available</code> (each <code>column</code>, <code>header</code>, <code>default_header</code>), <code>sort</code>, <code>rows</code> (how many), <code>cells</code> (a row each), <code>shown_title</code>, <code>default_title</code>, <code>grid</code>, <code>table_box</code> and <code>box</code>; its <code>label</code> is its rows, <code>no parameters</code> for none. A sheet template's <code>table_formats</code> keeps its look as <code>parameter_table</code> (<a href="../topics/table-formats-kept-in-the-sheet-template.html">Table formats kept in the sheet template</a>); which parameters are listed stays each table's own.</p>
+<p>Files: a sheet's <code>parameter_tables</code>, left out where there is none; designs saved before are read and drawn as they were.</p>
+<p>The application: parameter-table.md.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.100.0.</footer>
+</body>
+</html>

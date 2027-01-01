@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.99.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.100.0</span></header>
 <main>
 <h1 id="deleting-build-operations">Deleting Build operations</h1>
 <p>What a Build tool made in one go is one <strong>operation</strong>: it can be named, found at a place, and taken away again with the parts it worked on left as they were before it. <code>build_operations</code> lists them, <code>delete_set_plan</code> tells what deleting a set of components, bodies, features and operations takes before anything changes, and <code>delete_set</code> deletes the set in one undo step.</p>
@@ -31,7 +31,7 @@
 <tr><td><code>weld</code></td><td>a weld feature</td><td>the parts</td></tr>
 <tr><td><code>end_cap</code></td><td>an end cap or the cover of a connector</td><td>the member</td></tr>
 <tr><td><code>frame_plate</code></td><td>a base, end or splice plate or a gusset, with the second one of its place, its bolts and its holes</td><td>the members, as long as before</td></tr>
-<tr><td><code>ends</code></td><td>a cut end, or the two ends of a corner (<code>detail</code>: <code>mitre</code>, <code>butt</code>, <code>near_side</code>, <code>far_side</code>, <code>cope</code>, <code>cut</code>)</td><td>the members with square ends</td></tr>
+<tr><td><code>ends</code></td><td>a cut end, or the two ends of a corner (<code>detail</code>: <code>mitre</code>, <code>butt</code>, <code>near_side</code>, <code>far_side</code>, <code>cope</code>, <code>trim</code>, <code>cut</code>)</td><td>the members with square ends</td></tr>
 <tr><td><code>end_holes</code></td><td>the holes of a part's own ends</td><td>the part</td></tr>
 <tr><td><code>spacing_set</code>, <code>line_frame</code>, <code>timber_frame</code></td><td>every member with its fasteners and caps</td><td>what they were placed on</td></tr>
 <tr><td><code>casework</code></td><td>the panels, joints and hardware of a cabinet, box or drawer and its parameters that nothing else uses</td><td></td></tr>
@@ -63,6 +63,6 @@
 <li><code>notices</code>: the parts that stay where they are and the ends left square, as information, and the joints that could not be left square, in words.</li></ul>
 <p><code>delete_set</code> takes the same fields and answers with the same. It refuses a set in which something stays (<code>keep</code>), and then nothing is deleted: leave those out. The application's Delete tool, its Delete key and the Delete commands of its context menus send what the plan lets go.</p>
 </main>
-<footer>Generated from the sources of MitCad 0.99.0.</footer>
+<footer>Generated from the sources of MitCad 0.100.0.</footer>
 </body>
 </html>

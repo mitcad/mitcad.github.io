@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAM: the Sanity Check – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.100.0</span></header>
+<main>
+<h1 id="cam-the-sanity-check">CAM: the Sanity Check</h1>
+<p><code>cam_sanity_check</code> gives a setup's report before its program is posted, as one HTML page with its pictures in it (docs/cam.md &quot;Sanity Check&quot;), and after posting compares the saved file with the program an earlier check reviewed. The design is unchanged, and no toolpath is generated.</p>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>setup</code></td><td>the setup</td></tr>
+<tr><td><code>design</code>, <code>version</code>, <code>labels</code></td><td>as <code>cam_setup_sheet</code>'s; <code>cam_setup_sheet_labels</code> lists the report's words too</td></tr>
+<tr><td><code>resolution</code>, <code>max_nodes</code></td><td>the stock's grid, as <code>cam_playback</code>'s</td></tr>
+<tr><td><code>leftover</code>, <code>tolerance</code></td><td>Simulate's Leftover Stock and Tolerance (mm); left out, the operations' stock to leave when they all leave the same (else 0), and 0.05</td></tr>
+<tr><td><code>reviewed</code></td><td>the <code>reviewed</code> of an earlier answer: the program to compare with</td></tr>
+<tr><td><code>posted</code></td><td>the file saved since: <code>{file, text or error, dialect, label, units, operations, copies}</code>, <code>operations</code> and <code>copies</code> only when some were posted; <code>files</code> (how many) for a program split by tool</td></tr>
+</tbody></table></div>
+<p>The answer is <code>{setup, title, html, passed, flags, compare, reviewed}</code>:</p>
+<ul>
+<li><code>flags</code>: <code>[{level, check, message, operation, name}]</code>, the gravest first. <code>level</code> is <code>fail</code>, <code>look</code>, <code>unchecked</code> or <code>pass</code>; <code>check</code> is <code>setup</code>, <code>toolpath</code> (one for each active operation), <code>program</code>, <code>coolant</code>, <code>material</code>, <code>plunge</code>, <code>leftover</code> or <code>loose</code>; <code>operation</code> and <code>name</code> when it is about one operation.</li>
+<li><code>passed</code>: every active operation is up to date and the program posts with nothing the post gate holds it for. Only then it has <code>reviewed</code>, <code>{text, setup, name, operations: [{id, name, copy}], dialect, label, units}</code>: the exact program. The model keeps none of it; whoever asks does, and keeps the one before when an answer has none.</li>
+<li><code>compare</code>: <code>{state}</code>: <code>not_posted</code>, <code>not_kept</code> (no <code>reviewed</code> given), <code>files</code>, <code>unreadable</code>, <code>same</code> or <code>changed</code>; the last two with <code>changed</code>, <code>removed</code>, <code>added</code>, <code>changes</code> (as <code>cam_post</code>'s <code>compare</code>), <code>complete</code> and <code>choices</code> (of <code>dialect</code>, <code>units</code>, <code>operations</code>, <code>copies</code>, those that differ).</li></ul>
+<p>When an active operation is not up to date, or the setup has a problem of its own, what needs the whole program is <code>unchecked</code>; the coolants, the stock, the heights and the toolpaths that are up to date are still told. A turning setup has no plunges, leftover stock, loose pieces, heights or pictures: they are <code>unchecked</code>.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.100.0.</footer>
+</body>
+</html>

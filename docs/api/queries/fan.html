@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>fan – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.100.0</span></header>
+<main>
+<h1 id="fan"><code>fan</code></h1>
+<p>Gives what a Fan is, or the previewed one: its kind and bodies, where each blade stands, the hub, the opening and the gap round the rotor, the swept and the outlet area, a wheel's and a spiral housing's sizes, the ways it turns and the air goes, and notes such as blade counts with a common factor.</p>
+<p>A query of <a href="../topics/fan-axial-ducted-and-blower.html#a-fan-in-numbers">Fan: axial, ducted and blower › A fan in numbers</a>. Asked as <code>{&quot;query&quot;: &quot;fan&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<p>The reference's text below describes its fields.</p>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;query&quot;: &quot;fan&quot;,
+  &quot;uid&quot;: &quot;F1&quot;
+}</code></pre>
+<h2 id="in-the-reference">In the reference</h2>
+<pre><code class="language-json">{&quot;query&quot;: &quot;fan&quot;, &quot;uid&quot;: &quot;F1&quot;}</code></pre>
+<p>With <code>&quot;preview&quot;: true</code> instead of <code>uid</code> it is of the previewed definition, whose preview report has the same as <code>fan</code>. The blades' sections come from <a href="../topics/propeller-a-hub-and-equal-blades.html#the-blade-in-numbers"><code>propeller_blade</code></a>, and the <a href="../topics/propeller-a-hub-and-equal-blades.html#station-commands">station commands</a> work on an axial and a ducted fan too.</p>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>kind</code>, <code>rotation</code>, <code>parts</code>, <code>diameter</code>, <code>blades</code>, <code>hub_diameter</code>, <code>hub_length</code>, <code>tip_ring</code>, <code>stator_blades</code></td><td>as defined (mm), and the bodies it makes</td></tr>
+<tr><td><code>blade_angles_deg</code>, <code>evenly_spaced</code></td><td>where each blade stands from the first one. Uneven ones are balanced: the blades' center of mass lies on the shaft</td></tr>
+<tr><td><code>opening_diameter</code>, <code>tip_gap</code></td><td>the opening the rotor turns in</td></tr>
+<tr><td><code>swept_area</code>, <code>outlet_area</code></td><td>mm²: between the hub and the diameter, and the free area at the end of a duct or a spiral's outlet</td></tr>
+<tr><td><code>wheel</code>, <code>scroll</code></td><td>a blower's sizes; <code>scroll.start_radius</code> and <code>end_radius</code> are the spiral's inside at the tongue and after its turn, <code>outlet</code> the middle of the outlet's end</td></tr>
+<tr><td><code>center</code>, <code>axis</code>, <code>blade_direction</code>, <code>motion</code>, <code>back</code>, <code>front</code></td><td>the middle of the hub, the way to where the air comes from, along the first blade, the way it moves, and the rotor's ends on the shaft, a spinner's as its whole tip even where the bore cuts it off</td></tr>
+<tr><td><code>flow</code></td><td>the way the air leaves; not there of a wheel without a housing</td></tr>
+<tr><td><code>notes</code></td><td>what is worth knowing and no error: rotor and stator blade counts with a common factor, which makes the tone louder</td></tr>
+<tr><td><code>uid</code>, <code>name</code>, <code>status</code>, <code>error</code></td><td>the feature</td></tr>
+</tbody></table></div>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/simulation-fan-performance.html">Simulation: fan performance</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.100.0.</footer>
+</body>
+</html>

@@ -116,6 +116,17 @@ A `tangent_distance` with `"side": "inside"` on a full circle (not an arc) store
 - **Without `cap`** a full circle's `inside` depth keeps its value and formula and measures on the side away from the centre until its value is next set.
 - **A line that comes to run the other way** (a projection made again from an edge that runs the other way, two lines joined into one) turns `cap` over, so the cap stays where it is.
 
+## Tolerances of dimensions
+
+Any sketch dimension, driving or driven, may have a `tolerance` of its own, an annotation's ([Annotations](../topics/annotations.md)), in mm, or in degrees for an angle:
+
+- `{"type": "symmetric", "value": 0.1}`;
+- `{"type": "deviations", "upper": 0.1, "lower": -0.05}`;
+- `{"type": "limits", "upper": 0.1, "lower": -0.05}`: the same deviations, written as the largest and the smallest size;
+- `{"type": "fit", "code": "h6"}`, an ISO 286 fit code; an angle takes none (`a fit code is a length's tolerance`).
+
+`sketch.add_dimension` and `sketch.set_dimension` take it; `null` in the second takes it off. It never moves the sketch, and the distance label of an offset has none. Copies, pasted dimensions and blocks keep it, a radius and diameter switch scales it with the value ([Radius and diameter switched in place](../topics/kinds-of-sketch-dimensions.md#radius-and-diameter-switched-in-place)), and a conversion to a 3D sketch leaves it out and says so. The `sketch` query gives it with `tolerance_text`, its words in the design's length unit, and a drawing view that retrieves the dimension writes it ([The model's items in drawing views](../topics/the-models-items-in-drawing-views.md)). A view retrieves `distance`, `horizontal_distance`, `vertical_distance`, `length`, `radius` and `diameter`, and, only with a tolerance, `linear_diameter` (`Ø`, to the mirror image across the axis), `line_distance` and `point_line_distance`. It retrieves no other kind, with a tolerance or without (angles, `arc_length`, `tangent_distance` and the other tangent distances, `concentric_distance`, `major_radius`, `minor_radius`, `spacing`, those of spline handles and polygon segments).
+
 ## Radius and diameter switched in place
 
 `sketch.set_diameter` makes a placed `radius` dimension a `diameter` (`"diameter": true`, the default) or a `diameter` a `radius` (`false`):
@@ -127,6 +138,7 @@ A `tangent_distance` with `"side": "inside"` on a full circle (not an arc) store
 The dimension keeps its id, its curve (a circle or an arc), its `text` position and whether it drives; the sketch keeps its size. One undo step, `Make Diameter in Sketch1` or `Make Radius in Sketch1`; switching to what it is already changes nothing; any other kind of dimension is refused ("the dimension is not a radius or a diameter").
 
 - A driving dimension's value is scaled: a plain number by 2 or 0.5 (`10 mm` becomes `20 mm`), an expression wrapped as `2 * (…)` or `0.5 * (…)` (`base + 2 mm` becomes `2 * (base + 2 mm)`), a bare parameter name as `2 * name`. The definition's `"switched": true` says the switch put the factor there: switching back takes off only that factor (`2 * (base + 2 mm)` back to `base + 2 mm`), never one of the user's own (`2 * (w)` typed for a radius becomes `2 * (2 * (w))` and back `2 * (w)`), and never two stacked. A new value set for the dimension (`sketch.set_dimension`) or Make Driven clears it.
+- Its `tolerance` is scaled by 2 or 0.5 as the value is, driven or not; a fit code stays.
 - What uses the dimension's parameter keeps the value it had, at its own scale. When anything else uses the parameter (another parameter's expression, another dimension or feature, a binding, the form, CAM, a drawing's sketch dimension or dimensional constraint, the configurations), the dimension takes a new parameter of its own with the new value (result `parameters`), and the old one becomes `0.5 * d2` (or `2 * d2`) of it, so that it follows the dimension: with `d1 = base + 2 mm` (10 mm) and `dep = d1 + 5 mm`, the diameter is `d2 = 2 * (base + 2 mm)` (20 mm), `d1 = 0.5 * d2` and `dep` stays 15 mm, and after `base` changes to 10 mm the diameter is 24 mm and `dep` 17 mm. Switching back finds that parameter (the sketch's, not in a slot, its expression exactly `0.5 * d2`), gives it the expression again (`d1 = base + 2 mm`) and makes it the dimension's; the new one goes when nothing uses it. Otherwise the dimension keeps its parameter and name, and a comment such as `Sketch1 radius` follows the kind.
 - A parameter that is not the sketch's (a user parameter the dimension uses by name) is never changed, so its other users keep its value: the dimension takes an expression of it of its own (`2 * r`), and switching back uses `r` itself again.
 - A driven dimension stays driven and measures the other size; its reference parameter takes the new measure. When something uses the reference, the dimension gets a new reference and the old one becomes `0.5 * d3` of it (a model parameter of the sketch), so that its users keep their scale as the curve changes; switching back makes it the reference again.

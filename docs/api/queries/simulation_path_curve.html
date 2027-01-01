@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>simulation_path_curve – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.100.0</span></header>
+<main>
+<h1 id="simulation_path_curve"><code>simulation_path_curve</code></h1>
+<p>Gives a solved study's result over the distance along a path of connected edges or sketch curves: a stress, displacement, strain, safety factor or temperature of a load case as a probe reads it, null outside the bodies; of an external flow study the pressure or the flow speed, null inside a body.</p>
+<p>A query of <a href="../topics/simulation-curves-around-a-section-and-along-a-path.html">Simulation: curves around a section and along a path</a>. Asked as <code>{&quot;query&quot;: &quot;simulation_path_curve&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<p>The reference's text below describes its fields.</p>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;load_case&quot;: &quot;Service&quot;,
+  &quot;path&quot;: [
+    {
+      &quot;body&quot;: &quot;F1.b0&quot;,
+      &quot;edge&quot;: &quot;E{F1:side0|F1:top}&quot;
+    }
+  ],
+  &quot;quantity&quot;: &quot;stress_xx&quot;,
+  &quot;query&quot;: &quot;simulation_path_curve&quot;,
+  &quot;study&quot;: &quot;Static1&quot;
+}</code></pre>
+<h2 id="refusals-and-errors">Refusals and errors</h2>
+<ul>
+<li>Curves that branch, do not meet, or are closed beside others are refused in words.</li>
+<li><code>quantity</code>, <code>load_case</code> (also a mode or a load step), <code>time</code>, <code>reach</code> and <code>so_far</code> are what <code>simulation_field</code> takes for the study; of an external flow <code>quantity</code> is <code>pressure</code> (the default) or <code>air_speed</code>, with <code>moment</code> <code>mean</code> (the default) or <code>last</code>, and a load case is refused.</li>
+<li>A study of another kind is refused.</li></ul>
+<h2 id="in-the-reference">In the reference</h2>
+<p>Two curves of a solved study's results. Both answer <code>{&quot;study&quot;, &quot;solved&quot;: false}</code> while the study has no results.</p>
+<p><code>simulation_section_curve</code> <code>{study, section, moment}</code> gives the pressure coefficient around each body that a plane cuts, of an external flow study. <code>section</code> is the plane as <code>simulation_field</code> takes it (<code>normal</code> with <code>share</code> or <code>origin</code>), <code>moment</code> is <code>mean</code> (the default) or <code>last</code>.</p>
+<pre><code class="language-json">{&quot;query&quot;: &quot;simulation_section_curve&quot;, &quot;study&quot;: &quot;ExternalFlow1&quot;, &quot;section&quot;: {&quot;normal&quot;: [0, 1, 0], &quot;share&quot;: 0.5}}</code></pre>
+<ul>
+<li><code>bodies</code>: one for each cut body, with its <code>name</code>, its two <code>sides</code>, and its <code>lowest</code> and <code>highest</code> value (<code>{pressure_coefficient, place, point}</code>; null where the body has no value). No bodies: the plane misses them all.</li>
+<li>A side has <code>side</code>, <code>place</code> (0 at the body's front, 1 at its end along the flow), <code>pressure_coefficient</code> and <code>points</code> (three numbers each, mm), all in one order. <code>side</code> is <code>upper</code> or <code>lower</code>; where the plane lies flat, so that neither is above the other, it is the way the side faces: <code>+x</code>, <code>-x</code>, <code>+y</code>, <code>-y</code>.</li>
+<li>A coefficient is null where the cells do not see the flow (a gap thinner than they are) and between two pieces of one body: the curve breaks there.</li>
+<li>Only the outer outline counts, not the inside of a hollow body.</li>
+<li><code>along_flow</code> is false, and <code>bodies</code> is empty, for a plane that stands square to the flow: a body's front and end are not in it.</li>
+<li><code>origin</code> and <code>normal</code> are the plane's, <code>current</code> says whether the results are of the study as it is, <code>checked</code> and <code>warning</code> what the numbers are worth, as in <code>simulation_results</code>.</li></ul>
+<p><code>simulation_path_curve</code> <code>{study, path, quantity, load_case, time, reach, scale, so_far, moment, averaging}</code> gives a result over the distance along a path.</p>
+<pre><code class="language-json">{&quot;query&quot;: &quot;simulation_path_curve&quot;, &quot;study&quot;: &quot;Static1&quot;, &quot;path&quot;: [{&quot;body&quot;: &quot;F1.b0&quot;, &quot;edge&quot;: &quot;E{F1:side0|F1:top}&quot;}], &quot;quantity&quot;: &quot;stress_xx&quot;, &quot;load_case&quot;: &quot;Service&quot;}</code></pre>
+<ul>
+<li><code>path</code>: edges (<code>{&quot;body&quot;, &quot;edge&quot;}</code>) and sketch curves (<code>{&quot;sketch&quot;, &quot;curve&quot;}</code>), each with the <code>occurrence</code> that places it, in any order. They meet end to end; the path starts with the first of them when that is at an end of it. Curves that branch, do not meet, or are closed beside others are refused in words.</li>
+<li><code>quantity</code>, <code>load_case</code> (also a mode or a load step), <code>time</code>, <code>reach</code> and <code>so_far</code> are what <code>simulation_field</code> takes for the study; of an external flow <code>quantity</code> is <code>pressure</code> (the default) or <code>air_speed</code>, with <code>moment</code> <code>mean</code> (the default) or <code>last</code>, and a load case is refused.</li>
+<li>The answer: <code>distance</code> (mm from the path's start), <code>points</code> (three numbers each, mm) and <code>values</code> in <code>unit</code>, all in one order; <code>length</code>, <code>closed</code>, <code>min</code> and <code>max</code>, <code>quantity</code>, <code>load_case</code>, <code>current</code> and <code>warning</code>; of a study over time the <code>time</code> read and its <code>end</code> (s).</li>
+<li><code>points</code> and <code>distance</code> are of the bodies at rest. <code>drawn</code> has the same places on the shape as <code>simulation_field</code> draws it at this <code>scale</code> (its own when left out); null for an external flow.</li></ul>
+<p><strong>Studies with results in their bodies</strong> (static, nonlinear, thermal, thermal stress, modal, buckling, topology, print strength, drop): each value is the one a probe of <code>simulation_field</code> has at that place, with its sign. An edge reads the body it was picked on, also where another one touches it; a sketch curve reads whichever body it runs through. Null outside the bodies, where a body has no such value (a safety factor without a yield strength), and everywhere for <code>contact_pressure</code>, <code>contact_gap</code>, <code>contact_sliding</code> and a member's diagram, which are not values inside a body.</p>
+<p><strong>External flow studies</strong>: on an edge of the study's bodies the values are those of the body's colors there, through the open flow the flow's own, as a probe reads them. Null inside a body, outside the solved space, and on a surface that the cells do not see, though the colors are filled in from beside it there.</p>
+<p>A study of another kind is refused. To read one, give its values at the path's places in <code>curve_json</code>.</p>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/simulation-averaged-unaveraged-and-one-elements-nodes.html">Simulation: averaged, unaveraged and one element's nodes</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.100.0.</footer>
+</body>
+</html>

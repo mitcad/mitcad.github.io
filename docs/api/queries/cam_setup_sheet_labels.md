@@ -18,4 +18,8 @@ none
 
 ## Result
 
-`{labels}`: the setup sheet's words in English, each a message the application translates as it does the model's, to send back as `cam_setup_sheet`'s `labels` ([setup sheet](../topics/cam-the-setup-sheet.md))
+`{labels}`: the setup sheet's words in English, each a message the application translates as it does the model's, to send back as `cam_setup_sheet`'s `labels` ([setup sheet](../topics/cam-the-setup-sheet.md)); the Sanity Check's words too
+
+## Also described in
+
+- [CAM: the Sanity Check](../topics/cam-the-sanity-check.md)

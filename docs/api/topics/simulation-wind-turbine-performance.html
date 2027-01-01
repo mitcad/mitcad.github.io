@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulation: wind turbine performance – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.100.0</span></header>
+<main>
+<h1 id="simulation-wind-turbine-performance">Simulation: wind turbine performance</h1>
+<p>A study of the kind <code>wind_turbine</code> gives what a modelled open rotor takes from a steady wind along its axis: shaft power, torque and thrust at a wind and a rotation speed, its best rotation speed and the torque it starts with. MitCad finds the blades on the study's bodies as in a <a href="../topics/simulation-propeller-performance.html">propeller study</a>, and the side the wind comes from: the one from which it gives the rotor more power with its leading edges ahead. The bend of a plate as thick all along does not tell its leading edge here: it is the round edge where the other one is cut off square, and <code>notes</code> ask to check the direction then, and when both edges are alike.</p>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;add_simulation_study&quot;, &quot;kind&quot;: &quot;wind_turbine&quot;, &quot;bodies&quot;: [&quot;Rotor&quot;],
+ &quot;wind_turbine&quot;: {&quot;wind_speed&quot;: 8, &quot;rotation_speed&quot;: 450}}</code></pre>
+<p><code>wind_turbine</code> is the operating point and what may be set right about the rotor found; the whole object replaces the study's in <code>edit_simulation_study</code>. A study of another kind refuses it.</p>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Meaning</th><th>When left out</th></tr></thead>
+<tbody>
+<tr><td><code>wind_speed</code></td><td>m/s, up to 100</td><td>0: not set; Check says that there is no wind</td></tr>
+<tr><td><code>rotation_speed</code></td><td>rpm, up to 200,000</td><td>0: not set; Check says so</td></tr>
+<tr><td><code>wind_from_other_side</code></td><td>the wind comes from the other side than the one found</td><td>false</td></tr>
+<tr><td><code>height</code>, <code>temperature</code>, <code>axis</code>, <code>reverse</code>, <code>blade_start</code></td><td>as in a propeller study</td><td>as there</td></tr>
+</tbody></table></div>
+<p><code>simulation_blade</code> answers as for a propeller study, with these differences:</p>
+<ul>
+<li><code>wind_direction</code>, where the wind blows to, in place of <code>thrust_direction</code>;</li>
+<li><code>rotation</code> is seen from behind the rotor, looking into the wind;</li>
+<li><code>twist</code> is positive with the leading edge turned into the wind; <code>camber</code>, <code>zero_lift</code> and the y of <code>outline</code> are positive down the wind, the side to which a wind turbine's blade bulges. <code>notes</code> say when it bulges the wrong way;</li>
+<li>with <code>wind_turbine</code> in the query it tells the blades and the wind's side for those values in place of the study's own, which stay as they are: <code>{&quot;query&quot;: &quot;simulation_blade&quot;, &quot;study&quot;: &quot;WindTurbine1&quot;, &quot;wind_turbine&quot;: {&quot;wind_from_other_side&quot;: true}}</code>.</li></ul>
+<p>Refused in words: no wind, no separate blades around the axis, a ring that closes their tips, blade tips faster than 0.7 times the speed of sound.</p>
+<p><code>simulation_results</code> gives:</p>
+<ul>
+<li><code>power</code> (W, at the rotor's shaft; negative: it has to be driven), <code>torque</code> (N·m), <code>thrust</code> (N, down the wind), <code>power_coefficient</code> = P/(½ ρ V³ A), <code>thrust_coefficient</code> = T/(½ ρ V² A), <code>tip_speed_ratio</code> = Ω R/V, <code>stalled</code> (the share of the blades' length), <code>tip_mach</code> and <code>reynolds</code>;</li>
+<li><code>starting_torque</code>: of the rotor standing still in this wind (N·m); negative: the wind turns it the wrong way;</li>
+<li><code>best</code>: the rotation speed with the most power in this wind, a row as below; null when the rotor gives no power. <code>runaway_speed</code> (rpm): what it reaches when nothing holds it; null when the blade tips reach the method's limit first;</li>
+<li><code>over_tip_speed_ratio</code> (this wind, from standing still on; <code>best</code> is a row of it), <code>over_wind</code> (this rotation speed) and <code>over_wind_at_best</code> (each wind's best rotation speed): rows of <code>wind_speed</code>, <code>rotation_speed</code>, <code>tip_speed_ratio</code>, <code>power</code>, <code>torque</code>, <code>thrust</code>, <code>power_coefficient</code> and <code>thrust_coefficient</code>;</li>
+<li><code>stations</code>: rings of a blade with <code>from</code>, <code>to</code> and <code>radius</code> (mm), <code>power_per_length</code> (W/m of one blade), <code>thrust_per_length</code> and <code>drive_per_length</code> (N/m, down the wind and with the rotation), <code>angle_of_attack</code>, <code>reynolds</code> and <code>stalled</code>;</li>
+<li><code>wind_speed</code>, <code>rotation_speed</code>, <code>air</code>, <code>blades</code>, <code>diameter</code>, <code>blade_start</code>, <code>rotation</code>, <code>axis</code>, <code>wind_direction</code>, <code>notes</code>, <code>warnings</code> and <code>limits</code>.</li></ul>
+<p><code>simulation_field</code> colors the bodies by <code>power_per_length</code> (the default) or <code>angle_of_attack</code>. <code>simulation_studies</code> gives a solved study's <code>wind_turbine_results</code> (<code>power</code>, <code>torque</code>, <code>thrust</code>, <code>current</code>). The results folder keeps them in <code>&lt;key&gt;.wind-turbine.json</code>.</p>
+<p>The method is the propeller study's blade element momentum theory, with Buhl's relation where the rotor is loaded beyond it. Left out: generator, gearbox and bearing losses, a tower, gusts, wind from the side, ducts, vertical axes and water.</p>
+</main>
+<footer>Generated from the sources of MitCad 0.100.0.</footer>
+</body>
+</html>

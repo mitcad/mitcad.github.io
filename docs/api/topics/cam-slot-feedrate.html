@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAM: Slot Feedrate – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.100.0</span></header>
+<main>
+<h1 id="cam-slot-feedrate">CAM: Slot Feedrate</h1>
+<p>On a Contour and a Pocket, in <code>cam_operation_add</code> and <code>cam_operation_edit</code>:</p>
+<ul>
+<li><code>slot_feedrate</code> (Slot Feedrate, a length per minute, more than zero: &quot;The Slot Feedrate must be more than 0.&quot;): the feed where the whole leading half of the cutter is in material. Above the cutting feed it is the cutting feed. Null or left out: every cut at the cutting feed, the toolpath and its fingerprint as without the field.</li>
+<li><code>feed_reduction</code> (Feed Reduction): <code>slots_only</code> (left out) slows only those cuts; <code>by_engagement</code> also those between: the cutting feed up to the engagement of the operation's own stepover (<code>acos(1 - ae / r)</code>; a Contour, which has none: of 40 % of the diameter), then down to the slot feedrate at 180°, in eight feeds with both ends, rounded down. Not kept without a slot feedrate.</li></ul>
+<p>The ordinary cuts and the links at the cutting feed are slowed. Plunges, ramps, helixes, a ramp down the contour and an explicit finish (the last of several finishing passes, or any wall pass with a <code>finish_feedrate</code>) keep their feeds. What counts as air is what is outside the setup's stock (a stock body's holes too) and what the operation itself has cut: not what earlier operations cut, nor another picked area of a Pocket. With a live tool on a lathe there is material everywhere the operation has not cut. The path is the same, its lines and arcs split where the feed changes; <code>cam_toolpaths</code>, <code>cam_timeline</code>, <code>cam_simulate</code>, the durations and the program have the feeds.</p>
+<p>Refused on the other operations: &quot;Slot Feedrate is for contours and pockets.&quot;</p>
+</main>
+<footer>Generated from the sources of MitCad 0.100.0.</footer>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pages of the Notebook on drawings – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.100.0</span></header>
+<main>
+<h1 id="pages-of-the-notebook-on-drawings">Pages of the Notebook on drawings</h1>
+<p>A page of the design's <a href="../topics/notebook.html">Notebook</a>, or one section of it, stands in a frame on a sheet. The sheet keeps which page it is and the frame; the words are read from the page on every draw, so the sheet follows the page, the values and the pictures it shows. It is saved with the drawing and is in the print and in the PDF, SVG, DXF and DWG files. A page can be placed on an Assembly Instructions drawing too, where it stays on its page like the user's own texts.</p>
+<ul>
+<li><strong>Placed</strong> with <code>add_drawing_annotation</code>: <code>type</code> <code>notebook_page</code>, <code>sheet</code>, <code>at</code> (the frame's upper left corner) and <code>notebook_page</code>: <code>page</code> (<code>N1</code>), <code>section</code> (a heading's words; left out: the whole page) and <code>size</code> (the frame's <code>[width, height]</code>, 10 to 10000 mm a side; left out: 90 by 60). It takes <code>height</code>, <code>style</code> and <code>color</code> as a text does, and no view, picks or <code>text</code>.</li>
+<li><strong>Changed</strong> with <code>edit_drawing_annotation</code>: <code>notebook_page</code> with what changes (<code>&quot;section&quot;: null</code> shows the whole page; another <code>page</code> is shown whole unless its section is given too), and <code>move</code>, <code>at</code>, <code>height</code>, <code>style</code> and the colors as for a text. Each is one undo step. The words are changed on the page.</li>
+<li><strong>A section</strong> is a heading with what is under it, down to the next heading of its level or a higher one. It keeps its heading when the page's edit words that anew. A heading that is not there, or is there twice, is refused, and marked on a sheet that already shows it.</li>
+<li><strong>Drawn</strong> in the drawing's font at the text's height: headings larger and bold, links as their names, to-dos with boxes (a question mark while to check, ticked when done), values as they are now, and tables, code blocks, note boxes and pictures. Lines are broken at the frame's width.</li>
+<li><strong>What does not fit</strong> the frame's height is left out from the first line that does not, and never silently: the entry has <code>overflows: true</code> and <code>warning</code>, and the sheet's <code>warnings</code> name the page. The application marks it on the sheet; print and exports have no mark.</li></ul>
+<p>The <code>drawing</code> query's entry has <code>type</code> <code>notebook_page</code>, <code>label</code>, <code>box</code> (the frame) and <code>notebook_page</code> with <code>page</code>, <code>section</code>, <code>size</code>, <code>name</code> and the page's <code>headings</code>. Pasted into another design a page is refused, since that design has another Notebook; a drawing copied there keeps the frame with a warning.</p>
+<p>Through MCP the words of a page on a sheet come only while the user has approved all that it shows (<a href="../topics/notebook.html">What an agent reads</a>); else the entry says <code>&quot;content&quot;: &quot;pending&quot;</code>, and an export of that drawing is refused.</p>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;add_drawing_annotation&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;sheet&quot;: 0,
+ &quot;type&quot;: &quot;notebook_page&quot;, &quot;at&quot;: [20, 250],
+ &quot;notebook_page&quot;: {&quot;page&quot;: &quot;N1&quot;, &quot;section&quot;: &quot;Load test&quot;, &quot;size&quot;: [120, 80]}}
+{&quot;cmd&quot;: &quot;edit_drawing_annotation&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;annotation&quot;: 5,
+ &quot;notebook_page&quot;: {&quot;section&quot;: null, &quot;size&quot;: [120, 160]}}</code></pre>
+</main>
+<footer>Generated from the sources of MitCad 0.100.0.</footer>
+</body>
+</html>

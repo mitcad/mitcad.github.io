@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAM: Inlay – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.100.0</span></header>
+<main>
+<h1 id="cam-inlay">CAM: Inlay</h1>
+<p><code>{&quot;type&quot;: &quot;inlay&quot;, &quot;half&quot;: &quot;pocket&quot; | &quot;piece&quot;, &quot;pocket_depth&quot;, &quot;bottom_gap&quot;, &quot;surface_gap&quot;, &quot;border_width&quot;, &quot;walls&quot;: &quot;sloping&quot; | &quot;straight&quot;, &quot;side_clearance&quot;, &quot;sharp_corner_angle&quot;, &quot;tolerance&quot;, &quot;flat_stepover&quot;, &quot;preserve_order&quot;}</code>, mills only (&quot;An Inlay is cut on a mill.&quot;): the pocket or the piece of an inlay, both from the same closed outlines, each an operation in its own setup (docs/cam.md &quot;Inlay&quot;).</p>
+<ul>
+<li>Inputs: as a <a href="../topics/cam-v-carve.html">V-Carve</a>'s, typed text and whole sketches too. The piece is cut from the outlines mirrored left to right (X) about the middle of their bounds together: everything round them within those bounds widened by <code>border_width</code>. It needs its areas at one height, or <code>depths.top</code>.</li>
+<li><code>half</code> is <code>pocket</code> and <code>walls</code> <code>sloping</code> when left out.</li>
+<li>Lengths: <code>pocket_depth</code> more than 0, needed to generate (&quot;Set the Inlay's Pocket Depth.&quot;); <code>bottom_gap</code> 0 or more and less than the Pocket Depth, 0.5 mm when left out; for a piece <code>surface_gap</code> more than 0, 2 mm, and <code>border_width</code> more than 0, 10 mm; <code>side_clearance</code> 0 or more, 0.1 mm. A pocket goes <code>pocket_depth</code> deep, a piece <code>pocket_depth − bottom_gap + surface_gap</code>.</li>
+<li><code>sharp_corner_angle</code> (170 when left out), <code>tolerance</code> (0.01 mm) and <code>flat_stepover</code> are the V-Carve's.</li>
+<li><code>depths.step_down</code> is the Maximum Stepdown from the material's surface. A piece with sloping walls needs it (&quot;An inlay piece is cut from solid material: set its Maximum Stepdown.&quot;), a pocket is one pass without it, and with straight walls it is the calculator's when left out.</li>
+<li>No <code>depths.bottom</code> or <code>stock_to_leave</code> (&quot;An Inlay has no Bottom or Stock to Leave: its Pocket Depth and gaps set how deep it goes.&quot;); <code>stepover</code> with straight walls only.</li>
+<li>The tool: a V-Carve's with sloping walls, a flat end mill with straight ones (&quot;Straight walls of an Inlay need a flat end mill.&quot;). Straight walls have every corner of both halves rounded to the tool's radius: use one diameter for both.</li>
+<li>Generate refuses a V-bit whose cone or flutes end before the whole depth (&quot;The V-bit's cone is 3 mm high and has to reach 3.5 mm deep: use a larger V-bit or a smaller Pocket Depth or Surface Gap.&quot;), gaps narrower than its flat tip, and outlines that cross, overlap or share an edge. The setup then has no program, also not of its clearance tools alone.</li>
+<li>A <a href="../topics/cam-v-carve-clearance.html">V-Carve Clearance</a> clears for an Inlay as for a V-Carve: its <code>v_carve</code> is the Inlay's operation id.</li>
+<li><code>cam_operation_auto</code> gives <code>inlay_bottom_gap</code>, <code>inlay_surface_gap</code>, <code>inlay_border_width</code> and <code>inlay_side_clearance</code> beside the V-Carve's values.</li>
+<li>A MitCad from before Inlay does not know this kind.</li></ul>
+<pre><code class="language-json">[
+  {&quot;cmd&quot;: &quot;cam_operation_add&quot;, &quot;setup&quot;: 1, &quot;operation&quot;: {&quot;kind&quot;: {&quot;type&quot;: &quot;inlay&quot;, &quot;pocket_depth&quot;: 5}, &quot;tool&quot;: 3, &quot;inputs&quot;: [{&quot;kind&quot;: &quot;region&quot;, &quot;sketch&quot;: &quot;F7&quot;, &quot;region&quot;: &quot;r{t2}&quot;}], &quot;depths&quot;: {&quot;top&quot;: 0, &quot;step_down&quot;: 1}}},
+  {&quot;cmd&quot;: &quot;cam_operation_add&quot;, &quot;setup&quot;: 2, &quot;operation&quot;: {&quot;kind&quot;: {&quot;type&quot;: &quot;inlay&quot;, &quot;half&quot;: &quot;piece&quot;, &quot;pocket_depth&quot;: 5, &quot;surface_gap&quot;: 1}, &quot;tool&quot;: 3, &quot;inputs&quot;: [{&quot;kind&quot;: &quot;region&quot;, &quot;sketch&quot;: &quot;F7&quot;, &quot;region&quot;: &quot;r{t2}&quot;}], &quot;depths&quot;: {&quot;top&quot;: 0, &quot;step_down&quot;: 1}}}
+]</code></pre>
+</main>
+<footer>Generated from the sources of MitCad 0.100.0.</footer>
+</body>
+</html>

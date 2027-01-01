@@ -41,4 +41,5 @@ controller (my:<id>) and version (model_reference {"section": "CAM: posts of you
 
 ## Also described in
 
+- [CAM: posts, machines and tool libraries](../topics/cam-posts-machines-and-tool-libraries.md)
 - [CAM: posts, machines and tool libraries › CAM: posts of your own](../topics/cam-posts-machines-and-tool-libraries.md#cam-posts-of-your-own)

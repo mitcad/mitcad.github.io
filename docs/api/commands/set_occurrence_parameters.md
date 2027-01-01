@@ -31,7 +31,7 @@ as `set_component_parameters` with `occurrence`: the occurrence moves to the var
 
 ## In the reference
 
-- **Options belong to the component.** All of its occurrences share them; a second configuration is a second component (both use one source). `set_component_parameters` with `occurrence` moves that occurrence to the component of the new values (one the design has, else a new one), and a component left without occurrences goes; without it, the component's variants change too. A component made this way for one occurrence of a linked design, and those inside it, have their origins hidden or shown (`set_folder_visible` with `origins`) as those they came from; one the design has keeps its own setting. A source that keeps values per occurrence (`per_occurrence` user parameters) takes them with `set_occurrence_parameters`.
+- **Options belong to the component.** All of its occurrences share them; a second configuration is a second component (both use one source). `set_component_parameters` with `occurrence` moves that occurrence to the component of the new values (one the design has, else a new one), and a component left without occurrences goes; without it, the component's variants change too. A component made this way for one occurrence of a linked design, and those inside it, have their origins hidden or shown (`set_folder_visible` with `origins`) as those they came from; one the design has keeps its own setting. The stored properties of the component it came from are given to a component made this way, not to one the design has. A source that keeps values per occurrence (`per_occurrence` user parameters) takes them with `set_occurrence_parameters`.
 
 ## Also described in
 

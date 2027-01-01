@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.99.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.100.0</span></header>
 <main>
 <h1 id="materials">Materials</h1>
 <p>What bodies are made of. A material is an object:</p>
@@ -76,6 +76,7 @@
 <tr><td><code>wood_balsa</code></td><td>Wood - Balsa</td><td>0.16</td><td><code>wood_birch</code></td></tr>
 <tr><td><code>wood_spruce</code></td><td>Wood - Spruce</td><td>0.45</td><td><code>wood_pine</code></td></tr>
 </tbody></table></div>
+<p>The appearance is the default. The metals whose look is a steel's, <code>aluminum_anodized</code>, <code>brass_polished</code> or <code>copper</code> offer that metal's other looks beside it (<a href="../topics/appearances.html#built-in-metal-finishes">Built-in metal finishes</a>), so <code>brass</code> lists <code>brass_polished</code>, <code>brass_bead_blasted</code>, <code>brass_milled</code>, <code>brass_turned</code> and <code>brass_engine_turned</code>.</p>
 <p>. Each has the <code>properties</code> and the <code>reference</code> of an entry: <code>steel</code> ASTM A36's (<code>carbonsteel/astm_a36/default</code>), <code>stainless_steel</code> AISI 304's, <code>cast_iron</code> gray iron G2500's, <code>aluminum</code> 6061-T6's, <code>titanium</code> Ti-6Al-4V's (its density too) and the plastics the dataset's printing materials'; <code>steel_4140</code>, <code>stainless_316</code> and <code>aluminum_7075</code> AISI 4140's (annealed), AISI 316's and 7075-T6's; <code>copper</code>, <code>brass</code>, <code>glass</code>, <code>water</code>, <code>resin_standard</code>, <code>steel_1040</code>, <code>pom</code>, <code>carbon_fiber</code>, <code>wood_balsa</code> and <code>wood_spruce</code> (typical densities) MitCad's own entries of their ids (values from public sources). A value no source gives is not given (material-files.md, &quot;The built-in materials' values&quot;). The plastics have a <code>filament_type</code> (<code>ABS</code>, <code>PLA</code>, <code>PA</code>, <code>PC</code>), which makes them FDM plastics. Their ids hold <code>_</code>, which no library item's id (a slug of its name) and no design's own (<code>custom1</code>) does; a design's own material of one of their names (made from the dataset) opens unchanged and keeps changing under its name, while a new one of such a name is refused as for any built-in one.</p>
 <h2 id="material-classes">Material classes</h2>
 <p><code>metal</code>, <code>plastic</code> (General Plastic: moulded, cast, machined or sheet plastic; the id <code>plastic</code> and its group <code>plastics</code>), <code>fdm_plastic</code> (FDM Plastic, the filaments), <code>resin</code> (the photopolymer resins of resin printers), <code>wood</code> (solid wood and wood-based panels) and <code>other</code>, listed in that order.</p>
@@ -122,6 +123,6 @@
  &quot;shared&quot;: null, &quot;mixed&quot;: true, &quot;bindings&quot;: 1, &quot;overrides&quot;: 0, &quot;source_link&quot;: null}</code></pre>
 <p>A Material pick on such a component is the bodies' <code>set_body_material</code> commands as one undo step (the application's <code>merge_undo</code>); Undo brings back every earlier assignment and binding. The component's default stays as it was. A drawing of the component names the materials of the bodies its views show in the MATERIAL field and <code>{material}</code> (<code>drawing</code>'s title fields), so it follows the pick without retyping; a <code>Material</code> property stays the field's override.</p>
 </main>
-<footer>Generated from the sources of MitCad 0.99.0.</footer>
+<footer>Generated from the sources of MitCad 0.100.0.</footer>
 </body>
 </html>

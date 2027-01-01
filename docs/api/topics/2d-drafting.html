@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.99.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.100.0</span></header>
 <main>
 <h1 id="2d-drafting">2D drafting</h1>
 <h2 id="model-space-and-paper-spaces">Model space and paper spaces</h2>
@@ -537,6 +537,16 @@
 <li><code>drafting_underlay_layer</code> turns a layer of an underlay's page off or on for that underlay (<code>ULAYERS</code>; kept in the underlay's <code>MITCAD</code> extended data, 1000 <code>ULAYERS</code> then the layers changed).</li>
 <li><code>drafting_detach_image</code> takes an image file or PDF page out, by its name or its definition's handle, with every image or underlay of it.</li>
 <li><code>drafting_image_settings</code>: <code>image_frame</code> (<code>IMAGEFRAME</code>: 0 no frames, 1 shown and plotted, 2 shown and not plotted), <code>underlay_snaps</code> (<code>PDFOSNAP</code>: the object snaps find the underlays' end points, mid points, centers and nearest points).</li></ul>
+<h3 id="drafting_convert_pdf-drafting_pdf_conversion"><code>drafting_convert_pdf</code>, <code>drafting_pdf_conversion</code></h3>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;drafting_convert_pdf&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;handle&quot;: &quot;2B&quot;}
+{&quot;query&quot;: &quot;drafting_pdf_conversion&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;handle&quot;: &quot;2B&quot;}</code></pre>
+<ul>
+<li>Replaces one PDF underlay with what it shows of its page, one undo step (<code>Convert a PDF</code>); <code>sheet</code> as above. The entities take its place in the draw order, on its layer, at its position, scale and rotation, in the drawing's unit. Other underlays of the page stay, and the PDF file is not touched; the page's definition goes with its last underlay.</li>
+<li>Strokes become <code>LINE</code>s and <code>LWPOLYLINE</code>s (a closed one stays closed) with the page's color and the nearest standard line weight, fills solid <code>HATCH</code>es with their holes, texts <code>TEXT</code>s at their place, height and width in a text style of their font's family. The letters a text was drawn with are then left out.</li>
+<li>Only what is visible: the layers the underlay shows, inside the page, its clipping paths and the underlay's clip boundary, cut there. A white background of the whole page is left out. The underlay's fade and contrast are not kept; a monochrome one's entities have its own color.</li>
+<li>Limits: curves are the polylines the reader makes of them (0.05 mm on the page), each dash of a dashed line is a line, bold and italic are not kept, and at most 200,000 entities are made. Images, shadings and patterns MitCad does not draw, and texts in a font that is not embedded and not read or that a clip cuts, are left out. A text whose letters the file does not name, or drawn with outlines that a clip cuts, stays as outlines, and so does an outlined text of a page attached before this conversion was there: attach the page again.</li>
+<li>Result: <code>drawing</code>, <code>handles</code>, <code>lines</code>, <code>polylines</code>, <code>closed</code> (of the polylines), <code>fills</code>, <code>texts</code>, <code>texts_as_outlines</code>, <code>left_out</code> (<code>images</code>, <code>texts</code>, <code>shadings</code>), <code>truncated</code> and <code>notes</code> (what is left out, in sentences). The query gives the same without <code>handles</code> and changes nothing.</li>
+<li>Refused, with nothing changed: another entity, one on a locked layer, a page that was not read, and a page with nothing to convert (<code>The PDF page is an image, with no lines or texts to convert. The PDF is unchanged.</code>).</li></ul>
 <h2 id="edit-spline">Edit Spline</h2>
 <h3 id="drafting_edit_spline"><code>drafting_edit_spline</code></h3>
 <pre><code class="language-json">{&quot;cmd&quot;: &quot;drafting_edit_spline&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;spline&quot;: &quot;2A&quot;,
@@ -632,6 +642,6 @@
 <p><strong>DXF and DWG.</strong> A <code>VIEW</code> record is read as a named view when it looks straight down the z axis (11 to 31), is not a perspective view (71's bit 1) and its UCS, where it has one (72, 110 to 132), lies in the drawing's plane: its middle (10, 20) is in display coordinates from its target (12, 22), turned by its twist (50); 70's bit 1 marks a paper space view, whose numbers are in the drawing's unit. Another view (a 3D one) is kept as the file has it. The record's other groups are kept and written back in its order; which sheet a paper space view is of (by its layout's name), its category, description and layer state are MitCad's extended data <code>MITCAD_VIEW</code> (<code>SHEET</code>, <code>CATEGORY</code>, <code>DESCRIPTION</code>, <code>LAYER_STATE</code>); a paper space view without it is the active layout's. The views are written in every DXF version the writer writes, the groups R2007 brought left out of an older version. The active view is read from the first <code>*ACTIVE</code> viewport (12, 22 from 17, 27 turned by 51; 40 its height, 41 its aspect) and written over it. A <code>.dwg</code> file's views come through the same reader: <code>mitcad-dwg</code> decodes the view records (from R2000 with their UCS, from R2007 their lighting, background, visual style and sun) into these groups; a record whose data it does not know is left out as before. Writing the view table into a <code>.dwg</code> is the DWG writer's.</p>
 <p>Saved form: <code>tables.views</code> (each <code>handle</code>, <code>name</code>, <code>paper</code> for a paper space view, <code>window</code> with <code>center</code>, <code>height</code>, <code>width</code>, <code>twist</code>, <code>ucs</code>, <code>layer_state</code>, <code>category</code>, <code>description</code>, <code>groups</code> as read) and <code>tables.active_view</code>, both left out while empty: an older drawing loads as it was.</p>
 </main>
-<footer>Generated from the sources of MitCad 0.99.0.</footer>
+<footer>Generated from the sources of MitCad 0.100.0.</footer>
 </body>
 </html>

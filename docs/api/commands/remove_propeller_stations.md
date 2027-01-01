@@ -1,6 +1,6 @@
 # `remove_propeller_stations`
 
-Takes stations out of a Propeller's blade as one undo step; two or more must stay, the last one an airfoil. The others keep their ids and parameters.
+Takes stations out of a Propeller's blade as one undo step; two or more must stay, the last one an airfoil or a curved plate. The others keep their ids and parameters.
 
 A command of [Propeller: a hub and equal blades › Station commands](../topics/propeller-a-hub-and-equal-blades.md#station-commands). Run as `{"cmd": "remove_propeller_stations", …}`.
 

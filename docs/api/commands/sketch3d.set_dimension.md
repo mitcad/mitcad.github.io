@@ -30,5 +30,6 @@ a number or expression changes its own parameter, a parameter's name binds it to
 ## Also described in
 
 - [Values](../topics/values.md)
+- [3D sketch commands › Drawing in a 3D sketch › Lines past their points](../topics/3d-sketch-commands.md#lines-past-their-points)
 - [3D sketch commands › Editing 3D sketches › Fillet of 3D sketches](../topics/3d-sketch-commands.md#fillet-of-3d-sketches)
 - [3D sketch commands › Editing 3D sketches › Editing in the application](../topics/3d-sketch-commands.md#editing-in-the-application)

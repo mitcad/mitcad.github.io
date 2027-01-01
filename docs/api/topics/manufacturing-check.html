@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.99.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.100.0</span></header>
 <main>
 <h1 id="manufacturing-check">Manufacturing check</h1>
 <pre><code class="language-json">{&quot;query&quot;: &quot;manufacturing_check&quot;, &quot;bodies&quot;: [&quot;F3.b0&quot;], &quot;limits&quot;: {&quot;hole_to_bend&quot;: 5}}</code></pre>
@@ -44,6 +44,7 @@
 <tr><td>3D Printing</td><td><code>overhang</code> (warning), <code>thin_wall</code>, <code>narrow_gap</code>, <code>build_volume</code> as <a href="../topics/design-review.html"><code>design_review</code></a> answers them, <code>small_hole</code>, <code>narrow_slot</code>, <code>small_contact</code> (warning)</td></tr>
 <tr><td>Injection Molding</td><td><code>undercut</code>, <code>low_draft</code> (warning), <code>thin_wall</code>, <code>thick_wall</code> (warning), <code>sink_mark</code> (warning)</td></tr>
 </tbody></table></div>
+<p>A <code>thin_wall</code>'s and a <code>narrow_slot</code>'s <code>measured</code> is the wall's or slot's own, measured on the exact faces: the same number as <code>print_thickness</code> gives (<a href="../topics/print-analysis.html">Print analysis</a>).</p>
 <p><strong>Limits</strong> and where they come from (<code>source</code>: <code>given</code>, <code>sheet_rules</code>, <code>plastic_rule</code>, <code>printer</code>, <code>nozzle</code>, <code>parameter</code>, <code>tool_libraries</code>, <code>machine</code>, <code>material</code> or <code>default</code>):</p>
 <div class="table"><table>
 <thead><tr><th>Method</th><th>Key</th><th>Without the caller's own</th></tr></thead>
@@ -59,6 +60,6 @@
 <p>As an <a href="../topics/interference.html#kept-interference-checks">interference check</a> it is not drawn, so <code>visible</code> cannot be set; the query with its <code>name</code> gives the results of the design as it is now.</p>
 <p>In the live server the query is a <a href="../topics/long-live-queries-as-model-jobs.html">model job</a> with its progress and Cancel, unless <code>check</code> is <code>false</code>. The findings of a component are kept by all they depend on (its bodies, limits, method and what they come from), so that a component that did not change is not worked out again. A Cancel also stops the kernel inside its operations, and nothing of the component it stopped in is kept.</p>
 </main>
-<footer>Generated from the sources of MitCad 0.99.0.</footer>
+<footer>Generated from the sources of MitCad 0.100.0.</footer>
 </body>
 </html>

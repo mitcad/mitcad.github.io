@@ -116,6 +116,7 @@ A part on the side can be centred in a free stretch and stay centred there:
 ## Also described in
 
 - [Options of inserted components](../topics/options-of-inserted-components.md)
+- [Components and occurrences › Component commands and queries › Occurrences and placements in commands](../topics/components-and-occurrences.md#occurrences-and-placements-in-commands)
 - [Convert to Features](../topics/convert-to-features.md)
 - [Replace Component](../topics/replace-component.md)
 - [Mount Component › Mounting](../topics/mount-component.md#mounting)
@@ -134,4 +135,3 @@ A part on the side can be centred in a free stretch and stay centred there:
 - [BUILD: profile assemblies › Drags and travel limits](../topics/build-profile-assemblies.md#drags-and-travel-limits)
 - [BUILD: profile assemblies › Carriages that move together](../topics/build-profile-assemblies.md#carriages-that-move-together)
 - [BUILD: profile assemblies › A part's automatic name](../topics/build-profile-assemblies.md#a-parts-automatic-name)
-- [BUILD: profile assemblies › A part's automatic name › The standard a part is named by](../topics/build-profile-assemblies.md#the-standard-a-part-is-named-by)

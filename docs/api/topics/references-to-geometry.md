@@ -49,4 +49,6 @@ A path (of a sweep, a pipe or a path pattern, a sweep's guide rail, a loft's cen
 
 A Pipe's or Sweep's path (and a sweep's guide rails and auxiliary curve) may also be curves of a 3D sketch: `{"spatial_sketch": "F3", "curves": ["c3", "c6"], "reversed": false}`, with `"chain": true` for chain selection ([Pipe and Sweep along 3D sketch curves](../topics/feature-definitions.md#3d-sketch-curves-as-paths)); a loft's centre line and rails and the other paths do not take it.
 
+A Sweep's `path` alone may also be connected curves of several sources: `{"joined": [{"sketch": "F1", "curve": "c8"}, {"feature": "F3"}, {"body": "F2.b0", "edge": "E{…}"}], "chain": false}`, the picks a [Composite Curve](../topics/feature-definitions.md#composite_curve) takes, joined by its rules and refused in its words where they branch, overlap or leave a gap; `chain` as there.
+
 A path runs from the free end of the first listed curve or edge when it ends the chain, else along the first listed curve's own direction (a closed chain from that curve's start); `"reversed": true` runs it the other way. A path may not branch or have gaps; a closed curve is a path by itself. A path pattern's path is a sketch line, arc or circle, a chain of sketch lines and arcs (`{"sketch": "F1", "curves": ["c1", "c2"]}`), connected edges of a body (with the pattern's `tangent_chain`), or a fixed line.

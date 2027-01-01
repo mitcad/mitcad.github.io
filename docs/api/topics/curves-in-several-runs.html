@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.99.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.100.0</span></header>
 <main>
 <h1 id="curves-in-several-runs">Curves in several runs</h1>
 <p>Surfaces often cross in more than one place: a tube through a tube, a plane lengthwise through a tube, a circle projected through both sides of a tube. An <a href="../topics/feature-definitions.html#intersection_curve"><code>intersection_curve</code></a> (two sketches, faces and bodies, a plane's section) and a Projected Curve keep every run of such a crossing as the feature's one curve.</p>
@@ -20,8 +20,22 @@
 <li><strong>Drawn apart.</strong> The <code>feature_curves</code> query and a preview's <code>curve</code> give a polyline for each run in <code>polylines</code>.</li>
 <li><strong>What takes every run:</strong> a sketch's Project and Intersect, Trim and Split Face (each run cuts), Surface Extrude and Surface Revolve, a Move of the curve.</li>
 <li><strong>What refuses them.</strong> Sweep and Pipe paths, guide rails and auxiliary curves, a loft's centre line, rails and curve sections, Pattern on Path, construction planes and points along a path, a router's path, Rib and Web need one continuous curve and fail in words: <code>the curve is in 2 separate runs, and one continuous curve is needed here: pick a curve in one run, or keep one run of an Intersection Curve or a Projected Curve with its Keep Point</code>; the agents' text names the feature (<code>the curve of IntersectionCurve1 is in 2 separate runs, not one continuous curve: …</code>). A Boundary Surface and a Composite Curve refuse them in their own words. The same holds for every curve feature whose pieces lie apart: an Isoparametric Curve's several curves, a Move of several curves.</li>
-<li><strong>Ends.</strong> A Blend Curve and a Curve on Face's held end read the start of the first run and the end of the last.</li></ul>
+<li><strong>Ends.</strong> A Blend Curve's end and a Curve on Face's held end are at either free end of any open run, named by <code>run</code> beside the end's <code>end</code> (<a href="../topics/curves-in-several-runs.html#one-run-of-a-curve-in-several-as-an-end">One run of a curve in several, as an end</a>). Without <code>run</code> they read the start of the first run and the end of the last.</li></ul>
+<h2 id="one-run-of-a-curve-in-several-as-an-end">One run of a curve in several, as an end</h2>
+<p>Nothing names a run: a plane lengthwise through a tube gives two lines of the same face, and their order changes with their places. So an end that is on one run keeps where all open runs started and ended when it was picked:</p>
+<pre><code class="language-json">{&quot;type&quot;: &quot;blend_curve&quot;,
+ &quot;first&quot;: {&quot;curve&quot;: {&quot;feature&quot;: &quot;F3&quot;}, &quot;end&quot;: &quot;end&quot;,
+           &quot;run&quot;: {&quot;picked&quot;: 0, &quot;ends&quot;: [[[-60, 0, 8], [60, 0, 8]], [[-60, 0, -8], [60, 0, -8]]]}},
+ &quot;second&quot;: {&quot;curve&quot;: {&quot;feature&quot;: &quot;F3&quot;}, &quot;end&quot;: &quot;end&quot;,
+            &quot;run&quot;: {&quot;picked&quot;: 1, &quot;ends&quot;: [[[-60, 0, 8], [60, 0, 8]], [[-60, 0, -8], [60, 0, -8]]]}}}</code></pre>
+<ul>
+<li><code>run</code>: <code>ends</code>, the start and the end of each open run, in the coordinates of the curve feature's component; <code>picked</code>, the place of the run in them, from 0. <code>end</code> is then an end of that run as <code>ends</code> gives it. A <a href="../topics/feature-definitions.html#blend_curve"><code>blend_curve</code></a>'s <code>first</code> and <code>second</code> and a <a href="../topics/feature-definitions.html#curve-on-faces-held-ends"><code>curve_on_face</code></a>'s <code>start</code> and <code>end</code> take it, with a curve feature's <code>{&quot;feature&quot;}</code> only; a <code>curve_on_face</code> with <code>end</code> given.</li>
+<li><strong>Asked for.</strong> <code>{&quot;query&quot;: &quot;sketch_curve_ends&quot;, &quot;curve&quot;: {&quot;feature&quot;: &quot;F3&quot;}, &quot;at&quot;: [x, y, z]}</code> answers the run nearest the point: <code>start</code>, <code>end</code> and the <code>run</code> to write; <code>{&quot;no_ends&quot;: true}</code> for a run that is closed or branches; for a curve in one run its <code>start</code> and <code>end</code> alone. With <code>run</code> in place of <code>at</code> it answers where that run's ends are now, <code>null</code> for one lost.</li>
+<li><strong>Free ends.</strong> The ends of a run's pieces that no other piece of it meets (within the pieces' joining tolerance): a joint inside a run is none.</li>
+<li><strong>Found again</strong> whenever the curve is read: the end that lies where the picked one was; else, when all runs moved by one shift, the run at the picked one's place in them; else, with as many open runs as before, the nearest run, when each run has another one as its nearest and no two are as near. The direction and the curvature come from that end.</li>
+<li><strong>Lost</strong>, and said, when none of these tells it, or when the first two tell different runs: <code>the part of the curve that the blend's first end is on can no longer be found: pick the end again</code> (<code>… second end …</code>), <code>the part of the curve that the curve's start meets can no longer be found: pick it again</code> (<code>… end …</code>). A run that vanishes while another appears elsewhere cannot be told from one that moved there.</li>
+<li>Reorient Design turns <code>ends</code> with the curve feature's component; a Curve on Face at another component's curve moves them by the curve's <code>datum_links</code>.</li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.99.0.</footer>
+<footer>Generated from the sources of MitCad 0.100.0.</footer>
 </body>
 </html>

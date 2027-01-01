@@ -7,13 +7,13 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.99.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.100.0</span></header>
 <main>
 <h1 id="where-a-walk-along-the-edges-stopped">Where a walk along the edges stopped</h1>
 <p>A fillet or chamfer whose rounding or bevel stops part of the way along its edges (the geometry kernel could not keep it between the two faces of an edge, <code>Failure_Walk</code>) is refused in words that say which faces are meant and where it stopped. They say that the computation failed, not that the rounding is impossible. The person reads &quot;fillet failed; the rounding along the painted edge (and 13 more edges of its chain) stops part of the way at the marked point: the geometry kernel could not keep the rounding between the two faces that meet at the edge there&quot; (&quot;bevel&quot; for a chamfer). The error's places are the edge where the walk stopped (the chain's edge nearest the point where it got to), then the chain's other edges, the two faces that meet at that edge and the point: the panel and the view paint them and mark the point. The detail names them for agents: &quot;the rounding along edge E{…} (and 13 more edges of its chain) stops part of the way on edge E{…} at (x, y, z): the geometry kernel could not keep the rounding between face F… and face F…, which meet there&quot;. Where the kernel tells no point, the words end &quot;between the two faces that meet at that edge&quot; and the first edge of the chain stands for it. The text names no vertex: an import retries it with more of the chain's edges, as before.</p>
 <p>Where the rounding stops while its ball rolls on an edge of a face beside the two (<code>Failure_WalkOnEdge</code>), the person reads &quot;the rounding along the painted edge stops part of the way at the marked point, where it rolls on an edge of a neighboring face&quot; (&quot;the bevel …, where it reaches an edge of a neighboring face&quot; for a chamfer). Its places are the chain's edges, the one nearest the point first, and the point; the detail gives the edge and the coordinates: &quot;… stops part of the way on edge E{…} at (x, y, z), where it rolls on an edge of a neighboring face&quot;. Where the kernel tells no point, the words are &quot;stops part of the way where it rolls on an edge of a neighboring face&quot;, with the chain's edges only.</p>
 <p>A rounding for which no start is found has no such point, and other failures keep their words.</p>
 </main>
-<footer>Generated from the sources of MitCad 0.99.0.</footer>
+<footer>Generated from the sources of MitCad 0.100.0.</footer>
 </body>
 </html>

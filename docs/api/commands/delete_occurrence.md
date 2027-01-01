@@ -37,5 +37,6 @@ deleted (features); notices for the cut-scope exclusions it dropped.
 - [Assembly constraints › How constraint sets recompute](../topics/assembly-constraints.md#how-constraint-sets-recompute)
 - [Rigid groups › How rigid groups hold](../topics/rigid-groups.md#how-rigid-groups-hold)
 - [Flexible subassemblies › Free parts of a flexible occurrence](../topics/flexible-subassemblies.md#free-parts-of-a-flexible-occurrence)
+- [Remove Component: remove_component](../topics/remove-component-remove_component.md)
 - [BUILD: profile assemblies › Joint conditions](../topics/build-profile-assemblies.md#joint-conditions)
 - [Deleting Build operations](../topics/deleting-build-operations.md)

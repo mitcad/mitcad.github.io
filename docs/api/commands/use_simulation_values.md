@@ -1,6 +1,6 @@
 # `use_simulation_values`
 
-Puts the parameters' values of a kept result, or of a step of the study's last range, back into the design. Refused where the design has a parameter no more, an expression drives it now or its limits do not take the value. One undo step (none when the design has the values).
+Puts the parameters' values of a kept result, or of a step of the study's last range, back into the design, and the angle and the speed of a static study's Aircraft Loads into them. Refused where the design has a parameter no more, an expression drives it now or its limits do not take the value. One undo step (none when the design has the values).
 
 A command of [Simulation: parameters and kept results](../topics/simulation-parameters-and-kept-results.md). Run as `{"cmd": "use_simulation_values", …}`.
 
@@ -8,7 +8,7 @@ A command of [Simulation: parameters and kept results](../topics/simulation-para
 
 | Field | Type | Unit | Default | Required | Description |
 |---|---|---|---|---|---|
-| `name` | string |  |  | yes | The study, such as a propeller, pump, external flow (kind airflow) or aircraft (kind aerodynamics) study |
+| `name` | string |  |  | yes | The study, such as a propeller, wind turbine, fan, pump, external flow (kind airflow) or aircraft (kind aerodynamics) study, or a static study |
 | `result` | string |  |  | no | The kept result |
 | `step` | integer |  |  | no | The step of the study's last range (simulation_range), from 1 |
 
@@ -55,3 +55,4 @@ changed. Give either result or step.
 ## Also described in
 
 - [Simulation: parameters and kept results](../topics/simulation-parameters-and-kept-results.md)
+- [Simulation: aircraft loads](../topics/simulation-aircraft-loads.md)

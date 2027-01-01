@@ -9,7 +9,7 @@ A query of [Queries](../topics/queries.md). Asked as `{"query": "feature", …}`
 | Field | Type | Unit | Default | Required | Description |
 |---|---|---|---|---|---|
 | `uid` |  |  |  |  |  |
-| `brief` |  |  |  | no | (optional, false: a sketch's `def` without what it draws, see [A sketch's brief definition](../topics/a-sketchs-brief-definition.md)) |
+| `brief` |  |  |  | no | (optional, false: a sketch's `def` without what it draws, see A sketch's brief definition; a base feature's without its bodies' geometry data and control cages, see A base feature's brief… |
 
 The fields as the reference lists them; a blank Required means it does not say.
 
@@ -55,6 +55,7 @@ The fields as the reference lists them; a blank Required means it does not say.
 - [Design policy](../topics/design-policy.md)
 - [Dependencies of a design object](../topics/dependencies-of-a-design-object.md)
 - [A sketch's brief definition](../topics/a-sketchs-brief-definition.md)
+- [A base feature's brief definition](../topics/a-base-features-brief-definition.md)
 - [Parameters › Parameter limits](../topics/parameters.md#parameter-limits)
 - [Parameter commands and queries › Move to User Parameters](../topics/parameter-commands-and-queries.md#move-to-user-parameters)
 - [Parameter commands and queries › Parameters by model location](../topics/parameter-commands-and-queries.md#parameters-by-model-location)
@@ -62,4 +63,3 @@ The fields as the reference lists them; a blank Required means it does not say.
 - [Sketch commands › Texts in exported files](../topics/sketch-commands.md#texts-in-exported-files)
 - [Sketch queries › The sketch query](../topics/sketch-queries.md#the-sketch-query)
 - [A sketch's plane, read alone](../topics/a-sketchs-plane-read-alone.md)
-- [Airfoils in a sketch › An airfoil from a file](../topics/airfoils-in-a-sketch.md#an-airfoil-from-a-file)

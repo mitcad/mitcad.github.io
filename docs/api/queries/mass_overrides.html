@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.99.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.100.0</span></header>
 <main>
 <h1 id="mass_overrides"><code>mass_overrides</code></h1>
 <p>Lists the design's mass property overrides: each body, component or occurrence with its measured mass and, where given, its center of mass and moments of inertia in its own coordinates.</p>
@@ -19,14 +19,16 @@
   &quot;query&quot;: &quot;mass_overrides&quot;
 }</code></pre>
 <h2 id="result">Result</h2>
-<p><code>overrides</code>: <code>[{&quot;target&quot;, &quot;stored&quot;}]</code>, bodies first, then bodies at a placement, components and occurrences</p>
+<p><code>overrides</code>: <code>[{&quot;target&quot;, &quot;stored&quot;}]</code>, bodies first, then bodies at a placement, components and occurrences; with any, <code>inherited</code>: <code>[{&quot;target&quot;, &quot;stored&quot;, &quot;from&quot;}]</code>, what linked designs give targets without an override here (<code>from</code>: the linked component, <code>component</code> and <code>name</code>; <code>target.bodies</code> when it stands for some of the component's bodies only)</p>
 <h2 id="in-the-reference">In the reference</h2>
 <ul>
-<li><strong>Kept.</strong> Saved with the design (<code>mass_overrides</code>), undone and redone, untouched by edits of the geometry and the materials; an override goes with its body's feature, its component or its occurrence. Restore takes the current geometry and material.</li></ul>
+<li><strong>Linked designs.</strong> The overrides of a linked design count here, at any depth: its own and those that the designs it links give it. They stand for the body, component or occurrence here that the link made for theirs, and the linked component takes those of the one component its design stands for. An override of this design for the same target counts before them, and <code>restore_mass_properties</code> takes only that one away: the linked design's counts again, as it is now. They are never written into <code>mass_overrides</code> of this design. A design linked without its components (a library part, a part with options) has the override of a component inside it for the bodies that came in through that component: <code>target</code> is the linked component with these <code>bodies</code>. Given centers and moments lie where the linked design places them. An override of a component counts only where the whole component came in (<code>parts</code>), and one part of a library design of several parts takes only its bodies'. The link takes them at insert and with each changed file (<a href="../topics/component-libraries.html#materials-of-inserted-components">Materials of inserted components</a>).</li>
+<li><strong>Copies without the link.</strong> <code>paste_new</code>, <code>paste_components</code> and <code>insert_component</code> or a library insert with <code>link</code> false make components without a link. What a link gave them is written into <code>mass_overrides</code> as the copy's own, this design's own override of the same target first. The override of a component that came in flat is then the component's when the component holds no other bodies, else the body's when it stands for one; one of several of its bodies is left out, and <code>link_messages</code> says so. The same is done when the linked component is deleted and components of its design stay placed, shared by a <code>paste_new</code> of it.</li>
+<li><strong>Kept.</strong> Saved with the design (<code>mass_overrides</code>), undone and redone, untouched by edits of the geometry and the materials; an override goes with its body's feature, its component or its occurrence. Restore takes the current geometry and material. What the links took is saved beside it (<code>linked_masses</code>, by the linked component).</li></ul>
 <h2 id="also-described-in">Also described in</h2>
 <ul>
 <li><a href="../topics/mass-property-overrides.html">Mass property overrides</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.99.0.</footer>
+<footer>Generated from the sources of MitCad 0.100.0.</footer>
 </body>
 </html>

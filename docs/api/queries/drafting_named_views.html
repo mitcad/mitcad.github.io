@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.99.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.100.0</span></header>
 <main>
 <h1 id="drafting_named_views"><code>drafting_named_views</code></h1>
 <p>Lists a drawing's 2D drafting named views: each one's name, space (the model space or a sheet's paper space), middle, height, width and window, twist, saved UCS, category, description and layer state, and the model space's active view, the window the Model tab opens on.</p>
@@ -30,6 +30,6 @@
 <p><strong>DXF and DWG.</strong> A <code>VIEW</code> record is read as a named view when it looks straight down the z axis (11 to 31), is not a perspective view (71's bit 1) and its UCS, where it has one (72, 110 to 132), lies in the drawing's plane: its middle (10, 20) is in display coordinates from its target (12, 22), turned by its twist (50); 70's bit 1 marks a paper space view, whose numbers are in the drawing's unit. Another view (a 3D one) is kept as the file has it. The record's other groups are kept and written back in its order; which sheet a paper space view is of (by its layout's name), its category, description and layer state are MitCad's extended data <code>MITCAD_VIEW</code> (<code>SHEET</code>, <code>CATEGORY</code>, <code>DESCRIPTION</code>, <code>LAYER_STATE</code>); a paper space view without it is the active layout's. The views are written in every DXF version the writer writes, the groups R2007 brought left out of an older version. The active view is read from the first <code>*ACTIVE</code> viewport (12, 22 from 17, 27 turned by 51; 40 its height, 41 its aspect) and written over it. A <code>.dwg</code> file's views come through the same reader: <code>mitcad-dwg</code> decodes the view records (from R2000 with their UCS, from R2007 their lighting, background, visual style and sun) into these groups; a record whose data it does not know is left out as before. Writing the view table into a <code>.dwg</code> is the DWG writer's.</p>
 <p>Saved form: <code>tables.views</code> (each <code>handle</code>, <code>name</code>, <code>paper</code> for a paper space view, <code>window</code> with <code>center</code>, <code>height</code>, <code>width</code>, <code>twist</code>, <code>ucs</code>, <code>layer_state</code>, <code>category</code>, <code>description</code>, <code>groups</code> as read) and <code>tables.active_view</code>, both left out while empty: an older drawing loads as it was.</p>
 </main>
-<footer>Generated from the sources of MitCad 0.99.0.</footer>
+<footer>Generated from the sources of MitCad 0.100.0.</footer>
 </body>
 </html>

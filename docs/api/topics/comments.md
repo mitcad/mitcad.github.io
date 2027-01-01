@@ -8,6 +8,7 @@ Notes pinned to the model that point an AI agent at the right place: the user ma
 | `text` | what is asked, trimmed; not empty. |
 | `target` | what it is pinned to (below), stored as given: names trimmed, the root's `component` and an empty `occurrence` left out. |
 | `status` | `open`, `addressed` (the work is done, with a `resolution`) or `resolved` (the user accepted it). |
+| `component` | only where it is about a whole component (`add_component_todo`, `pin_todo_to_component`): that component. `target` is then `{"design": true}`; `label` is the component's name, and `place` the middle of its bodies, its origin without one. |
 | `orphaned` | the target is not found at the timeline marker (a feature removed the face, the feature was deleted or rolled back): the comment stays, at its last known `place`, until the target is found again or it is retargeted. A flag, not a status. |
 | `author` | `user`, or an MCP client's name (`claude-code`): the MCP layer writes its client's name on every comment command, so a client cannot pose as the user. Left out in a command: `user`. |
 | `resolution`, `addressed_by` | what was done and who wrote it, set by `address_comment`; kept when the comment is reopened, until the next address replaces them. |
@@ -31,7 +32,7 @@ Notes pinned to the model that point an AI agent at the right place: the user ma
 | `{"cam_setup": 1}`, `{"cam_operation": 4}` | a CAM setup or an operation, by its `id` in `cam_setups`; alone. Ids are not given again, so a renamed or moved one keeps its comments, and a copy of an operation has none | its name, `Pocket 1` | null |
 | `{"cam_pattern": 4}` | the toolpath pattern an operation is in, by that operation's id (a pattern has no id); alone. When the operation leaves the pattern, the target names another of its operations in the same undo step | its name, `Pattern 1` | null |
 
-`occurrence` is optional as in `measure`: left out, the root's, or the owner's only placement (a component placed more than once needs one). `place` is mm in the design's (root's) coordinates at the marker, where a pin goes. A target is refused when it is added or retargeted unless it is found at the marker (`the comment's target: the face F2:end(…) is gone from Body1`, `the feature F9 is gone`, `c99 is gone from Sketch1`, `Extrude1 is no sketch`, `the parameter depth is gone`, `the component C5 is gone`, `the operation 9 is gone`), or when its fields are no target (`a target is {"feature"}, …, or {"design": true}`).
+`occurrence` is optional as in `measure`: left out, the root's, or the owner's only placement. In a component placed more than once, a target without one is on every copy: `places` lists them all, `place` is the first. `place` is mm in the design's (root's) coordinates at the marker, where a pin goes. A target is refused when it is added or retargeted unless it is found at the marker (`the comment's target: the face F2:end(…) is gone from Body1`, `the feature F9 is gone`, `c99 is gone from Sketch1`, `Extrude1 is no sketch`, `the parameter depth is gone`, `the component C5 is gone`, `the operation 9 is gone`), or when its fields are no target (`a target is {"feature"}, …, or {"design": true}`).
 
 | Command | Fields | Result |
 |---|---|---|
@@ -40,7 +41,7 @@ Notes pinned to the model that point an AI agent at the right place: the user ma
 | `reply_comment` | `id`, `text`, `author`, optional `attachments` | `reply` (its number from 1), and `attachments` when it has images; undo step `Reply to C1`; the status stays |
 | `retarget_comment` | `id`, `target` | `changed`; clears `orphaned` and takes the new target's place (none for a parameter or the whole design, never the old target's); undo step `Retarget C1`, none when nothing changes |
 | `address_comment` | `id`, `resolution` (not empty), `author` | status `addressed` with its `resolution` and `addressed_by`; undo step `Address C1`, none when it is addressed so already. A resolved comment is refused (`C1 is resolved: reopen it first`) |
-| `resolve_comment` | `id` | status `resolved` (from open or addressed); undo step `Resolve C1`, none when resolved already. An MCP client's is refused unless *Preferences › AI Assistants › Agents may resolve comments* is on (the MCP layer's check; the model does not know who calls) |
+| `resolve_comment` | `id` | status `resolved` (from open or addressed); undo step `Resolve C1`, none when resolved already. An MCP client's is refused unless *Preferences › AI Assistants › Agents may mark to-dos done* is on (the MCP layer's check; the model does not know who calls) |
 | `reopen_comment` | `id`, optional `text` (a reply saying why) and `author` | status `open`; undo step `Reopen C1`. An open comment without a `text` changes nothing; with one it gets the reply |
 | `delete_comment` | `id` | undo step `Delete Comment C1`; its id is not given again |
 | `remove_comment_attachment` | `comment`, `id` (`A2`) | the image goes from the comment or the reply it is on (the image viewer's Remove Image); undo step `Remove Image`; its id is not given again |

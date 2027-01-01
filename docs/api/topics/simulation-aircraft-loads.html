@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulation: aircraft loads – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.100.0</span></header>
+<main>
+<h1 id="simulation-aircraft-loads">Simulation: aircraft loads</h1>
+<p>A strength study can carry what the air does to a wing, a tailplane or a fin. The load names an <code>aerodynamics</code> study; nothing is transferred.</p>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;add_simulation_study&quot;, &quot;name&quot;: &quot;Spar&quot;, &quot;bodies&quot;: [&quot;Spar&quot;],
+ &quot;supports&quot;: [{&quot;name&quot;: &quot;Root&quot;, &quot;faces&quot;: [&quot;F18:bottom&quot;], &quot;type&quot;: &quot;fixed&quot;}],
+ &quot;loads&quot;: [{&quot;name&quot;: &quot;Level&quot;, &quot;type&quot;: &quot;aircraft&quot;, &quot;study&quot;: &quot;Aircraft1&quot;},
+           {&quot;name&quot;: &quot;Pull-up&quot;, &quot;type&quot;: &quot;aircraft&quot;, &quot;study&quot;: &quot;Aircraft1&quot;, &quot;speed&quot;: 18, &quot;angle&quot;: 8}],
+ &quot;load_cases&quot;: [{&quot;name&quot;: &quot;Level&quot;, &quot;loads&quot;: [[&quot;Level&quot;, 1]]}, {&quot;name&quot;: &quot;Pull-up&quot;, &quot;loads&quot;: [[&quot;Pull-up&quot;, 1]]}]}</code></pre>
+<ul>
+<li><strong>The flight</strong> is the one the aircraft study was solved in. <code>speed</code> (m/s) and <code>angle</code> (the angle of attack, degrees) take the place of the solved flight's, each by itself. A flight outside the range the method holds for is refused as <code>simulation_air_forces</code> refuses it.</li>
+<li><strong>It follows the aircraft study.</strong> That study is calculated first when it is not current, and its key is a part of this study's: a change of it puts the results out of date. A rename is followed; a study that is gone is told by <code>simulation_check</code> (<code>load Level: there is no aircraft study Aircraft1</code>).</li>
+<li><strong>The bodies</strong> are those both studies have, in the same place, that belong to a surface of the aircraft or to a control surface on it; of a linked wing, the parts of the Wing or the Wing Structure. Each surface's strips act on its bodies in this study, whichever they are: a spar alone carries the whole load of its wing. A surface with none of its bodies here gives no load, and a load without any such body is refused by the check.</li>
+<li><strong>Which half</strong>: with <code>mirror</code> only the modeled half's strips act. Without it both halves' strips act where the surface's bodies reach to both sides; bodies that reach less than half as far to one side as to the other carry only the side they are on.</li>
+<li><strong>Each strip's whole force and moment</strong> act near the strip's place on the bodies, and their sums are kept on any mesh. In the strips of <code>simulation_results</code> and <code>simulation_air_forces</code> they are <code>force</code> (N, at the strip's <code>at</code>) and <code>turning</code> (N·m), both in the design's axes.</li>
+<li>It takes no faces, no coordinate system, and no beams or shells. A topology study does not take it.</li></ul>
+<p><code>simulation_results</code> of the strength study has <code>air_loads</code>, one for each load: <code>load</code>, <code>speed</code>, <code>angle</code>, the whole aircraft's <code>lift</code> and <code>drag</code> (N), <code>lift_coefficient</code>, <code>drag_coefficient</code>, <code>load_factor</code> (null without a mass), the <code>surfaces</code> whose strips act, the <code>force</code> (N) and its <code>moment</code> about the design's origin (N·mm) that act on the study's bodies, and the aircraft study's <code>warnings</code> about this flight and these surfaces. They stand among the results' <code>warnings</code> too, with the load's name before them. The study's notes say what is left out: the fuselage's own air load, and that the lift stays the same while the wing bends. Weight is a load of its own (<code>gravity</code>).</p>
+<p><strong>A static study's parameters, kept results and range</strong> go by the commands of &quot;Simulation: parameters and kept results&quot;. Besides the listed parameters, <code>solve_simulation_range</code> takes <code>&lt;load&gt;.angle</code> (degrees) and <code>&lt;load&gt;.speed</code> (m/s) of an Aircraft Load, which are not listed:</p>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;solve_simulation_range&quot;, &quot;name&quot;: &quot;Spar&quot;, &quot;parameters&quot;: [
+  {&quot;parameter&quot;: &quot;Pull-up.angle&quot;, &quot;first&quot;: 0, &quot;last&quot;: 10, &quot;steps&quot;: 5},
+  {&quot;parameter&quot;: &quot;SparDiameter&quot;, &quot;first&quot;: &quot;8 mm&quot;, &quot;last&quot;: &quot;12 mm&quot;, &quot;steps&quot;: 3}]}</code></pre>
+<ul>
+<li>The load has the row's own flight in place of the solved one; the design and the study stay as they are. <code>use_simulation_values</code> puts the step's parameters into the design and its flight into the load, in one undo step.</li>
+<li>The numbers: for each load case <code>&lt;load case&gt;.max_displacement</code> (mm), <code>&lt;load case&gt;.max_von_mises</code> (MPa) and <code>&lt;load case&gt;.min_safety_factor</code>; <code>mass</code> (kg); for each Aircraft Load <code>&lt;load&gt;.lift</code>, <code>&lt;load&gt;.drag</code> (N), <code>&lt;load&gt;.lift_coefficient</code>, <code>&lt;load&gt;.drag_coefficient</code> and <code>&lt;load&gt;.load_factor</code>. There are no curves.</li>
+<li>A step that differs from the one before only by its loads is solved on the same mesh.</li>
+<li><code>mitcad-cli simulate wing.mitcad Spar --range &quot;Pull-up.angle=0:10:5&quot;</code>.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.100.0.</footer>
+</body>
+</html>

@@ -44,3 +44,4 @@ Notes: one undo step `Change Spline Tangent in <sketch>`; the point stays; refus
 
 - [Sketch commands › Tangent handles of fit point splines](../topics/sketch-commands.md#tangent-handles-of-fit-point-splines)
 - [Auto Constrain of a sketch › Auto Constrain holds every fit point tangent](../topics/auto-constrain-of-a-sketch.md#auto-constrain-holds-every-fit-point-tangent)
+- [Feature definitions › sweep › Sweep corners and varied sweeps](../topics/feature-definitions.md#sweep-corners-and-varied-sweeps)

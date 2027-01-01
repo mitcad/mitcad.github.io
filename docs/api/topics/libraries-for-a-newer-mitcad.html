@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.99.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.100.0</span></header>
 <main>
 <h1 id="libraries-for-a-newer-mitcad">Libraries for a newer MitCad</h1>
 <p>A library's version may need a newer MitCad than the running one: its manifest names the oldest MitCad that can use it in <code>min_mitcad</code> (docs/libraries.md, &quot;Versions for a newer MitCad&quot;). Such a version is listed, but neither downloaded from MitCad Cloud nor inserted, and the newest version that this MitCad can use is taken in its place. The answers say so in two fields, each null when there is nothing to say:</p>
@@ -24,7 +24,7 @@
 <tr><td><code>library_list</code>, <code>library_fetch</code>, <code>installed_libraries</code></td><td>both fields of each library, for the version used here (<code>rev</code>)</td></tr>
 <tr><td><code>library_show</code></td><td>both, for the version shown: <code>rev</code> when given, else the one used here</td></tr>
 <tr><td><code>library_search</code></td><td>both on each component; the components of a library without a version that works are listed with <code>needs_mitcad</code></td></tr>
-<tr><td><code>library_build_candidates</code></td><td>components come only from versions that work; one that would fit, of a library without such a version, is in <code>refused</code> with the <code>reason</code> and <code>needs_mitcad</code></td></tr>
+<tr><td><code>library_build_candidates</code></td><td>components come only from versions that work; one that would fit, of a library without such a version, is in <code>refused</code> (a connection in <code>refused_connections</code>) with the <code>reason</code> and <code>needs_mitcad</code></td></tr>
 <tr><td><code>library_configure</code></td><td><code>needs_mitcad</code> of the version read</td></tr>
 <tr><td>every <code>versions</code> list, <code>link_target</code>'s too</td><td><code>needs_mitcad</code> on each version from the newest down to the first that works; the older ones are not looked at and have null</td></tr>
 <tr><td><code>library_info</code></td><td>both for the library, <code>needs_mitcad</code> on its <code>versions</code>, and <code>offered</code>: the newest approved version that this MitCad can use and the account may download, &quot;&quot; for none (<code>approved</code> stays the newest approved of all)</td></tr>
@@ -37,6 +37,6 @@
 <p><strong>A field that is no version.</strong> A missing or empty <code>min_mitcad</code> stops nothing. A value that is no version stops nothing either; <code>library_list</code>, <code>library_show</code>, <code>library_search</code>, <code>library_build_candidates</code> and <code>library_info</code> name it in <code>notes</code>, a list of sentences (<code>Example bolts: min_mitcad &quot;soon&quot; is not a version of MitCad and is not used</code>), which the application writes into its log once each.</p>
 <p>The stand-in's control <code>/fake/library-newer</code> takes <code>min_mitcad</code>, and its list of versions does not give the field, as the service's does not.</p>
 </main>
-<footer>Generated from the sources of MitCad 0.99.0.</footer>
+<footer>Generated from the sources of MitCad 0.100.0.</footer>
 </body>
 </html>

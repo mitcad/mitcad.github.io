@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.99.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.100.0</span></header>
 <main>
 <h1 id="solids-that-are-plates-detect_sheet_parts-and-convert_sheet_parts">Solids that are plates: detect_sheet_parts and convert_sheet_parts</h1>
 <p>The query <code>detect_sheet_parts</code> lists every solid of the design and says which are plates; it changes nothing. The command <code>convert_sheet_parts</code> makes sheet parts of the given ones, one Convert to Sheet Metal step for each in its own component, all in one undo step.</p>
@@ -17,6 +17,6 @@
 <p>Each row has <code>body</code>, <code>name</code>, <code>component</code>, <code>component_name</code>, <code>quantity</code> (how many the design places), <code>material</code>, <code>state</code> (<code>plate</code>, <code>uncertain</code>, <code>not_plate</code> with a <code>reason</code>, or <code>sheet_part</code> for one that is a sheet part already), <code>convertible</code>, <code>proposed</code> (a certain plate, not imported), <code>imported</code>, <code>thickness</code>, <code>width</code> and <code>height</code> (the plate's sides) and <code>locked</code>, why a plate cannot be converted here (it is a linked design's). <code>to_convert</code> counts the proposed ones.</p>
 <p>A converted body keeps its uid, name and place. It gets its component's Sheet Rules of the same thickness, or new ones; a thickness made with a parameter gives rules that follow the parameter. A repeated component is converted once. The answer lists <code>converted</code> (<code>body</code>, <code>name</code>, <code>feature</code>, <code>rules</code>), <code>failed</code> (<code>body</code>, <code>name</code>, <code>reason</code>; the others are converted all the same), <code>already</code> (<code>body</code>, <code>name</code>) and the new <code>rules</code>.</p>
 </main>
-<footer>Generated from the sources of MitCad 0.99.0.</footer>
+<footer>Generated from the sources of MitCad 0.100.0.</footer>
 </body>
 </html>

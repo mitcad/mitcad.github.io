@@ -46,7 +46,7 @@ What a Build tool made in one go is one **operation**: it can be named, found at
 | `weld` | a weld feature | the parts |
 | `end_cap` | an end cap or the cover of a connector | the member |
 | `frame_plate` | a base, end or splice plate or a gusset, with the second one of its place, its bolts and its holes | the members, as long as before |
-| `ends` | a cut end, or the two ends of a corner (`detail`: `mitre`, `butt`, `near_side`, `far_side`, `cope`, `cut`) | the members with square ends |
+| `ends` | a cut end, or the two ends of a corner (`detail`: `mitre`, `butt`, `near_side`, `far_side`, `cope`, `trim`, `cut`) | the members with square ends |
 | `end_holes` | the holes of a part's own ends | the part |
 | `spacing_set`, `line_frame`, `timber_frame` | every member with its fasteners and caps | what they were placed on |
 | `casework` | the panels, joints and hardware of a cabinet, box or drawer and its parameters that nothing else uses |  |

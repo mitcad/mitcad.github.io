@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAM: Texture – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.100.0</span></header>
+<main>
+<h1 id="cam-texture">CAM: Texture</h1>
+<p><code>{&quot;type&quot;: &quot;texture&quot;, &quot;min_depth&quot;, &quot;max_depth&quot;, &quot;min_length&quot;, &quot;max_length&quot;, &quot;max_overlap&quot;, &quot;variation&quot;, &quot;angle&quot;, &quot;boundary_offset&quot;, &quot;seed&quot;, &quot;picked_curves&quot;, &quot;follow_surface&quot;, &quot;skip_air&quot;}</code>, mills only (&quot;A Texture is cut on a mill.&quot;): many short strokes of a ball end mill or a V-bit that scoop into the surface and out again (docs/cam.md &quot;Texture&quot;). The same operation gives the same moves each time and on every platform.</p>
+<ul>
+<li>Inputs: level faces, regions, closed edges and curves, sketch texts and whole sketches, filled with rows; none: the stock's outline. With <code>picked_curves</code> the curves themselves, open or closed, each one stroke; at least one is needed to generate.</li>
+<li>Left out: <code>min_depth</code> 0.5 mm, <code>max_depth</code> 1.5 mm, <code>min_length</code> 10 mm, <code>max_length</code> 30 mm, <code>max_overlap</code> 50 and <code>variation</code> 50 (percent), <code>angle</code> 0 (degrees from the work's X), <code>boundary_offset</code> 0 mm, <code>seed</code> 1, the three switches false. <code>stepover</code> is 40 % of the tool's diameter.</li>
+<li><code>max_overlap</code> is from 0 to less than 100, <code>variation</code> from 0 to 100, <code>boundary_offset</code> 0 or more, <code>seed</code> a whole number from 0 to 4294967295. A least value must not be more than its most, and <code>max_depth</code> at most half of <code>min_length</code>.</li>
+<li><code>max_overlap</code>, <code>variation</code>, <code>angle</code>, <code>boundary_offset</code> and <code>stepover</code> are the rows' and not used with <code>picked_curves</code>.</li>
+<li><code>follow_surface</code>: the depths go down from the bodies' surfaces, not from <code>depths.top</code>, and faces of any shape can be inputs. It needs a body.</li>
+<li><code>skip_air</code>: strokes that would cut nothing of what the setup's earlier operations left are left out; the others stay as they are.</li>
+<li>No <code>depths.bottom</code> or <code>stock_to_leave</code> (&quot;A Texture has no Bottom or Stock to Leave: its Cut Depths set how deep it goes.&quot;), and no ramp or helix as <code>entry</code>. <code>depths.step_down</code> is the deepest single pass, the calculator's when left out: a deeper <code>max_depth</code> is refused.</li>
+<li>The tool: a ball end mill, an engraving cutter or a chamfer mill.</li>
+<li><code>cam_operation_auto</code> gives each value as <code>texture_min_depth</code>, <code>texture_max_depth</code>, <code>texture_min_length</code>, <code>texture_max_length</code>, <code>texture_max_overlap</code>, <code>texture_variation</code>, <code>texture_angle</code> and <code>texture_boundary_offset</code>.</li>
+<li>A MitCad from before Texture does not know this kind.</li></ul>
+<pre><code class="language-json">[
+  {&quot;cmd&quot;: &quot;cam_operation_add&quot;, &quot;setup&quot;: 1, &quot;operation&quot;: {&quot;kind&quot;: {&quot;type&quot;: &quot;texture&quot;, &quot;seed&quot;: 7}, &quot;tool&quot;: 2}},
+  {&quot;cmd&quot;: &quot;cam_operation_add&quot;, &quot;setup&quot;: 1, &quot;operation&quot;: {&quot;kind&quot;: {&quot;type&quot;: &quot;texture&quot;, &quot;picked_curves&quot;: true, &quot;min_depth&quot;: 1, &quot;max_depth&quot;: 1}, &quot;tool&quot;: 2, &quot;inputs&quot;: [{&quot;kind&quot;: &quot;curves&quot;, &quot;sketch&quot;: &quot;F3&quot;, &quot;curves&quot;: [&quot;c1&quot;]}]}}
+]</code></pre>
+</main>
+<footer>Generated from the sources of MitCad 0.100.0.</footer>
+</body>
+</html>

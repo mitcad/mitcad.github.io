@@ -25,11 +25,12 @@
 | `beam`, `shell` | the body's row in `idealisations` |
 | `thermal_condition` | the body in the condition's `bodies`, and the condition when it names nothing else; `name` is the condition's |
 | `kept_body` | the body in `topology.keep_bodies` |
+| `contact` | the contact whose `itself` it is; `name` is the contact's |
 | `bolt` | the bolt whose body it is; `name` is the bolt's |
 | `aircraft_part` | the body in a surface, a control surface (`name`) or the fuselage (no `name`); a control surface without its ends and its hinge goes with its last body |
 | `heat` | the body's row in `cooling.heat`, its power or its held temperature |
 | `emissivity` | the body's row in `cooling.emissivities` |
 
-A body the study has in several placements keeps what names the body alone until the last placement goes; a kept body, a bolt, an aircraft's part or a heat that names a placement goes with that placement, and its row has the `occurrence`. A heat's placement is the one `bodies` names: a heat with an `occurrence` also goes when `bodies` then gives its body without one. Supports, loads, contacts, sizes on faces, edges and vertices, and a cooling study's fans and vents stay, and `simulation_check` says what they no longer find.
+A body the study has in several placements keeps what names the body alone until the last placement goes; a kept body, a bolt, an aircraft's part or a heat that names a placement goes with that placement, and its row has the `occurrence`. A heat's placement is the one `bodies` names: a heat with an `occurrence` also goes when `bodies` then gives its body without one. Supports, loads, contacts on faces, sizes on faces, edges and vertices, and a cooling study's fans and vents stay, and `simulation_check` says what they no longer find.
 
 A setting that a command gives for a body the study does not have is refused, with the body's name: `Bracket: body Lid has a material but is not in the study`.

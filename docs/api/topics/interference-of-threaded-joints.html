@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.99.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.100.0</span></header>
 <main>
 <h1 id="interference-of-threaded-joints">Interference of threaded joints</h1>
 <p>A tapped hole is bored at its thread's basic minor diameter, and a rod with a cosmetic thread keeps its major diameter, so a screw in its hole overlaps it by design, in the ring between the two diameters. One of the two threads may be modelled: its teeth lie in the same ring. The <code>interference</code> query recognises such threads and tells what of a pair's overlap they make, what is left of it, and where two threads do not fit each other. <code>&quot;threads&quot;: false</code> leaves it out: the answer then has the fields and values it had before.</p>
@@ -43,6 +43,6 @@
 <li><strong>When it cannot tell</strong>, nothing is excused and <code>diagnostics</code> says why: a thread that failed or whose face is gone (on a copy of a linked body too), a linked design whose threads are not known, a body placed scaled, a scaled copy that no size of the thread's series is small enough for (or a scaled body's thread), a thread that a scale left oval, a scaled body or copy linked before its record told the sizes its threads were given (until its file is next read), a modelled thread that a pattern made at another size or that cannot be measured, or an overlap that cannot be split reliably. What concerns a modelled thread is told only where the other body has a cosmetic one. Where only the grooves' way into a cone is not known, the rest is excused and the cone's part stays with a note.</li></ul>
 <p>The text answer lists the threaded joints after the interferences. The <code>analysis_shape</code> request <code>interference</code> with <code>&quot;threads&quot;: true</code> gives what is left of the overlap where part of it is excused, else all of it.</p>
 </main>
-<footer>Generated from the sources of MitCad 0.99.0.</footer>
+<footer>Generated from the sources of MitCad 0.100.0.</footer>
 </body>
 </html>

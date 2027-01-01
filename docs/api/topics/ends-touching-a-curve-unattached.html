@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.99.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.100.0</span></header>
 <main>
 <h1 id="ends-touching-a-curve-unattached">Ends touching a curve unattached</h1>
 <p>An end that touches another curve is no open end: the regions take the two as joined. Nothing need hold it there, though, and then a drag pulls it off. The <code>sketch</code> query's <code>touching_ends</code> lists each such end: <code>{&quot;point&quot;: [x, y], &quot;curve&quot;: &quot;c8&quot;, &quot;end&quot;: &quot;p6&quot;, &quot;touches&quot;: &quot;c5&quot;}</code>, where it is, the curve that ends there, its end point and the first of the curves it touches (<code>curve</code> itself when only its own other end is there). The Sketch Palette's <strong>Open Ends</strong> draws a hollow red circle round each and does not count them.</p>
@@ -19,6 +19,6 @@
 <li>It changes no region and nothing in the sketch.</li></ul>
 <p>Example: two lines from one point, and an arc about it that ends on both with a <code>coincident</code> at one end only: <code>open_ends</code> has the lines' two far ends, <code>touching_ends</code> the arc's other end. With a <code>coincident</code> there too it is empty; <code>undo</code> brings the end back, and dragged off the line the end is in <code>open_ends</code> instead.</p>
 </main>
-<footer>Generated from the sources of MitCad 0.99.0.</footer>
+<footer>Generated from the sources of MitCad 0.100.0.</footer>
 </body>
 </html>

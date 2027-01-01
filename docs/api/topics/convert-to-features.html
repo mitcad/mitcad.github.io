@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.99.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.100.0</span></header>
 <main>
 <h1 id="convert-to-features">Convert to Features</h1>
 <p>A placed library part (a <a href="../topics/build-profile-assemblies.html#derived_part"><code>derived_part</code></a>, e.g. a BUILD timber member or profile, or a part linked with options) is made of its source evaluated with its configuration row and parameters; its section cannot be edited. <code>convert_derived_part</code> replaces it in its component with the source's own features, evaluated with the part's row and values, so that it can be edited like any other part, <strong>with the assembly kept as it is</strong>. One undo step, <code>Convert to Features</code>.</p>
@@ -40,7 +40,7 @@
 <tr><td><code>&lt;F&gt;.b&lt;i&gt;</code></td><td>the copied features' i-th body</td></tr>
 </tbody></table></div>
 <p>A saved <a href="../topics/display-states.html">Display State</a> keeps the light bulbs and the isolation of the part's bodies for the bodies that took their place, and a body's place in a construction set is that of the body it became. An appearance given to the part's feature (<a href="../topics/appearances-that-follow-a-features-faces.html"><code>set_feature_appearance</code></a>) goes to each new feature that makes or changes faces, before any the source gave them, so the faces it painted show it still. The part's feature in a selection set becomes the feature of its first body, as a comment on it does.</p>
-<p>Joint values, limits, links and the solved placements stay as they were. A bound length may end at a joint origin as it ends at a part's frame (<code>to</code>: the plane through its origin across its z axis; <code>centre</code> and <code>through</code> measure the bodies of its component). The names of the part's bodies with the formulas they follow, their attributes, properties and flat patterns, their mass overrides (at one placement too) and their places in selection sets go to the bodies that took their place.</p>
+<p>Joint values, limits, links and the solved placements stay as they were. A bound length may end at a joint origin as it ends at a part's frame (<code>to</code>: the plane through its origin across its z axis; <code>centre</code> and <code>through</code> measure the bodies of its component). The names of the part's bodies with the formulas they follow, their attributes, properties and flat patterns, their mass overrides (at one placement too; else the ones the part's design gives them) and their places in selection sets go to the bodies that took their place.</p>
 <p>A step of an <a href="../topics/exploded-views.html#explode-view-steps">explode view</a> that moves a body of the part moves the body that took its place, along and about the same geometry. A view isolated to a body of the part is isolated to the body it became, and a body the view does not pick (<code>set_selectable</code>) is still not picked, in each occurrence. A step whose direction or axis was already gone before the conversion does not refuse it: the step reports it as before.</p>
 <p><strong>Refused, not half done.</strong> The command changes nothing when:</p>
 <ul>
@@ -50,6 +50,6 @@
 <li>the part is one part of a library design of several parts: its design would make the other parts' bodies too.</li></ul>
 <p><strong>What is lost.</strong> The component no longer follows its library: its BUILD record, its library record and its link (of a part linked with options) go, so library updates and configuration rows no longer change it, and the BUILD tools that need a member (spacing, fitting fasteners by section, Timber Frame membership, <code>build_edit</code>) no longer treat it as one; it is listed with the other parts. What its lists showed is kept as properties of the component in the <code>Library</code> set (source <code>library</code>): <code>Designation</code>, <code>Supplier</code>, <code>Part number</code>, <code>Material</code>, <code>Grade</code> (a member's), <code>Section</code> (<code>45 x 95 mm</code>) and <code>Length</code>; the parts list reads a stored <code>Designation</code> and <code>Supplier</code> for a component that is no library part. The cut list keeps its row as it was listed (the component's <code>listed</code>, saved with it: its row for itself, the section's area and its source's stock), counted with the part's quantity, and cuts its stock as before the conversion. A copy of the component made with <code>paste_new</code> keeps the row and the stock too, also when a body was moved into it and it is copied as its bodies. The component keeps the source's purchased items as the part's values gave them (<a href="../topics/purchased-items-of-a-design.html">Purchased items of a design</a>). A source no derived part uses any more goes with the last one.</p>
 </main>
-<footer>Generated from the sources of MitCad 0.99.0.</footer>
+<footer>Generated from the sources of MitCad 0.100.0.</footer>
 </body>
 </html>

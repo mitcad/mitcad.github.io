@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulation: averaged, unaveraged and one element's nodes – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.100.0</span></header>
+<main>
+<h1 id="simulation-averaged-unaveraged-and-one-elements-nodes">Simulation: averaged, unaveraged and one element's nodes</h1>
+<p>A solve keeps each element's own stress and strain at its ten nodes. Several elements meet at a node, and there they disagree by as much as the mesh is too coarse for the stress. <code>simulation_field</code> and <code>simulation_path_curve</code> take <code>averaging</code>:</p>
+<ul>
+<li><code>averaged</code> (the default): at each node the mean of the tensors of the body's elements there, from which the shown quantity is worked out.</li>
+<li><code>unaveraged</code>: each element's own. In <code>points</code> an element has a vertex of its own at each of its nodes, so that <code>values</code> may jump from one triangle to the next. <code>min</code>, <code>max</code>, <code>min_at</code>, <code>max_at</code>, <code>hidden</code>, <code>probes</code>, <code>iso</code> and the <code>section</code>'s cut face are of the same values. <code>hidden</code> also tells of a value that only an element inside has at a node of the outside. A probe reads the element it lies in.</li></ul>
+<p>Both are read from the same results: nothing is solved and the results' key stays. The answer's <code>averaging</code> says which it is; it is null for a quantity with one value at each node. A displacement is one of those and is given as it is. Other such quantities (safety factors, contact results, infill, temperatures, a member's diagram) and the studies without solid elements' stresses, a drop study among them, refuse <code>unaveraged</code>: <code>Static1 has nothing unaveraged of this quantity: …</code>. Beams and shells keep one value at each point of their surface and have it either way.</p>
+<p>With <code>&quot;elements&quot;: true</code> the answer of a structural study also has <code>elements</code>, for each triangle the number of the element it is of, and <code>results</code>, the key of the results it was made from (<code>beside</code> has its own <code>results</code>). A triangle of a beam's or a shell's surface has a number from -1 down. Both are left out for temperatures, a member's diagram and a drop study's bodies after something broke.</p>
+<p><strong><code>simulation_element</code></strong> <code>{study, element, results, load_case, quantity, averaging, scale, time, so_far}</code> reads the nodes of one of these elements:</p>
+<pre><code class="language-json">{&quot;query&quot;: &quot;simulation_element&quot;, &quot;study&quot;: &quot;Static1&quot;, &quot;element&quot;: 12, &quot;quantity&quot;: &quot;stress_xx&quot;, &quot;load_case&quot;: &quot;Service&quot;, &quot;averaging&quot;: &quot;unaveraged&quot;}</code></pre>
+<ul>
+<li><code>at</code> has each node's place and <code>drawn</code> where the picture at this <code>scale</code> has it, three numbers each (mm).</li>
+<li><code>von_mises</code> (MPa), <code>equivalent_strain</code> and <code>displacement</code> (mm) have one number for each node, and <code>values</code> the shown <code>quantity</code>'s in <code>unit</code>. They do not depend on <code>scale</code>. With <code>unaveraged</code> the stresses and strains are this element's.</li>
+<li>A beam's or a shell's triangle has its three corners, and <code>equivalent_strain</code> is null: their strains are not kept.</li>
+<li><code>results</code> is the field's: when the study has other results by now, the query is refused, since the numbers may name other elements.</li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.100.0.</footer>
+</body>
+</html>

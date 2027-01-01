@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.99.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.100.0</span></header>
 <main>
 <h1 id="views-at-the-sheets-scale">Views at the sheet's scale</h1>
 <p>The sheet's scale is its first base view's (on a sheet without one, its first view's that is not a linked drawing's): what the title block's <code>{scale}</code> gives. A view can follow it:</p>
@@ -18,11 +18,22 @@
 <li><strong>Which views.</strong> Base views (a Flat Pattern's too), projected, section, auxiliary and detail views, and model space views (<code>drafting_add_viewport</code> and <code>drafting_edit_viewport</code> take <code>&quot;scale&quot;: &quot;sheet&quot;</code>: <a href="../topics/2d-drafting-the-model-space-on-a-sheet.html#drafting_add_viewport">2D drafting</a>). Refused in words for the view whose scale is the sheet's, for a revolved cross-section (at its parent's) and for a linked drawing's view.</li>
 <li><strong>The query.</strong> A view's <code>sheet_scale</code> is <code>true</code> while it follows; <code>scale</code> and <code>scale_text</code> are then the sheet's, <code>own_scale</code> is <code>false</code>. <code>sheet_scale_text</code> is the scale it follows or would follow (<code>&quot;1:2&quot;</code>), <code>null</code> for a view that cannot.</li>
 <li><strong>Deleting the first base view.</strong> A follower that becomes the view whose scale is the sheet's keeps the scale it had, as its own. When another view becomes it, the followers take that one's.</li>
-<li><strong>Without <code>scale</code></strong> <code>add_drawing_view</code> works as before: a base view fits the sheet. The application's tools send <code>&quot;sheet&quot;</code> on a sheet that has a base view.</li></ul>
+<li><strong>Without <code>scale</code></strong> <code>add_drawing_view</code> works as before: a base view fits the sheet, but the first one of a sheet with a scale of its own takes that (below). The application's tools send <code>&quot;sheet&quot;</code> on a sheet that has a base view or a scale of its own.</li></ul>
+<h2 id="the-sheets-own-scale">The sheet's own scale</h2>
+<p>A sheet can have a scale before it has a view: <code>scale</code> of <code>add_drawing_sheet</code> and <code>edit_drawing_sheet</code>, a ratio, a number or an architectural scale as a view's.</p>
+<pre><code class="language-json">{&quot;cmd&quot;: &quot;add_drawing_sheet&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;size&quot;: &quot;A3&quot;, &quot;orientation&quot;: &quot;portrait&quot;, &quot;scale&quot;: &quot;1:2&quot;}
+{&quot;cmd&quot;: &quot;edit_drawing_sheet&quot;, &quot;drawing&quot;: &quot;D1&quot;, &quot;sheet&quot;: 1, &quot;size&quot;: &quot;A4&quot;, &quot;orientation&quot;: &quot;landscape&quot;, &quot;scale&quot;: &quot;1:5&quot;}</code></pre>
+<ul>
+<li><strong>On a sheet without views</strong> it is kept, in the file too, and is what the title block's <code>{scale}</code>, the notes and the query's <code>scale</code> say. The first base view takes it as its own, with <code>&quot;scale&quot;: &quot;sheet&quot;</code> or without a <code>scale</code> (a Flat Pattern's too; a model space view with <code>&quot;sheet&quot;</code>); any other <code>scale</code>, <code>&quot;fit&quot;</code> among them, is that view's and then the sheet's.</li>
+<li><strong>On a sheet with views</strong> it goes to the view whose scale is the sheet's and so to those that follow it, in the command's one undo step; a view at a scale of its own keeps it. Refused where that view is a model space view with Display Locked, or a revolved cross-section.</li>
+<li><strong><code>&quot;fit&quot;</code></strong> chooses none: the first base view fits the sheet, as on a sheet that never had one. Refused on a sheet with views.</li>
+<li><strong>Once chosen it keeps up</strong> with the view that gives the sheet's scale, so that a sheet whose views are all deleted stays at its last scale, and a sheet added after it starts at that.</li>
+<li><strong>The query.</strong> A sheet's <code>chosen_scale</code> is <code>{&quot;scale&quot;: 0.5, &quot;scale_text&quot;: &quot;1:2&quot;}</code>, <code>null</code> where none was chosen.</li></ul>
+<p>In the file it is the sheet's <code>&quot;chosen_scale&quot;: {&quot;scale&quot;: 0.5}</code>, with <code>notation</code> for an architectural scale, left out where none was chosen.</p>
 <p><strong>The scale in a view's label.</strong> A view whose scale is not the sheet's says it under the view: <code>SCALE 1:2</code>, or after the name its kind gives it, <code>SECTION A-A (1:2)</code> and <code>VIEW A (1:2)</code>. It comes and goes as either scale changes, in every drawing, also one made before; it is written in the view's notation and with the drawing's decimal separator, on the sheet and in the PDF, SVG, DXF and DWG files of <code>export_drawing</code>. Two scales written as the same ratio are one. As before, a detail's label always says its scale (<code>DETAIL B (2:1)</code>), a label typed for the view stays as typed, and a revolved cross-section and a linked drawing's view get none. Lists of views (the <code>drawings</code> query, a linked drawing's views to choose from) name a view without this scale.</p>
 <p>In the file a following view has <code>&quot;sheet_scale&quot;: true</code> beside its <code>scale</code> (a model space view: its subject's <code>scale</code>), which holds the sheet's scale as it last was.</p>
 <p>The application: app/command-notes/sheet-scale.md.</p>
 </main>
-<footer>Generated from the sources of MitCad 0.99.0.</footer>
+<footer>Generated from the sources of MitCad 0.100.0.</footer>
 </body>
 </html>

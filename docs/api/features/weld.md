@@ -20,6 +20,7 @@ A feature definition of type `weld` is the `def` of [add_feature](../commands/ad
 | `bevel1`, `bevel2` | value | rad |  |  | (radians, `"30 deg"`; groove only, both or neither, not with `angle`): the bevel angles in the first and the second part, each from square to the part's surface, 0 to 85°; 0 leaves that part's side square. |
 | `root_gap` | value | mm | `0` | no | (mm, groove and fillet, default 0): how wide a groove's root is, half of it on each side of the joint (the contact face); across a seam the gap itself is the least. |
 | `root_gap1`, `root_gap2` | value | mm | `0 each` | no | (mm, groove only, not with `root_gap`, default 0 each): the root gap on each side by itself, from the joint to the groove's root in the first part (g1, on `bevel1`'s side) and in the second (g2). |
+| `bevel_height` | value | mm | `0` | no | (mm, `fillet` only, 0 to `size`; left out: `size`), `gap_height` (mm, `fillet` only, 0 to `bevel_height`, default 0), `gap_depth` (mm, `fillet` and `groove`, up to 1000; left out: `penetration`, a… |
 | `bead` |  |  |  | no | `solid` (default) makes the bead a new body of the feature (the pieces of a weld united); `cosmetic` makes no body and changes no part: the weld's runs (a spot's circle) are the feature's curves,… |
 | `process` |  |  |  |  | the welding process, an ISO 4063 number (`"135"`) or a word, 1 to 200 characters; a weld symbol's tail. |
 | `links` |  |  |  |  | a part of another component (a BUILD frame's member) is read where it is seen, one occurrence link per such body (`{"source": <its occurrence path>, "target": <where the weld's component is seen>}`,… |
@@ -38,6 +39,11 @@ Lengths are in mm and angles in radians; every length, angle, count and factor i
  "edges": ["E{F2:side1|F2:top}"], "angle": "60 deg", "root_gap": 2}
 {"type": "weld", "kind": "groove", "body": "F2.b0", "other": "F1.b0", "size": 8,
  "edges": ["E{F2:side1|F2:top}"], "bevel1": "30 deg", "bevel2": "15 deg", "root_gap1": 1, "root_gap2": 2}
+{"type": "weld", "kind": "fillet", "body": "F2.b0", "other": "F1.b0", "size": 6, "leg2": 4, "penetration": 2,
+ "bevel_height": 4, "gap_height": 1, "gap_depth": 4, "contour": "convex", "contour_height": 1}
+{"type": "weld", "kind": "groove", "body": "F2.b0", "other": "F1.b0", "size": 6,
+ "edges": ["E{F2:side1|F2:top}"], "bevel1": "30 deg", "bevel2": "15 deg", "root_gap1": 1, "root_gap2": 2,
+ "gap_depth": 8, "fill_gap": false, "contour": "convex", "contour_height": 1, "cap_overlap": 1}
 {"type": "weld", "kind": "spot", "body": "F2.b0", "other": "F1.b0", "size": 5, "pitch": 25}
 {"type": "weld", "kind": "stake", "body": "F2.b0", "other": "F1.b0", "size": 3, "bead": "cosmetic"}
 {"type": "weld", "kind": "fillet", "body": "F5.b0", "other": "F3.b0", "size": 4,
@@ -57,6 +63,11 @@ A weld between two parts in the 3D model: a fillet, a groove, spots or a stake w
  "edges": ["E{F2:side1|F2:top}"], "angle": "60 deg", "root_gap": 2}
 {"type": "weld", "kind": "groove", "body": "F2.b0", "other": "F1.b0", "size": 8,
  "edges": ["E{F2:side1|F2:top}"], "bevel1": "30 deg", "bevel2": "15 deg", "root_gap1": 1, "root_gap2": 2}
+{"type": "weld", "kind": "fillet", "body": "F2.b0", "other": "F1.b0", "size": 6, "leg2": 4, "penetration": 2,
+ "bevel_height": 4, "gap_height": 1, "gap_depth": 4, "contour": "convex", "contour_height": 1}
+{"type": "weld", "kind": "groove", "body": "F2.b0", "other": "F1.b0", "size": 6,
+ "edges": ["E{F2:side1|F2:top}"], "bevel1": "30 deg", "bevel2": "15 deg", "root_gap1": 1, "root_gap2": 2,
+ "gap_depth": 8, "fill_gap": false, "contour": "convex", "contour_height": 1, "cap_overlap": 1}
 {"type": "weld", "kind": "spot", "body": "F2.b0", "other": "F1.b0", "size": 5, "pitch": 25}
 {"type": "weld", "kind": "stake", "body": "F2.b0", "other": "F1.b0", "size": 3, "bead": "cosmetic"}
 {"type": "weld", "kind": "fillet", "body": "F5.b0", "other": "F3.b0", "size": 4,
@@ -75,6 +86,7 @@ A weld between two parts in the 3D model: a fillet, a groove, spots or a stake w
 - `bevel1`, `bevel2` (radians, `"30 deg"`; groove only, both or neither, not with `angle`): the bevel angles in the first and the second part, each from square to the part's surface, 0 to 85°; 0 leaves that part's side square.
 - `root_gap` (mm, groove and fillet, default 0): how wide a groove's root is, half of it on each side of the joint (the contact face); across a seam the gap itself is the least. A fillet's is the widest gap between the parts that it is laid across (below), not with `penetration`.
 - `root_gap1`, `root_gap2` (mm, groove only, not with `root_gap`, default 0 each): the root gap on each side by itself, from the joint to the groove's root in the first part (g1, on `bevel1`'s side) and in the second (g2). The root is as wide as both, and the groove opens `root_gap1 + size · tan(bevel1)` into the first part at the surface, `root_gap2 + size · tan(bevel2)` into the second. A `root_gap` of 2 is the same groove as 1 and 1.
+- `bevel_height` (mm, `fillet` only, 0 to `size`; left out: `size`), `gap_height` (mm, `fillet` only, 0 to `bevel_height`, default 0), `gap_depth` (mm, `fillet` and `groove`, up to 1000; left out: `penetration`, a groove's `size`), `fill_gap` (default `true`), `contour` (`flush`, `convex`, `concave`), `contour_height` (mm, 0 to 1000) and `cap_overlap` (mm, `groove` only, 0 to 1000, default 0): [Gap, bevel height and contour of a weld](../topics/feature-definitions.md#gap-bevel-height-and-contour-of-a-weld).
 - `bead`: `solid` (default) makes the bead a new body of the feature (the pieces of a weld united); `cosmetic` makes no body and changes no part: the weld's runs (a spot's circle) are the feature's curves, drawn in the view and listed by the `feature_curves` query as an Intersection Curve's are; drawing views draw the bead's outline ([Welds along curves, cosmetic beads on drawing views](../topics/welds-on-drawing-views.md)).
 - `process`: the welding process, an ISO 4063 number (`"135"`) or a word, 1 to 200 characters; a weld symbol's tail.
 - `links`: a part of another component (a BUILD frame's member) is read where it is seen, one occurrence link per such body (`{"source": <its occurrence path>, "target": <where the weld's component is seen>}`, as `derive`'s; [Geometry of other components](../topics/geometry-of-other-components.md)). The bead is a body of the weld's own component.
@@ -102,11 +114,25 @@ A straight weld is its section extruded along its joint edge, a round one (a rou
 
 **Preview:** the preview's report of a fillet has `weld_corner`, the angle in degrees between the parts' faces the bead lies in, at the middle of its first joint edge.
 
-**Face names:** weld piece `k` (from 0) has the curves `10 k + 1` on (`side(c1)` …); a corner's wrap after the pieces likewise. Where a bead follows curved faces, the face of a leg that lies on a part's face `n` is `leg(n)` (`F4:leg(F1:side0)`; [Fillet welds round curved faces](../topics/fillet-welds-round-curved-faces.md)).
+**Face names:** weld piece `k` (from 0) has the curves `10 k + 1` on (`side(c1)` …), in a fillet with a bevel height below its leg or a gap `20 k + 1`; a corner's wrap after the pieces likewise. Where a bead follows curved faces, the face of a leg that lies on a part's face `n` is `leg(n)` (`F4:leg(F1:side0)`; [Fillet welds round curved faces](../topics/fillet-welds-round-curved-faces.md)).
 
 **Refused, in words:** the same part twice ("the weld needs two different parts"), a field the kind does not use ("only a groove weld has an angle", "only a fillet weld has a second leg", "a fillet weld across a gap has no penetration", "a spot weld has no length; its pitch spaces the spots"), one bevel angle without the other or beside `angle`, `root_gap` beside `root_gap1` or `root_gap2`, a root gap below 0 or above 1000 mm in all, `length` without `pitch` or the other way round, a pitch not more than the length, a size not greater than zero or above 1000 mm, a groove angle above 170°, a bevel angle above 85°, another side of a spot or stake weld, a process text that is empty or too long; at an edge listed: one whose curve the weld cannot follow ("the weld cannot follow the joint edge's curve"), one not on the other part ("the edge does not lie on the other part"), one off it by a gap that is not even ("the gap between the parts is not even along the edge"), parts that do not meet face to face there, a fillet with no face of the other part under its toe ("the other part's face does not reach under the weld's toe; a fillet weld needs a corner between the parts"; a curved face bears a toe that lies on it, [Fillet welds round curved faces](../topics/fillet-welds-round-curved-faces.md)), faces lying nearly flat to each other ("the parts' faces at the edge lie nearly flat to each other; a fillet weld needs a corner between the parts"; a curved edge that is flat only in places is welded beside them, [Fillet welds leaving a flat out](../topics/fillet-welds-leaving-a-flat-out.md)), a fillet section that cannot be laid in the corner, a square groove without a root gap where the parts meet ("a square groove (an angle of 0) needs a root gap"), a side face shorter than the leg, a penetration that reaches out of the first part or over a hole in it ("the weld's penetration reaches out of the part"), a groove deeper than the parts ("the groove is deeper than the parts"), a spot off the parts' overlap, a joint without an edge on its other side; without edges, parts whose edges meet nowhere a weld fits ("no edge of the part lies on the other part where this weld fits"); a solid groove weld of a part of another component, or a solid fillet weld with a penetration into one; more than 10 000 welds or spots.
 
 The application's command is Weld in the Build tab's Connect group (app/COMMANDS-2.md); the Welds list in the Output group lists the welds.
+
+#### Gap, bevel height and contour of a weld
+
+A weld without these keys is a triangle or a V with a flat face.
+
+- **A fillet's bevel.** The bevel in the first part goes from the `penetration`'s end (s) up to `bevel_height` (c) on the side face; from there to the top of `size` the bead lies on the side face. At 0 nothing is cut out of the first part.
+- **A fillet's gap**, `gap_height` (g) high along the second part's face, goes from the bevel to `gap_depth` (t) under the first part, at least the `penetration`. With t as deep as the penetration there is no gap. A solid bead cuts bevel and gap out of the first part. The gap needs a `penetration`; neither bevel height nor gap goes with a fillet's `root_gap`.
+- **A groove's gap** goes on from the root, as wide as that is, down to `gap_depth` (t) below the surface, at least `size`, and is cut out of both parts. Along a seam, and between parts that stand apart, the gap there is the one that is filled. It needs a root gap or a gap between the parts, and does not go with `side` `both`.
+- **`fill_gap`**: the bead fills the gap; `false` leaves it empty, cut out of the parts all the same.
+- **`contour`**: the bead's face is an arc through both its toes, `contour_height` (h) out of the straight line between them (`convex`) or into the bead (`concave`, `fillet` only). `convex` and `concave` need `contour_height`, the others have none. A groove's cap has its toes on the parts' surface `cap_overlap` (c) beyond the groove's edges and stands h over the surface at the joint; beside round faces, such as a rolled tube's, it ends on them. The arc is in the bead however it is made: extruded, revolved, swept, lofted, wrapped round a corner or drawn as a cosmetic bead's outline. Left out, the face is flat and the [weld's symbol](../topics/weld-symbols-on-drawing-views.md#propose_drawing_welds) has no contour; `flush` is as flat and is written into the symbol.
+
+The section and the volume of the [`welds`](../topics/queries.md#welds) query have the filled gap and the contour in them. A cosmetic bead changes no part here either.
+
+Refused in words: a field for another kind ("only a fillet weld has a bevel height or a gap height", "only a fillet or groove weld has a contour", "a groove weld's contour is flush or convex", "only a convex groove weld has a cap overlap"), fields that do not go together ("a fillet weld's gap under the part needs a penetration", "a fillet weld across a root gap has no bevel height and no gap under the part", "a groove weld on both sides has no gap depth and no gap to leave empty", "a convex or concave weld needs its contour height"), a value out of its range (named with the range), a gap that is higher than its bevel in a slanted corner or reaches out of the part, "the weld's gap depth is deeper than the parts", "a gap depth deeper than the groove needs a root gap or a gap between the parts", an arc of more than half a circle or one that would run into a part, and a cap whose toes find no surface ("the weld's cap does not end on the parts' surface; make its overlap or the groove smaller").
 
 #### Weld symbols from the model's welds
 

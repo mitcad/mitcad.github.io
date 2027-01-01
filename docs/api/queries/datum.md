@@ -23,16 +23,18 @@ The fields as the reference lists them; a blank Required means it does not say.
 
 ## Result
 
-`type` `plane`: `origin`, `normal`, `x_axis`, `y_axis`; `axis`: `origin`, `direction`; `point`: `point`; `display_size`, `screen_size` and `drawn` as `datums` gives them
+`type` `plane`: `origin`, `normal`, `x_axis`, `y_axis`; `axis`: `origin`, `direction`; `point`: `point`; `display_size`, `display_offset`, `screen_size` and `drawn` as `datums` gives them
 
 ## In the reference
 
 **Where a construction plane or axis is drawn (`drawn`).** Without a `display_size` a construction plane or axis is drawn at the size and shape of what it is made from, worked out with the feature, so it follows the model. The `datums` and `datum` queries (and a construction feature's preview, under `datum`) give it as `drawn`:
 
 - A plane through edges or points (and one on a face without an outline, and `perpendicular_at_point`, edge-on to its face): a square over where it cuts the boxes of the bodies its references are on, else over the referenced geometry.
+- A plane made through a point (`three_points`, `edge_and_point`, `normal_to_line`, `normal_at_point`, `offset_through_point`, `tangent_at_point`, `perpendicular_at_point`) is drawn at the size above (or the default one), centred on its point as seen along its normal, the first one of three.
 - An axis: along its edge's, faces', planes' or points' extent, else where it passes through their bodies' boxes.
 - The margin all round: 5 % of the larger side, at least 3 mm. Nothing to measure (a `fixed` or `flange_wall` plane, an offset of an origin plane, a `fixed` axis): `default`, 100 mm about the datum's origin.
-- A `display_size` draws a square of that side (a line of that length) about the middle of the fitted extent (about the origin without one); null brings the fitted extent back. Origin datums, points, joint origins and coordinate systems have no `drawn`.
+- A `display_size` draws a square of that side or a rectangle of that width and height (a line of that length) about the middle of the fitted extent (about the origin, or the point it is made through, without one); null brings the fitted extent back. Origin datums, points, joint origins and coordinate systems have no `drawn`.
+- A plane's `display_offset` moves the `rect` from there and is in its `center`; `source` still says what sets the size.
 - With Keep Screen Size on, `drawn` is still the size in millimetres.
 
 ## Also described in

@@ -10,9 +10,11 @@ A command of [Commands › Timeline and parameters](../topics/commands.md#timeli
 |---|---|---|---|---|---|
 | `def` | feature definition |  |  | yes | A feature definition: its `type` and that type's fields; see the [feature types](../index.md#feature-types). |
 | `uid` | string |  |  | yes | The feature (F<number>; a name is refused) |
-| `display_size` | number or null | mm |  | no | A construction plane's square side or axis's length as drawn, mm, set in the same undo step; null clears it (drawn fitted), left out keeps it |
+| `display_offset` | array or null | mm |  | no | A construction plane's drawing moved from where it is fitted, mm along the plane's x and y axes, in the same undo step; null puts it back, left out keeps it |
+| `display_size` | number or array or null | mm |  | no | A construction plane's square side (or [width, height]) or axis's length as drawn, mm, set in the same undo step; null clears it (drawn fitted), left out keeps it |
 | `follow_kind` | boolean |  | `false` | no | A joint or motion link whose type the edit changes is renamed after its new type (Revolute1 becomes Rigid1) while its name is automatic, in the same undo step; a name the user gave stays |
 | `name` | string |  |  | no | The feature's name from now on, set in the same undo step; left out keeps it |
+| `screen_size` | boolean |  |  | no | Keep Screen Size of a construction plane or axis (drawn at a size on the screen whatever the zoom), set in the same undo step; left out keeps it |
 
 ## Example
 
@@ -45,7 +47,7 @@ parameters created.
 
 ## Refusals and errors
 
-- `uid`, `def` (same type); `display_size` (optional, mm, as for `add_feature`: null clears it, left out keeps it; refused before the feature changes); `name` (optional: the feature's name from now on, set in the same undo step; an empty one is refused before the feature changes)
+- `uid`, `def` (same type); `display_size`, `display_offset` (optional, as for `add_feature`: null clears it, left out keeps it; refused before the feature changes) and `screen_size` (optional: left out keeps it); `name` (optional: the feature's name from now on, set in the same undo step; an empty one is refused before the feature changes)
 
 ## In the reference
 
@@ -63,6 +65,7 @@ parameters created.
 - [Scripts](../topics/scripts.md)
 - [Scripts › A preview's answer from mitcad-cli run](../topics/scripts.md#a-previews-answer-from-mitcad-cli-run)
 - [Design policy](../topics/design-policy.md)
+- [A base feature's brief definition](../topics/a-base-features-brief-definition.md)
 - [The material a preview removes](../topics/the-material-a-preview-removes.md)
 - [The name a feature takes by default](../topics/the-name-a-feature-takes-by-default.md)
 - [Parameter commands and queries › Move to User Parameters](../topics/parameter-commands-and-queries.md#move-to-user-parameters)
@@ -72,4 +75,3 @@ parameters created.
 - [Feature definitions › spatial_sketch](../topics/feature-definitions.md#spatial_sketch)
 - [Feature definitions › equation_curve](../topics/feature-definitions.md#equation_curve)
 - [Feature definitions › curve_on_face › Curve on Face's held ends](../topics/feature-definitions.md#curve-on-faces-held-ends)
-- [Feature definitions › construction_plane, construction_axis, construction_point › Path limits in the preview](../topics/feature-definitions.md#path-limits-in-the-preview)

@@ -28,3 +28,4 @@ No fields.
 - [Simulation studies](../topics/simulation-studies.md)
 - [Simulation: supports, point masses and liquids](../topics/simulation-supports-point-masses-and-liquids.md)
 - [Simulation: drop](../topics/simulation-drop.md)
+- [Simulation: aircraft loads](../topics/simulation-aircraft-loads.md)

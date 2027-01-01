@@ -7,10 +7,10 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.99.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.100.0</span></header>
 <main>
 <h1 id="sketchset_dimension"><code>sketch.set_dimension</code></h1>
-<p>Changes a dimension's value; a driven one becomes driving.</p>
+<p>Changes a dimension's value (a driven one becomes driving), its tolerance, or both; give at least one.</p>
 <p>A command of <a href="../topics/sketch-commands.html#texts-in-exported-files">Sketch commands › Texts in exported files</a>. Run as <code>{&quot;cmd&quot;: &quot;sketch.set_dimension&quot;, …}</code>.</p>
 <h2 id="fields">Fields</h2>
 <div class="table"><table>
@@ -19,7 +19,8 @@
 <tr><td><code>dimension</code></td><td>string</td><td></td><td></td><td>yes</td><td>The dimension (k&lt;n&gt;)</td></tr>
 <tr><td><code>drawing_sketch</code></td><td>object</td><td>mm</td><td></td><td>yes, or <code>sketch</code></td><td>In place of sketch: a sketch under a drawing view, which the command edits as it edits a design sketch, in the sketch's own coordinates (true size, mm), changing nothing of the design; give either sketch or drawing_sketch, not both</td></tr>
 <tr><td><code>sketch</code></td><td>string</td><td></td><td></td><td>yes, or <code>drawing_sketch</code></td><td>The sketch (a planar sketch's uid); give either sketch or drawing_sketch, not both</td></tr>
-<tr><td><code>value</code></td><td>number or string</td><td>mm or rad</td><td></td><td>yes</td><td>Its value: a number, a parameter's name, an expression, or name = expression: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (&quot;40 mm&quot;, &quot;w / 2&quot;, &quot;90 deg&quot;)</td></tr>
+<tr><td><code>tolerance</code></td><td>object or null</td><td></td><td></td><td>no</td><td>Its tolerance; null: none; left out: kept</td></tr>
+<tr><td><code>value</code></td><td>number or string</td><td>mm or rad</td><td></td><td>no</td><td>Its value: a number, a parameter's name, an expression, or name = expression: a number in mm (a length) or radians (an angle), or text read as an expression with units and parameters (&quot;40 mm&quot;, &quot;w / 2&quot;, &quot;90 deg&quot;)</td></tr>
 </tbody></table></div>
 <h2 id="example">Example</h2>
 <pre><code class="language-json">{
@@ -28,11 +29,20 @@
   &quot;sketch&quot;: &quot;F1&quot;,
   &quot;value&quot;: &quot;w / 2&quot;
 }</code></pre>
+<pre><code class="language-json">{
+  &quot;cmd&quot;: &quot;sketch.set_dimension&quot;,
+  &quot;dimension&quot;: &quot;k3&quot;,
+  &quot;sketch&quot;: &quot;F1&quot;,
+  &quot;tolerance&quot;: {
+    &quot;code&quot;: &quot;h6&quot;,
+    &quot;type&quot;: &quot;fit&quot;
+  }
+}</code></pre>
 <h2 id="result">Result</h2>
-<p>Notes: a number or an expression changes the dimension's own parameter; a parameter name makes the dimension use that parameter; <code>name = expression</code> renames its parameter and sets it (see <a href="../topics/values.html">Values</a>); a value that uses the dimension's own parameter keeps that parameter as a user parameter, and its bare name only moves it there (result <code>user_parameters</code>; see <a href="../topics/values.html">Values</a>); a driven dimension becomes driving (its reference parameter becomes its parameter, under the same name); a radius or diameter's <code>switched</code> mark is cleared (see <a href="../topics/kinds-of-sketch-dimensions.html#radius-and-diameter-switched-in-place">Radius and diameter switched in place</a>); an offset's distance label sets that offset's distance (see <a href="../topics/sketch-commands.html#one-sketch-dimension-label-per-offset-distance">One sketch dimension label per offset distance</a>); a value the others already fix is refused (&quot;the new value would over-constrain the sketch: …&quot;); undo step <code>Change Dimension in Sketch1</code></p>
+<p>Notes: a <code>tolerance</code> alone leaves the value, the parameter and a driven dimension as they are (undo step <code>Change Tolerance in Sketch1</code>), and an offset's distance label takes none; a number or an expression changes the dimension's own parameter; a parameter name makes the dimension use that parameter; <code>name = expression</code> renames its parameter and sets it (see <a href="../topics/values.html">Values</a>); a value that uses the dimension's own parameter keeps that parameter as a user parameter, and its bare name only moves it there (result <code>user_parameters</code>; see <a href="../topics/values.html">Values</a>); a driven dimension becomes driving (its reference parameter becomes its parameter, under the same name); a radius or diameter's <code>switched</code> mark is cleared (see <a href="../topics/kinds-of-sketch-dimensions.html#radius-and-diameter-switched-in-place">Radius and diameter switched in place</a>); an offset's distance label sets that offset's distance (see <a href="../topics/sketch-commands.html#one-sketch-dimension-label-per-offset-distance">One sketch dimension label per offset distance</a>); a value the others already fix is refused (&quot;the new value would over-constrain the sketch: …&quot;); undo step <code>Change Dimension in Sketch1</code></p>
 <h2 id="refusals-and-errors">Refusals and errors</h2>
 <ul>
-<li>a number or an expression changes the dimension's own parameter; a parameter name makes the dimension use that parameter; <code>name = expression</code> renames its parameter and sets it (see <a href="../topics/values.html">Values</a>); a value that uses the dimension's own parameter keeps that parameter as a user parameter, and its bare name only moves it there (result <code>user_parameters</code>; see <a href="../topics/values.html">Values</a>); a driven dimension becomes driving (its reference parameter becomes its parameter, under the same name); a radius or diameter's <code>switched</code> mark is cleared (see <a href="../topics/kinds-of-sketch-dimensions.html#radius-and-diameter-switched-in-place">Radius and diameter switched in place</a>); an offset's distance label sets that offset's distance (see <a href="../topics/sketch-commands.html#one-sketch-dimension-label-per-offset-distance">One sketch dimension label per offset distance</a>); a value the others already fix is refused (&quot;the new value would over-constrain the sketch: …&quot;); undo step <code>Change Dimension in Sketch1</code></li></ul>
+<li>a <code>tolerance</code> alone leaves the value, the parameter and a driven dimension as they are (undo step <code>Change Tolerance in Sketch1</code>), and an offset's distance label takes none; a number or an expression changes the dimension's own parameter; a parameter name makes the dimension use that parameter; <code>name = expression</code> renames its parameter and sets it (see <a href="../topics/values.html">Values</a>); a value that uses the dimension's own parameter keeps that parameter as a user parameter, and its bare name only moves it there (result <code>user_parameters</code>; see <a href="../topics/values.html">Values</a>); a driven dimension becomes driving (its reference parameter becomes its parameter, under the same name); a radius or diameter's <code>switched</code> mark is cleared (see <a href="../topics/kinds-of-sketch-dimensions.html#radius-and-diameter-switched-in-place">Radius and diameter switched in place</a>); an offset's distance label sets that offset's distance (see <a href="../topics/sketch-commands.html#one-sketch-dimension-label-per-offset-distance">One sketch dimension label per offset distance</a>); a value the others already fix is refused (&quot;the new value would over-constrain the sketch: …&quot;); undo step <code>Change Dimension in Sketch1</code></li></ul>
 <h2 id="also-described-in">Also described in</h2>
 <ul>
 <li><a href="../topics/values.html">Values</a></li>
@@ -41,10 +51,11 @@
 <li><a href="../topics/kinds-of-sketch-dimensions.html#signed-point-dimensions">Kinds of sketch dimensions › Signed point dimensions</a></li>
 <li><a href="../topics/kinds-of-sketch-dimensions.html#tangent-distance-from-a-cutting-line">Kinds of sketch dimensions › Tangent distance from a cutting line</a></li>
 <li><a href="../topics/kinds-of-sketch-dimensions.html#a-full-circles-cap-past-the-radius">Kinds of sketch dimensions › A full circle's cap past the radius</a></li>
+<li><a href="../topics/kinds-of-sketch-dimensions.html#tolerances-of-dimensions">Kinds of sketch dimensions › Tolerances of dimensions</a></li>
 <li><a href="../topics/kinds-of-sketch-dimensions.html#radius-and-diameter-switched-in-place">Kinds of sketch dimensions › Radius and diameter switched in place</a></li>
 <li><a href="../topics/equal-spacing-in-sketches.html">Equal spacing in sketches</a></li>
 <li><a href="../topics/3d-sketch-commands.html#relations-and-dimensions-of-3d-sketches">3D sketch commands › Relations and dimensions of 3D sketches</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.99.0.</footer>
+<footer>Generated from the sources of MitCad 0.100.0.</footer>
 </body>
 </html>

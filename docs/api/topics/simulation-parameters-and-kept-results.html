@@ -7,10 +7,10 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.99.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.100.0</span></header>
 <main>
 <h1 id="simulation-parameters-and-kept-results">Simulation: parameters and kept results</h1>
-<p>A flow study (propeller, pump, external flow or aerodynamics) lists the design's parameters its user chose, changes them, keeps its results under names to compare, and solves a range of one or two of them. The same commands serve each of these kinds; a study of any other kind is refused.</p>
+<p>A flow study (propeller, wind turbine, pump, external flow or aerodynamics) lists the design's parameters its user chose, changes them, keeps its results under names to compare, and solves a range of one or two of them. The same commands serve each of these kinds and a static study, whose numbers and whose range over an Aircraft Load's flight are in &quot;Simulation: aircraft loads&quot;; a study of any other kind is refused.</p>
 <div class="table"><table>
 <thead><tr><th>Command</th><th>Fields</th><th>Result</th></tr></thead>
 <tbody>
@@ -44,6 +44,7 @@
 <thead><tr><th>Kind</th><th>Numbers</th><th>Curves</th></tr></thead>
 <tbody>
 <tr><td>propeller</td><td><code>thrust</code> (N), <code>torque</code> (N·m), <code>power</code> (W), <code>efficiency</code>, <code>figure_of_merit</code>, <code>ct</code>, <code>cp</code>, <code>advance_ratio</code>, <code>tip_mach</code>, <code>reynolds</code>, <code>stalled</code>, <code>end_speed</code> (m/s), <code>diameter</code> (mm)</td><td>over <code>flight_speed</code> (m/s)</td></tr>
+<tr><td>wind turbine</td><td><code>power</code> (W), <code>torque</code> (N·m), <code>thrust</code> (N), <code>power_coefficient</code>, <code>thrust_coefficient</code>, <code>tip_speed_ratio</code>, <code>starting_torque</code> (N·m), <code>best_rotation_speed</code> (rpm), <code>best_power</code> (W), <code>best_power_coefficient</code>, <code>runaway_speed</code> (rpm), <code>stalled</code>, <code>tip_mach</code>, <code>reynolds</code>, <code>diameter</code> (mm)</td><td><code>power_coefficient</code> and <code>thrust_coefficient</code> over <code>tip_speed_ratio</code>; <code>power</code>, <code>power_at_best_speed</code> (W) and <code>best_rotation_speed</code> (rpm) over <code>wind_speed</code> (m/s)</td></tr>
 <tr><td>pump</td><td><code>flow</code> (m³/h), <code>flow_low</code>, <code>flow_high</code>, <code>head</code> (m), <code>pressure_rise</code> (bar), <code>shaft_power</code> (W), <code>efficiency</code> (%), <code>torque</code> (N·m), <code>npsh_low</code>, <code>npsh_high</code> (m), <code>specific_speed</code>, <code>throat_area</code> (mm²), <code>outlet_diameter</code> (mm)</td><td>over <code>flow</code> (m³/h)</td></tr>
 <tr><td>airflow</td><td><code>drag</code>, <code>lift</code>, <code>side</code>, <code>largest_across</code> (N), <code>drag_coefficient</code>, <code>lift_coefficient</code>, <code>side_coefficient</code>, <code>frontal_area</code> (mm²), <code>shedding_frequency</code> (Hz), <code>reynolds</code>, <code>cell_size</code> (mm)</td><td>the forces over <code>time</code> (s)</td></tr>
 <tr><td>aerodynamics</td><td><code>stall_speed</code> (m/s), <code>stall_angle</code> (°), <code>highest_lift</code>, <code>best_lift_to_drag</code>, <code>best_glide_speed</code>, <code>speed</code> (m/s), <code>lift_to_drag</code>, <code>drag</code> (N), <code>sink_rate</code> (m/s), <code>angle_of_attack</code>, <code>elevator</code> (°), <code>stability_margin</code>, <code>ahead_of_neutral_point</code> (mm), <code>neutral_point_spread</code> (mm, only when <code>neutral_spread</code> is there), <code>mass</code> (kg), <code>area</code> (mm²), <code>span</code> (mm)</td><td>over <code>angle_of_attack</code> (°) and over <code>speed</code> (m/s)</td></tr>
@@ -56,6 +57,6 @@
 {&quot;cmd&quot;: &quot;use_simulation_values&quot;, &quot;name&quot;: &quot;Propeller1&quot;, &quot;step&quot;: 4}</code></pre>
 <p><code>mitcad-cli simulate &lt;design&gt; &lt;study&gt; --range &quot;Pitch=120 mm:180 mm:5&quot;</code> solves a range of a saved design whose study lists the parameter.</p>
 </main>
-<footer>Generated from the sources of MitCad 0.99.0.</footer>
+<footer>Generated from the sources of MitCad 0.100.0.</footer>
 </body>
 </html>

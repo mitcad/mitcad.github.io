@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.99.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.100.0</span></header>
 <main>
 <h1 id="add_drawing_sheet"><code>add_drawing_sheet</code></h1>
 <p>Adds a sheet with the last sheet's setup, without its views and notes.</p>
@@ -21,6 +21,7 @@
 <tr><td><code>name</code></td><td>string</td><td></td><td></td><td>no</td><td>Its name; default the next Sheet&lt;n&gt;</td></tr>
 <tr><td><code>orientation</code></td><td>one of <code>landscape</code>, <code>portrait</code></td><td></td><td></td><td>no</td><td>The sheet's orientation</td></tr>
 <tr><td><code>projection</code></td><td>one of <code>third_angle</code>, <code>first_angle</code></td><td></td><td></td><td>no</td><td>The projection method (ISO 5456-2)</td></tr>
+<tr><td><code>scale</code></td><td>string or number</td><td></td><td></td><td>no</td><td>The sheet's scale: &quot;1:2&quot;, &quot;2:1&quot;, an architectural scale (&quot;3/4\&quot; = 1'&quot;) or a positive number. An empty sheet keeps it and its first base view takes it; on a sheet with views the first base view gets it, with the views at the sheet's scale, while views at a scale of their own keep theirs. &quot;fit&quot; for none, on a sheet without views: its first base view then fits the sheet</td></tr>
 <tr><td><code>sheet</code></td><td>integer</td><td></td><td></td><td>no</td><td>Where it goes, from 0; the end when left out</td></tr>
 <tr><td><code>size</code></td><td>one of <code>A4</code>, <code>A3</code>, <code>A2</code>, <code>A1</code>, <code>A0</code>, <code>ANSI_A</code>, <code>ANSI_B</code>, <code>ANSI_C</code>, <code>ANSI_D</code>, <code>ANSI_E</code> or object</td><td>mm</td><td></td><td>no</td><td>The sheet size: a named one, or {&quot;width&quot;, &quot;height&quot;} in mm of the user's own (10 to 10 000 each way)</td></tr>
 <tr><td><code>template</code></td><td>string or object or null</td><td></td><td></td><td>no</td><td>The sheet's template: a built-in one's id (iso, ansi, blank: no frame and no title block), a template's data as the drawing_templates query lists it, or &quot;&quot; or null for the simple title block</td></tr>
@@ -31,6 +32,7 @@
 <pre><code class="language-json">{
   &quot;cmd&quot;: &quot;add_drawing_sheet&quot;,
   &quot;drawing&quot;: &quot;D1&quot;,
+  &quot;scale&quot;: &quot;1:2&quot;,
   &quot;size&quot;: &quot;A2&quot;
 }</code></pre>
 <h2 id="result">Result</h2>
@@ -41,11 +43,12 @@
 <li><a href="../topics/drawings-in-the-design.html#a-sheets-setup">Drawings in the design › A sheet's setup</a></li>
 <li><a href="../topics/sheets.html">Sheets</a></li>
 <li><a href="../topics/sheets.html#sheet-sizes">Sheets › Sheet sizes</a></li>
-<li><a href="../topics/drawing-templates-and-revisions.html">Drawing templates and revisions</a></li>
+<li><a href="../topics/drawing-templates-and-revisions.html#the-component-a-sheet-shows">Drawing templates and revisions › The component a sheet shows</a></li>
+<li><a href="../topics/views-at-the-sheets-scale.html#the-sheets-own-scale">Views at the sheet's scale › The sheet's own scale</a></li>
 <li><a href="../topics/sheets-and-title-blocks.html#edit_drawing_sheet">Sheets and title blocks › <code>edit_drawing_sheet</code></a></li>
 <li><a href="../topics/table-formats-kept-in-the-sheet-template.html">Table formats kept in the sheet template</a></li>
 <li><a href="../topics/2d-drafting-the-model-space-on-a-sheet.html">2D drafting: the model space on a sheet</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.99.0.</footer>
+<footer>Generated from the sources of MitCad 0.100.0.</footer>
 </body>
 </html>

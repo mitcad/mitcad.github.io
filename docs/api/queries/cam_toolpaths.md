@@ -45,3 +45,4 @@ The fields as the reference lists them; a blank Required means it does not say.
 - [CAM: the sub-spindle › Handing the part over to the sub-spindle](../topics/cam-the-sub-spindle.md#handing-the-part-over-to-the-sub-spindle)
 - [CAM: the sub-spindle › Live tools on the sub-spindle](../topics/cam-the-sub-spindle.md#live-tools-on-the-sub-spindle)
 - [CAM: turret and zones in the lathe check](../topics/cam-turret-and-zones-in-the-lathe-check.md)
+- [CAM: Slot Feedrate](../topics/cam-slot-feedrate.md)

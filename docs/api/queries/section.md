@@ -55,6 +55,7 @@ When the kernel cannot intersect the plane with a face it crosses, the `section`
 - [Sketch commands › Texts in exported files](../topics/sketch-commands.md#texts-in-exported-files)
 - [Sketch commands › A projection's own point stays](../topics/sketch-commands.md#a-projections-own-point-stays)
 - [Airfoils in a sketch](../topics/airfoils-in-a-sketch.md)
+- [Projections › Projecting a whole body](../topics/projections.md#projecting-a-whole-body)
 - [Projections › Section curves in sketches](../topics/projections.md#section-curves-in-sketches)
 - [Projections › Projections of a part of an edge](../topics/projections.md#projections-of-a-part-of-an-edge)
 - [Projections › Projecting an open edge of a surface body](../topics/projections.md#projecting-an-open-edge-of-a-surface-body)
@@ -69,4 +70,3 @@ When the kernel cannot intersect the plane with a face it crosses, the `section`
 - [Section Analysis › The section query and the shapes](../topics/section-analysis.md#the-section-query-and-the-shapes)
 - [Section Analysis › Section Analysis of many bodies](../topics/section-analysis.md#section-analysis-of-many-bodies)
 - [Section Analysis › Section Analysis off the UI thread](../topics/section-analysis.md#section-analysis-off-the-ui-thread)
-- [Section Analysis › Section Analysis past every body](../topics/section-analysis.md#section-analysis-past-every-body)

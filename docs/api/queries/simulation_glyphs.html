@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.99.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.100.0</span></header>
 <main>
 <h1 id="simulation_glyphs"><code>simulation_glyphs</code></h1>
 <p>Gives where a simulation study's supports, loads and contacts are drawn on its bodies: their faces' triangles, edges and vertices, the supports' symbols with the surface's outward normal, and the loads' arrows scaled to their values, for showing them in the view. Nothing changes.</p>
@@ -55,7 +55,7 @@
 <tr><td><code>grid</code></td><td>a size in mm, above zero: lines where the planes x, y and z = every whole multiple of it cross the undeformed bodies' surfaces</td><td><code>grid</code>, two vertex numbers a line</td></tr>
 <tr><td><code>glyphs</code></td><td>true: the study's supports and loads (of the load case shown), where the drawn shape has their places</td><td><code>glyphs</code>, as <code>simulation_glyphs</code> gives them</td></tr>
 </tbody></table></div>
-<p>The lines' own vertices come after the surface's in <code>points</code> and <code>values</code>, in the same order at every <code>scale</code>, so that a view that moves the vertices moves the lines. <code>min</code> and <code>max</code> stay those of the surface. Behind a <code>section</code> the lines are cut with the bodies, and the cut face has none. A result <code>beside</code> has its own lines and glyphs. A place more than 2 % of the bodies' box off the mesh (a remote load's point) stays where it is. A grid of more than 600 planes is refused: &quot;the grid size is too small for these bodies: give a larger one&quot;. Diagrams of members have no <code>mesh_edges</code>, and their <code>grid</code> is on the bodies. Flow studies (propeller, pump, airflow, aerodynamics) take none of the three and leave them out. Where a drop study's elements broke, the lines are on the surface that is left.</p>
+<p>The lines' own vertices come after the surface's in <code>points</code> and <code>values</code>, in the same order at every <code>scale</code>, so that a view that moves the vertices moves the lines. <code>min</code> and <code>max</code> stay those of the surface. Behind a <code>section</code> the lines are cut with the bodies, and the cut face has none. A result <code>beside</code> has its own lines and glyphs. A place more than 2 % of the bodies' box off the mesh (a remote load's point) stays where it is. A grid of more than 600 planes is refused: &quot;the grid size is too small for these bodies: give a larger one&quot;. Diagrams of members have no <code>mesh_edges</code>, and their <code>grid</code> is on the bodies. Flow studies (propeller, wind turbine, pump, airflow, aerodynamics) take none of the three and leave them out. Where a drop study's elements broke, the lines are on the surface that is left.</p>
 <pre><code class="language-json">{&quot;query&quot;: &quot;simulation_field&quot;, &quot;study&quot;: &quot;Bracket&quot;, &quot;quantity&quot;: &quot;von_mises&quot;,
  &quot;mesh_edges&quot;: true, &quot;grid&quot;: 10, &quot;glyphs&quot;: true}</code></pre>
 <h2 id="also-described-in">Also described in</h2>
@@ -64,6 +64,6 @@
 <li><a href="../topics/simulation-build-joints-shells-and-members.html">Simulation: BUILD joints, shells and members</a></li>
 <li><a href="../topics/simulation-supports-point-masses-and-liquids.html">Simulation: supports, point masses and liquids</a></li></ul>
 </main>
-<footer>Generated from the sources of MitCad 0.99.0.</footer>
+<footer>Generated from the sources of MitCad 0.100.0.</footer>
 </body>
 </html>

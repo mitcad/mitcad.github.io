@@ -42,4 +42,5 @@ The fields as the reference lists them; a blank Required means it does not say.
 ## Also described in
 
 - [Long live queries as model jobs](../topics/long-live-queries-as-model-jobs.md)
+- [Silhouette Curve from a draft analysis](../topics/silhouette-curve-from-a-draft-analysis.md)
 - [Linear and radial dimension of a body's faces](../topics/linear-and-radial-dimension-of-a-bodys-faces.md)

@@ -76,3 +76,4 @@ A command of [CAM: setups, operations and machines › CAM setup and operation c
 - [Waterline Finishing's Ramp](../topics/waterline-finishings-ramp.md)
 - [CAM: Horizontal Finishing](../topics/cam-horizontal-finishing.md)
 - [The threads CAM reads from the design](../topics/the-threads-cam-reads-from-the-design.md)
+- [CAM: Slot Feedrate](../topics/cam-slot-feedrate.md)

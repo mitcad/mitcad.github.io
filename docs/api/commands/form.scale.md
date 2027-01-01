@@ -35,3 +35,7 @@ A command of [Feature definitions › form › Form commands](../topics/feature-
 moved.
 
 `moved`
+
+## Also described in
+
+- [Form: one edit that turns and moves](../topics/form-one-edit-that-turns-and-moves.md)

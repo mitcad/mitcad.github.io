@@ -20,11 +20,12 @@ A command of [Simulation studies](../topics/simulation-studies.md). Run as `{"cm
 | `cooling` | object |  |  | no | A cooling study's heat, air, fans and vents; the whole object replaces the study's, each value left out takes its default. The bodies conduct by their materials |
 | `drop` | object |  |  | no | A drop test's fall on a hard floor or a hard ball's knock, solved in time; the whole object replaces the study's. It needs a height or a speed, and each body's material its density. A falling study takes no supports, and no drop study uses its loads |
 | `eigen` | object |  |  | no | A modal or buckling study's settings; left out: the defaults |
+| `fan` | object |  |  | no | A fan study's operating point and what may be set right about the fan found; the whole object replaces the study's. The study needs the rotor and its housing, a blower's lid too |
 | `fatigue` | object |  |  | no | A fatigue study's static study, how its loads repeat and what makes the part weaker than the material's smooth specimen; the whole object replaces the study's, each value left out takes its default. A fatigue study has no bodies, supports, loads or mesh of its own |
 | `flight` | object |  |  | no | How an aircraft study's test flight starts; the whole object replaces the study's and changing it keeps the results current |
 | `idealisations` | array of object |  |  | no | Bodies of a static study modeled as beams (along their long axis, their section the body cut across its middle) or shells (on their mid-surface, of the given thickness) instead of solids; the list given replaces the study's, an empty one makes every body solid again |
 | `infill` | boolean or object |  |  | no | A print strength study's infill optimization: the wall loops and the infill in zones that make the part stiffest for its loads at the mass its own print has, or the lightest print that carries them (target lightest). Takes a study of one body without gravity. true: the defaults (or the settings it has); false: off; the whole object replaces the study's |
-| `kind` | one of `static`, `modal`, `buckling`, `thermal`, `thermal_stress`, `nonlinear`, `topology`, `print_strength`, `propeller`, `airflow`, `pump`, `aerodynamics`, `fatigue`, `vibration`, `drop`, `cooling` |  |  | no | Another analysis; the study's parts must suit it |
+| `kind` | one of `static`, `modal`, `buckling`, `thermal`, `thermal_stress`, `nonlinear`, `topology`, `print_strength`, `propeller`, `wind_turbine`, `fan`, `airflow`, `pump`, `aerodynamics`, `fatigue`, `vibration`, `drop`, `cooling` |  |  | no | Another analysis; the study's parts must suit it |
 | `load_cases` | array of object |  |  | no | Load cases: loads with factors; none: one case of every load |
 | `loads` | array of object |  |  | no | The loads |
 | `materials` | array of object |  |  | no | Material overrides: a body by uid or name and a material id of the design |
@@ -42,6 +43,7 @@ A command of [Simulation studies](../topics/simulation-studies.md). Run as `{"cm
 | `thermal` | array of object |  |  | no | A thermal study's conditions |
 | `topology` | object |  |  | no | A topology optimization's settings: minimum compliance for a target share of the design space's volume (or a target mass), or the lightest shape that carries the loads (target), with kept regions, obstacles and manufacturing constraints; the whole object replaces the study's |
 | `vibration` | object |  |  | no | A vibration study's shaking, frequencies and damping; the whole object replaces the study's, each value left out takes its default. The bodies, materials, supports, bonded contacts, point masses and mesh are the study's own |
+| `wind_turbine` | object |  |  | no | A wind turbine study's operating point and what may be set right about the rotor found; the whole object replaces the study's |
 
 ## Example
 

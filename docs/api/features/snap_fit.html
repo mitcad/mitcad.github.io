@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.99.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.100.0</span></header>
 <main>
 <h1 id="snap_fit"><code>snap_fit</code></h1>
 <p>A cantilever arm <code>thickness</code> across (away from <code>hook</code>), <code>width</code> wide (centred on the point) and <code>length</code> up from the face, its face on the hook's side on the point; the catch at its tip sticks out…</p>
@@ -56,13 +56,13 @@
 <tr><td><code>other_side</code></td><td>true: the arm stands on the other side of the wall and grows away from it, against the direction; <code>point</code> stays on <code>face</code></td></tr>
 <tr><td><code>fit_foot</code></td><td>true: the foot reaches a curved or leaning wall everywhere across the width and the thickness; without it the foot is flat, as in snap fits saved before, and a strongly curved wall leaves a gap under its ends. The application writes it where the wall is not flat, for the other side and with a direction of its own</td></tr>
 <tr><td><code>rule</code></td><td>a plastic rule before it: its clearance is the window's, and an arm (<code>thickness</code>) outside its walls is a warning</td></tr>
-<tr><td><code>mating_face</code></td><td>a flat face <code>{&quot;body&quot;, &quot;face&quot;}</code> of another body of the component, facing the catch: the window the catch goes into is cut into that body</td></tr>
+<tr><td><code>mating_face</code></td><td>a flat face <code>{&quot;body&quot;, &quot;face&quot;}</code> of another body of the component, facing the catch and reached by it: the window the catch goes into is cut into that body</td></tr>
 <tr><td><code>window_through</code></td><td>true: the window goes through the wall behind the face; else <code>catch_depth</code> and the clearance deep, from the face</td></tr>
 <tr><td><code>clearance</code></td><td>round the catch on every side of the window: added on both sides of <code>catch_length</code> and of <code>width</code>, and to the depth; default the rule's, else 0</td></tr>
 </tbody></table></div>
 <p>The foot is found by crossing lines along the arm with the body, a grid of them over the foot: the arm starts just below the lowest place of the wall under it. The window's walls are the feature's faces <code>side(c21)</code> … <code>side(c24)</code>, its bottom <code>end(…)</code>; a wall it splits gives bodies of the feature's own. The feature changes both bodies.</p>
-<p>Refused in words, the face painted where one is the cause: neither <code>hook</code> nor <code>square_to</code>, or both; a <code>square_to</code> face that lies across the arm; a wall too curved or too thin for the foot, which would come out on its other side; a mating face that is not flat, is of the same body, does not face the catch or lies where the catch does not meet it.</p>
+<p>Refused in words, the face painted where one is the cause: neither <code>hook</code> nor <code>square_to</code>, or both; a <code>square_to</code> face that lies across the arm; a wall too curved or too thin for the foot, which would come out on its other side; a mating face that is not flat, is of the same body, does not face the catch or lies where the catch does not meet it. The catch itself must go into the face, inside the face's edges: a face parallel to the arm lies less than <code>catch_depth</code> from it, and on a leaning or turned face some part of the catch's triangle, across its <code>width</code>, passes through. A catch that only touches the face is refused, and neither <code>clearance</code>, the rule's nor <code>window_through</code> makes it longer. No body is changed then.</p>
 </main>
-<footer>Generated from the sources of MitCad 0.99.0.</footer>
+<footer>Generated from the sources of MitCad 0.100.0.</footer>
 </body>
 </html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>fan_start – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.100.0</span></header>
+<main>
+<h1 id="fan_start"><code>fan_start</code></h1>
+<p>Gives a Fan definition that can be made as it is, from a kind (axial, ducted, blower) and a size, with the parts asked for: ready for add_feature with a plane. Values given in keep stay, and those no fan of the size has are listed in dropped with the reason. Nothing changes.</p>
+<p>A query of <a href="../topics/fan-axial-ducted-and-blower.html#a-definition-to-begin-with">Fan: axial, ducted and blower › A definition to begin with</a>. Asked as <code>{&quot;query&quot;: &quot;fan_start&quot;, …}</code>.</p>
+<h2 id="fields">Fields</h2>
+<p>The reference's text below describes its fields.</p>
+<h2 id="example">Example</h2>
+<pre><code class="language-json">{
+  &quot;kind&quot;: &quot;axial&quot;,
+  &quot;query&quot;: &quot;fan_start&quot;,
+  &quot;size&quot;: &quot;120 mm&quot;
+}</code></pre>
+<h2 id="in-the-reference">In the reference</h2>
+<pre><code class="language-json">{&quot;query&quot;: &quot;fan_start&quot;, &quot;kind&quot;: &quot;axial&quot;, &quot;size&quot;: &quot;120 mm&quot;}
+{&quot;query&quot;: &quot;fan_start&quot;, &quot;kind&quot;: &quot;blower&quot;, &quot;size&quot;: 60, &quot;blades&quot;: &quot;forward&quot;,
+ &quot;with&quot;: [&quot;shroud&quot;], &quot;without&quot;: [&quot;ears&quot;], &quot;keep&quot;: {&quot;count&quot;: 30, &quot;scroll.wall&quot;: &quot;2 mm&quot;}}</code></pre>
+<div class="table"><table>
+<thead><tr><th>Field</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>kind</code></td><td><code>axial</code>, <code>ducted</code> or <code>blower</code></td></tr>
+<tr><td><code>size</code></td><td>the side of an axial fan's frame (without <code>housing</code> its rotor's diameter), or the diameter of a ducted fan's rotor or of a wheel, 25 to 2000 mm; left out: 120, 70 and 80 mm</td></tr>
+<tr><td><code>hub</code></td><td><code>plain</code>, <code>cup</code> or <code>spinner</code>; left out: a cup, a spinner and a plain hub by the kind</td></tr>
+<tr><td><code>blades</code></td><td>a wheel's: <code>backward</code> (left out), <code>straight</code> or <code>forward</code></td></tr>
+<tr><td><code>with</code>, <code>without</code></td><td>parts put in and left out: <code>bore</code>, <code>flat</code>, <code>screws</code>, <code>uneven_spacing</code>, <code>least_thickness</code>, <code>blend</code>, <code>ring</code>, <code>housing</code>; of an axial fan <code>holes</code>, <code>corners</code>, <code>inlet</code>, <code>mount</code>, <code>mount_bore</code>; of a ducted one <code>lip</code>, <code>nozzle</code>, <code>stator</code>, <code>tail</code>, <code>motor</code>, <code>wires</code>; of a blower <code>shroud</code>, <code>splitters</code>, <code>motor_hole</code>, <code>ears</code></td></tr>
+<tr><td><code>keep</code></td><td>values that stay, by their slots (<code>count</code>, <code>frame.depth</code>, <code>stations[s1].chord</code>), numbers in mm, radians and fractions or expressions</td></tr>
+</tbody></table></div>
+<p>The answer: <code>definition</code>, ready for <code>add_feature</code> with a <code>plane</code>, <code>full</code>, the same with every part the kind may have, <code>values</code>, the values of that by their slots, <code>options</code>, the parts in the definition, <code>size</code>, <code>hub</code>, and <code>dropped</code>: the kept values that no fan of this size has together with the others, by their slots, each with what is wrong with it. They have the size's values instead. Nothing in the design changes.</p>
+<h2 id="also-described-in">Also described in</h2>
+<ul>
+<li><a href="../topics/fan-axial-ducted-and-blower.html">Fan: axial, ducted and blower</a></li>
+<li><a href="../topics/fan-axial-ducted-and-blower.html#a-fans-housing">Fan: axial, ducted and blower › A fan's housing</a></li></ul>
+</main>
+<footer>Generated from the sources of MitCad 0.100.0.</footer>
+</body>
+</html>

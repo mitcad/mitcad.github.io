@@ -14,6 +14,16 @@ The solve's start for an exact offset's result end that a constraint or a drivin
 - **Free contact.** Otherwise the constraint has a contact parameter `t` of its own on the ellipse, with two equations: `E(t)` on the line and the line along `E'(t)`. `t` starts at the nearer (to the line segment) of the two places where the ellipse runs in the line's direction, so the line comes to touch the ellipse on the side it is on; the solve then carries `t` along as the ellipse changes or the line is dragged, and a design opened again starts at the contact the line has. One degree of freedom less.
 - An elliptical arc takes a line only at one of its ends (the Sketch Fillet join); another ellipse or a spline is refused with `an ellipse is tangent only to a line, a circle or an arc`.
 
+## Tangent at a point inside a spline
+
+`sketch.add_constraint` with `{"type": "tangent", "a": …, "b": …}` takes a line, a circle or an arc and a `spline` or `fitted_spline`, in either order, drawn or projected. Where they touch:
+
+- **At a shared point.** A point of the line, circle or arc that a `coincident` holds on the spline, or that is one of its fit points, is the contact. The tangent adds one equation, the direction at that point's own place on the spline, so it takes one degree of freedom and the point still slides along the spline as the others allow. `at` names the point when the two share several; without it, or when `at` is not on both curves, it is the one where they run nearest to the same direction. The `coincident` stays, and the same tangent again is refused as already implied.
+- **At a spline's end** on the other curve, as before: the first control leg along it. `at` that names a shared point inside the spline goes first.
+- **Free contact.** Otherwise the tangent has a contact parameter of its own, with two equations. A tangent that already touches the spline elsewhere than at a shared point stays there: a line whose end is held on the spline and that touches it farther along.
+
+`check` answers the same.
+
 ## Symmetry of circles with fixed radii
 
 A `symmetric` constraint of two circles or two arcs mirrors their centres and makes their radii equal (an arc: its ends mirrored, start to end). When the others already make the radii equal (both dimensioned, or an `equal`), `sketch.add_constraint` leaves the radius equality out and stores the constraint with `"radii": false`: it then mirrors the positions only (the centres, and an arc's end directions from its centre), so that it takes what is not fixed yet instead of over-constraining the sketch:

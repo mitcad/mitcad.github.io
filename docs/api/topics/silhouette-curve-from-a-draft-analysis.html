@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Silhouette Curve from a draft analysis – MitCad API reference</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.100.0</span></header>
+<main>
+<h1 id="silhouette-curve-from-a-draft-analysis">Silhouette Curve from a draft analysis</h1>
+<p><code>draft_silhouette</code> tells which <a href="../topics/editing-curves-in-a-3d-sketch.html#silhouette_curve"><code>silhouette_curve</code></a> the bodies and the pull of a <a href="../topics/draft-analysis.html">draft analysis</a> start. The analysis colors triangles; the curve is computed on the exact faces, so the analysis' <code>angle</code> and <code>refinement</code> have no part in it. The query changes nothing and reads no mesh.</p>
+<div class="table"><table>
+<thead><tr><th>Query</th><th>Fields</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code>draft_silhouette</code></td><td><code>bodies</code> (at least one), <code>pull</code>, <code>occurrence</code>, <code>flip</code>, as a draft analysis has them</td><td><code>left_out</code>: the bodies that are no solids, such as mesh bodies, and either <code>component</code> and <code>definition</code>, or <code>reason</code></td></tr>
+</tbody></table></div>
+<pre><code class="language-json">{&quot;query&quot;: &quot;draft_silhouette&quot;, &quot;bodies&quot;: [&quot;F2.b0&quot;, &quot;F4.b0&quot;], &quot;flip&quot;: true}
+{&quot;component&quot;: &quot;C0&quot;, &quot;left_out&quot;: [&quot;F4.b0&quot;],
+ &quot;definition&quot;: {&quot;type&quot;: &quot;silhouette_curve&quot;, &quot;bodies&quot;: [&quot;F2.b0&quot;], &quot;direction&quot;: &quot;z&quot;, &quot;flip&quot;: true}}</code></pre>
+<ul>
+<li><strong><code>definition</code></strong> is a feature of <code>component</code>, the bodies' own: activate it before <code>add_feature</code>. It has no <code>angle</code>, so it is the silhouette; an <code>angle</code> in it is measured along the pull, as the analysis measures it.</li>
+<li><strong>The direction is the analysis' pull</strong>, brought from design coordinates into the component through the occurrence that the analysis reads the bodies at. <code>flip</code> is worked out from the two directions, not copied: a planar face pulls along its outward normal in the analysis and points into its material in the curve.</li>
+<li><strong>What names it:</strong> the pull's own reference when that is geometry of the component, and the curve then follows it; else the component's origin axis along the pull (<code>&quot;z&quot;</code> for a body of the root and no <code>pull</code>), which does not follow a pull reference in another component or a later turn of the occurrence. A fixed vector is never written.</li>
+<li><strong><code>reason</code></strong>, when no curve starts: <code>no_solid</code> (no analyzed body is a solid), <code>several_components</code> (the solids are in more than one component), <code>no_direction</code> (the pull is not along the component's own reference or one of its origin axes, within 1e-9: a component turned by 30 degrees and a pull along the design's Z).</li>
+<li>A body or a pull reference that is gone answers <code>{&quot;error&quot;: ...}</code>, as <code>draft_analysis</code> does.</li></ul>
+<p>In the application: <em>Open Silhouette Curve after OK</em> in the panel of Draft Analysis (app/command-notes/draft-silhouette.md).</p>
+</main>
+<footer>Generated from the sources of MitCad 0.100.0.</footer>
+</body>
+</html>

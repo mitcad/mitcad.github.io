@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><a href="../index.html">MitCad API reference</a> <span class="version">0.99.0</span></header>
+<header><a href="../index.html">MitCad API reference</a> <span class="version">0.100.0</span></header>
 <main>
 <h1 id="use_simulation_cooling"><code>use_simulation_cooling</code></h1>
 <p>Gives a thermal study the heat transfer coefficients a solved cooling study found: one convection for each face that gives heat to the air, on the bodies both studies have. What an earlier use of the same cooling study put in is replaced. One undo step.</p>
@@ -45,7 +45,7 @@
 <tr><td><code>down</code></td><td>where things fall to, in the design; warm air rises the other way</td><td><code>[0, 0, -1]</code></td></tr>
 <tr><td><code>heat</code></td><td>the bodies that are heated: <code>{&quot;body&quot;, &quot;power&quot;}</code> (W, made evenly in it) or <code>{&quot;body&quot;, &quot;temperature&quot;}</code> (°C, held)</td><td>none</td></tr>
 <tr><td><code>emissivities</code></td><td><code>{&quot;body&quot;, &quot;emissivity&quot;}</code>, 0 to 1</td><td>0.2 for metals, 0.9 for the rest</td></tr>
-<tr><td><code>fans</code></td><td><code>{&quot;name&quot;, &quot;face&quot;, &quot;curve&quot;, &quot;inward&quot;}</code>: a flat face the fan blows through, its curve as rows of flow (m³/h) and pressure (Pa) with the flow rising; it blows out of the face unless <code>inward</code></td><td>none</td></tr>
+<tr><td><code>fans</code></td><td><code>{&quot;name&quot;, &quot;face&quot;, &quot;curve&quot;, &quot;inward&quot;}</code>: a flat face the fan blows through, its curve as rows of flow (m³/h) and pressure (Pa) with the flow rising, or in its place <code>&quot;study&quot;</code>, a <a href="../topics/simulation-fan-performance.html">fan study</a> that gives it; it blows out of the face unless <code>inward</code></td><td>none</td></tr>
 <tr><td><code>vents</code></td><td><code>{&quot;name&quot;, &quot;face&quot;, &quot;open&quot;}</code>: a flat face with holes and its open share, above 0 to 1</td><td>none</td></tr>
 <tr><td><code>detail</code></td><td><code>quick</code>, <code>normal</code>, <code>fine</code>: 40, 64 or 100 cells across the bodies' middle dimension</td><td><code>normal</code></td></tr>
 <tr><td><code>cell_size</code></td><td>the cells at the bodies, mm, in place of <code>detail</code></td><td>none</td></tr>
@@ -72,6 +72,6 @@
 <pre><code class="language-json">{&quot;cmd&quot;: &quot;use_simulation_cooling&quot;, &quot;name&quot;: &quot;Cooling1&quot;, &quot;thermal&quot;: &quot;Heat&quot;}</code></pre>
 <p><strong>Limits</strong>, also in the results and the report: the temperatures at the end, not the time it takes; the air's viscosity, conductivity and density are the surrounding air's; joints without resistance; surfaces radiate to the surroundings only, not to each other or inside a case; eddies smaller than the cells are left out; a fan blows evenly and straight; walls and gaps thinner than the cells are not seen as they are. Results cannot be kept and compared, and a parameter's range is not solved.</p>
 </main>
-<footer>Generated from the sources of MitCad 0.99.0.</footer>
+<footer>Generated from the sources of MitCad 0.100.0.</footer>
 </body>
 </html>

@@ -1,6 +1,6 @@
 # `add_propeller_station`
 
-Puts a station into a Propeller's blade, in its place from the hub outward, as one undo step; the other stations keep their ids and parameters. What the station leaves out of section and blade_angle is what the blade has at its radius (the chord there, with the kind and the profile of the nearest station), or with like what that station has, as values of its own.
+Puts a station into a Propeller's blade, in its place from the hub outward, as one undo step; the other stations keep their ids and parameters. What the station leaves out of section and blade_angle is what the blade has at its radius (the chord there, with the kind and the profile of the nearest station, and with the section its sweep and lean), or with like what that station has, as values of its own.
 
 A command of [Propeller: a hub and equal blades › Station commands](../topics/propeller-a-hub-and-equal-blades.md#station-commands). Run as `{"cmd": "add_propeller_station", …}`.
 
@@ -8,7 +8,7 @@ A command of [Propeller: a hub and equal blades › Station commands](../topics/
 
 | Field | Type | Unit | Default | Required | Description |
 |---|---|---|---|---|---|
-| `station` | object | mm |  | yes | The station as the definition lists it: radius (mm from the axis) or radius_ratio (of the outer radius), and optionally id, name, section and blade_angle |
+| `station` | object | mm |  | yes | The station as the definition lists it: radius (mm from the axis) or radius_ratio (of the outer radius), and optionally id, name, section, blade_angle, sweep and lean |
 | `uid` | string |  |  | yes | The Propeller feature (F1) |
 | `like` | string |  |  | no | The id of a station to copy: a duplicate at the new radius |
 
